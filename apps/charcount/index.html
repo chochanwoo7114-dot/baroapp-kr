@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글자 수 세기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="자기소개서·블로그·쇼츠 제목 글자 수를 공백 포함·제외, 바이트까지 바로 셉니다. 붙여 넣기만 하면 끝.">
+<link rel="canonical" href="https://baroapp.kr/apps/charcount/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="글자 수 세기 — 설치 없이 바로"><meta property="og:description" content="자기소개서·블로그·쇼츠 제목 글자 수를 공백 포함·제외, 바이트까지 바로 셉니다. 붙여 넣기만 하면 끝."><meta property="og:url" content="https://baroapp.kr/apps/charcount/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "글자 수 세기 — 바로앱", "url": "https://baroapp.kr/apps/charcount/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="charcount">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>글자 수 세기</h1><p>자기소개서·블로그·쇼츠 제목 글자 수를 공백 포함·제외, 바이트까지 바로 셉니다. 붙여 넣기만 하면 끝.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">글을 붙여 넣으세요</label><textarea id="tx" rows="8" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">바로앱은 설치 없이 바로 쓰는 무료 앱 백화점입니다.</textarea></div>
+<div class="chips" id="lim"><button type="button" class="chip" data-n="0" aria-pressed="true">제한 없음</button><button type="button" class="chip" data-n="100">100자</button><button type="button" class="chip" data-n="500">500자</button><button type="button" class="chip" data-n="1000">1,000자</button><button type="button" class="chip" data-n="1500">1,500자</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 글은 이 기기 안에서만 세고 저장하지 않습니다. 기관마다 바이트 기준이 다를 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var L=0;function c(){var t=$('tx').value,a=[...t].length,b=[...t.replace(/\s/g,'')].length,k=0,u=new TextEncoder().encode(t).length;[...t].forEach(function(ch){k+=ch.charCodeAt(0)>127?2:1});
+var w=t.trim()?t.trim().split(/\s+/).length:0,ln=t?t.split('\n').length:0;
+$('out').innerHTML='<div class="big">'+a.toLocaleString()+'자</div><div>공백 제외 <b>'+b.toLocaleString()+'자</b> · 단어 '+w+'개 · 줄 '+ln+'개</div><div>바이트: 한글 2바이트 기준 <b>'+k.toLocaleString()+'</b> · UTF-8 기준 '+u.toLocaleString()+'</div>'+(L?'<div style="margin-top:6px;font-weight:800;color:'+(a>L?'#DC2626':'#16A34A')+'">'+(a>L?(a-L)+'자 넘었어요':'제한까지 '+(L-a)+'자 남았어요')+'</div>':'');
+window._r='글자 수 '+a+'자(공백 제외 '+b+'자)';}
+$('tx').addEventListener('input',c);$('lim').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;L=+x.dataset.n;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});c();};c();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 글자 수 세기 https://baroapp.kr/apps/charcount/');};
+$('shareBtn').onclick=function(){BARO.share('글자 수 세기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

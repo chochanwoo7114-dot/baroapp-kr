@@ -84,6 +84,27 @@
     else { prompt('이 내용을 복사하세요', all); }
   };
 
+
+  /* 광고 자리 — 결과 아래 1칸만(사용을 방해하지 않게). ADS.client 에 애드센스 게시자 ID(ca-pub-...)를 넣으면 구글 광고로 바뀜 */
+  var ADS = { client: '', slot: '' };
+  BARO.ad = function () {
+    var el = document.querySelector('[data-baro-ad]'); if (!el) return;
+    if (ADS.client) {
+      var sc = document.createElement('script'); sc.async = true; sc.crossOrigin = 'anonymous';
+      sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.client; document.head.appendChild(sc);
+      el.innerHTML = '<small class="adl">광고</small><ins class="adsbygoogle" style="display:block" data-ad-client="' + ADS.client + '" data-ad-slot="' + ADS.slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      (window.adsbygoogle = window.adsbygoogle || []).push({}); return;
+    }
+    fetch(ROOT + 'data/products.json').then(function (r) { return r.json(); }).then(function (d) {
+      var ps = (d.products || d).filter(function (p) { return p.url && p.url_checked !== false; });
+      var p = ps[Math.floor(Math.random() * ps.length)]; if (!p) return;
+      var m = location.pathname.match(/\/apps\/([^\/]+)\//);
+      var u = BARO.utm(p.url, (m ? m[1] : 'page')).replace('utm_medium=webapp', 'utm_medium=house_ad');
+      el.innerHTML = '<small class="adl">GIP 추천</small><a class="hb" href="' + BARO.esc(u) + '"><b>' + BARO.esc(p.ko) + '</b><span>' + BARO.esc(p.desc || '') + '</span><em>바로 가기 →</em></a>';
+      el.querySelector('a').addEventListener('click', function () { BARO.track('house', p.id); });
+    }).catch(function () {});
+  };
+
   /* 결과 복사 */
   BARO.copy = function (text) {
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { BARO.toast('결과를 복사했어요'); });
@@ -112,11 +133,12 @@
       '<b>BARO APP 바로앱</b> · baroapp.kr — 설치 없이 바로 쓰는 검증된 앱 백화점<br>' +
       '운영 국회일보사 · GIP Global Invest Partner · 대표 조찬우 · 사업자등록번호 868-15-02223<br>' +
       '서울특별시 강남구 강남대로92길 31, 6층 107호 · 고객센터 <a href="tel:027833114">02-783-3114</a> · 통신판매업 신고 준비 중<br>' +
-      '<a href="' + ROOT + 'calc/loan/">대출 상환표</a> · <a href="' + ROOT + 'calc/saving/">적립식 모으기 표</a> · <a href="' + ROOT + 'license/">우리 회사 앱으로 분양받기</a> · <a href="https://globalinvestpartner.com/?utm_source=baroapp&utm_medium=footer">GIP 지주 홈페이지</a> · 더 자세한 기사는 <a href="https://thedailymoney.com/?utm_source=baroapp&utm_medium=footer">thedailymoney.com</a>에서 확인' +
+      '<a href="' + ROOT + 'calc/loan/">대출 상환표</a> · <a href="' + ROOT + 'calc/saving/">적립식 모으기 표</a> · <a href="' + ROOT + 'calc/area/">면적 변환표</a> · <a href="' + ROOT + 'license/">우리 회사 앱으로 분양받기</a> · <a href="https://globalinvestpartner.com/?utm_source=baroapp&utm_medium=footer">GIP 지주 홈페이지</a> · 더 자세한 기사는 <a href="https://thedailymoney.com/?utm_source=baroapp&utm_medium=footer">thedailymoney.com</a>에서 확인' +
       '<p class="legal">GIP와 바로앱은 금융투자업(투자자문·투자일임) 인가를 받은 회사가 아닙니다. 모든 계산기·도구는 교육·정보 제공용이며 특정 상품의 매수·매도 권유나 투자 자문이 아닙니다. 계산 결과는 입력값에 따른 예시이며 실제 수익·지원 여부는 기관 기준에 따라 다릅니다. 입력하신 내용은 이 기기 안에서만 처리되고 서버로 보내지 않습니다.</p>' +
       '</div></footer>';
   }
   document.addEventListener('DOMContentLoaded', function () {
+    try { BARO.ad(); } catch (e) {}
     header(); footer();
     var app = document.body.dataset.app;
     if (app) { BARO.track('use', app); BARO.renderNext(app); }

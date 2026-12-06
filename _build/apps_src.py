@@ -334,3 +334,56 @@ var s=[0,0,0];A.forEach(function(v,i){s[Q[i][3]]+=v});var k=(s[0]>=2?'C':'S')+(s
 $('out').innerHTML='<div style="font-size:64px;line-height:1">'+t[0]+'</div><div class="big">'+t[1]+'</div><p style="margin:4px 0 12px;font-weight:700">'+t[2]+'</p><p><b>강점</b> '+t[3]+'</p><p><b>주의</b> '+t[4]+'</p><p><b>지금 써 보면 좋은 무료 도구</b><br>'+t[5].map(function(id){return '<a href="/apps/'+id+'/">'+N[id]+' →</a>'}).join('<br>')+'</p><p style="font-size:13px;color:#64748b">8가지 유형 중 하나예요. 친구 유형과 비교해 보세요!</p>';
 window._r='나의 돈 성향은 '+t[0]+' '+t[1]+' — '+t[2];BARO.track('result','moneytype:'+k);}
 show();""", note="재미와 돈 습관 점검을 위한 성향 테스트이며 심리 진단이나 투자 자문이 아닙니다.")
+
+APPS["charcount"] = dict(title="글자 수 세기", desc="자기소개서·블로그·쇼츠 제목 글자 수를 공백 포함·제외, 바이트까지 바로 셉니다. 붙여 넣기만 하면 끝.", body="""
+<div class="field"><label for="tx">글을 붙여 넣으세요</label><textarea id="tx" rows="8" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">바로앱은 설치 없이 바로 쓰는 무료 앱 백화점입니다.</textarea></div>
+<div class="chips" id="lim"><button type="button" class="chip" data-n="0" aria-pressed="true">제한 없음</button><button type="button" class="chip" data-n="100">100자</button><button type="button" class="chip" data-n="500">500자</button><button type="button" class="chip" data-n="1000">1,000자</button><button type="button" class="chip" data-n="1500">1,500자</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js="""
+var L=0;function c(){var t=$('tx').value,a=[...t].length,b=[...t.replace(/\\s/g,'')].length,k=0,u=new TextEncoder().encode(t).length;[...t].forEach(function(ch){k+=ch.charCodeAt(0)>127?2:1});
+var w=t.trim()?t.trim().split(/\\s+/).length:0,ln=t?t.split('\\n').length:0;
+$('out').innerHTML='<div class="big">'+a.toLocaleString()+'자</div><div>공백 제외 <b>'+b.toLocaleString()+'자</b> · 단어 '+w+'개 · 줄 '+ln+'개</div><div>바이트: 한글 2바이트 기준 <b>'+k.toLocaleString()+'</b> · UTF-8 기준 '+u.toLocaleString()+'</div>'+(L?'<div style="margin-top:6px;font-weight:800;color:'+(a>L?'#DC2626':'#16A34A')+'">'+(a>L?(a-L)+'자 넘었어요':'제한까지 '+(L-a)+'자 남았어요')+'</div>':'');
+window._r='글자 수 '+a+'자(공백 제외 '+b+'자)';}
+$('tx').addEventListener('input',c);$('lim').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;L=+x.dataset.n;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});c();};c();""", note="입력한 글은 이 기기 안에서만 세고 저장하지 않습니다. 기관마다 바이트 기준이 다를 수 있습니다.")
+
+APPS["age"] = dict(title="만 나이 계산기", desc="생년월일을 넣으면 오늘 기준 만 나이, 연 나이, 다음 생일까지 남은 날을 바로 알려 줍니다.", body="""
+<div class="row2"><div class="field"><label for="bd">생년월일</label><input id="bd" type="date" value="1990-05-15"></div>
+<div class="field"><label for="on">기준일</label><input id="on" type="date"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js="""
+var t=new Date();$('on').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+function c(){var b=$('bd').value,o=$('on').value;if(!b||!o){$('out').textContent='날짜를 넣어 주세요';return;}var B=new Date(b+'T00:00:00'),O=new Date(o+'T00:00:00');if(B>O){$('out').textContent='생년월일이 기준일보다 늦어요';return;}
+var m=O.getFullYear()-B.getFullYear();if(O.getMonth()<B.getMonth()||(O.getMonth()===B.getMonth()&&O.getDate()<B.getDate()))m--;
+var y=O.getFullYear()-B.getFullYear(),n=new Date(O.getFullYear(),B.getMonth(),B.getDate());if(n<O)n=new Date(O.getFullYear()+1,B.getMonth(),B.getDate());var dd=Math.round((n-O)/864e5),lived=Math.round((O-B)/864e5);
+$('out').innerHTML='<div class="big">만 '+m+'세</div><div>연 나이 '+y+'세 · 세는 나이 '+(y+1)+'세</div><div>'+(dd===0?'🎂 오늘이 생일이에요!':'다음 생일까지 <b>'+dd+'일</b>')+' · 태어난 지 '+lived.toLocaleString()+'일째</div>';window._r='만 '+m+'세 (다음 생일까지 '+dd+'일)';}
+$('bd').addEventListener('input',c);$('on').addEventListener('input',c);c();""", note="2023년 6월부터 법령·계약·공문서의 나이는 원칙적으로 만 나이로 셉니다. 일부 법(병역·청소년 보호 등)은 연 나이를 씁니다.")
+
+APPS["pyeong"] = dict(title="평수 ↔ 제곱미터 변환", desc="평을 넣으면 제곱미터(㎡)로, 제곱미터를 넣으면 평으로 바로 바꿔 줍니다. 아파트 공급·전용면적 비교도 함께.", body="""
+<div class="row2"><div class="field"><label for="py">평</label><input id="py" inputmode="decimal" value="32"></div>
+<div class="field"><label for="m2">제곱미터(㎡)</label><input id="m2" inputmode="decimal"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js="""
+var K=400/121;function f(n){return (Math.round(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2})}
+function show(p,m){var t=[59,74,84,101,114,134].map(function(x){return '<tr><td>전용 '+x+'㎡</td><td>'+f(x/K)+'평</td></tr>'}).join('');
+$('out').innerHTML='<div class="big">'+f(p)+'평 = '+f(m)+'㎡</div><div style="font-size:14px;color:#64748b">1평 = 400/121㎡ ≈ 3.3058㎡</div><table style="width:100%;margin-top:8px;border-collapse:collapse"><tr><th style="text-align:left">자주 찾는 면적</th><th style="text-align:left">평</th></tr>'+t+'</table>';window._r=f(p)+'평 = '+f(m)+'㎡';}
+$('py').addEventListener('input',function(){var p=BARO.num(this.value);$('m2').value=p?f(p*K):'';show(p,p*K)});
+$('m2').addEventListener('input',function(){var m=BARO.num(this.value);$('py').value=m?f(m/K):'';show(m/K,m)});
+var p0=BARO.num($('py').value);$('m2').value=f(p0*K);show(p0,p0*K);""", note="계산 결과는 소수 둘째 자리에서 반올림합니다. 실제 공급·전용 면적은 등기부·분양 공고를 확인하세요.")
+
+APPS["dday"] = dict(title="D-day 계산기", desc="시험·전역·결혼식·출산 예정일까지 며칠 남았는지, 오늘부터 100일·1000일은 언제인지 바로 계산합니다.", body="""
+<div class="row2"><div class="field"><label for="fr">시작일</label><input id="fr" type="date"></div>
+<div class="field"><label for="to">목표일</label><input id="to" type="date" value="2027-03-12"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js="""
+function s(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}var W='일월화수목금토';
+$('fr').value=s(new Date());function c(){var F=new Date($('fr').value+'T00:00:00'),T=new Date($('to').value+'T00:00:00');if(isNaN(F)||isNaN(T)){$('out').textContent='날짜를 넣어 주세요';return;}
+var d=Math.round((T-F)/864e5),lab=d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d);
+var ms=[100,200,300,365,500,1000].map(function(n){var x=new Date(F);x.setDate(x.getDate()+n-1);return '<tr><td>'+n+'일째</td><td>'+s(x)+' ('+W[x.getDay()]+')</td></tr>'}).join('');
+$('out').innerHTML='<div class="big">'+lab+'</div><div>목표일 '+$('to').value+' ('+W[T.getDay()]+') · 약 '+(Math.abs(d)/7).toFixed(1)+'주</div><table style="width:100%;margin-top:8px"><tr><th style="text-align:left">시작일을 1일째로 셀 때</th><th style="text-align:left">날짜</th></tr>'+ms+'</table>';window._r=$('to').value+'까지 '+lab;}
+$('fr').addEventListener('input',c);$('to').addEventListener('input',c);c();""", note="기념일(100일 등)은 시작일을 1일째로 세는 방식입니다. 시작일을 0일로 세는 곳도 있으니 확인하세요.")
+
+APPS["percent"] = dict(title="퍼센트 계산기", desc="A의 B%는 얼마? A는 B의 몇 %? A에서 B로 몇 % 올랐나? 할인·수익률·증감률을 한 화면에서 바로 계산합니다.", body="""
+<div class="row2"><div class="field"><label for="a">A</label><input id="a" inputmode="decimal" value="50,000"></div>
+<div class="field"><label for="b">B</label><input id="b" inputmode="decimal" value="20"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js="""
+function f(n){return isFinite(n)?(Math.round(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2}):'-'}
+function c(){var a=BARO.num($('a').value),b=BARO.num($('b').value);
+$('out').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><td>A의 B%는</td><td style="text-align:right"><b>'+f(a*b/100)+'</b></td></tr><tr><td>A에서 B% 할인하면</td><td style="text-align:right"><b>'+f(a*(1-b/100))+'</b></td></tr><tr><td>A에 B% 더하면</td><td style="text-align:right"><b>'+f(a*(1+b/100))+'</b></td></tr><tr><td>A는 B의 몇 %</td><td style="text-align:right"><b>'+f(a/b*100)+'%</b></td></tr><tr><td>A → B 증감률</td><td style="text-align:right"><b>'+(b>=a?'+':'')+f((b-a)/a*100)+'%</b></td></tr></table>';
+window._r=f(a)+'의 '+f(b)+'% = '+f(a*b/100);}
+$('a').addEventListener('input',c);$('b').addEventListener('input',c);c();""", note="소수 둘째 자리에서 반올림합니다.")

@@ -44,6 +44,7 @@ def page(path, title, desc, h1, lead, body, app, app_name, crumb):
 <p style="margin-top:18px"><a class="btn navy" href="/apps/{app}/">내 숫자로 직접 계산하기 → {app_name}</a></p>
 <p class="notice">계산 예시이며 실제 금리·조건·세금은 금융기관·관계 기관 기준에 따라 다릅니다. 투자·대출 권유가 아닙니다.</p>
 </div>
+<div data-baro-ad></div>
 <section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
 </div></main>
 <div style="height:40px"></div>
@@ -116,6 +117,26 @@ for D in DEPS:
         write(path, page(path, h1, lead, h1, lead, body, "compound", "복리 계산기", '<a href="/calc/saving/">적립식 모으기 표</a>'))
         urls.append(path); comp_links.append((D, Y, path, FV))
 
+
+# 2-1) 면적: "32평 몇 제곱미터", "전용 84㎡ 몇 평"
+K = 400 / 121
+def f2(x): return f"{x:,.2f}".rstrip("0").rstrip(".")
+area_links = []
+for P in [10, 15, 18, 20, 24, 25, 30, 32, 34, 40, 45, 50, 60]:
+    path = f"/calc/area/{P}py/"
+    h1 = f"{P}평은 몇 제곱미터(㎡)?"
+    lead = f"{P}평은 약 {f2(P*K)}㎡입니다(1평 = 400/121㎡ ≈ 3.3058㎡)."
+    body = f'<table class="t"><thead><tr><th>평</th><th>제곱미터</th></tr></thead><tbody>' + "".join(f"<tr><td>{f2(x)}평</td><td>{f2(x*K)}㎡</td></tr>" for x in (P-1, P-0.5, P, P+0.5, P+1)) + "</tbody></table>"
+    write(path, page(path, h1, lead, h1, lead, body, "pyeong", "평수 ↔ 제곱미터 변환", '<a href="/calc/area/">면적 변환표</a>'))
+    urls.append(path); area_links.append((f"{P}평", path, f"{f2(P*K)}㎡"))
+for M in [39, 49, 59, 74, 84, 101, 114, 134]:
+    path = f"/calc/area/{M}m2/"
+    h1 = f"전용 {M}㎡는 몇 평?"
+    lead = f"{M}㎡는 약 {f2(M/K)}평입니다. 흔히 말하는 아파트 '평형'은 공급면적 기준이라 전용면적 평수보다 큽니다."
+    body = f'<table class="t"><thead><tr><th>제곱미터</th><th>평</th></tr></thead><tbody>' + "".join(f"<tr><td>{x}㎡</td><td>{f2(x/K)}평</td></tr>" for x in (M-1, M, M+1)) + "</tbody></table>"
+    write(path, page(path, h1, lead, h1, lead, body, "pyeong", "평수 ↔ 제곱미터 변환", '<a href="/calc/area/">면적 변환표</a>'))
+    urls.append(path); area_links.append((f"{M}㎡", path, f"{f2(M/K)}평"))
+
 # 3) 모음 페이지 2장
 def idx(path, h1, lead, rows, app, app_name, crumb, th):
     body = f'<table class="t"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table>'
@@ -127,6 +148,10 @@ idx("/calc/loan/", "대출 상환표 — 금액·금리별 한 달 상환액", f
 idx("/calc/saving/", "적립식 모으기 표 — 매달 얼마씩, 몇 년이면 얼마", f"연 {RATE}% 월복리 세전 기준으로 매달 모으는 돈과 기간별 모이는 돈을 봅니다.",
     "".join(f'<tr><td><a href="{p}">매달 {D//10000}만 원 · {Y}년</a></td><td>{won(FV)}</td></tr>' for D, Y, p, FV in comp_links),
     "compound", "복리 계산기", "적립식 모으기 표", "<th>조건</th><th>모인 돈(세전)</th>")
+
+idx("/calc/area/", "면적 변환표 — 평 ↔ 제곱미터", "자주 찾는 평수와 전용면적을 서로 바꾼 값을 한눈에 봅니다.",
+    "".join(f'<tr><td><a href="{p}">{a}</a></td><td>{b}</td></tr>' for a, p, b in area_links),
+    "pyeong", "평수 ↔ 제곱미터 변환", "면적 변환표", "<th>면적</th><th>변환</th>")
 
 # 4) sitemap.xml + robots.txt
 apps = json.load(open(os.path.join(SITE, "data/apps.json"), encoding="utf-8"))["apps"]

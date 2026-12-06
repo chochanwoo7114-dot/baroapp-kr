@@ -86,3 +86,5 @@ footer.bf .legal{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 .tool table{table-layout:fixed;width:100%}.tool td input{min-width:0;padding:10px 8px;font-size:15px}.result{overflow-x:auto}
+
+[data-baro-ad]{max-width:760px;margin:20px auto 0;min-height:0}.adl{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px}.hb{display:block;background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink,#0f172a)}.hb b{display:block;color:var(--navy)}.hb span{display:block;font-size:14px;color:#475569;margin:2px 0 6px}.hb em{font-style:normal;font-weight:800;color:#B8860B;font-size:14px}

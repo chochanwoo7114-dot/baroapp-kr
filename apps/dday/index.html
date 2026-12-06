@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D-day 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="시험·전역·결혼식·출산 예정일까지 며칠 남았는지, 오늘부터 100일·1000일은 언제인지 바로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/dday/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="D-day 계산기 — 설치 없이 바로"><meta property="og:description" content="시험·전역·결혼식·출산 예정일까지 며칠 남았는지, 오늘부터 100일·1000일은 언제인지 바로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/dday/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "D-day 계산기 — 바로앱", "url": "https://baroapp.kr/apps/dday/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="dday">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>D-day 계산기</h1><p>시험·전역·결혼식·출산 예정일까지 며칠 남았는지, 오늘부터 100일·1000일은 언제인지 바로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="fr">시작일</label><input id="fr" type="date"></div>
+<div class="field"><label for="to">목표일</label><input id="to" type="date" value="2027-03-12"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">기념일(100일 등)은 시작일을 1일째로 세는 방식입니다. 시작일을 0일로 세는 곳도 있으니 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function s(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}var W='일월화수목금토';
+$('fr').value=s(new Date());function c(){var F=new Date($('fr').value+'T00:00:00'),T=new Date($('to').value+'T00:00:00');if(isNaN(F)||isNaN(T)){$('out').textContent='날짜를 넣어 주세요';return;}
+var d=Math.round((T-F)/864e5),lab=d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d);
+var ms=[100,200,300,365,500,1000].map(function(n){var x=new Date(F);x.setDate(x.getDate()+n-1);return '<tr><td>'+n+'일째</td><td>'+s(x)+' ('+W[x.getDay()]+')</td></tr>'}).join('');
+$('out').innerHTML='<div class="big">'+lab+'</div><div>목표일 '+$('to').value+' ('+W[T.getDay()]+') · 약 '+(Math.abs(d)/7).toFixed(1)+'주</div><table style="width:100%;margin-top:8px"><tr><th style="text-align:left">시작일을 1일째로 셀 때</th><th style="text-align:left">날짜</th></tr>'+ms+'</table>';window._r=$('to').value+'까지 '+lab;}
+$('fr').addEventListener('input',c);$('to').addEventListener('input',c);c();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 D-day 계산기 https://baroapp.kr/apps/dday/');};
+$('shareBtn').onclick=function(){BARO.share('D-day 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

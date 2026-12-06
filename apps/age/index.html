@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만 나이 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="생년월일을 넣으면 오늘 기준 만 나이, 연 나이, 다음 생일까지 남은 날을 바로 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/age/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="만 나이 계산기 — 설치 없이 바로"><meta property="og:description" content="생년월일을 넣으면 오늘 기준 만 나이, 연 나이, 다음 생일까지 남은 날을 바로 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/age/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "만 나이 계산기 — 바로앱", "url": "https://baroapp.kr/apps/age/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="age">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>만 나이 계산기</h1><p>생년월일을 넣으면 오늘 기준 만 나이, 연 나이, 다음 생일까지 남은 날을 바로 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="bd">생년월일</label><input id="bd" type="date" value="1990-05-15"></div>
+<div class="field"><label for="on">기준일</label><input id="on" type="date"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">2023년 6월부터 법령·계약·공문서의 나이는 원칙적으로 만 나이로 셉니다. 일부 법(병역·청소년 보호 등)은 연 나이를 씁니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var t=new Date();$('on').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+function c(){var b=$('bd').value,o=$('on').value;if(!b||!o){$('out').textContent='날짜를 넣어 주세요';return;}var B=new Date(b+'T00:00:00'),O=new Date(o+'T00:00:00');if(B>O){$('out').textContent='생년월일이 기준일보다 늦어요';return;}
+var m=O.getFullYear()-B.getFullYear();if(O.getMonth()<B.getMonth()||(O.getMonth()===B.getMonth()&&O.getDate()<B.getDate()))m--;
+var y=O.getFullYear()-B.getFullYear(),n=new Date(O.getFullYear(),B.getMonth(),B.getDate());if(n<O)n=new Date(O.getFullYear()+1,B.getMonth(),B.getDate());var dd=Math.round((n-O)/864e5),lived=Math.round((O-B)/864e5);
+$('out').innerHTML='<div class="big">만 '+m+'세</div><div>연 나이 '+y+'세 · 세는 나이 '+(y+1)+'세</div><div>'+(dd===0?'🎂 오늘이 생일이에요!':'다음 생일까지 <b>'+dd+'일</b>')+' · 태어난 지 '+lived.toLocaleString()+'일째</div>';window._r='만 '+m+'세 (다음 생일까지 '+dd+'일)';}
+$('bd').addEventListener('input',c);$('on').addEventListener('input',c);c();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 만 나이 계산기 https://baroapp.kr/apps/age/');};
+$('shareBtn').onclick=function(){BARO.share('만 나이 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
