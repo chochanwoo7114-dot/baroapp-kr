@@ -462,6 +462,24 @@
    "path": "/apps/percent/",
    "added": "2026-12-06",
    "batch": 3
+  },
+  {
+   "id": "aimusic",
+   "name": "AI 음악 수익화 점검표",
+   "tagline": "AI 플레이리스트 올리기 전 1분 점검 — 수익 정지·저작권 위험",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "creator",
+    "content",
+    "solo",
+    "newsengine"
+   ],
+   "hook": "\"표기만 하면 된다\"는 말, 정말일까? 10문항으로 바로 확인",
+   "proof": "AI 플레이리스트 부업 유행(월 수백만 원 수익 사례 보도)과 유튜브 수익 정책 강화가 함께 진행 중",
+   "path": "/apps/aimusic/",
+   "added": "2026-12-06",
+   "batch": 3
   }
  ]
 }

@@ -387,3 +387,26 @@ function c(){var a=BARO.num($('a').value),b=BARO.num($('b').value);
 $('out').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><td>A의 B%는</td><td style="text-align:right"><b>'+f(a*b/100)+'</b></td></tr><tr><td>A에서 B% 할인하면</td><td style="text-align:right"><b>'+f(a*(1-b/100))+'</b></td></tr><tr><td>A에 B% 더하면</td><td style="text-align:right"><b>'+f(a*(1+b/100))+'</b></td></tr><tr><td>A는 B의 몇 %</td><td style="text-align:right"><b>'+f(a/b*100)+'%</b></td></tr><tr><td>A → B 증감률</td><td style="text-align:right"><b>'+(b>=a?'+':'')+f((b-a)/a*100)+'%</b></td></tr></table>';
 window._r=f(a)+'의 '+f(b)+'% = '+f(a*b/100);}
 $('a').addEventListener('input',c);$('b').addEventListener('input',c);c();""", note="소수 둘째 자리에서 반올림합니다.")
+
+APPS["aimusic"] = dict(title="AI 음악 수익화 점검표", desc="AI로 만든 음악·플레이리스트를 유튜브에 올리기 전, 수익 정지·저작권 문제가 생길 곳을 질문 10개로 점검합니다. 1분이면 끝.", body="""
+<div id="qz"></div><div class="result" id="out" aria-live="polite"></div>""", js="""
+var Q=[['유튜브 업로드 때 \\'변경되거나 합성된 콘텐츠\\' 항목을 표시하고 설명란에도 AI 사용을 적었나요?',3,'AI 사용 표시는 기본 의무예요. 다만 표시만으로 수익 창출이 보장되지는 않아요.'],
+['영상마다 제목·썸네일·곡 구성이 다르고, 틀만 바꿔 찍어 낸 영상이 아닌가요?',3,'유튜브는 틀(템플릿)로 찍어 낸 듯한 반복·대량 생산 영상을 수익 창출에서 뺍니다. 채널 전체가 정지될 수 있어요.'],
+['채널에 분명한 기획(분위기·세계관·듣는 상황)이 있나요?',2,'잘되는 플레이리스트 채널은 곡보다 \\'언제 듣는 음악인지\\'를 팝니다.'],
+['가사를 사람이 직접 썼나요?',2,'프롬프트만으로 만든 곡은 저작권 등록이 어렵고, 사람이 쓴 가사처럼 실제 창작 기여가 있어야 보호받을 여지가 생깁니다.'],
+['작곡·편곡에 사람이 직접 고친 부분(멜로디 수정·편곡·믹싱)이 있나요?',2,'사람의 실질적 기여를 보여 줄 수 있어야 해요.'],
+['프로젝트 파일·가사 초안·수정 기록을 저장해 두나요?',1,'저작권 단체는 창작 과정 증빙을 요구할 수 있어요.'],
+['사용한 AI 음악 도구의 요금제가 상업적 이용(수익 창출)을 허용하나요?',3,'도구마다 무료·유료 요금제의 상업 이용 조건이 달라요. 약관을 꼭 확인하세요.'],
+['유명 가수 이름·목소리·곡 제목을 흉내 내는 프롬프트를 쓰지 않았나요?',3,'특정 가수 흉내는 퍼블리시티권·저작권 분쟁의 지름길이에요.'],
+['표지 이미지도 직접 만들었거나 사용 권한이 있나요?',1,'영상 이미지도 권리 확인이 필요해요.'],
+['AI가 전부 만든 곡을 \\'사람이 만든 곡\\'이라고 신고·홍보하지 않았나요?',3,'AI 사용을 숨기고 저작권료를 받으면 반환·계약 해지 같은 불이익을 받을 수 있어요.']];
+var A=Q.map(function(){return null});
+$('qz').innerHTML='<p style="margin:0 0 12px;font-weight:800">질문 10개 · 예/아니요로 답하세요</p>'+Q.map(function(q,i){return '<div class="field"><label>'+(i+1)+'. '+q[0]+'</label><div class="chips" data-i="'+i+'"><button type="button" class="chip" data-v="1" aria-pressed="false">예</button><button type="button" class="chip" data-v="0" aria-pressed="false">아니요</button></div></div>'}).join('');
+$('qz').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,i=+g.dataset.i;A[i]=+b.dataset.v;[].forEach.call(g.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});show();};
+function show(){var left=A.filter(function(x){return x===null}).length;if(left){$('out').textContent='남은 질문 '+left+'개';return;}
+var tot=0,got=0,miss=[];Q.forEach(function(q,i){tot+=q[1];if(A[i])got+=q[1];else miss.push(q)});var s=Math.round(got/tot*100);
+var g=s>=90?'🟢 안전한 편':s>=70?'🟡 보완 필요':'🔴 수익 정지 위험';
+miss.sort(function(a,b){return b[1]-a[1]});
+$('out').innerHTML='<div class="big">'+s+'점</div><div style="font-weight:800">'+g+'</div>'+(miss.length?'<p style="margin-top:10px"><b>먼저 고칠 것</b></p><ol style="padding-left:20px">'+miss.map(function(q){return '<li>'+q[2]+'</li>'}).join('')+'</ol>':'<p>모든 항목을 지키고 있어요. 그래도 정책은 자주 바뀌니 분기마다 다시 점검하세요.</p>');
+window._r='AI 음악 수익화 점검 '+s+'점 — '+g;}
+show();""", note="일반 정보 제공용 점검표이며 법률 자문이 아닙니다. 유튜브 정책과 저작권 단체 기준은 바뀔 수 있으니 공식 안내를 확인하세요.")
