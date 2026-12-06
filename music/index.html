@@ -30,6 +30,7 @@ pre.code{background:#0b1530;color:#e6ecff;border-radius:14px;padding:16px;overfl
 {"@type":"Question","name":"수노로 만든 음악도 저작권료를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"프롬프트만 넣어 AI가 전부 만든 곡은 한국음악저작권협회와 미국 BMI 모두 저작권 등록 대상이 아닙니다. 사람이 실질적으로 만든 부분(예: 직접 쓴 가사)이 있어야 그 부분에 대해 저작권료를 기대할 수 있습니다. 또 수노 무료 플랜으로 만든 곡은 상업적으로 쓸 수 없습니다."}},
 {"@type":"Question","name":"AI 음악 멜론 1위 곡의 저작권료는 얼마였나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 11월 멜론 TOP100 1위에 오른 머무르의 「꿈꾸던 어른이 되었나요?」는 음저협에 등록하지 못해 작사·작곡·편곡 저작권료가 0원이었습니다. 음원 유통 수익은 음반 제작자 몫으로 따로 들어옵니다."}},
 {"@type":"Question","name":"음저협이 AI 음악을 50% 인정한다는 말은 사실인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 11월 30일 공청회에서 음저협 회장은 가사를 사람이 쓰고 작곡·편곡에 AI를 쓴 경우 가사 파트만 등록돼 전체 저작권료의 약 50%를 보호받을 수 있다고 설명했습니다. 다만 8월에 시행한 기준은 22일 만에 철회됐고 새 기준은 확정 전입니다."}},
+{"@type":"Question","name":"ChatGPT로 받은 가사로 만든 곡도 70년 저작권료를 받나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 저작권 보호기간은 저작자가 살아 있는 동안과 사망한 다음 해부터 70년이지만, AI가 만든 가사는 저작권 등록 대상이 아닙니다. 한국저작권위원회 안내서에 따르면 AI가 만든 가사를 사람이 작곡한 곡에 얹으면 작곡 부분만 등록할 수 있습니다. 저작권료는 음저협 회원으로 작품을 신고해야 받습니다."}},
 {"@type":"Question","name":"GIP 뮤직 스튜디오는 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 회원가입·결제 없이 무료이고 만드는 횟수 제한이 없습니다. 곡은 이용자 기기 안에서 합성되며 서버로 보내지 않습니다. 사람 목소리 보컬은 만들지 않고 연주곡과 가이드 멜로디를 만듭니다."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
 </head>
@@ -136,7 +137,43 @@ pre.code{background:#0b1530;color:#e6ecff;border-radius:14px;padding:16px;overfl
     </tbody>
   </table>
 </div></section>
-<section id="global"><div class="wrap">
+<section id="release"><div class="wrap">
+  <p class="eyebrow">발매</p><h2>음원 사이트에 발매 등록하는 방법</h2>
+  <p class="lead">개인은 멜론·스포티파이에 직접 올릴 수 없고 <b>유통사</b>를 거칩니다. AI 곡은 국내 쪽 문턱이 특히 높습니다.</p>
+  <div class="pr">
+    <div class="c"><b>국내(멜론·지니·벅스·플로·바이브)</b>해외 유통사 루트노트는 제휴한 국내 사이트가 AI 생성 음원을 받지 않는다고 안내합니다. 튠코어는 라이선스 받은 AI 모델로 만든 곡만 허용합니다. 국내 유통사에는 계약 전에 "AI 활용곡을 받는지" 꼭 물어보세요.</div>
+    <div class="c"><b>해외(스포티파이·애플뮤직 등)</b>디스트로키드는 업로드 때 보컬·가사·멜로디·악기 중 AI가 쓰인 부분을 표시하게 하고, 유통 전에 AI 생성 패턴을 자동 검사합니다. 사실대로 공개하면 받아 줍니다.</div>
+  </div>
+  <table class="t" style="margin-top:14px">
+    <thead><tr><th style="width:6%">#</th><th style="width:22%">단계</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>유통사 1곳 선택</td><td>같은 곡을 두 곳에 올리면 중복 등록 탐지에 걸립니다</td></tr>
+      <tr><td>2</td><td>파일 준비</td><td>스튜디오 WAV(44.1kHz·16비트), 정사각형 고해상도 표지(실존 인물·남의 로고 금지)</td></tr>
+      <tr><td>3</td><td>곡 정보</td><td>곡명(한/영), 아티스트명, 장르, 언어, 발매일, 작사·작곡·편곡자 실명, 가사</td></tr>
+      <tr><td>4</td><td>AI 공개 항목</td><td>작사·작곡·보컬·편곡 중 AI를 쓴 부분 — 스튜디오 credits.txt와 똑같이</td></tr>
+      <tr><td>5</td><td>ISRC·UPC</td><td>보통 유통사가 무료 발급 — 정산과 저작권 신고에 씁니다</td></tr>
+      <tr><td>6</td><td>심사 여유</td><td>발매 3~4주 전 등록. AI 곡은 추가 심사로 더 걸릴 수 있습니다</td></tr>
+      <tr><td>7</td><td>발매 후</td><td>15초 쇼츠 홍보, 플레이리스트 영상, 사람 파트는 <a href="/music/register/">등록 준비 창</a>에서 서류 준비</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="soft" id="seventy"><div class="wrap">
+  <p class="eyebrow">팩트 체크</p><h2>"AI로 만들고 등록하면 70년 저작권료" — 반만 맞습니다</h2>
+  <table class="t">
+    <thead><tr><th style="width:28%">주장</th><th style="width:14%">판정</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>저작권은 70년</td><td>⚠️ 반만 맞음</td><td>저작자가 살아 있는 동안 + 사망한 다음 해부터 70년(저작권법 제39조). 등록한 날부터 70년이 아닙니다</td></tr>
+      <tr><td>ChatGPT로 받은 가사도 등록</td><td>❌ 틀림</td><td>저작권위원회 안내서(2025-06): AI가 만든 가사를 사람이 작곡한 곡에 얹으면 작곡 부분만 등록</td></tr>
+      <tr><td>작곡가가 직접 작곡</td><td>✅ 맞음</td><td>사람이 만든 멜로디는 등록·저작권료 대상</td></tr>
+      <tr><td>무료 도구로 섬네일</td><td>⚠️ 약관 확인</td><td>섬네일은 저작권 등록과 무관. 도구별 상업 이용 조건 확인</td></tr>
+      <tr><td>캡컷으로 플레이리스트</td><td>⚠️ 주의</td><td>캡컷이 '상업적 사용 가능'이라 한 음원에도 유튜브 클레임 사례 — 배경음악은 내 곡으로</td></tr>
+      <tr><td>등록하면 저작권료</td><td>❌ 오해</td><td>저작권위원회 '등록'은 증거, 돈은 음저협 '신탁'(회원 가입 + 작품 신고)으로 받습니다</td></tr>
+    </tbody>
+  </table>
+  <div class="warn" style="margin-top:14px"><b>70년 권리를 넓히는 법:</b> 가사도 사람이, 멜로디도 사람이, 보컬도 사람이 할수록 넓어집니다. AI 곡이라도 사람이 부르면 실연자·음반제작자 저작인접권(고정한 다음 해부터 70년)을 등록할 수 있습니다. 회사 명의 업무상 저작물은 공표한 때부터 70년입니다. 70년은 기간일 뿐 금액이 아닙니다 — 재생이 없으면 0원입니다.</div>
+</div></section>
+<section class="soft" id="global"><div class="wrap">
   <p class="eyebrow">전세계 송출</p><h2>음원으로 돈을 버는 10가지 통로</h2>
   <table class="t">
     <thead><tr><th style="width:6%">#</th><th style="width:24%">방법</th><th>돈이 나오는 곳</th><th style="width:32%">실행 방법</th></tr></thead>
