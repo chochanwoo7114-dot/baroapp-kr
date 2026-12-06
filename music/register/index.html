@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 음악 저작권 등록 준비 창 — 음저협 신고서·AI 활용 확인서 초안 만들기 | 바로앱</title>
+<meta name="description" content="GIP 뮤직 스튜디오로 만든 곡의 작사·작곡·편곡 권리자, AI 활용 영역(일부/전체), 사용 도구, 사람 기여 내용을 정리해 한국음악저작권협회 신고서와 'AI 활용 확인서' 초안을 곡마다 만들어 줍니다. 파트별 등록 가능성 신호등 포함.">
+<link rel="canonical" href="https://baroapp.kr/music/register/"><meta name="theme-color" content="#0F2347">
+<meta property="og:title" content="AI 음악 저작권 등록 준비 창"><meta property="og:url" content="https://baroapp.kr/music/register/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/baro.css">
+<style>
+.st{max-width:1040px;margin:-20px auto 0;padding:0 16px;position:relative}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px rgba(15,35,71,.08);margin-bottom:18px}
+.panel h2{font-size:22px;margin:0 0 6px}
+.state{background:#fff8e6;border:1px solid #f0d58a;border-radius:14px;padding:14px 16px;font-size:15px}
+.song{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft);margin-top:12px}
+.song h3{margin:0 0 8px;color:var(--navy);font-size:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.part{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.part label{font-size:13px;font-weight:800;color:var(--navy);display:block;margin-top:4px}
+.part input,.part select{padding:7px 9px;font-size:14px}
+textarea{font-size:14px;min-height:70px}
+.sig{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sig span{font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px}
+.ok{background:#e5f4e4;color:#14532d}.warn{background:#f9eeda;color:#7c4a03}.no{background:#fbebeb;color:#7f1d1d}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px;font-size:14px}.chk label{display:flex;gap:6px;align-items:flex-start}.chk input{width:auto;margin-top:5px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn.sm{padding:9px 14px;font-size:14px;border-radius:10px}.btn.ghost{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+ol.steps li{margin-bottom:6px}
+@media(max-width:760px){.g3,.g2,.chk{grid-template-columns:1fr}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head>
+<body>
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/music/">AI 음악</a> › 저작권 등록 준비 창</div>
+<h1>AI 음악 저작권 등록 준비 창</h1>
+<p>스튜디오에서 만든 곡을 불러와 권리자·AI 활용 영역·사람 기여 내용을 정리하면, 곡마다 음저협 신고서와 'AI 활용 확인서' 초안이 만들어집니다. 실제 신고는 음저협 회원 계정으로 본인이 직접 합니다. 입력 내용은 이 기기 안에만 저장됩니다.</p></div></div>
+
+<div class="st">
+<section class="panel" aria-labelledby="h0">
+  <h2 id="h0">지금 제도 상태 (2026년 12월 7일 기준)</h2>
+  <div class="state">
+    <b>AI 활용곡 등록 기준은 '확정 대기' 상태입니다.</b> 음저협은 2026년 8월 3일 AI 활용곡 등록 기준을 시행했다가 22일 만에 철회했습니다. 11월 30일 회원 공청회에서 회장은 새 기준이 8월 안과 거의 비슷하게 나올 것이라고 밝혔습니다 — 사람이 실질적·주도적으로 만든 파트만 등록, 프롬프트만 넣은 결과물 제외, 곡마다 'AI 활용 확인서' 제출.<br>
+    그래서 이 창은 <b>지금 서류를 미리 갖춰 두고, 기준이 확정되는 날 바로 신고</b>할 수 있게 돕습니다. 허위 신고가 확인되면 저작권료 지급 보류·반환·신탁계약 해지까지 갈 수 있으니 사실대로만 적으세요. 이 창은 법률 자문이 아닙니다.
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h1">
+  <h2 id="h1">1. 곡 불러오기</h2>
+  <p style="margin:0;color:var(--mute)">스튜디오에서 작업한 곡을 자동으로 불러옵니다. 다른 기기라면 스튜디오에서 받은 playlist.json을 여세요.</p>
+  <div class="bar">
+    <button class="btn" id="fromStudio">스튜디오 작업 불러오기</button>
+    <label class="btn ghost sm" style="cursor:pointer">playlist.json 열기<input type="file" id="file" accept=".json" hidden></label>
+    <a class="btn ghost sm" href="/music/studio/">스튜디오로 가기</a>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <div class="field"><label for="owner">신고인(회원) 이름</label><input id="owner" placeholder="음저협 회원 실명"></div>
+    <div class="field"><label for="tools">사용한 AI 도구</label><input id="tools" value="Claude(Anthropic) — 기획·가사 초안 / GIP 뮤직 스튜디오 — 반주 합성·가이드 멜로디"></div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="h2"><h2 id="h2">2. 곡마다 정리하기</h2><div id="list"><p style="color:var(--mute)">불러온 곡이 없습니다.</p></div>
+  <div class="bar"><button class="btn navy" id="zip">신고 준비서 전체 ZIP 받기</button><a class="btn ghost sm" href="https://www.komca.or.kr" target="_blank" rel="noopener">음저협 홈페이지 열기</a></div>
+</section>
+
+<section class="panel" aria-labelledby="h3">
+  <h2 id="h3">3. 실제 신고 순서</h2>
+  <ol class="steps">
+    <li><b>회원(신탁계약)이 아니라면 먼저 입회.</b> 음저협 회원만 작품을 신고하고 저작권료를 받을 수 있습니다. 입회 조건·서류·비용은 음저협 홈페이지 안내를 확인하세요(발표한 곡과 작가 표기가 증빙으로 쓰입니다).</li>
+    <li><b>곡 발표(유통).</b> 유통사에 등록할 때도 AI 공개 항목을 같은 내용으로 적습니다 — 신고 내용과 어긋나지 않게.</li>
+    <li><b>작품 신고.</b> 음저협 회원 계정에서 저작물 신고서를 내고, 저작물 정보란에서 'AI 활용'을 선택한 뒤 곡마다 'AI 활용 확인서'를 첨부합니다(8월 기준 방식 — 확정 기준에서 바뀌면 그에 맞춥니다).</li>
+    <li><b>증빙 보관.</b> 가사 초안·수정본, 작업 기록(playlist.json, credits.txt), 녹음·프로젝트 파일을 곡별 폴더로 보관합니다. 협회가 창작 과정 증빙을 요청할 수 있습니다.</li>
+    <li><b>정산 확인.</b> 음저협 앱·홈페이지에서 곡별 사용료를 확인합니다.</li>
+  </ol>
+</section>
+</div>
+<section class="soft"><div class="wrap" id="gipnext"></div></section>
+<div data-baro-ad></div>
+</main>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script src="/music/studio/engine.js"></script>
+<script>
+(function(){
+'use strict';
+var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+var M=window.GIPMUSIC,$=function(i){return document.getElementById(i)},esc=BARO.esc;
+var PARTS=[['lyric','작사'],['comp','작곡'],['arr','편곡']],LBL={acoustic:'어쿠스틱',folk:'포크',hardrock:'하드록',edm:'EDM'};
+var R={owner:'',tools:$('tools').value,songs:[]};
+function save(){R.owner=$('owner').value;R.tools=$('tools').value;try{localStorage.setItem('gipmusic:reg',JSON.stringify(R))}catch(e){}}
+function fromSongs(songs){
+  R.songs=songs.map(function(s,i){
+    var edited=s.lyrics_edited_by_human||(s._orig!==undefined&&s.lyrics!==s._orig)||!!(s.human&&/작사|가사/.test(s.human));
+    var log=(s.human_log||s.log||[]).join(' / ');
+    return{title:s.title||('무제 '+(i+1)),genre:s.genre||'',lyrics:s.lyrics||'',
+      who:{lyric:'',comp:'',arr:''},share:{lyric:'100',comp:'100',arr:'100'},
+      ai:{lyric:edited?'part':'all',comp:'all',arr:'all'},
+      how:'클로드가 주제·장르에 맞춰 곡 구성·코드 진행·가사 초안을 제안, GIP 뮤직 스튜디오가 코드 진행에 따라 반주와 가이드 멜로디를 자동 합성.',
+      human:[s.human,log].filter(Boolean).join(' / '),
+      ev:{draft:false,edit:false,json:true,rec:false,release:false},vow:false};
+  });render();save();
+}
+$('fromStudio').onclick=function(){try{var p=JSON.parse(localStorage.getItem('gipmusic:pl')||'null');if(!p||!p.songs||!p.songs.length)return BARO.toast('이 기기에 스튜디오 작업이 없어요. playlist.json을 여세요');fromSongs(p.songs);BARO.toast(p.songs.length+'곡을 불러왔어요')}catch(e){BARO.toast('불러오지 못했어요')}};
+$('file').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){try{fromSongs(M.extractJSON(t).songs)}catch(er){BARO.toast(er.message)}})};
+
+function signal(s){
+  var out=[],all=0;
+  PARTS.forEach(function(p){var v=s.ai[p[0]];if(v==='all')all++;
+    out.push(v==='all'?'<span class="no">'+p[1]+': AI 전체 → 이 파트는 징수·분배 제외 가능</span>':v==='part'?'<span class="warn">'+p[1]+': AI 일부 → 사람 기여 입증 시 신청 가능</span>':'<span class="ok">'+p[1]+': 사람 창작 → 신청 가능</span>')});
+  if(all===3)out.unshift('<span class="no">🔴 세 파트 모두 AI 전체 → 등록 자체가 제한될 수 있음</span>');
+  else if(all===0)out.unshift('<span class="ok">🟢 모든 파트에 사람 기여</span>');
+  else out.unshift('<span class="warn">🟡 사람이 만든 파트만 등록 대상</span>');
+  return out.join('');
+}
+function render(){
+  if(!R.songs.length){$('list').innerHTML='<p style="color:var(--mute)">불러온 곡이 없습니다.</p>';return}
+  $('list').innerHTML=R.songs.map(function(s,i){
+    return '<article class="song" data-i="'+i+'"><h3>'+String(i+1).padStart(2,'0')+'. '+esc(s.title)+' <small style="color:var(--mute);font-size:13px">'+(LBL[s.genre]||'')+'</small></h3>'+
+    '<div class="g3">'+PARTS.map(function(p){return '<div class="part"><b style="color:var(--navy)">'+p[1]+'</b><label>권리자(실명)</label><input data-k="who.'+p[0]+'" value="'+esc(s.who[p[0]])+'" placeholder="예) 홍길동"><label>지분(%)</label><input data-k="share.'+p[0]+'" value="'+esc(s.share[p[0]])+'" inputmode="numeric"><label>AI 활용</label><select data-k="ai.'+p[0]+'"><option value="none"'+(s.ai[p[0]]==='none'?' selected':'')+'>사용 안 함</option><option value="part"'+(s.ai[p[0]]==='part'?' selected':'')+'>일부</option><option value="all"'+(s.ai[p[0]]==='all'?' selected':'')+'>전체</option></select></div>'}).join('')+'</div>'+
+    '<div class="g2" style="margin-top:10px"><div class="field"><label>AI 활용 방식</label><textarea data-k="how">'+esc(s.how)+'</textarea></div><div class="field"><label>사람이 기여한 내용(구체적으로)</label><textarea data-k="human" placeholder="예) 후렴 4줄과 2절 가사를 직접 작사, 멜로디 3마디 직접 수정">'+esc(s.human)+'</textarea></div></div>'+
+    '<div class="chk"><label><input type="checkbox" data-k="ev.draft"'+(s.ev.draft?' checked':'')+'>사람이 쓴 가사 초안 원본 보관</label><label><input type="checkbox" data-k="ev.edit"'+(s.ev.edit?' checked':'')+'>수정 전·후 가사 보관</label><label><input type="checkbox" data-k="ev.json"'+(s.ev.json?' checked':'')+'>작업 기록(playlist.json·credits.txt) 보관</label><label><input type="checkbox" data-k="ev.rec"'+(s.ev.rec?' checked':'')+'>녹음·프로젝트 파일 보관</label><label><input type="checkbox" data-k="ev.release"'+(s.ev.release?' checked':'')+'>발매 정보(유통사·발매일·ISRC) 확인</label><label><input type="checkbox" data-k="vow"'+(s.vow?' checked':'')+'><b>위 내용이 사실임을 확인합니다</b></label></div>'+
+    '<div class="sig">'+signal(s)+'</div><div class="bar"><button class="btn sm" data-act="one">이 곡 신고 준비서 받기</button></div></article>'}).join('');
+}
+$('list').addEventListener('change',function(e){var el=e.target,k=el.dataset.k;if(!k)return;var s=R.songs[+el.closest('.song').dataset.i],path=k.split('.');var v=el.type==='checkbox'?el.checked:el.value;if(path.length===2)s[path[0]][path[1]]=v;else s[k]=v;save();if(path[0]==='ai'){render()}});
+$('owner').onchange=save;$('tools').onchange=save;
+
+function doc(s,i){
+  var A={none:'사용 안 함',part:'일부',all:'전체'},L=[];
+  L.push('[음저협 신고 준비서 · AI 활용 확인서 초안]  작성 '+today());
+  L.push('※ 음저협 확정 양식에 옮겨 적는 초안입니다. 확정 기준이 바뀌면 그에 맞춰 고치세요.\n');
+  L.push('■ 저작물 정보');L.push('곡명: '+s.title);L.push('장르: '+(LBL[s.genre]||s.genre));L.push('신고인: '+(R.owner||'(입력 필요)'));L.push('저작물 구분: AI 활용\n');
+  L.push('■ 권리자·지분');PARTS.forEach(function(p){L.push(p[1]+': '+(s.who[p[0]]||'(입력 필요)')+' / 지분 '+(s.share[p[0]]||'?')+'%')});
+  L.push('\n■ AI 활용 확인서');L.push('1. AI를 활용한 영역: '+PARTS.map(function(p){return p[1]+' '+A[s.ai[p[0]]]}).join(', '));
+  L.push('2. 사용한 AI 도구: '+R.tools);L.push('3. AI 활용 방식: '+s.how);L.push('4. 사람이 기여한 내용: '+(s.human||'(입력 필요 — 비어 있으면 등록이 어렵습니다)'));
+  L.push('5. 확인·보증: '+(s.vow?'신고인은 위 내용이 사실임을 확인·보증함':'(미확인 — 체크 후 다시 받으세요)'));
+  L.push('\n■ 파트별 예상(참고용)');PARTS.forEach(function(p){var v=s.ai[p[0]];L.push('- '+p[1]+': '+(v==='all'?'AI 전체 → 징수·분배 제외 가능':v==='part'?'AI 일부 → 사람 기여 입증 시 신청 가능':'사람 창작 → 신청 가능'))});
+  L.push('\n■ 증빙 보관 체크');[['draft','가사 초안 원본'],['edit','수정 전·후 가사'],['json','작업 기록'],['rec','녹음·프로젝트 파일'],['release','발매 정보']].forEach(function(e){L.push((s.ev[e[0]]?'[V] ':'[ ] ')+e[1])});
+  L.push('\n■ 가사\n'+s.lyrics);
+  L.push('\n작성 도구: GIP 뮤직 스튜디오 저작권 등록 준비 창 (https://baroapp.kr/music/register/) — 법률 자문 아님');
+  return L.join('\n')+'\n';
+}
+function fname(s,i){return String(i+1).padStart(2,'0')+'_'+M.safeName(s.title)+'_신고준비서.txt'}
+function dl(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+$('list').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var i=+b.closest('.song').dataset.i,s=R.songs[i];if(!s.vow)BARO.toast('사실 확인 체크가 빠져 있어요 — 초안에 미확인으로 표시됩니다');dl(new Blob([doc(s,i)],{type:'text/plain;charset=utf-8'}),fname(s,i))});
+$('zip').onclick=function(){if(!R.songs.length)return BARO.toast('먼저 곡을 불러오세요');var files=R.songs.map(function(s,i){return{name:fname(s,i),data:doc(s,i)}});files.push({name:'00_읽어보기.txt',data:'곡마다 신고 준비서(AI 활용 확인서 초안 포함)가 들어 있습니다.\n음저협 회원 계정에서 저작물 신고서를 낼 때 옮겨 적으세요.\nAI 활용곡 기준은 2026-12-07 현재 확정 대기 중입니다.\n'});dl(M.zip(files),'음저협_신고준비서_'+today()+'.zip');BARO.track('use','music-register')};
+
+try{var r=JSON.parse(localStorage.getItem('gipmusic:reg')||'null');if(r&&r.songs&&r.songs.length){R=r;$('owner').value=r.owner||'';$('tools').value=r.tools||$('tools').value;render()}}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){BARO.renderLinks(['creator','solo','newsengine','bizauto','intelcore','hub'],'music-register',$('gipnext'))});
+})();
+</script>
+</body>
+</html>

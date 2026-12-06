@@ -23,3 +23,5 @@
 7. 단순한 구조 유지: 서버·DB 없이 폴더 하나로 돌아가야 한다(그래야 /license/ 로 분양 가능).
 5. 검색 유입 페이지·사이트맵: python3 _build/build_seo.py . (앱을 추가한 뒤에도 꼭 실행해 sitemap.xml 갱신)
 6. 마지막에 애드센스 코드 넣기: python3 _build/add_adsense.py . (ads.txt·privacy/ 지우지 말 것)
+
+7. `python3 _build/build_music_ideas.py .` — AI 음악 주제·장르 100 페이지(/music/ideas/), 원본은 music_ideas_src.py (build_seo 전에 실행)
