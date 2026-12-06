@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20분 만에 '쓰임새 있는 곡' 만드는 공식 — 훅·후렴 먼저, 클로드+무료 스튜디오 | 바로앱</title>
+<meta name="description" content="팔리는 곡은 용도가 분명하고 훅이 앞에 있습니다. 20분 타이머를 켜고 장면 고르기 → 후렴 먼저 → 코드 4개 → 1절 → 스튜디오 연주 → 15초 점검까지 5단계로 곡 하나를 끝내는 GIP 공식.">
+<link rel="canonical" href="https://baroapp.kr/music/hit-song/"><meta name="theme-color" content="#0F2347">
+<meta property="og:title" content="20분 작곡 공식 — 쓰임새 있는 곡"><meta property="og:url" content="https://baroapp.kr/music/hit-song/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/baro.css">
+<style>
+.hero{background:linear-gradient(135deg,#0F2347 0%,#1d3c78 60%,#2b1d5c 100%);color:#fff;padding:54px 0 46px}
+.hero h1{font-size:40px;line-height:1.25;margin:6px 0 12px;letter-spacing:-1px}.hero p{color:#dfe6f3;font-size:18px;max-width:720px}
+.hero .eyebrow{color:var(--gold);font-weight:900;letter-spacing:.08em;font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.flow div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px}.flow b{display:block;color:var(--gold);font-size:13px}.flow span{font-weight:800}
+table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;table-layout:fixed;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}table.t th{background:var(--navy);color:#fff}
+.pr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pr .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pr .c b{color:var(--navy)}.pr .c code{display:block;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;font-size:13px;line-height:1.55;color:var(--ink);font-family:inherit}
+.pr .c button{align-self:flex-start}
+.grp{grid-column:1/-1;font-weight:900;color:var(--navy);margin-top:10px}
+pre.code{background:#0b1530;color:#e6ecff;border-radius:14px;padding:16px;overflow:auto;font-size:13px;line-height:1.6}
+.warn{background:#fff8e6;border:1px solid #f0d58a;border-radius:14px;padding:14px 16px}
+.cta{background:var(--navy);color:#fff;border-radius:20px;padding:28px;text-align:center}.cta p{color:#dfe6f3}
+.src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
+@media(max-width:760px){.hero h1{font-size:30px}.flow,.pr{grid-template-columns:1fr}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head>
+<body>
+<div data-baro-header></div>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div class="crumb" style="color:#cfd6e4"><a href="/" style="color:var(--gold)">바로앱</a> › <a href="/music/" style="color:var(--gold)">AI 음악</a> › 20분 작곡 공식</div>
+  <p class="eyebrow">GIP SONG SPRINT</p>
+  <h1>20분 만에 '쓰임새 있는 곡'<br>하나 끝내는 공식</h1>
+  <p>"차트 1위 작곡가의 20분 작곡법"으로 알려진 영상의 원본은 확인하지 못했습니다. 그래서 특정 작곡가의 말 대신, 널리 쓰이는 작곡 원칙(훅을 먼저, 반복, 단순한 코드)을 GIP 무료 도구와 묶어 20분 순서로 정리했습니다. 20분은 '완성본'이 아니라 '들려줄 수 있는 첫 버전'을 만드는 시간입니다.</p>
+</div></div>
+
+<section><div class="wrap">
+  <p class="eyebrow">타이머</p><h2>지금 시작: 20분 스프린트</h2>
+  <div class="cta" style="text-align:left">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><b id="clock" style="font-size:48px;color:#FFD84D;font-variant-numeric:tabular-nums">20:00</b><div><b id="stepname" style="font-size:20px;color:#fff">시작 버튼을 누르세요</b><p id="stephint" style="margin:4px 0 0">단계마다 할 일이 여기에 나옵니다.</p></div></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="go">▶ 20분 시작</button><button class="btn ghost" style="background:transparent;color:#fff;border:1.5px solid #fff" id="rs">다시</button><a class="btn ghost" style="background:transparent;color:#fff;border:1.5px solid #fff" href="/music/studio/" target="_blank" rel="noopener">스튜디오 새 탭으로 열기</a></div>
+  </div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <p class="eyebrow">5단계</p><h2>20분 순서</h2>
+  <table class="t">
+    <thead><tr><th style="width:12%">시간</th><th style="width:20%">단계</th><th>할 일</th><th style="width:26%">도구</th></tr></thead>
+    <tbody>
+      <tr><td>0~3분</td><td>쓰임새 정하기</td><td>누가 언제 들을지 한 문장으로("퇴근 지하철에서 30대가"). 그 장면의 감정 하나와 <b>훅 한 줄</b>(=제목)을 정합니다</td><td><a href="/music/ideas/">주제·장르 100</a></td></tr>
+      <tr><td>3~8분</td><td>후렴 먼저</td><td>후렴 4줄을 <b>직접</b> 씁니다. 훅은 후렴 첫 줄과 끝 줄에 두 번. 어려운 단어 대신 말하듯</td><td>내 메모 + 클로드 후보(프롬프트 아래)</td></tr>
+      <tr><td>8~12분</td><td>코드 4개·빠르기</td><td>코드 4개를 반복(예: I–V–vi–IV). 빠르기는 쓰임새로: 공부 70~90, 산책 90~110, 운동 120 이상</td><td><a href="/music/studio/">뮤직 스튜디오</a></td></tr>
+      <tr><td>12~16분</td><td>1절·브리지</td><td>1절 4줄은 눈에 보이는 장면(지하철 창, 식은 커피). 브리지 2줄은 시선을 바꿔 후렴을 더 크게</td><td>스튜디오 가사 칸</td></tr>
+      <tr><td>16~20분</td><td>연주·15초 점검</td><td>스튜디오로 연주 → <b>첫 15초 안에 훅이 들리는지</b>, 후렴이 한 번에 따라 불러지는지 확인. 안 되면 인트로를 줄이고 후렴을 앞으로</td><td>스튜디오 → <a href="/music/video/">편집기</a>로 15초 쇼츠</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">왜 이렇게</p><h2>'팔리는 곡'의 공통 조건 7가지</h2>
+  <div class="pr">
+    <div class="c"><b>1. 쓰임새가 분명하다</b>'언제 듣는지'가 곧 검색어이고 플레이리스트 자리입니다.</div>
+    <div class="c"><b>2. 훅이 앞에 있다</b>쇼츠·릴스는 앞부분이 승부입니다. 긴 인트로는 줄입니다.</div>
+    <div class="c"><b>3. 후렴을 반복한다</b>같은 말을 두세 번 — 따라 부를 수 있어야 공유됩니다.</div>
+    <div class="c"><b>4. 코드는 단순하게</b>4개 반복이면 충분합니다. 멜로디와 가사가 주인공입니다.</div>
+    <div class="c"><b>5. 가사는 장면으로</b>"힘들다"보다 "식은 커피"가 공감을 부릅니다(멜론 1위 AI 곡도 현실 공감이 강점).</div>
+    <div class="c"><b>6. 사람이 쓴 후렴</b>저작권료를 지키는 부분이자, 다른 곡과 구별되는 부분입니다.</div>
+    <div class="c"><b>7. 한 번 더 다듬는다</b>20분은 첫 버전. 다음 날 귀로 다시 듣고 한 줄만 고쳐도 좋아집니다.</div>
+    <div class="c"><b>정직한 한마디</b>20분 안에 '팔리는 곡'을 보장하는 방법은 없습니다. 이 공식은 곡을 끝까지 많이 만들어 보게 하는 연습법입니다.</div>
+  </div>
+  <h3 style="color:var(--navy)">클로드 — 후렴 후보 받기(고르고 고치는 건 사람)</h3>
+  <div class="pr"><div class="c"><b>프롬프트</b><code>[퇴근 지하철의 30대]가 듣는 노래야. 훅(제목)은 "[오늘도 잘 버텼다]".
+후렴 4줄 후보를 5개 써 줘. 조건: 훅이 첫 줄과 끝 줄에, 줄마다 8~12글자, 말하듯 쉬운 단어, 장면 단어 1개 이상.
+나는 그중 하나를 골라 내 말로 고칠 거야.</code><button class="btn ghost sm" data-cpy>복사</button></div>
+  <div class="c"><b>15초 점검 프롬프트</b><code>아래 가사로 만든 곡의 첫 15초 구성을 점검해 줘.
+1) 15초 안에 훅이 나오는지 2) 인트로를 몇 마디로 줄이면 좋을지 3) 쇼츠용으로 어디부터 자르면 좋을지.
+(가사·곡 구성 붙여 넣기)</code><button class="btn ghost sm" data-cpy>복사</button></div></div>
+</div></section>
+<script>
+(function(){var S=[[0,'쓰임새 정하기','누가 언제 들을지 한 문장 + 훅 한 줄(=제목)'],[180,'후렴 먼저','후렴 4줄을 직접. 훅을 첫 줄과 끝 줄에'],[480,'코드 4개·빠르기','스튜디오에서 코드 4개 반복, 쓰임새에 맞는 빠르기'],[720,'1절·브리지','1절은 장면 4줄, 브리지 2줄로 시선 바꾸기'],[960,'연주·15초 점검','스튜디오 연주 → 첫 15초에 훅이 들리는지'],[1200,'완성!','첫 버전 끝. 내일 다시 듣고 한 줄만 고쳐 보세요']];
+var t0=0,iv=null;function f(s){s=Math.max(0,1200-s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){var s=Math.floor((Date.now()-t0)/1000),cur=S[0];S.forEach(function(x){if(s>=x[0])cur=x});document.getElementById('clock').textContent=f(s);document.getElementById('stepname').textContent=cur[1];document.getElementById('stephint').textContent=cur[2];if(s>=1200){clearInterval(iv);iv=null;BARO.track('use','hit-song-sprint')}}
+document.getElementById('go').onclick=function(){if(iv)return;t0=Date.now();tick();iv=setInterval(tick,500)};
+document.getElementById('rs').onclick=function(){clearInterval(iv);iv=null;document.getElementById('clock').textContent='20:00';document.getElementById('stepname').textContent='시작 버튼을 누르세요';document.getElementById('stephint').textContent='단계마다 할 일이 여기에 나옵니다.'};})();
+</script>
+<section><div class="wrap" id="gipnext"></div></section>
+<div data-baro-ad></div>
+</main>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>document.querySelectorAll("[data-cpy]").forEach(function(b){b.onclick=function(){var t=b.previousElementSibling.textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){BARO.toast("복사했어요")})}});
+document.addEventListener("DOMContentLoaded",function(){BARO.renderLinks(['creator','content','solo','vibe'],"music-hit",document.getElementById("gipnext"),"곡을 만들었다면, 다음은 채널과 사업")});</script>
+</body>
+</html>
