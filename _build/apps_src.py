@@ -305,3 +305,32 @@ function gen(){var L=[];box.querySelectorAll('.row2').forEach(function(r){var v=
 var o={n:$('nm').value.trim().slice(0,40),e:$('em').value.trim().slice(0,4),b:$('bio').value.trim().slice(0,80),c:col,l:L};var url=location.origin+'/l/#'+enc(o);$('url').value=url;$('open').href=url;window._r=url;}
 ['nm','em','bio'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
 $('cp').onclick=function(){BARO.copy($('url').value);};""", note="링크 정보는 주소 안에만 담기고 바로앱 서버에는 저장되지 않습니다. 그래서 가입이 필요 없고, 주소를 가진 사람만 볼 수 있습니다. 성인·도박·불법 사이트 링크는 넣지 마세요.")
+
+APPS["moneytype"] = dict(title="돈 성향 테스트", desc="질문 9개에 답하면 나의 돈 쓰는 습관을 동물 캐릭터 8가지 중 하나로 알려 줍니다. 강점·주의점·바로 쓸 무료 도구까지 1분이면 끝.", body="""
+<div id="qz"></div><div class="result" id="out" aria-live="polite"></div>""", js="""
+var Q=[['월급(용돈)이 들어오면 제일 먼저 하는 일은?','저축 통장으로 먼저 옮긴다','사고 싶던 걸 장바구니에서 꺼낸다',0],
+['친구가 \"이번 달 여행 가자\" 하면?','남은 예산부터 확인한다','일단 간다, 돈은 어떻게든 된다',0],
+['통장에 100만 원이 생겼다면?','비상금으로 묶어 둔다','나를 위한 선물에 쓴다',0],
+['잘 모르는 회사 주식이 한 달 새 2배 올랐다는 소식에','왜 올랐는지 모르면 안 산다','늦기 전에 조금이라도 사 본다',1],
+['돈을 불리는 방법을 고른다면?','원금이 지켜지는 예금·적금','오르내려도 더 크게 크는 주식·펀드',1],
+['손해를 볼 수 있는 기회 앞에서 나는','잃지 않는 게 먼저다','해 봐야 안다, 경험도 수익이다',1],
+['한 달 지출을 나는','어디에 얼마 썼는지 대략 안다','카드 명세서를 봐야 안다',2],
+['큰 물건을 살 때 나는','최소 며칠 비교하고 산다','마음에 들면 바로 산다',2],
+['1년 뒤 모을 돈 목표가','숫자로 정해져 있다','딱히 없다',2]];
+var T={'SSP':['🐿️','저축왕 다람쥐','차곡차곡 모으고 계획대로 쓰는 안전 제일형','비상금과 목표가 분명해 흔들림이 적어요.','너무 아끼다 물가 상승에 돈 가치가 줄 수 있어요. 일부는 길게 불리는 연습을 해 보세요.',['compound','savings','dividend']],
+'SSF':['🐢','느긋한 거북이','안전하게 모으지만 계획은 느슨한 편','큰 손실 없이 꾸준히 모아요.','목표가 없으면 모은 돈이 흐지부지 쓰이기 쉬워요. 금액·날짜가 있는 목표 하나를 정해 보세요.',['savings','compound','allowance']],
+'SRP':['🦉','전략가 부엉이','모으면서 공부해서 도전하는 투자 설계형','계획과 도전을 함께 갖춘 균형형이에요.','자신감이 커질수록 한 종목에 몰리기 쉬워요. 나눠 담기 원칙을 지키세요.',['avgprice','dividend','compound']],
+'SRF':['🦊','기회 사냥 여우','아끼지만 기회가 보이면 과감한 직감형','기회를 빨리 알아보는 감각이 있어요.','근거 없는 소문 투자는 손실로 이어지기 쉬워요. 사기 전에 이유를 한 줄로 적어 보세요.',['avgprice','loan','compound']],
+'CSP':['🐧','계획 소비 펭귄','쓸 땐 쓰지만 예산 안에서 쓰는 알뜰 소비형','즐기면서도 선을 지켜요.','저축이 남는 돈으로 밀리기 쉬워요. 월급날 자동이체로 먼저 떼어 두세요.',['savings','allowance','vat']],
+'CSF':['🐶','행복 소비 강아지','오늘의 행복이 먼저인 즉흥 소비형','사람과 경험에 돈을 잘 써요.','카드값이 다음 달의 나를 괴롭힐 수 있어요. 일주일 쓸 돈만 따로 떼어 쓰는 연습부터.',['allowance','loan','savings']],
+'CRP':['🦁','통 큰 사자','크게 벌고 크게 쓰는 계획형 승부사','목표가 크고 실행력이 강해요.','빚을 지렛대로 쓰기 시작하면 위험이 커져요. 이자 부담을 먼저 계산하세요.',['loan','dividend','margin']],
+'CRF':['🐯','질주 호랑이','쓰는 것도 도전도 빠른 모험가형','결단이 빠르고 겁이 없어요.','속도가 빠를수록 손실도 빨라요. 투자금 상한선과 비상금부터 정해 두세요.',['loan','avgprice','compound']]};
+var N={compound:'복리 계산기',savings:'적금 vs 예금 비교',dividend:'배당 수익 계산기',allowance:'용돈 목표 저금통',avgprice:'물타기 평단 계산기',loan:'대출 이자 계산기',vat:'부가세 계산기',margin:'1인 사업 마진 계산기'};
+var A=[null,null,null,null,null,null,null,null,null];
+$('qz').innerHTML='<p style="margin:0 0 12px;font-weight:800">질문 9개 · 1분 · 정답은 없어요</p>'+Q.map(function(q,i){return '<div class="field"><label>'+(i+1)+'. '+q[0]+'</label><div class="chips" data-i="'+i+'"><button type="button" class="chip" data-j="0" aria-pressed="false">'+q[1]+'</button><button type="button" class="chip" data-j="1" aria-pressed="false">'+q[2]+'</button></div></div>'}).join('');
+$('qz').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,i=+g.dataset.i;A[i]=+b.dataset.j;[].forEach.call(g.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});show();};
+function show(){var left=A.filter(function(x){return x===null}).length;if(left){$('out').textContent='남은 질문 '+left+'개';return;}
+var s=[0,0,0];A.forEach(function(v,i){s[Q[i][3]]+=v});var k=(s[0]>=2?'C':'S')+(s[1]>=2?'R':'S')+(s[2]>=2?'F':'P'),t=T[k];
+$('out').innerHTML='<div style="font-size:64px;line-height:1">'+t[0]+'</div><div class="big">'+t[1]+'</div><p style="margin:4px 0 12px;font-weight:700">'+t[2]+'</p><p><b>강점</b> '+t[3]+'</p><p><b>주의</b> '+t[4]+'</p><p><b>지금 써 보면 좋은 무료 도구</b><br>'+t[5].map(function(id){return '<a href="/apps/'+id+'/">'+N[id]+' →</a>'}).join('<br>')+'</p><p style="font-size:13px;color:#64748b">8가지 유형 중 하나예요. 친구 유형과 비교해 보세요!</p>';
+window._r='나의 돈 성향은 '+t[0]+' '+t[1]+' — '+t[2];BARO.track('result','moneytype:'+k);}
+show();""", note="재미와 돈 습관 점검을 위한 성향 테스트이며 심리 진단이나 투자 자문이 아닙니다.")

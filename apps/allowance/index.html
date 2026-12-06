@@ -42,7 +42,7 @@ o.innerHTML='<div>'+BARO.esc($('what').value)+'까지 남은 돈 '+BARO.won(left
 window._r=BARO.esc($('what').value)+' 목표: '+wk+'주 뒤 달성';}
 ['what','g','s','w'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 용돈 목표 저금통 https://baroapp.kr/apps/allowance/');};
-$('shareBtn').onclick=function(){BARO.share('용돈 목표 저금통 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('용돈 목표 저금통 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

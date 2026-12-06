@@ -38,7 +38,7 @@ o.innerHTML='<div>예상 퇴직금(세전)</div><div class="big">'+BARO.won(sev)
 window._r='예상 퇴직금 '+BARO.won(sev)+' (재직 '+days+'일)';}
 ['S','E','W','B','L'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 퇴직금 계산기 https://baroapp.kr/apps/severance/');};
-$('shareBtn').onclick=function(){BARO.share('퇴직금 계산기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('퇴직금 계산기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

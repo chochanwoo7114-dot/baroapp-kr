@@ -34,7 +34,7 @@ function res(){var sel=[].slice.call(document.querySelectorAll('#c [aria-pressed
 if(!set.length){$('out').textContent='해당하는 항목을 눌러 보세요.';window._r='';return;}
 $('out').innerHTML='<div><b>확인해 볼 제도 '+set.length+'가지</b></div><ul>'+set.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div>신청 창구: 복지로(bokjiro.go.kr) · 정부24 · 가까운 행정복지센터(주민센터) · 근로·자녀장려금은 홈택스</div>';window._r=set.map(function(x){return '· '+x}).join('\n');}
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 우리 집 지원금 찾기 https://baroapp.kr/apps/benefit/');};
-$('shareBtn').onclick=function(){BARO.share('우리 집 지원금 찾기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('우리 집 지원금 찾기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

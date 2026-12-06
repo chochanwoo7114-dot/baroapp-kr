@@ -40,7 +40,7 @@ if(!rows.length){$('out').innerHTML='할 일로 보이는 문장을 찾지 못�
 $('out').innerHTML='<div><b>할 일 '+rows.length+'건</b></div><table><tr><th>할 일</th><th>담당</th><th>기한</th></tr>'+rows.map(function(r){return '<tr><td>'+BARO.esc(r[0])+'</td><td>'+BARO.esc(r[1])+'</td><td>'+BARO.esc(r[2])+'</td></tr>'}).join('')+'</table>';window._r=txt;}
 $('go').onclick=go;go();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 회의 할 일 뽑기 https://baroapp.kr/apps/minutes/');};
-$('shareBtn').onclick=function(){BARO.share('회의 할 일 뽑기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('회의 할 일 뽑기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

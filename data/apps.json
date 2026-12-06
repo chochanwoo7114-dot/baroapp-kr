@@ -358,6 +358,24 @@
    "path": "/apps/link/",
    "added": "2026-12-06",
    "batch": 2
+  },
+  {
+   "id": "moneytype",
+   "name": "돈 성향 테스트",
+   "tagline": "질문 9개, 1분 — 나는 다람쥐? 호랑이? 돈 습관 동물 캐릭터",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "kidsmoney",
+    "fingame",
+    "hub"
+   ],
+   "hook": "결과가 캐릭터라 친구와 비교하며 공유하는 성향 테스트",
+   "proof": "사주·성향 테스트는 소액 유료 결제와 입소문이 검증된 분야(사주아이 누적 이용자 186만 명)",
+   "path": "/apps/moneytype/",
+   "added": "2026-12-06",
+   "batch": 2
   }
  ]
 }

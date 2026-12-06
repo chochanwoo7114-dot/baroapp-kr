@@ -69,12 +69,19 @@
     }).catch(function () { el.innerHTML = ''; });
   };
 
-  /* 공유: 휴대폰은 공유 창, PC는 주소 복사 */
-  BARO.share = function (title) {
-    var url = location.href.split('#')[0];
-    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
-    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { BARO.toast('주소를 복사했어요. 카톡에 붙여 넣으세요'); }); }
-    else { prompt('이 주소를 복사하세요', url); }
+  /* 공유: 결과 한 줄 + 주소(친구가 결과를 보고 들어오게). 휴대폰은 공유 창, PC는 복사 */
+  BARO.share = function (title, result) {
+    var m = location.pathname.match(/\/apps\/([^\/]+)\//), appId = m ? m[1] : 'home';
+    var base = location.href.split('#')[0].split('?')[0];
+    var url = base + '?utm_source=share&utm_medium=friend&utm_campaign=' + encodeURIComponent(appId);
+    var line = '';
+    if (result) { line = String(result).split('\n').filter(function (x) { return x.trim(); })[0] || ''; if (line.length > 70) line = line.slice(0, 68) + '…'; }
+    var text = line ? ('📌 ' + line + '\n나도 해 보기 👉 ') : (title + ' 👉 ');
+    BARO.track('share', appId);
+    if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
+    var all = text + url;
+    if (navigator.clipboard) { navigator.clipboard.writeText(all).then(function () { BARO.toast(line ? '결과와 주소를 복사했어요. 카톡에 붙여 넣으세요' : '주소를 복사했어요. 카톡에 붙여 넣으세요'); }); }
+    else { prompt('이 내용을 복사하세요', all); }
   };
 
   /* 결과 복사 */
@@ -96,7 +103,7 @@
     var h = document.querySelector('[data-baro-header]'); if (!h) return;
     h.outerHTML = '<a class="skip" href="#main">본문 바로가기</a><header class="bh"><div class="wrap">' +
       '<a class="brand" href="' + ROOT + '"><img src="' + ROOT + 'assets/icon-192.png" alt="" width="42" height="42"><span><span class="en">BARO APP</span><span class="ko">바로앱</span></span></a>' +
-      '<nav aria-label="주 메뉴"><a href="' + ROOT + '#today">오늘의 신상</a><a href="' + ROOT + '#floors">층별 안내</a><a href="' + ROOT + 'connect/">GIP 24 연결</a><a href="' + ROOT + 'brand/">브랜드</a></nav>' +
+      '<nav aria-label="주 메뉴"><a href="' + ROOT + '#today">오늘의 신상</a><a href="' + ROOT + '#floors">층별 안내</a><a href="' + ROOT + 'connect/">GIP 24 연결</a><a href="' + ROOT + 'license/">앱 분양</a><a href="' + ROOT + 'brand/">브랜드</a></nav>' +
       '<a class="call" href="tel:027833114">전화 문의 02-783-3114</a></div></header>';
   }
   function footer() {
@@ -105,7 +112,7 @@
       '<b>BARO APP 바로앱</b> · baroapp.kr — 설치 없이 바로 쓰는 검증된 앱 백화점<br>' +
       '운영 국회일보사 · GIP Global Invest Partner · 대표 조찬우 · 사업자등록번호 868-15-02223<br>' +
       '서울특별시 강남구 강남대로92길 31, 6층 107호 · 고객센터 <a href="tel:027833114">02-783-3114</a> · 통신판매업 신고 준비 중<br>' +
-      '<a href="https://globalinvestpartner.com/?utm_source=baroapp&utm_medium=footer">GIP 지주 홈페이지</a> · 더 자세한 기사는 <a href="https://thedailymoney.com/?utm_source=baroapp&utm_medium=footer">thedailymoney.com</a>에서 확인' +
+      '<a href="' + ROOT + 'license/">우리 회사 앱으로 분양받기</a> · <a href="https://globalinvestpartner.com/?utm_source=baroapp&utm_medium=footer">GIP 지주 홈페이지</a> · 더 자세한 기사는 <a href="https://thedailymoney.com/?utm_source=baroapp&utm_medium=footer">thedailymoney.com</a>에서 확인' +
       '<p class="legal">GIP와 바로앱은 금융투자업(투자자문·투자일임) 인가를 받은 회사가 아닙니다. 모든 계산기·도구는 교육·정보 제공용이며 특정 상품의 매수·매도 권유나 투자 자문이 아닙니다. 계산 결과는 입력값에 따른 예시이며 실제 수익·지원 여부는 기관 기준에 따라 다릅니다. 입력하신 내용은 이 기기 안에서만 처리되고 서버로 보내지 않습니다.</p>' +
       '</div></footer>';
   }

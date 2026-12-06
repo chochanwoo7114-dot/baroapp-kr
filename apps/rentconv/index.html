@@ -39,7 +39,7 @@ else{var add=r?BARO.num($('MW').value)*12/r:0,tot=BARO.num($('J').value)+add;txt
 window._r=txt;}
 ['J','D','RT','BR','MW'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 전월세 전환 계산기 https://baroapp.kr/apps/rentconv/');};
-$('shareBtn').onclick=function(){BARO.share('전월세 전환 계산기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('전월세 전환 계산기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

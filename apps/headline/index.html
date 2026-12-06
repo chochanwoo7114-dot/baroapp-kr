@@ -39,7 +39,7 @@ var g=s>=90?'아주 좋아요':s>=70?'좋아요':s>=50?'보통':'고쳐 볼까�
 $('out').innerHTML='<div>제목 점수</div><div class="big">'+s+'점 · '+g+'</div>'+(t.length?'<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div>고칠 점이 없어요. 바로 송출해도 좋습니다.</div>');window._r='제목 점수 '+s+'점: '+h;}
 ['h','k'].forEach(function(i){$(i).addEventListener('input',chk)});chk();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 보도자료 제목 점검기 https://baroapp.kr/apps/headline/');};
-$('shareBtn').onclick=function(){BARO.share('보도자료 제목 점검기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('보도자료 제목 점검기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

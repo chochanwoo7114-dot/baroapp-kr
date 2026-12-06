@@ -35,7 +35,7 @@ $('out').innerHTML='<div>원금 '+BARO.won(P)+' 기준 세후 이자</div><div c
 window._r=w+'이 '+BARO.won(Math.abs(si-di))+' 유리 (세후)';}
 ['M','N','RS','RD'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 적금 vs 예금 비교 https://baroapp.kr/apps/savings/');};
-$('shareBtn').onclick=function(){BARO.share('적금 vs 예금 비교 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('적금 vs 예금 비교 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

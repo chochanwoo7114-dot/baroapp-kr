@@ -40,7 +40,7 @@ $('qz').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=
 $('out').innerHTML='<div class="big">'+sc+' / '+done+'</div>'+(done===10?'<div>'+(sc>=8?'경제 박사예요! 🎉':sc>=5?'잘했어요! 해설을 한 번 더 읽어 봐요.':'괜찮아요, 다시 도전!')+'</div>':'');window._r='어린이 경제 퀴즈 '+sc+'/10';};
 $('out').textContent='문제를 풀면 점수가 나와요.';
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 어린이 경제 퀴즈 https://baroapp.kr/apps/kidsquiz/');};
-$('shareBtn').onclick=function(){BARO.share('어린이 경제 퀴즈 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('어린이 경제 퀴즈 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

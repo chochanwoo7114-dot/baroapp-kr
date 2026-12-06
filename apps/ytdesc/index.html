@@ -38,7 +38,7 @@ var t=$('T').value.trim()+'\n\n'+$('S').value.trim().split('\n').map(function(x)
 $('out').textContent=t;window._r=t;}
 ['T','S','C','K'].forEach(function(x){$(x).addEventListener('input',gen)});gen();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 유튜브 설명란 만들기 https://baroapp.kr/apps/ytdesc/');};
-$('shareBtn').onclick=function(){BARO.share('유튜브 설명란 만들기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('유튜브 설명란 만들기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

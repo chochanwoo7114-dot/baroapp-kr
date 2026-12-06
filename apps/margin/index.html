@@ -38,7 +38,7 @@ o.innerHTML='<div>1개 팔 때 남는 돈</div><div class="big">'+BARO.won(unit)
 window._r='1개당 '+BARO.won(unit)+' 남음, 손익분기 월 '+(isFinite(be)?be+'개':'불가');}
 ['pr','co','sh','fee','ad','fx'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 1인 사업 마진 계산기 https://baroapp.kr/apps/margin/');};
-$('shareBtn').onclick=function(){BARO.share('1인 사업 마진 계산기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('1인 사업 마진 계산기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

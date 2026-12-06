@@ -43,7 +43,7 @@ if(A.use==='exp')r.push(['수출 지원','KOTRA·한국무역보험공사 — �
 if(A.age==='mid'||A.age==='old')r.push(['성장·재도약 자금','중진공 신성장기반자금·재도약지원자금 등 — 업력 기준은 공고 확인']);
 $('out').innerHTML='<div><b>먼저 살펴볼 자금 '+r.length+'가지</b></div><table><tr><th>유형</th><th>담당 기관·내용</th></tr>'+r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')+'</table>';window._r=r.map(function(x){return '· '+x[0]+': '+x[1]}).join('\n');}
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 정책자금 1분 자격 진단 https://baroapp.kr/apps/fundcheck/');};
-$('shareBtn').onclick=function(){BARO.share('정책자금 1분 자격 진단 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('정책자금 1분 자격 진단 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

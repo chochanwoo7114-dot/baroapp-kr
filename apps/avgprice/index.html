@@ -37,7 +37,7 @@ o.innerHTML='<div>평균 매수 단가</div><div class="big">'+BARO.won(avg)+'</
 window._r='평균 단가 '+BARO.won(avg)+', 수익률 '+rt.toFixed(2)+'%';}
 $('cur').addEventListener('input',calc);calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 물타기 평단 계산기 https://baroapp.kr/apps/avgprice/');};
-$('shareBtn').onclick=function(){BARO.share('물타기 평단 계산기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('물타기 평단 계산기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

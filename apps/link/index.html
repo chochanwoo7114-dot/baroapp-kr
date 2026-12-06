@@ -45,7 +45,7 @@ var o={n:$('nm').value.trim().slice(0,40),e:$('em').value.trim().slice(0,4),b:$(
 ['nm','em','bio'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
 $('cp').onclick=function(){BARO.copy($('url').value);};
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 바로링크 — 링크 하나로 다 모으기 https://baroapp.kr/apps/link/');};
-$('shareBtn').onclick=function(){BARO.share('바로링크 — 링크 하나로 다 모으기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('바로링크 — 링크 하나로 다 모으기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

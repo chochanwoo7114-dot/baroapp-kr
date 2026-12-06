@@ -40,7 +40,7 @@ for a in data["apps"]:
 (function(){{function $(i){{return document.getElementById(i)}}window.$=$;
 {s['js'].strip()}
 $('copyBtn').onclick=function(){{if(window._r)BARO.copy(window._r+'\\n— 바로앱 {t} https://baroapp.kr/apps/{a['id']}/');}};
-$('shareBtn').onclick=function(){{BARO.share('{t} — 바로앱');}};
+$('shareBtn').onclick=function(){{BARO.share('{t} — 바로앱',window._r);}};
 }})();
 </script>
 </body></html>

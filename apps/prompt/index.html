@@ -34,7 +34,7 @@
 function gen(){var t='너는 '+$('role').value+'이야.\n\n[할 일]\n'+$('task').value.trim()+'\n\n[대상]\n'+$('aud').value.trim()+'\n\n[조건]\n- '+($('lim').value.trim()||'없음')+'\n- 모르는 사실은 지어내지 말고 "확인 필요"라고 표시해\n- 말투: '+$('tone').value+'\n\n[결과 형식]\n'+$('fmt').value+'로 정리하고, 마지막에 바로 실행할 첫 단계 3가지를 적어 줘.\n\n시작하기 전에 꼭 필요한 정보가 빠졌다면 먼저 질문해 줘.';$('out').textContent=t;window._r=t;}
 ['role','fmt','task','aud','tone','lim'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 업무 프롬프트 만들기 https://baroapp.kr/apps/prompt/');};
-$('shareBtn').onclick=function(){BARO.share('업무 프롬프트 만들기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('업무 프롬프트 만들기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

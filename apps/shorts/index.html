@@ -33,7 +33,7 @@ var L=[a+'라면 '+t+' 이것 모르면 손해',t+', '+n+'가지만 기억하세
 $('out').innerHTML='<ol>'+L.map(function(x){return '<li>'+BARO.esc(x)+'</li>'}).join('')+'</ol>';window._r=L.map(function(x,i){return (i+1)+'. '+x}).join('\n');}
 ['tp','au','nm'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 쇼츠 제목 10개 만들기 https://baroapp.kr/apps/shorts/');};
-$('shareBtn').onclick=function(){BARO.share('쇼츠 제목 10개 만들기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('쇼츠 제목 10개 만들기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>

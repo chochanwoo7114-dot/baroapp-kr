@@ -37,7 +37,7 @@ out.innerHTML='<div>'+n+'년 뒤 예상 금액</div><div class="big">'+BARO.won(
 window._r=n+'년 뒤 예상 '+BARO.won(bal)+' (낸 돈 '+BARO.won(prin)+')';}
 var p=$('p'),m=$('m'),r_=$('r'),n_=$('n'),tax=$('tax'),out=$('out');[p,m,r_,n_,tax].forEach(function(e){e.addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 복리 계산기 https://baroapp.kr/apps/compound/');};
-$('shareBtn').onclick=function(){BARO.share('복리 계산기 — 바로앱');};
+$('shareBtn').onclick=function(){BARO.share('복리 계산기 — 바로앱',window._r);};
 })();
 </script>
 </body></html>
