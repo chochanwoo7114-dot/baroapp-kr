@@ -25,7 +25,7 @@
         '#baroapp-widget .bw ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}' +
         '#baroapp-widget .bw a{display:block;background:#fff;color:#0F2347;border-radius:12px;padding:14px;text-decoration:none}' +
         '#baroapp-widget .bw a b{display:block;font-size:16px}#baroapp-widget .bw a span{font-size:13px;color:#5b6476}' +
-        '#baroapp-widget .bw .m{display:inline-block;margin-top:12px;color:#E5B324;font-weight:800;text-decoration:none}';
+        '#baroapp-widget .bw a.m{display:inline-block;margin-top:12px;background:none;padding:0;color:#E5B324;font-weight:800;text-decoration:none}';
       var html = '<style>' + css + '</style><div class="bw" role="region" aria-label="바로앱 무료 앱"><h3>⚡ 바로앱 — 설치 없이 바로 쓰는 무료 앱</h3><p>로그인·설치 없이 지금 바로 써 보세요.</p><ul>';
       list.forEach(function (a) {
         var u = base.replace(/\/$/, '') + a.path + '?utm_source=' + encodeURIComponent(site || 'gip') + '&utm_medium=widget&utm_campaign=baroapp';

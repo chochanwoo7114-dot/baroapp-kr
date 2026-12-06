@@ -125,7 +125,7 @@
    "ko": "에이전트빌드",
    "desc": "업종별 AI 에이전트 구축",
    "url": "https://www.gipax.kr/agentbuild",
-   "url_checked": false,
+   "url_checked": true,
    "color": "#0891B2"
   },
   {
@@ -133,7 +133,7 @@
    "en": "SOLO AI",
    "ko": "나홀로사장",
    "desc": "AI 1인 창조기업",
-   "url": "https://www.gipax.kr/solo",
+   "url": "https://globalinvestpartner.com/",
    "url_checked": false,
    "color": "#9333EA"
   },
@@ -143,7 +143,7 @@
    "ko": "찰칵사진관",
    "desc": "AI 프로필·제품 사진",
    "url": "https://www.gipax.kr/lens",
-   "url_checked": false,
+   "url_checked": true,
    "color": "#E11D48"
   },
   {
@@ -152,7 +152,7 @@
    "ko": "콘텐츠방앗간",
    "desc": "AI 콘텐츠 에이전시",
    "url": "https://www.gipax.kr/content",
-   "url_checked": false,
+   "url_checked": true,
    "color": "#CA8A04"
   },
   {
@@ -161,7 +161,7 @@
    "ko": "크리에이터스쿨",
    "desc": "지식 크리에이터 과정",
    "url": "https://www.gipax.kr/creator",
-   "url_checked": false,
+   "url_checked": true,
    "color": "#C026D3"
   },
   {
@@ -170,7 +170,7 @@
    "ko": "니치랩",
    "desc": "한 업종 전문 AI 도입",
    "url": "https://www.gipax.kr/niche",
-   "url_checked": false,
+   "url_checked": true,
    "color": "#4D7C0F"
   },
   {
@@ -178,8 +178,8 @@
    "en": "Q-LENS",
    "ko": "큐렌즈",
    "desc": "숫자로 읽는 시장 교육",
-   "url": "https://intelcore.kr/",
-   "url_checked": false,
+   "url": "https://intelcore.kr/qlens",
+   "url_checked": true,
    "color": "#0E7490"
   },
   {
