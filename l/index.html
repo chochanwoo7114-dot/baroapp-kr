@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바로링크</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0F2347">
+<link rel="icon" href="/favicon.ico">
+<style>
+body{margin:0;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:var(--c,#0F2347);color:#fff;min-height:100vh;display:flex;justify-content:center}
+.w{width:100%;max-width:520px;padding:48px 20px 40px;text-align:center}
+.av{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 14px;border:3px solid rgba(255,255,255,.6)}
+h1{font-size:24px;margin:0 0 6px;word-break:keep-all}p.b{margin:0 0 26px;opacity:.9;word-break:keep-all}
+a.k{display:block;background:#fff;color:#111;text-decoration:none;font-weight:800;padding:16px 18px;border-radius:14px;margin:0 0 12px;transition:transform .12s;word-break:keep-all}
+a.k:hover{transform:translateY(-2px)}a.k:focus-visible{outline:3px solid #E5B324;outline-offset:2px}
+.f{margin-top:30px;font-size:12px;opacity:.75}.f a{color:#fff}
+.e{background:#fff;color:#111;border-radius:14px;padding:20px}
+</style></head><body><main class="w" id="w"></main>
+<script>
+(function(){
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function dec(h){var s=h.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(b));}
+  var w=document.getElementById('w'),o;
+  try{o=dec(location.hash.slice(1));}catch(e){o=null}
+  if(!o||!o.l){w.innerHTML='<div class="e"><b>링크 정보가 없어요.</b><p>주소가 잘렸을 수 있어요.</p><a href="/apps/link/">바로링크 만들기 →</a></div>';return;}
+  var c=/^#[0-9a-fA-F]{6}$/.test(o.c)?o.c:'#0F2347';document.body.style.setProperty('--c',c);
+  document.title=(o.n||'바로링크')+' | 바로링크';
+  var safe=/^(https?:\/\/|mailto:|tel:)/i;
+  var h='<div class="av" aria-hidden="true">'+esc((o.e||'🔗').slice(0,4))+'</div><h1>'+esc((o.n||'').slice(0,40))+'</h1>'+(o.b?'<p class="b">'+esc(o.b.slice(0,80))+'</p>':'');
+  (o.l||[]).slice(0,12).forEach(function(x){if(x&&safe.test(x[1]))h+='<a class="k" href="'+esc(x[1])+'" target="_blank" rel="noopener nofollow ugc">'+esc(String(x[0]).slice(0,40))+'</a>';});
+  h+='<p class="f">무료 링크 페이지 <a href="https://baroapp.kr/apps/link/?utm_source=barolink&utm_medium=viewer">바로링크</a> · 바로앱</p>';
+  w.innerHTML=h;
+})();
+window.addEventListener('hashchange',function(){location.reload()});
+</script></body></html>

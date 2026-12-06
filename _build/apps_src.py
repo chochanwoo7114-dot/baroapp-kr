@@ -283,3 +283,25 @@ if(mode==='j2w'){var gap=BARO.num($('J').value)-BARO.num($('D').value),m=gap*r/1
 else{var add=r?BARO.num($('MW').value)*12/r:0,tot=BARO.num($('J').value)+add;txt='전세 환산 '+BARO.won(tot);o.innerHTML='<div>전세로 바꾸면 보증금</div><div class="big">'+BARO.won(tot)+'</div><div>월세 × 12 ÷ '+(r*100)+'% = '+BARO.won(add)+' 추가</div>'+capTxt;}
 window._r=txt;}
 ['J','D','RT','BR','MW'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="주택임대차보호법의 전환율 상한(기준금리 + 2%p)은 계약 중 보증금 일부를 월세로 바꿀 때 적용됩니다. 기준금리와 지역별 실제 전환율은 한국은행·한국부동산원에서 확인하세요.")
+
+APPS["link"] = dict(title="바로링크 — 링크 하나로 다 모으기", desc="인스타·유튜브·블로그·스토어 링크를 한 페이지에 모아 프로필 링크 하나로 공유하세요. 가입 없이 무료, 워터마크 없음, 서버에 아무것도 저장하지 않습니다.", body=r"""
+<div class="row2"><div class="field"><label for="nm">이름·상호</label><input id="nm" value="조찬우의 직설"></div>
+<div class="field"><label for="em">대표 이모지</label><input id="em" value="📰" maxlength="4"></div></div>
+<div class="field"><label for="bio">한 줄 소개</label><input id="bio" value="40년 경제 기자의 매일 경제 칼럼"></div>
+<div class="field"><label>테마 색</label><div class="chips" id="th"></div></div>
+<div class="field"><label>링크 (최대 12개)</label><div id="lk"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 링크 추가</button></div></div>
+<div class="result"><div><b>내 바로링크 주소</b></div><input id="url" readonly style="margin-top:8px;font-size:14px">
+<div class="tools-row"><button type="button" class="btn" id="cp">주소 복사</button><a class="btn ghost" id="open" target="_blank" rel="noopener">새 창에서 보기</a></div>
+<p style="margin:10px 0 0;font-size:14px">이 주소를 인스타그램·유튜브·틱톡 프로필의 웹사이트 칸에 붙여 넣으세요. 내용을 고치면 주소가 새로 만들어집니다.</p></div>""", js=r"""
+var TH=['#0F2347','#111827','#7C3AED','#DB2777','#059669','#EA580C','#2563EB','#B91C1C'],col=TH[0];
+$('th').innerHTML=TH.map(function(c,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-c="'+c+'" style="background:'+c+';color:#fff;min-width:44px" aria-label="색 '+(i+1)+'">●</button>'}).join('');
+$('th').onclick=function(e){var b=e.target.closest('button');if(!b)return;col=b.dataset.c;[].forEach.call($('th').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});gen();};
+var box=$('lk');function row(t,u){if(box.children.length>=12)return;var d=document.createElement('div');d.className='row2';d.style.marginBottom='8px';d.innerHTML='<input aria-label="버튼 이름" placeholder="버튼 이름" value="'+BARO.esc(t)+'"><input aria-label="주소" placeholder="https://" inputmode="url" value="'+BARO.esc(u)+'">';box.appendChild(d);d.querySelectorAll('input').forEach(function(x){x.addEventListener('input',gen)});}
+row('오늘의 칼럼 읽기','https://thedailymoney.com');row('유튜브 「조찬우의 직설」','https://www.youtube.com/');row('GIP 패밀리 서비스','https://globalinvestpartner.com');
+$('add').onclick=function(){row('','https://');gen();};
+function enc(o){var s=JSON.stringify(o),b=new TextEncoder().encode(s),bin='';b.forEach(function(x){bin+=String.fromCharCode(x)});return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function gen(){var L=[];box.querySelectorAll('.row2').forEach(function(r){var v=r.querySelectorAll('input'),t=v[0].value.trim(),u=v[1].value.trim();if(t&&/^(https?:\/\/|mailto:|tel:)/i.test(u)&&u.length>8)L.push([t.slice(0,40),u.slice(0,300)]);});
+var o={n:$('nm').value.trim().slice(0,40),e:$('em').value.trim().slice(0,4),b:$('bio').value.trim().slice(0,80),c:col,l:L};var url=location.origin+'/l/#'+enc(o);$('url').value=url;$('open').href=url;window._r=url;}
+['nm','em','bio'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
+$('cp').onclick=function(){BARO.copy($('url').value);};""", note="링크 정보는 주소 안에만 담기고 바로앱 서버에는 저장되지 않습니다. 그래서 가입이 필요 없고, 주소를 가진 사람만 볼 수 있습니다. 성인·도박·불법 사이트 링크는 넣지 마세요.")

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바로링크 — 링크 하나로 다 모으기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="인스타·유튜브·블로그·스토어 링크를 한 페이지에 모아 프로필 링크 하나로 공유하세요. 가입 없이 무료, 워터마크 없음, 서버에 아무것도 저장하지 않습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/link/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="바로링크 — 링크 하나로 다 모으기 — 설치 없이 바로"><meta property="og:description" content="인스타·유튜브·블로그·스토어 링크를 한 페이지에 모아 프로필 링크 하나로 공유하세요. 가입 없이 무료, 워터마크 없음, 서버에 아무것도 저장하지 않습니다."><meta property="og:url" content="https://baroapp.kr/apps/link/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "바로링크 — 링크 하나로 다 모으기 — 바로앱", "url": "https://baroapp.kr/apps/link/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="link">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>바로링크 — 링크 하나로 다 모으기</h1><p>인스타·유튜브·블로그·스토어 링크를 한 페이지에 모아 프로필 링크 하나로 공유하세요. 가입 없이 무료, 워터마크 없음, 서버에 아무것도 저장하지 않습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">이름·상호</label><input id="nm" value="조찬우의 직설"></div>
+<div class="field"><label for="em">대표 이모지</label><input id="em" value="📰" maxlength="4"></div></div>
+<div class="field"><label for="bio">한 줄 소개</label><input id="bio" value="40년 경제 기자의 매일 경제 칼럼"></div>
+<div class="field"><label>테마 색</label><div class="chips" id="th"></div></div>
+<div class="field"><label>링크 (최대 12개)</label><div id="lk"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 링크 추가</button></div></div>
+<div class="result"><div><b>내 바로링크 주소</b></div><input id="url" readonly style="margin-top:8px;font-size:14px">
+<div class="tools-row"><button type="button" class="btn" id="cp">주소 복사</button><a class="btn ghost" id="open" target="_blank" rel="noopener">새 창에서 보기</a></div>
+<p style="margin:10px 0 0;font-size:14px">이 주소를 인스타그램·유튜브·틱톡 프로필의 웹사이트 칸에 붙여 넣으세요. 내용을 고치면 주소가 새로 만들어집니다.</p></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">링크 정보는 주소 안에만 담기고 바로앱 서버에는 저장되지 않습니다. 그래서 가입이 필요 없고, 주소를 가진 사람만 볼 수 있습니다. 성인·도박·불법 사이트 링크는 넣지 마세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TH=['#0F2347','#111827','#7C3AED','#DB2777','#059669','#EA580C','#2563EB','#B91C1C'],col=TH[0];
+$('th').innerHTML=TH.map(function(c,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-c="'+c+'" style="background:'+c+';color:#fff;min-width:44px" aria-label="색 '+(i+1)+'">●</button>'}).join('');
+$('th').onclick=function(e){var b=e.target.closest('button');if(!b)return;col=b.dataset.c;[].forEach.call($('th').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});gen();};
+var box=$('lk');function row(t,u){if(box.children.length>=12)return;var d=document.createElement('div');d.className='row2';d.style.marginBottom='8px';d.innerHTML='<input aria-label="버튼 이름" placeholder="버튼 이름" value="'+BARO.esc(t)+'"><input aria-label="주소" placeholder="https://" inputmode="url" value="'+BARO.esc(u)+'">';box.appendChild(d);d.querySelectorAll('input').forEach(function(x){x.addEventListener('input',gen)});}
+row('오늘의 칼럼 읽기','https://thedailymoney.com');row('유튜브 「조찬우의 직설」','https://www.youtube.com/');row('GIP 패밀리 서비스','https://globalinvestpartner.com');
+$('add').onclick=function(){row('','https://');gen();};
+function enc(o){var s=JSON.stringify(o),b=new TextEncoder().encode(s),bin='';b.forEach(function(x){bin+=String.fromCharCode(x)});return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function gen(){var L=[];box.querySelectorAll('.row2').forEach(function(r){var v=r.querySelectorAll('input'),t=v[0].value.trim(),u=v[1].value.trim();if(t&&/^(https?:\/\/|mailto:|tel:)/i.test(u)&&u.length>8)L.push([t.slice(0,40),u.slice(0,300)]);});
+var o={n:$('nm').value.trim().slice(0,40),e:$('em').value.trim().slice(0,4),b:$('bio').value.trim().slice(0,80),c:col,l:L};var url=location.origin+'/l/#'+enc(o);$('url').value=url;$('open').href=url;window._r=url;}
+['nm','em','bio'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
+$('cp').onclick=function(){BARO.copy($('url').value);};
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 바로링크 — 링크 하나로 다 모으기 https://baroapp.kr/apps/link/');};
+$('shareBtn').onclick=function(){BARO.share('바로링크 — 링크 하나로 다 모으기 — 바로앱');};
+})();
+</script>
+</body></html>

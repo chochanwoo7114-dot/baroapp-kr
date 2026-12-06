@@ -340,6 +340,24 @@
    "path": "/apps/rentconv/",
    "added": "2026-12-06",
    "batch": 2
+  },
+  {
+   "id": "link",
+   "name": "바로링크",
+   "tagline": "링크 하나로 인스타·유튜브·스토어 다 모으기",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "solo",
+    "creator",
+    "d2c",
+    "content"
+   ],
+   "hook": "가입·워터마크·월 요금 없는 링크 모음 페이지",
+   "proof": "링크트리 7천만 명이 쓰는 검증된 앱 유형",
+   "path": "/apps/link/",
+   "added": "2026-12-06",
+   "batch": 2
   }
  ]
 }
