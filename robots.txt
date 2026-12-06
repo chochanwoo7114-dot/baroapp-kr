@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /l/
+Sitemap: https://baroapp.kr/sitemap.xml
