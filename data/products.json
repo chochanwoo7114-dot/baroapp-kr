@@ -133,8 +133,8 @@
    "en": "SOLO AI",
    "ko": "나홀로사장",
    "desc": "AI 1인 창조기업",
-   "url": "https://globalinvestpartner.com/",
-   "url_checked": false,
+   "url": "https://intelcore.kr/solo/",
+   "url_checked": true,
    "color": "#9333EA"
   },
   {
@@ -197,7 +197,7 @@
    "ko": "미디어IR",
    "desc": "언론 PR·IR 스토리보드",
    "url": "https://newsengineai.com/",
-   "url_checked": false,
+   "url_checked": true,
    "color": "#334155"
   },
   {
