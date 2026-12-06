@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://baroapp.kr/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://baroapp.kr/music/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://baroapp.kr/music/studio/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://baroapp.kr/connect/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://baroapp.kr/brand/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://baroapp.kr/license/</loc><lastmod>2026-12-07</lastmod></url>
