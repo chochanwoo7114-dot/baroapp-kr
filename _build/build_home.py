@@ -1,0 +1,40 @@
+import json, sys, html, os
+SITE=sys.argv[1]
+apps=json.load(open(f"{SITE}/data/apps.json"))["apps"]
+prods=json.load(open(f"{SITE}/data/products.json"))["products"]
+P={p["id"]:p for p in prods}
+E=html.escape
+FL=[("4F","정책자금·비즈니스","지원금·정책자금·사업 진단"),("3F","미디어·출판","보도자료·영상·콘텐츠 제작"),("2F","AI·업무 자동화","AI 지시문·회의·1인 사업"),("1F","금융·투자","저축·복리·투자 계산 교육")]
+def card(a,new=False):
+    return f'<a class="card" href="{a["path"]}"><span class="fl">{a["floor"]}</span>{"<span class=new>NEW</span>" if new else ""}<h3>{E(a["name"])}</h3><p>{E(a["tagline"])}</p><p style="font-size:13px">{E(a["hook"])}</p><span class="go">바로 쓰기 →</span></a>'
+last=max(a.get("batch",1) for a in apps)
+today="".join(card(a,True) for a in apps if a.get("batch",1)==last)
+NTODAY=sum(1 for a in apps if a.get("batch",1)==last)
+floors=""
+for f,n,d in FL:
+    lst=[a for a in apps if a["floor"]==f]
+    floors+=f'<div class="floor" id="floor-{f}"><div class="lv">{f[0]}<span>F</span></div><div><h3>{n}</h3><p>{d} · 입점 {len(lst)}개</p><div class="mini">'+"".join(f'<a href="{a["path"]}">{E(a["name"])}</a>' for a in lst)+'</div></div></div>'
+fam="".join(f'<li><a href="{E(p["url"])}?utm_source=baroapp&amp;utm_medium=family" style="--c:{p["color"]}" target="_blank" rel="noopener"><span class="en">{E(p["en"])}</span><span class="ko">{E(p["ko"])}</span><span class="ds">{E(p["desc"])}</span></a></li>' for p in prods)
+faq=[("바로앱은 무엇인가요?","이미 많은 사람이 쓰고 돈을 내는 것으로 검증된 앱 유형을 골라, 설치 없이 인터넷 주소만으로 바로 쓰는 웹앱으로 다시 만든 GIP의 앱 백화점입니다."),
+("정말 무료인가요? 가입해야 하나요?","입점 앱은 모두 무료이며 가입·로그인 없이 바로 쓸 수 있습니다. 더 깊은 서비스가 필요할 때만 연결된 GIP 패밀리 사이트로 안내합니다."),
+("입력한 내용은 어디에 저장되나요?","계산과 정리는 모두 쓰시는 기기 안에서만 이루어지며 서버로 보내지 않습니다."),
+("휴대폰 앱처럼 쓸 수 있나요?","네. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱 아이콘이 생기고, 한 번 연 앱은 인터넷이 끊겨도 열립니다."),
+("투자 추천을 해 주나요?","아닙니다. GIP와 바로앱은 금융투자업 인가 회사가 아니며, 금융 계산기는 모두 교육·정보 제공용입니다."),
+("새 앱은 언제 들어오나요?","매일 새 앱을 입점시키는 것이 목표이며, 새로 들어온 앱에는 NEW 표시가 붙습니다.")]
+faqhtml="".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)
+faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},ensure_ascii=False)
+tabs=[("한눈에 보는 구조","검증된 앱 유형 → 설치 없는 웹앱 → 4개 층 진열 → 결과 화면에서 GIP 24개 서비스로 연결. 손님은 무료 앱으로 들어와 필요한 서비스로 이어집니다."),
+("세 장면","① 카톡으로 받은 링크를 누른다 ② 3초 안에 계산·정리 결과를 본다 ③ '다음 단계' 카드로 더 깊은 GIP 서비스를 만난다."),
+("미국에서 검증","HubSpot은 2006년 무료 진단 도구 Website Grader로 400만 개 넘는 사이트를 진단하며 고객을 모았고, Omni Calculator는 무료 계산기만으로 한 달 방문 1,800만 회 규모의 사이트로 컸습니다."),
+("서비스","1층 금융·투자, 2층 AI·업무 자동화, 3층 미디어·출판, 4층 정책자금·비즈니스. 오늘 앱 10개로 문을 열고 매일 새 앱이 입점합니다."),
+("작동 방식","가입·설치·광고 팝업 없음. 입력값은 기기 안에서만 계산. 홈 화면에 추가하면 앱처럼, 끊겨도 열리는 오프라인 지원.")]
+tabbtn="".join(f'<button type="button" role="tab" id="t{i}" aria-controls="tp{i}" aria-selected="{"true" if i==0 else "false"}">{E(n)}</button>' for i,(n,_) in enumerate(tabs))
+tabpan="".join(f'<div role="tabpanel" id="tp{i}" aria-labelledby="t{i}" {"" if i==0 else "hidden"}><p>{E(t)}</p></div>' for i,(_,t) in enumerate(tabs))
+conn_rows="".join(f'<tr><td><b>{E(p["ko"])}</b><br><small>{E(p["en"])}</small></td><td>'+(", ".join(f'<a href="{a["path"]}">{E(a["name"])}</a>' for a in apps if p["id"] in a["links"]) or "패밀리 배너·바닥글로 연결")+'</td></tr>' for p in prods)
+tpl=open(os.path.join(os.path.dirname(__file__),"index.tpl.html")).read()
+out=tpl.replace("{{TODAY}}",today).replace("{{FLOORS}}",floors).replace("{{FAMILY}}",fam).replace("{{FAQ}}",faqhtml).replace("{{FAQLD}}",faqld).replace("{{TABBTN}}",tabbtn).replace("{{TABPAN}}",tabpan).replace("{{NTODAY}}",str(NTODAY)).replace("{{NAPPS}}",str(len(apps))).replace("{{NPROD}}",str(len(prods)))
+open(f"{SITE}/index.html","w").write(out)
+ctpl=open(os.path.join(os.path.dirname(__file__),"connect.tpl.html")).read()
+opts="".join(f'<option value="{p["id"]}">{E(p["ko"])} ({E(p["en"])})</option>' for p in prods)
+open(f"{SITE}/connect/index.html","w").write(ctpl.replace("{{ROWS}}",conn_rows).replace("{{OPTS}}",opts).replace("{{NAPPS}}",str(len(apps))).replace("{{NPROD}}",str(len(prods))))
+print("home ok")

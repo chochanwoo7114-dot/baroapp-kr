@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIP 24개 서비스 연결표 — 바로앱 BARO APP</title>
+<meta name="description" content="바로앱 무료 웹앱과 GIP 패밀리 24개 서비스의 연결표, 그리고 각 홈페이지에 바로앱 위젯을 붙이는 방법.">
+<link rel="canonical" href="https://baroapp.kr/connect/"><meta name="theme-color" content="#0F2347">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/baro.css">
+<style>
+table.c{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+table.c th,table.c td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;font-size:15px}
+table.c th{background:var(--navy);color:#fff}
+table.c a{color:#1D4ED8}
+pre{background:#0b1220;color:#e2e8f0;border-radius:12px;padding:16px;overflow:auto;font-size:14px}
+</style>
+</head>
+<body>
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › 연결</div><h1>GIP {{NPROD}}개 서비스 연결 시스템</h1><p>앱 {{NAPPS}}개 → 서비스 {{NPROD}}개. 앱 결과 화면에서 서비스로, 서비스 홈페이지에서 앱으로 양방향 연결합니다.</p></div></div>
+<section><div class="wrap">
+  <h2>① 앱 → 서비스: 연결표</h2>
+  <p class="lead">각 앱의 결과 화면 아래 '다음 단계' 카드로 연결됩니다. 모든 링크에 utm_source=baroapp 표시가 붙어 어느 앱에서 손님이 왔는지 각 홈페이지 통계에서 볼 수 있습니다.</p>
+  <table class="c"><tr><th style="width:34%">GIP 서비스</th><th>연결된 바로앱 앱</th></tr>{{ROWS}}</table>
+</div></section>
+<section class="soft"><div class="wrap">
+  <h2>② 서비스 → 앱: 위젯 한 줄 붙이기</h2>
+  <p class="lead">아래에서 홈페이지를 고르면 붙일 코드가 나옵니다. 각 홈페이지 맨 아래(&lt;/body&gt; 바로 위)에 넣으면 그 사이트와 연결된 무료 앱이 자동으로 나타나고, 새 앱이 입점하면 자동으로 바뀝니다.</p>
+  <div class="field" style="max-width:420px"><label for="site">홈페이지 선택</label><select id="site">{{OPTS}}</select></div>
+  <pre id="code"></pre>
+  <div class="tools-row"><button type="button" class="btn navy" id="cp">코드 복사</button></div>
+  <h3 style="margin-top:30px;color:var(--navy)">미리보기</h3>
+  <div id="preview"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>③ 이 기기에서 본 사용 기록</h2>
+  <p class="lead">이 브라우저에서 앱을 쓴 횟수와 서비스로 넘어간 횟수입니다(서버로 보내지 않음). 전체 통계는 각 홈페이지의 방문 분석에서 utm_source=baroapp으로 확인합니다.</p>
+  <div id="stats" class="result"></div>
+</div></section>
+</main>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){
+  var sel=document.getElementById('site'),code=document.getElementById('code'),pv=document.getElementById('preview');
+  function upd(){
+    code.textContent='<div id="baroapp-widget"></div>\n<script src="https://baroapp.kr/embed/widget.js" data-site="'+sel.value+'" defer><\/script>';
+    pv.innerHTML='<div id="baroapp-widget"></div>';
+    var s=document.createElement('script');s.src='/embed/widget.js';s.dataset.site=sel.value;s.dataset.base=location.origin+'/';pv.appendChild(s);
+  }
+  sel.addEventListener('change',upd);upd();
+  document.getElementById('cp').onclick=function(){BARO.copy(code.textContent);};
+  var st=BARO.store.get('stats',{}),k=Object.keys(st);
+  document.getElementById('stats').innerHTML=k.length?'<table><tr><th>구분</th><th>횟수</th></tr>'+k.map(function(x){return '<tr><td>'+BARO.esc(x.replace('use:','앱 사용 · ').replace('out:','서비스 이동 · '))+'</td><td>'+st[x]+'</td></tr>'}).join('')+'</table>':'아직 기록이 없습니다. 앱을 하나 써 보세요.';
+})();
+</script>
+</body>
+</html>
