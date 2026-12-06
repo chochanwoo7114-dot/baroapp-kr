@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>뮤직비디오 자동 생성기 — 곡만 넣으면 가사 자막 영상·섬네일·이미지 프롬프트까지 무료 | 바로앱</title>
-<meta name="description" content="초보자도 3분이면 뮤직비디오 완성. 곡(또는 GIP 뮤직 스튜디오 곡)과 가사를 넣으면 가사 자막이 박자에 맞춰 나오는 유튜브용(16:9)·쇼츠용(9:16) 영상, 섬네일, 제미나이 이미지 프롬프트, 캡컷 마무리 순서까지 한 번에. 회원가입·결제 없이 무료, 워터마크 끄기 가능.">
+<title>무료 뮤직비디오 편집기 — MP3·WAV + SRT 가사 + 사진·영상 → EQ·마스터링·가사 영상 자동 생성 | 바로앱</title>
+<meta name="description" content="Simple Lyric Video Maker — MP3·WAV 음악, SRT·LRC 가사 파일, 사진·영상을 올리면 EQ·마스터링(-14 LUFS)부터 가사 자막(가운데·하단·노래방), 박자 맞춘 장면 전환, 유튜브·쇼츠 영상과 섬네일까지 한 번에. 회원가입·결제 없이 무료, 크레딧 없음.">
 <link rel="canonical" href="https://baroapp.kr/music/video/"><meta name="theme-color" content="#0F2347">
-<meta property="og:title" content="뮤직비디오 자동 생성기 — 무료"><meta property="og:description" content="곡만 넣으면 가사 자막 뮤직비디오·섬네일까지 3분"><meta property="og:url" content="https://baroapp.kr/music/video/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<meta property="og:title" content="무료 뮤직비디오 편집기 — EQ·마스터링·SRT·사진·영상"><meta property="og:description" content="곡만 넣으면 가사 자막 뮤직비디오·섬네일까지 3분"><meta property="og:url" content="https://baroapp.kr/music/video/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/baro.css">
 <style>
 .st{max-width:1080px;margin:-20px auto 0;padding:0 16px;position:relative}
@@ -38,9 +38,9 @@ ol.cc li{margin-bottom:6px}
 <body>
 <div data-baro-header></div>
 <main id="main">
-<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/music/">AI 음악</a> › 뮤직비디오 자동 생성기</div>
-<h1>뮤직비디오 자동 생성기 — 곡만 넣으면 3분</h1>
-<p>가사 자막이 박자에 맞춰 나오는 유튜브(16:9)·쇼츠(9:16) 영상, 섬네일, 이미지 프롬프트, 캡컷 마무리 순서까지 한 번에. 회원가입·결제 없이 무료이고, 영상은 이 기기 안에서만 만들어집니다.</p></div></div>
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/music/">AI 음악</a> › 뮤직비디오 편집기</div>
+<h1>뮤직비디오 편집기 — Simple Lyric Video Maker</h1>
+<p>MP3·WAV 음악 + SRT·LRC 가사 + 사진·영상을 올리면 EQ·마스터링, 가사 자막, 박자 맞춘 장면 전환, 유튜브·쇼츠 영상, 섬네일까지 한 번에. 회원가입·결제·크레딧 없이 무료이고, 모든 처리는 이 기기 안에서만 합니다.</p></div></div>
 
 <div class="st">
 <section class="panel" aria-labelledby="s1">
@@ -53,22 +53,47 @@ ol.cc li{margin-bottom:6px}
     <div class="bar"><a class="btn ghost sm" href="/music/studio/">스튜디오에서 곡 만들기</a></div>
   </div>
   <div id="tab-file" hidden>
-    <p class="sub">MP3·WAV 등 내 음원과 가사를 넣으세요. 가사는 곡 길이에 맞춰 고르게 배치되고, 3단계에서 탭으로 정확히 맞출 수 있습니다.</p>
+    <p class="sub">수노·다른 프로그램에서 만든 MP3·WAV도 됩니다.</p>
     <div class="g2"><div class="opt"><label for="audio">음원 파일</label><input type="file" id="audio" accept="audio/*"></div><div class="opt"><label for="ftitle">곡 제목</label><input type="text" id="ftitle" placeholder="곡 제목"></div></div>
+    <div class="g2" style="margin-top:10px"><div class="opt"><label for="fsub">가사 파일(SRT·LRC) — 있으면 시간이 그대로 맞춰집니다</label><input type="file" id="fsub" accept=".srt,.lrc,.txt"></div><div class="opt"><label>&nbsp;</label><span class="sub" style="font-size:13px">SRT가 없으면 아래에 가사를 붙여 넣으세요. 곡 길이에 맞춰 고르게 놓이고, 3단계에서 탭으로 맞출 수 있습니다.</span></div></div>
     <div class="opt" style="margin-top:10px"><label for="flyr">가사(한 줄에 한 소절)</label><textarea id="flyr" rows="6" placeholder="[Verse]&#10;첫 소절&#10;둘째 소절"></textarea></div>
   </div>
   <div class="bar"><button class="btn" id="load">① 곡 불러오기</button></div>
 </section>
 
-<section class="panel" aria-labelledby="s2">
-  <h2 id="s2"><span class="step">2</span>화면 정하기</h2>
+<section class="panel" aria-labelledby="sm">
+  <h2 id="sm"><span class="step">2</span>소리 다듬기 — EQ·마스터링</h2>
+  <p class="sub">유튜브·스트리밍이 쓰는 음량 기준(-14 LUFS)에 맞추고, 소리가 깨지지 않게 최고점을 -1dB 아래로 묶습니다. 원본과 비교해 들어 볼 수 있습니다.</p>
   <div class="g4">
-    <div class="opt"><label for="ratio">비율</label><select id="ratio"><option value="16:9">유튜브 16:9 (1280×720)</option><option value="9:16">쇼츠·릴스 9:16 (720×1280)</option><option value="1:1">정사각 1:1 (1080×1080)</option></select></div>
+    <div class="opt"><label for="eqp">EQ 프리셋</label><select id="eqp"></select></div>
+    <div class="opt"><label for="eql">저음 <b id="eqlv">0</b>dB</label><input type="range" id="eql" min="-12" max="12" step="0.5" value="0"></div>
+    <div class="opt"><label for="eqm">중음(목소리) <b id="eqmv">0</b>dB</label><input type="range" id="eqm" min="-12" max="12" step="0.5" value="0"></div>
+    <div class="opt"><label for="eqh">고음 <b id="eqhv">0</b>dB</label><input type="range" id="eqh" min="-12" max="12" step="0.5" value="0"></div>
+  </div>
+  <div class="g4" style="margin-top:10px">
+    <div class="opt"><label for="tgt">목표 음량</label><select id="tgt"></select></div>
+    <div class="opt"><label for="comp">압축(소리 고르기)</label><select id="comp"><option value="2">약하게</option><option value="3" selected>보통</option><option value="5">강하게</option><option value="0">끄기</option></select></div>
+    <div class="opt"><label for="ceil">최고점 제한</label><select id="ceil"><option value="-1" selected>-1 dB(권장)</option><option value="-0.3">-0.3 dB</option><option value="-2">-2 dB</option></select></div>
+    <div class="opt"><label for="ab">미리 듣기 소리</label><select id="ab"><option value="master">마스터링 적용</option><option value="raw">원본</option></select></div>
+  </div>
+  <div class="bar"><button class="btn navy sm" id="domaster" disabled>마스터링 적용</button><button class="btn ghost sm" id="dlwav" disabled>마스터링 WAV 받기</button><span id="lufs" style="font-weight:800;color:var(--navy);align-self:center"></span></div>
+</section>
+
+<section class="panel" aria-labelledby="s2">
+  <h2 id="s2"><span class="step">3</span>화면·장면 정하기</h2>
+  <div class="g4">
+    <div class="opt"><label for="ratio">비율</label><select id="ratio"><option value="16:9">유튜브 16:9</option><option value="9:16">쇼츠·릴스 9:16</option><option value="1:1">정사각 1:1</option></select></div>
     <div class="opt"><label for="style">배경 스타일</label><select id="style"><option value="auto">자동(오로라+별빛)</option><option value="aurora">오로라 물결</option><option value="stars">별빛</option><option value="plain">그라데이션만</option></select></div>
     <div class="opt"><label for="pal">색</label><select id="pal"><option value="">장르에 맞춰 자동</option><option value="acoustic">따뜻한 나무색</option><option value="folk">숲·햇살</option><option value="hardrock">레드·블랙</option><option value="edm">네온 보라</option><option value="night">밤하늘</option></select></div>
     <div class="opt"><label for="viz">소리 막대</label><select id="viz"><option value="on">보이기</option><option value="none">숨기기</option></select></div>
   </div>
-  <div class="opt" style="margin-top:10px"><label for="imgs">배경 이미지(선택, 최대 10장 — 제미나이로 만든 장면을 넣으면 장면이 바뀌며 천천히 움직입니다)</label><input type="file" id="imgs" accept="image/*" multiple></div>
+  <div class="g4" style="margin-top:10px">
+    <div class="opt"><label for="res">화질</label><select id="res"><option value="720">720p(빠름)</option><option value="1080">1080p(선명)</option></select></div>
+    <div class="opt"><label for="lst">가사 스타일</label><select id="lst"><option value="center">가운데 크게</option><option value="bottom">하단 자막</option><option value="karaoke">노래방(채워지는 글씨)</option></select></div>
+    <div class="opt"><label for="fsz">글씨 크기 <b id="fszv">100</b>%</label><input type="range" id="fsz" min="70" max="150" step="5" value="100"></div>
+    <div class="opt"><label for="cut">장면 전환</label><select id="cut"><option value="beat">박자(2마디)에 맞춰</option><option value="even">고르게 나눠</option></select></div>
+  </div>
+  <div class="opt" style="margin-top:10px"><label for="imgs">사진·영상 올리기(선택, 최대 20개 — 올린 순서대로 장면이 바뀝니다. 사진은 천천히 움직이고, 영상은 소리 없이 재생됩니다)</label><input type="file" id="imgs" accept="image/*,video/*" multiple></div><div id="mlist" class="sub" style="font-size:13px;margin-top:6px"></div>
   <div class="chk">
     <label><input type="checkbox" id="mark" checked>오른쪽 아래 'baroapp.kr/music' 표시</label>
     <label><input type="checkbox" id="endcard" checked>마지막 3초 '무료로 나도 만들기' 화면</label>
@@ -77,21 +102,21 @@ ol.cc li{margin-bottom:6px}
 </section>
 
 <section class="panel" aria-labelledby="s3">
-  <h2 id="s3"><span class="step">3</span>미리 보고, 만들기</h2>
+  <h2 id="s3"><span class="step">4</span>미리 보고, 만들기</h2>
   <div class="stage">
     <div><div class="cvbox"><canvas id="cv" width="1280" height="720" aria-label="뮤직비디오 미리보기"></canvas></div>
       <div class="bar"><button class="btn navy sm" id="play" disabled>▶ 미리 보기</button><button class="btn ghost sm" id="stop">■ 멈춤</button><button class="btn ghost sm" id="tap" disabled>탭으로 가사 맞추기</button><button class="btn" id="rec" disabled>③ 뮤직비디오 만들기</button></div>
       <div class="prog"><i id="pg"></i></div><div id="status" aria-live="polite">곡을 불러오면 미리 볼 수 있어요.</div>
-      <p class="notice" style="margin-top:6px">만드는 동안 곡이 처음부터 끝까지 재생되며 녹화됩니다. 이 탭을 닫거나 다른 탭으로 옮기지 마세요.</p>
+      <p class="notice" style="margin-top:6px">만드는 동안 곡이 처음부터 끝까지 재생되며 녹화됩니다(마스터링한 소리가 들어갑니다). 이 탭을 닫거나 다른 탭으로 옮기지 마세요.</p>
     </div>
     <div><b style="color:var(--navy)">가사 자막 순서</b><div class="lines" id="lines"></div>
       <p class="sub" style="margin-top:8px;font-size:13px">'탭으로 가사 맞추기'를 누르면 곡이 재생됩니다. 각 소절이 시작될 때 스페이스바나 '다음 소절' 버튼을 누르세요.</p>
-      <button class="btn ghost sm" id="next" hidden>다음 소절 (스페이스)</button></div>
+      <button class="btn ghost sm" id="next" hidden>다음 소절 (스페이스)</button> <button class="btn ghost sm" id="srt" disabled>가사 SRT 받기</button></div>
   </div>
 </section>
 
 <section class="panel" aria-labelledby="s4">
-  <h2 id="s4"><span class="step">4</span>섬네일 만들기</h2>
+  <h2 id="s4"><span class="step">5</span>섬네일 만들기</h2>
   <div class="g2"><div class="opt"><label for="hook">섬네일 큰 글씨(8~12자 권장)</label><input type="text" id="hook" placeholder="예) 퇴근길에 울컥"></div><div class="opt"><label for="tsub">작은 글씨</label><input type="text" id="tsub" placeholder="예) 3040 위로 플레이리스트 · 어쿠스틱"></div></div>
   <div class="thumbs" style="margin-top:12px"><canvas id="t169" width="1280" height="720" aria-label="유튜브 섬네일"></canvas><canvas id="t916" width="1080" height="1920" aria-label="쇼츠 표지"></canvas></div>
   <div class="bar"><button class="btn navy sm" id="mkthumb">섬네일 다시 그리기</button><button class="btn sm" id="dl169">유튜브 섬네일 PNG</button><button class="btn sm" id="dl916">쇼츠 표지 PNG</button></div>
@@ -99,7 +124,7 @@ ol.cc li{margin-bottom:6px}
 </section>
 
 <section class="panel" aria-labelledby="s5">
-  <h2 id="s5"><span class="step">5</span>초보자용 프롬프트 — 복사해서 붙여 넣기만</h2>
+  <h2 id="s5"><span class="step">6</span>초보자용 프롬프트 — 복사해서 붙여 넣기만</h2>
   <div class="pr">
     <div class="c"><b>제미나이 — 장면 이미지 4장</b><textarea id="p-img" readonly></textarea><button class="btn ghost sm" data-cp="p-img">복사</button></div>
     <div class="c"><b>클로드 — 뮤직비디오 장면 구성표</b><textarea id="p-story" readonly></textarea><button class="btn ghost sm" data-cp="p-story">복사</button></div>
@@ -108,6 +133,21 @@ ol.cc li{margin-bottom:6px}
   </div>
 </section>
 
+<section class="panel" aria-labelledby="fb" id="freebeat">
+  <h2 id="fb">AI가 장면 영상까지 만들어 주길 원할 때 — FreeBeat AI 연결</h2>
+  <p class="sub">FreeBeat AI는 음악을 넣으면 박자에 맞춘 AI 영상 클립을 만들어 주는 외부 서비스입니다(로그인·크레딧 필요). 두 도구를 이렇게 나눠 쓰면 가장 좋습니다.</p>
+  <ol class="cc">
+    <li><b>FreeBeat AI</b>에서 곡을 넣고 장면 클립을 만들어 내려받습니다(사람·풍경이 움직이는 AI 영상이 필요할 때).</li>
+    <li><b>이 편집기</b> 3단계 '사진·영상 올리기'에 그 클립들을 올립니다.</li>
+    <li>여기서 <b>EQ·마스터링, SRT 가사 자막, 박자 맞춘 장면 전환, 섬네일</b>을 한 번에 마무리합니다.</li>
+  </ol>
+  <div class="pr" style="margin-top:10px">
+    <div class="c"><b>FreeBeat AI 무료 플랜 확인 사항</b><br>약관상 무료 플랜은 500 크레딧이며 <b>비상업적 이용</b>만 됩니다. 무료 영상에는 워터마크와 720p 제한이 있다는 안내가 있습니다. 수익 영상에 쓰려면 유료 플랜이 필요합니다. 가격·조건은 바뀔 수 있으니 공식 가격 페이지에서 확인하세요.</div>
+    <div class="c"><b>GIP 편집기와 나눠 쓰기</b><br>AI 영상 생성 → FreeBeat AI<br>마스터링·가사·장면 편집·섬네일 → GIP 편집기(무료·무제한)<br>사진만으로 충분한 가사 영상 → GIP 편집기만으로 완성</div>
+  </div>
+  <div class="bar"><a class="btn sm" id="fbgo" href="https://freebeat.ai/" target="_blank" rel="noopener" data-ext="freebeat">FreeBeat AI 열기 ↗</a><a class="btn ghost sm" href="https://freebeat.ai/pricing" target="_blank" rel="noopener">가격·조건 확인 ↗</a></div>
+  <p class="sub" style="font-size:12px;margin-top:6px">FreeBeat AI는 바로앱과 별개의 회사가 운영하는 외부 서비스입니다.</p>
+</section>
 <section class="panel" aria-labelledby="s6">
   <h2 id="s6">캡컷으로 마무리하는 7단계(선택)</h2>
   <ol class="cc">
@@ -130,12 +170,13 @@ ol.cc li{margin-bottom:6px}
 <script src="/js/baro.js" data-root="/"></script>
 <script src="/music/studio/engine.js"></script>
 <script src="/music/video/mv.js"></script>
+<script src="/music/video/master.js"></script>
 <script>
 (function(){
 'use strict';
-var M=window.GIPMUSIC,V=window.GIPMV,$=function(i){return document.getElementById(i)};
+var M=window.GIPMUSIC,V=window.GIPMV,G=window.GIPMASTER,$=function(i){return document.getElementById(i)};
 var LBL={acoustic:'어쿠스틱',folk:'포크',hardrock:'하드록',edm:'EDM'};
-var S={tab:'studio',songs:[],song:null,buf:null,timing:{lines:[],sections:[]},images:[],title:'',genre:'',playing:null};
+var S={tab:'studio',songs:[],song:null,buf:null,raw:null,master:null,timing:{lines:[],sections:[]},media:[],title:'',genre:'',playing:null};
 var cv=$('cv');
 
 /* 탭 */
@@ -146,10 +187,16 @@ try{var pl=JSON.parse(localStorage.getItem('gipmusic:pl')||'null');if(pl&&pl.son
 if(!S.songs.length){S.tab='file';document.querySelector('[data-tab=file]').click()}
 
 /* 화면 크기 */
-function size(){var r=$('ratio').value;cv.width=r==='9:16'?720:r==='1:1'?1080:1280;cv.height=r==='9:16'?1280:r==='1:1'?1080:720}
-function opts(){var g=S.genre||'night';return{title:S.title||'제목 없음',sub:S.sub||'',style:S.images.length?'image':$('style').value,palette:$('pal').value||g,timing:S.timing,images:S.images,viz:$('viz').value,mark:$('mark').checked,endcard:$('endcard').checked,disclose:$('disclose').checked,human:S.human||''}}
+function size(){var r=$('ratio').value,q=+$('res').value,L=q===1080?1920:1280;cv.width=r==='9:16'?q:r==='1:1'?q:L;cv.height=r==='9:16'?L:r==='1:1'?q:q}
+function segs(){var n=S.media.length;if(!n||!S.buf)return null;var dur=S.buf.duration,out=[],base=Math.max(2,dur/Math.min(n,Math.max(1,Math.round(dur/3)))),unit=0;
+  if($('cut').value==='beat'&&S.song&&S.song.bpm&&S.tab==='studio'){unit=60/S.song.bpm*8}
+  var len=unit?Math.max(unit,Math.round(Math.max(base,dur/n)/unit)*unit):Math.max(2,dur/n),t=unit?0.6:0,i=0;
+  if(unit)out.push({t0:0,t1:0.6,k:0});
+  while(t<dur+4){out.push({t0:t,t1:t+len,k:i%n});t+=len;i++}return out}
+function opts(){var g=S.genre||'night';return{title:S.title||'제목 없음',sub:S.sub||'',style:$('style').value,palette:$('pal').value||g,timing:S.timing,media:S.media,segs:segs(),viz:$('viz').value,mark:$('mark').checked,endcard:$('endcard').checked,disclose:$('disclose').checked,human:S.human||'',lyricStyle:$('lst').value,fontScale:+$('fsz').value/100}}
 function still(){size();var sc=new V.Scene(cv,opts());sc.draw(S.timing.lines[0]?S.timing.lines[0].t+0.6:1,null,S.buf?S.buf.duration:0)}
-['ratio','style','pal','viz','mark','endcard','disclose'].forEach(function(id){$(id).addEventListener('change',function(){still();thumbs()})});
+['ratio','style','pal','viz','mark','endcard','disclose','res','lst','cut'].forEach(function(id){$(id).addEventListener('change',function(){still();thumbs()})});
+$('fsz').oninput=function(){$('fszv').textContent=$('fsz').value;still()};
 
 /* ① 불러오기 */
 $('load').onclick=function(){
@@ -157,29 +204,53 @@ $('load').onclick=function(){
   if(S.tab==='studio'){
     var i=$('song').value;if(i===''){BARO.toast('스튜디오 곡이 없어요');return}
     var s=S.songs[+i],len=$('slen').value;S.title=s.title;S.genre=s.genre;S.sub=(S.playlist?S.playlist+' · ':'')+LBL[s.genre];S.human=s.human?'사람 기여: '+s.human.slice(0,30):'';S.song=s;
-    M.render(s,{length:len}).then(function(r){S.buf=r.buffer;S.timing=V.timingFromPlan(s,len);ready()}).catch(function(e){$('status').textContent='오류: '+e.message});
+    M.render(s,{length:len}).then(function(r){S.raw=S.buf=r.buffer;S.master=null;S.timing=V.timingFromPlan(s,len);ready()}).catch(function(e){$('status').textContent='오류: '+e.message});
   }else{
     var f=$('audio').files[0];if(!f){BARO.toast('음원 파일을 골라 주세요');return}
     S.title=$('ftitle').value.trim()||f.name.replace(/\.[^.]+$/,'');S.genre='';S.sub='';S.human='';S.song={title:S.title,genre:'',lyrics:$('flyr').value,mood:''};
     var ac=new (window.AudioContext||window.webkitAudioContext)();
-    f.arrayBuffer().then(function(ab){return ac.decodeAudioData(ab)}).then(function(b){S.buf=b;S.timing=V.timingEven($('flyr').value,b.duration);ac.close();ready()}).catch(function(){$('status').textContent='이 파일은 열 수 없어요. MP3나 WAV로 시도해 주세요.'});
+    var sf=$('fsub').files[0];
+    Promise.all([f.arrayBuffer().then(function(ab){return ac.decodeAudioData(ab)}),sf?sf.text():Promise.resolve('')]).then(function(r){var b=r[0];S.raw=S.buf=b;S.master=null;
+      var subs=r[1]?G.parseSubs(r[1]):[];S.timing=subs.length?{lines:subs,sections:[]}:V.timingEven($('flyr').value,b.duration);
+      if(subs.length&&!$('flyr').value.trim()){$('flyr').value=subs.map(function(x){return x.text}).join('\n');S.song.lyrics=$('flyr').value}
+      ac.close();ready()}).catch(function(){$('status').textContent='이 파일은 열 수 없어요. MP3나 WAV로 시도해 주세요.'});
   }
 };
 function ready(){
-  ['play','tap','rec'].forEach(function(id){$(id).disabled=false});
+  ['play','tap','rec','domaster','srt'].forEach(function(id){$(id).disabled=false});
   $('status').textContent='「'+S.title+'」 '+Math.round(S.buf.duration)+'초 · 가사 '+S.timing.lines.length+'소절. 미리 보기를 누르거나 바로 만드세요.';
-  renderLines();still();thumbs();prompts();if(!$('hook').value)$('hook').value=S.title;
+  renderLines();still();thumbs();prompts();if(!$('hook').value)$('hook').value=S.title;doMaster();
 }
 function renderLines(on){$('lines').innerHTML=S.timing.lines.length?S.timing.lines.map(function(l,i){return'<div'+(i===on?' class="on"':'')+'>'+l.t.toFixed(1)+'초 · '+BARO.esc(l.text)+'</div>'}).join(''):'<div>가사가 없으면 제목과 화면 효과만 나옵니다.</div>'}
 
-/* 이미지 */
-$('imgs').onchange=function(e){var fs=[].slice.call(e.target.files,0,10);S.images=[];var n=0;if(!fs.length){still();thumbs();return}
-  fs.forEach(function(f,k){var im=new Image();im.onload=function(){S.images[k]=im;if(++n===fs.length){S.images=S.images.filter(Boolean);still();thumbs()}};im.src=URL.createObjectURL(f)})};
+/* 사진·영상 */
+$('imgs').onchange=function(e){var fs=[].slice.call(e.target.files,0,20);S.media.forEach(function(m){if(m.type==='vid')m.el.pause()});S.media=[];if(!fs.length){mlist();still();thumbs();return}
+  var arr=new Array(fs.length),n=0;
+  fs.forEach(function(f,k){var u=URL.createObjectURL(f),done=function(m){arr[k]=m;if(++n===fs.length){S.media=arr.filter(Boolean);mlist();still();thumbs()}};
+    if(/^video\//.test(f.type)){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='auto';v.onloadeddata=function(){done({type:'vid',el:v,name:f.name})};v.onerror=function(){done(null)};v.src=u}
+    else{var im=new Image();im.onload=function(){done({type:'img',el:im,name:f.name})};im.onerror=function(){done(null)};im.src=u}})};
+function mlist(){$('mlist').textContent=S.media.length?('장면 '+S.media.length+'개: '+S.media.map(function(m,i){return(i+1)+'. '+(m.type==='vid'?'🎬 ':'🖼 ')+m.name}).join(' · ')):''}
+
+/* EQ·마스터링 */
+$('eqp').innerHTML=Object.keys(G.PRESETS).map(function(k){return'<option value="'+k+'">'+G.PRESETS[k].name+'</option>'}).join('');
+$('tgt').innerHTML=Object.keys(G.TARGETS).map(function(k){return'<option value="'+k+'">'+G.TARGETS[k].name+'</option>'}).join('');
+function eqLabels(){$('eqlv').textContent=$('eql').value;$('eqmv').textContent=$('eqm').value;$('eqhv').textContent=$('eqh').value}
+$('eqp').onchange=function(){var p=G.PRESETS[$('eqp').value];$('eql').value=p.low;$('eqm').value=p.mid;$('eqh').value=p.high;eqLabels()};
+['eql','eqm','eqh'].forEach(function(id){$(id).oninput=eqLabels});
+function doMaster(){if(!S.raw)return;$('domaster').disabled=true;$('lufs').textContent='마스터링 중…';
+  var r=+$('comp').value;
+  G.process(S.raw,{low:+$('eql').value,mid:+$('eqm').value,high:+$('eqh').value,comp:r>0,ratio:r||1,threshold:-18,target:G.TARGETS[$('tgt').value].lufs,ceiling:+$('ceil').value}).then(function(res){
+    S.master=S.buf=res.buffer;$('dlwav').disabled=false;$('domaster').disabled=false;
+    $('lufs').textContent='원본 '+res.before.lufs+' LUFS·최고 '+res.before.peak+'dB → 마스터 '+res.after.lufs+' LUFS·최고 '+res.after.peak+'dB';
+  }).catch(function(e){$('domaster').disabled=false;$('lufs').textContent='마스터링 오류: '+e.message})}
+$('domaster').onclick=doMaster;
+$('dlwav').onclick=function(){if(S.master)dl(new Blob([M.wav(S.master)],{type:'audio/wav'}),M.safeName(S.title)+'_마스터링.wav')};
+$('srt').onclick=function(){if(!S.timing.lines.length)return BARO.toast('가사가 없어요');dl(new Blob([G.toSRT(S.timing.lines)],{type:'text/plain;charset=utf-8'}),M.safeName(S.title)+'.srt')};
 
 /* 재생·녹화 공통 */
 function run(mode){
   if(!S.buf)return;stopAll();size();
-  var ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createBufferSource(),an=ac.createAnalyser();an.fftSize=256;src.buffer=S.buf;src.connect(an);an.connect(ac.destination);
+  var ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createBufferSource(),an=ac.createAnalyser();an.fftSize=256;src.buffer=mode==='rec'?(S.master||S.raw):($('ab').value==='raw'?S.raw:(S.master||S.raw));src.connect(an);an.connect(ac.destination);
   var dest=null,rec=null,chunks=[],mime='';
   if(mode==='rec'){
     dest=ac.createMediaStreamDestination();an.connect(dest);
@@ -191,9 +262,9 @@ function run(mode){
       $('status').textContent='완성! '+ext.toUpperCase()+' 파일('+(blob.size/1048576).toFixed(1)+'MB)을 내려받았어요.'+(ext==='webm'?' 캡컷에서 열어 MP4로 내보낼 수 있어요.':'');BARO.track('use','music-video')};
     rec.start(500);
   }
-  var sc=new V.Scene(cv,opts()),freq=new Uint8Array(an.frequencyBinCount),dur=S.buf.duration,tail=mode==='rec'&&$('endcard').checked?3.5:mode==='rec'?0.5:0,start=ac.currentTime+0.15,last=-1;
+  var oo=opts();oo.running=true;var sc=new V.Scene(cv,oo),freq=new Uint8Array(an.frequencyBinCount),dur=S.buf.duration,tail=mode==='rec'&&$('endcard').checked?3.5:mode==='rec'?0.5:0,start=ac.currentTime+0.15,last=-1;
   src.start(start);
-  var P={ac:ac,src:src,rec:rec,mode:mode,stop:false,_t0:start};S.playing=P;
+  var P={ac:ac,src:src,rec:rec,mode:mode,stop:false,_t0:start,sc:sc};S.playing=P;
   (function loop(){
     if(P.stop)return;var t=ac.currentTime-start;an.getByteFrequencyData(freq);sc.draw(Math.max(0,t),freq,dur);
     $('pg').style.width=Math.min(100,t/(dur+tail)*100)+'%';
@@ -203,7 +274,7 @@ function run(mode){
     requestAnimationFrame(loop);
   })();
 }
-function finish(P){P.stop=true;try{P.src.stop()}catch(e){}if(P.rec&&P.rec.state!=='inactive')P.rec.stop();setTimeout(function(){P.ac.close()},300);if(S.playing===P)S.playing=null;if(P.mode!=='rec'){$('status').textContent='미리 보기가 끝났어요.'}$('rec').disabled=false}
+function finish(P){P.stop=true;if(P.sc)P.sc.stopMedia();try{P.src.stop()}catch(e){}if(P.rec&&P.rec.state!=='inactive')P.rec.stop();setTimeout(function(){P.ac.close()},300);if(S.playing===P)S.playing=null;if(P.mode!=='rec'){$('status').textContent='미리 보기가 끝났어요.'}$('rec').disabled=false}
 function stopAll(){if(S.playing){var P=S.playing;if(P.rec){P.rec.ondataavailable=null;P.rec.onstop=null}finish(P);$('status').textContent='멈췄어요.'}TAP.on=false;$('next').hidden=true}
 $('play').onclick=function(){run('play')};$('stop').onclick=stopAll;
 $('rec').onclick=function(){$('rec').disabled=true;run('rec')};
@@ -223,7 +294,7 @@ function nowT(){var P=S.playing;return Math.max(0,P.ac.currentTime-P._t0)}
 
 /* 섬네일 */
 function thumbs(){var o={title:S.title||'뮤직비디오',hook:$('hook').value.trim()||S.title||'뮤직비디오',sub:$('tsub').value.trim()||S.sub||'',palette:$('pal').value||S.genre||'night'};
-  V.thumb($('t169'),o,S.images[0]);V.thumb($('t916'),o,S.images[0])}
+  var m0=S.media[0]&&S.media[0].el;V.thumb($('t169'),o,m0);V.thumb($('t916'),o,m0)}
 $('mkthumb').onclick=thumbs;$('hook').oninput=thumbs;$('tsub').oninput=thumbs;
 $('dl169').onclick=function(){$('t169').toBlob(function(b){dl(b,M.safeName(S.title||'thumb')+'_섬네일_유튜브.png')},'image/png')};
 $('dl916').onclick=function(){$('t916').toBlob(function(b){dl(b,M.safeName(S.title||'thumb')+'_표지_쇼츠.png')},'image/png')};
@@ -240,6 +311,7 @@ function prompts(){
 document.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var v=$(b.dataset.cp).value;if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){BARO.toast('복사했어요')},function(){$(b.dataset.cp).select()});else $(b.dataset.cp).select()}});
 
 function dl(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}
+document.querySelectorAll('[data-ext]').forEach(function(a){a.addEventListener('click',function(){BARO.track('out','music-video>'+a.dataset.ext)})});
 $('share').onclick=function(){BARO.share('무료 뮤직비디오 자동 생성기 — 곡만 넣으면 3분',S.title?'「'+S.title+'」 뮤직비디오를 무료로 만들었어요':'')};
 
 size();thumbs();prompts();still();
