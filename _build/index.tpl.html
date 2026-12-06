@@ -51,8 +51,26 @@
 .flow b{display:block;color:var(--navy)}.flow p{margin:4px 0 0;color:var(--mute);font-size:14px}
 details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:#fff}
 summary{font-weight:800;color:var(--navy);cursor:pointer}details p{margin:8px 0 0;color:var(--mute)}
+
+.hero-search{background:#fff;border-radius:18px;padding:8px;display:flex;gap:8px;box-shadow:0 18px 50px rgba(0,0,0,.3);margin:8px 0 10px;max-width:620px}
+.hero-search input{flex:1;min-width:0;border:0;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;color:var(--ink)}
+.hero-search input:focus{outline:3px solid var(--gold)}
+.hero-search button{border:0;border-radius:12px;background:var(--gold);color:var(--navy);font:inherit;font-weight:900;padding:0 18px;cursor:pointer}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}.qchips a{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none}.qchips a:hover{background:rgba(255,255,255,.12)}
+.sres{max-width:620px;background:#fff;border-radius:14px;margin-top:6px;overflow:hidden;display:none}.sres a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}.sres a:first-child{border-top:0}.sres a b{color:var(--navy)}.sres a small{display:block;color:var(--mute)}.sres a:hover,.sres a:focus{background:var(--soft)}
+.potd{background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.potd .k{display:inline-block;background:var(--gold);color:var(--navy);font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px}
+.potd h3{font-size:26px;margin:10px 0 4px;color:var(--navy)}.potd p{margin:0 0 12px;color:var(--mute)}
+.potd .rank{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}.potd .rank li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.potd .rank li b{width:22px;color:var(--gold);font-size:16px}.potd .rank a{color:var(--navy);font-weight:700;text-decoration:none}
+.sell{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.plan.hl{border:2px solid var(--gold);box-shadow:0 14px 40px rgba(15,35,71,.12)}
+.plan .tag{font-size:12px;font-weight:900;color:var(--gold)}.plan h3{margin:4px 0;color:var(--navy);font-size:22px}
+.plan .pr{font-size:28px;font-weight:900;color:var(--navy);margin:6px 0}.plan .pr small{font-size:14px;color:var(--mute);font-weight:700}
+.plan ul{padding-left:18px;margin:8px 0 16px;color:var(--ink);font-size:15px;flex:1}.plan .btn{text-align:center}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.calc a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}.calc a b{display:block;color:var(--navy);font-size:18px}.calc a span{color:var(--mute);font-size:14px}
 .recent{display:none;margin-top:14px;font-size:14px}.recent a{color:var(--gold);margin-right:10px}
-@media(max-width:860px){.hero-masthead .wrap{grid-template-columns:1fr}.hero-masthead h1{font-size:36px}.steps,.vgrid,.flow{grid-template-columns:repeat(2,1fr)}.floor{grid-template-columns:60px 1fr}}
+@media(max-width:860px){.sell,.calc{grid-template-columns:1fr}.hero-search input{font-size:16px}.hero-masthead .wrap{grid-template-columns:1fr}.hero-masthead h1{font-size:36px}.steps,.vgrid,.flow{grid-template-columns:repeat(2,1fr)}.floor{grid-template-columns:60px 1fr}}
 </style>
 </head>
 <body>
@@ -60,17 +78,16 @@ summary{font-weight:800;color:var(--navy);cursor:pointer}details p{margin:8px 0 
 <main id="main">
 <section class="hero-masthead" aria-label="바로앱 소개"><div class="wrap">
   <div>
-    <span class="badge">⚡ 오늘 문 열었어요 · 앱 {{NAPPS}}개 입점</span>
-    <h1>설치 없이,<br><em>바로</em> 쓰는 앱 백화점</h1>
-    <p class="sub">BARO APP · VERIFIED WEB APP DEPARTMENT STORE</p>
-    <p class="d">이미 많은 사람이 쓰는 것으로 검증된 앱만 골라 웹앱으로 다시 만들었습니다.<br>가입·다운로드·설치 없이, 링크 하나로 3초 만에 실행됩니다.</p>
-    <a class="btn" href="#today">오늘의 신상 앱 보기</a><a class="btn ghost" href="#floors">층별 안내</a>
+    <span class="badge">⚡ 앱 {{NAPPS}}개 · 매일 새 앱 입점</span>
+    <h1>무엇을 하려고 하세요?<br><em>바로</em> 되는 앱이 있습니다</h1>
+    <p class="sub">BARO APP · 가입 0 · 설치 0 · 서버 저장 0</p>
+    <form class="hero-search" id="hsf" role="search" action="#" onsubmit="return false"><label for="hq" class="skip" style="position:absolute;left:-9999px">앱 검색</label><input id="hq" type="search" autocomplete="off" placeholder="예: 대출 이자, 글자 수, 만 나이, 평수, 정책자금"><button type="submit">찾기</button></form>
+    <div class="sres" id="hres" aria-live="polite"></div>
+    <div class="qchips" aria-label="자주 찾는 일"><a href="/apps/loan/">대출 이자</a><a href="/apps/charcount/">글자 수 세기</a><a href="/apps/age/">만 나이</a><a href="/apps/pyeong/">평수 변환</a><a href="/apps/fundcheck/">정책자금 진단</a><a href="/apps/moneytype/">돈 성향 테스트</a></div>
     <div class="recent" id="recent"></div>
-    <div class="stats"><div><b>{{NAPPS}}</b>입점 앱</div><div><b>4</b>개 층</div><div><b>{{NPROD}}</b>개 GIP 서비스 연결</div><div><b>0</b>원 · 0초 설치</div></div>
+    <div class="stats"><div><b>{{NAPPS}}</b>무료 앱</div><div><b>{{NCALC}}</b>검색 계산표</div><div><b>{{NPROD}}</b>GIP 서비스 연결</div><div><b>0</b>원 · 가입 없음</div></div>
   </div>
-  <div class="tabbox" id="tabbox"><img src="/assets/baroapp-logo.png" alt="바로앱 BARO APP baroapp.kr 로고" width="150" height="229">
-    <div role="tablist" aria-label="바로앱 한눈에 보기">{{TABBTN}}</div>{{TABPAN}}
-  </div>
+  <div class="potd" id="potd" aria-label="오늘의 1등 앱">{{POTD}}</div>
 </div></section>
 
 <div class="wrap"><div class="steps" aria-label="기존 앱과 바로앱 비교">
@@ -89,6 +106,26 @@ summary{font-weight:800;color:var(--navy);cursor:pointer}details p{margin:8px 0 
   <h2>층별 안내</h2>
   <p class="lead">분야별로 엄선한 앱이 층마다 입점해 있습니다.</p>
   <div class="floors">{{FLOORS}}</div>
+</div></section>
+
+
+<section id="calc"><div class="wrap">
+  <span class="eyebrow">Search Tables</span>
+  <h2>검색하면 바로 나오는 계산표</h2>
+  <p class="lead">자주 찾는 질문마다 답이 계산된 페이지를 만들어 두었습니다.</p>
+  <div class="calc"><a href="/calc/loan/"><b>대출 상환표</b><span>1천만~5억 원 · 연 3~6% · 30년 월 상환액</span></a><a href="/calc/saving/"><b>적립식 모으기 표</b><span>매달 10만~100만 원 · 10~30년 모이는 돈</span></a><a href="/calc/area/"><b>면적 변환표</b><span>평 ↔ ㎡ · 아파트 전용면적 평수</span></a></div>
+</div></section>
+
+<section id="sell" class="soft"><div class="wrap">
+  <span class="eyebrow">For Business</span>
+  <h2>쓰는 건 무료, 우리 회사 것으로 만드는 두 가지 방법</h2>
+  <p class="lead">개인은 모든 앱을 무료로 씁니다. 회사·가게 홈페이지에 바로앱을 들이고 싶다면 <b>구독</b>과 <b>분양</b> 중 고르세요.</p>
+  <div class="sell">
+    <div class="plan"><span class="tag">개인</span><h3>무료</h3><div class="pr">0원</div><ul><li>입점 앱 {{NAPPS}}개 모두 사용</li><li>가입·설치·광고 팝업 없음</li><li>결과 공유·홈 화면 추가</li></ul><a class="btn ghost" href="#today">지금 쓰기</a></div>
+    <div class="plan hl"><span class="tag">회사·가게 · 추천</span><h3>바로앱 PRO 구독</h3><div class="pr">월 29,000원<small> · 연 290,000원</small></div><ul><li>바로앱 전체 앱을 우리 홈페이지에 위젯으로</li><li>매일 늘어나는 새 앱이 자동으로 추가</li><li>결과 화면 '다음 단계' 버튼을 우리 상품으로</li><li>7일 무료 체험</li></ul><a class="btn" href="/pro/">PRO 자세히 보기</a></div>
+    <div class="plan"><span class="tag">한 번 사서 계속</span><h3>앱 분양</h3><div class="pr">99,000원부터</div><ul><li>원하는 앱의 원본 파일을 우리 회사 이름으로</li><li>매달 내는 사용료 없음</li><li>맞춤 수정·층 묶음 분양</li></ul><a class="btn ghost" href="/license/">분양 가격 보기</a></div>
+  </div>
+  <p style="font-size:13px;color:var(--mute);margin-top:12px">가격은 부가세 별도입니다. 지금은 전화(02-783-3114)로 신청을 받고 세금계산서로 진행합니다.</p>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -133,11 +170,15 @@ summary{font-weight:800;color:var(--navy);cursor:pointer}details p{margin:8px 0 
 <script src="/js/baro.js" data-root="/"></script>
 <script>
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('#tabbox [role=tab]')),i=0,timer;
-  function show(n){i=n;tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===n?'true':'false');document.getElementById('tp'+k).hidden=k!==n;});}
-  tabs.forEach(function(t,k){t.addEventListener('click',function(){show(k);clearInterval(timer);});});
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(function(){show((i+1)%tabs.length);},5000);
-  document.getElementById('tabbox').addEventListener('mouseenter',function(){clearInterval(timer);});
+  var A={{APPSJSON}};
+  var q=document.getElementById('hq'),out=document.getElementById('hres');
+  function norm(t){return (t||'').toLowerCase().replace(/\s+/g,'')}
+  function find(v){v=norm(v);if(!v)return [];return A.map(function(a){var n=norm(a.n),t=norm(a.t+' '+a.h+' '+a.k),sc=n.indexOf(v)>-1?3:t.indexOf(v)>-1?1:0;
+    if(!sc){var hit=0;v.split('').forEach(function(c){if(n.indexOf(c)>-1)hit++});sc=hit>=Math.max(2,Math.ceil(v.length*.7))?.5:0}return [sc,a]}).filter(function(x){return x[0]}).sort(function(x,y){return y[0]-x[0]}).slice(0,6).map(function(x){return x[1]})}
+  function render(){var r=find(q.value);if(!q.value.trim()){out.style.display='none';return}
+    out.innerHTML=r.length?r.map(function(a){return '<a href="'+a.p+'"><b>'+BARO.esc(a.n)+'</b><small>'+BARO.esc(a.t)+'</small></a>'}).join(''):'<a href="/#floors"><b>딱 맞는 앱이 아직 없어요</b><small>층별 안내에서 둘러보거나, 전화로 필요한 앱을 알려 주세요 — 매일 새 앱이 들어옵니다</small></a>';out.style.display='block'}
+  q.addEventListener('input',render);
+  document.getElementById('hsf').addEventListener('submit',function(){var r=find(q.value);if(r[0]){BARO.track('search',q.value.slice(0,20));location.href=r[0].p}else render()});
   var r=BARO.store.get('recent',[]);
   if(r.length){BARO.load('apps').then(function(d){var m={};d.apps.forEach(function(a){m[a.id]=a});var el=document.getElementById('recent');el.innerHTML='최근 쓴 앱: '+r.filter(function(x){return m[x]}).map(function(x){return '<a href="'+m[x].path+'">'+BARO.esc(m[x].name)+'</a>'}).join('');el.style.display='block';});}
 })();

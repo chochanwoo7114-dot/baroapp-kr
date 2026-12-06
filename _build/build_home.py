@@ -20,6 +20,7 @@ faq=[("바로앱은 무엇인가요?","이미 많은 사람이 쓰고 돈을 내
 ("입력한 내용은 어디에 저장되나요?","계산과 정리는 모두 쓰시는 기기 안에서만 이루어지며 서버로 보내지 않습니다."),
 ("휴대폰 앱처럼 쓸 수 있나요?","네. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱 아이콘이 생기고, 한 번 연 앱은 인터넷이 끊겨도 열립니다."),
 ("투자 추천을 해 주나요?","아닙니다. GIP와 바로앱은 금융투자업 인가 회사가 아니며, 금융 계산기는 모두 교육·정보 제공용이며 투자 권유가 아닙니다."),
+("회사 홈페이지에 바로앱을 넣을 수 있나요?","네. 두 가지 방법이 있습니다. 바로앱 PRO 구독(월 29,000원)은 전체 앱을 위젯으로 넣고 새 앱이 자동으로 추가되며, 앱 분양(99,000원부터)은 원하는 앱의 원본 파일을 회사 이름으로 넘겨 드립니다. 가격은 부가세 별도입니다."),
 ("새 앱은 언제 들어오나요?","매일 새 앱을 입점시키는 것이 목표이며, 새로 들어온 앱에는 NEW 표시가 붙습니다.")]
 faqhtml="".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)
 faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},ensure_ascii=False)
@@ -31,8 +32,27 @@ tabs=[("한눈에 보는 구조","검증된 앱 유형 → 설치 없는 웹앱 
 tabbtn="".join(f'<button type="button" role="tab" id="t{i}" aria-controls="tp{i}" aria-selected="{"true" if i==0 else "false"}">{E(n)}</button>' for i,(n,_) in enumerate(tabs))
 tabpan="".join(f'<div role="tabpanel" id="tp{i}" aria-labelledby="t{i}" {"" if i==0 else "hidden"}><p>{E(t)}</p></div>' for i,(_,t) in enumerate(tabs))
 conn_rows="".join(f'<tr><td><b>{E(p["ko"])}</b><br><small>{E(p["en"])}</small></td><td>'+(", ".join(f'<a href="{a["path"]}">{E(a["name"])}</a>' for a in apps if p["id"] in a["links"]) or "패밀리 배너·바닥글로 연결")+'</td></tr>' for p in prods)
+
+# 오늘의 1등 앱(편집장 추천, 날짜마다 바뀜) + 검색용 목록 + 계산표 수
+PICK=["moneytype","loan","charcount","fundcheck","compound","age","pyeong","margin","benefit","prompt","dday","percent","severance","dividend","aimusic"]
+PICK=[i for i in PICK if any(a["id"]==i for a in apps)]
+AM={a["id"]:a for a in apps}
+import datetime
+doy=datetime.date.today().toordinal()
+def potd_html(k):
+    top=AM[PICK[k%len(PICK)]]; rest=[AM[PICK[(k+j)%len(PICK)]] for j in range(1,5)]
+    return (f'<span class="k">🏆 오늘의 1등 앱 · 편집장 추천</span><h3>{E(top["name"])}</h3><p>{E(top["tagline"])}</p>'
+      f'<a class="btn" href="{top["path"]}">바로 쓰기 →</a><ol class="rank">'+''.join(f'<li><b>{j+2}</b><a href="{a["path"]}">{E(a["name"])}</a></li>' for j,a in enumerate(rest))+'</ol>')
+POTD=potd_html(doy)
+APPSJSON=json.dumps([{"n":a["name"],"t":a["tagline"],"h":a.get("hook",""),"k":a.get("cat","")+" "+a["floor"],"p":a["path"]} for a in apps]+[
+  {"n":"대출 상환표","t":"금액·금리별 한 달 상환액","h":"대출 이자 원리금 월 상환","k":"표","p":"/calc/loan/"},
+  {"n":"적립식 모으기 표","t":"매달 모으면 몇 년 뒤 얼마","h":"적금 저축 복리","k":"표","p":"/calc/saving/"},
+  {"n":"면적 변환표","t":"평 ↔ 제곱미터","h":"평수 아파트 전용면적","k":"표","p":"/calc/area/"},
+  {"n":"바로앱 PRO 구독","t":"회사 홈페이지에 바로앱 전체를","h":"구독 위젯 사업자","k":"구매","p":"/pro/"},
+  {"n":"앱 분양","t":"앱 원본을 우리 회사 이름으로","h":"분양 매각 화이트라벨","k":"구매","p":"/license/"}],ensure_ascii=False).replace("</","<\\/")
+NCALC=sum(1 for d,ds,fs in os.walk(os.path.join(SITE,"calc")) if "index.html" in fs)
 tpl=open(os.path.join(os.path.dirname(__file__),"index.tpl.html")).read()
-out=tpl.replace("{{TODAY}}",today).replace("{{FLOORS}}",floors).replace("{{FAMILY}}",fam).replace("{{FAQ}}",faqhtml).replace("{{FAQLD}}",faqld).replace("{{TABBTN}}",tabbtn).replace("{{TABPAN}}",tabpan).replace("{{NTODAY}}",str(NTODAY)).replace("{{NAPPS}}",str(len(apps))).replace("{{NPROD}}",str(len(prods)))
+out=tpl.replace("{{TODAY}}",today).replace("{{FLOORS}}",floors).replace("{{FAMILY}}",fam).replace("{{FAQ}}",faqhtml).replace("{{FAQLD}}",faqld).replace("{{TABBTN}}",tabbtn).replace("{{TABPAN}}",tabpan).replace("{{NTODAY}}",str(NTODAY)).replace("{{NAPPS}}",str(len(apps))).replace("{{NPROD}}",str(len(prods))).replace("{{POTD}}",POTD).replace("{{APPSJSON}}",APPSJSON).replace("{{NCALC}}",str(NCALC))
 open(f"{SITE}/index.html","w").write(out)
 ctpl=open(os.path.join(os.path.dirname(__file__),"connect.tpl.html")).read()
 opts="".join(f'<option value="{p["id"]}">{E(p["ko"])} ({E(p["en"])})</option>' for p in prods)
