@@ -81,6 +81,8 @@ ol.cc li{margin-bottom:6px}
 
 <section class="panel" aria-labelledby="s2">
   <h2 id="s2"><span class="step">3</span>화면·장면 정하기</h2>
+  <div class="g2" style="margin-bottom:10px"><div class="opt"><label for="tpl">한 번에 스타일(템플릿)</label><select id="tpl"><option value="">직접 고르기</option><option value="cinema">감성 시네마(따뜻한 색·하단 자막)</option><option value="neon">네온 EDM(소리 막대·노래방)</option><option value="shorts">쇼츠 큰 자막(9:16·글씨 크게)</option><option value="calm">수면·묵상(잔잔·막대 없음)</option><option value="karaoke">노래방(채워지는 글씨)</option></select></div>
+  <div class="opt"><label for="hookt">첫 2초 훅 문구(선택 — 영상·쇼츠 시작에 크게)</label><input type="text" id="hookt" placeholder="예) 퇴근길에 이 노래 들으면 울컥"></div></div>
   <div class="g4">
     <div class="opt"><label for="ratio">비율</label><select id="ratio"><option value="16:9">유튜브 16:9</option><option value="9:16">쇼츠·릴스 9:16</option><option value="1:1">정사각 1:1</option></select></div>
     <div class="opt"><label for="style">배경 스타일</label><select id="style"><option value="auto">자동(오로라+별빛)</option><option value="aurora">오로라 물결</option><option value="stars">별빛</option><option value="plain">그라데이션만</option></select></div>
@@ -106,6 +108,7 @@ ol.cc li{margin-bottom:6px}
   <div class="stage">
     <div><div class="cvbox"><canvas id="cv" width="1280" height="720" aria-label="뮤직비디오 미리보기"></canvas></div>
       <div class="bar"><button class="btn navy sm" id="play" disabled>▶ 미리 보기</button><button class="btn ghost sm" id="stop">■ 멈춤</button><button class="btn ghost sm" id="tap" disabled>탭으로 가사 맞추기</button><button class="btn" id="rec" disabled>③ 뮤직비디오 만들기</button></div>
+      <div class="bar"><select id="slen2" style="width:auto"><option value="15">쇼츠 15초</option><option value="30" selected>쇼츠 30초</option><option value="45">쇼츠 45초</option></select><button class="btn navy sm" id="shorts" disabled>📱 후렴 쇼츠 자동 만들기(9:16)</button><label class="sub" style="align-self:center;font-size:13px">박자 <input id="bpmv" type="number" min="40" max="220" step="0.5" style="width:80px;padding:6px" aria-label="박자 BPM"> BPM <span id="beatinfo"></span></label></div>
       <div class="prog"><i id="pg"></i></div><div id="status" aria-live="polite">곡을 불러오면 미리 볼 수 있어요.</div>
       <p class="notice" style="margin-top:6px">만드는 동안 곡이 처음부터 끝까지 재생되며 녹화됩니다(마스터링한 소리가 들어갑니다). 이 탭을 닫거나 다른 탭으로 옮기지 마세요.</p>
     </div>
@@ -189,11 +192,11 @@ if(!S.songs.length){S.tab='file';document.querySelector('[data-tab=file]').click
 /* 화면 크기 */
 function size(){var r=$('ratio').value,q=+$('res').value,L=q===1080?1920:1280;cv.width=r==='9:16'?q:r==='1:1'?q:L;cv.height=r==='9:16'?L:r==='1:1'?q:q}
 function segs(){var n=S.media.length;if(!n||!S.buf)return null;var dur=S.buf.duration,out=[],base=Math.max(2,dur/Math.min(n,Math.max(1,Math.round(dur/3)))),unit=0;
-  if($('cut').value==='beat'&&S.song&&S.song.bpm&&S.tab==='studio'){unit=60/S.song.bpm*8}
-  var len=unit?Math.max(unit,Math.round(Math.max(base,dur/n)/unit)*unit):Math.max(2,dur/n),t=unit?0.6:0,i=0;
-  if(unit)out.push({t0:0,t1:0.6,k:0});
+  var off0=0.6;if($('cut').value==='beat'){if(S.song&&S.song.bpm&&S.tab==='studio'){unit=60/S.song.bpm*8}else if(S.beat&&S.beat.bpm){unit=60/S.beat.bpm*8;off0=S.beat.offset}}
+  var len=unit?Math.max(unit,Math.round(Math.max(base,dur/n)/unit)*unit):Math.max(2,dur/n),t=unit?off0:0,i=0;
+  if(unit&&off0>0)out.push({t0:0,t1:off0,k:0});
   while(t<dur+4){out.push({t0:t,t1:t+len,k:i%n});t+=len;i++}return out}
-function opts(){var g=S.genre||'night';return{title:S.title||'제목 없음',sub:S.sub||'',style:$('style').value,palette:$('pal').value||g,timing:S.timing,media:S.media,segs:segs(),viz:$('viz').value,mark:$('mark').checked,endcard:$('endcard').checked,disclose:$('disclose').checked,human:S.human||'',lyricStyle:$('lst').value,fontScale:+$('fsz').value/100}}
+function opts(){var g=S.genre||'night';return{title:S.title||'제목 없음',sub:S.sub||'',style:$('style').value,palette:$('pal').value||g,timing:S.timing,media:S.media,segs:segs(),viz:$('viz').value,mark:$('mark').checked,endcard:$('endcard').checked,disclose:$('disclose').checked,human:S.human||'',lyricStyle:$('lst').value,fontScale:+$('fsz').value/100,hookText:$('hookt').value.trim(),clipStart:0}}
 function still(){size();var sc=new V.Scene(cv,opts());sc.draw(S.timing.lines[0]?S.timing.lines[0].t+0.6:1,null,S.buf?S.buf.duration:0)}
 ['ratio','style','pal','viz','mark','endcard','disclose','res','lst','cut'].forEach(function(id){$(id).addEventListener('change',function(){still();thumbs()})});
 $('fsz').oninput=function(){$('fszv').textContent=$('fsz').value;still()};
@@ -217,7 +220,8 @@ $('load').onclick=function(){
   }
 };
 function ready(){
-  ['play','tap','rec','domaster','srt'].forEach(function(id){$(id).disabled=false});
+  ['play','tap','rec','domaster','srt','shorts'].forEach(function(id){$(id).disabled=false});
+  S.beat=S.tab==='studio'&&S.song&&S.song.bpm?{bpm:S.song.bpm,offset:0.6}:G.detectBeat(S.raw);$('bpmv').value=S.beat.bpm;$('beatinfo').textContent=S.tab==='studio'?'(스튜디오 곡)':'(자동 감지 — 틀리면 고치세요)';
   $('status').textContent='「'+S.title+'」 '+Math.round(S.buf.duration)+'초 · 가사 '+S.timing.lines.length+'소절. 미리 보기를 누르거나 바로 만드세요.';
   renderLines();still();thumbs();prompts();if(!$('hook').value)$('hook').value=S.title;doMaster();
 }
@@ -248,7 +252,7 @@ $('dlwav').onclick=function(){if(S.master)dl(new Blob([M.wav(S.master)],{type:'a
 $('srt').onclick=function(){if(!S.timing.lines.length)return BARO.toast('가사가 없어요');dl(new Blob([G.toSRT(S.timing.lines)],{type:'text/plain;charset=utf-8'}),M.safeName(S.title)+'.srt')};
 
 /* 재생·녹화 공통 */
-function run(mode){
+function run(mode,clip){
   if(!S.buf)return;stopAll();size();
   var ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createBufferSource(),an=ac.createAnalyser();an.fftSize=256;src.buffer=mode==='rec'?(S.master||S.raw):($('ab').value==='raw'?S.raw:(S.master||S.raw));src.connect(an);an.connect(ac.destination);
   var dest=null,rec=null,chunks=[],mime='';
@@ -258,18 +262,18 @@ function run(mode){
     mime=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm','video/mp4'].filter(function(m){return window.MediaRecorder&&MediaRecorder.isTypeSupported(m)})[0];
     if(!mime){BARO.toast('이 브라우저는 영상 녹화를 지원하지 않아요. 크롬에서 열어 주세요');ac.close();return}
     rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000});rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-    rec.onstop=function(){var ext=mime.indexOf('mp4')>=0?'mp4':'webm',blob=new Blob(chunks,{type:mime.split(';')[0]});dl(blob,M.safeName(S.title)+'_뮤직비디오_'+$('ratio').value.replace(':','x')+'.'+ext);
+    rec.onstop=function(){var ext=mime.indexOf('mp4')>=0?'mp4':'webm',blob=new Blob(chunks,{type:mime.split(';')[0]});dl(blob,M.safeName(S.title)+(clip?'_쇼츠_'+clip.len+'초':'_뮤직비디오_'+$('ratio').value.replace(':','x'))+'.'+ext);if(clip&&S.prevRatio){$('ratio').value=S.prevRatio;S.prevRatio=null;still()}
       $('status').textContent='완성! '+ext.toUpperCase()+' 파일('+(blob.size/1048576).toFixed(1)+'MB)을 내려받았어요.'+(ext==='webm'?' 캡컷에서 열어 MP4로 내보낼 수 있어요.':'');BARO.track('use','music-video')};
     rec.start(500);
   }
-  var oo=opts();oo.running=true;var sc=new V.Scene(cv,oo),freq=new Uint8Array(an.frequencyBinCount),dur=S.buf.duration,tail=mode==='rec'&&$('endcard').checked?3.5:mode==='rec'?0.5:0,start=ac.currentTime+0.15,last=-1;
-  src.start(start);
-  var P={ac:ac,src:src,rec:rec,mode:mode,stop:false,_t0:start,sc:sc};S.playing=P;
+  var oo=opts();oo.running=true;if(clip){oo.clipStart=clip.from}var sc=new V.Scene(cv,oo),freq=new Uint8Array(an.frequencyBinCount),off=clip?clip.from:0,dur=clip?Math.min(S.buf.duration,clip.from+clip.len):S.buf.duration,tail=mode==='rec'&&$('endcard').checked?3.5:mode==='rec'?0.5:0,start=ac.currentTime+0.15,last=-1;
+  if(clip)src.start(start,clip.from,clip.len);else src.start(start);
+  var P={ac:ac,src:src,rec:rec,mode:mode,stop:false,_t0:start-off,sc:sc};S.playing=P;
   (function loop(){
-    if(P.stop)return;var t=ac.currentTime-start;an.getByteFrequencyData(freq);sc.draw(Math.max(0,t),freq,dur);
-    $('pg').style.width=Math.min(100,t/(dur+tail)*100)+'%';
+    if(P.stop)return;var t=ac.currentTime-start+off;an.getByteFrequencyData(freq);sc.draw(Math.max(0,t),freq,dur);
+    $('pg').style.width=Math.min(100,(t-off)/(dur-off+tail)*100)+'%';
     var li=-1;S.timing.lines.forEach(function(l,i){if(t>=l.t)li=i});if(li!==last){last=li;renderLines(li)}
-    if(mode==='rec')$('status').textContent='녹화 중… '+Math.max(0,Math.round(dur+tail-t))+'초 남음 (탭을 옮기지 마세요)';
+    if(mode==='rec')$('status').textContent=(clip?'쇼츠 ':'')+'녹화 중… '+Math.max(0,Math.round(dur+tail-t))+'초 남음 (탭을 옮기지 마세요)';
     if(t>dur+tail){finish(P);return}
     requestAnimationFrame(loop);
   })();
@@ -278,6 +282,17 @@ function finish(P){P.stop=true;if(P.sc)P.sc.stopMedia();try{P.src.stop()}catch(e
 function stopAll(){if(S.playing){var P=S.playing;if(P.rec){P.rec.ondataavailable=null;P.rec.onstop=null}finish(P);$('status').textContent='멈췄어요.'}TAP.on=false;$('next').hidden=true}
 $('play').onclick=function(){run('play')};$('stop').onclick=stopAll;
 $('rec').onclick=function(){$('rec').disabled=true;run('rec')};
+$('shorts').onclick=function(){var len=+$('slen2').value,from=0,ch=(S.timing.sections||[]).filter(function(x){return x.sec==='chorus'})[0];
+  if(ch)from=Math.max(0,ch.t-0.3);else from=G.loudest(S.buf,len);
+  from=Math.min(from,Math.max(0,S.buf.duration-len));S.prevRatio=$('ratio').value;$('ratio').value='9:16';
+  if(!$('hookt').value.trim()){var L=S.timing.lines.filter(function(l){return l.t>=from})[0];if(L)$('hookt').value=L.text}
+  $('status').textContent=(ch?'후렴':'가장 센 구간')+' '+Math.round(from)+'초부터 '+len+'초 쇼츠를 만듭니다…';run('rec',{from:from,len:len})};
+var TPL={cinema:{style:'aurora',pal:'acoustic',viz:'none',lst:'bottom',fsz:100,eq:'warm',tgt:'youtube'},neon:{style:'stars',pal:'edm',viz:'on',lst:'karaoke',fsz:110,eq:'bright',tgt:'loud'},
+  shorts:{ratio:'9:16',style:'auto',pal:'',viz:'on',lst:'center',fsz:135,eq:'vocal',tgt:'youtube'},calm:{style:'plain',pal:'night',viz:'none',lst:'bottom',fsz:90,eq:'warm',tgt:'soft'},karaoke:{style:'auto',pal:'',viz:'none',lst:'karaoke',fsz:115,eq:'vocal',tgt:'youtube'}};
+$('tpl').onchange=function(){var t=TPL[$('tpl').value];if(!t)return;if(t.ratio)$('ratio').value=t.ratio;$('style').value=t.style;$('pal').value=t.pal;$('viz').value=t.viz;$('lst').value=t.lst;$('fsz').value=t.fsz;$('fszv').textContent=t.fsz;
+  $('eqp').value=t.eq;$('eqp').onchange();$('tgt').value=t.tgt;still();thumbs();if(S.raw)doMaster();BARO.toast('스타일을 적용했어요')};
+$('hookt').oninput=function(){still()};
+$('bpmv').onchange=function(){var v=+$('bpmv').value;if(v>=40&&v<=220){S.beat=S.beat||{offset:0};S.beat.bpm=v;if(S.tab==='studio'&&S.song)S.song.bpm=v;still()}};
 
 /* 탭 싱크 */
 var TAP={on:false,i:0,ac:null,start:0};

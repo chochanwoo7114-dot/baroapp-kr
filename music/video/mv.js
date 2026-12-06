@@ -66,6 +66,7 @@
     if (t < 3.2) this.titleCard(t, P);
     else if (dur && t >= endStart) this.endCard(t - endStart, P);
     else this.lyric(t, P, beat);
+    if (o.hookText && t >= (o.clipStart || 0) && t - (o.clipStart || 0) < 2.4) { var ha = Math.min(1, (2.4 - (t - (o.clipStart || 0))) / 0.4); this.text(o.hookText, H * 0.16, Math.round(H * 0.06), '#FFD84D', ha, 900); }
     if (o.mark) { c.font = '600 ' + Math.round(H * 0.022) + 'px "Pretendard",system-ui,sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)'; c.textAlign = 'right'; c.fillText('baroapp.kr/music', W - H * 0.03, H - H * 0.03); }
     if (o.disclose) { c.font = '500 ' + Math.round(H * 0.018) + 'px system-ui,sans-serif'; c.fillStyle = 'rgba(255,255,255,.6)'; c.textAlign = 'left'; c.fillText('AI 활용' + (o.human ? ' · ' + o.human : ''), H * 0.03, H - H * 0.03); }
   };

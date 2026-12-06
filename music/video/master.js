@@ -67,6 +67,31 @@
       .then(function (out) { return G.measure(out).then(function (after) { return { buffer: out, before: before, after: after }; }); });
   };
 
+
+  /* 박자 감지: 에너지 변화(onset) 자기상관으로 60~180 BPM 추정 */
+  G.detectBeat = function (buf) {
+    var sr = buf.sampleRate, hop = 512, n = Math.floor(buf.length / hop), ch0 = buf.getChannelData(0), ch1 = buf.numberOfChannels > 1 ? buf.getChannelData(1) : ch0;
+    var env = new Float32Array(n), on = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var s = 0; for (var j = i * hop; j < (i + 1) * hop; j++) { var v = (ch0[j] + ch1[j]) * 0.5; s += v * v; } env[i] = Math.sqrt(s / hop); }
+    for (var k = 1; k < n; k++) { var d = env[k] - env[k - 1]; on[k] = d > 0 ? d : 0; }
+    var fps = sr / hop, best = 0, bestLag = 0, lim = Math.min(n, Math.floor(fps * 60));
+    function score(bpm) { var L = Math.round(fps * 60 / bpm), sc = 0; for (var a = 0; a + L < lim; a++) sc += on[a] * on[a + L]; return sc; }
+    for (var bpm = 60; bpm <= 180; bpm += 0.5) { var sc = score(bpm); if (sc > best) { best = sc; bestLag = bpm; } }
+    /* 두 배 빠르기로 잘못 잡는 경우 바로잡기: 절반 빠르기에서도 박자가 강하면 절반을 택함 */
+    while (bestLag > 115 && bestLag / 2 >= 55) { var h = score(bestLag / 2); if (h >= best * 0.6) { bestLag = bestLag / 2; best = h; } else break; }
+    var beatF = fps * 60 / bestLag, off = 0, bo = -1;
+    for (var p = 0; p < Math.round(beatF); p++) { var sum = 0; for (var q = p; q < lim; q += beatF) sum += on[Math.round(q)] || 0; if (sum > bo) { bo = sum; off = p; } }
+    return { bpm: +bestLag.toFixed(1), offset: +(off / fps).toFixed(3) };
+  };
+  /* 가장 센(후렴일 가능성이 큰) 구간 찾기 */
+  G.loudest = function (buf, len) {
+    var sr = buf.sampleRate, ch = buf.getChannelData(0), sec = Math.floor(buf.length / sr), e = [];
+    for (var s = 0; s < sec; s++) { var t = 0; for (var i = s * sr; i < (s + 1) * sr; i += 4) t += ch[i] * ch[i]; e.push(t); }
+    var best = 0, at = 0, W = Math.max(1, Math.round(len));
+    for (var a = 0; a + W <= e.length; a++) { var sm = 0; for (var b = a; b < a + W; b++) sm += e[b]; if (sm > best) { best = sm; at = a; } }
+    return at;
+  };
+
   /* 가사 파일: SRT·LRC 읽기, SRT 쓰기 */
   function ts(h, m, s, ms) { return (+h) * 3600 + (+m) * 60 + (+s) + (+String(ms).padEnd(3, '0').slice(0, 3)) / 1000; }
   G.parseSubs = function (text) {
