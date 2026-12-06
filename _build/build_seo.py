@@ -155,7 +155,7 @@ idx("/calc/area/", "면적 변환표 — 평 ↔ 제곱미터", "자주 찾는 �
 
 # 4) sitemap.xml + robots.txt
 apps = json.load(open(os.path.join(SITE, "data/apps.json"), encoding="utf-8"))["apps"]
-all_urls = ["/", "/music/", "/music/studio/", "/music/ideas/", "/music/register/", "/music/video/", "/music/channel/", "/music/hit-song/", "/music/religious/", "/connect/", "/brand/", "/license/", "/pro/", "/privacy/"] + [a["path"] for a in apps] + urls
+all_urls = ["/", "/music/", "/music/studio/", "/music/ideas/", "/music/register/", "/music/video/", "/music/channel/", "/music/hit-song/", "/music/religious/", "/music/youtube-pro/", "/connect/", "/brand/", "/license/", "/pro/", "/privacy/"] + [a["path"] for a in apps] + urls
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in all_urls) + "</urlset>\n"
 open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(sm)
