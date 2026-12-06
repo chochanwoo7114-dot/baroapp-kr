@@ -388,7 +388,7 @@ $('out').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><td>A
 window._r=f(a)+'의 '+f(b)+'% = '+f(a*b/100);}
 $('a').addEventListener('input',c);$('b').addEventListener('input',c);c();""", note="소수 둘째 자리에서 반올림합니다.")
 
-APPS["aimusic"] = dict(title="AI 음악 수익화 점검표", desc="AI로 만든 음악·플레이리스트를 유튜브에 올리기 전, 수익 정지·저작권 문제가 생길 곳을 질문 10개로 점검합니다. 1분이면 끝.", body="""
+APPS["aimusic"] = dict(title="AI 음악 수익화 점검표", desc="AI로 만든 음악을 유튜브 플레이리스트나 스포티파이 같은 음원 사이트에 올리기 전, 수익 정지·삭제·저작권 문제가 생길 곳을 질문 15개로 점검합니다.", body="""
 <div id="qz"></div><div class="result" id="out" aria-live="polite"></div>""", js="""
 var Q=[['유튜브 업로드 때 \\'변경되거나 합성된 콘텐츠\\' 항목을 표시하고 설명란에도 AI 사용을 적었나요?',3,'AI 사용 표시는 기본 의무예요. 다만 표시만으로 수익 창출이 보장되지는 않아요.'],
 ['영상마다 제목·썸네일·곡 구성이 다르고, 틀만 바꿔 찍어 낸 영상이 아닌가요?',3,'유튜브는 틀(템플릿)로 찍어 낸 듯한 반복·대량 생산 영상을 수익 창출에서 뺍니다. 채널 전체가 정지될 수 있어요.'],
@@ -399,9 +399,14 @@ var Q=[['유튜브 업로드 때 \\'변경되거나 합성된 콘텐츠\\' 항�
 ['사용한 AI 음악 도구의 요금제가 상업적 이용(수익 창출)을 허용하나요?',3,'도구마다 무료·유료 요금제의 상업 이용 조건이 달라요. 약관을 꼭 확인하세요.'],
 ['유명 가수 이름·목소리·곡 제목을 흉내 내는 프롬프트를 쓰지 않았나요?',3,'특정 가수 흉내는 퍼블리시티권·저작권 분쟁의 지름길이에요.'],
 ['표지 이미지도 직접 만들었거나 사용 권한이 있나요?',1,'영상 이미지도 권리 확인이 필요해요.'],
-['AI가 전부 만든 곡을 \\'사람이 만든 곡\\'이라고 신고·홍보하지 않았나요?',3,'AI 사용을 숨기고 저작권료를 받으면 반환·계약 해지 같은 불이익을 받을 수 있어요.']];
+['AI가 전부 만든 곡을 \\'사람이 만든 곡\\'이라고 신고·홍보하지 않았나요?',3,'AI 사용을 숨기고 저작권료를 받으면 반환·계약 해지 같은 불이익을 받을 수 있어요.'],
+['[음원 유통] 유통사에 AI를 쓴 부분(보컬·악기·후반 작업)을 신고했나요?',3,'스포티파이 등은 음원 크레딧에 AI 사용 범위를 밝히는 국제 표준(DDEX)을 쓰고 있어요. 숨기면 삭제·정산 보류 위험이 커요.'],
+['[음원 유통] 한꺼번에 대량으로 올리거나, 같은 곡을 제목만 바꿔 여러 번 올리지 않았나요?',3,'대량 업로드·중복 곡은 스팸 필터의 대표 신호예요. 추천·플레이리스트에서 빠지고 삭제될 수 있어요.'],
+['[음원 유통] 재생 수를 늘리려고 일부러 아주 짧은 곡을 많이 만들지 않았나요?',2,'인위적으로 짧은 곡도 스팸 신호로 분류돼요. 곡 길이는 듣는 사람 기준으로 정하세요.'],
+['[음원 유통] 쓰는 유통사가 AI 음원을 받는지, 국내 플랫폼(멜론·지니 등) 기준은 어떤지 확인했나요?',2,'유통사마다 AI 음원 정책이 달라요. 국내 플랫폼은 프롬프트만으로 만든 곡을 반려하는 경우가 많아요.'],
+['[음원 유통] 재생 수를 사거나 봇·반복 재생으로 부풀리지 않았나요?',3,'인위적 재생은 정산 몰수와 계정 해지 사유예요.']];
 var A=Q.map(function(){return null});
-$('qz').innerHTML='<p style="margin:0 0 12px;font-weight:800">질문 10개 · 예/아니요로 답하세요</p>'+Q.map(function(q,i){return '<div class="field"><label>'+(i+1)+'. '+q[0]+'</label><div class="chips" data-i="'+i+'"><button type="button" class="chip" data-v="1" aria-pressed="false">예</button><button type="button" class="chip" data-v="0" aria-pressed="false">아니요</button></div></div>'}).join('');
+$('qz').innerHTML='<p style="margin:0 0 12px;font-weight:800">질문 15개 · 예/아니요로 답하세요 (1~10 공통·유튜브, 11~15 음원 유통)</p>'+Q.map(function(q,i){return '<div class="field"><label>'+(i+1)+'. '+q[0]+'</label><div class="chips" data-i="'+i+'"><button type="button" class="chip" data-v="1" aria-pressed="false">예</button><button type="button" class="chip" data-v="0" aria-pressed="false">아니요</button></div></div>'}).join('');
 $('qz').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,i=+g.dataset.i;A[i]=+b.dataset.v;[].forEach.call(g.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});show();};
 function show(){var left=A.filter(function(x){return x===null}).length;if(left){$('out').textContent='남은 질문 '+left+'개';return;}
 var tot=0,got=0,miss=[];Q.forEach(function(q,i){tot+=q[1];if(A[i])got+=q[1];else miss.push(q)});var s=Math.round(got/tot*100);
