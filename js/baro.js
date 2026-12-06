@@ -69,9 +69,26 @@
     }).catch(function () { el.innerHTML = ''; });
   };
 
+
+  /* 앱 목록에 없는 페이지용: 상품 id를 직접 지정해 GIP 카드 표시 (UTM 캠페인 = campaign) */
+  BARO.renderLinks = function (ids, campaign, el, title) {
+    if (!el) return;
+    BARO.load('products').then(function (d) {
+      var map = {}; d.products.forEach(function (p) { map[p.id] = p; });
+      var html = '<p class="eyebrow">다음 단계 · GIP 패밀리 연결</p><h2>' + BARO.esc(title || '음악으로 끝내지 말고, 사업으로 이어 가세요') + '</h2><div class="pgrid">';
+      ids.forEach(function (pid) {
+        var p = map[pid]; if (!p) return;
+        html += '<a class="pcard" style="--c:' + p.color + '" href="' + BARO.esc(BARO.utm(p.url, campaign)) + '" data-pid="' + p.id + '" rel="noopener" target="_blank">' +
+          '<span class="en">' + BARO.esc(p.en) + '</span><b>' + BARO.esc(p.ko) + '</b><span>' + BARO.esc(p.desc) + '</span><em>무료로 둘러보기 →</em></a>';
+      });
+      el.innerHTML = html + '</div>';
+      el.addEventListener('click', function (e) { var a = e.target.closest('a[data-pid]'); if (a) BARO.track('out', campaign + '>' + a.dataset.pid); });
+    }).catch(function () { el.innerHTML = ''; });
+  };
+
   /* 공유: 결과 한 줄 + 주소(친구가 결과를 보고 들어오게). 휴대폰은 공유 창, PC는 복사 */
   BARO.share = function (title, result) {
-    var m = location.pathname.match(/\/apps\/([^\/]+)\//), appId = m ? m[1] : 'home';
+    var m = location.pathname.match(/\/apps\/([^\/]+)\//), appId = m ? m[1] : (location.pathname.indexOf('/music/') === 0 ? 'music' : 'home');
     var base = location.href.split('#')[0].split('?')[0];
     var url = base + '?utm_source=share&utm_medium=friend&utm_campaign=' + encodeURIComponent(appId);
     var line = '';
@@ -80,7 +97,7 @@
     BARO.track('share', appId);
     if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
     var all = text + url;
-    if (navigator.clipboard) { navigator.clipboard.writeText(all).then(function () { BARO.toast(line ? '결과와 주소를 복사했어요. 카톡에 붙여 넣으세요' : '주소를 복사했어요. 카톡에 붙여 넣으세요'); }); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(all).then(function () { BARO.toast(line ? '결과와 주소를 복사했어요. 카톡에 붙여 넣으세요' : '주소를 복사했어요. 카톡에 붙여 넣으세요'); }, function () { window.prompt('아래 내용을 복사하세요', all); }); }
     else { prompt('이 내용을 복사하세요', all); }
   };
 

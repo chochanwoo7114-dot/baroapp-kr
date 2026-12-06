@@ -79,6 +79,7 @@ textarea{font-size:14px;line-height:1.55}
     <button class="btn navy" id="zip" disabled>ZIP 한 번에 받기(WAV·가사·JSON)</button>
     <button class="btn ghost sm" id="jsonOut">JSON만 받기</button>
     <button class="btn ghost sm" id="play" disabled>▶ 이어 듣기</button>
+    <button class="btn ghost sm" id="share">친구에게 알리기</button>
   </div>
   <div class="prog" id="prog"><i></i></div>
   <div id="status" aria-live="polite"></div>
@@ -110,9 +111,11 @@ textarea{font-size:14px;line-height:1.55}
 <p class="notice" style="max-width:1040px;margin:0 auto 30px;padding:0 16px">안내: 프롬프트만 넣어 AI가 전부 만든 곡은 한국음악저작권협회·미국 BMI 모두 저작권 등록 대상이 아닙니다. 저작권료를 받으려면 사람이 실질적으로 만든 부분(예: 직접 쓴 가사)이 있어야 하며, 음저협의 AI 활용곡 기준은 2026년 12월 현재 확정 전입니다. 유통할 때는 AI 사용 사실을 공개하고, 재생 수 조작은 하지 마세요. 이 도구는 법률 자문이 아닙니다.</p>
 <div data-baro-ad></div>
 </div>
+<section class="soft"><div class="wrap" id="gipnext"></div></section>
 </main>
 <div data-baro-footer></div>
 <script src="/js/baro.js" data-root="/"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){BARO.renderLinks(['creator','content','solo','vibe','newsengine','bizauto'],"music-studio",document.getElementById("gipnext"))});</script>
 <script src="/music/studio/engine.js"></script>
 <script>
 (function(){
@@ -225,7 +228,7 @@ function exportJSON(){
 function credits(){
   return '['+S.playlist+'] 크레딧·AI 활용 기록 — '+stamp()+'\n도구: 클로드(기획·가사 초안), GIP 뮤직 스튜디오(연주 합성)\n\n'+S.songs.map(function(s,i){
     return String(i+1).padStart(2,'0')+'. '+s.title+' ('+LBL[s.genre]+', '+s.bpm+'BPM, '+s.key+' '+(s.mode==='minor'?'단조':'장조')+')\n  사람이 한 일: '+(s.human||'(기록 없음 — 직접 적어 주세요)')+'\n  작업 기록: '+(s.log.length?s.log.join(' / '):'없음')+'\n  가사: '+(s.lyrics!==s._orig?'사람이 수정함':'AI 초안 그대로')+'\n  보컬: 없음(연주곡)\n'}).join('\n')+
-  '\n※ 프롬프트만 넣어 AI가 전부 만든 부분은 저작권 등록 대상이 아닙니다. 유통할 때 AI 사용 사실을 공개하세요.\n';
+  '\n유튜브·SNS 설명란용 한 줄: 이 곡은 GIP 뮤직 스튜디오(https://baroapp.kr/music/studio/)로 기획·연주했습니다. AI 활용 + 사람 작사.\n'+'\n※ 프롬프트만 넣어 AI가 전부 만든 부분은 저작권 등록 대상이 아닙니다. 유통할 때 AI 사용 사실을 공개하세요.\n';
 }
 $('jsonOut').onclick=function(){if(!S.songs.length)return BARO.toast('먼저 곡을 불러오세요');dl(exportJSON(),'playlist_'+M.safeName(S.playlist)+'.json','application/json')};
 $('zip').onclick=function(){
@@ -233,6 +236,7 @@ $('zip').onclick=function(){
   S.songs.forEach(function(s,i){files.push({name:'lyrics/'+fname(i,'txt'),data:s.title+'\n\n'+s.lyrics+'\n'});if(S.audio[i])files.push({name:'audio/'+fname(i,'wav'),data:S.audio[i].wav})});
   dl(M.zip(files),'playlist_'+M.safeName(S.playlist)+'.zip','application/zip');BARO.toast('ZIP을 내려받았어요');
 };
+$('share').onclick=function(){BARO.share('GIP 뮤직 스튜디오 — 프롬프트 한 번에 10곡',S.songs.length?('「'+S.playlist+'」 '+S.songs.length+'곡을 무료로 만들었어요'):'')};
 $('play').onclick=function(){
   var aus=[].slice.call(document.querySelectorAll('.song audio')).filter(function(a){return a.src});if(!aus.length)return;
   aus.forEach(function(a,k){a.onended=function(){if(aus[k+1])aus[k+1].play()}});aus[0].play();
