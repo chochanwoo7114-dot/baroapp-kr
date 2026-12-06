@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>견적서 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="회사 정보와 품목만 넣으면 부가세까지 계산된 견적서를 만들어 바로 인쇄하거나 PDF로 저장할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/quote/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="견적서 만들기 — 설치 없이 바로"><meta property="og:description" content="회사 정보와 품목만 넣으면 부가세까지 계산된 견적서를 만들어 바로 인쇄하거나 PDF로 저장할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/quote/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "견적서 만들기 — 바로앱", "url": "https://baroapp.kr/apps/quote/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="quote">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>견적서 만들기</h1><p>회사 정보와 품목만 넣으면 부가세까지 계산된 견적서를 만들어 바로 인쇄하거나 PDF로 저장할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="F">보내는 회사</label><input id="F" value="(주)우리회사"></div>
+<div class="field"><label for="C">받는 곳</label><input id="C" value="○○상사 귀중"></div></div>
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">품목</th><th style="text-align:left">수량</th><th style="text-align:left">단가(원)</th></tr></thead><tbody></tbody></table>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 품목 추가</button><button type="button" class="btn" id="pr">인쇄·PDF 저장</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 회사·거래 정보는 이 기기 안에서만 쓰이며 저장·전송되지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var tb=document.querySelector('#tbl tbody');function row(a,b,c){var tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="품목" value="'+a+'"></td><td><input inputmode="numeric" aria-label="수량" value="'+b+'"></td><td><input inputmode="numeric" aria-label="단가" value="'+c+'"></td>';tb.appendChild(tr);tr.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc)});}
+row('홈페이지 제작','1','1,500,000');row('월 유지보수','12','100,000');$('add').onclick=function(){if(tb.children.length<15)row('','1','');};
+function calc(){var sum=0,rows='';tb.querySelectorAll('tr').forEach(function(tr){var v=tr.querySelectorAll('input'),q=BARO.num(v[1].value),p=BARO.num(v[2].value);if(!v[0].value&&!p)return;sum+=q*p;rows+='<tr><td>'+BARO.esc(v[0].value)+'</td><td>'+q+'</td><td>'+BARO.won(p)+'</td><td>'+BARO.won(q*p)+'</td></tr>';});
+var vat=Math.round(sum*0.1),d=new Date();
+$('out').innerHTML='<div style="text-align:center;font-size:24px;font-weight:900;letter-spacing:.3em">견 적 서</div><div>'+BARO.esc($('C').value)+'<br>작성일 '+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' · 발신 '+BARO.esc($('F').value)+'</div><table><tr><th>품목</th><th>수량</th><th>단가</th><th>금액</th></tr>'+rows+'<tr><td colspan="3">공급가액</td><td>'+BARO.won(sum)+'</td></tr><tr><td colspan="3">부가세</td><td>'+BARO.won(vat)+'</td></tr><tr><td colspan="3"><b>합계</b></td><td><b>'+BARO.won(sum+vat)+'</b></td></tr></table>';
+window._r='견적 합계 '+BARO.won(sum+vat)+' (부가세 포함)';}
+['F','C'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('pr').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast('팝업이 막혔어요');return;}w.document.write('<html><head><meta charset=utf-8><title>견적서</title><style>body{font-family:sans-serif;padding:40px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:8px}</style></head><body>'+$('out').innerHTML+'</body></html>');w.document.close();w.focus();w.print();};
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 견적서 만들기 https://baroapp.kr/apps/quote/');};
+$('shareBtn').onclick=function(){BARO.share('견적서 만들기 — 바로앱');};
+})();
+</script>
+</body></html>

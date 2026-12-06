@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP</title>
+<meta name="description" content="바로앱(baroapp.kr)은 이미 검증된 앱 유형을 설치 없이 바로 쓰는 웹앱으로 만든 GIP의 앱 백화점입니다. 복리·평단·마진 계산기, 업무 프롬프트, 정책자금·지원금 진단까지 무료로 바로 쓰세요.">
+<meta name="theme-color" content="#0F2347">
+<link rel="canonical" href="https://baroapp.kr/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP">
+<meta property="og:title" content="바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점">
+<meta property="og:description" content="검증된 앱만 골라 웹앱으로. 클릭 한 번이면 바로 실행, 가입·설치 없음.">
+<meta property="og:url" content="https://baroapp.kr/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BARO APP 바로앱","alternateName":"바로앱","url":"https://baroapp.kr/","publisher":{"@type":"Organization","name":"GIP Global Invest Partner","url":"https://globalinvestpartner.com/","logo":"https://baroapp.kr/assets/icon-512.png","telephone":"+82-2-783-3114"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "바로앱은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "이미 많은 사람이 쓰고 돈을 내는 것으로 검증된 앱 유형을 골라, 설치 없이 인터넷 주소만으로 바로 쓰는 웹앱으로 다시 만든 GIP의 앱 백화점입니다."}}, {"@type": "Question", "name": "정말 무료인가요? 가입해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "입점 앱은 모두 무료이며 가입·로그인 없이 바로 쓸 수 있습니다. 더 깊은 서비스가 필요할 때만 연결된 GIP 패밀리 사이트로 안내합니다."}}, {"@type": "Question", "name": "입력한 내용은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "계산과 정리는 모두 쓰시는 기기 안에서만 이루어지며 서버로 보내지 않습니다."}}, {"@type": "Question", "name": "휴대폰 앱처럼 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 브라우저 메뉴의 '홈 화면에 추가'를 누르면 앱 아이콘이 생기고, 한 번 연 앱은 인터넷이 끊겨도 열립니다."}}, {"@type": "Question", "name": "투자 추천을 해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. GIP와 바로앱은 금융투자업 인가 회사가 아니며, 금융 계산기는 모두 교육·정보 제공용입니다."}}, {"@type": "Question", "name": "새 앱은 언제 들어오나요?", "acceptedAnswer": {"@type": "Answer", "text": "매일 새 앱을 입점시키는 것이 목표이며, 새로 들어온 앱에는 NEW 표시가 붙습니다."}}]}</script>
+<style>
+.hero-masthead{background:radial-gradient(1200px 500px at 80% -10%,#24427f 0,transparent 60%),var(--navy);color:#fff;padding:64px 0 90px;overflow:hidden}
+.hero-masthead .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-masthead .badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:900;font-size:13px;padding:6px 14px;border-radius:999px}
+.hero-masthead h1{font-size:50px;line-height:1.2;margin:18px 0 6px;letter-spacing:-2px}
+.hero-masthead h1 em{font-style:normal;color:var(--gold)}
+.hero-masthead .sub{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--gold);margin:0 0 14px}
+.hero-masthead p.d{font-size:18px;opacity:.9;margin:0 0 26px}
+.hero-masthead .btn.ghost{color:#fff;margin-left:8px}
+.stats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.stats div{font-size:14px;opacity:.85}.stats b{display:block;font-size:30px;color:var(--gold);opacity:1;line-height:1.1}
+.tabbox{background:#fff;color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.tabbox img{display:block;width:150px;margin:0 auto 10px}
+.tabbox [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabbox [role=tab]{font:inherit;font-size:13px;font-weight:800;border:0;border-radius:999px;padding:7px 12px;background:var(--soft);color:var(--navy);cursor:pointer}
+.tabbox [role=tab][aria-selected=true]{background:var(--navy);color:#fff}
+.tabbox [role=tabpanel] p{margin:0;font-size:15px;min-height:96px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-40px;position:relative}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 26px rgba(15,35,71,.08);font-weight:800;color:var(--navy)}
+.step s{color:#9aa3b5;font-weight:600}.step.on{background:var(--gold);border-color:var(--gold)}
+.floors{display:flex;flex-direction:column;gap:12px}
+.floor{display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:start;border:1px solid var(--line);border-radius:18px;padding:20px 24px;background:#fff}
+.floor .lv{font-size:38px;font-weight:900;color:var(--navy);line-height:1}.floor .lv span{color:var(--gold)}
+.floor h3{margin:0;font-size:21px;color:var(--navy)}.floor p{margin:2px 0 10px;color:var(--mute);font-size:14px}
+.mini{display:flex;flex-wrap:wrap;gap:8px}.mini a{background:var(--soft);border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:700;font-size:14px;color:var(--navy)}
+.mini a:hover{background:var(--gold2)}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vcard{background:#fff;border-radius:16px;padding:22px;border-top:4px solid var(--gold)}
+.vcard b{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}.vcard p{margin:0;color:var(--mute);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:f}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.flow div::before{counter-increment:f;content:counter(f);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;align-items:center;justify-content:center;margin-bottom:6px}
+.flow b{display:block;color:var(--navy)}.flow p{margin:4px 0 0;color:var(--mute);font-size:14px}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:#fff}
+summary{font-weight:800;color:var(--navy);cursor:pointer}details p{margin:8px 0 0;color:var(--mute)}
+.recent{display:none;margin-top:14px;font-size:14px}.recent a{color:var(--gold);margin-right:10px}
+@media(max-width:860px){.hero-masthead .wrap{grid-template-columns:1fr}.hero-masthead h1{font-size:36px}.steps,.vgrid,.flow{grid-template-columns:repeat(2,1fr)}.floor{grid-template-columns:60px 1fr}}
+</style>
+</head>
+<body>
+<div data-baro-header></div>
+<main id="main">
+<section class="hero-masthead" aria-label="바로앱 소개"><div class="wrap">
+  <div>
+    <span class="badge">⚡ 오늘 문 열었어요 · 앱 20개 입점</span>
+    <h1>설치 없이,<br><em>바로</em> 쓰는 앱 백화점</h1>
+    <p class="sub">BARO APP · VERIFIED WEB APP DEPARTMENT STORE</p>
+    <p class="d">이미 많은 사람이 쓰는 것으로 검증된 앱만 골라 웹앱으로 다시 만들었습니다.<br>가입·다운로드·설치 없이, 링크 하나로 3초 만에 실행됩니다.</p>
+    <a class="btn" href="#today">오늘의 신상 앱 보기</a><a class="btn ghost" href="#floors">층별 안내</a>
+    <div class="recent" id="recent"></div>
+    <div class="stats"><div><b>20</b>입점 앱</div><div><b>4</b>개 층</div><div><b>24</b>개 GIP 서비스 연결</div><div><b>0</b>원 · 0초 설치</div></div>
+  </div>
+  <div class="tabbox" id="tabbox"><img src="/assets/baroapp-logo.png" alt="바로앱 BARO APP baroapp.kr 로고" width="150" height="229">
+    <div role="tablist" aria-label="바로앱 한눈에 보기"><button type="button" role="tab" id="t0" aria-controls="tp0" aria-selected="true">한눈에 보는 구조</button><button type="button" role="tab" id="t1" aria-controls="tp1" aria-selected="false">세 장면</button><button type="button" role="tab" id="t2" aria-controls="tp2" aria-selected="false">미국에서 검증</button><button type="button" role="tab" id="t3" aria-controls="tp3" aria-selected="false">서비스</button><button type="button" role="tab" id="t4" aria-controls="tp4" aria-selected="false">작동 방식</button></div><div role="tabpanel" id="tp0" aria-labelledby="t0" ><p>검증된 앱 유형 → 설치 없는 웹앱 → 4개 층 진열 → 결과 화면에서 GIP 24개 서비스로 연결. 손님은 무료 앱으로 들어와 필요한 서비스로 이어집니다.</p></div><div role="tabpanel" id="tp1" aria-labelledby="t1" hidden><p>① 카톡으로 받은 링크를 누른다 ② 3초 안에 계산·정리 결과를 본다 ③ &#x27;다음 단계&#x27; 카드로 더 깊은 GIP 서비스를 만난다.</p></div><div role="tabpanel" id="tp2" aria-labelledby="t2" hidden><p>HubSpot은 2006년 무료 진단 도구 Website Grader로 400만 개 넘는 사이트를 진단하며 고객을 모았고, Omni Calculator는 무료 계산기만으로 한 달 방문 1,800만 회 규모의 사이트로 컸습니다.</p></div><div role="tabpanel" id="tp3" aria-labelledby="t3" hidden><p>1층 금융·투자, 2층 AI·업무 자동화, 3층 미디어·출판, 4층 정책자금·비즈니스. 오늘 앱 10개로 문을 열고 매일 새 앱이 입점합니다.</p></div><div role="tabpanel" id="tp4" aria-labelledby="t4" hidden><p>가입·설치·광고 팝업 없음. 입력값은 기기 안에서만 계산. 홈 화면에 추가하면 앱처럼, 끊겨도 열리는 오프라인 지원.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="steps" aria-label="기존 앱과 바로앱 비교">
+  <div class="step"><s>스토어 검색</s></div><div class="step"><s>다운로드</s></div><div class="step"><s>설치·업데이트</s></div><div class="step on">⚡ 클릭 한 번, 바로 실행</div>
+</div></div>
+
+<section id="today"><div class="wrap">
+  <span class="eyebrow">Today's New Arrivals</span>
+  <h2>오늘의 신상 앱 10</h2>
+  <p class="lead">전체 20개 앱은 아래 층별 안내에서 볼 수 있어요. 모두 무료, 가입 없이 바로 씁니다. 결과를 친구에게 카톡으로 보내 보세요.</p>
+  <div class="grid"><a class="card" href="/apps/loan/"><span class="fl">1F</span><span class=new>NEW</span><h3>대출 이자 계산기</h3><p>매달 낼 돈과 총이자</p><p style="font-size:13px">상환 방식 3가지를 한 번에 비교</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/savings/"><span class="fl">1F</span><span class=new>NEW</span><h3>적금 vs 예금 비교</h3><p>같은 돈, 어디에 넣을까?</p><p style="font-size:13px">세후 이자 차이를 바로</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/dividend/"><span class="fl">1F</span><span class=new>NEW</span><h3>배당 수익 계산기</h3><p>월 배당 목표에 필요한 돈</p><p style="font-size:13px">세후 월 배당·필요 투자금 역산</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/kidsquiz/"><span class="fl">1F</span><span class=new>NEW</span><h3>어린이 경제 퀴즈</h3><p>10문제로 배우는 돈 상식</p><p style="font-size:13px">해설로 바로 배우는 퀴즈</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/severance/"><span class="fl">2F</span><span class=new>NEW</span><h3>퇴직금 계산기</h3><p>평균임금으로 예상 퇴직금</p><p style="font-size:13px">입사·퇴사일만 넣으면 계산</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/vat/"><span class="fl">2F</span><span class=new>NEW</span><h3>부가세 계산기</h3><p>공급가 ↔ 합계 1초 변환</p><p style="font-size:13px">양방향 부가세 계산</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/quote/"><span class="fl">2F</span><span class=new>NEW</span><h3>견적서 만들기</h3><p>부가세 포함 견적서 인쇄</p><p style="font-size:13px">품목만 넣으면 견적서 완성</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/ytdesc/"><span class="fl">3F</span><span class=new>NEW</span><h3>유튜브 설명란 만들기</h3><p>설명란·구간·해시태그 완성</p><p style="font-size:13px">검색에 걸리는 설명란 틀</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/pagecheck/"><span class="fl">3F</span><span class=new>NEW</span><h3>상세페이지 문구 점검기</h3><p>과장 광고 위험어 점검</p><p style="font-size:13px">표시·광고 위험어와 구매 안내 점검</p><span class="go">바로 쓰기 →</span></a><a class="card" href="/apps/rentconv/"><span class="fl">4F</span><span class=new>NEW</span><h3>전월세 전환 계산기</h3><p>적정 월세·법정 상한</p><p style="font-size:13px">전세↔월세 전환과 상한 확인</p><span class="go">바로 쓰기 →</span></a></div>
+</div></section>
+
+<section id="floors" class="soft"><div class="wrap">
+  <span class="eyebrow">Floor Guide</span>
+  <h2>층별 안내</h2>
+  <p class="lead">분야별로 엄선한 앱이 층마다 입점해 있습니다.</p>
+  <div class="floors"><div class="floor" id="floor-4F"><div class="lv">4<span>F</span></div><div><h3>정책자금·비즈니스</h3><p>지원금·정책자금·사업 진단 · 입점 3개</p><div class="mini"><a href="/apps/fundcheck/">정책자금 1분 자격 진단</a><a href="/apps/benefit/">우리 집 지원금 찾기</a><a href="/apps/rentconv/">전월세 전환 계산기</a></div></div></div><div class="floor" id="floor-3F"><div class="lv">3<span>F</span></div><div><h3>미디어·출판</h3><p>보도자료·영상·콘텐츠 제작 · 입점 4개</p><div class="mini"><a href="/apps/headline/">보도자료 제목 점검기</a><a href="/apps/shorts/">쇼츠 제목 10개 만들기</a><a href="/apps/ytdesc/">유튜브 설명란 만들기</a><a href="/apps/pagecheck/">상세페이지 문구 점검기</a></div></div></div><div class="floor" id="floor-2F"><div class="lv">2<span>F</span></div><div><h3>AI·업무 자동화</h3><p>AI 지시문·회의·1인 사업 · 입점 6개</p><div class="mini"><a href="/apps/prompt/">업무 프롬프트 만들기</a><a href="/apps/minutes/">회의 할 일 뽑기</a><a href="/apps/margin/">1인 사업 마진 계산기</a><a href="/apps/severance/">퇴직금 계산기</a><a href="/apps/vat/">부가세 계산기</a><a href="/apps/quote/">견적서 만들기</a></div></div></div><div class="floor" id="floor-1F"><div class="lv">1<span>F</span></div><div><h3>금융·투자</h3><p>저축·복리·투자 계산 교육 · 입점 7개</p><div class="mini"><a href="/apps/compound/">복리 계산기</a><a href="/apps/allowance/">용돈 목표 저금통</a><a href="/apps/avgprice/">물타기 평단 계산기</a><a href="/apps/loan/">대출 이자 계산기</a><a href="/apps/savings/">적금 vs 예금 비교</a><a href="/apps/dividend/">배당 수익 계산기</a><a href="/apps/kidsquiz/">어린이 경제 퀴즈</a></div></div></div></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2>무료 앱 하나가 GIP 24개 서비스로 이어집니다</h2>
+  <p class="lead">바로앱의 모든 결과 화면 아래에는 그 결과와 이어지는 GIP 패밀리 서비스가 연결돼 있습니다.</p>
+  <div class="flow">
+    <div><b>링크로 들어온다</b><p>검색·카톡·유튜브 쇼츠에서 링크 하나로 바로 실행</p></div>
+    <div><b>3초 안에 결과</b><p>복리·평단·마진·지원금 등 답을 즉시 확인</p></div>
+    <div><b>다음 단계 연결</b><p>결과에 맞는 GIP 서비스 카드로 자연스럽게 이동</p></div>
+    <div><b>다시 찾아온다</b><p>홈 화면 추가·오프라인 지원으로 단골이 된다</p></div>
+  </div>
+  <p style="margin-top:20px"><a class="btn navy" href="/connect/">GIP 24개 서비스 연결표 보기</a></p>
+</div></section>
+
+<section id="verify" class="soft"><div class="wrap">
+  <span class="eyebrow">Verification</span>
+  <h2>바로앱 검증 기준 4가지</h2>
+  <p class="lead">이 거름망을 통과한 앱만 입점합니다.</p>
+  <div class="vgrid">
+    <div class="vcard"><b>① 수요 검증</b><p>이미 많은 사람이 쓰거나 돈을 내는 것으로 확인된 앱 유형만 고릅니다.</p></div>
+    <div class="vcard"><b>② 불편 해결</b><p>사용자가 답답해하는 순간 하나를 3초 안에 해결하는지 봅니다.</p></div>
+    <div class="vcard"><b>③ 설치 없는 실행</b><p>링크로 바로 열리고, 홈 화면 추가·오프라인으로 앱처럼 씁니다.</p></div>
+    <div class="vcard"><b>④ 안전·신뢰</b><p>입력값은 기기 안에서만 처리하고 운영사·고지문을 밝힙니다.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:860px">
+  <span class="eyebrow">FAQ</span>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>바로앱은 무엇인가요?</summary><p>이미 많은 사람이 쓰고 돈을 내는 것으로 검증된 앱 유형을 골라, 설치 없이 인터넷 주소만으로 바로 쓰는 웹앱으로 다시 만든 GIP의 앱 백화점입니다.</p></details><details><summary>정말 무료인가요? 가입해야 하나요?</summary><p>입점 앱은 모두 무료이며 가입·로그인 없이 바로 쓸 수 있습니다. 더 깊은 서비스가 필요할 때만 연결된 GIP 패밀리 사이트로 안내합니다.</p></details><details><summary>입력한 내용은 어디에 저장되나요?</summary><p>계산과 정리는 모두 쓰시는 기기 안에서만 이루어지며 서버로 보내지 않습니다.</p></details><details><summary>휴대폰 앱처럼 쓸 수 있나요?</summary><p>네. 브라우저 메뉴의 &#x27;홈 화면에 추가&#x27;를 누르면 앱 아이콘이 생기고, 한 번 연 앱은 인터넷이 끊겨도 열립니다.</p></details><details><summary>투자 추천을 해 주나요?</summary><p>아닙니다. GIP와 바로앱은 금융투자업 인가 회사가 아니며, 금융 계산기는 모두 교육·정보 제공용입니다.</p></details><details><summary>새 앱은 언제 들어오나요?</summary><p>매일 새 앱을 입점시키는 것이 목표이며, 새로 들어온 앱에는 NEW 표시가 붙습니다.</p></details>
+</div></section>
+
+<section class="fam soft" id="family" aria-label="GIP 패밀리"><div class="wrap">
+  <span class="eyebrow">GIP Family</span>
+  <h2>GIP 패밀리 24</h2>
+  <p class="lead">배너를 누르면 해당 홈페이지로 이동합니다.</p>
+  <ul><li><a href="https://globalinvestpartner.com/?utm_source=baroapp&amp;utm_medium=family" style="--c:#0B1F3A" target="_blank" rel="noopener"><span class="en">GIP</span><span class="ko">GIP 지주</span><span class="ds">20개 패밀리 사이트의 관문</span></a></li><li><a href="https://intelcore.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#1E3A8A" target="_blank" rel="noopener"><span class="en">INTELCORE</span><span class="ko">인텔코어</span><span class="ds">경제 인텔리전스·투자 교육</span></a></li><li><a href="https://bizauto.co.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#0F766E" target="_blank" rel="noopener"><span class="en">BIZAUTO</span><span class="ko">일손덜기</span><span class="ds">중소기업 업무 자동화</span></a></li><li><a href="https://policyfund.co.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#1D4ED8" target="_blank" rel="noopener"><span class="en">POLICY FUND</span><span class="ko">정책자금</span><span class="ds">기업 정책자금 길잡이</span></a></li><li><a href="https://bojo24.co.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#15803D" target="_blank" rel="noopener"><span class="en">BOJO24</span><span class="ko">보조24</span><span class="ds">국민 개인·가구 정부 지원금</span></a></li><li><a href="https://kidsmoneyai.com/?utm_source=baroapp&amp;utm_medium=family" style="--c:#F59E0B" target="_blank" rel="noopener"><span class="en">KIDSMONEY</span><span class="ko">용돈학교</span><span class="ds">어린이·청소년 금융 교육</span></a></li><li><a href="https://newsengineai.com/?utm_source=baroapp&amp;utm_medium=family" style="--c:#B91C1C" target="_blank" rel="noopener"><span class="en">NEWSENGINE</span><span class="ko">뉴스엔진</span><span class="ds">매체 운영·보도자료·IR</span></a></li><li><a href="https://www.gipax.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#1D4ED8" target="_blank" rel="noopener"><span class="en">GIP-AITX</span><span class="ko">일터새단장</span><span class="ds">중소기업 AI 전환 본부</span></a></li><li><a href="https://www.gipax.kr/crew?utm_source=baroapp&amp;utm_medium=family" style="--c:#EA580C" target="_blank" rel="noopener"><span class="en">MONTHLY CREW</span><span class="ko">단골제작소</span><span class="ds">월 정액 디자인·영상·카피</span></a></li><li><a href="https://www.gipax.kr/vibe?utm_source=baroapp&amp;utm_medium=family" style="--c:#7C3AED" target="_blank" rel="noopener"><span class="en">VIBE BUILD</span><span class="ko">말로뚝딱</span><span class="ds">코딩 없이 말로 앱 만들기</span></a></li><li><a href="https://www.gipax.kr/agentops?utm_source=baroapp&amp;utm_medium=family" style="--c:#059669" target="_blank" rel="noopener"><span class="en">AGENT OPS</span><span class="ko">척척일꾼</span><span class="ds">AI가 일하고 사람은 승인</span></a></li><li><a href="https://www.gipax.kr/d2c?utm_source=baroapp&amp;utm_medium=family" style="--c:#DB2777" target="_blank" rel="noopener"><span class="en">D2C LAB</span><span class="ko">내상표가게</span><span class="ds">AI로 운영하는 내 브랜드</span></a></li><li><a href="https://www.gipax.kr/saas?utm_source=baroapp&amp;utm_medium=family" style="--c:#2563EB" target="_blank" rel="noopener"><span class="en">MICRO SAAS</span><span class="ko">마이크로사스</span><span class="ds">AI 구독 도구 기획·운영</span></a></li><li><a href="https://www.gipax.kr/agentbuild?utm_source=baroapp&amp;utm_medium=family" style="--c:#0891B2" target="_blank" rel="noopener"><span class="en">AGENT BUILD</span><span class="ko">에이전트빌드</span><span class="ds">업종별 AI 에이전트 구축</span></a></li><li><a href="https://www.gipax.kr/solo?utm_source=baroapp&amp;utm_medium=family" style="--c:#9333EA" target="_blank" rel="noopener"><span class="en">SOLO AI</span><span class="ko">나홀로사장</span><span class="ds">AI 1인 창조기업</span></a></li><li><a href="https://www.gipax.kr/lens?utm_source=baroapp&amp;utm_medium=family" style="--c:#E11D48" target="_blank" rel="noopener"><span class="en">LENS AI</span><span class="ko">찰칵사진관</span><span class="ds">AI 프로필·제품 사진</span></a></li><li><a href="https://www.gipax.kr/content?utm_source=baroapp&amp;utm_medium=family" style="--c:#CA8A04" target="_blank" rel="noopener"><span class="en">CONTENT FACTORY</span><span class="ko">콘텐츠방앗간</span><span class="ds">AI 콘텐츠 에이전시</span></a></li><li><a href="https://www.gipax.kr/creator?utm_source=baroapp&amp;utm_medium=family" style="--c:#C026D3" target="_blank" rel="noopener"><span class="en">CREATOR SCHOOL</span><span class="ko">크리에이터스쿨</span><span class="ds">지식 크리에이터 과정</span></a></li><li><a href="https://www.gipax.kr/niche?utm_source=baroapp&amp;utm_medium=family" style="--c:#4D7C0F" target="_blank" rel="noopener"><span class="en">NICHE LAB</span><span class="ko">니치랩</span><span class="ds">한 업종 전문 AI 도입</span></a></li><li><a href="https://intelcore.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#0E7490" target="_blank" rel="noopener"><span class="en">Q-LENS</span><span class="ko">큐렌즈</span><span class="ds">숫자로 읽는 시장 교육</span></a></li><li><a href="https://intelcore.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#DC2626" target="_blank" rel="noopener"><span class="en">STOCKRADAR</span><span class="ko">상한가 레이더</span><span class="ds">급등 복기 교육용 레이더</span></a></li><li><a href="https://newsengineai.com/?utm_source=baroapp&amp;utm_medium=family" style="--c:#334155" target="_blank" rel="noopener"><span class="en">MEDIA &amp; IR</span><span class="ko">미디어IR</span><span class="ds">언론 PR·IR 스토리보드</span></a></li><li><a href="https://fingame.kr/?utm_source=baroapp&amp;utm_medium=family" style="--c:#16A34A" target="_blank" rel="noopener"><span class="en">FINGAME</span><span class="ko">핀게임</span><span class="ds">게임으로 배우는 금융</span></a></li><li><a href="https://matgimai.com/?utm_source=baroapp&amp;utm_medium=family" style="--c:#111827" target="_blank" rel="noopener"><span class="en">MATGIM AI</span><span class="ko">맡김AI</span><span class="ds">CEO를 위한 AI 비서</span></a></li></ul>
+</div></section>
+</main>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('#tabbox [role=tab]')),i=0,timer;
+  function show(n){i=n;tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===n?'true':'false');document.getElementById('tp'+k).hidden=k!==n;});}
+  tabs.forEach(function(t,k){t.addEventListener('click',function(){show(k);clearInterval(timer);});});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(function(){show((i+1)%tabs.length);},5000);
+  document.getElementById('tabbox').addEventListener('mouseenter',function(){clearInterval(timer);});
+  var r=BARO.store.get('recent',[]);
+  if(r.length){BARO.load('apps').then(function(d){var m={};d.apps.forEach(function(a){m[a.id]=a});var el=document.getElementById('recent');el.innerHTML='최근 쓴 앱: '+r.filter(function(x){return m[x]}).map(function(x){return '<a href="'+m[x].path+'">'+BARO.esc(m[x].name)+'</a>'}).join('');el.style.display='block';});}
+})();
+</script>
+</body>
+</html>

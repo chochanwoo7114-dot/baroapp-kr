@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>복리 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="처음 넣는 돈과 매달 모으는 돈, 연 수익률, 기간을 넣으면 몇 년 뒤 금액과 이자를 바로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/compound/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="복리 계산기 — 설치 없이 바로"><meta property="og:description" content="처음 넣는 돈과 매달 모으는 돈, 연 수익률, 기간을 넣으면 몇 년 뒤 금액과 이자를 바로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/compound/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "복리 계산기 — 바로앱", "url": "https://baroapp.kr/apps/compound/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="compound">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>복리 계산기</h1><p>처음 넣는 돈과 매달 모으는 돈, 연 수익률, 기간을 넣으면 몇 년 뒤 금액과 이자를 바로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="p">처음 넣는 돈(원)</label><input id="p" inputmode="numeric" value="1,000,000"></div>
+<div class="field"><label for="m">매달 모으는 돈(원)</label><input id="m" inputmode="numeric" value="300,000"></div></div>
+<div class="row2"><div class="field"><label for="r">연 수익률(%)</label><input id="r" inputmode="decimal" value="4"></div>
+<div class="field"><label for="n">기간(년)</label><input id="n" inputmode="numeric" value="10"></div></div>
+<div class="field"><label><input type="checkbox" id="tax" style="width:auto"> 이자소득세 15.4% 빼고 보기</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">매달 말에 넣고 매달 이자가 붙는 방식(월 복리)으로 계산한 예시입니다. 실제 상품의 이자 계산 방식·세금·수수료에 따라 달라집니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var P=BARO.num(p.value),M=BARO.num(m.value),r=BARO.num(r_.value)/100,n=Math.min(60,Math.max(1,Math.round(BARO.num(n_.value)))),i=r/12,rows='',bal=P;
+for(var y=1;y<=n;y++){for(var k=0;k<12;k++){bal=bal*(1+i)+M;}var pr=P+M*12*y;rows+='<tr><td>'+y+'년</td><td>'+BARO.won(pr)+'</td><td>'+BARO.won(bal)+'</td></tr>';}
+var prin=P+M*12*n,int=bal-prin;if(tax.checked){int=int*(1-0.154);bal=prin+int;}
+out.innerHTML='<div>'+n+'년 뒤 예상 금액</div><div class="big">'+BARO.won(bal)+'</div><div>낸 돈 '+BARO.won(prin)+' · 늘어난 돈 '+BARO.won(int)+(tax.checked?' (세후)':'')+'</div><table><tr><th>기간</th><th>낸 돈</th><th>예상 금액(세전)</th></tr>'+rows+'</table>';
+window._r=n+'년 뒤 예상 '+BARO.won(bal)+' (낸 돈 '+BARO.won(prin)+')';}
+var p=$('p'),m=$('m'),r_=$('r'),n_=$('n'),tax=$('tax'),out=$('out');[p,m,r_,n_,tax].forEach(function(e){e.addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 복리 계산기 https://baroapp.kr/apps/compound/');};
+$('shareBtn').onclick=function(){BARO.share('복리 계산기 — 바로앱');};
+})();
+</script>
+</body></html>

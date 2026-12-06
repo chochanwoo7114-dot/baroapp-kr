@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배당 수익 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="투자금과 배당수익률로 세후 연·월 배당을 계산하고, 거꾸로 원하는 월 배당에 필요한 투자금도 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/dividend/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="배당 수익 계산기 — 설치 없이 바로"><meta property="og:description" content="투자금과 배당수익률로 세후 연·월 배당을 계산하고, 거꾸로 원하는 월 배당에 필요한 투자금도 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/dividend/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "배당 수익 계산기 — 바로앱", "url": "https://baroapp.kr/apps/dividend/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="dividend">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>배당 수익 계산기</h1><p>투자금과 배당수익률로 세후 연·월 배당을 계산하고, 거꾸로 원하는 월 배당에 필요한 투자금도 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="A">투자금(원)</label><input id="A" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="Y">배당수익률(%)</label><input id="Y" inputmode="decimal" value="4"></div></div>
+<div class="field"><label for="G">원하는 월 배당(세후, 원)</label><input id="G" inputmode="numeric" value="1,000,000"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">배당소득세 15.4% 기준 교육용 계산이며 특정 종목 추천이 아닙니다. 배당은 줄거나 없어질 수 있고, 금융소득 2천만 원 초과 시 종합과세 대상이 될 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var A=BARO.num($('A').value),y=BARO.num($('Y').value)/100,G=BARO.num($('G').value),T=0.846,yr=A*y*T,need=y?G*12/(y*T):0;
+$('out').innerHTML='<div>세후 한 달 평균 배당</div><div class="big">'+BARO.won(yr/12)+'</div><div>세후 1년 '+BARO.won(yr)+' (세전 '+BARO.won(A*y)+')</div><div style="margin-top:8px">월 '+BARO.won(G)+'을 받으려면 투자금 약 <b>'+BARO.won(need)+'</b>이 필요해요.</div>';
+window._r='월 배당 '+BARO.won(yr/12)+' / 목표 월 '+BARO.won(G)+'에 필요한 투자금 '+BARO.won(need);}
+['A','Y','G'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 배당 수익 계산기 https://baroapp.kr/apps/dividend/');};
+$('shareBtn').onclick=function(){BARO.share('배당 수익 계산기 — 바로앱');};
+})();
+</script>
+</body></html>

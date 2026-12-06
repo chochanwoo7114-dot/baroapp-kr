@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>물타기 평단 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="여러 번 나눠 산 가격과 수량을 넣으면 평균 매수 단가와 현재가 기준 수익률을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/avgprice/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="물타기 평단 계산기 — 설치 없이 바로"><meta property="og:description" content="여러 번 나눠 산 가격과 수량을 넣으면 평균 매수 단가와 현재가 기준 수익률을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/avgprice/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "물타기 평단 계산기 — 바로앱", "url": "https://baroapp.kr/apps/avgprice/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="avgprice">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>물타기 평단 계산기</h1><p>여러 번 나눠 산 가격과 수량을 넣으면 평균 매수 단가와 현재가 기준 수익률을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">회차</th><th style="text-align:left">산 가격(원)</th><th style="text-align:left">수량(주)</th></tr></thead><tbody></tbody></table>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 매수 추가</button></div>
+<div class="field" style="margin-top:14px"><label for="cur">지금 가격(원)</label><input id="cur" inputmode="numeric" value="48,000"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 계산기이며 매수·매도 권유가 아닙니다. 거래 수수료와 세금은 빠져 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var tb=document.querySelector('#tbl tbody');
+function row(p,q){var i=tb.children.length+1;var tr=document.createElement('tr');tr.innerHTML='<td>'+i+'차</td><td><input inputmode="numeric" aria-label="'+i+'차 가격" value="'+p+'"></td><td><input inputmode="numeric" aria-label="'+i+'차 수량" value="'+q+'"></td>';tb.appendChild(tr);tr.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc)});}
+row('60,000','10');row('50,000','10');$('add').onclick=function(){if(tb.children.length<10){row('','');}};
+function calc(){var sp=0,sq=0;tb.querySelectorAll('tr').forEach(function(tr){var v=tr.querySelectorAll('input');var p=BARO.num(v[0].value),q=BARO.num(v[1].value);sp+=p*q;sq+=q;});
+var o=$('out');if(!sq){o.innerHTML='가격과 수량을 넣어 주세요.';return;}var avg=sp/sq,c=BARO.num($('cur').value),pl=(c-avg)*sq,rt=avg?(c/avg-1)*100:0;
+o.innerHTML='<div>평균 매수 단가</div><div class="big">'+BARO.won(avg)+'</div><div>총 '+sq.toLocaleString('ko-KR')+'주 · 들어간 돈 '+BARO.won(sp)+'</div><div>지금 가격 기준 '+(pl>=0?'+':'')+BARO.won(pl)+' ('+(rt>=0?'+':'')+rt.toFixed(2)+'%)</div><div style="margin-top:6px">본전 가격: '+BARO.won(avg)+' (수수료·세금 제외)</div>';
+window._r='평균 단가 '+BARO.won(avg)+', 수익률 '+rt.toFixed(2)+'%';}
+$('cur').addEventListener('input',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 물타기 평단 계산기 https://baroapp.kr/apps/avgprice/');};
+$('shareBtn').onclick=function(){BARO.share('물타기 평단 계산기 — 바로앱');};
+})();
+</script>
+</body></html>

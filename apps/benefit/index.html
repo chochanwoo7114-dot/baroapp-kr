@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 집 지원금 찾기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="가구 상황을 고르면 확인해 볼 만한 정부 지원·복지 제도 목록과 신청 창구를 정리해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/benefit/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="우리 집 지원금 찾기 — 설치 없이 바로"><meta property="og:description" content="가구 상황을 고르면 확인해 볼 만한 정부 지원·복지 제도 목록과 신청 창구를 정리해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/benefit/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "우리 집 지원금 찾기 — 바로앱", "url": "https://baroapp.kr/apps/benefit/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="benefit">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>우리 집 지원금 찾기</h1><p>가구 상황을 고르면 확인해 볼 만한 정부 지원·복지 제도 목록과 신청 창구를 정리해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>우리 집에 해당하는 것을 모두 고르세요</label><div class="chips" id="c"></div></div>
+<div class="result" id="out" aria-live="polite">해당하는 항목을 눌러 보세요.</div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">제도 이름만 안내하며 실제 자격(소득·재산·나이 기준)과 금액은 해마다 바뀝니다. 복지로·정부24 또는 주민센터에서 꼭 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var C=[['preg','임신·출산 예정'],['baby','0~7세 자녀'],['kid','초·중·고 자녀'],['univ','대학생 자녀'],['youth','19~34세 청년'],['senior','65세 이상'],['dis','장애가 있는 가족'],['low','소득이 적은 가구'],['job','일자리를 찾는 중'],['rent','무주택·전월세'],['solo','1인 가구'],['work','근로·사업소득 있음']];
+var B={preg:['첫만남이용권','임신·출산 진료비 지원(국민행복카드)'],baby:['부모급여(0~1세)','아동수당','보육료·양육수당'],kid:['교육급여·교육비 지원(소득 기준)','아동수당 연령 확인'],univ:['국가장학금','학자금 대출'],youth:['청년도약계좌','청년 월세 지원','국민취업지원제도'],senior:['기초연금','노인 일자리','에너지바우처'],dis:['장애인연금','장애수당','활동지원서비스'],low:['생계·의료·주거급여','에너지바우처','긴급복지 지원'],job:['국민취업지원제도','실업급여(고용보험 가입 이력)','내일배움카드'],rent:['주거급여','청년·신혼 전월세 대출','청년 월세 지원'],solo:['1인 가구 맞춤 지자체 지원(지역별)'],work:['근로장려금','자녀장려금']};
+$('c').innerHTML=C.map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');
+$('c').onclick=function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');res();};
+function res(){var sel=[].slice.call(document.querySelectorAll('#c [aria-pressed=true]')).map(function(b){return b.dataset.v});var set=[];sel.forEach(function(k){B[k].forEach(function(x){if(set.indexOf(x)<0)set.push(x)})});
+if(!set.length){$('out').textContent='해당하는 항목을 눌러 보세요.';window._r='';return;}
+$('out').innerHTML='<div><b>확인해 볼 제도 '+set.length+'가지</b></div><ul>'+set.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div>신청 창구: 복지로(bokjiro.go.kr) · 정부24 · 가까운 행정복지센터(주민센터) · 근로·자녀장려금은 홈택스</div>';window._r=set.map(function(x){return '· '+x}).join('\n');}
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 우리 집 지원금 찾기 https://baroapp.kr/apps/benefit/');};
+$('shareBtn').onclick=function(){BARO.share('우리 집 지원금 찾기 — 바로앱');};
+})();
+</script>
+</body></html>

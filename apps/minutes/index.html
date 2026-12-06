@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회의 할 일 뽑기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="회의 메모를 붙여 넣으면 &#x27;해야 할 일&#x27; 문장만 골라 담당자·기한과 함께 표로 정리합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/minutes/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="회의 할 일 뽑기 — 설치 없이 바로"><meta property="og:description" content="회의 메모를 붙여 넣으면 &#x27;해야 할 일&#x27; 문장만 골라 담당자·기한과 함께 표로 정리합니다."><meta property="og:url" content="https://baroapp.kr/apps/minutes/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "회의 할 일 뽑기 — 바로앱", "url": "https://baroapp.kr/apps/minutes/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="minutes">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>회의 할 일 뽑기</h1><p>회의 메모를 붙여 넣으면 &#x27;해야 할 일&#x27; 문장만 골라 담당자·기한과 함께 표로 정리합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="txt">회의 메모 붙여 넣기</label><textarea id="txt">- 신제품 가격은 다음 회의에서 확정
+- @김과장 12/10까지 홍보 문안 초안 작성
+- 이대리님 거래처 견적서 금요일까지 보내기
+- 매출 보고는 월말에 정리해서 공유 요청
+- 점심 메뉴 의견 나눔</textarea></div>
+<div class="tools-row"><button type="button" class="btn" id="go">할 일 뽑기</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">문장 속 표현(&quot;~까지&quot;, &quot;작성&quot;, &quot;@이름&quot; 등)으로 할 일을 고르는 간이 도구입니다. 메모는 이 기기 밖으로 나가지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var KW=/(해야|하기|까지|작성|보내|제출|확인|검토|준비|정리|공유|요청|연락|전달|확정|올리|만들|예약|결제|처리)/;
+var DUE=/(\d{1,2}\s*[\/.월]\s*\d{1,2}\s*일?|오늘|내일|모레|이번\s*주|다음\s*주|[월화수목금토일]요일|월말|월초|주말|금주|차주|\d+일\s*(안|내))/;
+var WHO=/@([가-힣A-Za-z]{2,6})|([가-힣]{2,4})\s*(님|씨|과장|대리|팀장|부장|차장|사원|대표|실장)/;
+function go(){var lines=$('txt').value.split(/\n|(?<=[.!?])\s/).map(function(s){return s.replace(/^[\s\-•*·\d.)]+/,'').trim()}).filter(Boolean);var rows=[],txt='';
+lines.forEach(function(l){if(!KW.test(l))return;var w=l.match(WHO),d=l.match(DUE);var who=w?(w[1]||(w[2]+(w[3]==='님'||w[3]==='씨'?'':' '+w[3]))):'미정';var due=d?d[0]:'미정';rows.push([l,who,due]);txt+='☐ '+l+' / 담당: '+who+' / 기한: '+due+'\n';});
+if(!rows.length){$('out').innerHTML='할 일로 보이는 문장을 찾지 못했어요. "~까지 ~하기"처럼 적어 보세요.';return;}
+$('out').innerHTML='<div><b>할 일 '+rows.length+'건</b></div><table><tr><th>할 일</th><th>담당</th><th>기한</th></tr>'+rows.map(function(r){return '<tr><td>'+BARO.esc(r[0])+'</td><td>'+BARO.esc(r[1])+'</td><td>'+BARO.esc(r[2])+'</td></tr>'}).join('')+'</table>';window._r=txt;}
+$('go').onclick=go;go();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 회의 할 일 뽑기 https://baroapp.kr/apps/minutes/');};
+$('shareBtn').onclick=function(){BARO.share('회의 할 일 뽑기 — 바로앱');};
+})();
+</script>
+</body></html>

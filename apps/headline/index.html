@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보도자료 제목 점검기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="보도자료·기사 제목을 넣으면 길이, 숫자, 회사·제품명, 상투어 여부를 따져 100점 만점으로 진단하고 고칠 점을 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/headline/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="보도자료 제목 점검기 — 설치 없이 바로"><meta property="og:description" content="보도자료·기사 제목을 넣으면 길이, 숫자, 회사·제품명, 상투어 여부를 따져 100점 만점으로 진단하고 고칠 점을 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/headline/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "보도자료 제목 점검기 — 바로앱", "url": "https://baroapp.kr/apps/headline/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="headline">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>보도자료 제목 점검기</h1><p>보도자료·기사 제목을 넣으면 길이, 숫자, 회사·제품명, 상투어 여부를 따져 100점 만점으로 진단하고 고칠 점을 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="h">제목</label><input id="h" value="GIP, 설치 없이 바로 쓰는 앱 백화점 '바로앱' 열어…첫날 앱 10종 공개"></div>
+<div class="field"><label for="k">꼭 들어가야 할 이름(회사·제품)</label><input id="k" value="바로앱"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">40년 편집국 경험을 바탕으로 만든 기본 점검표입니다. 매체마다 제목 기준이 다를 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var CL=['최고','혁신적','획기적','국내 최초','세계 최초','업계 최초','차별화된','최상의','완벽','대박','충격'];
+function chk(){var h=$('h').value.trim(),k=$('k').value.trim(),s=0,t=[],len=h.replace(/\s/g,'').length;
+if(len>=18&&len<=38){s+=25;}else t.push(len<18?'제목이 짧아요('+len+'자). 무엇이 달라졌는지 한 마디 더 넣으세요.':'제목이 길어요('+len+'자). 포털에서 잘릴 수 있어 38자 안쪽을 권해요.');
+if(/\d/.test(h)){s+=20;}else t.push('숫자(규모·기간·순위)를 넣으면 눈에 잘 띄어요.');
+if(k&&h.indexOf(k)>-1){s+=20;}else t.push('회사·제품 이름이 제목에 없어요.');
+var cl=CL.filter(function(w){return h.indexOf(w)>-1});if(!cl.length){s+=15;}else t.push('근거 없는 상투어('+cl.join(', ')+')는 빼고 사실로 보여 주세요.');
+if(/(열어|출시|공개|선정|돌파|확대|체결|도입|개발|선보|시작)/.test(h)){s+=10;}else t.push('무슨 일이 있었는지 보여 주는 동사(출시·공개·체결 등)를 넣으세요.');
+if(!/[!?]{2,}|!/.test(h)){s+=10;}else t.push('느낌표는 기사 제목에서 신뢰를 떨어뜨려요.');
+var g=s>=90?'아주 좋아요':s>=70?'좋아요':s>=50?'보통':'고쳐 볼까요';
+$('out').innerHTML='<div>제목 점수</div><div class="big">'+s+'점 · '+g+'</div>'+(t.length?'<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div>고칠 점이 없어요. 바로 송출해도 좋습니다.</div>');window._r='제목 점수 '+s+'점: '+h;}
+['h','k'].forEach(function(i){$(i).addEventListener('input',chk)});chk();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 보도자료 제목 점검기 https://baroapp.kr/apps/headline/');};
+$('shareBtn').onclick=function(){BARO.share('보도자료 제목 점검기 — 바로앱');};
+})();
+</script>
+</body></html>

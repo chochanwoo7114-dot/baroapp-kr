@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정책자금 1분 자격 진단 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="업력·업종·자금 용도·매출을 고르면 먼저 살펴볼 정책자금·보증 유형과 담당 기관을 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/fundcheck/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="정책자금 1분 자격 진단 — 설치 없이 바로"><meta property="og:description" content="업력·업종·자금 용도·매출을 고르면 먼저 살펴볼 정책자금·보증 유형과 담당 기관을 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/fundcheck/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "정책자금 1분 자격 진단 — 바로앱", "url": "https://baroapp.kr/apps/fundcheck/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+</head><body data-app="fundcheck">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>정책자금 1분 자격 진단</h1><p>업력·업종·자금 용도·매출을 고르면 먼저 살펴볼 정책자금·보증 유형과 담당 기관을 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>업력</label><div class="chips" data-q="age"><button type="button" class="chip" data-v="pre">예비 창업</button><button type="button" class="chip" data-v="early">3년 미만</button><button type="button" class="chip" data-v="mid">3~7년</button><button type="button" class="chip" data-v="old">7년 이상</button></div></div>
+<div class="field"><label>업종</label><div class="chips" data-q="ind"><button type="button" class="chip" data-v="mfg">제조</button><button type="button" class="chip" data-v="it">IT·지식서비스</button><button type="button" class="chip" data-v="small">도소매·음식·생활서비스(소상공인)</button><button type="button" class="chip" data-v="etc">기타 서비스</button></div></div>
+<div class="field"><label>자금 용도</label><div class="chips" data-q="use"><button type="button" class="chip" data-v="run">운영비(운전자금)</button><button type="button" class="chip" data-v="fac">설비·공장(시설자금)</button><button type="button" class="chip" data-v="rnd">기술개발(R&amp;D)</button><button type="button" class="chip" data-v="exp">수출</button></div></div>
+<div class="field"><label>연 매출</label><div class="chips" data-q="rev"><button type="button" class="chip" data-v="0">없음</button><button type="button" class="chip" data-v="s">10억 원 미만</button><button type="button" class="chip" data-v="m">10억~100억 원</button><button type="button" class="chip" data-v="l">100억 원 이상</button></div></div>
+<div class="result" id="out" aria-live="polite">위 질문에 답하면 결과가 나옵니다.</div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">자금 이름·자격·한도는 해마다 바뀝니다. 신청 전에 각 기관의 올해 공고문을 꼭 확인하세요. 이 결과는 상담·안내용이며 선정을 보장하지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var A={};document.querySelectorAll('[data-q]').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');A[g.dataset.q]=b.dataset.v;res();});g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});});
+function res(){if(Object.keys(A).length<4){$('out').textContent='질문 '+(4-Object.keys(A).length)+'개가 남았어요.';return;}var r=[];
+if(A.age==='pre')r.push(['예비·초기 창업 지원사업','창업진흥원(K-Startup) 예비창업패키지 등 — 사업화 자금(보조금) 성격']);
+if(A.age==='pre'||A.age==='early')r.push(['창업기업 정책자금','중소벤처기업진흥공단 혁신창업사업화자금 등 — 업력 7년 미만 대상 융자']);
+if(A.ind==='small')r.push(['소상공인 정책자금','소상공인시장진흥공단 — 소상공인 운영·성장 자금 융자']);
+if(A.ind==='small'||A.rev==='0'||A.rev==='s')r.push(['지역 신용보증','지역신용보증재단 — 담보가 부족할 때 보증서로 은행 대출']);
+if(A.ind==='mfg'||A.ind==='it'||A.use==='rnd')r.push(['기술보증','기술보증기금 — 기술력을 평가해 보증']);
+if(A.ind!=='small'&&A.rev!=='0')r.push(['신용보증','신용보증기금 — 일반 중소기업 운전·시설 자금 보증']);
+if(A.use==='fac')r.push(['시설자금','중진공 신시장진출·신성장기반자금 등 — 설비 도입 융자']);
+if(A.use==='rnd')r.push(['R&D 지원사업','중소기업기술정보진흥원(TIPA) 등 — 기술개발 과제(출연금)']);
+if(A.use==='exp')r.push(['수출 지원','KOTRA·한국무역보험공사 — 수출바우처·수출 신용보증']);
+if(A.age==='mid'||A.age==='old')r.push(['성장·재도약 자금','중진공 신성장기반자금·재도약지원자금 등 — 업력 기준은 공고 확인']);
+$('out').innerHTML='<div><b>먼저 살펴볼 자금 '+r.length+'가지</b></div><table><tr><th>유형</th><th>담당 기관·내용</th></tr>'+r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')+'</table>';window._r=r.map(function(x){return '· '+x[0]+': '+x[1]}).join('\n');}
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 정책자금 1분 자격 진단 https://baroapp.kr/apps/fundcheck/');};
+$('shareBtn').onclick=function(){BARO.share('정책자금 1분 자격 진단 — 바로앱');};
+})();
+</script>
+</body></html>

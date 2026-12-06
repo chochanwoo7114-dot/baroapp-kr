@@ -1,0 +1,222 @@
+{
+ "updated": "2026-12-06",
+ "note": "url_checked=false 는 주소 확인 필요(현재는 상위 사이트로 연결)",
+ "products": [
+  {
+   "id": "hub",
+   "en": "GIP",
+   "ko": "GIP 지주",
+   "desc": "20개 패밀리 사이트의 관문",
+   "url": "https://globalinvestpartner.com/",
+   "url_checked": true,
+   "color": "#0B1F3A"
+  },
+  {
+   "id": "intelcore",
+   "en": "INTELCORE",
+   "ko": "인텔코어",
+   "desc": "경제 인텔리전스·투자 교육",
+   "url": "https://intelcore.kr/",
+   "url_checked": true,
+   "color": "#1E3A8A"
+  },
+  {
+   "id": "bizauto",
+   "en": "BIZAUTO",
+   "ko": "일손덜기",
+   "desc": "중소기업 업무 자동화",
+   "url": "https://bizauto.co.kr/",
+   "url_checked": true,
+   "color": "#0F766E"
+  },
+  {
+   "id": "policyfund",
+   "en": "POLICY FUND",
+   "ko": "정책자금",
+   "desc": "기업 정책자금 길잡이",
+   "url": "https://policyfund.co.kr/",
+   "url_checked": true,
+   "color": "#1D4ED8"
+  },
+  {
+   "id": "bojo24",
+   "en": "BOJO24",
+   "ko": "보조24",
+   "desc": "국민 개인·가구 정부 지원금",
+   "url": "https://bojo24.co.kr/",
+   "url_checked": true,
+   "color": "#15803D"
+  },
+  {
+   "id": "kidsmoney",
+   "en": "KIDSMONEY",
+   "ko": "용돈학교",
+   "desc": "어린이·청소년 금융 교육",
+   "url": "https://kidsmoneyai.com/",
+   "url_checked": true,
+   "color": "#F59E0B"
+  },
+  {
+   "id": "newsengine",
+   "en": "NEWSENGINE",
+   "ko": "뉴스엔진",
+   "desc": "매체 운영·보도자료·IR",
+   "url": "https://newsengineai.com/",
+   "url_checked": true,
+   "color": "#B91C1C"
+  },
+  {
+   "id": "aitx",
+   "en": "GIP-AITX",
+   "ko": "일터새단장",
+   "desc": "중소기업 AI 전환 본부",
+   "url": "https://www.gipax.kr/",
+   "url_checked": true,
+   "color": "#1D4ED8"
+  },
+  {
+   "id": "crew",
+   "en": "MONTHLY CREW",
+   "ko": "단골제작소",
+   "desc": "월 정액 디자인·영상·카피",
+   "url": "https://www.gipax.kr/crew",
+   "url_checked": true,
+   "color": "#EA580C"
+  },
+  {
+   "id": "vibe",
+   "en": "VIBE BUILD",
+   "ko": "말로뚝딱",
+   "desc": "코딩 없이 말로 앱 만들기",
+   "url": "https://www.gipax.kr/vibe",
+   "url_checked": true,
+   "color": "#7C3AED"
+  },
+  {
+   "id": "agentops",
+   "en": "AGENT OPS",
+   "ko": "척척일꾼",
+   "desc": "AI가 일하고 사람은 승인",
+   "url": "https://www.gipax.kr/agentops",
+   "url_checked": true,
+   "color": "#059669"
+  },
+  {
+   "id": "d2c",
+   "en": "D2C LAB",
+   "ko": "내상표가게",
+   "desc": "AI로 운영하는 내 브랜드",
+   "url": "https://www.gipax.kr/d2c",
+   "url_checked": true,
+   "color": "#DB2777"
+  },
+  {
+   "id": "saas",
+   "en": "MICRO SAAS",
+   "ko": "마이크로사스",
+   "desc": "AI 구독 도구 기획·운영",
+   "url": "https://www.gipax.kr/saas",
+   "url_checked": true,
+   "color": "#2563EB"
+  },
+  {
+   "id": "agentbuild",
+   "en": "AGENT BUILD",
+   "ko": "에이전트빌드",
+   "desc": "업종별 AI 에이전트 구축",
+   "url": "https://www.gipax.kr/agentbuild",
+   "url_checked": false,
+   "color": "#0891B2"
+  },
+  {
+   "id": "solo",
+   "en": "SOLO AI",
+   "ko": "나홀로사장",
+   "desc": "AI 1인 창조기업",
+   "url": "https://www.gipax.kr/solo",
+   "url_checked": false,
+   "color": "#9333EA"
+  },
+  {
+   "id": "lens",
+   "en": "LENS AI",
+   "ko": "찰칵사진관",
+   "desc": "AI 프로필·제품 사진",
+   "url": "https://www.gipax.kr/lens",
+   "url_checked": false,
+   "color": "#E11D48"
+  },
+  {
+   "id": "content",
+   "en": "CONTENT FACTORY",
+   "ko": "콘텐츠방앗간",
+   "desc": "AI 콘텐츠 에이전시",
+   "url": "https://www.gipax.kr/content",
+   "url_checked": false,
+   "color": "#CA8A04"
+  },
+  {
+   "id": "creator",
+   "en": "CREATOR SCHOOL",
+   "ko": "크리에이터스쿨",
+   "desc": "지식 크리에이터 과정",
+   "url": "https://www.gipax.kr/creator",
+   "url_checked": false,
+   "color": "#C026D3"
+  },
+  {
+   "id": "niche",
+   "en": "NICHE LAB",
+   "ko": "니치랩",
+   "desc": "한 업종 전문 AI 도입",
+   "url": "https://www.gipax.kr/niche",
+   "url_checked": false,
+   "color": "#4D7C0F"
+  },
+  {
+   "id": "qlens",
+   "en": "Q-LENS",
+   "ko": "큐렌즈",
+   "desc": "숫자로 읽는 시장 교육",
+   "url": "https://intelcore.kr/",
+   "url_checked": false,
+   "color": "#0E7490"
+  },
+  {
+   "id": "stockradar",
+   "en": "STOCKRADAR",
+   "ko": "상한가 레이더",
+   "desc": "급등 복기 교육용 레이더",
+   "url": "https://intelcore.kr/",
+   "url_checked": false,
+   "color": "#DC2626"
+  },
+  {
+   "id": "mediair",
+   "en": "MEDIA & IR",
+   "ko": "미디어IR",
+   "desc": "언론 PR·IR 스토리보드",
+   "url": "https://newsengineai.com/",
+   "url_checked": false,
+   "color": "#334155"
+  },
+  {
+   "id": "fingame",
+   "en": "FINGAME",
+   "ko": "핀게임",
+   "desc": "게임으로 배우는 금융",
+   "url": "https://fingame.kr/",
+   "url_checked": true,
+   "color": "#16A34A"
+  },
+  {
+   "id": "matgimai",
+   "en": "MATGIM AI",
+   "ko": "맡김AI",
+   "desc": "CEO를 위한 AI 비서",
+   "url": "https://matgimai.com/",
+   "url_checked": true,
+   "color": "#111827"
+  }
+ ]
+}
