@@ -141,7 +141,7 @@
     var h = document.querySelector('[data-baro-header]'); if (!h) return;
     h.outerHTML = '<a class="skip" href="#main">본문 바로가기</a><header class="bh"><div class="wrap">' +
       '<a class="brand" href="' + ROOT + '"><img src="' + ROOT + 'assets/icon-192.png" alt="" width="42" height="42"><span><span class="en">BARO APP</span><span class="ko">바로앱</span></span></a>' +
-      '<nav aria-label="주 메뉴"><a href="' + ROOT + '#today">오늘의 신상</a><a href="' + ROOT + '#floors">층별 안내</a><a href="' + ROOT + 'music/">AI 음악</a><a href="' + ROOT + 'drama/">AI 드라마</a><a href="' + ROOT + 'saas-playbook/">SaaS 창업</a><a href="' + ROOT + 'connect/">GIP 24 연결</a><a href="' + ROOT + 'pro/">PRO 구독</a><a href="' + ROOT + 'license/">앱 분양</a><a href="' + ROOT + 'brand/">브랜드</a></nav>' +
+      '<nav aria-label="주 메뉴"><a href="' + ROOT + '#today">오늘의 신상</a><a href="' + ROOT + '#floors">층별 안내</a><a href="' + ROOT + 'music/">AI 음악</a><a href="' + ROOT + 'drama/">AI 드라마</a><a href="' + ROOT + 'booktube/">AI 북튜브</a><a href="' + ROOT + 'saas-playbook/">SaaS 창업</a><a href="' + ROOT + 'connect/">GIP 24 연결</a><a href="' + ROOT + 'pro/">PRO 구독</a><a href="' + ROOT + 'license/">앱 분양</a><a href="' + ROOT + 'brand/">브랜드</a></nav>' +
       '<a class="call" href="tel:027833114">전화 문의 02-783-3114</a></div></header>';
   }
   function footer() {
