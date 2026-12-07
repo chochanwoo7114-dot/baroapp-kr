@@ -4,8 +4,9 @@
   var BT = window.GIPBT = {};
   var STORE = 'https://intelcore.kr/';
 
-  BT.storeLink = function (no, medium) {
-    return STORE + '?book=' + no + '&utm_source=youtube&utm_medium=' + (medium || 'booktube') + '&utm_campaign=book' + no + '#bookstore';
+  BT.storeLink = function (no, medium, first) {
+    var q = 'utm_source=youtube&utm_medium=' + (medium || 'booktube') + '&utm_campaign=book' + no;
+    return first ? STORE + 'books/' + no + '/?' + q : STORE + '?book=' + no + '&' + q + '#bookstore';
   };
 
   /* 형식 5가지를 돌려 써서 같은 틀 반복을 피합니다 */

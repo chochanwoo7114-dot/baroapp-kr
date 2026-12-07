@@ -60,7 +60,7 @@
   }
 
   function description(b, TL) {
-    var link = BT.storeLink(b.no, $('kind').value === 'long' ? 'booktube_long' : 'booktube_short');
+    var link = BT.storeLink(b.no, $('kind').value === 'long' ? 'booktube_long' : 'booktube_short', b.first);
     var title = ($('kind').value === 'long' ? '' : '') + b.title + ' — ' + S.sc.hook.replace(/[「」]/g, '').slice(0, 40) + ' | AI 책방지기 No.' + b.no;
     var d = '📕 이 책 바로 보기·구매: ' + link + '\n\n' + S.sc.intro + '\n\n[챕터]\n' + BT.chapters(TL).join('\n') +
       '\n\n저자: 조찬우(데일리머니 대기자) · 진행: AI 책방지기(그림 캐릭터)\n이 영상은 AI를 활용해 제작했습니다(대본 초안·캐릭터·편집). 저자 한마디와 내용 확인은 사람이 했습니다.\n모든 내용은 정보 제공·교육 목적이며 투자 권유가 아닙니다.\n' +
@@ -114,8 +114,8 @@
     var d0 = $('wkdate').value ? new Date($('wkdate').value + 'T18:00:00') : new Date(Date.now() + 86400000), rows = [['공개일시', '종류', '제목', '파일 이름', '책 번호', '책 링크']];
     week().forEach(function (b, i) {
       var d = new Date(d0.getTime() + i * 86400000), ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      rows.push([ds + ' 18:00', '쇼츠', b.title + ' | AI 책방지기 No.' + b.no, 'No' + b.no + '_' + safe(b.title) + '_쇼츠.mp4', b.no, BT.storeLink(b.no, 'booktube_short')]);
-      rows.push([ds + ' 20:00', '롱폼', b.title + ' 완전 정리 | AI 책방지기 No.' + b.no, 'No' + b.no + '_' + safe(b.title) + '_롱폼.mp4', b.no, BT.storeLink(b.no, 'booktube_long')]);
+      rows.push([ds + ' 18:00', '쇼츠', b.title + ' | AI 책방지기 No.' + b.no, 'No' + b.no + '_' + safe(b.title) + '_쇼츠.mp4', b.no, BT.storeLink(b.no, 'booktube_short', b.first)]);
+      rows.push([ds + ' 20:00', '롱폼', b.title + ' 완전 정리 | AI 책방지기 No.' + b.no, 'No' + b.no + '_' + safe(b.title) + '_롱폼.mp4', b.no, BT.storeLink(b.no, 'booktube_long', b.first)]);
     });
     return '﻿' + rows.map(function (r) { return r.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
   }
