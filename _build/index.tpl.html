@@ -80,6 +80,23 @@ summary{font-weight:800;color:var(--navy);cursor:pointer}details p{margin:8px 0 
 <body>
 <div data-baro-header></div>
 <main id="main">
+
+
+
+
+<section class="hero-masthead" aria-label="바로앱 소개"><div class="wrap">
+  <div>
+    <span class="badge">⚡ 앱 {{NAPPS}}개 · 매일 새 앱 입점</span>
+    <h1>무엇을 하려고 하세요?<br><em>바로</em> 되는 앱이 있습니다</h1>
+    <p class="sub">BARO APP · 가입 0 · 설치 0 · 서버 저장 0</p>
+    <form class="hero-search" id="hsf" role="search" action="#" onsubmit="return false"><label for="hq" class="skip" style="position:absolute;left:-9999px">앱 검색</label><input id="hq" type="search" autocomplete="off" placeholder="예: 대출 이자, 글자 수, 만 나이, 평수, 정책자금"><button type="submit">찾기</button></form>
+    <div class="sres" id="hres" aria-live="polite"></div>
+    <div class="qchips" aria-label="자주 찾는 일"><a href="/apps/loan/">대출 이자</a><a href="/apps/charcount/">글자 수 세기</a><a href="/apps/age/">만 나이</a><a href="/apps/pyeong/">평수 변환</a><a href="/apps/fundcheck/">정책자금 진단</a><a href="/apps/moneytype/">돈 성향 테스트</a></div>
+    <div class="recent" id="recent"></div>
+    <div class="stats"><div><b>{{NAPPS}}</b>무료 앱</div><div><b>{{NCALC}}</b>검색 계산표</div><div><b>{{NPROD}}</b>GIP 서비스 연결</div><div><b>0</b>원 · 가입 없음</div></div>
+  </div>
+  <div class="potd" id="potd" aria-label="오늘의 1등 앱">{{POTD}}</div>
+</div></section>
 <!--gip-masterhub-->
 <style id="gmh-css">
 html body .gmh{background:none;border:0;box-shadow:none;box-sizing:border-box;max-width:1240px;margin:16px auto;padding:0 16px;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
@@ -106,22 +123,6 @@ html body .gmh-btns a{white-space:nowrap;display:inline-flex;align-items:center;
 <div class="gmh-btns"><a class="gmh-b1" href="https://globalinvestpartner.com/#gip-onestop">1인 기업 5단계 로드맵 →</a><a class="gmh-b2" href="#gip-fambanner">24개 허브 시스템</a></div>
 </div></div>
 <!--/gip-masterhub-->
-
-
-
-<section class="hero-masthead" aria-label="바로앱 소개"><div class="wrap">
-  <div>
-    <span class="badge">⚡ 앱 {{NAPPS}}개 · 매일 새 앱 입점</span>
-    <h1>무엇을 하려고 하세요?<br><em>바로</em> 되는 앱이 있습니다</h1>
-    <p class="sub">BARO APP · 가입 0 · 설치 0 · 서버 저장 0</p>
-    <form class="hero-search" id="hsf" role="search" action="#" onsubmit="return false"><label for="hq" class="skip" style="position:absolute;left:-9999px">앱 검색</label><input id="hq" type="search" autocomplete="off" placeholder="예: 대출 이자, 글자 수, 만 나이, 평수, 정책자금"><button type="submit">찾기</button></form>
-    <div class="sres" id="hres" aria-live="polite"></div>
-    <div class="qchips" aria-label="자주 찾는 일"><a href="/apps/loan/">대출 이자</a><a href="/apps/charcount/">글자 수 세기</a><a href="/apps/age/">만 나이</a><a href="/apps/pyeong/">평수 변환</a><a href="/apps/fundcheck/">정책자금 진단</a><a href="/apps/moneytype/">돈 성향 테스트</a></div>
-    <div class="recent" id="recent"></div>
-    <div class="stats"><div><b>{{NAPPS}}</b>무료 앱</div><div><b>{{NCALC}}</b>검색 계산표</div><div><b>{{NPROD}}</b>GIP 서비스 연결</div><div><b>0</b>원 · 가입 없음</div></div>
-  </div>
-  <div class="potd" id="potd" aria-label="오늘의 1등 앱">{{POTD}}</div>
-</div></section>
 
 <div class="wrap"><div class="steps" aria-label="기존 앱과 바로앱 비교">
   <div class="step"><s>스토어 검색</s></div><div class="step"><s>다운로드</s></div><div class="step"><s>설치·업데이트</s></div><div class="step on">⚡ 클릭 한 번, 바로 실행</div>
