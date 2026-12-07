@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>직원 1명 인건비 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="직원 월급을 넣으면 사장님이 실제로 내는 돈(회사 부담 4대보험·퇴직금 적립 포함)을 한 달·1년 단위로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/hirecost/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="직원 1명 인건비 계산기 — 설치 없이 바로"><meta property="og:description" content="직원 월급을 넣으면 사장님이 실제로 내는 돈(회사 부담 4대보험·퇴직금 적립 포함)을 한 달·1년 단위로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/hirecost/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "직원 1명 인건비 계산기 — 바로앱", "url": "https://baroapp.kr/apps/hirecost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="hirecost">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>직원 1명 인건비 계산기</h1><p>직원 월급을 넣으면 사장님이 실제로 내는 돈(회사 부담 4대보험·퇴직금 적립 포함)을 한 달·1년 단위로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="sal">월 과세 급여(원)</label><input id="sal" inputmode="numeric" value="2,500,000"></div>
+<div class="field"><label for="nt2">비과세 식대 등(월, 원)</label><input id="nt2" inputmode="numeric" value="200,000"></div></div>
+<div class="row2"><div class="field"><label for="ia">산재보험 요율(%)</label><input id="ia" inputmode="decimal" value="1.0"><small>업종마다 다릅니다. 근로복지공단에서 확인</small></div>
+<div class="field"><label for="hc">인원(명)</label><input id="hc" inputmode="numeric" value="1"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">2026년 사업주 부담 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function f10(x){return Math.floor(x/10)*10}
+function calc(){var S=BARO.num($('sal').value),N=BARO.num($('nt2').value),IA=BARO.num($('ia').value)/100,H=Math.max(1,Math.round(BARO.num($('hc').value))),Gm=S+N;
+var np=S>0?f10(Math.min(Math.max(S,400000),6370000)*0.0475):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
+$('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
+window._r='월급 '+BARO.won(Gm)+' 직원 1명, 사장님 실제 부담 월 '+BARO.won(tot);}
+['sal','nt2','ia','hc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 직원 1명 인건비 계산기 https://baroapp.kr/apps/hirecost/');};
+$('shareBtn').onclick=function(){BARO.share('직원 1명 인건비 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

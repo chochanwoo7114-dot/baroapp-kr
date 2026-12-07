@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블로그 글 점검기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="블로그 제목·핵심 키워드·본문을 넣으면 제목 길이, 키워드 위치와 횟수, 글 분량, 문단·문장 길이, 과장 표현을 100점 만점으로 점검합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/blogcheck/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="블로그 글 점검기 — 설치 없이 바로"><meta property="og:description" content="블로그 제목·핵심 키워드·본문을 넣으면 제목 길이, 키워드 위치와 횟수, 글 분량, 문단·문장 길이, 과장 표현을 100점 만점으로 점검합니다."><meta property="og:url" content="https://baroapp.kr/apps/blogcheck/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "블로그 글 점검기 — 바로앱", "url": "https://baroapp.kr/apps/blogcheck/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="blogcheck">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>블로그 글 점검기</h1><p>블로그 제목·핵심 키워드·본문을 넣으면 제목 길이, 키워드 위치와 횟수, 글 분량, 문단·문장 길이, 과장 표현을 100점 만점으로 점검합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="bt">제목</label><input id="bt" value="성수동 카페 추천, 디저트 맛집 3곳 솔직 후기"></div>
+<div class="field"><label for="bk">핵심 키워드</label><input id="bk" value="성수동 카페"></div></div>
+<div class="field"><label for="bb">본문</label><textarea id="bb" rows="9">주말에 성수동 카페 세 곳을 다녀왔어요. 웨이팅 시간, 가격, 좌석까지 직접 확인한 내용을 정리합니다.
+
+첫 번째 카페는 성수역 3번 출구에서 걸어서 5분 거리예요. 크루아상이 6,500원이고 오전 11시 전에는 자리가 넉넉했어요.
+
+두 번째 카페는 창가 자리가 예뻐서 사진 찍기 좋아요. 다만 주말 오후에는 30분 넘게 기다렸어요.
+
+세 번째는 조용한 편이라 노트북 작업하기 좋았어요. 성수동 카페 중에 콘센트가 많은 곳을 찾는다면 추천해요.</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">흔히 알려진 글쓰기·검색 노출 기본 원칙으로 점검하는 도구이며, 포털의 실제 노출 순위나 알고리즘을 보장하지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var BAD=['최고','최초','유일','100%','무조건','완치','보장','기적','특효','부작용 없'];
+function cnt(t,k){if(!k)return 0;return t.split(k).length-1;}
+function calc(){var T=$('bt').value.trim(),K=$('bk').value.trim(),B=$('bb').value,len=B.replace(/\s/g,'').length,kn=cnt(B,K),ps=B.split(/\n\s*\n/).filter(function(x){return x.trim()}),ss=B.split(/[.!?。]\s|\n/).filter(function(x){return x.trim().length>1}),lg=ss.filter(function(x){return x.trim().length>80}).length,bad=BAD.filter(function(w){return (T+B).indexOf(w)>=0}),S=0,fx=[];
+function chk(ok,pt,msg,part){if(ok)S+=pt;else{if(part)S+=part;fx.push(msg);}}
+chk(T.length>=15&&T.length<=35,15,'제목은 15~35자가 좋아요 (지금 '+T.length+'자)',T.length>0&&T.length<=45?7:0);
+chk(K&&T.indexOf(K)>=0,15,'제목에 핵심 키워드 "'+K+'"를 그대로 넣으세요',0);
+chk(len>=1500,15,'본문이 공백 빼고 '+len+'자예요. 1,500자 이상이면 정보가 충분해 보여요',len>=800?8:len>=400?4:0);
+chk(kn>=3&&kn<=10,15,kn<3?'본문에 키워드가 '+kn+'번뿐이에요. 3~10번 자연스럽게 넣으세요':'키워드가 '+kn+'번이라 너무 많아요. 반복은 줄이고 비슷한 말로 바꾸세요',kn>=1?7:0);
+chk(K&&B.slice(0,200).indexOf(K)>=0,10,'첫 문단(앞 200자)에 키워드를 넣으세요',0);
+chk(ps.length>=3&&len/ps.length<=300,10,'문단을 더 자주 나누세요 (빈 줄로 구분, 문단당 300자 이하)',0);
+chk(ss.length&&lg/ss.length<0.2,10,'80자 넘는 긴 문장이 '+lg+'개예요. 두 문장으로 나누세요',0);
+chk(!bad.length,10,'과장·위험 표현을 빼세요: '+bad.join(', '),0);
+var g=S>=85?'🟢 바로 올려도 좋아요':S>=65?'🟡 조금만 다듬으면 좋아요':'🔴 고칠 곳이 많아요';
+$('out').innerHTML='<div class="big">'+S+'점</div><div style="font-weight:800">'+g+'</div><div>본문 '+len+'자(공백 제외) · 키워드 '+kn+'번 · 문단 '+ps.length+'개 · 문장 '+ss.length+'개</div>'+(fx.length?'<p style="margin-top:10px"><b>고칠 것</b></p><ol style="padding-left:20px">'+fx.map(function(x){return '<li>'+BARO.esc(x)+'</li>'}).join('')+'</ol>':'<p>모든 항목 통과!</p>');
+window._r='블로그 글 점검 '+S+'점 — '+g;}
+['bt','bk','bb'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 블로그 글 점검기 https://baroapp.kr/apps/blogcheck/');};
+$('shareBtn').onclick=function(){BARO.share('블로그 글 점검기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주휴수당·월급 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="시급과 하루 근무 시간, 주 근무일을 넣으면 주휴수당과 주급, 한 달 월급을 계산하고 2026년 최저임금 이상인지 확인합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/weeklypay/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="주휴수당·월급 계산기 — 설치 없이 바로"><meta property="og:description" content="시급과 하루 근무 시간, 주 근무일을 넣으면 주휴수당과 주급, 한 달 월급을 계산하고 2026년 최저임금 이상인지 확인합니다."><meta property="og:url" content="https://baroapp.kr/apps/weeklypay/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "주휴수당·월급 계산기 — 바로앱", "url": "https://baroapp.kr/apps/weeklypay/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="weeklypay">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>주휴수당·월급 계산기</h1><p>시급과 하루 근무 시간, 주 근무일을 넣으면 주휴수당과 주급, 한 달 월급을 계산하고 2026년 최저임금 이상인지 확인합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="wg">시급(원)</label><input id="wg" inputmode="numeric" value="10,320"><small>2026년 최저임금 10,320원</small></div>
+<div class="field"><label for="hd">하루 근무 시간</label><input id="hd" inputmode="decimal" value="8"></div></div>
+<div class="field"><label for="dw">일주일 근무일 수</label><input id="dw" inputmode="numeric" value="5"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">주 15시간 이상 일하고 정해진 날을 모두 나오면 주휴수당이 생깁니다(근로기준법 제55조). 연장·야간·휴일 가산수당과 세금·4대보험은 빠진 금액입니다. 정확한 판단은 고용노동부 상담센터(국번 없이 1350)에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var W=BARO.num($('wg').value),H=BARO.num($('hd').value),D=Math.min(7,Math.max(0,BARO.num($('dw').value))),wk=H*D,jh=wk>=15?Math.min(wk,40)/40*8:0,jp=jh*W,wp=wk*W+jp,mh=Math.round((wk+jh)*365/7/12),mp=mh*W;
+var warn=W<10320?'<div style="color:#DC2626;font-weight:800;margin-top:6px">⚠️ 2026년 최저임금(10,320원)보다 낮아요</div>':'<div style="color:#16A34A;font-weight:800;margin-top:6px">✅ 2026년 최저임금 이상이에요</div>';
+$('out').innerHTML='<div>한 달 월급(주휴 포함)</div><div class="big">'+BARO.won(mp)+'</div><div>월 환산 '+mh+'시간 기준</div>'+warn+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>주 근무 '+wk+'시간</td><td>'+BARO.won(wk*W)+'</td></tr><tr><td>주휴수당 ('+(Math.round(jh*10)/10)+'시간)</td><td>'+BARO.won(jp)+'</td></tr><tr><td>주급 합계</td><td>'+BARO.won(wp)+'</td></tr></table>'+(wk<15?'<p>주 15시간 미만이라 주휴수당이 생기지 않아요.</p>':'');
+window._r='시급 '+BARO.won(W)+' 주 '+wk+'시간 → 월 '+BARO.won(mp)+' (주휴수당 주 '+BARO.won(jp)+')';}
+['wg','hd','dw'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 주휴수당·월급 계산기 https://baroapp.kr/apps/weeklypay/');};
+$('shareBtn').onclick=function(){BARO.share('주휴수당·월급 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

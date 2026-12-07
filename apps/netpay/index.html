@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연봉 실수령액 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="연봉과 비과세 금액, 부양가족 수를 넣으면 4대보험과 소득세를 뺀 한 달 실수령액을 2026년 요율로 추정합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/netpay/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="연봉 실수령액 계산기 — 설치 없이 바로"><meta property="og:description" content="연봉과 비과세 금액, 부양가족 수를 넣으면 4대보험과 소득세를 뺀 한 달 실수령액을 2026년 요율로 추정합니다."><meta property="og:url" content="https://baroapp.kr/apps/netpay/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연봉 실수령액 계산기 — 바로앱", "url": "https://baroapp.kr/apps/netpay/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="netpay">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>연봉 실수령액 계산기</h1><p>연봉과 비과세 금액, 부양가족 수를 넣으면 4대보험과 소득세를 뺀 한 달 실수령액을 2026년 요율로 추정합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ys">연봉(원)</label><input id="ys" inputmode="numeric" value="40,000,000"></div>
+<div class="field"><label for="ntx">비과세(월, 원)</label><input id="ntx" inputmode="numeric" value="200,000"><small>식대 등. 보통 월 20만 원</small></div></div>
+<div class="field"><label for="fam">부양가족 수(본인 포함)</label><input id="fam" inputmode="numeric" value="1"></div>
+<div class="chips" id="pick"><button type="button" class="chip" data-v="30000000">3천만</button><button type="button" class="chip" data-v="40000000">4천만</button><button type="button" class="chip" data-v="50000000">5천만</button><button type="button" class="chip" data-v="70000000">7천만</button><button type="button" class="chip" data-v="100000000">1억</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 상한·하한은 매년 7월 바뀝니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function f10(x){return Math.floor(x/10)*10}
+function ded(G){if(G<=5e6)return G*0.7;if(G<=15e6)return 3.5e6+(G-5e6)*0.4;if(G<=45e6)return 7.5e6+(G-15e6)*0.15;if(G<=1e8)return 12e6+(G-45e6)*0.05;return Math.min(2e7,14.75e6+(G-1e8)*0.02);}
+function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.35,15.44e6],[3e8,.38,19.94e6],[5e8,.40,25.94e6],[1e9,.42,35.94e6],[Infinity,.45,65.94e6]];for(var i=0;i<B.length;i++)if(t<=B[i][0])return Math.max(0,t*B[i][1]-B[i][2]);}
+function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
+function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
+function calc(){var Y=BARO.num($('ys').value),NT=BARO.num($('ntx').value),F=Math.max(1,Math.round(BARO.num($('fam').value))),M=Y/12,base=Math.max(0,M-NT);
+var np=f10(Math.min(Math.max(base,400000),6370000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
+var G=base*12,tb=Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)),c=tax(tb),fin=Math.max(0,c-credit(c,G)),it=f10(fin/12),lc=f10(it*0.1),tot=np+hi+lt+ei+it+lc,net=M-tot;
+$('out').innerHTML='<div>한 달 실수령액(추정)</div><div class="big">'+BARO.won(net)+'</div><div>세전 월급 '+BARO.won(M)+' · 공제 합계 '+BARO.won(tot)+' · 연 실수령 약 '+BARO.won(net*12)+'</div><table><tr><th>공제 항목</th><th>월 금액</th></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 0.9%</td><td>'+BARO.won(ei)+'</td></tr><tr><td>소득세(추정)</td><td>'+BARO.won(it)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lc)+'</td></tr></table>';
+window._r='연봉 '+BARO.won(Y)+' → 월 실수령 약 '+BARO.won(net);}
+$('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('ys').value=Number(b.dataset.v).toLocaleString('ko-KR');calc();};
+['ys','ntx','fam'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연봉 실수령액 계산기 https://baroapp.kr/apps/netpay/');};
+$('shareBtn').onclick=function(){BARO.share('연봉 실수령액 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

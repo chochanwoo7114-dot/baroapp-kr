@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프리랜서 3.3% 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="프리랜서·강사·크리에이터가 받는 돈에서 3.3%(사업소득)나 8.8%(기타소득)를 떼면 얼마인지, 받고 싶은 금액이면 얼마를 청구해야 하는지 양방향으로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/freelance33/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="프리랜서 3.3% 계산기 — 설치 없이 바로"><meta property="og:description" content="프리랜서·강사·크리에이터가 받는 돈에서 3.3%(사업소득)나 8.8%(기타소득)를 떼면 얼마인지, 받고 싶은 금액이면 얼마를 청구해야 하는지 양방향으로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/freelance33/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "프리랜서 3.3% 계산기 — 바로앱", "url": "https://baroapp.kr/apps/freelance33/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="freelance33">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>프리랜서 3.3% 계산기</h1><p>프리랜서·강사·크리에이터가 받는 돈에서 3.3%(사업소득)나 8.8%(기타소득)를 떼면 얼마인지, 받고 싶은 금액이면 얼마를 청구해야 하는지 양방향으로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>소득 종류</label><div class="chips" id="ty"><button type="button" class="chip" data-t="b" aria-pressed="true">3.3% 사업소득 (프리랜서·강사)</button><button type="button" class="chip" data-t="o">8.8% 기타소득 (일시 강연·원고료)</button></div></div>
+<div class="field"><label>계산 방향</label><div class="chips" id="dr"><button type="button" class="chip" data-d="g" aria-pressed="true">세전 → 실수령</button><button type="button" class="chip" data-d="n">받고 싶은 실수령 → 세전 청구액</button></div></div>
+<div class="field"><label for="amt" id="amtl">세전 금액(원)</label><input id="amt" inputmode="numeric" value="1,000,000"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">원천징수 금액을 보여 주는 정보 제공용 계산기이며 세무 자문이 아닙니다. 8.8%는 필요경비 60%를 인정하는 강연료·원고료 등 기타소득 기준입니다. 실제 세금은 종합소득세 신고로 확정되니 국세청(홈택스·126)에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TY='b',DR='g';function f10(x){return Math.floor(x/10)*10}
+function tx(g){var it=TY==='b'?f10(g*0.03):(g*0.4<=50000?0:f10(g*0.4*0.2)),lc=f10(it*0.1);return [it,lc,g-it-lc];}
+function calc(){$('amtl').textContent=DR==='g'?'세전 금액(원)':'받고 싶은 실수령액(원)';var A=BARO.num($('amt').value),g=A;
+if(DR==='n'){g=Math.floor(A/(TY==='b'?0.967:0.912));while(tx(g)[2]<A)g++;while(g>0&&tx(g-1)[2]>=A)g--;}
+var r=tx(g),lab=TY==='b'?'3.3%':'8.8%';
+$('out').innerHTML='<div>'+(DR==='g'?'실제로 받는 돈':'청구해야 할 세전 금액')+'</div><div class="big">'+BARO.won(DR==='g'?r[2]:g)+'</div><table><tr><th>항목</th><th>금액</th></tr><tr><td>세전 금액</td><td>'+BARO.won(g)+'</td></tr><tr><td>소득세 ('+(TY==='b'?'3%':'기타소득금액의 20%')+')</td><td>'+BARO.won(r[0])+'</td></tr><tr><td>지방소득세 (소득세의 10%)</td><td>'+BARO.won(r[1])+'</td></tr><tr><td>실수령액</td><td>'+BARO.won(r[2])+'</td></tr></table>'+(TY==='o'&&r[0]===0&&g>0?'<p>건당 기타소득금액(금액의 40%)이 5만 원 이하라 원천징수하지 않아요.</p>':'')+'<p>매달 이 금액이면 1년에 미리 떼이는 세금은 '+BARO.won((r[0]+r[1])*12)+'이에요. 다음 해 5월 종합소득세 신고 때 정산(환급 또는 추가 납부)됩니다.</p>';
+window._r=lab+' 원천징수: 세전 '+BARO.won(g)+' → 실수령 '+BARO.won(r[2]);}
+function sel(id,cb){$(id).onclick=function(e){var x=e.target.closest('.chip');if(!x)return;cb(x);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};}
+sel('ty',function(x){TY=x.dataset.t});sel('dr',function(x){DR=x.dataset.d});
+$('amt').addEventListener('input',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 프리랜서 3.3% 계산기 https://baroapp.kr/apps/freelance33/');};
+$('shareBtn').onclick=function(){BARO.share('프리랜서 3.3% 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

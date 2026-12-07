@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연차 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="입사일을 넣으면 지금 받을 수 있는 연차휴가 일수, 1년 미만 월차, 다음에 연차가 늘어나는 날을 입사일 기준으로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/annualleave/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="연차 계산기 — 설치 없이 바로"><meta property="og:description" content="입사일을 넣으면 지금 받을 수 있는 연차휴가 일수, 1년 미만 월차, 다음에 연차가 늘어나는 날을 입사일 기준으로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/annualleave/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연차 계산기 — 바로앱", "url": "https://baroapp.kr/apps/annualleave/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="annualleave">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>연차 계산기</h1><p>입사일을 넣으면 지금 받을 수 있는 연차휴가 일수, 1년 미만 월차, 다음에 연차가 늘어나는 날을 입사일 기준으로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="jd">입사일</label><input id="jd" type="date" value="2023-03-02"></div>
+<div class="field"><label for="bd2">기준일</label><input id="bd2" type="date"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">근로기준법 제60조의 입사일 기준 계산 예시입니다(1년 80% 이상 출근 가정). 상시 5인 미만 사업장은 연차 규정이 적용되지 않고, 회계연도 기준으로 주는 회사는 일수가 다를 수 있습니다. 정확한 판단은 고용노동부(1350)에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function s(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function add(d,y,m){var x=new Date(d);x.setFullYear(x.getFullYear()+y);x.setMonth(x.getMonth()+m);return x;}
+function L(y){return Math.min(25,15+Math.floor((y-1)/2));}
+$('bd2').value=s(new Date());
+function calc(){var J=new Date($('jd').value+'T00:00:00'),B=new Date($('bd2').value+'T00:00:00');if(isNaN(J)||isNaN(B)||B<J){$('out').textContent='입사일과 기준일을 확인해 주세요';return;}
+var y=0;while(add(J,y+1,0)<=B)y++;var m=0;while(m<12&&add(J,0,m+1)<=B)m++;var now,txt,tot=0,rows='<tr><td>입사 첫해 (1개월마다 1일)</td><td>최대 11일</td></tr>';
+if(y<1){now=Math.min(11,m);txt='입사 '+m+'개월 → 월차 '+now+'일';tot=now;}else{now=L(y);txt='근속 '+y+'년 → 올해 연차 '+now+'일';tot=11;for(var k=1;k<=y;k++)tot+=L(k);}
+for(var k=1;k<=y+4;k++)rows+='<tr><td>'+k+'년 되는 날 ('+s(add(J,k,0))+')</td><td>'+L(k)+'일</td></tr>';
+var nx=1;while(L(Math.max(y,1)+nx)<=now&&nx<30)nx++;var nd=y<1?add(J,1,0):add(J,y+nx,0),nv=y<1?15:L(y+nx);
+$('out').innerHTML='<div>지금 받을 수 있는 휴가</div><div class="big">'+now+'일</div><div>'+txt+' · 입사 뒤 지금까지 생긴 휴가 합계 '+tot+'일</div><div>다음 변화: '+s(nd)+'부터 '+nv+'일</div><table><tr><th>시점</th><th>생기는 연차</th></tr>'+rows+'</table>';
+window._r='근속 '+y+'년, 올해 연차 '+now+'일 (다음 '+s(nd)+'부터 '+nv+'일)';}
+['jd','bd2'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연차 계산기 https://baroapp.kr/apps/annualleave/');};
+$('shareBtn').onclick=function(){BARO.share('연차 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월급 통장 쪼개기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="월 실수령액을 넣으면 고정비·생활비·저축투자·비상금 통장에 얼마씩 나눌지, 비상금은 몇 달 만에 채우는지 바로 보여 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/splitbank/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="월급 통장 쪼개기 — 설치 없이 바로"><meta property="og:description" content="월 실수령액을 넣으면 고정비·생활비·저축투자·비상금 통장에 얼마씩 나눌지, 비상금은 몇 달 만에 채우는지 바로 보여 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/splitbank/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "월급 통장 쪼개기 — 바로앱", "url": "https://baroapp.kr/apps/splitbank/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="splitbank">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>월급 통장 쪼개기</h1><p>월 실수령액을 넣으면 고정비·생활비·저축투자·비상금 통장에 얼마씩 나눌지, 비상금은 몇 달 만에 채우는지 바로 보여 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="inc">월 실수령액(원)</label><input id="inc" inputmode="numeric" value="3,000,000"></div>
+<div class="field"><label for="emo">비상금 목표(고정비의 몇 개월)</label><input id="emo" inputmode="numeric" value="3"><small>보통 3~6개월</small></div></div>
+<div class="field"><label>나누는 비율 (고정비 / 생활비 / 저축·투자)</label><div class="chips" id="rt"><button type="button" class="chip" data-r="50,30,20" aria-pressed="true">50·30·20 기본</button><button type="button" class="chip" data-r="40,30,30">40·30·30 저축 강화</button><button type="button" class="chip" data-r="40,20,40">40·20·40 사회초년생 종잣돈</button><button type="button" class="chip" data-r="60,25,15">60·25·15 가족 부양</button></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">돈 관리 습관을 위한 교육용 도구이며 투자 권유가 아닙니다. 비율은 흔히 쓰는 예시이니 형편에 맞게 조정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var R=[50,30,20];
+function calc(){var I=BARO.num($('inc').value),E=Math.max(1,Math.round(BARO.num($('emo').value))),a=I*R[0]/100,b=I*R[1]/100,c=I*R[2]/100,tg=a*E,em=c>0?Math.ceil(tg/(c*0.5)):0;
+$('out').innerHTML='<div>저축·투자 통장에 매달</div><div class="big">'+BARO.won(c)+'</div><table><tr><th>통장</th><th>비율</th><th>매달</th></tr><tr><td>① 고정비 통장 (월세·대출·보험·통신)</td><td>'+R[0]+'%</td><td>'+BARO.won(a)+'</td></tr><tr><td>② 생활비 통장 (체크카드 연결)</td><td>'+R[1]+'%</td><td>'+BARO.won(b)+'</td></tr><tr><td>③ 저축·투자 통장</td><td>'+R[2]+'%</td><td>'+BARO.won(c)+'</td></tr></table>'+
+'<p style="margin-top:10px"><b>④ 비상금 통장 목표</b> '+BARO.won(tg)+' (고정비 '+E+'개월치)<br>저축액의 절반을 비상금에 먼저 넣으면 약 <b>'+em+'개월</b> 만에 채워요.</p><p>1년 저축 원금 '+BARO.won(c*12)+' · 10년 '+BARO.won(c*120)+' (이자 제외)</p>';
+window._r='월 '+BARO.won(I)+' 쪼개기: 저축 '+BARO.won(c)+', 비상금 '+em+'개월이면 완성';}
+$('rt').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;R=x.dataset.r.split(',').map(Number);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
+['inc','emo'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 월급 통장 쪼개기 https://baroapp.kr/apps/splitbank/');};
+$('shareBtn').onclick=function(){BARO.share('월급 통장 쪼개기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

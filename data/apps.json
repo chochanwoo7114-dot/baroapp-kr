@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "apps": [
   {
    "id": "compound",
@@ -480,6 +480,179 @@
    "path": "/apps/aimusic/",
    "added": "2026-12-06",
    "batch": 3
+  },
+  {
+   "id": "netpay",
+   "name": "연봉 실수령액 계산기",
+   "tagline": "연봉을 넣으면 4대보험·세금 뺀 월 실수령액을 2026년 요율로",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "bojo24",
+    "fingame"
+   ],
+   "hook": "연봉 협상·이직 전, 통장에 실제로 들어오는 돈을 1초에",
+   "proof": "'연봉 실수령액'은 포털 금융 계산기 검색 상위 단골이고 급여 계산 앱이 앱스토어 금융 상위권에 여럿 있음",
+   "path": "/apps/netpay/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "splitbank",
+   "name": "월급 통장 쪼개기",
+   "tagline": "월급을 고정비·생활비·저축·비상금 통장으로 얼마씩 나눌지",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "kidsmoney",
+    "intelcore",
+    "fingame"
+   ],
+   "hook": "50·30·20 법칙을 한국식 '통장 쪼개기'로, 비상금 완성 개월까지",
+   "proof": "가계부·예산 앱(뱅크샐러드·YNAB 등)은 앱스토어 금융 상위의 검증된 유형, '통장 쪼개기'는 재테크 검색 꾸준",
+   "path": "/apps/splitbank/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "weeklypay",
+   "name": "주휴수당·월급 계산기",
+   "tagline": "시급·근무시간으로 주휴수당과 월급, 최저임금 확인까지",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "solo",
+    "bizauto",
+    "bojo24"
+   ],
+   "hook": "2026년 최저임금 10,320원 기준 월 209시간을 바로 확인",
+   "proof": "'주휴수당 계산기'는 알바·사장님 모두 매년 최저임금 발표 뒤 검색 급증하는 대표 계산기",
+   "path": "/apps/weeklypay/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "annualleave",
+   "name": "연차 계산기",
+   "tagline": "입사일만 넣으면 올해 연차와 다음에 늘어나는 날",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "matgimai"
+   ],
+   "hook": "1년 미만 월차·근속 가산까지 입사일 기준 표로",
+   "proof": "'연차 계산기'는 직장인 노무 계산 검색 상위, HR 앱마다 들어 있는 기본 기능",
+   "path": "/apps/annualleave/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "pomodoro",
+   "name": "뽀모도로 집중 타이머",
+   "tagline": "25분 집중·5분 휴식을 자동으로, 오늘 집중 횟수 기록",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "matgimai",
+    "agentops",
+    "bizauto"
+   ],
+   "hook": "설치 없이 웹에서 바로, 오늘 몇 번 집중했는지 공유",
+   "proof": "Forest·Focus To-Do 등 뽀모도로 앱은 앱스토어 생산성 상위권에 꾸준히 여러 개",
+   "path": "/apps/pomodoro/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "hashtag",
+   "name": "해시태그 만들기",
+   "tagline": "키워드·지역·분야로 핵심 5개 + 확장 20개 해시태그",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "creator",
+    "content",
+    "crew",
+    "d2c"
+   ],
+   "hook": "한국 지역·분야 말투에 맞춘 해시태그를 핵심/확장으로 나눠 줌",
+   "proof": "해시태그 생성 앱은 앱스토어 소셜·사진 분야 상위에 여럿, 소상공인 인스타 운영 필수 작업",
+   "path": "/apps/hashtag/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "blogcheck",
+   "name": "블로그 글 점검기",
+   "tagline": "제목·키워드·분량·문장 길이를 100점 만점으로",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "newsengine",
+    "creator"
+   ],
+   "hook": "올리기 전 1분, 검색 노출 기본기를 점수와 고칠 목록으로",
+   "proof": "블로그 키워드·글 분석 도구는 블로거·마케터가 유료로도 쓰는 검증된 분야",
+   "path": "/apps/blogcheck/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "hirecost",
+   "name": "직원 1명 인건비 계산기",
+   "tagline": "월급 말고 사장님이 실제로 내는 돈(4대보험·퇴직금)",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "bizauto",
+    "aitx",
+    "solo"
+   ],
+   "hook": "채용 전에 월급의 몇 %가 더 드는지 한눈에",
+   "proof": "'4대보험 계산기'·'인건비 계산'은 소상공인 검색 상위, 급여 관리 유료 서비스가 많은 분야",
+   "path": "/apps/hirecost/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "freelance33",
+   "name": "프리랜서 3.3% 계산기",
+   "tagline": "3.3%·8.8% 떼면 실수령 얼마, 받고 싶은 금액이면 청구액 얼마",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "solo",
+    "creator",
+    "bizauto"
+   ],
+   "hook": "세전↔실수령 양방향, 강연료 8.8%까지 한 화면",
+   "proof": "프리랜서 세금 환급 서비스(삼쩜삼)가 대규모 유료 이용자를 모은 검증된 분야",
+   "path": "/apps/freelance33/",
+   "added": "2026-12-07",
+   "batch": 4
+  },
+  {
+   "id": "psst",
+   "name": "사업계획서 뼈대 만들기",
+   "tagline": "칸만 채우면 문제-해결-성장-팀 순서 사업계획서 초안",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "aitx",
+    "solo",
+    "mediair"
+   ],
+   "hook": "정부 창업지원사업 계획서의 흔한 틀(PSST)로 빈칸 없이 정리",
+   "proof": "창업지원사업 공고 때마다 '사업계획서 양식·작성법' 검색이 폭증하고 유료 컨설팅이 많은 분야",
+   "path": "/apps/psst/",
+   "added": "2026-12-07",
+   "batch": 4
   }
  ]
 }

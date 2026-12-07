@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뽀모도로 집중 타이머 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="25분 집중·5분 휴식을 자동으로 번갈아 알려 주는 집중 타이머입니다. 오늘 몇 번 집중했는지 이 기기에 기록합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/pomodoro/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="뽀모도로 집중 타이머 — 설치 없이 바로"><meta property="og:description" content="25분 집중·5분 휴식을 자동으로 번갈아 알려 주는 집중 타이머입니다. 오늘 몇 번 집중했는지 이 기기에 기록합니다."><meta property="og:url" content="https://baroapp.kr/apps/pomodoro/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "뽀모도로 집중 타이머 — 바로앱", "url": "https://baroapp.kr/apps/pomodoro/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="pomodoro">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>뽀모도로 집중 타이머</h1><p>25분 집중·5분 휴식을 자동으로 번갈아 알려 주는 집중 타이머입니다. 오늘 몇 번 집중했는지 이 기기에 기록합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="chips" id="md"><button type="button" class="chip" data-f="25" data-b="5" aria-pressed="true">25분 집중 · 5분 휴식</button><button type="button" class="chip" data-f="50" data-b="10">50분 · 10분</button><button type="button" class="chip" data-f="15" data-b="3">15분 · 3분 (가볍게)</button></div>
+<div class="field" style="margin-top:14px"><label for="tk">지금 할 일(선택)</label><input id="tk" value="보고서 초안 쓰기"></div>
+<div style="text-align:center;margin:10px 0"><div id="ph" style="font-weight:800">집중 준비</div><div id="clk" style="font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:#0F2347">25:00</div>
+<div class="tools-row" style="justify-content:center"><button type="button" class="btn" id="go">시작</button><button type="button" class="btn ghost" id="rs">처음부터</button></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">화면을 켜 둔 상태에서 가장 정확합니다. 휴대폰 화면이 꺼지면 알림음이 늦을 수 있어요. 집중 횟수는 이 기기에만 저장됩니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var F=25,Bk=5,mode='f',left=F*60,end=0,tm=null,day=new Date().toISOString().slice(0,10),st=BARO.store.get('pomo',{d:day,n:0});if(st.d!==day)st={d:day,n:0};
+function fmt(x){x=Math.max(0,Math.round(x));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function draw(){$('clk').textContent=fmt(left);$('ph').textContent=(mode==='f'?'🍅 집중':'☕ 휴식')+(tm?' 중':' 준비');$('go').textContent=tm?'잠깐 멈춤':'시작';
+$('out').innerHTML='<div>오늘 집중</div><div class="big">'+st.n+'번 · '+(st.n*F)+'분</div><div>'+(st.n>=8?'오늘 충분히 집중했어요! 👏':'목표 8번까지 '+(8-st.n)+'번 남았어요.')+'</div>';
+window._r='오늘 뽀모도로 '+st.n+'번 집중 ('+(st.n*F)+'분)'+($('tk').value.trim()?' — '+$('tk').value.trim():'');}
+function beep(){try{var C=new (window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator();o.connect(C.destination);o.frequency.value=880;o.start();o.stop(C.currentTime+0.4);}catch(e){}}
+function tick(){left=(end-Date.now())/1000;if(left<=0){beep();if(mode==='f'){st.n++;BARO.store.set('pomo',st);mode='b';left=Bk*60;}else{mode='f';left=F*60;}end=Date.now()+left*1000;}draw();}
+$('go').onclick=function(){if(tm){clearInterval(tm);tm=null;}else{end=Date.now()+left*1000;tm=setInterval(tick,250);}draw();};
+$('rs').onclick=function(){if(tm)clearInterval(tm);tm=null;mode='f';left=F*60;draw();};
+$('md').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;F=+x.dataset.f;Bk=+x.dataset.b;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});$('rs').onclick();};
+$('tk').addEventListener('input',draw);draw();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 뽀모도로 집중 타이머 https://baroapp.kr/apps/pomodoro/');};
+$('shareBtn').onclick=function(){BARO.share('뽀모도로 집중 타이머 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

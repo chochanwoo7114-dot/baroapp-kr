@@ -415,3 +415,176 @@ miss.sort(function(a,b){return b[1]-a[1]});
 $('out').innerHTML='<div class="big">'+s+'점</div><div style="font-weight:800">'+g+'</div>'+(miss.length?'<p style="margin-top:10px"><b>먼저 고칠 것</b></p><ol style="padding-left:20px">'+miss.map(function(q){return '<li>'+q[2]+'</li>'}).join('')+'</ol>':'<p>모든 항목을 지키고 있어요. 그래도 정책은 자주 바뀌니 분기마다 다시 점검하세요.</p>');
 window._r='AI 음악 수익화 점검 '+s+'점 — '+g;}
 show();""", note="일반 정보 제공용 점검표이며 법률 자문이 아닙니다. 유튜브 정책과 저작권 단체 기준은 바뀔 수 있으니 공식 안내를 확인하세요.")
+
+# ===== batch 4 (2026-12-07) =====
+APPS["netpay"] = dict(title="연봉 실수령액 계산기", desc="연봉과 비과세 금액, 부양가족 수를 넣으면 4대보험과 소득세를 뺀 한 달 실수령액을 2026년 요율로 추정합니다.", body=r"""
+<div class="row2"><div class="field"><label for="ys">연봉(원)</label><input id="ys" inputmode="numeric" value="40,000,000"></div>
+<div class="field"><label for="ntx">비과세(월, 원)</label><input id="ntx" inputmode="numeric" value="200,000"><small>식대 등. 보통 월 20만 원</small></div></div>
+<div class="field"><label for="fam">부양가족 수(본인 포함)</label><input id="fam" inputmode="numeric" value="1"></div>
+<div class="chips" id="pick"><button type="button" class="chip" data-v="30000000">3천만</button><button type="button" class="chip" data-v="40000000">4천만</button><button type="button" class="chip" data-v="50000000">5천만</button><button type="button" class="chip" data-v="70000000">7천만</button><button type="button" class="chip" data-v="100000000">1억</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function f10(x){return Math.floor(x/10)*10}
+function ded(G){if(G<=5e6)return G*0.7;if(G<=15e6)return 3.5e6+(G-5e6)*0.4;if(G<=45e6)return 7.5e6+(G-15e6)*0.15;if(G<=1e8)return 12e6+(G-45e6)*0.05;return Math.min(2e7,14.75e6+(G-1e8)*0.02);}
+function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.35,15.44e6],[3e8,.38,19.94e6],[5e8,.40,25.94e6],[1e9,.42,35.94e6],[Infinity,.45,65.94e6]];for(var i=0;i<B.length;i++)if(t<=B[i][0])return Math.max(0,t*B[i][1]-B[i][2]);}
+function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
+function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
+function calc(){var Y=BARO.num($('ys').value),NT=BARO.num($('ntx').value),F=Math.max(1,Math.round(BARO.num($('fam').value))),M=Y/12,base=Math.max(0,M-NT);
+var np=f10(Math.min(Math.max(base,400000),6370000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
+var G=base*12,tb=Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)),c=tax(tb),fin=Math.max(0,c-credit(c,G)),it=f10(fin/12),lc=f10(it*0.1),tot=np+hi+lt+ei+it+lc,net=M-tot;
+$('out').innerHTML='<div>한 달 실수령액(추정)</div><div class="big">'+BARO.won(net)+'</div><div>세전 월급 '+BARO.won(M)+' · 공제 합계 '+BARO.won(tot)+' · 연 실수령 약 '+BARO.won(net*12)+'</div><table><tr><th>공제 항목</th><th>월 금액</th></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 0.9%</td><td>'+BARO.won(ei)+'</td></tr><tr><td>소득세(추정)</td><td>'+BARO.won(it)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lc)+'</td></tr></table>';
+window._r='연봉 '+BARO.won(Y)+' → 월 실수령 약 '+BARO.won(net);}
+$('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('ys').value=Number(b.dataset.v).toLocaleString('ko-KR');calc();};
+['ys','ntx','fam'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 상한·하한은 매년 7월 바뀝니다.")
+
+APPS["splitbank"] = dict(title="월급 통장 쪼개기", desc="월 실수령액을 넣으면 고정비·생활비·저축투자·비상금 통장에 얼마씩 나눌지, 비상금은 몇 달 만에 채우는지 바로 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="inc">월 실수령액(원)</label><input id="inc" inputmode="numeric" value="3,000,000"></div>
+<div class="field"><label for="emo">비상금 목표(고정비의 몇 개월)</label><input id="emo" inputmode="numeric" value="3"><small>보통 3~6개월</small></div></div>
+<div class="field"><label>나누는 비율 (고정비 / 생활비 / 저축·투자)</label><div class="chips" id="rt"><button type="button" class="chip" data-r="50,30,20" aria-pressed="true">50·30·20 기본</button><button type="button" class="chip" data-r="40,30,30">40·30·30 저축 강화</button><button type="button" class="chip" data-r="40,20,40">40·20·40 사회초년생 종잣돈</button><button type="button" class="chip" data-r="60,25,15">60·25·15 가족 부양</button></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var R=[50,30,20];
+function calc(){var I=BARO.num($('inc').value),E=Math.max(1,Math.round(BARO.num($('emo').value))),a=I*R[0]/100,b=I*R[1]/100,c=I*R[2]/100,tg=a*E,em=c>0?Math.ceil(tg/(c*0.5)):0;
+$('out').innerHTML='<div>저축·투자 통장에 매달</div><div class="big">'+BARO.won(c)+'</div><table><tr><th>통장</th><th>비율</th><th>매달</th></tr><tr><td>① 고정비 통장 (월세·대출·보험·통신)</td><td>'+R[0]+'%</td><td>'+BARO.won(a)+'</td></tr><tr><td>② 생활비 통장 (체크카드 연결)</td><td>'+R[1]+'%</td><td>'+BARO.won(b)+'</td></tr><tr><td>③ 저축·투자 통장</td><td>'+R[2]+'%</td><td>'+BARO.won(c)+'</td></tr></table>'+
+'<p style="margin-top:10px"><b>④ 비상금 통장 목표</b> '+BARO.won(tg)+' (고정비 '+E+'개월치)<br>저축액의 절반을 비상금에 먼저 넣으면 약 <b>'+em+'개월</b> 만에 채워요.</p><p>1년 저축 원금 '+BARO.won(c*12)+' · 10년 '+BARO.won(c*120)+' (이자 제외)</p>';
+window._r='월 '+BARO.won(I)+' 쪼개기: 저축 '+BARO.won(c)+', 비상금 '+em+'개월이면 완성';}
+$('rt').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;R=x.dataset.r.split(',').map(Number);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
+['inc','emo'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="돈 관리 습관을 위한 교육용 도구이며 투자 권유가 아닙니다. 비율은 흔히 쓰는 예시이니 형편에 맞게 조정하세요.")
+
+APPS["weeklypay"] = dict(title="주휴수당·월급 계산기", desc="시급과 하루 근무 시간, 주 근무일을 넣으면 주휴수당과 주급, 한 달 월급을 계산하고 2026년 최저임금 이상인지 확인합니다.", body=r"""
+<div class="row2"><div class="field"><label for="wg">시급(원)</label><input id="wg" inputmode="numeric" value="10,320"><small>2026년 최저임금 10,320원</small></div>
+<div class="field"><label for="hd">하루 근무 시간</label><input id="hd" inputmode="decimal" value="8"></div></div>
+<div class="field"><label for="dw">일주일 근무일 수</label><input id="dw" inputmode="numeric" value="5"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var W=BARO.num($('wg').value),H=BARO.num($('hd').value),D=Math.min(7,Math.max(0,BARO.num($('dw').value))),wk=H*D,jh=wk>=15?Math.min(wk,40)/40*8:0,jp=jh*W,wp=wk*W+jp,mh=Math.round((wk+jh)*365/7/12),mp=mh*W;
+var warn=W<10320?'<div style="color:#DC2626;font-weight:800;margin-top:6px">⚠️ 2026년 최저임금(10,320원)보다 낮아요</div>':'<div style="color:#16A34A;font-weight:800;margin-top:6px">✅ 2026년 최저임금 이상이에요</div>';
+$('out').innerHTML='<div>한 달 월급(주휴 포함)</div><div class="big">'+BARO.won(mp)+'</div><div>월 환산 '+mh+'시간 기준</div>'+warn+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>주 근무 '+wk+'시간</td><td>'+BARO.won(wk*W)+'</td></tr><tr><td>주휴수당 ('+(Math.round(jh*10)/10)+'시간)</td><td>'+BARO.won(jp)+'</td></tr><tr><td>주급 합계</td><td>'+BARO.won(wp)+'</td></tr></table>'+(wk<15?'<p>주 15시간 미만이라 주휴수당이 생기지 않아요.</p>':'');
+window._r='시급 '+BARO.won(W)+' 주 '+wk+'시간 → 월 '+BARO.won(mp)+' (주휴수당 주 '+BARO.won(jp)+')';}
+['wg','hd','dw'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="주 15시간 이상 일하고 정해진 날을 모두 나오면 주휴수당이 생깁니다(근로기준법 제55조). 연장·야간·휴일 가산수당과 세금·4대보험은 빠진 금액입니다. 정확한 판단은 고용노동부 상담센터(국번 없이 1350)에서 확인하세요.")
+
+APPS["annualleave"] = dict(title="연차 계산기", desc="입사일을 넣으면 지금 받을 수 있는 연차휴가 일수, 1년 미만 월차, 다음에 연차가 늘어나는 날을 입사일 기준으로 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="jd">입사일</label><input id="jd" type="date" value="2023-03-02"></div>
+<div class="field"><label for="bd2">기준일</label><input id="bd2" type="date"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function s(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function add(d,y,m){var x=new Date(d);x.setFullYear(x.getFullYear()+y);x.setMonth(x.getMonth()+m);return x;}
+function L(y){return Math.min(25,15+Math.floor((y-1)/2));}
+$('bd2').value=s(new Date());
+function calc(){var J=new Date($('jd').value+'T00:00:00'),B=new Date($('bd2').value+'T00:00:00');if(isNaN(J)||isNaN(B)||B<J){$('out').textContent='입사일과 기준일을 확인해 주세요';return;}
+var y=0;while(add(J,y+1,0)<=B)y++;var m=0;while(m<12&&add(J,0,m+1)<=B)m++;var now,txt,tot=0,rows='<tr><td>입사 첫해 (1개월마다 1일)</td><td>최대 11일</td></tr>';
+if(y<1){now=Math.min(11,m);txt='입사 '+m+'개월 → 월차 '+now+'일';tot=now;}else{now=L(y);txt='근속 '+y+'년 → 올해 연차 '+now+'일';tot=11;for(var k=1;k<=y;k++)tot+=L(k);}
+for(var k=1;k<=y+4;k++)rows+='<tr><td>'+k+'년 되는 날 ('+s(add(J,k,0))+')</td><td>'+L(k)+'일</td></tr>';
+var nx=1;while(L(Math.max(y,1)+nx)<=now&&nx<30)nx++;var nd=y<1?add(J,1,0):add(J,y+nx,0),nv=y<1?15:L(y+nx);
+$('out').innerHTML='<div>지금 받을 수 있는 휴가</div><div class="big">'+now+'일</div><div>'+txt+' · 입사 뒤 지금까지 생긴 휴가 합계 '+tot+'일</div><div>다음 변화: '+s(nd)+'부터 '+nv+'일</div><table><tr><th>시점</th><th>생기는 연차</th></tr>'+rows+'</table>';
+window._r='근속 '+y+'년, 올해 연차 '+now+'일 (다음 '+s(nd)+'부터 '+nv+'일)';}
+['jd','bd2'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="근로기준법 제60조의 입사일 기준 계산 예시입니다(1년 80% 이상 출근 가정). 상시 5인 미만 사업장은 연차 규정이 적용되지 않고, 회계연도 기준으로 주는 회사는 일수가 다를 수 있습니다. 정확한 판단은 고용노동부(1350)에서 확인하세요.")
+
+APPS["pomodoro"] = dict(title="뽀모도로 집중 타이머", desc="25분 집중·5분 휴식을 자동으로 번갈아 알려 주는 집중 타이머입니다. 오늘 몇 번 집중했는지 이 기기에 기록합니다.", body=r"""
+<div class="chips" id="md"><button type="button" class="chip" data-f="25" data-b="5" aria-pressed="true">25분 집중 · 5분 휴식</button><button type="button" class="chip" data-f="50" data-b="10">50분 · 10분</button><button type="button" class="chip" data-f="15" data-b="3">15분 · 3분 (가볍게)</button></div>
+<div class="field" style="margin-top:14px"><label for="tk">지금 할 일(선택)</label><input id="tk" value="보고서 초안 쓰기"></div>
+<div style="text-align:center;margin:10px 0"><div id="ph" style="font-weight:800">집중 준비</div><div id="clk" style="font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:#0F2347">25:00</div>
+<div class="tools-row" style="justify-content:center"><button type="button" class="btn" id="go">시작</button><button type="button" class="btn ghost" id="rs">처음부터</button></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var F=25,Bk=5,mode='f',left=F*60,end=0,tm=null,day=new Date().toISOString().slice(0,10),st=BARO.store.get('pomo',{d:day,n:0});if(st.d!==day)st={d:day,n:0};
+function fmt(x){x=Math.max(0,Math.round(x));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function draw(){$('clk').textContent=fmt(left);$('ph').textContent=(mode==='f'?'🍅 집중':'☕ 휴식')+(tm?' 중':' 준비');$('go').textContent=tm?'잠깐 멈춤':'시작';
+$('out').innerHTML='<div>오늘 집중</div><div class="big">'+st.n+'번 · '+(st.n*F)+'분</div><div>'+(st.n>=8?'오늘 충분히 집중했어요! 👏':'목표 8번까지 '+(8-st.n)+'번 남았어요.')+'</div>';
+window._r='오늘 뽀모도로 '+st.n+'번 집중 ('+(st.n*F)+'분)'+($('tk').value.trim()?' — '+$('tk').value.trim():'');}
+function beep(){try{var C=new (window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator();o.connect(C.destination);o.frequency.value=880;o.start();o.stop(C.currentTime+0.4);}catch(e){}}
+function tick(){left=(end-Date.now())/1000;if(left<=0){beep();if(mode==='f'){st.n++;BARO.store.set('pomo',st);mode='b';left=Bk*60;}else{mode='f';left=F*60;}end=Date.now()+left*1000;}draw();}
+$('go').onclick=function(){if(tm){clearInterval(tm);tm=null;}else{end=Date.now()+left*1000;tm=setInterval(tick,250);}draw();};
+$('rs').onclick=function(){if(tm)clearInterval(tm);tm=null;mode='f';left=F*60;draw();};
+$('md').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;F=+x.dataset.f;Bk=+x.dataset.b;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});$('rs').onclick();};
+$('tk').addEventListener('input',draw);draw();""", note="화면을 켜 둔 상태에서 가장 정확합니다. 휴대폰 화면이 꺼지면 알림음이 늦을 수 있어요. 집중 횟수는 이 기기에만 저장됩니다.")
+
+APPS["hashtag"] = dict(title="해시태그 만들기", desc="핵심 키워드와 지역·분야를 넣으면 인스타그램·블로그·쇼츠에 쓸 해시태그를 핵심용과 확장용으로 나눠 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="kw">핵심 키워드 (띄어쓰기·쉼표로 구분)</label><input id="kw" value="성수동 카페 디저트"></div>
+<div class="field"><label for="rg">지역(선택)</label><input id="rg" value="서울"></div></div>
+<div class="field"><label for="ct">분야</label><select id="ct"><option>카페·디저트</option><option>맛집</option><option>여행</option><option>뷰티</option><option>육아</option><option>운동</option><option>쇼핑몰·브랜드</option><option>공부·자기계발</option><option>재테크</option><option>1인 사업</option></select></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var C={'카페·디저트':[['카페','디저트','카페추천','카페투어','디저트맛집','카페스타그램','신상카페','감성카페'],['추천','맛집','투어']],'맛집':[['맛집','맛집추천','맛스타그램','먹스타그램','오늘뭐먹지','점심메뉴','저녁메뉴','현지인맛집'],['맛집','추천','맛집탐방']],'여행':[['여행','국내여행','여행스타그램','여행기록','주말여행','당일치기','가볼만한곳','여행추천'],['여행','가볼만한곳','여행코스']],'뷰티':[['뷰티','데일리메이크업','화장품추천','스킨케어','뷰티스타그램','올리브영추천','피부관리','메이크업'],['추천','후기','템']],'육아':[['육아','육아스타그램','육아일기','아기','육아템','엄마표놀이','육아맘','육아소통'],['육아','추천','놀이']],'운동':[['운동','오운완','헬스','홈트','운동스타그램','다이어트','필라테스','러닝'],['운동','루틴','챌린지']],'쇼핑몰·브랜드':[['신상','데일리룩','쇼핑','브랜드','오늘의발견','선물추천','신상품','추천템'],['추천','신상','후기']],'공부·자기계발':[['공부','자기계발','공스타그램','습관','독서','동기부여','공부기록','미라클모닝'],['공부','꿀팁','루틴']],'재테크':[['재테크','짠테크','돈공부','경제공부','저축','가계부','월급관리','투자공부'],['재테크','꿀팁','정리']],'1인 사업':[['1인사업','사장님','소상공인','창업','부업','N잡','마케팅','브랜딩'],['창업','마케팅','노하우']]};
+function T(s){return '#'+s.replace(/[\s#,]+/g,'')}
+function calc(){var ws=$('kw').value.split(/[\s,]+/).filter(Boolean).slice(0,5),r=$('rg').value.trim().replace(/\s+/g,''),c=C[$('ct').value],core=[],ext=[],seen={};
+function push(arr,x){var t=T(x);if(t.length<2||seen[t])return;seen[t]=1;arr.push(t);}
+if(ws.length>1)push(core,ws.join(''));ws.forEach(function(w){push(core,w)});if(r)push(core,r+c[0][0]);if(ws[0])push(core,ws[0]+c[1][0]);
+ws.forEach(function(w){c[1].forEach(function(s){push(ext,w+s)})});if(r){push(ext,r);c[1].forEach(function(s){push(ext,r+s)})}c[0].forEach(function(x){push(ext,x)});
+core=core.slice(0,5);ext=ext.filter(function(t){return core.indexOf(t)<0}).slice(0,20);
+if(!core.length){$('out').textContent='키워드를 넣어 주세요';return;}
+$('out').innerHTML='<div><b>핵심 해시태그 '+core.length+'개</b> (게시물마다 꼭)</div><div class="big" style="font-size:22px;word-break:break-all">'+BARO.esc(core.join(' '))+'</div><p style="margin-top:12px"><b>확장 후보 '+ext.length+'개</b> (게시물마다 바꿔 가며 몇 개씩)</p><p style="word-break:break-all">'+BARO.esc(ext.join(' '))+'</p><p style="font-size:14px;color:#64748b">팁: 많이 넣기보다 글·사진과 관련 깊은 몇 개가 효과적이에요. 같은 묶음을 매번 복사해 붙이면 노출이 줄 수 있어요.</p>';
+window._r=core.join(' ')+'\n'+ext.join(' ');}
+['kw','rg','ct'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="키워드를 조합해 후보를 만드는 도구이며 실제 검색량·노출을 보장하지 않습니다. 플랫폼마다 권장 해시태그 개수가 다르고 바뀔 수 있습니다.")
+
+APPS["blogcheck"] = dict(title="블로그 글 점검기", desc="블로그 제목·핵심 키워드·본문을 넣으면 제목 길이, 키워드 위치와 횟수, 글 분량, 문단·문장 길이, 과장 표현을 100점 만점으로 점검합니다.", body=r"""
+<div class="row2"><div class="field"><label for="bt">제목</label><input id="bt" value="성수동 카페 추천, 디저트 맛집 3곳 솔직 후기"></div>
+<div class="field"><label for="bk">핵심 키워드</label><input id="bk" value="성수동 카페"></div></div>
+<div class="field"><label for="bb">본문</label><textarea id="bb" rows="9">주말에 성수동 카페 세 곳을 다녀왔어요. 웨이팅 시간, 가격, 좌석까지 직접 확인한 내용을 정리합니다.
+
+첫 번째 카페는 성수역 3번 출구에서 걸어서 5분 거리예요. 크루아상이 6,500원이고 오전 11시 전에는 자리가 넉넉했어요.
+
+두 번째 카페는 창가 자리가 예뻐서 사진 찍기 좋아요. 다만 주말 오후에는 30분 넘게 기다렸어요.
+
+세 번째는 조용한 편이라 노트북 작업하기 좋았어요. 성수동 카페 중에 콘센트가 많은 곳을 찾는다면 추천해요.</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var BAD=['최고','최초','유일','100%','무조건','완치','보장','기적','특효','부작용 없'];
+function cnt(t,k){if(!k)return 0;return t.split(k).length-1;}
+function calc(){var T=$('bt').value.trim(),K=$('bk').value.trim(),B=$('bb').value,len=B.replace(/\s/g,'').length,kn=cnt(B,K),ps=B.split(/\n\s*\n/).filter(function(x){return x.trim()}),ss=B.split(/[.!?。]\s|\n/).filter(function(x){return x.trim().length>1}),lg=ss.filter(function(x){return x.trim().length>80}).length,bad=BAD.filter(function(w){return (T+B).indexOf(w)>=0}),S=0,fx=[];
+function chk(ok,pt,msg,part){if(ok)S+=pt;else{if(part)S+=part;fx.push(msg);}}
+chk(T.length>=15&&T.length<=35,15,'제목은 15~35자가 좋아요 (지금 '+T.length+'자)',T.length>0&&T.length<=45?7:0);
+chk(K&&T.indexOf(K)>=0,15,'제목에 핵심 키워드 "'+K+'"를 그대로 넣으세요',0);
+chk(len>=1500,15,'본문이 공백 빼고 '+len+'자예요. 1,500자 이상이면 정보가 충분해 보여요',len>=800?8:len>=400?4:0);
+chk(kn>=3&&kn<=10,15,kn<3?'본문에 키워드가 '+kn+'번뿐이에요. 3~10번 자연스럽게 넣으세요':'키워드가 '+kn+'번이라 너무 많아요. 반복은 줄이고 비슷한 말로 바꾸세요',kn>=1?7:0);
+chk(K&&B.slice(0,200).indexOf(K)>=0,10,'첫 문단(앞 200자)에 키워드를 넣으세요',0);
+chk(ps.length>=3&&len/ps.length<=300,10,'문단을 더 자주 나누세요 (빈 줄로 구분, 문단당 300자 이하)',0);
+chk(ss.length&&lg/ss.length<0.2,10,'80자 넘는 긴 문장이 '+lg+'개예요. 두 문장으로 나누세요',0);
+chk(!bad.length,10,'과장·위험 표현을 빼세요: '+bad.join(', '),0);
+var g=S>=85?'🟢 바로 올려도 좋아요':S>=65?'🟡 조금만 다듬으면 좋아요':'🔴 고칠 곳이 많아요';
+$('out').innerHTML='<div class="big">'+S+'점</div><div style="font-weight:800">'+g+'</div><div>본문 '+len+'자(공백 제외) · 키워드 '+kn+'번 · 문단 '+ps.length+'개 · 문장 '+ss.length+'개</div>'+(fx.length?'<p style="margin-top:10px"><b>고칠 것</b></p><ol style="padding-left:20px">'+fx.map(function(x){return '<li>'+BARO.esc(x)+'</li>'}).join('')+'</ol>':'<p>모든 항목 통과!</p>');
+window._r='블로그 글 점검 '+S+'점 — '+g;}
+['bt','bk','bb'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="흔히 알려진 글쓰기·검색 노출 기본 원칙으로 점검하는 도구이며, 포털의 실제 노출 순위나 알고리즘을 보장하지 않습니다.")
+
+APPS["hirecost"] = dict(title="직원 1명 인건비 계산기", desc="직원 월급을 넣으면 사장님이 실제로 내는 돈(회사 부담 4대보험·퇴직금 적립 포함)을 한 달·1년 단위로 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="sal">월 과세 급여(원)</label><input id="sal" inputmode="numeric" value="2,500,000"></div>
+<div class="field"><label for="nt2">비과세 식대 등(월, 원)</label><input id="nt2" inputmode="numeric" value="200,000"></div></div>
+<div class="row2"><div class="field"><label for="ia">산재보험 요율(%)</label><input id="ia" inputmode="decimal" value="1.0"><small>업종마다 다릅니다. 근로복지공단에서 확인</small></div>
+<div class="field"><label for="hc">인원(명)</label><input id="hc" inputmode="numeric" value="1"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function f10(x){return Math.floor(x/10)*10}
+function calc(){var S=BARO.num($('sal').value),N=BARO.num($('nt2').value),IA=BARO.num($('ia').value)/100,H=Math.max(1,Math.round(BARO.num($('hc').value))),Gm=S+N;
+var np=S>0?f10(Math.min(Math.max(S,400000),6370000)*0.0475):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
+$('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
+window._r='월급 '+BARO.won(Gm)+' 직원 1명, 사장님 실제 부담 월 '+BARO.won(tot);}
+['sal','nt2','ia','hc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="2026년 사업주 부담 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요.")
+
+APPS["freelance33"] = dict(title="프리랜서 3.3% 계산기", desc="프리랜서·강사·크리에이터가 받는 돈에서 3.3%(사업소득)나 8.8%(기타소득)를 떼면 얼마인지, 받고 싶은 금액이면 얼마를 청구해야 하는지 양방향으로 계산합니다.", body=r"""
+<div class="field"><label>소득 종류</label><div class="chips" id="ty"><button type="button" class="chip" data-t="b" aria-pressed="true">3.3% 사업소득 (프리랜서·강사)</button><button type="button" class="chip" data-t="o">8.8% 기타소득 (일시 강연·원고료)</button></div></div>
+<div class="field"><label>계산 방향</label><div class="chips" id="dr"><button type="button" class="chip" data-d="g" aria-pressed="true">세전 → 실수령</button><button type="button" class="chip" data-d="n">받고 싶은 실수령 → 세전 청구액</button></div></div>
+<div class="field"><label for="amt" id="amtl">세전 금액(원)</label><input id="amt" inputmode="numeric" value="1,000,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var TY='b',DR='g';function f10(x){return Math.floor(x/10)*10}
+function tx(g){var it=TY==='b'?f10(g*0.03):(g*0.4<=50000?0:f10(g*0.4*0.2)),lc=f10(it*0.1);return [it,lc,g-it-lc];}
+function calc(){$('amtl').textContent=DR==='g'?'세전 금액(원)':'받고 싶은 실수령액(원)';var A=BARO.num($('amt').value),g=A;
+if(DR==='n'){g=Math.floor(A/(TY==='b'?0.967:0.912));while(tx(g)[2]<A)g++;while(g>0&&tx(g-1)[2]>=A)g--;}
+var r=tx(g),lab=TY==='b'?'3.3%':'8.8%';
+$('out').innerHTML='<div>'+(DR==='g'?'실제로 받는 돈':'청구해야 할 세전 금액')+'</div><div class="big">'+BARO.won(DR==='g'?r[2]:g)+'</div><table><tr><th>항목</th><th>금액</th></tr><tr><td>세전 금액</td><td>'+BARO.won(g)+'</td></tr><tr><td>소득세 ('+(TY==='b'?'3%':'기타소득금액의 20%')+')</td><td>'+BARO.won(r[0])+'</td></tr><tr><td>지방소득세 (소득세의 10%)</td><td>'+BARO.won(r[1])+'</td></tr><tr><td>실수령액</td><td>'+BARO.won(r[2])+'</td></tr></table>'+(TY==='o'&&r[0]===0&&g>0?'<p>건당 기타소득금액(금액의 40%)이 5만 원 이하라 원천징수하지 않아요.</p>':'')+'<p>매달 이 금액이면 1년에 미리 떼이는 세금은 '+BARO.won((r[0]+r[1])*12)+'이에요. 다음 해 5월 종합소득세 신고 때 정산(환급 또는 추가 납부)됩니다.</p>';
+window._r=lab+' 원천징수: 세전 '+BARO.won(g)+' → 실수령 '+BARO.won(r[2]);}
+function sel(id,cb){$(id).onclick=function(e){var x=e.target.closest('.chip');if(!x)return;cb(x);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};}
+sel('ty',function(x){TY=x.dataset.t});sel('dr',function(x){DR=x.dataset.d});
+$('amt').addEventListener('input',calc);calc();""", note="원천징수 금액을 보여 주는 정보 제공용 계산기이며 세무 자문이 아닙니다. 8.8%는 필요경비 60%를 인정하는 강연료·원고료 등 기타소득 기준입니다. 실제 세금은 종합소득세 신고로 확정되니 국세청(홈택스·126)에서 확인하세요.")
+
+APPS["psst"] = dict(title="사업계획서 뼈대 만들기", desc="아이템·고객·문제·해결 방법을 칸마다 채우면 정부 창업지원사업에서 널리 쓰는 문제-해결-성장-팀(PSST) 순서의 사업계획서 초안 뼈대를 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="it">아이템 이름</label><input id="it" value="동네 반찬 정기배송"></div>
+<div class="field"><label for="cu">핵심 고객</label><input id="cu" value="퇴근이 늦은 30~40대 맞벌이 가구"></div></div>
+<div class="field"><label for="pb">고객의 문제(불편)</label><input id="pb" value="평일 저녁 장보기·요리 시간이 부족해 배달 음식에 월 40만 원 이상 쓴다"></div>
+<div class="field"><label for="sv">우리의 해결 방법</label><input id="sv" value="동네 반찬가게 3곳과 손잡고 주 2회 반찬 5종을 문 앞에 배송"></div>
+<div class="row2"><div class="field"><label for="df">경쟁 서비스와 다른 점</label><input id="df" value="새벽배송 반찬보다 30% 싸고, 동네 가게 이름을 걸어 신뢰"></div>
+<div class="field"><label for="bm">돈 버는 방법</label><input id="bm" value="월 구독료 5만 9천 원, 가게 판매 수수료 15%"></div></div>
+<div class="field"><label for="tm2">팀(대표·핵심 인력)</label><input id="tm2" value="대표: 식품 유통 7년, 공동대표: 앱 개발 5년"></div>
+<div class="result"><pre id="out" style="white-space:pre-wrap;font:inherit;margin:0" aria-live="polite"></pre></div>""", js=r"""
+var F=['it','cu','pb','sv','df','bm','tm2'];function v(i){return $(i).value.trim()||'【빈칸: 채워 주세요】'}
+function gen(){var e=F.filter(function(i){return !$(i).value.trim()}).length;
+var t='[사업계획서 뼈대] '+v('it')+' — '+v('cu')+'의 문제를 푸는 서비스\n\n'+
+'1. 문제 인식 (Problem)\n- 핵심 고객: '+v('cu')+'\n- 고객의 문제: '+v('pb')+'\n- 근거로 넣을 것: 통계 1개 + 고객 인터뷰 5명 이상의 실제 말\n\n'+
+'2. 실현 가능성 (Solution)\n- 해결 방법: '+v('sv')+'\n- 차별점: '+v('df')+'\n- 넣을 것: 시제품·화면 사진, 지금까지 만든 것과 남은 개발 일정\n\n'+
+'3. 성장 전략 (Scale-up)\n- 수익 모델: '+v('bm')+'\n- 넣을 것: 첫 고객 100명을 모을 방법, 1년·3년 매출 목표와 계산 근거, 지원금 사용 계획(항목별)\n\n'+
+'4. 팀 구성 (Team)\n- '+v('tm2')+'\n- 넣을 것: 역할별 경력 근거, 앞으로 뽑을 사람, 협력 기관\n\n'+
+'[제출 전 점검]\n☐ 공고문의 양식·분량·평가 항목을 다시 확인했다\n☐ 숫자마다 출처를 적었다\n☐ 첫 장 요약만 읽어도 무엇을 누구에게 파는지 알 수 있다'+(e?'\n\n※ 빈칸 '+e+'곳을 채우면 완성도가 올라가요.':'');
+$('out').textContent=t;window._r=t;}
+F.forEach(function(i){$(i).addEventListener('input',gen)});gen();""", note="문제-해결-성장-팀(PSST) 순서는 여러 창업지원사업 계획서에서 쓰는 틀입니다. 사업마다 양식·분량·평가 항목이 다르니 반드시 해당 공고문과 K-Startup 등 공식 안내를 확인하세요. 입력 내용은 이 기기 밖으로 나가지 않습니다.")
