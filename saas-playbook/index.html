@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaaS 10단계 플레이북 점검기 — '앱 5개로 월 20만 달러' 창업가 방식 분석 + 내 아이디어 무료 채점 | 바로앱</title>
+<meta name="description" content="호주 창업가 Mike Hill이 앱 5개(합계 월 20만 달러 이상, 본인 주장)에 매번 썼다는 10단계 플레이북을 분석해 강점만 뽑았습니다. 내 SaaS 아이디어를 10단계로 채점하고, 평생 이용권 선판매로 몇 달 버틸 수 있는지 계산하고, 클로드 프롬프트까지 무료로.">
+<link rel="canonical" href="https://baroapp.kr/saas-playbook/"><meta name="theme-color" content="#0F2347">
+<meta property="og:title" content="SaaS 10단계 플레이북 점검기 — 무료"><meta property="og:url" content="https://baroapp.kr/saas-playbook/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/baro.css">
+<style>
+.hero{background:linear-gradient(135deg,#0F2347 0%,#1d3c78 60%,#2b1d5c 100%);color:#fff;padding:54px 0 46px}
+.hero h1{font-size:40px;line-height:1.25;margin:6px 0 12px;letter-spacing:-1px}.hero p{color:#dfe6f3;font-size:18px;max-width:720px}
+.hero .eyebrow{color:var(--gold);font-weight:900;letter-spacing:.08em;font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.flow div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px}.flow b{display:block;color:var(--gold);font-size:13px}.flow span{font-weight:800}
+table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;table-layout:fixed;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}table.t th{background:var(--navy);color:#fff}
+.pr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pr .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pr .c b{color:var(--navy)}.pr .c code{display:block;white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;font-size:13px;line-height:1.55;color:var(--ink);font-family:inherit}
+.pr .c button{align-self:flex-start}
+.grp{grid-column:1/-1;font-weight:900;color:var(--navy);margin-top:10px}
+pre.code{background:#0b1530;color:#e6ecff;border-radius:14px;padding:16px;overflow:auto;font-size:13px;line-height:1.6}
+.warn{background:#fff8e6;border:1px solid #f0d58a;border-radius:14px;padding:14px 16px}
+.cta{background:var(--navy);color:#fff;border-radius:20px;padding:28px;text-align:center}.cta p{color:#dfe6f3}
+.src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
+@media(max-width:760px){.hero h1{font-size:30px}.flow,.pr{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px rgba(15,35,71,.08);margin-bottom:18px}.panel h2{font-size:22px;margin:0 0 6px}
+.st{max-width:1080px;margin:0 auto;padding:24px 16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt label{font-size:13px;font-weight:800;color:var(--navy);display:block;margin-bottom:3px}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn.sm{padding:9px 14px;font-size:14px;border-radius:10px}.btn.ghost2{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--soft)}.q b{color:var(--navy)}.q .s{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.q .s label{font-size:13px;display:flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}.q .s input{width:auto}
+.score{font-size:44px;font-weight:900;color:var(--navy);line-height:1}.lamp{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:900;font-size:14px}.l-g{background:#d9f2e3;color:#145c32}.l-y{background:#fff1c9;color:#7a5600}.l-r{background:#fde0dc;color:#8a1c12}
+.kpi{background:var(--soft);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px;color:var(--navy)}.kpi span{font-size:13px;color:var(--mute)}
+#out{white-space:pre-wrap;font-size:14px;background:var(--soft);border-radius:12px;padding:12px;min-height:60px}
+@media(max-width:820px){.g3,.g2{grid-template-columns:1fr}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"이 플레이북을 따르면 정말 실패가 없나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. '실패한 적 없다'는 것은 창업자 본인의 말이고 매출·해지율 같은 자료는 공개되지 않았습니다. 성공한 몇 개 사례로 보장을 증명할 수는 없습니다. 위험을 줄이는 원칙으로 참고하세요."}},
+{"@type":"Question","name":"평생 이용권(LTD) 선판매의 단점은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"초기 자금은 생기지만 그 고객에게서는 이후 월 구독료를 받지 못합니다. 선판매 돈이 바닥나기 전에 월 구독 매출이 비용을 넘어야 하며, 원본에서도 이 구간을 '살거나 죽는' 단계라고 부릅니다."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head>
+<body>
+<div data-baro-header></div>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div class="crumb" style="color:#cfd6e4"><a href="/" style="color:var(--gold)">바로앱</a> › SaaS 10단계 플레이북</div>
+  <p class="eyebrow">SAAS PLAYBOOK · 분석 + 무료 점검기</p>
+  <h1>앱 5개로 월 20만 달러?<br>그 10단계에서 '강점만' 뽑았습니다</h1>
+  <p>호주 창업가 Mike Hill이 투자 없이 SaaS 앱을 매번 같은 10단계로 띄웠다는 방식을 분석했습니다. 과장은 걷어내고, 내 아이디어를 채점하고, 선판매로 몇 달 버틸지 계산해 보세요.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#check">내 아이디어 채점</a><a class="btn ghost" style="background:transparent;color:#fff;border:1.5px solid #fff" href="#runway">선판매 계산기</a><a class="btn ghost" style="background:transparent;color:#fff;border:1.5px solid #fff" href="#gip">GIP 적용</a></div>
+</div></div>
+
+<section><div class="wrap">
+  <p class="eyebrow">원본 분석</p><h2>무엇을 말했나 — 그리고 무엇이 과장인가</h2>
+  <div class="pr">
+    <div class="c"><b>누구</b>Starter Story 유튜브(2025년 11월, 약 14분) 인터뷰. 소셜 피드 모음(curator.io), 고객 피드백(frill.co), 매장 디지털 사이니지(juno.co), 사용법 안내 툴팁(fluke.co), 단체 축하 카드(smile.co, 출시 예정) — 화려하지 않은 'B2B 생활형' 앱들.</div>
+    <div class="c"><b>팀 방식</b>창업자 4명(프런트·백엔드·디자이너·나머지 전부)이 25%씩 똑같이 나눔. 월 1만 달러 매출이 비용을 덮기 전까지 월급 없음. 목표는 매각이 아니라 꾸준한 배당.</div>
+    <div class="c"><b>아이디어 고르는 법</b>경쟁사가 이미 돈 버는 시장, 그런데 쓰기 불편하거나 비싼 곳. 피할 것: 유행만 좇는 아이디어, 남의 API·플랫폼에 목숨 거는 사업(AI 껍데기 앱 포함).</div>
+    <div class="c"><b>과장 주의</b>'실패 없음·보장'은 본인 주장이며 자료가 없습니다. 영상 제목은 '3개', 본문은 '5개(1개는 출시 전)'로 숫자도 엇갈립니다. 매출 내역·해지율·선판매 비중은 공개되지 않았습니다.</div>
+  </div>
+  <h3 style="color:var(--navy);margin-top:22px">10단계 한눈에</h3>
+  <table class="t"><thead><tr><th style="width:5%">#</th><th style="width:26%">단계</th><th>핵심</th></tr></thead><tbody><tr><td>1</td><td><b>이미 돈 버는 아이디어 고르기</b></td><td>경쟁사가 이미 유료 고객을 모으고 있다면 수요는 검증된 것. '불편한데도 잘 팔리는' 서비스가 최고의 신호</td></tr><tr><td>2</td><td><b>'충분히 좋은' MVP</b></td><td>경쟁사 리뷰에서 고객이 가장 원하는 기능 3~5개만 골라 빠르게 출시. 디자인(쓰기 편함)은 처음부터 챙김</td></tr><tr><td>3</td><td><b>평생 이용권(LTD) 선판매</b></td><td>한 번 결제로 평생 쓰는 초기 이용권을 소수에게 팔아 개발·콘텐츠 자금 마련(원본: 약 59~100달러)</td></tr><tr><td>4</td><td><b>무료 계정 주지 않기</b></td><td>돈을 낸 사람이 진짜로 쓰고, 진짜 피드백을 준다. 공짜 사용자는 반응이 흐림</td></tr><tr><td>5</td><td><b>커뮤니티 비공개 선판매</b></td><td>관련 카페·오픈채팅·페이스북 그룹·레딧에서 조용히 먼저 판매(원본: Frill 약 3만 달러)</td></tr><tr><td>6</td><td><b>콘텐츠 바로 시작</b></td><td>랜딩·블로그·'○○ 대안'·비교 페이지를 일찍 올려 검색과 AI 답변에 잡히게</td></tr><tr><td>7</td><td><b>마켓 출시</b></td><td>앱스모 같은 판매 마켓에 올려 한꺼번에 노출·자금 확보(원본 목표: 선판매 합계 약 10만 달러)</td></tr><tr><td>8</td><td><b>마지막 선판매 → 영구 마감</b></td><td>조금 올린 가격으로 메일 명단에 마지막 판매 후 다시는 열지 않음(마감일 명시)</td></tr><tr><td>9</td><td><b>진짜 후기 모으기</b></td><td>구매 고객에게 리뷰 사이트 후기를 부탁. 가짜 후기는 절대 금지</td></tr><tr><td>10</td><td><b>커뮤니티에서 답하기</b></td><td>관련 질문에 정직하게 답해 신뢰 쌓기. 선판매 돈이 바닥나기 전에 월 구독 매출이 생겨야 하는 '생존 구간'</td></tr></tbody></table>
+  <h3 style="color:var(--navy)">강점만 추출하면 — 5가지</h3>
+  <ol>
+    <li><b>검증된 수요에서 출발</b> — '새로운 것'보다 '이미 팔리는 것을 더 편하게'. 바로앱의 출발점(검증된 앱을 따라 만든 웹 앱)과 같은 원리입니다.</li>
+    <li><b>남의 돈 대신 고객 돈</b> — 투자 없이 선판매로 개발비를 마련하고, 돈을 낸 고객의 피드백으로 제품을 다듬습니다.</li>
+    <li><b>콘텐츠를 일찍, '○○ 대안' 페이지</b> — 검색과 AI 답변은 시간이 걸리므로 출시 전부터 쌓아야 합니다.</li>
+    <li><b>디자인 = 영업</b> — 경쟁사보다 쓰기 편한 것이 유일한 차별점일 때가 많습니다.</li>
+    <li><b>플랫폼 위험 회피</b> — 남의 API 한 줄에 사업이 끝나지 않게. 브라우저 안에서 돌아가는 바로앱 도구들이 이 원칙을 따릅니다.</li>
+  </ol>
+  <div class="warn" style="margin-top:12px"><b>한국에 그대로 옮기면 안 되는 부분:</b> 앱스모·G2·트러스트파일럿·레딧은 해외 중심입니다. 국내에서는 판매처·후기 채널을 따로 정해야 하고, 평생 이용권 판매도 결제(PG)·환불 규정·전자상거래 표시를 먼저 갖춰야 합니다. 무료 계정 금지는 '무료 도구로 손님을 모으는' 전략과 충돌하므로 '무료 도구 + 유료 확장'으로 나눠 쓰는 것을 권합니다.</div>
+</div></section>
+
+<div class="st">
+<section class="panel" id="check"><h2>① 내 SaaS 아이디어 10단계 채점</h2>
+  <div class="g2"><div class="opt"><label for="idea">아이디어 한 줄</label><input type="text" id="idea" placeholder="예) 동네 학원용 출결·학부모 알림 서비스"></div><div class="opt"><label for="rival">이미 돈 버는 경쟁사(쉼표로)</label><input type="text" id="rival" placeholder="예) A서비스, B서비스"></div></div>
+  <div style="margin-top:12px"><div class="q" data-i="0"><b>1. 이미 돈 버는 아이디어 고르기</b><div style="font-size:13px;color:var(--mute)">경쟁사가 유료로 팔리고 있는데, 리뷰에 불편 불만이 보인다</div><div class="s"><label><input type="radio" name="q0" value="2">그렇다</label><label><input type="radio" name="q0" value="1">반쯤</label><label><input type="radio" name="q0" value="0">아니다</label></div></div><div class="q" data-i="1"><b>2. '충분히 좋은' MVP</b><div style="font-size:13px;color:var(--mute)">핵심 기능 5개 이하로 4~8주 안에 출시할 수 있다</div><div class="s"><label><input type="radio" name="q1" value="2">그렇다</label><label><input type="radio" name="q1" value="1">반쯤</label><label><input type="radio" name="q1" value="0">아니다</label></div></div><div class="q" data-i="2"><b>3. 평생 이용권(LTD) 선판매</b><div style="font-size:13px;color:var(--mute)">평생 이용권을 사 줄 초기 고객 50명 이상이 떠오른다</div><div class="s"><label><input type="radio" name="q2" value="2">그렇다</label><label><input type="radio" name="q2" value="1">반쯤</label><label><input type="radio" name="q2" value="0">아니다</label></div></div><div class="q" data-i="3"><b>4. 무료 계정 주지 않기</b><div style="font-size:13px;color:var(--mute)">처음부터 소액이라도 결제를 받을 수 있다(PG 준비)</div><div class="s"><label><input type="radio" name="q3" value="2">그렇다</label><label><input type="radio" name="q3" value="1">반쯤</label><label><input type="radio" name="q3" value="0">아니다</label></div></div><div class="q" data-i="4"><b>5. 커뮤니티 비공개 선판매</b><div style="font-size:13px;color:var(--mute)">타깃 고객이 모인 커뮤니티 3곳 이상을 알고 있다</div><div class="s"><label><input type="radio" name="q4" value="2">그렇다</label><label><input type="radio" name="q4" value="1">반쯤</label><label><input type="radio" name="q4" value="0">아니다</label></div></div><div class="q" data-i="5"><b>6. 콘텐츠 바로 시작</b><div style="font-size:13px;color:var(--mute)">'○○ 대안' 검색어로 쓸 경쟁사 이름 3개 이상</div><div class="s"><label><input type="radio" name="q5" value="2">그렇다</label><label><input type="radio" name="q5" value="1">반쯤</label><label><input type="radio" name="q5" value="0">아니다</label></div></div><div class="q" data-i="6"><b>7. 마켓 출시</b><div style="font-size:13px;color:var(--mute)">해외 마켓이나 국내 판매처 중 올릴 곳이 정해져 있다</div><div class="s"><label><input type="radio" name="q6" value="2">그렇다</label><label><input type="radio" name="q6" value="1">반쯤</label><label><input type="radio" name="q6" value="0">아니다</label></div></div><div class="q" data-i="7"><b>8. 마지막 선판매 → 영구 마감</b><div style="font-size:13px;color:var(--mute)">메일·카톡 명단을 모으고 있다</div><div class="s"><label><input type="radio" name="q7" value="2">그렇다</label><label><input type="radio" name="q7" value="1">반쯤</label><label><input type="radio" name="q7" value="0">아니다</label></div></div><div class="q" data-i="8"><b>9. 진짜 후기 모으기</b><div style="font-size:13px;color:var(--mute)">후기를 부탁할 실제 고객 명단과 문구가 있다</div><div class="s"><label><input type="radio" name="q8" value="2">그렇다</label><label><input type="radio" name="q8" value="1">반쯤</label><label><input type="radio" name="q8" value="0">아니다</label></div></div><div class="q" data-i="9"><b>10. 커뮤니티에서 답하기</b><div style="font-size:13px;color:var(--mute)">매주 2시간 이상 질문에 답할 수 있다</div><div class="s"><label><input type="radio" name="q9" value="2">그렇다</label><label><input type="radio" name="q9" value="1">반쯤</label><label><input type="radio" name="q9" value="0">아니다</label></div></div></div>
+  <div class="g3" style="margin-top:12px;align-items:center"><div><div class="score" id="sc">0</div><div style="color:var(--mute);font-size:13px">/ 20점</div></div><div><span class="lamp l-r" id="lamp">아직 채점 전</span></div><div id="weak" style="font-size:14px"></div></div>
+  <div class="bar"><button class="btn sm" id="cp1">클로드 검증 프롬프트 복사 + 열기</button><button class="btn ghost2 sm" id="cpalt">'○○ 대안' 페이지 프롬프트 복사</button><button class="btn ghost2 sm" id="dl">채점표 TXT 받기</button><button class="btn ghost2 sm" id="share">친구에게 알리기</button></div>
+</section>
+
+<section class="panel" id="runway"><h2>② 평생 이용권 선판매 → 몇 달 버티나</h2>
+  <p style="color:var(--mute);font-size:14px;margin-top:0">가격과 비용은 직접 넣으세요. 결과는 단순 계산이며 수익을 보장하지 않습니다.</p>
+  <div class="g3">
+    <div class="opt"><label for="lp">평생 이용권 가격(원)</label><input type="number" id="lp" value="99000" min="0"></div>
+    <div class="opt"><label for="ln">판매 수량</label><input type="number" id="ln" value="300" min="0"></div>
+    <div class="opt"><label for="fee">판매 수수료(%)</label><input type="number" id="fee" value="5" min="0" max="90"></div>
+    <div class="opt"><label for="cost">월 운영비(원)</label><input type="number" id="cost" value="3000000" min="0"></div>
+    <div class="opt"><label for="mp">월 구독료(원)</label><input type="number" id="mp" value="19000" min="0"></div>
+    <div class="opt"><label for="ch">월 해지율(%)</label><input type="number" id="ch" value="5" min="0" max="100"></div>
+  </div>
+  <div class="g3" style="margin-top:12px"><div class="kpi"><b id="k1">-</b><span>선판매 순수입</span></div><div class="kpi"><b id="k2">-</b><span>버틸 수 있는 기간</span></div><div class="kpi"><b id="k3">-</b><span>손익분기 월 구독자 수</span></div></div>
+  <div id="out" style="margin-top:10px"></div>
+</section>
+</div>
+
+<section class="soft" id="gip"><div class="wrap">
+  <p class="eyebrow">우리 홈페이지에 적용</p><h2>GIP는 10단계 중 어디까지 와 있나</h2>
+  <table class="t"><thead><tr><th style="width:22%">강점</th><th>GIP에 이미 있는 것</th><th style="width:34%">바로 할 일</th></tr></thead><tbody>
+    <tr><td>검증된 수요</td><td>바로앱 — 검증된 앱을 따라 만든 무료 웹 앱 진열, 이용 기록으로 사업 아이템 검증</td><td>이용이 많은 앱부터 유료 확장판 후보로</td></tr>
+    <tr><td>MVP 빨리</td><td>뮤직 스튜디오·드라마 스튜디오처럼 며칠 만에 공개</td><td>각 앱에 '원하는 기능' 투표 버튼</td></tr>
+    <tr><td>고객 돈으로 시작</td><td>지팍스 SaaS·비즈오토·맡김AI 상품군</td><td>카페24 PG 연결 후 '창립 회원 평생 이용권' 검토(가격은 대표 결정)</td></tr>
+    <tr><td>콘텐츠 먼저</td><td>INTELCORE 블로그, 데일리머니 칼럼, 바로앱 SEO 페이지</td><td>'○○ 대안' 비교 페이지를 사실 확인 후 한 주 1개</td></tr>
+    <tr><td>진짜 후기</td><td>가짜 후기 금지 원칙</td><td>구매 고객 후기 요청 문구·창구 마련</td></tr>
+    <tr><td>플랫폼 위험 회피</td><td>바로앱 도구는 브라우저 안에서 작동(서버·유료 API 없음)</td><td>외부 AI는 '복사해서 붙여 넣기' 방식 유지</td></tr>
+  </tbody></table>
+  <p class="src" style="margin-top:14px">출처: Starter Story 유튜브 「I Built 3 SaaS Apps to $200K MRR: Here's My Exact Playbook」(2025-11) 및 공개 요약본. 원화 환산(약 2.9억 원)은 참고용. 정보 제공용이며 투자·수익을 권유하거나 보장하지 않습니다.</p>
+</div></section>
+<section><div class="wrap" id="gipnext"></div></section>
+<div data-baro-ad></div>
+</main>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},STEPS=["이미 돈 버는 아이디어 고르기", "'충분히 좋은' MVP", "평생 이용권(LTD) 선판매", "무료 계정 주지 않기", "커뮤니티 비공개 선판매", "콘텐츠 바로 시작", "마켓 출시", "마지막 선판매 → 영구 마감", "진짜 후기 모으기", "커뮤니티에서 답하기"];
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function score(){var t=0,miss=[],done=0;STEPS.forEach(function(s,i){var r=document.querySelector('input[name=q'+i+']:checked');if(r){done++;t+=+r.value;if(+r.value<2)miss.push((i+1)+'. '+s)}else miss.push((i+1)+'. '+s)});
+  $('sc').textContent=t;var l=$('lamp');if(!done){l.className='lamp l-r';l.textContent='아직 채점 전'}else if(t>=15){l.className='lamp l-g';l.textContent='출발 가능 — 약한 단계부터 보완'}else if(t>=9){l.className='lamp l-y';l.textContent='보완 후 출발'}else{l.className='lamp l-r';l.textContent='아이디어 재검토 권장'}
+  $('weak').innerHTML=miss.length?'<b>먼저 채울 단계</b><br>'+miss.slice(0,3).map(BARO.esc).join('<br>'):'<b>10단계 모두 준비됨</b>';return{t:t,miss:miss}}
+document.querySelectorAll('#check input').forEach(function(e){e.addEventListener('change',score)});
+function calc(){var lp=+$('lp').value||0,ln=+$('ln').value||0,fee=(+$('fee').value||0)/100,cost=+$('cost').value||0,mp=+$('mp').value||0,ch=(+$('ch').value||0)/100;
+  var net=lp*ln*(1-fee),months=cost>0?net/cost:Infinity,be=mp>0?Math.ceil(cost/mp):Infinity;
+  $('k1').textContent=won(net);$('k2').textContent=isFinite(months)?months.toFixed(1)+'개월':'비용 0';$('k3').textContent=isFinite(be)?be.toLocaleString('ko-KR')+'명':'-';
+  var need=isFinite(months)&&months>0&&isFinite(be)?Math.ceil(be/Math.max(1,months)):null,keep=ch<1&&isFinite(be)?Math.ceil(be*ch):null;
+  $('out').textContent='• 선판매 돈은 약 '+(isFinite(months)?months.toFixed(1)+'개월':'-')+' 버팁니다. 그 안에 월 구독자 '+(isFinite(be)?be.toLocaleString('ko-KR'):'-')+'명을 만들어야 합니다'+(need?'(한 달 평균 약 '+need.toLocaleString('ko-KR')+'명 순증).':'.')+
+   (keep!==null?'\n• 해지율 '+(ch*100).toFixed(0)+'%면 손익분기 상태에서도 매달 약 '+keep.toLocaleString('ko-KR')+'명이 빠지므로, 그만큼 새 구독자가 계속 필요합니다.':'')+
+   '\n• 평생 이용권 구매자 '+ln.toLocaleString('ko-KR')+'명에게서는 이후 구독료가 들어오지 않습니다. 대신 이들의 후기·추천을 받는 것이 핵심입니다.'}
+['lp','ln','fee','cost','mp','ch'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+function cp(t,msg,open){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){BARO.toast(msg);if(open)window.open('https://claude.ai/new','_blank','noopener')},function(){window.prompt('복사해서 쓰세요',t)});else window.prompt('복사해서 쓰세요',t)}
+$('cp1').onclick=function(){var r=score(),idea=$('idea').value.trim()||'[내 아이디어]',rv=$('rival').value.trim()||'[경쟁사]';
+  cp('너는 냉정한 SaaS 투자 심사역이야. 칭찬 말고 위험부터 말해.\n아이디어: '+idea+'\n경쟁사: '+rv+'\n내 10단계 자가 채점: '+r.t+'/20, 약한 단계: '+(r.miss.join(', ')||'없음')+'\n1) 경쟁사가 실제로 유료 고객을 모으고 있다는 근거를 어떻게 확인할지(확인 못 한 것은 모른다고 적기)\n2) 경쟁사 후기에서 찾을 불만 키워드 10개\n3) 4~8주 MVP 기능 5개와 빼야 할 기능\n4) 국내에서 선판매할 커뮤니티 유형과 첫 글 초안\n5) 이 아이디어가 실패할 이유 5가지와 각각의 대비책\n6) 남의 API·플랫폼 의존 위험 점검\n표로 정리하고, 숫자는 추정이면 추정이라고 표시해.','클로드 프롬프트를 복사했어요',true)};
+$('cpalt').onclick=function(){var idea=$('idea').value.trim()||'[내 서비스]',rv=($('rival').value.split(',')[0]||'').trim()||'[경쟁사]';
+  cp('「'+rv+' 대안」 검색으로 들어온 사람을 위한 비교 페이지 초안을 써 줘. 내 서비스: '+idea+'.\n규칙: 경쟁사를 깎아내리지 말 것, 확인되지 않은 가격·기능은 쓰지 말고 [확인 필요]로 표시, 가짜 후기 금지.\n구성: 제목 3안 / 누가 대안을 찾는가 / 비교표(기능·가격·지원·데이터 위치) / 이런 분께는 '+rv+'가 더 맞다(정직하게) / 이런 분께는 우리 / 자주 묻는 질문 5개 / 메타 설명 150자.','대안 페이지 프롬프트를 복사했어요',false)};
+$('dl').onclick=function(){var r=score(),d=new Date(),ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var t='SaaS 10단계 채점표 ('+ds+')\n아이디어: '+($('idea').value||'-')+'\n경쟁사: '+($('rival').value||'-')+'\n점수: '+r.t+'/20 — '+$('lamp').textContent+'\n보완할 단계:\n'+(r.miss.join('\n')||'없음')+'\n\n[선판매 계산]\n'+$('k1').textContent+' / '+$('k2').textContent+' / 손익분기 '+$('k3').textContent+'\n'+$('out').textContent+'\n\n출처: baroapp.kr/saas-playbook/ (정보 제공용, 수익 보장 아님)';
+  var b=new Blob([t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='SaaS_10단계_채점표_'+ds+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);BARO.track('use','saas-playbook')};
+$('share').onclick=function(){BARO.share('SaaS 10단계 플레이북 점검기 — 내 아이디어 무료 채점','')};
+document.addEventListener('DOMContentLoaded',function(){BARO.renderLinks(['saas','solo','bizauto','matgimai','policyfund','vibe'],'saas-playbook',$('gipnext'),'아이디어를 사업으로 — GIP가 함께합니다')});
+})();
+</script>
+</body>
+</html>
