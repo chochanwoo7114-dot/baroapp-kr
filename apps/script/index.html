@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대본 읽는 시간 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="발표·유튜브·광고 대본을 붙여 넣으면 소리 내어 읽는 데 몇 분 걸리는지, 원고지 몇 장인지, 목표 시간에 맞추려면 몇 자를 줄이거나 늘려야 하는지 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/script/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="대본 읽는 시간 계산기 — 설치 없이 바로"><meta property="og:description" content="발표·유튜브·광고 대본을 붙여 넣으면 소리 내어 읽는 데 몇 분 걸리는지, 원고지 몇 장인지, 목표 시간에 맞추려면 몇 자를 줄이거나 늘려야 하는지 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/script/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "대본 읽는 시간 계산기 — 바로앱", "url": "https://baroapp.kr/apps/script/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="script">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>대본 읽는 시간 계산기</h1><p>발표·유튜브·광고 대본을 붙여 넣으면 소리 내어 읽는 데 몇 분 걸리는지, 원고지 몇 장인지, 목표 시간에 맞추려면 몇 자를 줄이거나 늘려야 하는지 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">대본 붙여 넣기</label><textarea id="tx" style="min-height:150px">안녕하세요, 바로앱입니다. 오늘은 월급날 통장을 나누는 방법 세 가지를 알려 드릴게요. 첫째, 월급이 들어오면 바로 저축 통장으로 먼저 옮깁니다. 둘째, 고정비와 생활비 통장을 따로 둡니다. 셋째, 비상금 통장에 석 달 치 생활비를 모아 둡니다. 이렇게만 해도 한 달 지출이 눈에 보이기 시작합니다. 끝까지 봐 주셔서 감사합니다.</textarea></div>
+<div class="field"><label>읽는 속도</label><div class="chips" id="sp"><button type="button" class="chip" data-v="250">천천히 · 발표·강의</button><button type="button" class="chip" data-v="300" aria-pressed="true">보통 · 유튜브</button><button type="button" class="chip" data-v="350">빠르게 · 쇼츠·광고</button></div></div>
+<div class="row2"><div class="field"><label for="cpm">1분에 읽는 글자 수(공백 제외)</label><input id="cpm" inputmode="numeric" value="300"></div>
+<div class="field"><label for="tg">목표 시간(분)</label><input id="tg" inputmode="decimal" value="1"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">읽는 속도는 사람마다 다른 평균값이라 실제 시간과 차이가 날 수 있습니다. 한 번 소리 내어 읽고 1분에 읽는 글자 수를 직접 넣으면 더 정확해집니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function mmss(sec){sec=Math.round(sec);var m=Math.floor(sec/60),s=sec%60;return (m?m+'분 ':'')+s+'초';}
+function calc(){var t=$('tx').value,n=t.replace(/\s/g,'').length,ws=t.replace(/[\r\n]/g,'').length,c=Math.max(1,BARO.num($('cpm').value)),tg=BARO.num($('tg').value),sec=n/c*60,need=Math.round(tg*c),diff=n-need,pg=Math.ceil(ws/200);
+$('out').innerHTML='<div>소리 내어 읽으면</div><div class="big">약 '+mmss(sec)+'</div><table><tr><th>항목</th><th>값</th></tr><tr><td>글자 수(공백 제외)</td><td>'+n.toLocaleString('ko-KR')+'자</td></tr><tr><td>글자 수(공백 포함)</td><td>'+ws.toLocaleString('ko-KR')+'자</td></tr><tr><td>원고지(200자) 환산</td><td>약 '+pg+'장</td></tr><tr><td>목표 '+tg+'분에 맞는 분량</td><td>'+need.toLocaleString('ko-KR')+'자</td></tr></table>'+
+'<p>'+(tg<=0?'목표 시간을 넣으면 맞출 분량을 알려 드려요.':Math.abs(diff)<=c*0.05?'목표 시간에 거의 딱 맞아요.':diff>0?'목표보다 <b>'+diff.toLocaleString('ko-KR')+'자</b>(약 '+mmss(diff/c*60)+') 길어요. 인사·예시 문장부터 줄여 보세요.':'목표까지 <b>'+(-diff).toLocaleString('ko-KR')+'자</b>(약 '+mmss(-diff/c*60)+') 더 써도 돼요.')+'</p>';
+window._r='대본 '+n.toLocaleString('ko-KR')+'자, 읽는 시간 약 '+mmss(sec);}
+$('sp').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;$('cpm').value=x.dataset.v;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
+['tx','cpm','tg'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 대본 읽는 시간 계산기 https://baroapp.kr/apps/script/');};
+$('shareBtn').onclick=function(){BARO.share('대본 읽는 시간 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

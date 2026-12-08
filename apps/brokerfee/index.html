@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 중개수수료 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="매매·전세·월세를 고르고 금액을 넣으면 주택 중개보수 법정 상한(복비)과 적용 요율을 바로 계산합니다. 월세는 환산 보증금으로 자동 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/brokerfee/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="부동산 중개수수료 계산기 — 설치 없이 바로"><meta property="og:description" content="매매·전세·월세를 고르고 금액을 넣으면 주택 중개보수 법정 상한(복비)과 적용 요율을 바로 계산합니다. 월세는 환산 보증금으로 자동 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/brokerfee/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "부동산 중개수수료 계산기 — 바로앱", "url": "https://baroapp.kr/apps/brokerfee/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="brokerfee">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>부동산 중개수수료 계산기</h1><p>매매·전세·월세를 고르고 금액을 넣으면 주택 중개보수 법정 상한(복비)과 적용 요율을 바로 계산합니다. 월세는 환산 보증금으로 자동 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>거래 종류</label><div class="chips" id="ty"><button type="button" class="chip" data-t="s" aria-pressed="true">매매</button><button type="button" class="chip" data-t="j">전세</button><button type="button" class="chip" data-t="m">월세</button></div></div>
+<div class="field" id="fa"><label for="amt" id="al">매매 가격(원)</label><input id="amt" inputmode="numeric" value="500,000,000"></div>
+<div class="row2" id="fm" style="display:none"><div class="field"><label for="dep">보증금(원)</label><input id="dep" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="rent">월세(원)</label><input id="rent" inputmode="numeric" value="800,000"></div></div>
+<div class="field"><label><input type="checkbox" id="vat" style="width:auto"> 부가세 10% 포함해서 보기 (일반과세 중개사무소)</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">주택 중개보수 상한 요율표를 바탕으로 한 정보 제공용 계산기입니다. 오피스텔·상가·토지는 기준이 다르고, 실제 요율은 시·도 조례와 중개사무소와의 협의로 정해지니 계약 전에 해당 지자체와 중개사무소에 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TY='s';
+var S=[[5e7,0.006,250000,'5천만 원 미만'],[2e8,0.005,800000,'5천만~2억 원 미만'],[9e8,0.004,0,'2억~9억 원 미만'],[12e8,0.005,0,'9억~12억 원 미만'],[15e8,0.006,0,'12억~15억 원 미만'],[Infinity,0.007,0,'15억 원 이상']];
+var L=[[5e7,0.005,200000,'5천만 원 미만'],[1e8,0.004,300000,'5천만~1억 원 미만'],[6e8,0.003,0,'1억~6억 원 미만'],[12e8,0.004,0,'6억~12억 원 미만'],[15e8,0.005,0,'12억~15억 원 미만'],[Infinity,0.006,0,'15억 원 이상']];
+function row(T,a){for(var i=0;i<T.length;i++)if(a<T[i][0])return T[i];}
+function calc(){$('fa').style.display=TY==='m'?'none':'';$('fm').style.display=TY==='m'?'':'none';$('al').textContent=TY==='s'?'매매 가격(원)':'전세 보증금(원)';
+var a,info='';if(TY==='m'){var d=BARO.num($('dep').value),r=BARO.num($('rent').value);a=d+r*100;if(a<5e7)a=d+r*70;info='<div>환산 보증금 '+BARO.won(a)+' (보증금 + 월세 × '+(d+r*100<5e7?'70':'100')+')</div>';}else a=BARO.num($('amt').value);
+var R=row(TY==='s'?S:L,a),fee=Math.floor(a*R[1]),capped=R[2]&&fee>R[2];if(capped)fee=R[2];var v=$('vat').checked,tot=v?Math.floor(fee*1.1):fee;
+$('out').innerHTML='<div>중개보수 법정 상한'+(v?' (부가세 포함)':'')+'</div><div class="big">'+BARO.won(tot)+'</div>'+info+'<table><tr><th>항목</th><th>값</th></tr><tr><td>거래 금액 구간</td><td>'+R[3]+'</td></tr><tr><td>상한 요율</td><td>'+(R[1]*100).toFixed(1)+'%</td></tr><tr><td>한도액</td><td>'+(R[2]?BARO.won(R[2])+(capped?' (적용됨)':''):'없음')+'</td></tr>'+(v?'<tr><td>부가세 10%</td><td>'+BARO.won(tot-fee)+'</td></tr>':'')+'</table><p>법정 금액은 "최대 한도"예요. 계약 전에 중개사무소와 요율을 협의해 낮출 수 있고, 매수·매도인(임대·임차인)이 각각 냅니다.</p>';
+window._r=(TY==='s'?'매매':TY==='j'?'전세':'월세')+' 중개수수료 상한 '+BARO.won(tot)+' (요율 '+(R[1]*100).toFixed(1)+'%)';}
+$('ty').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;TY=x.dataset.t;if(TY==='j'&&BARO.num($('amt').value)===500000000)$('amt').value='300,000,000';if(TY==='s'&&BARO.num($('amt').value)===300000000)$('amt').value='500,000,000';[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
+['amt','dep','rent','vat'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 부동산 중개수수료 계산기 https://baroapp.kr/apps/brokerfee/');};
+$('shareBtn').onclick=function(){BARO.share('부동산 중개수수료 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

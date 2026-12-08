@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연장·야간·휴일수당 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="통상시급(또는 월급)과 연장·야간·휴일에 일한 시간을 넣으면 가산수당을 항목별로 계산하고, 5인 미만 사업장과도 비교해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/overtime/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="연장·야간·휴일수당 계산기 — 설치 없이 바로"><meta property="og:description" content="통상시급(또는 월급)과 연장·야간·휴일에 일한 시간을 넣으면 가산수당을 항목별로 계산하고, 5인 미만 사업장과도 비교해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/overtime/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연장·야간·휴일수당 계산기 — 바로앱", "url": "https://baroapp.kr/apps/overtime/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="overtime">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>연장·야간·휴일수당 계산기</h1><p>통상시급(또는 월급)과 연장·야간·휴일에 일한 시간을 넣으면 가산수당을 항목별로 계산하고, 5인 미만 사업장과도 비교해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="hw">통상시급(원)</label><input id="hw" inputmode="numeric" value="12,000"><small>2026년 최저임금 10,320원</small></div>
+<div class="field"><label for="mw">또는 월 통상임금(원, 선택)</label><input id="mw" inputmode="numeric" value="" placeholder="넣으면 ÷209로 시급 계산"></div></div>
+<div class="row2"><div class="field"><label for="ot">연장근로(시간)</label><input id="ot" inputmode="decimal" value="10"><small>하루 8시간·주 40시간을 넘긴 시간</small></div>
+<div class="field"><label for="nt">야간근로(시간)</label><input id="nt" inputmode="decimal" value="4"><small>밤 10시~아침 6시</small></div></div>
+<div class="row2"><div class="field"><label for="h8">휴일근로 8시간 이내(시간)</label><input id="h8" inputmode="decimal" value="8"></div>
+<div class="field"><label for="h9">휴일근로 8시간 초과(시간)</label><input id="h9" inputmode="decimal" value="2"></div></div>
+<div class="field"><label><input type="checkbox" id="five" style="width:auto" checked> 상시 근로자 5인 이상 사업장</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">근로기준법의 가산 배율(연장·휴일 1.5배, 휴일 8시간 초과 2배, 야간 0.5배 가산)로 계산한 정보 제공용 예시이며 노무 자문이 아닙니다. 상시 5인 미만 사업장은 가산 규정이 적용되지 않습니다. 통상임금 범위·포괄임금 계약 등 실제 적용은 고용노동부(1350)나 노무사에게 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var mw=BARO.num($('mw').value),w=mw>0?mw/209:BARO.num($('hw').value),ot=BARO.num($('ot').value),nt=BARO.num($('nt').value),h8=BARO.num($('h8').value),h9=BARO.num($('h9').value),F=$('five').checked;
+function pay(f){return [Math.round(w*ot*(f?1.5:1)),Math.round(w*nt*(f?0.5:0)),Math.round(w*h8*(f?1.5:1)),Math.round(w*h9*(f?2:1))];}
+var a=pay(F),b=pay(!F),sa=a[0]+a[1]+a[2]+a[3],sb=b[0]+b[1]+b[2]+b[3];
+$('out').innerHTML='<div>연장·야간·휴일에 받을 돈'+(F?'':' (5인 미만)')+'</div><div class="big">'+BARO.won(sa)+'</div><div>시급 '+BARO.won(w)+' 기준'+(F?' · 5인 미만이었다면 '+BARO.won(sb):' · 5인 이상이었다면 '+BARO.won(sb))+'</div>'+
+'<table><tr><th>항목</th><th>배율</th><th>금액</th></tr><tr><td>연장 '+ot+'시간</td><td>×'+(F?'1.5':'1.0')+'</td><td>'+BARO.won(a[0])+'</td></tr><tr><td>야간 가산 '+nt+'시간</td><td>+'+(F?'0.5':'0')+'</td><td>'+BARO.won(a[1])+'</td></tr><tr><td>휴일 8시간 이내 '+h8+'시간</td><td>×'+(F?'1.5':'1.0')+'</td><td>'+BARO.won(a[2])+'</td></tr><tr><td>휴일 8시간 초과 '+h9+'시간</td><td>×'+(F?'2.0':'1.0')+'</td><td>'+BARO.won(a[3])+'</td></tr></table>'+
+'<p>야간 가산(+0.5)은 그 시간의 기본 임금과 따로 붙어요. 밤 10시 이후 연장근로라면 연장 칸과 야간 칸에 모두 넣으세요.</p>';
+window._r='연장·야간·휴일수당 '+BARO.won(sa)+' (시급 '+BARO.won(w)+' 기준)';}
+['hw','mw','ot','nt','h8','h9','five'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연장·야간·휴일수당 계산기 https://baroapp.kr/apps/overtime/');};
+$('shareBtn').onclick=function(){BARO.share('연장·야간·휴일수당 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

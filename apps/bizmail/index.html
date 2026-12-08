@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>업무 메일 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="요청·재요청·사과·거절·감사·일정 조율 중 상황을 고르고 받는 분과 핵심 내용만 넣으면, 제목과 본문이 갖춰진 정중한 업무 메일을 바로 만들어 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/bizmail/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="업무 메일 만들기 — 설치 없이 바로"><meta property="og:description" content="요청·재요청·사과·거절·감사·일정 조율 중 상황을 고르고 받는 분과 핵심 내용만 넣으면, 제목과 본문이 갖춰진 정중한 업무 메일을 바로 만들어 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/bizmail/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "업무 메일 만들기 — 바로앱", "url": "https://baroapp.kr/apps/bizmail/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="bizmail">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>업무 메일 만들기</h1><p>요청·재요청·사과·거절·감사·일정 조율 중 상황을 고르고 받는 분과 핵심 내용만 넣으면, 제목과 본문이 갖춰진 정중한 업무 메일을 바로 만들어 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>어떤 메일인가요?</label><div class="chips" id="ty"><button type="button" class="chip" data-t="req" aria-pressed="true">요청</button><button type="button" class="chip" data-t="re">재요청(독촉)</button><button type="button" class="chip" data-t="sorry">사과</button><button type="button" class="chip" data-t="no">거절</button><button type="button" class="chip" data-t="thx">감사</button><button type="button" class="chip" data-t="sch">일정 조율</button></div></div>
+<div class="row2"><div class="field"><label for="to">받는 분</label><input id="to" value="김민수 팀장님"></div>
+<div class="field"><label for="fr">보내는 사람</label><input id="fr" value="바로상사 마케팅팀 홍길동"></div></div>
+<div class="row2"><div class="field"><label for="it">핵심 내용</label><input id="it" value="11월 광고 성과 보고서"></div>
+<div class="field"><label for="du">기한·날짜</label><input id="du" value="12월 12일(금)"></div></div>
+<div class="result"><pre id="out" style="white-space:pre-wrap;font:inherit;margin:0" aria-live="polite"></pre></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">자주 쓰는 업무 메일 형식을 바탕으로 만든 초안입니다. 보내기 전에 이름·날짜·첨부 파일을 꼭 다시 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TY='req';
+var T={req:['[요청] {it} 관련 협조 부탁드립니다','{it} 관련하여 협조를 부탁드리고자 연락드렸습니다.\n번거로우시겠지만 {du}까지 회신해 주시면 일정에 맞춰 진행하겠습니다.\n\n필요한 자료나 궁금하신 점이 있으시면 편하게 말씀해 주세요.'],
+re:['[재요청] {it} 회신 부탁드립니다','지난번 요청드린 {it} 건으로 다시 연락드립니다.\n바쁘신 와중에 거듭 말씀드려 송구합니다만, 다음 일정 진행을 위해 {du}까지 회신 부탁드립니다.\n\n이미 보내 주셨다면 이 메일은 넘기셔도 됩니다.'],
+sorry:['[사과] {it} 관련하여 사과드립니다','{it} 건으로 불편을 드려 진심으로 죄송합니다.\n원인과 재발 방지 방안을 정리해 {du}까지 다시 말씀드리겠습니다.\n\n앞으로 같은 일이 없도록 더 꼼꼼히 챙기겠습니다.'],
+no:['[회신] {it} 제안에 대한 답변드립니다','{it} 제안을 보내 주셔서 감사합니다.\n내부에서 충분히 검토했으나, 아쉽게도 이번에는 함께하기 어렵다는 결론을 내렸습니다.\n\n좋은 제안을 주신 데 다시 한번 감사드리며, 다음에 더 좋은 기회로 뵙기를 바랍니다.'],
+thx:['[감사] {it} 진심으로 감사드립니다','{it} 건으로 큰 도움을 주셔서 진심으로 감사드립니다.\n덕분에 일정에 맞춰 잘 마무리할 수 있었습니다.\n\n앞으로도 좋은 관계로 함께하길 바랍니다.'],
+sch:['[일정 조율] {it} 미팅 가능하신 시간 여쭙니다','{it} 건으로 미팅을 요청드리고자 합니다.\n{du} 중 편하신 시간을 두세 개 알려 주시면 맞춰서 준비하겠습니다.\n\n화상·대면 모두 가능하니 편하신 방식으로 말씀해 주세요.']};
+function v(i,d){return $(i).value.trim()||d}
+function gen(){var it=v('it','요청 건'),du=v('du','이번 주'),to=v('to','담당자님'),fr=v('fr','보내는 사람');
+function f(s){return s.replace(/\{it\}/g,it).replace(/\{du\}/g,du);}
+var sj=f(T[TY][0]),bd=to+', 안녕하세요.\n'+fr+'입니다.\n\n'+f(T[TY][1])+'\n\n감사합니다.\n'+fr+' 드림';
+var t='제목: '+sj+'\n\n'+bd;$('out').textContent=t;window._r=t;}
+$('ty').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;TY=x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});gen();};
+['to','fr','it','du'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 업무 메일 만들기 https://baroapp.kr/apps/bizmail/');};
+$('shareBtn').onclick=function(){BARO.share('업무 메일 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -588,3 +588,179 @@ var t='[사업계획서 뼈대] '+v('it')+' — '+v('cu')+'의 문제를 푸는 
 '[제출 전 점검]\n☐ 공고문의 양식·분량·평가 항목을 다시 확인했다\n☐ 숫자마다 출처를 적었다\n☐ 첫 장 요약만 읽어도 무엇을 누구에게 파는지 알 수 있다'+(e?'\n\n※ 빈칸 '+e+'곳을 채우면 완성도가 올라가요.':'');
 $('out').textContent=t;window._r=t;}
 F.forEach(function(i){$(i).addEventListener('input',gen)});gen();""", note="문제-해결-성장-팀(PSST) 순서는 여러 창업지원사업 계획서에서 쓰는 틀입니다. 사업마다 양식·분량·평가 항목이 다르니 반드시 해당 공고문과 K-Startup 등 공식 안내를 확인하세요. 입력 내용은 이 기기 밖으로 나가지 않습니다.")
+
+# ── 2026-12-08 batch 5 ──
+APPS["subscore"] = dict(title="청약 가점 계산기", desc="무주택 기간·부양가족 수·청약통장 가입 기간을 고르면 민영주택 청약 가점(84점 만점)과 1년 뒤 점수를 바로 계산합니다.", body=r"""
+<div class="field"><label for="hs">무주택 기간</label><select id="hs"></select><small>보통 만 30세가 된 날(그 전에 혼인했다면 혼인신고일)부터 셉니다. 집이 있으면 0점</small></div>
+<div class="row2"><div class="field"><label for="dp">부양가족 수 (본인 제외)</label><select id="dp"></select></div>
+<div class="field"><label for="ac">청약통장 가입 기간</label><select id="ac"></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var H=[['집이 있음(유주택)',0],['1년 미만',2]];for(var k=1;k<15;k++)H.push([k+'년 이상 '+(k+1)+'년 미만',2+2*k]);H.push(['15년 이상',32]);
+var D=[];for(var j=0;j<=6;j++)D.push([j+(j===6?'명 이상':'명'),5+5*j]);
+var A=[['6개월 미만',1],['6개월 이상 1년 미만',2]];for(var y=1;y<15;y++)A.push([y+'년 이상 '+(y+1)+'년 미만',y+2]);A.push(['15년 이상',17]);
+function fill(id,arr,def){$(id).innerHTML=arr.map(function(x,i){return '<option value="'+i+'"'+(i===def?' selected':'')+'>'+x[0]+' ('+x[1]+'점)</option>'}).join('');}
+fill('hs',H,8);fill('dp',D,2);fill('ac',A,6);
+function calc(){var hi=+$('hs').value,di=+$('dp').value,ai=+$('ac').value,h=H[hi][1],d=D[di][1],a=A[ai][1],t=h+d+a;
+var nh=(hi>0&&hi<H.length-1)?2:0,na=ai<A.length-1?1:0,pct=Math.round(t/84*100);
+$('out').innerHTML='<div>내 청약 가점</div><div class="big">'+t+'점 <small style="font-size:16px">/ 84점</small></div>'+
+'<div style="background:#fff;border-radius:999px;height:14px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#E5B324"></div></div>'+
+'<table><tr><th>항목</th><th>내 점수</th><th>만점</th></tr><tr><td>무주택 기간</td><td>'+h+'점</td><td>32점</td></tr><tr><td>부양가족 수</td><td>'+d+'점</td><td>35점</td></tr><tr><td>청약통장 가입 기간</td><td>'+a+'점</td><td>17점</td></tr></table>'+
+'<p>지금 조건 그대로 1년이 지나면 <b>'+(t+nh+na)+'점</b>'+(nh+na?' (무주택 +'+nh+', 통장 +'+na+')':' (더 오를 기간 점수 없음)')+'이에요. 단지마다 당첨 가점이 크게 다르니 청약홈의 지난 당첨 결과와 비교해 보세요.</p>';
+window._r='내 청약 가점 '+t+'점 (84점 만점), 1년 뒤 '+(t+nh+na)+'점';}
+['hs','dp','ac'].forEach(function(i){$(i).addEventListener('change',calc)});calc();""", note="민영주택 가점제 점수표(무주택 32점·부양가족 35점·통장 17점)를 바탕으로 한 교육·정보 제공용 계산기이며 투자 권유가 아닙니다. 무주택 기간을 세는 시작일, 부양가족 인정 기준, 실제 청약 자격은 청약홈(한국부동산원)과 각 입주자 모집공고에서 반드시 확인하세요.")
+
+APPS["ustax"] = dict(title="해외주식 양도세 계산기", desc="올해 해외주식에서 번 돈과 잃은 돈, 수수료를 넣으면 기본공제 250만 원을 빼고 내야 할 양도소득세(22%)를 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="g">이익 본 종목 합계(원)</label><input id="g" inputmode="numeric" value="8,000,000"><small>판 금액 − 산 금액, 원화로</small></div>
+<div class="field"><label for="l">손실 본 종목 합계(원)</label><input id="l" inputmode="numeric" value="2,000,000"><small>같은 해에 판 종목만</small></div></div>
+<div class="field"><label for="f">매매 수수료 등 필요경비(원)</label><input id="f" inputmode="numeric" value="100,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var G=BARO.num($('g').value),L=Math.abs(BARO.num($('l').value)),F=BARO.num($('f').value),net=G-L-F,ded=Math.max(0,Math.min(net,2500000)),base=Math.max(0,net-2500000),t=Math.floor(base*0.2),lt=Math.floor(t*0.1),tot=t+lt,o=$('out');
+var head=net<=0?'<div>올해 해외주식은 합쳐서 손실이에요</div><div class="big">낼 세금 0원</div>':base===0?'<div>기본공제 250만 원 안이에요</div><div class="big">낼 세금 0원</div><div>공제 여유 '+BARO.won(2500000-net)+' 남음</div>':'<div>내야 할 양도소득세(지방세 포함)</div><div class="big">'+BARO.won(tot)+'</div>';
+o.innerHTML=head+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>이익 합계</td><td>'+BARO.won(G)+'</td></tr><tr><td>손실 합계</td><td>−'+BARO.won(L)+'</td></tr><tr><td>필요경비</td><td>−'+BARO.won(F)+'</td></tr><tr><td>양도차익</td><td>'+BARO.won(net)+'</td></tr><tr><td>기본공제</td><td>−'+BARO.won(ded)+'</td></tr><tr><td>과세표준</td><td>'+BARO.won(base)+'</td></tr><tr><td>양도소득세 20%</td><td>'+BARO.won(t)+'</td></tr><tr><td>지방소득세 2%</td><td>'+BARO.won(lt)+'</td></tr></table>'+
+'<p>같은 해에 판 종목끼리는 이익과 손실이 합쳐져 계산돼요. 신고·납부는 다음 해 5월 종합소득세 신고 기간에 따로 합니다.</p>';
+window._r=net<=0||base===0?'해외주식 양도세 0원 (양도차익 '+BARO.won(net)+')':'해외주식 양도세 예상 '+BARO.won(tot)+' (양도차익 '+BARO.won(net)+')';}
+['g','l','f'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 투자 권유나 세무 자문이 아닙니다. 원화 환산은 실제 결제일 기준환율로 해야 하며, 한시적 감면·특례 제도가 생길 수 있으니 정확한 세액과 신고 방법은 국세청(홈택스·126)이나 세무 전문가에게 확인하세요.")
+
+APPS["prepay"] = dict(title="중도상환수수료 계산기", desc="대출을 미리 갚을 금액, 수수료율, 대출 받은 지 몇 달인지 넣으면 중도상환수수료와 아끼는 이자를 비교해 지금 갚는 게 나은지 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="amt">미리 갚을 금액(원)</label><input id="amt" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="rt">중도상환수수료율(%)</label><input id="rt" inputmode="decimal" value="1.0"><small>대출 약정서·은행 앱에 적힌 비율</small></div></div>
+<div class="row2"><div class="field"><label for="ex">수수료 면제까지 기간(개월)</label><input id="ex" inputmode="numeric" value="36"><small>보통 3년(36개월)</small></div>
+<div class="field"><label for="el">대출 받은 지(개월)</label><input id="el" inputmode="numeric" value="12"></div></div>
+<div class="field"><label for="ir">대출 금리(연 %)</label><input id="ir" inputmode="decimal" value="4.5"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var P=BARO.num($('amt').value),R=BARO.num($('rt').value)/100,E=Math.max(1,BARO.num($('ex').value)),M=Math.max(0,BARO.num($('el').value)),I=BARO.num($('ir').value)/100,left=Math.max(0,E-M),fee=Math.floor(P*R*left/E),mi=P*I/12,o=$('out');
+if(left===0){o.innerHTML='<div>면제 기간이 지났어요</div><div class="big">수수료 0원</div><div>지금 갚으면 매달 이자 약 '+BARO.won(mi)+'을 아껴요.</div>';window._r='중도상환수수료 0원, 매달 이자 '+BARO.won(mi)+' 절약';return;}
+var be=mi>0?fee/mi:0,wait=mi*left;
+o.innerHTML='<div>지금 갚으면 내는 중도상환수수료</div><div class="big">'+BARO.won(fee)+'</div><table><tr><th>비교</th><th>금액</th></tr><tr><td>남은 면제 기간</td><td>'+left+'개월</td></tr><tr><td>갚으면 아끼는 이자(월)</td><td>'+BARO.won(mi)+'</td></tr><tr><td>수수료를 이자로 메우는 기간</td><td>약 '+be.toFixed(1)+'개월</td></tr><tr><td>면제 때까지 기다리면 더 낼 이자</td><td>'+BARO.won(wait)+'</td></tr></table>'+
+'<p>'+(wait>fee?'수수료보다 기다리는 동안 낼 이자가 '+BARO.won(wait-fee)+' 더 많아요. 계산상으로는 지금 갚는 쪽이 유리합니다.':'기다리는 동안 낼 이자보다 수수료가 더 커요. 계산상으로는 면제 시점까지 기다리는 쪽이 유리합니다.')+'</p>';
+window._r='중도상환수수료 '+BARO.won(fee)+', 약 '+be.toFixed(1)+'개월 이자로 회수';}
+['amt','rt','ex','el','ir'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 대출 상환에 대한 권유가 아닙니다. 흔히 쓰는 '수수료율 × 남은 면제 기간 ÷ 전체 면제 기간' 방식으로 계산했으며, 실제 수수료 기준은 최근 개편되었고 상품마다 다르니 대출 약정서와 거래 금융회사에서 확인하세요.")
+
+APPS["overtime"] = dict(title="연장·야간·휴일수당 계산기", desc="통상시급(또는 월급)과 연장·야간·휴일에 일한 시간을 넣으면 가산수당을 항목별로 계산하고, 5인 미만 사업장과도 비교해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="hw">통상시급(원)</label><input id="hw" inputmode="numeric" value="12,000"><small>2026년 최저임금 10,320원</small></div>
+<div class="field"><label for="mw">또는 월 통상임금(원, 선택)</label><input id="mw" inputmode="numeric" value="" placeholder="넣으면 ÷209로 시급 계산"></div></div>
+<div class="row2"><div class="field"><label for="ot">연장근로(시간)</label><input id="ot" inputmode="decimal" value="10"><small>하루 8시간·주 40시간을 넘긴 시간</small></div>
+<div class="field"><label for="nt">야간근로(시간)</label><input id="nt" inputmode="decimal" value="4"><small>밤 10시~아침 6시</small></div></div>
+<div class="row2"><div class="field"><label for="h8">휴일근로 8시간 이내(시간)</label><input id="h8" inputmode="decimal" value="8"></div>
+<div class="field"><label for="h9">휴일근로 8시간 초과(시간)</label><input id="h9" inputmode="decimal" value="2"></div></div>
+<div class="field"><label><input type="checkbox" id="five" style="width:auto" checked> 상시 근로자 5인 이상 사업장</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var mw=BARO.num($('mw').value),w=mw>0?mw/209:BARO.num($('hw').value),ot=BARO.num($('ot').value),nt=BARO.num($('nt').value),h8=BARO.num($('h8').value),h9=BARO.num($('h9').value),F=$('five').checked;
+function pay(f){return [Math.round(w*ot*(f?1.5:1)),Math.round(w*nt*(f?0.5:0)),Math.round(w*h8*(f?1.5:1)),Math.round(w*h9*(f?2:1))];}
+var a=pay(F),b=pay(!F),sa=a[0]+a[1]+a[2]+a[3],sb=b[0]+b[1]+b[2]+b[3];
+$('out').innerHTML='<div>연장·야간·휴일에 받을 돈'+(F?'':' (5인 미만)')+'</div><div class="big">'+BARO.won(sa)+'</div><div>시급 '+BARO.won(w)+' 기준'+(F?' · 5인 미만이었다면 '+BARO.won(sb):' · 5인 이상이었다면 '+BARO.won(sb))+'</div>'+
+'<table><tr><th>항목</th><th>배율</th><th>금액</th></tr><tr><td>연장 '+ot+'시간</td><td>×'+(F?'1.5':'1.0')+'</td><td>'+BARO.won(a[0])+'</td></tr><tr><td>야간 가산 '+nt+'시간</td><td>+'+(F?'0.5':'0')+'</td><td>'+BARO.won(a[1])+'</td></tr><tr><td>휴일 8시간 이내 '+h8+'시간</td><td>×'+(F?'1.5':'1.0')+'</td><td>'+BARO.won(a[2])+'</td></tr><tr><td>휴일 8시간 초과 '+h9+'시간</td><td>×'+(F?'2.0':'1.0')+'</td><td>'+BARO.won(a[3])+'</td></tr></table>'+
+'<p>야간 가산(+0.5)은 그 시간의 기본 임금과 따로 붙어요. 밤 10시 이후 연장근로라면 연장 칸과 야간 칸에 모두 넣으세요.</p>';
+window._r='연장·야간·휴일수당 '+BARO.won(sa)+' (시급 '+BARO.won(w)+' 기준)';}
+['hw','mw','ot','nt','h8','h9','five'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="근로기준법의 가산 배율(연장·휴일 1.5배, 휴일 8시간 초과 2배, 야간 0.5배 가산)로 계산한 정보 제공용 예시이며 노무 자문이 아닙니다. 상시 5인 미만 사업장은 가산 규정이 적용되지 않습니다. 통상임금 범위·포괄임금 계약 등 실제 적용은 고용노동부(1350)나 노무사에게 확인하세요.")
+
+APPS["bizmail"] = dict(title="업무 메일 만들기", desc="요청·재요청·사과·거절·감사·일정 조율 중 상황을 고르고 받는 분과 핵심 내용만 넣으면, 제목과 본문이 갖춰진 정중한 업무 메일을 바로 만들어 줍니다.", body=r"""
+<div class="field"><label>어떤 메일인가요?</label><div class="chips" id="ty"><button type="button" class="chip" data-t="req" aria-pressed="true">요청</button><button type="button" class="chip" data-t="re">재요청(독촉)</button><button type="button" class="chip" data-t="sorry">사과</button><button type="button" class="chip" data-t="no">거절</button><button type="button" class="chip" data-t="thx">감사</button><button type="button" class="chip" data-t="sch">일정 조율</button></div></div>
+<div class="row2"><div class="field"><label for="to">받는 분</label><input id="to" value="김민수 팀장님"></div>
+<div class="field"><label for="fr">보내는 사람</label><input id="fr" value="바로상사 마케팅팀 홍길동"></div></div>
+<div class="row2"><div class="field"><label for="it">핵심 내용</label><input id="it" value="11월 광고 성과 보고서"></div>
+<div class="field"><label for="du">기한·날짜</label><input id="du" value="12월 12일(금)"></div></div>
+<div class="result"><pre id="out" style="white-space:pre-wrap;font:inherit;margin:0" aria-live="polite"></pre></div>""", js=r"""
+var TY='req';
+var T={req:['[요청] {it} 관련 협조 부탁드립니다','{it} 관련하여 협조를 부탁드리고자 연락드렸습니다.\n번거로우시겠지만 {du}까지 회신해 주시면 일정에 맞춰 진행하겠습니다.\n\n필요한 자료나 궁금하신 점이 있으시면 편하게 말씀해 주세요.'],
+re:['[재요청] {it} 회신 부탁드립니다','지난번 요청드린 {it} 건으로 다시 연락드립니다.\n바쁘신 와중에 거듭 말씀드려 송구합니다만, 다음 일정 진행을 위해 {du}까지 회신 부탁드립니다.\n\n이미 보내 주셨다면 이 메일은 넘기셔도 됩니다.'],
+sorry:['[사과] {it} 관련하여 사과드립니다','{it} 건으로 불편을 드려 진심으로 죄송합니다.\n원인과 재발 방지 방안을 정리해 {du}까지 다시 말씀드리겠습니다.\n\n앞으로 같은 일이 없도록 더 꼼꼼히 챙기겠습니다.'],
+no:['[회신] {it} 제안에 대한 답변드립니다','{it} 제안을 보내 주셔서 감사합니다.\n내부에서 충분히 검토했으나, 아쉽게도 이번에는 함께하기 어렵다는 결론을 내렸습니다.\n\n좋은 제안을 주신 데 다시 한번 감사드리며, 다음에 더 좋은 기회로 뵙기를 바랍니다.'],
+thx:['[감사] {it} 진심으로 감사드립니다','{it} 건으로 큰 도움을 주셔서 진심으로 감사드립니다.\n덕분에 일정에 맞춰 잘 마무리할 수 있었습니다.\n\n앞으로도 좋은 관계로 함께하길 바랍니다.'],
+sch:['[일정 조율] {it} 미팅 가능하신 시간 여쭙니다','{it} 건으로 미팅을 요청드리고자 합니다.\n{du} 중 편하신 시간을 두세 개 알려 주시면 맞춰서 준비하겠습니다.\n\n화상·대면 모두 가능하니 편하신 방식으로 말씀해 주세요.']};
+function v(i,d){return $(i).value.trim()||d}
+function gen(){var it=v('it','요청 건'),du=v('du','이번 주'),to=v('to','담당자님'),fr=v('fr','보내는 사람');
+function f(s){return s.replace(/\{it\}/g,it).replace(/\{du\}/g,du);}
+var sj=f(T[TY][0]),bd=to+', 안녕하세요.\n'+fr+'입니다.\n\n'+f(T[TY][1])+'\n\n감사합니다.\n'+fr+' 드림';
+var t='제목: '+sj+'\n\n'+bd;$('out').textContent=t;window._r=t;}
+$('ty').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;TY=x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});gen();};
+['to','fr','it','du'].forEach(function(i){$(i).addEventListener('input',gen)});gen();""", note="자주 쓰는 업무 메일 형식을 바탕으로 만든 초안입니다. 보내기 전에 이름·날짜·첨부 파일을 꼭 다시 확인하세요.")
+
+APPS["ytrevenue"] = dict(title="유튜브 수익 계산기", desc="한 달 롱폼·쇼츠 조회수와 1,000회당 수익(RPM)을 넣으면 예상 월·연 광고 수익과 목표 수익에 필요한 조회수를 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="lv">한 달 롱폼 조회수</label><input id="lv" inputmode="numeric" value="100,000"></div>
+<div class="field"><label for="lr">롱폼 RPM(1,000회당 원)</label><input id="lr" inputmode="numeric" value="2,000"><small>분야마다 크게 달라요. 스튜디오 수익 탭에서 확인</small></div></div>
+<div class="row2"><div class="field"><label for="sv">한 달 쇼츠 조회수</label><input id="sv" inputmode="numeric" value="500,000"></div>
+<div class="field"><label for="sr">쇼츠 RPM(1,000회당 원)</label><input id="sr" inputmode="numeric" value="100"></div></div>
+<div class="field"><label for="gl">목표 월수익(원)</label><input id="gl" inputmode="numeric" value="1,000,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var lv=BARO.num($('lv').value),lr=BARO.num($('lr').value),sv=BARO.num($('sv').value),sr=BARO.num($('sr').value),gl=BARO.num($('gl').value),L=lv/1000*lr,S=sv/1000*sr,M=L+S;
+var nl=lr>0?Math.ceil(gl/lr*1000):0,ns=sr>0?Math.ceil(gl/sr*1000):0;
+$('out').innerHTML='<div>예상 월 광고 수익</div><div class="big">'+BARO.won(M)+'</div><div>1년이면 '+BARO.won(M*12)+'</div><table><tr><th>구분</th><th>조회수</th><th>월 수익</th></tr><tr><td>롱폼</td><td>'+lv.toLocaleString('ko-KR')+'회</td><td>'+BARO.won(L)+'</td></tr><tr><td>쇼츠</td><td>'+sv.toLocaleString('ko-KR')+'회</td><td>'+BARO.won(S)+'</td></tr></table>'+
+'<p>목표 월 '+BARO.won(gl)+'을 벌려면 롱폼만으로 한 달 <b>'+nl.toLocaleString('ko-KR')+'회</b>, 쇼츠만으로 <b>'+ns.toLocaleString('ko-KR')+'회</b>가 필요해요'+(M>0?' (지금의 '+(gl/M).toFixed(1)+'배)':'')+'.</p><p>광고 수익 외에 협찬·멤버십·강의 같은 수익원을 더하면 같은 조회수로도 수익이 커집니다.</p>';
+window._r='유튜브 예상 월수익 '+BARO.won(M)+' (롱폼 '+lv.toLocaleString('ko-KR')+'회 + 쇼츠 '+sv.toLocaleString('ko-KR')+'회)';}
+['lv','lr','sv','sr','gl'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="입력한 RPM으로 계산한 추정치이며 실제 수익을 보장하지 않습니다. RPM은 분야·시청 국가·시기에 따라 크게 달라집니다. 수익 창출(파트너 프로그램) 조건과 지급 방식은 유튜브 공식 고객센터에서, 광고 수익 신고는 국세청에서 확인하세요.")
+
+APPS["script"] = dict(title="대본 읽는 시간 계산기", desc="발표·유튜브·광고 대본을 붙여 넣으면 소리 내어 읽는 데 몇 분 걸리는지, 원고지 몇 장인지, 목표 시간에 맞추려면 몇 자를 줄이거나 늘려야 하는지 알려 줍니다.", body=r"""
+<div class="field"><label for="tx">대본 붙여 넣기</label><textarea id="tx" style="min-height:150px">안녕하세요, 바로앱입니다. 오늘은 월급날 통장을 나누는 방법 세 가지를 알려 드릴게요. 첫째, 월급이 들어오면 바로 저축 통장으로 먼저 옮깁니다. 둘째, 고정비와 생활비 통장을 따로 둡니다. 셋째, 비상금 통장에 석 달 치 생활비를 모아 둡니다. 이렇게만 해도 한 달 지출이 눈에 보이기 시작합니다. 끝까지 봐 주셔서 감사합니다.</textarea></div>
+<div class="field"><label>읽는 속도</label><div class="chips" id="sp"><button type="button" class="chip" data-v="250">천천히 · 발표·강의</button><button type="button" class="chip" data-v="300" aria-pressed="true">보통 · 유튜브</button><button type="button" class="chip" data-v="350">빠르게 · 쇼츠·광고</button></div></div>
+<div class="row2"><div class="field"><label for="cpm">1분에 읽는 글자 수(공백 제외)</label><input id="cpm" inputmode="numeric" value="300"></div>
+<div class="field"><label for="tg">목표 시간(분)</label><input id="tg" inputmode="decimal" value="1"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function mmss(sec){sec=Math.round(sec);var m=Math.floor(sec/60),s=sec%60;return (m?m+'분 ':'')+s+'초';}
+function calc(){var t=$('tx').value,n=t.replace(/\s/g,'').length,ws=t.replace(/[\r\n]/g,'').length,c=Math.max(1,BARO.num($('cpm').value)),tg=BARO.num($('tg').value),sec=n/c*60,need=Math.round(tg*c),diff=n-need,pg=Math.ceil(ws/200);
+$('out').innerHTML='<div>소리 내어 읽으면</div><div class="big">약 '+mmss(sec)+'</div><table><tr><th>항목</th><th>값</th></tr><tr><td>글자 수(공백 제외)</td><td>'+n.toLocaleString('ko-KR')+'자</td></tr><tr><td>글자 수(공백 포함)</td><td>'+ws.toLocaleString('ko-KR')+'자</td></tr><tr><td>원고지(200자) 환산</td><td>약 '+pg+'장</td></tr><tr><td>목표 '+tg+'분에 맞는 분량</td><td>'+need.toLocaleString('ko-KR')+'자</td></tr></table>'+
+'<p>'+(tg<=0?'목표 시간을 넣으면 맞출 분량을 알려 드려요.':Math.abs(diff)<=c*0.05?'목표 시간에 거의 딱 맞아요.':diff>0?'목표보다 <b>'+diff.toLocaleString('ko-KR')+'자</b>(약 '+mmss(diff/c*60)+') 길어요. 인사·예시 문장부터 줄여 보세요.':'목표까지 <b>'+(-diff).toLocaleString('ko-KR')+'자</b>(약 '+mmss(-diff/c*60)+') 더 써도 돼요.')+'</p>';
+window._r='대본 '+n.toLocaleString('ko-KR')+'자, 읽는 시간 약 '+mmss(sec);}
+$('sp').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;$('cpm').value=x.dataset.v;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
+['tx','cpm','tg'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="읽는 속도는 사람마다 다른 평균값이라 실제 시간과 차이가 날 수 있습니다. 한 번 소리 내어 읽고 1분에 읽는 글자 수를 직접 넣으면 더 정확해집니다.")
+
+APPS["brokerfee"] = dict(title="부동산 중개수수료 계산기", desc="매매·전세·월세를 고르고 금액을 넣으면 주택 중개보수 법정 상한(복비)과 적용 요율을 바로 계산합니다. 월세는 환산 보증금으로 자동 계산합니다.", body=r"""
+<div class="field"><label>거래 종류</label><div class="chips" id="ty"><button type="button" class="chip" data-t="s" aria-pressed="true">매매</button><button type="button" class="chip" data-t="j">전세</button><button type="button" class="chip" data-t="m">월세</button></div></div>
+<div class="field" id="fa"><label for="amt" id="al">매매 가격(원)</label><input id="amt" inputmode="numeric" value="500,000,000"></div>
+<div class="row2" id="fm" style="display:none"><div class="field"><label for="dep">보증금(원)</label><input id="dep" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="rent">월세(원)</label><input id="rent" inputmode="numeric" value="800,000"></div></div>
+<div class="field"><label><input type="checkbox" id="vat" style="width:auto"> 부가세 10% 포함해서 보기 (일반과세 중개사무소)</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var TY='s';
+var S=[[5e7,0.006,250000,'5천만 원 미만'],[2e8,0.005,800000,'5천만~2억 원 미만'],[9e8,0.004,0,'2억~9억 원 미만'],[12e8,0.005,0,'9억~12억 원 미만'],[15e8,0.006,0,'12억~15억 원 미만'],[Infinity,0.007,0,'15억 원 이상']];
+var L=[[5e7,0.005,200000,'5천만 원 미만'],[1e8,0.004,300000,'5천만~1억 원 미만'],[6e8,0.003,0,'1억~6억 원 미만'],[12e8,0.004,0,'6억~12억 원 미만'],[15e8,0.005,0,'12억~15억 원 미만'],[Infinity,0.006,0,'15억 원 이상']];
+function row(T,a){for(var i=0;i<T.length;i++)if(a<T[i][0])return T[i];}
+function calc(){$('fa').style.display=TY==='m'?'none':'';$('fm').style.display=TY==='m'?'':'none';$('al').textContent=TY==='s'?'매매 가격(원)':'전세 보증금(원)';
+var a,info='';if(TY==='m'){var d=BARO.num($('dep').value),r=BARO.num($('rent').value);a=d+r*100;if(a<5e7)a=d+r*70;info='<div>환산 보증금 '+BARO.won(a)+' (보증금 + 월세 × '+(d+r*100<5e7?'70':'100')+')</div>';}else a=BARO.num($('amt').value);
+var R=row(TY==='s'?S:L,a),fee=Math.floor(a*R[1]),capped=R[2]&&fee>R[2];if(capped)fee=R[2];var v=$('vat').checked,tot=v?Math.floor(fee*1.1):fee;
+$('out').innerHTML='<div>중개보수 법정 상한'+(v?' (부가세 포함)':'')+'</div><div class="big">'+BARO.won(tot)+'</div>'+info+'<table><tr><th>항목</th><th>값</th></tr><tr><td>거래 금액 구간</td><td>'+R[3]+'</td></tr><tr><td>상한 요율</td><td>'+(R[1]*100).toFixed(1)+'%</td></tr><tr><td>한도액</td><td>'+(R[2]?BARO.won(R[2])+(capped?' (적용됨)':''):'없음')+'</td></tr>'+(v?'<tr><td>부가세 10%</td><td>'+BARO.won(tot-fee)+'</td></tr>':'')+'</table><p>법정 금액은 "최대 한도"예요. 계약 전에 중개사무소와 요율을 협의해 낮출 수 있고, 매수·매도인(임대·임차인)이 각각 냅니다.</p>';
+window._r=(TY==='s'?'매매':TY==='j'?'전세':'월세')+' 중개수수료 상한 '+BARO.won(tot)+' (요율 '+(R[1]*100).toFixed(1)+'%)';}
+$('ty').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;TY=x.dataset.t;if(TY==='j'&&BARO.num($('amt').value)===500000000)$('amt').value='300,000,000';if(TY==='s'&&BARO.num($('amt').value)===300000000)$('amt').value='500,000,000';[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
+['amt','dep','rent','vat'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="주택 중개보수 상한 요율표를 바탕으로 한 정보 제공용 계산기입니다. 오피스텔·상가·토지는 기준이 다르고, 실제 요율은 시·도 조례와 중개사무소와의 협의로 정해지니 계약 전에 해당 지자체와 중개사무소에 확인하세요.")
+
+APPS["incometax"] = dict(title="종합소득세 계산기", desc="1년 수입과 필요경비, 공제, 미리 떼인 3.3%를 넣으면 종합소득세 결정세액과 5월에 돌려받을지(환급) 더 낼지(추가 납부)를 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="rv">1년 수입(매출, 원)</label><input id="rv" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="ex">필요경비(원)</label><input id="ex" inputmode="numeric" value="9,000,000"><small>장부에 적은 경비 또는 경비율로 계산한 금액</small></div></div>
+<div class="row2"><div class="field"><label for="pp">기본공제 인원(본인 포함, 명)</label><input id="pp" inputmode="numeric" value="1"><small>1명당 150만 원</small></div>
+<div class="field"><label for="od">기타 소득공제(원)</label><input id="od" inputmode="numeric" value="0"><small>국민연금 납부액·노란우산공제 등</small></div></div>
+<div class="field"><label for="pre">미리 떼인 세금(지방세 포함, 원)</label><input id="pre" inputmode="numeric" value="990,000"></div>
+<div class="field"><label><input type="checkbox" id="auto" style="width:auto" checked> 수입의 3.3%로 자동 채우기</label> <label><input type="checkbox" id="std" style="width:auto" checked> 표준세액공제 7만 원 적용</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var B=[[14e6,0.06,0],[5e7,0.15,1260000],[88e6,0.24,5760000],[15e7,0.35,15440000],[3e8,0.38,19940000],[5e8,0.40,25940000],[1e9,0.42,35940000],[Infinity,0.45,65940000]];
+function calc(){var rv=BARO.num($('rv').value);if($('auto').checked)$('pre').value=Math.round(rv*0.033).toLocaleString('ko-KR');
+var ex=BARO.num($('ex').value),pp=Math.max(0,Math.round(BARO.num($('pp').value))),od=BARO.num($('od').value),pre=BARO.num($('pre').value),inc=Math.max(0,rv-ex),base=Math.max(0,inc-pp*1500000-od),b;
+for(var i=0;i<B.length;i++)if(base<=B[i][0]){b=B[i];break;}
+var calcT=Math.max(0,Math.floor(base*b[1]-b[2])),tax=Math.max(0,calcT-($('std').checked?70000:0)),lt=Math.floor(tax*0.1),tot=tax+lt,diff=pre-tot;
+$('out').innerHTML='<div>'+(diff>=0?'5월에 돌려받을 예상 금액':'5월에 더 낼 예상 금액')+'</div><div class="big">'+BARO.won(Math.abs(diff))+'</div><div>'+(diff>=0?'환급':'추가 납부')+' · 결정세액(지방세 포함) '+BARO.won(tot)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>소득금액 (수입 − 경비)</td><td>'+BARO.won(inc)+'</td></tr><tr><td>소득공제</td><td>−'+BARO.won(inc-base)+'</td></tr><tr><td>과세표준</td><td>'+BARO.won(base)+'</td></tr><tr><td>세율 '+(b[1]*100)+'% (누진공제 '+BARO.won(b[2])+')</td><td>'+BARO.won(calcT)+'</td></tr><tr><td>세액공제</td><td>−'+BARO.won(calcT-tax)+'</td></tr><tr><td>종합소득세</td><td>'+BARO.won(tax)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>미리 떼인 세금</td><td>−'+BARO.won(pre)+'</td></tr></table>'+
+'<p>필요경비를 빠짐없이 챙기면 과세표준이 줄어요. 지금 구간 세율은 '+(b[1]*100)+'%라서 경비 100만 원을 더 인정받으면 세금(지방세 포함)이 약 '+BARO.won(1000000*b[1]*1.1)+' 줄어듭니다.</p>';
+window._r='종합소득세 예상 '+(diff>=0?'환급 ':'추가 납부 ')+BARO.won(Math.abs(diff))+' (결정세액 '+BARO.won(tot)+')';}
+['rv','ex','pp','od','pre','auto','std'].forEach(function(i){$(i).addEventListener('input',calc)});$('pre').addEventListener('input',function(){$('auto').checked=false;});calc();""", note="종합소득세 기본세율(6~45%)과 누진공제로 계산한 정보 제공용 예시이며 세무 자문이 아닙니다. 다른 세액공제·감면, 다른 소득과의 합산, 경비율 적용 방식에 따라 실제 세액이 달라지니 국세청 홈택스(모의계산)·126 또는 세무 전문가에게 확인하세요.")
+
+APPS["startcost"] = dict(title="가게 창업 비용 계산기", desc="보증금·권리금·인테리어·설비와 몇 달 버틸 운영자금을 넣으면 창업에 필요한 총자금, 내 돈으로 모자란 금액, 투자금 회수 기간을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="dep">보증금(원)</label><input id="dep" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="key">권리금(원)</label><input id="key" inputmode="numeric" value="20,000,000"></div></div>
+<div class="row2"><div class="field"><label for="py">매장 평수(평)</label><input id="py" inputmode="decimal" value="15"></div>
+<div class="field"><label for="ipp">평당 인테리어(원)</label><input id="ipp" inputmode="numeric" value="2,000,000"></div></div>
+<div class="row2"><div class="field"><label for="eq">설비·집기(원)</label><input id="eq" inputmode="numeric" value="15,000,000"></div>
+<div class="field"><label for="ini">초도 물품·오픈 홍보(원)</label><input id="ini" inputmode="numeric" value="5,000,000"></div></div>
+<div class="row2"><div class="field"><label for="mr">월 임대료(원)</label><input id="mr" inputmode="numeric" value="2,000,000"></div>
+<div class="field"><label for="ml">월 인건비(원)</label><input id="ml" inputmode="numeric" value="3,000,000"></div></div>
+<div class="row2"><div class="field"><label for="mo">월 기타 고정비(원)</label><input id="mo" inputmode="numeric" value="1,000,000"><small>공과금·관리비·보험·통신 등</small></div>
+<div class="field"><label for="mn">운영자금 준비 기간(개월)</label><input id="mn" inputmode="numeric" value="6"><small>매출이 자리 잡을 때까지</small></div></div>
+<div class="row2"><div class="field"><label for="own">내 돈(자기자금, 원)</label><input id="own" inputmode="numeric" value="80,000,000"></div>
+<div class="field"><label for="np">자리 잡은 뒤 예상 월 순이익(원)</label><input id="np" inputmode="numeric" value="4,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var F=['dep','key','py','ipp','eq','ini','mr','ml','mo','mn','own','np'];function n(i){return BARO.num($(i).value)}
+function calc(){var dep=n('dep'),key=n('key'),it=n('py')*n('ipp'),eq=n('eq'),ini=n('ini'),mf=n('mr')+n('ml')+n('mo'),mn=Math.max(0,Math.round(n('mn'))),op=mf*mn,init=dep+key+it+eq+ini,tot=init+op,own=n('own'),gap=tot-own,np=n('np'),pb=np>0?(tot-dep)/np:0;
+$('out').innerHTML='<div>창업에 필요한 총자금</div><div class="big">'+BARO.won(tot)+'</div><div>'+(gap>0?'내 돈으로 <b>'+BARO.won(gap)+'</b> 모자라요':'내 돈으로 충분해요 (여유 '+BARO.won(-gap)+')')+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>보증금</td><td>'+BARO.won(dep)+'</td></tr><tr><td>권리금</td><td>'+BARO.won(key)+'</td></tr><tr><td>인테리어 ('+n('py')+'평)</td><td>'+BARO.won(it)+'</td></tr><tr><td>설비·집기</td><td>'+BARO.won(eq)+'</td></tr><tr><td>초도 물품·홍보</td><td>'+BARO.won(ini)+'</td></tr><tr><td>초기 투자 합계</td><td>'+BARO.won(init)+'</td></tr><tr><td>운영자금 (월 '+BARO.won(mf)+' × '+mn+'개월)</td><td>'+BARO.won(op)+'</td></tr></table>'+
+(np>0?'<p>보증금(나중에 돌려받는 돈)을 뺀 '+BARO.won(tot-dep)+'을 월 순이익 '+BARO.won(np)+'으로 회수하려면 <b>약 '+Math.ceil(pb)+'개월</b>이 걸려요.</p>':'')+
+(gap>0?'<p>모자란 자금은 소상공인 정책자금(소상공인시장진흥공단), 지역신용보증재단 보증 같은 제도를 알아볼 수 있어요. 한도·금리·자격은 해마다 바뀌니 공식 기관에서 확인하세요.</p>':'');
+window._r='가게 창업 총자금 '+BARO.won(tot)+(gap>0?', 부족 '+BARO.won(gap):', 자기자금으로 충분');}
+F.forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="입력한 금액을 더해 보여 주는 창업 계획용 계산기이며 사업 성공이나 수익을 보장하지 않습니다. 권리금·인테리어 비용은 지역·업종마다 크게 다르니 여러 곳의 견적을 받아 보세요. 정책자금·보증 제도는 이름만 안내하며, 금액과 자격은 소상공인시장진흥공단·지역신용보증재단 등 공식 기관에서 확인하세요.")

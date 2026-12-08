@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종합소득세 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="1년 수입과 필요경비, 공제, 미리 떼인 3.3%를 넣으면 종합소득세 결정세액과 5월에 돌려받을지(환급) 더 낼지(추가 납부)를 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/incometax/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="종합소득세 계산기 — 설치 없이 바로"><meta property="og:description" content="1년 수입과 필요경비, 공제, 미리 떼인 3.3%를 넣으면 종합소득세 결정세액과 5월에 돌려받을지(환급) 더 낼지(추가 납부)를 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/incometax/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "종합소득세 계산기 — 바로앱", "url": "https://baroapp.kr/apps/incometax/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="incometax">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>종합소득세 계산기</h1><p>1년 수입과 필요경비, 공제, 미리 떼인 3.3%를 넣으면 종합소득세 결정세액과 5월에 돌려받을지(환급) 더 낼지(추가 납부)를 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="rv">1년 수입(매출, 원)</label><input id="rv" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="ex">필요경비(원)</label><input id="ex" inputmode="numeric" value="9,000,000"><small>장부에 적은 경비 또는 경비율로 계산한 금액</small></div></div>
+<div class="row2"><div class="field"><label for="pp">기본공제 인원(본인 포함, 명)</label><input id="pp" inputmode="numeric" value="1"><small>1명당 150만 원</small></div>
+<div class="field"><label for="od">기타 소득공제(원)</label><input id="od" inputmode="numeric" value="0"><small>국민연금 납부액·노란우산공제 등</small></div></div>
+<div class="field"><label for="pre">미리 떼인 세금(지방세 포함, 원)</label><input id="pre" inputmode="numeric" value="990,000"></div>
+<div class="field"><label><input type="checkbox" id="auto" style="width:auto" checked> 수입의 3.3%로 자동 채우기</label> <label><input type="checkbox" id="std" style="width:auto" checked> 표준세액공제 7만 원 적용</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">종합소득세 기본세율(6~45%)과 누진공제로 계산한 정보 제공용 예시이며 세무 자문이 아닙니다. 다른 세액공제·감면, 다른 소득과의 합산, 경비율 적용 방식에 따라 실제 세액이 달라지니 국세청 홈택스(모의계산)·126 또는 세무 전문가에게 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var B=[[14e6,0.06,0],[5e7,0.15,1260000],[88e6,0.24,5760000],[15e7,0.35,15440000],[3e8,0.38,19940000],[5e8,0.40,25940000],[1e9,0.42,35940000],[Infinity,0.45,65940000]];
+function calc(){var rv=BARO.num($('rv').value);if($('auto').checked)$('pre').value=Math.round(rv*0.033).toLocaleString('ko-KR');
+var ex=BARO.num($('ex').value),pp=Math.max(0,Math.round(BARO.num($('pp').value))),od=BARO.num($('od').value),pre=BARO.num($('pre').value),inc=Math.max(0,rv-ex),base=Math.max(0,inc-pp*1500000-od),b;
+for(var i=0;i<B.length;i++)if(base<=B[i][0]){b=B[i];break;}
+var calcT=Math.max(0,Math.floor(base*b[1]-b[2])),tax=Math.max(0,calcT-($('std').checked?70000:0)),lt=Math.floor(tax*0.1),tot=tax+lt,diff=pre-tot;
+$('out').innerHTML='<div>'+(diff>=0?'5월에 돌려받을 예상 금액':'5월에 더 낼 예상 금액')+'</div><div class="big">'+BARO.won(Math.abs(diff))+'</div><div>'+(diff>=0?'환급':'추가 납부')+' · 결정세액(지방세 포함) '+BARO.won(tot)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>소득금액 (수입 − 경비)</td><td>'+BARO.won(inc)+'</td></tr><tr><td>소득공제</td><td>−'+BARO.won(inc-base)+'</td></tr><tr><td>과세표준</td><td>'+BARO.won(base)+'</td></tr><tr><td>세율 '+(b[1]*100)+'% (누진공제 '+BARO.won(b[2])+')</td><td>'+BARO.won(calcT)+'</td></tr><tr><td>세액공제</td><td>−'+BARO.won(calcT-tax)+'</td></tr><tr><td>종합소득세</td><td>'+BARO.won(tax)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>미리 떼인 세금</td><td>−'+BARO.won(pre)+'</td></tr></table>'+
+'<p>필요경비를 빠짐없이 챙기면 과세표준이 줄어요. 지금 구간 세율은 '+(b[1]*100)+'%라서 경비 100만 원을 더 인정받으면 세금(지방세 포함)이 약 '+BARO.won(1000000*b[1]*1.1)+' 줄어듭니다.</p>';
+window._r='종합소득세 예상 '+(diff>=0?'환급 ':'추가 납부 ')+BARO.won(Math.abs(diff))+' (결정세액 '+BARO.won(tot)+')';}
+['rv','ex','pp','od','pre','auto','std'].forEach(function(i){$(i).addEventListener('input',calc)});$('pre').addEventListener('input',function(){$('auto').checked=false;});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 종합소득세 계산기 https://baroapp.kr/apps/incometax/');};
+$('shareBtn').onclick=function(){BARO.share('종합소득세 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

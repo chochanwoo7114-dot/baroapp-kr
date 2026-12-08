@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>청약 가점 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="무주택 기간·부양가족 수·청약통장 가입 기간을 고르면 민영주택 청약 가점(84점 만점)과 1년 뒤 점수를 바로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/subscore/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="청약 가점 계산기 — 설치 없이 바로"><meta property="og:description" content="무주택 기간·부양가족 수·청약통장 가입 기간을 고르면 민영주택 청약 가점(84점 만점)과 1년 뒤 점수를 바로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/subscore/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "청약 가점 계산기 — 바로앱", "url": "https://baroapp.kr/apps/subscore/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="subscore">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>청약 가점 계산기</h1><p>무주택 기간·부양가족 수·청약통장 가입 기간을 고르면 민영주택 청약 가점(84점 만점)과 1년 뒤 점수를 바로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="hs">무주택 기간</label><select id="hs"></select><small>보통 만 30세가 된 날(그 전에 혼인했다면 혼인신고일)부터 셉니다. 집이 있으면 0점</small></div>
+<div class="row2"><div class="field"><label for="dp">부양가족 수 (본인 제외)</label><select id="dp"></select></div>
+<div class="field"><label for="ac">청약통장 가입 기간</label><select id="ac"></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">민영주택 가점제 점수표(무주택 32점·부양가족 35점·통장 17점)를 바탕으로 한 교육·정보 제공용 계산기이며 투자 권유가 아닙니다. 무주택 기간을 세는 시작일, 부양가족 인정 기준, 실제 청약 자격은 청약홈(한국부동산원)과 각 입주자 모집공고에서 반드시 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var H=[['집이 있음(유주택)',0],['1년 미만',2]];for(var k=1;k<15;k++)H.push([k+'년 이상 '+(k+1)+'년 미만',2+2*k]);H.push(['15년 이상',32]);
+var D=[];for(var j=0;j<=6;j++)D.push([j+(j===6?'명 이상':'명'),5+5*j]);
+var A=[['6개월 미만',1],['6개월 이상 1년 미만',2]];for(var y=1;y<15;y++)A.push([y+'년 이상 '+(y+1)+'년 미만',y+2]);A.push(['15년 이상',17]);
+function fill(id,arr,def){$(id).innerHTML=arr.map(function(x,i){return '<option value="'+i+'"'+(i===def?' selected':'')+'>'+x[0]+' ('+x[1]+'점)</option>'}).join('');}
+fill('hs',H,8);fill('dp',D,2);fill('ac',A,6);
+function calc(){var hi=+$('hs').value,di=+$('dp').value,ai=+$('ac').value,h=H[hi][1],d=D[di][1],a=A[ai][1],t=h+d+a;
+var nh=(hi>0&&hi<H.length-1)?2:0,na=ai<A.length-1?1:0,pct=Math.round(t/84*100);
+$('out').innerHTML='<div>내 청약 가점</div><div class="big">'+t+'점 <small style="font-size:16px">/ 84점</small></div>'+
+'<div style="background:#fff;border-radius:999px;height:14px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#E5B324"></div></div>'+
+'<table><tr><th>항목</th><th>내 점수</th><th>만점</th></tr><tr><td>무주택 기간</td><td>'+h+'점</td><td>32점</td></tr><tr><td>부양가족 수</td><td>'+d+'점</td><td>35점</td></tr><tr><td>청약통장 가입 기간</td><td>'+a+'점</td><td>17점</td></tr></table>'+
+'<p>지금 조건 그대로 1년이 지나면 <b>'+(t+nh+na)+'점</b>'+(nh+na?' (무주택 +'+nh+', 통장 +'+na+')':' (더 오를 기간 점수 없음)')+'이에요. 단지마다 당첨 가점이 크게 다르니 청약홈의 지난 당첨 결과와 비교해 보세요.</p>';
+window._r='내 청약 가점 '+t+'점 (84점 만점), 1년 뒤 '+(t+nh+na)+'점';}
+['hs','dp','ac'].forEach(function(i){$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 청약 가점 계산기 https://baroapp.kr/apps/subscore/');};
+$('shareBtn').onclick=function(){BARO.share('청약 가점 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
