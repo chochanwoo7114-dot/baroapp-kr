@@ -124,7 +124,7 @@
     function place() {
       if (innerWidth <= 600) { box.style.right = ''; return; }
       var r = document.getElementById('gbr'), w = 0;
-      if (r && r.offsetWidth && getComputedStyle(r).position === 'fixed') { var b = r.getBoundingClientRect(); if (b.right > innerWidth - 8) w = innerWidth - b.left; }
+      if (r && r.offsetWidth && getComputedStyle(r).position === 'fixed') { var cw = document.documentElement.clientWidth || innerWidth, b = r.getBoundingClientRect(); if (b.right > cw - 24) w = cw - b.left; }
       box.style.right = (w ? w + 10 : 16) + 'px';
     }
     place(); setTimeout(place, 1200); setTimeout(place, 3000); addEventListener('resize', place);
