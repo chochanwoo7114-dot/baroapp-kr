@@ -111,7 +111,7 @@
     box.innerHTML =
       '<a class="ga-go" href="' + href + '"><span class="ga-full"><span class="ga-t"><i aria-hidden="true"></i>긴급 보안 경보</span>' +
       '<b>해킹으로 대기업 공장 15곳이 멈췄습니다</b>' +
-      '<span class="ga-s">LG에너지솔루션 전 세계 생산 중단(12/6). 우리 회사는 GIP 자체 개발 방화벽 <b style="display:inline;font-size:inherit;color:#5EEAD4">GIP GUARD CORE</b>로 먼저 막으세요. 월 9.9만 원부터.</span>' +
+      '<span class="ga-s">LG에너지솔루션 전 세계 생산 중단(12/6). 우리 회사는 GIP 자체 개발 방화벽 <b style="display:inline;font-size:inherit;color:#5EEAD4">GIP GUARD CORE</b>로 먼저 막으세요. 월 6.9만 원부터.</span>' +
       '<span class="ga-c">GUARD CORE 보기 →</span></span>' +
       '<span class="ga-pill"><span class="ga-t" style="margin:0"><i aria-hidden="true"></i></span>보안관 방화벽</span></a>' +
       '<button type="button" class="ga-x" aria-label="경보 카드 접기">×</button>';
