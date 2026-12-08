@@ -2,7 +2,8 @@
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
    v1 2026-12-08: 24개국 언어 선택(번역 연결) + 상단 패밀리 띠 24곳 동기화
    v1.1 2026-12-08: 우측 '긴급 보안 경보' 카드
-   v1.2 2026-12-08: 우측 카드 → GIP GUARD CORE 자체 방화벽 홍보(gipax.kr/guard#gg-core) */
+   v1.2 2026-12-08: 우측 카드 → GIP GUARD CORE 자체 방화벽 홍보(gipax.kr/guard#gg-core)
+   v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core */
 (function () {
   if (window.__gipShared) return; window.__gipShared = 'v1.1';
   var SITES = [
@@ -85,8 +86,8 @@
   // 우측 긴급 보안 경보 카드 (닫으면 이 탭에서는 작은 버튼으로 접힘)
   function alertCard() {
     if (document.getElementById('gip-alert')) return;
-    var onGuard = /gipax\.kr$/.test(location.hostname.replace('www.','')) && /\/guard/.test(location.pathname) || /guard\.html$/.test(location.pathname);
-    var href = onGuard ? '#gg-core' : 'https://www.gipax.kr/guard#gg-core';
+    var onGuard = /(^|\.)gipguard\.kr$/.test(location.hostname) || /guard\.html$/.test(location.pathname);
+    var href = onGuard ? '#gg-core' : 'https://gipguard.kr/#gg-core';
     var st = document.createElement('style'); st.id = 'gip-alert-css';
     st.textContent =
       '#gip-alert,#gip-alert *{box-sizing:border-box}#gip-alert{position:fixed;right:16px;bottom:104px;z-index:2147482990;width:236px;font:500 14px/1.45 "Noto Sans KR",system-ui,sans-serif;color:#FEE2E2;background:#1A0B12;border:1px solid #DC2626;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:14px 14px 12px}' +
