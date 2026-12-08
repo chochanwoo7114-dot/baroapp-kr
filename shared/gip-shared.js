@@ -1,7 +1,8 @@
 /* GIP 공통 레이어 — 24개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
    v1 2026-12-08: 24개국 언어 선택(번역 연결) + 상단 패밀리 띠 24곳 동기화
-   v1.1 2026-12-08: 우측 '긴급 보안 경보' 카드 → GIP 보안관 공장 멈춤 경보(gipax.kr/guard#gg-shift) */
+   v1.1 2026-12-08: 우측 '긴급 보안 경보' 카드
+   v1.2 2026-12-08: 우측 카드 → GIP GUARD CORE 자체 방화벽 홍보(gipax.kr/guard#gg-core) */
 (function () {
   if (window.__gipShared) return; window.__gipShared = 'v1.1';
   var SITES = [
@@ -85,7 +86,7 @@
   function alertCard() {
     if (document.getElementById('gip-alert')) return;
     var onGuard = /gipax\.kr$/.test(location.hostname.replace('www.','')) && /\/guard/.test(location.pathname) || /guard\.html$/.test(location.pathname);
-    var href = onGuard ? '#gg-shift' : 'https://www.gipax.kr/guard#gg-shift';
+    var href = onGuard ? '#gg-core' : 'https://www.gipax.kr/guard#gg-core';
     var st = document.createElement('style'); st.id = 'gip-alert-css';
     st.textContent =
       '#gip-alert,#gip-alert *{box-sizing:border-box}#gip-alert{position:fixed;right:16px;bottom:104px;z-index:2147482990;width:236px;font:500 14px/1.45 "Noto Sans KR",system-ui,sans-serif;color:#FEE2E2;background:#1A0B12;border:1px solid #DC2626;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:14px 14px 12px}' +
@@ -110,9 +111,9 @@
     box.innerHTML =
       '<a class="ga-go" href="' + href + '"><span class="ga-full"><span class="ga-t"><i aria-hidden="true"></i>긴급 보안 경보</span>' +
       '<b>해킹으로 대기업 공장 15곳이 멈췄습니다</b>' +
-      '<span class="ga-s">LG에너지솔루션 전 세계 생산 중단(12/6). 이제 해킹은 정보가 아니라 회사를 멈춥니다.</span>' +
-      '<span class="ga-c">우리 회사는 안전할까? →</span></span>' +
-      '<span class="ga-pill"><span class="ga-t" style="margin:0"><i aria-hidden="true"></i></span>공장 멈춤 경보</span></a>' +
+      '<span class="ga-s">LG에너지솔루션 전 세계 생산 중단(12/6). 우리 회사는 GIP 자체 개발 방화벽 <b style="display:inline;font-size:inherit;color:#5EEAD4">GIP GUARD CORE</b>로 먼저 막으세요. 월 9.9만 원부터.</span>' +
+      '<span class="ga-c">GUARD CORE 보기 →</span></span>' +
+      '<span class="ga-pill"><span class="ga-t" style="margin:0"><i aria-hidden="true"></i></span>보안관 방화벽</span></a>' +
       '<button type="button" class="ga-x" aria-label="경보 카드 접기">×</button>';
     document.body.appendChild(box);
     var mini = false; try { mini = sessionStorage.getItem('gipAlertMini') === '1'; } catch (e) {}
