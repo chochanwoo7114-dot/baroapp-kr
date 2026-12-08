@@ -141,37 +141,61 @@
   function famHere() { return location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, ''); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
   function addCss(id, txt) { if (document.getElementById(id)) return; var st = document.createElement('style'); st.id = id; st.textContent = txt; document.head.appendChild(st); }
+  // GIP 패밀리 색 배너 27곳 — 5개씩 6줄로 나눠 본문 곳곳에 고르게 배치
   function moreBanners() {
-    if (document.getElementById('gip-banners-6')) return;
+    var R = document.documentElement; if (R.getAttribute('data-gbw-spread')) return; R.setAttribute('data-gbw-spread', '1');
     if (!document.getElementById('gbw-css')) addCss('gbw-css-shared', GBW_CSS);
     addCss('gbw-nav-css', 'html body .gbw nav.gbw-nav{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;width:auto!important;max-width:none!important;position:static!important}html body .gbw nav.gbw-nav a{margin:0!important;font-size:inherit!important;color:#fff!important;text-decoration:none!important;border:0!important}html body .gbw nav.gbw-nav li{margin:0!important;padding:0!important}');
-    var have = {};
-    [].forEach.call(document.querySelectorAll('section.gbw-row li>a[href]'), function (x) { have[famKey(x.getAttribute('href'))] = 1; });
-    var here = famHere(), miss = FAM.filter(function (m) { return !have[famKey(m[0])]; });
-    if (!miss.length) return;
-    var full = miss.length === FAM.length;
-    var li = miss.map(function (m) {
-      var cur = famKey(m[0]) === here;
-      return '<li><a href="' + esc(m[0]) + '" style="' + esc(m[1]) + '"' + (cur ? ' aria-current="page"' : '') + '>' +
-        '<span><span class="mk"><img src="' + esc(m[5]) + '" alt="" width="62" height="62" loading="lazy" decoding="async"></span>' +
-        '<span class="en">' + esc(m[2]) + '</span><b class="ko">' + esc(m[3]) + '</b><span class="ds">' + esc(m[4]) + '</span></span>' +
-        '<span class="go">' + (cur ? '지금 보고 계신 곳' : '바로가기 →') + '</span>' + (cur ? '<span class="now">HERE</span>' : '') + '</a></li>';
-    }).join('');
-    var sec = document.createElement('section');
-    sec.className = 'gbw gbw-row'; sec.id = 'gip-banners-6';
-    var lab = full ? 'GIP 패밀리 ' + FAM.length + '곳' : 'GIP 패밀리 서비스 더 보기';
-    sec.setAttribute('aria-label', lab);
-    sec.innerHTML = '<p class="gbw-k">GIP 패밀리 <small>' + (full ? FAM.length + '곳' : '더 보기') + '</small></p><nav class="gbw-nav" aria-label="' + lab + '"><ul>' + li + '</ul></nav>';
-    var rows = document.querySelectorAll('section.gbw-row'), fb = document.getElementById('gip-fambanner'), ft = document.querySelector('footer');
-    if (rows.length) { var last = rows[rows.length - 1]; last.parentNode.insertBefore(sec, last.nextSibling); }
-    else if (fb) fb.parentNode.insertBefore(sec, fb);
-    else if (ft) ft.parentNode.insertBefore(sec, ft); else document.body.appendChild(sec);
-    // 페이지 끝에 붙은 배너 줄이 우측 아래 알림 카드에 가리지 않도록 여백 확보
+    addCss('gbw-spread-css', 'html body section.gbw-row.gbw-sp{margin:40px auto!important}html body section.gbw-row.gbw-sp .gbw-k small{margin-left:6px;opacity:.7}');
+    // 기존에 따로 들어가 있던 배너 줄은 모두 걷어 내고 같은 모양으로 다시 배치
+    [].forEach.call(document.querySelectorAll('section.gbw-row'), function (x) { x.parentNode.removeChild(x); });
+    var here = famHere(), N = FAM.length, PER = 5, groups = [];
+    for (var g = 0; g < N; g += PER) groups.push(FAM.slice(g, g + PER));
+    function row(list, gi) {
+      var li = list.map(function (m) {
+        var cur = famKey(m[0]) === here;
+        return '<li><a href="' + esc(m[0]) + '" style="' + esc(m[1]) + '"' + (cur ? ' aria-current="page"' : '') + '>' +
+          '<span><span class="mk"><img src="' + esc(m[5]) + '" alt="" width="62" height="62" loading="lazy" decoding="async"></span>' +
+          '<span class="en">' + esc(m[2]) + '</span><b class="ko">' + esc(m[3]) + '</b><span class="ds">' + esc(m[4]) + '</span></span>' +
+          '<span class="go">' + (cur ? '지금 보고 계신 곳' : '바로가기 →') + '</span>' + (cur ? '<span class="now">HERE</span>' : '') + '</a></li>';
+      }).join('');
+      var sec = document.createElement('section'), from = gi * PER + 1, to = gi * PER + list.length;
+      var lab = 'GIP 패밀리 ' + N + '곳 중 ' + from + '–' + to;
+      sec.className = 'gbw gbw-row gbw-sp'; sec.id = 'gip-banners-' + (gi + 1); sec.setAttribute('aria-label', lab);
+      sec.innerHTML = '<p class="gbw-k">GIP 패밀리 <small>' + from + '–' + to + ' / ' + N + '곳</small></p><nav class="gbw-nav" aria-label="' + lab + '"><ul>' + li + '</ul></nav>';
+      return sec;
+    }
+    // 끼워 넣을 자리: 바깥쪽 섹션(다른 섹션 안이 아닌 것) 중 블록 흐름에 있는 것
+    var top0 = function (e) { return e.getBoundingClientRect().top + window.scrollY; };
+    var ft = document.querySelector('footer');
+    var cand = [].filter.call(document.querySelectorAll('section'), function (e) {
+      if (e.parentElement && e.parentElement.closest('section')) return false;
+      if (e.closest('header,footer,nav,aside,#gbr,dialog,[role=dialog],form')) return false;
+      if (e.id === 'gip-axhq' || e.id === 'gip-fambanner') return false;
+      var r = e.getBoundingClientRect(); if (r.height < 120 || r.width < 300) return false;
+      var pd = getComputedStyle(e.parentElement).display; if (pd !== 'block' && pd !== 'flow-root' && pd !== 'contents') return false;
+      return !e.closest('[hidden]') && getComputedStyle(e).position !== 'fixed';
+    }).sort(function (x, y) { return top0(x) - top0(y); });
+    var start = cand.length > 2 ? 2 : (cand.length ? 1 : 0); // 첫 화면(상단 박스·히어로) 다음부터
+    var top = cand[start] ? top0(cand[start]) : 0, end = ft ? top0(ft) : document.documentElement.scrollHeight;
+    var used = -1, placed = [];
+    groups.forEach(function (list, gi) {
+      var target = top + (end - top) * gi / groups.length, pick = null;
+      for (var i = Math.max(start, used + 1); i < cand.length; i++) { if (top0(cand[i]) >= target - 40) { pick = i; break; } }
+      var sec = row(list, gi);
+      if (pick !== null) { cand[pick].parentNode.insertBefore(sec, cand[pick]); used = pick; }
+      else if (ft) ft.parentNode.insertBefore(sec, ft); else document.body.appendChild(sec);
+      placed.push(sec);
+    });
+    // 마지막 줄이 페이지 끝에 붙으면 우측 아래 알림 카드에 가리지 않도록 여백 확보
+    var last = placed[placed.length - 1];
     setTimeout(function () {
       var al = document.getElementById('gip-alert'); if (!al || !al.getBoundingClientRect().height) return;
       var need = window.innerHeight - al.getBoundingClientRect().top + 24;
-      var r = sec.getBoundingClientRect(), d = document.documentElement.scrollHeight - (r.bottom + window.scrollY);
-      if (d < need) { var sp = document.createElement('div'); sp.id = 'gbw-spacer'; sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'display:block;height:' + Math.ceil(need - d) + 'px'; sec.parentNode.insertBefore(sp, sec.nextSibling); }
+      placed.forEach(function (sec) {
+        var r = sec.getBoundingClientRect(), d = document.documentElement.scrollHeight - (r.bottom + window.scrollY);
+        if (d < need && !document.getElementById('gbw-spacer')) { var sp = document.createElement('div'); sp.id = 'gbw-spacer'; sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = 'display:block;height:' + Math.ceil(need - d) + 'px'; sec.parentNode.insertBefore(sp, sec.nextSibling); }
+      });
     }, 900);
   }
   // 우측 레일: 27곳 배너 모두 노출, 누르면 해당 홈페이지로 이동
