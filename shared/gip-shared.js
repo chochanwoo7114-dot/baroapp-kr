@@ -175,7 +175,7 @@
     if (old && old.getAttribute('data-shared') === '1') return;
     if (old) old.parentNode.removeChild(old);
     if (!document.getElementById('gbr-css')) addCss('gbr-css-shared', GBR_CSS);
-    addCss('gbr-css-fix', 'html body .gbr .gbr-sv,html body .gbr .gbr-all{display:none!important}');
+    addCss('gbr-css-fix', 'html body .gbr .gbr-sv,html body .gbr .gbr-all{display:none!important}@media(max-width:760px){html.gbr-open body #gip-alert{display:none!important}}');
     var here = famHere(), el = document.createElement('aside');
     el.className = 'gbr'; el.id = 'gbr'; el.setAttribute('data-shared', '1'); el.setAttribute('aria-label', 'GIP 패밀리 ' + FAM.length + '곳 바로가기');
     var h = '<div class="gbr-hd"><button type="button" class="gbr-tg" aria-controls="gbr-ls"></button></div><ul class="gbr-ls" id="gbr-ls">';
