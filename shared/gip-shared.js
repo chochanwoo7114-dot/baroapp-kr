@@ -193,6 +193,7 @@
       el.classList.toggle('open', o); R.classList.toggle('gbr-open', o); tg.setAttribute('aria-expanded', o ? 'true' : 'false');
       tg.innerHTML = o ? 'GIP ' + FAM.length + '곳 · 접기' : 'GIP<br>' + FAM.length; tg.title = o ? '목록 접기' : 'GIP 패밀리 ' + FAM.length + '곳 펼치기';
       if (keep) { try { localStorage.setItem('gbr-open', o ? '1' : '0'); } catch (e) {} }
+      setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 30);
     }
     R.classList.add('gbr-on'); set(op ? op === '1' : innerWidth >= 1600);
     tg.addEventListener('click', function () { set(!el.classList.contains('open'), 1); });
