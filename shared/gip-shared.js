@@ -3,7 +3,8 @@
    v1 2026-12-08: 24개국 언어 선택(번역 연결) + 상단 패밀리 띠 24곳 동기화
    v1.1 2026-12-08: 우측 '긴급 보안 경보' 카드
    v1.2 2026-12-08: 우측 카드 → GIP GUARD CORE 자체 방화벽 홍보(gipax.kr/guard#gg-core)
-   v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core */
+   v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
+   v1.4 2026-12-08: 바탕색 패밀리 배너 5개 추가(GIP 지주·Q-LENS·바로앱·핀게임·보안관 무료 점검) — 24곳 공통 */
 (function () {
   if (window.__gipShared) return; window.__gipShared = 'v1.1';
   var SITES = [
@@ -131,6 +132,41 @@
       box.classList.add('mini'); try { sessionStorage.setItem('gipAlertMini', '1'); } catch (e) {}
     });
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { alertCard(); } catch (e) {} }
+
+  // 바탕색 패밀리 배너 추가 5개 (v1.4) — 24개 홈페이지 공통
+  var GBW_CSS = ".gbw{max-width:2400px;margin:64px auto;padding:0 12px;font-family:inherit}.gbw h2{margin:0 0 6px;font-size:30px;font-weight:900;line-height:1.3}.gbw>p{margin:0 0 18px;color:#5b6472;font-size:14px}.gbw ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.gbw li{margin:0}.gbw a{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:auto;aspect-ratio:5/3;padding:11px 14px 10px;border-radius:16px;background-color:var(--b1);color:#fff;text-decoration:none;overflow:visible;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}.gbw a:hover,.gbw a:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.22)}.gbw a:focus-visible{outline:3px solid var(--b2);outline-offset:2px}.gbw .en{display:block;font-size:17px;font-weight:900;letter-spacing:.06em;color:var(--b2);line-height:1.2}.gbw .ko{display:block;margin-top:2px;font-size:30px;font-weight:900;line-height:1.25;word-break:keep-all}.gbw .ds{display:block;font-size:15px;line-height:1.35;opacity:.95;margin-top:4px;font-weight:600;word-break:keep-all}.gbw .go{font-size:14px;font-weight:800;margin-top:6px;color:var(--b2)}.gbw .now{position:absolute;right:10px;bottom:10px;font-size:10px;font-weight:800;background:var(--b2);color:var(--b1);padding:2px 7px;border-radius:999px}@media (max-width:1000px){.gbw ul{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:760px){.gbw ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:540px){.gbw ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gbw a{min-height:128px;aspect-ratio:auto;padding:12px 11px 10px}.gbw .ds{font-size:12.5px}.gbw .go{font-size:12px}.gbw .en{font-size:12.5px}.gbw .ko{font-size:20px}}@media (prefers-reduced-motion:reduce){.gbw a{transition:none}.gbw a:hover{transform:none}}html body .gbw.gbw-row{display:block!important;max-width:2400px!important;width:auto!important;margin:44px auto!important;padding:0 12px!important;box-sizing:border-box!important;border:0!important;background:none!important;min-height:0!important}.gbw .gbw-k{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:20px;font-weight:900;color:inherit}.gbw .gbw-k small{font-size:13px;font-weight:700;opacity:.6}@media (min-width:1200px){html body .gbw.gbw-row{padding:0 44px!important}}@media (max-width:540px){html body .gbw.gbw-row{margin:30px auto!important;padding:0 14px!important}.gbw .gbw-k{font-size:17px}}.gbw a{align-items:center;text-align:center}.gbw a>span:first-child{display:flex;flex-direction:column;align-items:center}.gbw .mk{display:flex;align-items:center;justify-content:center;width:78px;height:78px;margin:0 auto 6px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.3);flex:none;opacity:1}.gbw .mk img{width:62px;height:62px;object-fit:contain;display:block;filter:contrast(1.1) saturate(1.2);image-rendering:auto}.gbw .mk b{font:900 18px/1 inherit;color:var(--b1);letter-spacing:.02em;text-shadow:none}.gbw .go{margin-top:6px}html body .gbw .now{top:10px;right:10px;bottom:auto}@media (max-width:1500px){.gbw .ko{font-size:26px}.gbw .ds{font-size:14px}}@media (max-width:540px){.gbw .mk{width:56px;height:56px;margin-bottom:6px}.gbw .mk img{width:44px;height:44px}.gbw .mk b{font-size:13px}.gbw .ko{font-size:20px}.gbw .ds{font-size:12.5px}}";
+  var MORE5 = [
+    ['https://globalinvestpartner.com/','gip','GIP','GIP 지주','24개 패밀리 사이트의 관문','#0F2A4A','#FCD34D','repeating-linear-gradient(135deg,rgba(252,211,77,.12) 0 2px,transparent 2px 16px)'],
+    ['https://intelcore.kr/qlens','qlens','Q-LENS','큐렌즈','숫자로 읽는 정량 증권 분석 · 투자 권유 아님','#0E6B58','#D1FAE5','radial-gradient(circle at 85% 20%,rgba(209,250,229,.22) 0 22%,transparent 23%)'],
+    ['https://baroapp.kr/','baroapp','BARO APP','바로앱','설치 없이 바로 쓰는 앱 백화점','#86198F','#FAE8FF','radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px) 0 0/14px 14px'],
+    ['https://www.fingame.kr/','fingame','FINGAME','핀게임','게임으로 배우는 무료 금융 교육','#9F1239','#FFE4E6','repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 12px,transparent 12px 24px)'],
+    ['https://gipguard.kr/#gg-diag','','GIP GUARD','보안관 무료 점검','3분 보안 자가 진단 · 정부 지원 최대 80%','#7F1D1D','#FECACA','linear-gradient(160deg,rgba(254,202,202,.16) 0 40%,transparent 41%)']
+  ];
+  function moreBanners() {
+    if (document.getElementById('gip-banners-6')) return;
+    if (!document.getElementById('gbw-css') && !document.getElementById('gbw-css-shared')) {
+      var st = document.createElement('style'); st.id = 'gbw-css-shared'; st.textContent = GBW_CSS; document.head.appendChild(st);
+    }
+    var here = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '');
+    var li = MORE5.map(function (m) {
+      var u = m[0].split('#')[0], key = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+      var cur = key === here;
+      var icon = m[1] ? 'https://baroapp.kr/brand/family/' + m[1] + '.webp' : 'https://gipguard.kr/guard-mark-240.webp';
+      return '<li><a href="' + m[0] + '" style="--b1:' + m[5] + ';--b2:' + m[6] + ';background:' + m[7] + ',' + m[5] + '"' + (cur ? ' aria-current="page"' : '') + '>' +
+        '<span><span class="mk"><img src="' + icon + '" alt="" width="62" height="62" loading="lazy" decoding="async"></span>' +
+        '<span class="en">' + m[2] + '</span><b class="ko">' + m[3] + '</b><span class="ds">' + m[4] + '</span></span>' +
+        '<span class="go">' + (cur ? '지금 보고 계신 곳' : '바로가기 →') + '</span>' + (cur ? '<span class="now">HERE</span>' : '') + '</a></li>';
+    }).join('');
+    var sec = document.createElement('section');
+    sec.className = 'gbw gbw-row'; sec.id = 'gip-banners-6'; sec.setAttribute('aria-label', 'GIP 패밀리 서비스 더 보기');
+    sec.innerHTML = '<p class="gbw-k">GIP 패밀리 <small>더 보기</small></p><nav aria-label="GIP 패밀리 서비스 더 보기"><ul>' + li + '</ul></nav>';
+    var rows = document.querySelectorAll('section.gbw-row');
+    if (rows.length) { var last = rows[rows.length - 1]; last.parentNode.insertBefore(sec, last.nextSibling); return; }
+    var fb = document.getElementById('gip-fambanner');
+    if (fb) { fb.parentNode.insertBefore(sec, fb); return; }
+    var ft = document.querySelector('footer');
+    if (ft) ft.parentNode.insertBefore(sec, ft); else document.body.appendChild(sec);
+  }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { alertCard(); } catch (e) {} try { moreBanners(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
