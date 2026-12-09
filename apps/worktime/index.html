@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>근무시간 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="요일별 출근·퇴근 시각과 쉬는 시간을 넣으면 하루·한 주 실제 근무시간 합계, 주 40시간을 넘은 연장 시간, 주 52시간 초과 여부를 바로 계산합니다. 밤샘 근무도 계산됩니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/worktime/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="근무시간 계산기 — 설치 없이 바로"><meta property="og:description" content="요일별 출근·퇴근 시각과 쉬는 시간을 넣으면 하루·한 주 실제 근무시간 합계, 주 40시간을 넘은 연장 시간, 주 52시간 초과 여부를 바로 계산합니다. 밤샘 근무도 계산됩니다."><meta property="og:url" content="https://baroapp.kr/apps/worktime/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "근무시간 계산기 — 바로앱", "url": "https://baroapp.kr/apps/worktime/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="worktime">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>근무시간 계산기</h1><p>요일별 출근·퇴근 시각과 쉬는 시간을 넣으면 하루·한 주 실제 근무시간 합계, 주 40시간을 넘은 연장 시간, 주 52시간 초과 여부를 바로 계산합니다. 밤샘 근무도 계산됩니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<style>#tbl input[type=time]{padding:8px 4px;font-size:14px}#tbl th,#tbl td{padding-left:3px;padding-right:3px}@media(max-width:480px){#tbl input::-webkit-calendar-picker-indicator{display:none}}</style>
+<table id="tbl"><thead><tr><th style="width:10%">요일</th><th>출근</th><th>퇴근</th><th style="width:17%">휴게(분)</th></tr></thead><tbody></tbody></table>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 시각으로 근무시간을 더한 참고용 계산입니다. 연장근로·휴게시간·근로시간 한도 등 법적 판단은 근로계약과 고용노동부 안내를 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var D=['월','화','수','목','금','토','일'],tb=$('tbl').tBodies[0];
+tb.innerHTML=D.map(function(d,k){var on=k<5;return '<tr><td>'+d+'</td><td><input type="time" id="s'+k+'" value="'+(on?'09:00':'')+'" aria-label="'+d+'요일 출근"></td><td><input type="time" id="e'+k+'" value="'+(on?'18:00':'')+'" aria-label="'+d+'요일 퇴근"></td><td><input id="b'+k+'" inputmode="numeric" value="'+(on?'60':'0')+'" aria-label="'+d+'요일 휴게 분"></td></tr>'}).join('');
+function mins(t){if(!t)return null;var p=t.split(':');return (+p[0])*60+(+p[1])}
+function hm(m){m=Math.round(m);return Math.floor(m/60)+'시간'+(m%60?' '+(m%60)+'분':'')}
+function calc(){var tot=0,rows='',days=0,warn='';
+for(var k=0;k<7;k++){var s=mins($('s'+k).value),e=mins($('e'+k).value),b=Math.max(0,BARO.num($('b'+k).value));if(s===null||e===null)continue;var w=e-s;if(w<=0)w+=1440;w=Math.max(0,w-b);tot+=w;days++;
+var need=w>=480?60:(w>=240?30:0);if(b<need)warn+=D[k]+'요일 ';rows+='<tr><td>'+D[k]+'</td><td>'+hm(w)+'</td></tr>';}
+var ot=Math.max(0,tot-2400),o=$('out');
+o.innerHTML='<div>이번 주 실제 근무시간 ('+days+'일)</div><div class="big">'+hm(tot)+'</div><div>주 40시간 넘은 연장 시간 <b>'+hm(ot)+'</b> · '+(tot>3120?'<b>주 52시간을 넘었어요</b>':'주 52시간 이내')+'</div>'+
+'<table><tr><th>요일</th><th>근무시간(휴게 제외)</th></tr>'+rows+'</table>'+(warn?'<p>⚠️ '+warn+'은 일한 시간에 비해 휴게시간이 짧을 수 있어요. 휴게시간 기준은 고용노동부에서 확인하세요.</p>':'')+
+'<p>연장·야간 근무 수당은 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>, 주휴수당은 <a href="/apps/weeklypay/">주휴수당 계산기</a>로 이어서 계산해 보세요.</p>';
+window._r='이번 주 근무 '+hm(tot)+(ot>0?' (연장 '+hm(ot)+')':'');}
+tb.addEventListener('input',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 근무시간 계산기 https://baroapp.kr/apps/worktime/');};
+$('shareBtn').onclick=function(){BARO.share('근무시간 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

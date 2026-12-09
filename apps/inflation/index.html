@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>돈의 가치 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="물가가 오르면 지금 100만 원이 10년 뒤 얼마어치가 될까? 금액·기간·물가상승률을 넣으면 미래 구매력과 같은 물건의 미래 가격, 이자를 받아도 실제로 남는 실질 수익률을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/inflation/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="돈의 가치 계산기 — 설치 없이 바로"><meta property="og:description" content="물가가 오르면 지금 100만 원이 10년 뒤 얼마어치가 될까? 금액·기간·물가상승률을 넣으면 미래 구매력과 같은 물건의 미래 가격, 이자를 받아도 실제로 남는 실질 수익률을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/inflation/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "돈의 가치 계산기 — 바로앱", "url": "https://baroapp.kr/apps/inflation/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="inflation">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>돈의 가치 계산기</h1><p>물가가 오르면 지금 100만 원이 10년 뒤 얼마어치가 될까? 금액·기간·물가상승률을 넣으면 미래 구매력과 같은 물건의 미래 가격, 이자를 받아도 실제로 남는 실질 수익률을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="amt">금액(원)</label><input id="amt" inputmode="numeric" value="1,000,000"></div>
+<div class="field"><label for="yr">기간(년)</label><input id="yr" inputmode="numeric" value="10"></div></div>
+<div class="row2"><div class="field"><label for="inf">연 물가상승률(%)</label><input id="inf" inputmode="decimal" value="3"><small>실제 물가는 통계청 소비자물가지수로 확인</small></div>
+<div class="field"><label for="int">예금·투자 연 이율(%)</label><input id="int" inputmode="decimal" value="3.5"><small>비교해 볼 이율, 없으면 0</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 계산 예시이며 투자 권유가 아닙니다. 매년 같은 물가상승률과 이율을 가정했고 세금은 넣지 않았습니다. 실제 물가는 해마다 다르니 통계청 자료를 함께 보세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return BARO.num($(i).value)}
+function calc(){var A=n('amt'),Y=Math.min(60,Math.max(1,Math.round(n('yr')))),f=n('inf')/100,r=n('int')/100,g=Math.pow(1+f,Y),pv=A/g,fp=A*g,grow=A*Math.pow(1+r,Y),real=(1+r)/(1+f)-1,rows='';
+for(var y=1;y<=Y;y++){if(Y>15&&y%5&&y!==Y)continue;var gy=Math.pow(1+f,y);rows+='<tr><td>'+y+'년 뒤</td><td>'+BARO.won(A/gy)+'</td><td>'+BARO.won(A*gy)+'</td></tr>';}
+$('out').innerHTML='<div>지금 '+BARO.won(A)+'의 '+Y+'년 뒤 가치</div><div class="big">'+BARO.won(pv)+'</div><div>구매력이 <b>'+(100-pv/A*100).toFixed(1)+'%</b> 줄어요. 지금 '+BARO.won(A)+'짜리 물건은 '+Y+'년 뒤 '+BARO.won(fp)+'</div>'+
+'<p>연 '+(r*100).toFixed(2)+'% 이자로 불리면 '+BARO.won(grow)+'이 되지만, 물가를 빼면 실질 수익률은 <b>연 '+(real*100).toFixed(2)+'%</b>'+(real<0?' — 이자를 받아도 실제로는 돈의 가치가 줄어요.':'예요.')+'</p>'+
+'<table><tr><th>기간</th><th>지금 돈의 가치</th><th>같은 물건 가격</th></tr>'+rows+'</table><p>물가보다 빨리 불리는 원리는 <a href="/apps/compound/">복리 계산기</a>에서 확인해 보세요.</p>';
+window._r='지금 '+BARO.won(A)+'은 '+Y+'년 뒤 '+BARO.won(pv)+'어치 (물가 연 '+(f*100)+'%)';}
+['amt','yr','inf','int'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 돈의 가치 계산기 https://baroapp.kr/apps/inflation/');};
+$('shareBtn').onclick=function(){BARO.share('돈의 가치 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

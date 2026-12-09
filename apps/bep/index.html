@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손익분기점 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="한 달 고정비, 상품 하나의 판매가와 변동비(재료비·수수료)를 넣으면 본전을 넘기기 위한 월 판매 수량·매출, 하루에 팔아야 할 개수, 목표 이익을 내기 위한 판매량을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/bep/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="손익분기점 계산기 — 설치 없이 바로"><meta property="og:description" content="한 달 고정비, 상품 하나의 판매가와 변동비(재료비·수수료)를 넣으면 본전을 넘기기 위한 월 판매 수량·매출, 하루에 팔아야 할 개수, 목표 이익을 내기 위한 판매량을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/bep/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "손익분기점 계산기 — 바로앱", "url": "https://baroapp.kr/apps/bep/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="bep">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>손익분기점 계산기</h1><p>한 달 고정비, 상품 하나의 판매가와 변동비(재료비·수수료)를 넣으면 본전을 넘기기 위한 월 판매 수량·매출, 하루에 팔아야 할 개수, 목표 이익을 내기 위한 판매량을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="fx">한 달 고정비(원)</label><input id="fx" inputmode="numeric" value="8,000,000"><small>임대료·인건비·관리비·대출이자 등</small></div>
+<div class="field"><label for="pr">판매가(객단가, 원)</label><input id="pr" inputmode="numeric" value="15,000"></div></div>
+<div class="row2"><div class="field"><label for="vc">하나당 변동비(원)</label><input id="vc" inputmode="numeric" value="6,000"><small>재료비·포장비·카드·배달 수수료 등</small></div>
+<div class="field"><label for="dy">한 달 영업일(일)</label><input id="dy" inputmode="numeric" value="26"></div></div>
+<div class="row2"><div class="field"><label for="tp">목표 월 이익(원)</label><input id="tp" inputmode="numeric" value="3,000,000"></div>
+<div class="field"><label for="cur">지금 하루 판매량(개, 선택)</label><input id="cur" inputmode="numeric" value="30"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">한 가지 상품(또는 평균 객단가) 기준의 단순 계산이며 세금은 넣지 않았습니다. 사업 성공이나 수익을 보장하지 않으며, 실제 계획은 세무사·전문가와 함께 점검하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var fx=n('fx'),p=n('pr'),vc=n('vc'),dy=Math.max(1,Math.round(n('dy'))),tp=n('tp'),cur=n('cur'),cm=p-vc,o=$('out');
+if(cm<=0){o.innerHTML='판매가가 변동비보다 커야 남는 돈이 생겨요. 가격이나 원가를 다시 확인해 주세요.';window._r='';return;}
+var q=Math.ceil(fx/cm),qd=Math.ceil(q/dy),qt=Math.ceil((fx+tp)/cm),qtd=Math.ceil(qt/dy),cr=cm/p*100,prof=cur*dy*cm-fx;
+o.innerHTML='<div>한 달 손익분기 판매량</div><div class="big">'+q.toLocaleString('ko-KR')+'개 (하루 '+qd+'개)</div><div>손익분기 매출 '+BARO.won(fx/cr*100)+' · 하나 팔 때 남는 돈(공헌이익) '+BARO.won(cm)+' ('+cr.toFixed(1)+'%)</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>목표 이익 '+BARO.won(tp)+' 내려면</td><td>월 '+qt.toLocaleString('ko-KR')+'개 · 하루 '+qtd+'개</td></tr>'+(cur>0?'<tr><td>지금 하루 '+cur+'개 팔면 월 이익</td><td>'+(prof<0?'−'+BARO.won(-prof)+' (적자)':BARO.won(prof))+'</td></tr>':'')+'<tr><td>판매가 10% 올리면 하루</td><td>'+Math.ceil(fx/(p*1.1-vc)/dy)+'개</td></tr><tr><td>변동비 10% 줄이면 하루</td><td>'+Math.ceil(fx/(p-vc*0.9)/dy)+'개</td></tr></table>'+
+'<p>상품별 마진은 <a href="/apps/margin/">1인 사업 마진 계산기</a>, 가게 열 때 드는 돈은 <a href="/apps/startcost/">가게 창업 비용 계산기</a>로 이어서 보세요.</p>';
+window._r='손익분기점: 한 달 '+q.toLocaleString('ko-KR')+'개, 하루 '+qd+'개 팔아야 본전';}
+['fx','pr','vc','dy','tp','cur'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 손익분기점 계산기 https://baroapp.kr/apps/bep/');};
+$('shareBtn').onclick=function(){BARO.share('손익분기점 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNS 참여율 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="인스타그램·유튜브·틱톡 게시물의 좋아요·댓글·저장·공유 수와 팔로워·도달 수를 넣으면 참여율(ER)을 계산하고 흔히 쓰는 기준으로 어느 수준인지 알려 줍니다. 협찬 단가 협상 자료로 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/engage/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="SNS 참여율 계산기 — 설치 없이 바로"><meta property="og:description" content="인스타그램·유튜브·틱톡 게시물의 좋아요·댓글·저장·공유 수와 팔로워·도달 수를 넣으면 참여율(ER)을 계산하고 흔히 쓰는 기준으로 어느 수준인지 알려 줍니다. 협찬 단가 협상 자료로 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/engage/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SNS 참여율 계산기 — 바로앱", "url": "https://baroapp.kr/apps/engage/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="engage">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>SNS 참여율 계산기</h1><p>인스타그램·유튜브·틱톡 게시물의 좋아요·댓글·저장·공유 수와 팔로워·도달 수를 넣으면 참여율(ER)을 계산하고 흔히 쓰는 기준으로 어느 수준인지 알려 줍니다. 협찬 단가 협상 자료로 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="fol">팔로워·구독자 수</label><input id="fol" inputmode="numeric" value="12,000"></div>
+<div class="field"><label for="rea">도달(조회) 수 <small>(모르면 0)</small></label><input id="rea" inputmode="numeric" value="5,000"></div></div>
+<div class="row2"><div class="field"><label for="lk">좋아요</label><input id="lk" inputmode="numeric" value="450"></div>
+<div class="field"><label for="cm">댓글</label><input id="cm" inputmode="numeric" value="35"></div></div>
+<div class="row2"><div class="field"><label for="sv">저장</label><input id="sv" inputmode="numeric" value="60"></div>
+<div class="field"><label for="sh">공유</label><input id="sh" inputmode="numeric" value="20"></div></div>
+<div class="field"><label for="np">평균을 낸 게시물 수 <small>(위 숫자가 여러 게시물 합계면)</small></label><input id="np" inputmode="numeric" value="1"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">참여율 = (좋아요+댓글+저장+공유) ÷ 팔로워(또는 도달) × 100으로 계산한 참고 지표입니다. 등급 기준은 업계에서 흔히 쓰는 어림값이며 플랫폼 공식 기준이 아닙니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function lv(e){return e>=6?['🔥 매우 좋음','팬이 적극적으로 반응하는 계정이에요']:e>=3?['👍 좋음','평균보다 반응이 좋은 편이에요']:e>=1?['🙂 보통','제목·첫 장면·질문형 문구로 반응을 끌어올려 보세요']:['🧊 낮음','팔로워 수보다 반응이 적어요. 주제를 좁혀 보세요']}
+function calc(){var F=n('fol'),R=n('rea'),P=Math.max(1,Math.round(n('np'))),I=(n('lk')+n('cm')+n('sv')+n('sh'))/P,o=$('out');
+if(F<=0){o.innerHTML='팔로워 수를 넣어 주세요.';window._r='';return;}
+var ef=I/F*100,er=R>0?I/(R/P)*100:null,L=lv(ef),deep=(n('cm')+n('sv')+n('sh'))/P;
+o.innerHTML='<div>팔로워 기준 참여율</div><div class="big">'+ef.toFixed(2)+'% '+L[0]+'</div><div>'+L[1]+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>게시물당 반응 수</td><td>'+Math.round(I).toLocaleString('ko-KR')+'</td></tr>'+(er!==null?'<tr><td>도달 기준 참여율</td><td>'+er.toFixed(2)+'%</td></tr>':'')+'<tr><td>깊은 반응(댓글·저장·공유) 비중</td><td>'+(I?(deep/I*100).toFixed(1):0)+'%</td></tr></table>'+
+'<p>참고 기준(흔히 쓰는 어림값): 1% 미만 낮음 · 1~3% 보통 · 3~6% 좋음 · 6% 이상 매우 좋음. 플랫폼·팔로워 규모마다 평균이 달라요.</p><p>반응을 늘릴 문구는 <a href="/apps/hashtag/">해시태그 만들기</a>, <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>로 이어서 준비해 보세요.</p>';
+window._r='내 SNS 참여율 '+ef.toFixed(2)+'% — '+L[0];}
+['fol','rea','lk','cm','sv','sh','np'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 SNS 참여율 계산기 https://baroapp.kr/apps/engage/');};
+$('shareBtn').onclick=function(){BARO.share('SNS 참여율 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

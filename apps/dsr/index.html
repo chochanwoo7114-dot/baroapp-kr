@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSR 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="연 소득과 기존 대출 상환액, 새로 받을 대출 금액·금리·기간을 넣으면 총부채원리금상환비율(DSR)과, 내가 정한 DSR 한도 안에서 빌릴 수 있는 최대 금액을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/dsr/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="DSR 계산기 — 설치 없이 바로"><meta property="og:description" content="연 소득과 기존 대출 상환액, 새로 받을 대출 금액·금리·기간을 넣으면 총부채원리금상환비율(DSR)과, 내가 정한 DSR 한도 안에서 빌릴 수 있는 최대 금액을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/dsr/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "DSR 계산기 — 바로앱", "url": "https://baroapp.kr/apps/dsr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="dsr">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>DSR 계산기</h1><p>연 소득과 기존 대출 상환액, 새로 받을 대출 금액·금리·기간을 넣으면 총부채원리금상환비율(DSR)과, 내가 정한 DSR 한도 안에서 빌릴 수 있는 최대 금액을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="inc">연 소득(세전, 원)</label><input id="inc" inputmode="numeric" value="60,000,000"></div>
+<div class="field"><label for="ex">기존 대출 1년 원리금 상환액(원)</label><input id="ex" inputmode="numeric" value="6,000,000"><small>신용대출·자동차 할부 등 1년에 갚는 원금+이자</small></div></div>
+<div class="row2"><div class="field"><label for="la">새 대출 금액(원)</label><input id="la" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="lr">새 대출 연 금리(%)</label><input id="lr" inputmode="decimal" value="4"></div></div>
+<div class="row2"><div class="field"><label for="ly">상환 기간(년)</label><input id="ly" inputmode="numeric" value="30"><small>원리금 균등 상환으로 계산</small></div>
+<div class="field"><label for="lim">비교할 DSR 한도(%)</label><input id="lim" inputmode="decimal" value="40"><small>실제 한도는 금융위원회·은행에서 확인</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 단순 계산이며 대출 권유나 승인 결과가 아닙니다. 실제 DSR은 스트레스 금리, 대출 종류별 만기 가정, 소득 인정 방식 등이 반영되어 달라집니다. DSR 규제 한도와 세부 기준은 금융위원회와 거래 은행에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return BARO.num($(i).value)}
+function pmtf(i,N){return i?i/(1-Math.pow(1+i,-N)):1/N}
+function calc(){var inc=n('inc'),ex=n('ex'),L=n('la'),i=n('lr')/100/12,N=Math.max(1,Math.round(n('ly')))*12,lim=n('lim')/100,o=$('out');
+if(inc<=0){o.innerHTML='연 소득을 넣어 주세요.';window._r='';return;}
+var mp=L*pmtf(i,N),ny=mp*12,d=(ex+ny)/inc,cap=(inc*lim-ex)/12,mx=cap>0?cap/pmtf(i,N):0,ok=d<=lim;
+o.innerHTML='<div>새 대출을 받으면 내 DSR</div><div class="big">'+(d*100).toFixed(1)+'%</div><div>'+(ok?'비교한 한도 '+(lim*100)+'% <b>안쪽</b>이에요':'비교한 한도 '+(lim*100)+'%를 <b>넘어요</b>')+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>새 대출 월 상환액</td><td>'+BARO.won(mp)+'</td></tr><tr><td>새 대출 1년 상환액</td><td>'+BARO.won(ny)+'</td></tr><tr><td>기존 대출 1년 상환액</td><td>'+BARO.won(ex)+'</td></tr><tr><td>1년 총 원리금 ÷ 연 소득</td><td>'+BARO.won(ex+ny)+' ÷ '+BARO.won(inc)+'</td></tr><tr><td>한도 '+(lim*100)+'%에서 빌릴 수 있는 최대 금액</td><td>'+BARO.won(mx)+'</td></tr></table>'+
+'<p>매달 얼마씩 갚게 되는지는 <a href="/apps/loan/">대출 이자 계산기</a>, 미리 갚을 때 수수료는 <a href="/apps/prepay/">중도상환수수료 계산기</a>로 이어서 보세요.</p>';
+window._r='내 DSR '+(d*100).toFixed(1)+'% · 한도 '+(lim*100)+'%면 최대 '+BARO.won(mx)+' 대출 가능(단순 계산)';}
+['inc','ex','la','lr','ly','lim'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 DSR 계산기 https://baroapp.kr/apps/dsr/');};
+$('shareBtn').onclick=function(){BARO.share('DSR 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

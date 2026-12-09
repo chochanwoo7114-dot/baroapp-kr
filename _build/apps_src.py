@@ -764,3 +764,216 @@ $('out').innerHTML='<div>창업에 필요한 총자금</div><div class="big">'+B
 (gap>0?'<p>모자란 자금은 소상공인 정책자금(소상공인시장진흥공단), 지역신용보증재단 보증 같은 제도를 알아볼 수 있어요. 한도·금리·자격은 해마다 바뀌니 공식 기관에서 확인하세요.</p>':'');
 window._r='가게 창업 총자금 '+BARO.won(tot)+(gap>0?', 부족 '+BARO.won(gap):', 자기자금으로 충분');}
 F.forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="입력한 금액을 더해 보여 주는 창업 계획용 계산기이며 사업 성공이나 수익을 보장하지 않습니다. 권리금·인테리어 비용은 지역·업종마다 크게 다르니 여러 곳의 견적을 받아 보세요. 정책자금·보증 제도는 이름만 안내하며, 금액과 자격은 소상공인시장진흥공단·지역신용보증재단 등 공식 기관에서 확인하세요.")
+
+APPS["fire"] = dict(title="은퇴 자금 계산기", desc="한 달 생활비와 은퇴 나이, 지금 모은 돈과 매달 저축액을 넣으면 은퇴에 필요한 목표 금액, 예상 모이는 돈, 모자라면 매달 더 모아야 할 금액과 경제적 자유 달성 나이를 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="cost">은퇴 후 한 달 생활비(지금 돈 가치, 원)</label><input id="cost" inputmode="numeric" value="3,000,000"></div>
+<div class="field"><label for="wr">1년에 꺼내 쓸 비율(인출률, %)</label><input id="wr" inputmode="decimal" value="4"><small>흔히 쓰는 '4% 규칙' 예시값</small></div></div>
+<div class="row2"><div class="field"><label for="age">지금 나이(세)</label><input id="age" inputmode="numeric" value="35"></div>
+<div class="field"><label for="ret">은퇴하고 싶은 나이(세)</label><input id="ret" inputmode="numeric" value="55"></div></div>
+<div class="row2"><div class="field"><label for="now">지금 모은 돈(원)</label><input id="now" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="mon">매달 저축·투자액(원)</label><input id="mon" inputmode="numeric" value="1,500,000"></div></div>
+<div class="row2"><div class="field"><label for="rr">기대 연 수익률(%)</label><input id="rr" inputmode="decimal" value="5"></div>
+<div class="field"><label for="inf">연 물가상승률(%)</label><input id="inf" inputmode="decimal" value="2.5"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var F=['cost','wr','age','ret','now','mon','rr','inf'];function n(i){return BARO.num($(i).value)}
+function fv(P,M,i,N){var g=Math.pow(1+i,N);return P*g+(i?M*(g-1)/i:M*N)}
+function calc(){var cost=n('cost'),wr=n('wr')/100,age=Math.round(n('age')),ret=Math.round(n('ret')),P=n('now'),M=n('mon'),i=n('rr')/100/12,inf=n('inf')/100,o=$('out');
+if(ret<=age||wr<=0){o.innerHTML='은퇴 나이는 지금 나이보다 커야 하고, 인출률은 0보다 커야 해요.';window._r='';return;}
+var yrs=ret-age,N=yrs*12,mc=cost*Math.pow(1+inf,yrs),target=mc*12/wr,have=fv(P,M,i,N),gap=target-have,g=Math.pow(1+i,N),need=(target-P*g)*(i?i/(g-1):1/N);
+var fa=null,bal=P,tg;for(var k=1;k<=12*(100-age);k++){bal=bal*(1+i)+M;if(k%12===0){var y=k/12;tg=cost*Math.pow(1+inf,y)*12/wr;if(bal>=tg){fa=age+y;break;}}}
+o.innerHTML='<div>'+ret+'세 은퇴에 필요한 목표 금액</div><div class="big">'+BARO.won(target)+'</div>'+
+'<div>'+yrs+'년 뒤 예상 모이는 돈 '+BARO.won(have)+' → '+(gap>0?'<b>'+BARO.won(gap)+' 모자라요</b>':'<b>목표 달성!</b> (여유 '+BARO.won(-gap)+')')+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>'+yrs+'년 뒤 한 달 생활비(물가 반영)</td><td>'+BARO.won(mc)+'</td></tr><tr><td>목표 금액 = 연 생활비 ÷ 인출률</td><td>'+BARO.won(target)+'</td></tr><tr><td>목표에 맞추려면 매달 저축</td><td>'+(need>0?BARO.won(need):'지금 모은 돈만으로 충분')+'</td></tr><tr><td>지금 계획대로면 경제적 자유 나이</td><td>'+(fa?fa+'세':'100세 안에 어려움')+'</td></tr></table>'+
+(gap>0?'<p>매달 '+BARO.won(Math.max(0,need-M))+'을 더 모으거나, 은퇴를 늦추거나, 생활비를 줄이면 목표에 가까워져요.</p>':'')+
+'<p>저축을 시작하는 습관은 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 복리 효과는 <a href="/apps/compound/">복리 계산기</a>로 이어서 볼 수 있어요.</p>';
+window._r='나의 경제적 자유 나이: '+(fa?fa+'세':'100세 이후')+' (목표 '+BARO.won(target)+')';}
+F.forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 계산 예시이며 투자 권유가 아닙니다. 매달 말 저축·월 복리, 일정한 수익률과 물가상승률을 가정했고 세금·수수료·국민연금은 넣지 않았습니다. 실제 수익률은 해마다 달라지며 원금 손실이 날 수 있습니다.")
+
+APPS["inflation"] = dict(title="돈의 가치 계산기", desc="물가가 오르면 지금 100만 원이 10년 뒤 얼마어치가 될까? 금액·기간·물가상승률을 넣으면 미래 구매력과 같은 물건의 미래 가격, 이자를 받아도 실제로 남는 실질 수익률을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="amt">금액(원)</label><input id="amt" inputmode="numeric" value="1,000,000"></div>
+<div class="field"><label for="yr">기간(년)</label><input id="yr" inputmode="numeric" value="10"></div></div>
+<div class="row2"><div class="field"><label for="inf">연 물가상승률(%)</label><input id="inf" inputmode="decimal" value="3"><small>실제 물가는 통계청 소비자물가지수로 확인</small></div>
+<div class="field"><label for="int">예금·투자 연 이율(%)</label><input id="int" inputmode="decimal" value="3.5"><small>비교해 볼 이율, 없으면 0</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return BARO.num($(i).value)}
+function calc(){var A=n('amt'),Y=Math.min(60,Math.max(1,Math.round(n('yr')))),f=n('inf')/100,r=n('int')/100,g=Math.pow(1+f,Y),pv=A/g,fp=A*g,grow=A*Math.pow(1+r,Y),real=(1+r)/(1+f)-1,rows='';
+for(var y=1;y<=Y;y++){if(Y>15&&y%5&&y!==Y)continue;var gy=Math.pow(1+f,y);rows+='<tr><td>'+y+'년 뒤</td><td>'+BARO.won(A/gy)+'</td><td>'+BARO.won(A*gy)+'</td></tr>';}
+$('out').innerHTML='<div>지금 '+BARO.won(A)+'의 '+Y+'년 뒤 가치</div><div class="big">'+BARO.won(pv)+'</div><div>구매력이 <b>'+(100-pv/A*100).toFixed(1)+'%</b> 줄어요. 지금 '+BARO.won(A)+'짜리 물건은 '+Y+'년 뒤 '+BARO.won(fp)+'</div>'+
+'<p>연 '+(r*100).toFixed(2)+'% 이자로 불리면 '+BARO.won(grow)+'이 되지만, 물가를 빼면 실질 수익률은 <b>연 '+(real*100).toFixed(2)+'%</b>'+(real<0?' — 이자를 받아도 실제로는 돈의 가치가 줄어요.':'예요.')+'</p>'+
+'<table><tr><th>기간</th><th>지금 돈의 가치</th><th>같은 물건 가격</th></tr>'+rows+'</table><p>물가보다 빨리 불리는 원리는 <a href="/apps/compound/">복리 계산기</a>에서 확인해 보세요.</p>';
+window._r='지금 '+BARO.won(A)+'은 '+Y+'년 뒤 '+BARO.won(pv)+'어치 (물가 연 '+(f*100)+'%)';}
+['amt','yr','inf','int'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 계산 예시이며 투자 권유가 아닙니다. 매년 같은 물가상승률과 이율을 가정했고 세금은 넣지 않았습니다. 실제 물가는 해마다 다르니 통계청 자료를 함께 보세요.")
+
+APPS["dsr"] = dict(title="DSR 계산기", desc="연 소득과 기존 대출 상환액, 새로 받을 대출 금액·금리·기간을 넣으면 총부채원리금상환비율(DSR)과, 내가 정한 DSR 한도 안에서 빌릴 수 있는 최대 금액을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="inc">연 소득(세전, 원)</label><input id="inc" inputmode="numeric" value="60,000,000"></div>
+<div class="field"><label for="ex">기존 대출 1년 원리금 상환액(원)</label><input id="ex" inputmode="numeric" value="6,000,000"><small>신용대출·자동차 할부 등 1년에 갚는 원금+이자</small></div></div>
+<div class="row2"><div class="field"><label for="la">새 대출 금액(원)</label><input id="la" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="lr">새 대출 연 금리(%)</label><input id="lr" inputmode="decimal" value="4"></div></div>
+<div class="row2"><div class="field"><label for="ly">상환 기간(년)</label><input id="ly" inputmode="numeric" value="30"><small>원리금 균등 상환으로 계산</small></div>
+<div class="field"><label for="lim">비교할 DSR 한도(%)</label><input id="lim" inputmode="decimal" value="40"><small>실제 한도는 금융위원회·은행에서 확인</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return BARO.num($(i).value)}
+function pmtf(i,N){return i?i/(1-Math.pow(1+i,-N)):1/N}
+function calc(){var inc=n('inc'),ex=n('ex'),L=n('la'),i=n('lr')/100/12,N=Math.max(1,Math.round(n('ly')))*12,lim=n('lim')/100,o=$('out');
+if(inc<=0){o.innerHTML='연 소득을 넣어 주세요.';window._r='';return;}
+var mp=L*pmtf(i,N),ny=mp*12,d=(ex+ny)/inc,cap=(inc*lim-ex)/12,mx=cap>0?cap/pmtf(i,N):0,ok=d<=lim;
+o.innerHTML='<div>새 대출을 받으면 내 DSR</div><div class="big">'+(d*100).toFixed(1)+'%</div><div>'+(ok?'비교한 한도 '+(lim*100)+'% <b>안쪽</b>이에요':'비교한 한도 '+(lim*100)+'%를 <b>넘어요</b>')+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>새 대출 월 상환액</td><td>'+BARO.won(mp)+'</td></tr><tr><td>새 대출 1년 상환액</td><td>'+BARO.won(ny)+'</td></tr><tr><td>기존 대출 1년 상환액</td><td>'+BARO.won(ex)+'</td></tr><tr><td>1년 총 원리금 ÷ 연 소득</td><td>'+BARO.won(ex+ny)+' ÷ '+BARO.won(inc)+'</td></tr><tr><td>한도 '+(lim*100)+'%에서 빌릴 수 있는 최대 금액</td><td>'+BARO.won(mx)+'</td></tr></table>'+
+'<p>매달 얼마씩 갚게 되는지는 <a href="/apps/loan/">대출 이자 계산기</a>, 미리 갚을 때 수수료는 <a href="/apps/prepay/">중도상환수수료 계산기</a>로 이어서 보세요.</p>';
+window._r='내 DSR '+(d*100).toFixed(1)+'% · 한도 '+(lim*100)+'%면 최대 '+BARO.won(mx)+' 대출 가능(단순 계산)';}
+['inc','ex','la','lr','ly','lim'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 단순 계산이며 대출 권유나 승인 결과가 아닙니다. 실제 DSR은 스트레스 금리, 대출 종류별 만기 가정, 소득 인정 방식 등이 반영되어 달라집니다. DSR 규제 한도와 세부 기준은 금융위원회와 거래 은행에서 확인하세요.")
+
+APPS["worktime"] = dict(title="근무시간 계산기", desc="요일별 출근·퇴근 시각과 쉬는 시간을 넣으면 하루·한 주 실제 근무시간 합계, 주 40시간을 넘은 연장 시간, 주 52시간 초과 여부를 바로 계산합니다. 밤샘 근무도 계산됩니다.", body=r"""
+<style>#tbl input[type=time]{padding:8px 4px;font-size:14px}#tbl th,#tbl td{padding-left:3px;padding-right:3px}@media(max-width:480px){#tbl input::-webkit-calendar-picker-indicator{display:none}}</style>
+<table id="tbl"><thead><tr><th style="width:10%">요일</th><th>출근</th><th>퇴근</th><th style="width:17%">휴게(분)</th></tr></thead><tbody></tbody></table>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var D=['월','화','수','목','금','토','일'],tb=$('tbl').tBodies[0];
+tb.innerHTML=D.map(function(d,k){var on=k<5;return '<tr><td>'+d+'</td><td><input type="time" id="s'+k+'" value="'+(on?'09:00':'')+'" aria-label="'+d+'요일 출근"></td><td><input type="time" id="e'+k+'" value="'+(on?'18:00':'')+'" aria-label="'+d+'요일 퇴근"></td><td><input id="b'+k+'" inputmode="numeric" value="'+(on?'60':'0')+'" aria-label="'+d+'요일 휴게 분"></td></tr>'}).join('');
+function mins(t){if(!t)return null;var p=t.split(':');return (+p[0])*60+(+p[1])}
+function hm(m){m=Math.round(m);return Math.floor(m/60)+'시간'+(m%60?' '+(m%60)+'분':'')}
+function calc(){var tot=0,rows='',days=0,warn='';
+for(var k=0;k<7;k++){var s=mins($('s'+k).value),e=mins($('e'+k).value),b=Math.max(0,BARO.num($('b'+k).value));if(s===null||e===null)continue;var w=e-s;if(w<=0)w+=1440;w=Math.max(0,w-b);tot+=w;days++;
+var need=w>=480?60:(w>=240?30:0);if(b<need)warn+=D[k]+'요일 ';rows+='<tr><td>'+D[k]+'</td><td>'+hm(w)+'</td></tr>';}
+var ot=Math.max(0,tot-2400),o=$('out');
+o.innerHTML='<div>이번 주 실제 근무시간 ('+days+'일)</div><div class="big">'+hm(tot)+'</div><div>주 40시간 넘은 연장 시간 <b>'+hm(ot)+'</b> · '+(tot>3120?'<b>주 52시간을 넘었어요</b>':'주 52시간 이내')+'</div>'+
+'<table><tr><th>요일</th><th>근무시간(휴게 제외)</th></tr>'+rows+'</table>'+(warn?'<p>⚠️ '+warn+'은 일한 시간에 비해 휴게시간이 짧을 수 있어요. 휴게시간 기준은 고용노동부에서 확인하세요.</p>':'')+
+'<p>연장·야간 근무 수당은 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>, 주휴수당은 <a href="/apps/weeklypay/">주휴수당 계산기</a>로 이어서 계산해 보세요.</p>';
+window._r='이번 주 근무 '+hm(tot)+(ot>0?' (연장 '+hm(ot)+')':'');}
+tb.addEventListener('input',calc);calc();""", note="입력한 시각으로 근무시간을 더한 참고용 계산입니다. 연장근로·휴게시간·근로시간 한도 등 법적 판단은 근로계약과 고용노동부 안내를 확인하세요.")
+
+APPS["excelfx"] = dict(title="엑셀 함수 만들기", desc="하고 싶은 일을 고르고 범위와 조건만 넣으면 SUMIFS·XLOOKUP·COUNTIFS·IFERROR 같은 엑셀·구글 시트 수식을 바로 만들어 주고 각 칸이 무슨 뜻인지 풀어 줍니다.", body=r"""
+<div class="field"><label>무엇을 하고 싶나요?</label><div class="chips" id="goals"></div></div>
+<div class="row2"><div class="field"><label for="ra">조건·찾을 범위</label><input id="ra" value="A2:A100"><small>예: 지역 이름이 있는 열</small></div>
+<div class="field"><label for="rb">값(가져올·더할) 범위</label><input id="rb" value="C2:C100"><small>예: 매출 금액이 있는 열</small></div></div>
+<div class="row2"><div class="field"><label for="cv">조건 값 또는 셀</label><input id="cv" value="서울"><small>글자는 그대로, 셀은 E2처럼</small></div>
+<div class="field"><label for="c2">두 번째 칸(셀·자릿수 등)</label><input id="c2" value="B2"><small>날짜 끝·자릿수·합칠 범위 등에 사용</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var G=[['sum','조건 맞는 것 더하기'],['look','값 찾아오기'],['cnt','조건 맞는 개수'],['avg','조건 맞는 평균'],['dup','중복 찾기'],['days','두 날짜 사이 일수'],['join','여러 칸 글자 합치기'],['err','오류(#N/A) 숨기기'],['rank','순위 매기기'],['round','반올림']],cur='sum';
+$('goals').innerHTML=G.map(function(g){return '<button type="button" class="chip" data-g="'+g[0]+'" aria-pressed="'+(g[0]===cur)+'">'+g[1]+'</button>'}).join('');
+$('goals').onclick=function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.g;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function q(v){v=v.trim();return /^\$?[A-Za-z]{1,3}\$?\d+$/.test(v)||/^-?\d+(\.\d+)?$/.test(v)?v:'"'+v.replace(/"/g,'""')+'"'}
+function first(r){return r.split(':')[0].replace(/\$/g,'')}
+function abs(r){return r.replace(/([A-Za-z]+)(\d+)/g,'$$$1$$$2')}
+function calc(){var a=$('ra').value.trim()||'A2:A100',b=$('rb').value.trim()||'C2:C100',c=q($('cv').value||'서울'),c2=$('c2').value.trim()||'B2',f,ex,alt='';
+if(cur==='sum'){f='=SUMIFS('+b+', '+a+', '+c+')';ex=a+' 중 '+c+'인 행만 골라 '+b+' 값을 더해요. 조건을 더 넣으려면 뒤에 ", 범위2, 조건2"를 이어 쓰세요.';}
+else if(cur==='look'){f='=XLOOKUP('+c+', '+a+', '+b+', "없음")';ex=a+'에서 '+c+'를 찾아 같은 행의 '+b+' 값을 가져와요. 못 찾으면 "없음"을 보여 줘요.';alt='=IFERROR(INDEX('+b+', MATCH('+c+', '+a+', 0)), "없음")';}
+else if(cur==='cnt'){f='=COUNTIFS('+a+', '+c+')';ex=a+' 중 '+c+'인 칸이 몇 개인지 세요.';}
+else if(cur==='avg'){f='=AVERAGEIFS('+b+', '+a+', '+c+')';ex=a+' 중 '+c+'인 행의 '+b+' 평균이에요.';}
+else if(cur==='dup'){f='=IF(COUNTIF('+abs(a)+', '+first(a)+')>1, "중복", "")';ex=first(a)+' 칸 옆에 넣고 아래로 끌어 채우면, '+a+' 안에 같은 값이 2번 이상 있을 때 "중복"이라고 표시해요.';}
+else if(cur==='days'){f='='+c2+'-'+(/^[A-Za-z]+\d+$/.test($('cv').value.trim())?$('cv').value.trim():'A2');ex='끝 날짜('+c2+')에서 시작 날짜를 빼면 일수가 나와요. 셀 서식을 "숫자"로 바꾸세요. 개월 수는 아래 수식을 쓰세요.';alt='=DATEDIF(A2, '+c2+', "M")';}
+else if(cur==='join'){f='=TEXTJOIN(", ", TRUE, '+a+')';ex=a+'의 글자를 쉼표로 이어 붙여요. 빈칸은 건너뛰어요.';alt='=A2&" "&B2';}
+else if(cur==='err'){f='=IFERROR(VLOOKUP('+c+', '+a.replace(/:([A-Za-z]+)/,':'+(b.match(/^[A-Za-z]+/)||['C'])[0])+', 2, FALSE), 0)';ex='찾는 값이 없어서 #N/A가 날 때 0으로 바꿔 보여 줘요. 2는 범위의 몇 번째 열을 가져올지예요.';}
+else if(cur==='rank'){f='=RANK.EQ('+first(b)+', '+abs(b)+', 0)';ex=first(b)+' 값이 '+b+' 안에서 몇 등인지 보여 줘요(0은 큰 값이 1등, 1은 작은 값이 1등).';alt='=RANK('+first(b)+', '+abs(b)+', 0)';}
+else {var d=Math.round(BARO.num(c2));f='=ROUND('+first(b)+', '+d+')';ex=first(b)+' 값을 소수 '+d+'자리로 반올림해요. -3을 넣으면 천 원 단위로 반올림해요. 올림은 ROUNDUP, 내림은 ROUNDDOWN.';}
+$('out').innerHTML='<div>완성된 수식</div><div class="big" style="font-size:20px;font-family:monospace;word-break:break-all">'+BARO.esc(f)+'</div><p>'+BARO.esc(ex)+'</p>'+(alt?'<p>다른 방법(옛 엑셀·호환용): <code style="word-break:break-all">'+BARO.esc(alt)+'</code></p>':'')+'<p>구글 시트에서도 같은 수식이 그대로 돼요(XLOOKUP·TEXTJOIN은 엑셀 2019/365 이상). 반복 업무 자체를 줄이려면 <a href="/apps/prompt/">업무 프롬프트 만들기</a>로 AI에게 맡겨 보세요.</p>';
+window._r='엑셀 수식: '+f;}
+['ra','rb','cv','c2'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="자주 쓰는 수식을 틀에 맞춰 만들어 주는 도구입니다. 범위와 조건이 실제 표와 맞는지, 결과를 몇 줄 직접 확인한 뒤 쓰세요.")
+
+APPS["picker"] = dict(title="제비뽑기·조 나누기", desc="이름을 줄마다 넣고 당첨자 뽑기, 조 나누기, 발표 순서 정하기 중 하나를 고르면 공정한 무작위로 바로 결과를 냅니다. 당번·발표 순서·회식 메뉴 결정에 씁니다.", body=r"""
+<div class="field"><label for="names">이름(한 줄에 한 명, 쉼표도 됨)</label><textarea id="names" rows="6">김민준
+이서연
+박지호
+최수아
+정도윤
+강하은
+윤시우
+한지민</textarea></div>
+<div class="field"><label>방식</label><div class="chips" id="mode"><button type="button" class="chip" data-m="pick" aria-pressed="true">당첨자 뽑기</button><button type="button" class="chip" data-m="team" aria-pressed="false">조 나누기</button><button type="button" class="chip" data-m="order" aria-pressed="false">순서 정하기</button></div></div>
+<div class="row2"><div class="field"><label for="k">뽑을 사람 수 / 조 개수</label><input id="k" inputmode="numeric" value="2"></div>
+<div class="field" style="display:flex;align-items:flex-end"><button type="button" class="btn navy" id="go" style="width:100%">🎲 다시 뽑기</button></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var mode='pick';
+$('mode').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function rnd(n){var a=new Uint32Array(1);(window.crypto||window.msCrypto).getRandomValues(a);return a[0]%n}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function calc(){var L=$('names').value.split(/[\n,]+/).map(function(s){return s.trim()}).filter(Boolean),k=Math.max(1,Math.round(BARO.num($('k').value))),o=$('out'),E=BARO.esc;
+if(L.length<2){o.innerHTML='이름을 2명 이상 넣어 주세요.';window._r='';return;}
+var s=shuffle(L),t=new Date(),stamp=t.getHours()+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2);
+if(mode==='pick'){k=Math.min(k,L.length);var w=s.slice(0,k);o.innerHTML='<div>'+L.length+'명 중 '+k+'명 당첨</div><div class="big">🎉 '+w.map(E).join(', ')+'</div>';window._r='제비뽑기 당첨: '+w.join(', ')+' ('+L.length+'명 중)';}
+else if(mode==='team'){k=Math.min(k,L.length);var T=[];for(var i=0;i<k;i++)T.push([]);s.forEach(function(x,i){T[i%k].push(x)});o.innerHTML='<div>'+L.length+'명을 '+k+'개 조로</div><div class="big">'+k+'개 조 완성</div><table><tr><th>조</th><th>구성원</th></tr>'+T.map(function(m,i){return '<tr><td>'+(i+1)+'조</td><td>'+m.map(E).join(', ')+'</td></tr>'}).join('')+'</table>';window._r='조 나누기 결과 — '+T.map(function(m,i){return (i+1)+'조: '+m.join(', ')}).join(' / ');}
+else {o.innerHTML='<div>'+L.length+'명 순서</div><div class="big">1번 '+E(s[0])+'</div><table><tr><th>순서</th><th>이름</th></tr>'+s.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+E(x)+'</td></tr>'}).join('')+'</table>';window._r='순서 정하기: '+s.map(function(x,i){return (i+1)+'.'+x}).join(' ');}
+o.innerHTML+='<p style="font-size:13px">뽑은 시각 '+stamp+' · 브라우저 보안 난수(crypto)로 섞었어요. 회의 시간은 <a href="/apps/pomodoro/">뽀모도로 타이머</a>로 관리해 보세요.</p>';}
+$('go').onclick=calc;$('k').addEventListener('change',calc);calc();""", note="결과는 버튼을 누를 때마다 새로 섞입니다. 상품·금전이 걸린 공식 추첨에는 참가자 모두가 보는 앞에서 진행하고 기록을 남기세요.")
+
+APPS["engage"] = dict(title="SNS 참여율 계산기", desc="인스타그램·유튜브·틱톡 게시물의 좋아요·댓글·저장·공유 수와 팔로워·도달 수를 넣으면 참여율(ER)을 계산하고 흔히 쓰는 기준으로 어느 수준인지 알려 줍니다. 협찬 단가 협상 자료로 씁니다.", body=r"""
+<div class="row2"><div class="field"><label for="fol">팔로워·구독자 수</label><input id="fol" inputmode="numeric" value="12,000"></div>
+<div class="field"><label for="rea">도달(조회) 수 <small>(모르면 0)</small></label><input id="rea" inputmode="numeric" value="5,000"></div></div>
+<div class="row2"><div class="field"><label for="lk">좋아요</label><input id="lk" inputmode="numeric" value="450"></div>
+<div class="field"><label for="cm">댓글</label><input id="cm" inputmode="numeric" value="35"></div></div>
+<div class="row2"><div class="field"><label for="sv">저장</label><input id="sv" inputmode="numeric" value="60"></div>
+<div class="field"><label for="sh">공유</label><input id="sh" inputmode="numeric" value="20"></div></div>
+<div class="field"><label for="np">평균을 낸 게시물 수 <small>(위 숫자가 여러 게시물 합계면)</small></label><input id="np" inputmode="numeric" value="1"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function lv(e){return e>=6?['🔥 매우 좋음','팬이 적극적으로 반응하는 계정이에요']:e>=3?['👍 좋음','평균보다 반응이 좋은 편이에요']:e>=1?['🙂 보통','제목·첫 장면·질문형 문구로 반응을 끌어올려 보세요']:['🧊 낮음','팔로워 수보다 반응이 적어요. 주제를 좁혀 보세요']}
+function calc(){var F=n('fol'),R=n('rea'),P=Math.max(1,Math.round(n('np'))),I=(n('lk')+n('cm')+n('sv')+n('sh'))/P,o=$('out');
+if(F<=0){o.innerHTML='팔로워 수를 넣어 주세요.';window._r='';return;}
+var ef=I/F*100,er=R>0?I/(R/P)*100:null,L=lv(ef),deep=(n('cm')+n('sv')+n('sh'))/P;
+o.innerHTML='<div>팔로워 기준 참여율</div><div class="big">'+ef.toFixed(2)+'% '+L[0]+'</div><div>'+L[1]+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>게시물당 반응 수</td><td>'+Math.round(I).toLocaleString('ko-KR')+'</td></tr>'+(er!==null?'<tr><td>도달 기준 참여율</td><td>'+er.toFixed(2)+'%</td></tr>':'')+'<tr><td>깊은 반응(댓글·저장·공유) 비중</td><td>'+(I?(deep/I*100).toFixed(1):0)+'%</td></tr></table>'+
+'<p>참고 기준(흔히 쓰는 어림값): 1% 미만 낮음 · 1~3% 보통 · 3~6% 좋음 · 6% 이상 매우 좋음. 플랫폼·팔로워 규모마다 평균이 달라요.</p><p>반응을 늘릴 문구는 <a href="/apps/hashtag/">해시태그 만들기</a>, <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>로 이어서 준비해 보세요.</p>';
+window._r='내 SNS 참여율 '+ef.toFixed(2)+'% — '+L[0];}
+['fol','rea','lk','cm','sv','sh','np'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="참여율 = (좋아요+댓글+저장+공유) ÷ 팔로워(또는 도달) × 100으로 계산한 참고 지표입니다. 등급 기준은 업계에서 흔히 쓰는 어림값이며 플랫폼 공식 기준이 아닙니다.")
+
+APPS["pressrelease"] = dict(title="보도자료 초안 만들기", desc="회사 이름, 발표할 내용, 핵심 숫자, 대표 한마디, 문의처만 채우면 기자가 읽는 순서(제목-부제-리드-본문-인용-회사 소개-문의)대로 보도자료 초안을 완성해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="co">회사·기관 이름</label><input id="co" value="바로푸드"></div>
+<div class="field"><label for="dt">배포 날짜</label><input id="dt" type="date"></div></div>
+<div class="field"><label for="what">무엇을 발표하나요? (한 문장)</label><input id="what" value="동네 반찬가게 전용 AI 주문 비서 '반찬콜' 출시"></div>
+<div class="row2"><div class="field"><label for="num">핵심 숫자</label><input id="num" value="시범 운영 3개월 동안 주문 처리 시간 60% 단축"></div>
+<div class="field"><label for="who">누구를 위해서</label><input id="who" value="직원 1~3명 반찬가게 사장님"></div></div>
+<div class="field"><label for="why">왜 중요한가요? (문제와 해결)</label><textarea id="why" rows="3">바쁜 저녁 시간마다 전화 주문을 놓치던 문제를, AI가 전화·문자 주문을 받아 정리해 주는 방식으로 해결했다.</textarea></div>
+<div class="row2"><div class="field"><label for="ceo">대표 이름·직함</label><input id="ceo" value="홍길동 대표"></div>
+<div class="field"><label for="qt">대표 한마디</label><input id="qt" value="사장님이 음식에만 집중할 수 있게 돕겠다"></div></div>
+<div class="row2"><div class="field"><label for="next">앞으로 계획·이용 방법</label><input id="next" value="내년 상반기 전국 500개 매장으로 확대할 계획이다"></div>
+<div class="field"><label for="ct">문의처</label><input id="ct" value="홍보팀 김홍보 010-0000-0000 press@example.com"></div></div>
+<div class="field"><label for="about">회사 소개(한두 문장)</label><input id="about" value="바로푸드는 2023년 설립된 소상공인 전용 주문 자동화 기업이다."></div>
+<div class="result" id="out" aria-live="polite" style="white-space:pre-wrap"></div>""", js=r"""
+var d=new Date();$('dt').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+var F=['co','dt','what','num','who','why','ceo','qt','next','ct','about'];function v(i){return $(i).value.trim()}
+function jo(w,a,b){var c=(w||'').trim().slice(-1).charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?a:b);return w+a+'('+b+')';}
+function calc(){var co=v('co')||'(회사명)',w=v('what')||'(발표 내용)',num=v('num'),dt=v('dt'),dd=dt?dt.split('-'):null,ds=dd?dd[0]+'년 '+(+dd[1])+'월 '+(+dd[2])+'일':'',ceo=v('ceo')||'대표',
+title=co+', '+w,sub=num?num:'',lead=co+'(대표 '+(ceo.replace(/\s*대표$/,'')||'○○○')+')'+jo(co,'이','가').slice(co.length)+' '+ds+' '+w+' 소식을 발표했다.'+(v('who')?' 이번 발표는 '+jo(v('who'),'을','를')+' 위한 것이다.':''),
+t='[보도자료] '+(ds?ds+' 배포 · 즉시 보도 가능':'')+'\n\n'+title+'\n'+(sub?'— '+sub+'\n':'')+'\n'+lead+'\n\n'+(v('why')?v('why')+'\n\n':'')+(num?jo(co,'은','는')+' '+num+'의 성과를 거뒀다.\n\n':'')+(v('qt')?jo(ceo,'은','는')+' "'+v('qt').replace(/[."]+$/,'')+'"라고 말했다.\n\n':'')+(v('next')?jo(co,'은','는')+' '+v('next')+'\n\n':'')+'■ 회사 소개\n'+(v('about')||co+' 소개 문장을 넣어 주세요.')+'\n\n■ 문의\n'+(v('ct')||'(담당자·연락처)')+'\n\n###',
+len=title.length;
+$('out').innerHTML='<b>제목 '+len+'자</b> '+(len>45?'— 40자 안팎으로 줄이면 포털 제목에서 잘리지 않아요.':'— 길이 적당해요.')+'\n\n'+BARO.esc(t)+'\n\n<span style="font-size:14px">제목은 <a href="/apps/headline/">보도자료 제목 점검기</a>로 점수를 받아 보세요.</span>';
+window._r=title;window._full=t;}
+F.forEach(function(x){$(x).addEventListener('input',calc)});calc();
+var cb=$('copyBtn');if(cb)cb.addEventListener('click',function(e){e.stopImmediatePropagation();BARO.copy(window._full)},true);""", note="입력한 내용으로 문장을 이어 붙인 초안입니다. 사실관계·숫자·인용문은 배포 전에 반드시 확인하고, 문장은 회사 상황에 맞게 다듬어 쓰세요.")
+
+APPS["bep"] = dict(title="손익분기점 계산기", desc="한 달 고정비, 상품 하나의 판매가와 변동비(재료비·수수료)를 넣으면 본전을 넘기기 위한 월 판매 수량·매출, 하루에 팔아야 할 개수, 목표 이익을 내기 위한 판매량을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="fx">한 달 고정비(원)</label><input id="fx" inputmode="numeric" value="8,000,000"><small>임대료·인건비·관리비·대출이자 등</small></div>
+<div class="field"><label for="pr">판매가(객단가, 원)</label><input id="pr" inputmode="numeric" value="15,000"></div></div>
+<div class="row2"><div class="field"><label for="vc">하나당 변동비(원)</label><input id="vc" inputmode="numeric" value="6,000"><small>재료비·포장비·카드·배달 수수료 등</small></div>
+<div class="field"><label for="dy">한 달 영업일(일)</label><input id="dy" inputmode="numeric" value="26"></div></div>
+<div class="row2"><div class="field"><label for="tp">목표 월 이익(원)</label><input id="tp" inputmode="numeric" value="3,000,000"></div>
+<div class="field"><label for="cur">지금 하루 판매량(개, 선택)</label><input id="cur" inputmode="numeric" value="30"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var fx=n('fx'),p=n('pr'),vc=n('vc'),dy=Math.max(1,Math.round(n('dy'))),tp=n('tp'),cur=n('cur'),cm=p-vc,o=$('out');
+if(cm<=0){o.innerHTML='판매가가 변동비보다 커야 남는 돈이 생겨요. 가격이나 원가를 다시 확인해 주세요.';window._r='';return;}
+var q=Math.ceil(fx/cm),qd=Math.ceil(q/dy),qt=Math.ceil((fx+tp)/cm),qtd=Math.ceil(qt/dy),cr=cm/p*100,prof=cur*dy*cm-fx;
+o.innerHTML='<div>한 달 손익분기 판매량</div><div class="big">'+q.toLocaleString('ko-KR')+'개 (하루 '+qd+'개)</div><div>손익분기 매출 '+BARO.won(fx/cr*100)+' · 하나 팔 때 남는 돈(공헌이익) '+BARO.won(cm)+' ('+cr.toFixed(1)+'%)</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>목표 이익 '+BARO.won(tp)+' 내려면</td><td>월 '+qt.toLocaleString('ko-KR')+'개 · 하루 '+qtd+'개</td></tr>'+(cur>0?'<tr><td>지금 하루 '+cur+'개 팔면 월 이익</td><td>'+(prof<0?'−'+BARO.won(-prof)+' (적자)':BARO.won(prof))+'</td></tr>':'')+'<tr><td>판매가 10% 올리면 하루</td><td>'+Math.ceil(fx/(p*1.1-vc)/dy)+'개</td></tr><tr><td>변동비 10% 줄이면 하루</td><td>'+Math.ceil(fx/(p-vc*0.9)/dy)+'개</td></tr></table>'+
+'<p>상품별 마진은 <a href="/apps/margin/">1인 사업 마진 계산기</a>, 가게 열 때 드는 돈은 <a href="/apps/startcost/">가게 창업 비용 계산기</a>로 이어서 보세요.</p>';
+window._r='손익분기점: 한 달 '+q.toLocaleString('ko-KR')+'개, 하루 '+qd+'개 팔아야 본전';}
+['fx','pr','vc','dy','tp','cur'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="한 가지 상품(또는 평균 객단가) 기준의 단순 계산이며 세금은 넣지 않았습니다. 사업 성공이나 수익을 보장하지 않으며, 실제 계획은 세무사·전문가와 함께 점검하세요.")
+
+APPS["rentyield"] = dict(title="임대 수익률 계산기", desc="상가·오피스텔·원룸의 매입가와 부대비용, 보증금·월세, 대출 금액과 금리, 1년 관리비·공실 비용을 넣으면 실제 내 돈 대비 연 수익률과 월 순수익, 대출 없이 샀을 때 수익률을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="pp">매입가(원)</label><input id="pp" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="ac">취득세·중개보수 등 부대비용(원)</label><input id="ac" inputmode="numeric" value="12,000,000"><small>세율은 위택스·세무서에서 확인</small></div></div>
+<div class="row2"><div class="field"><label for="dep">받는 보증금(원)</label><input id="dep" inputmode="numeric" value="20,000,000"></div>
+<div class="field"><label for="mr">받는 월세(원)</label><input id="mr" inputmode="numeric" value="1,200,000"></div></div>
+<div class="row2"><div class="field"><label for="loan">대출 금액(원)</label><input id="loan" inputmode="numeric" value="150,000,000"></div>
+<div class="field"><label for="lr">대출 연 금리(%)</label><input id="lr" inputmode="decimal" value="4.5"><small>이자만 계산</small></div></div>
+<div class="field"><label for="oc">1년 관리·수선·공실 비용(원)</label><input id="oc" inputmode="numeric" value="1,200,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var pp=n('pp'),ac=n('ac'),dep=n('dep'),mr=n('mr'),L=n('loan'),lr=n('lr')/100,oc=n('oc'),rent=mr*12,int=L*lr,net=rent-int-oc,eq=pp+ac-dep-L,base=pp+ac-dep,y0=base>0?(rent-oc)/base*100:0,o=$('out');
+if(eq<=0){o.innerHTML='보증금과 대출이 매입 비용보다 커서 내 돈이 0원 이하예요. 금액을 다시 확인해 주세요.';window._r='';return;}
+var y=net/eq*100,gross=pp>0?rent/pp*100:0;
+o.innerHTML='<div>실제 내 돈 대비 연 수익률</div><div class="big">'+y.toFixed(2)+'%</div><div>월 순수익 '+(net<0?'−'+BARO.won(-net/12):BARO.won(net/12))+' · 실제 투자한 내 돈 '+BARO.won(eq)+'</div>'+
+'<table><tr><th>항목</th><th>1년 금액</th></tr><tr><td>월세 수입</td><td>'+BARO.won(rent)+'</td></tr><tr><td>대출 이자</td><td>−'+BARO.won(int)+'</td></tr><tr><td>관리·수선·공실</td><td>−'+BARO.won(oc)+'</td></tr><tr><td>순수익(세전)</td><td>'+BARO.won(net)+'</td></tr><tr><td>표면 수익률(월세÷매입가)</td><td>'+gross.toFixed(2)+'%</td></tr><tr><td>대출 없이 샀을 때 수익률</td><td>'+y0.toFixed(2)+'%</td></tr></table>'+
+(y<y0?'<p>대출 금리가 임대 수익률보다 높아서 대출을 쓰면 오히려 수익률이 낮아져요.</p>':'<p>대출 금리가 임대 수익률보다 낮아서 대출을 쓰면 내 돈 대비 수익률이 올라가요(금리가 오르면 반대가 될 수 있어요).</p>')+
+'<p>매달 대출 상환액은 <a href="/apps/loan/">대출 이자 계산기</a>, 계약할 때 복비는 <a href="/apps/brokerfee/">부동산 중개수수료 계산기</a>로 확인해 보세요.</p>';
+window._r='임대 수익률 연 '+y.toFixed(2)+'% (월 순수익 '+BARO.won(net/12)+', 세전)';}
+['pp','ac','dep','mr','loan','lr','oc'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 단순 계산이며 투자 권유가 아닙니다. 임대소득세·재산세·종합부동산세, 원금 상환, 시세 변동은 넣지 않았습니다. 취득세 등 세율과 과세 기준은 위택스·국세청·세무 전문가에게 확인하세요.")
