@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환율·환전 수수료 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="달러·엔·유로 등 금액을 원화로, 원화를 외화로 바꾸고, 은행 환전 수수료(스프레드)와 환율 우대율을 넣으면 실제로 받는 금액과 아끼는 돈을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/fx/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="환율·환전 수수료 계산기 — 설치 없이 바로"><meta property="og:description" content="달러·엔·유로 등 금액을 원화로, 원화를 외화로 바꾸고, 은행 환전 수수료(스프레드)와 환율 우대율을 넣으면 실제로 받는 금액과 아끼는 돈을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/fx/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "환율·환전 수수료 계산기 — 바로앱", "url": "https://baroapp.kr/apps/fx/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="fx">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>환율·환전 수수료 계산기</h1><p>달러·엔·유로 등 금액을 원화로, 원화를 외화로 바꾸고, 은행 환전 수수료(스프레드)와 환율 우대율을 넣으면 실제로 받는 금액과 아끼는 돈을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="cur">통화</label><select id="cur"><option value="USD|1|달러">미국 달러(USD)</option><option value="JPY|100|엔">일본 엔(JPY, 100엔 기준)</option><option value="EUR|1|유로">유로(EUR)</option><option value="CNY|1|위안">중국 위안(CNY)</option><option value="GBP|1|파운드">영국 파운드(GBP)</option><option value="VND|100|동">베트남 동(VND, 100동 기준)</option><option value="THB|1|바트">태국 바트(THB)</option></select></div>
+<div class="field"><label for="R">매매기준율(원)</label><input id="R" inputmode="decimal" placeholder="예: 은행 고시 환율"><small>은행·포털에서 오늘 고시 환율을 확인해 넣으세요. 엔·동은 100단위 환율</small></div></div>
+<div class="row2"><div class="field"><label for="dir">무엇을 하나요</label><select id="dir"><option value="buy">원화로 외화 사기(여행 환전)</option><option value="sell">외화를 원화로 팔기</option></select></div>
+<div class="field"><label for="A">금액</label><input id="A" inputmode="decimal" value="1,000"><small id="AU">사려는 외화 금액</small></div></div>
+<div class="row2"><div class="field"><label for="SP">환전 수수료율(스프레드, %)</label><input id="SP" inputmode="decimal" value="1.75"><small>은행·통화·현찰/송금마다 다릅니다. 은행 고시표의 '현찰 살 때'와 기준율 차이로 확인</small></div>
+<div class="field"><label for="PR">환율 우대율(%)</label><input id="PR" inputmode="decimal" value="50"><small>앱 환전·주거래 우대 쿠폰 등</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">정보 제공용 계산기이며 환율 전망이나 투자 권유가 아닙니다. 환율은 실시간으로 바뀌므로 거래하는 은행·증권사의 고시 환율과 수수료율을 넣어 계산하세요. 현찰·송금·카드 결제는 적용 환율이 서로 다릅니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var c=$('cur').value.split('|'),code=c[0],unit=+c[1],nm=c[2],R=BARO.num($('R').value),buy=$('dir').value==='buy',A=BARO.num($('A').value),sp=BARO.num($('SP').value)/100,pr=Math.min(100,Math.max(0,BARO.num($('PR').value)))/100,o=$('out');
+$('AU').textContent=buy?'사려는 외화 금액('+code+')':'팔려는 외화 금액('+code+')';
+if(R<=0){o.innerHTML='<div>오늘의 매매기준율을 넣으면 바로 계산해요.</div>';window._r='';return;}
+var eff=sp*(1-pr),rate=buy?R*(1+eff):R*(1-eff),noP=buy?R*(1+sp):R*(1-sp),krw=A/unit*rate,krw0=A/unit*noP,base=A/unit*R,save=Math.abs(krw0-krw),fee=Math.abs(krw-base);
+o.innerHTML='<div>'+(buy?'필요한 원화':'받는 원화')+'</div><div class="big">'+BARO.won(krw)+'</div><div>'+A.toLocaleString('ko-KR')+' '+nm+' · 적용 환율 '+rate.toFixed(2)+'원'+(unit>1?' (100'+nm+')':'')+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>매매기준율로 계산</td><td>'+BARO.won(base)+'</td></tr><tr><td>실제 낸 환전 수수료</td><td>'+BARO.won(fee)+'</td></tr><tr><td>우대 없이 했다면</td><td>'+BARO.won(krw0)+'</td></tr><tr><td>우대로 아낀 돈</td><td>'+BARO.won(save)+'</td></tr></table>'+
+'<p>수수료율 '+(sp*100).toFixed(2)+'% 중 '+Math.round(pr*100)+'%를 우대받아 실제 수수료율은 '+(eff*100).toFixed(2)+'%예요.</p><p>해외주식 수익의 세금은 <a href="/apps/ustax/">해외주식 양도세 계산기</a>에서 볼 수 있어요.</p>';
+window._r=A.toLocaleString('ko-KR')+' '+nm+' 환전 '+BARO.won(krw)+' (우대로 '+BARO.won(save)+' 절약)';}
+['cur','R','dir','A','SP','PR'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 환율·환전 수수료 계산기 https://baroapp.kr/apps/fx/');};
+$('shareBtn').onclick=function(){BARO.share('환율·환전 수수료 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

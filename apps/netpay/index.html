@@ -19,7 +19,7 @@
 <div class="chips" id="pick"><button type="button" class="chip" data-v="30000000">3천만</button><button type="button" class="chip" data-v="40000000">4천만</button><button type="button" class="chip" data-v="50000000">5천만</button><button type="button" class="chip" data-v="70000000">7천만</button><button type="button" class="chip" data-v="100000000">1억</button></div>
 <div class="result" id="out" aria-live="polite"></div>
 <div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
-<p class="notice">교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 상한·하한은 매년 7월 바뀝니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+<p class="notice">교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 기준소득월액은 2026년 7월~2027년 6월 하한 41만 원·상한 659만 원을 적용했으며 매년 7월 바뀝니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
 </div>
 <div data-baro-ad></div>
 <section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
@@ -37,7 +37,7 @@ function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.
 function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
 function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
 function calc(){var Y=BARO.num($('ys').value),NT=BARO.num($('ntx').value),F=Math.max(1,Math.round(BARO.num($('fam').value))),M=Y/12,base=Math.max(0,M-NT);
-var np=f10(Math.min(Math.max(base,400000),6370000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
+var np=f10(Math.min(Math.max(base,410000),6590000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
 var G=base*12,tb=Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)),c=tax(tb),fin=Math.max(0,c-credit(c,G)),it=f10(fin/12),lc=f10(it*0.1),tot=np+hi+lt+ei+it+lc,net=M-tot;
 $('out').innerHTML='<div>한 달 실수령액(추정)</div><div class="big">'+BARO.won(net)+'</div><div>세전 월급 '+BARO.won(M)+' · 공제 합계 '+BARO.won(tot)+' · 연 실수령 약 '+BARO.won(net*12)+'</div><table><tr><th>공제 항목</th><th>월 금액</th></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 0.9%</td><td>'+BARO.won(ei)+'</td></tr><tr><td>소득세(추정)</td><td>'+BARO.won(it)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lc)+'</td></tr></table>';
 window._r='연봉 '+BARO.won(Y)+' → 월 실수령 약 '+BARO.won(net);}

@@ -995,6 +995,57 @@
    "path": "/apps/rentyield/",
    "added": "2026-12-09",
    "batch": 6
+  },
+  {
+   "id": "cgtax",
+   "name": "부동산 양도소득세 계산기",
+   "tagline": "집·땅 팔면 세금 얼마? 장기보유공제까지 한 번에",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "policyfund",
+    "qlens"
+   ],
+   "hook": "2026년 세율·단기 중과·장기보유특별공제를 한 표로, 15년까지 남은 공제율도 안내",
+   "proof": "'양도세 계산기'는 국세청 홈택스 모의계산과 부동산 앱마다 들어가는 상시 검색 상위 도구",
+   "path": "/apps/cgtax/",
+   "added": "2026-12-09",
+   "batch": 7
+  },
+  {
+   "id": "fx",
+   "name": "환율·환전 수수료 계산기",
+   "tagline": "환전 우대 받으면 실제로 얼마 아낄까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "stockradar"
+   ],
+   "hook": "매매기준율·스프레드·우대율로 실제 받는 금액과 아낀 돈을 계산 — 해외여행·해외주식 공통",
+   "proof": "환율 계산기·환전 앱은 해외 앱스토어 금융·여행 상위권 단골이고 국내 은행 앱마다 환전 우대 메뉴가 있음",
+   "path": "/apps/fx/",
+   "added": "2026-12-09",
+   "batch": 7
+  },
+  {
+   "id": "annuity",
+   "name": "연금 수령액 계산기",
+   "tagline": "모은 노후 자금, 매달 얼마씩 몇 년 받을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "fingame"
+   ],
+   "hook": "월 수령액과 버티는 기간을 함께 계산하고 나이별 연금소득세·1,500만 원 기준까지 반영",
+   "proof": "연금저축·IRP 가입자 증가로 '연금 수령액 계산' 검색이 꾸준하고 증권사 앱마다 연금 시뮬레이터를 둠",
+   "path": "/apps/annuity/",
+   "added": "2026-12-09",
+   "batch": 7
   }
  ]
 }

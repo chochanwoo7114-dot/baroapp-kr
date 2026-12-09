@@ -273,7 +273,7 @@ APPS["rentconv"] = dict(title="전월세 전환 계산기", desc="전세를 월�
 <div class="row2"><div class="field"><label for="J" id="lj">현재 전세 보증금(원)</label><input id="J" inputmode="numeric" value="300,000,000"></div>
 <div class="field"><label for="D" id="ld">바꾼 뒤 보증금(원)</label><input id="D" inputmode="numeric" value="100,000,000"></div></div>
 <div class="row2"><div class="field"><label for="RT">적용 전환율(%)</label><input id="RT" inputmode="decimal" value="5"></div>
-<div class="field"><label for="BR">한국은행 기준금리(%)</label><input id="BR" inputmode="decimal" value=""><small>직접 입력하면 법정 상한을 함께 계산해요</small></div></div>
+<div class="field"><label for="BR">한국은행 기준금리(%)</label><input id="BR" inputmode="decimal" value="3.25"><small>2026년 11월 26일 인상 후 3.25% — 계약 시점 금리로 바꿔 넣으세요</small></div></div>
 <div id="mw" class="field" hidden><label for="MW">현재 월세(원)</label><input id="MW" inputmode="numeric" value="1,000,000"></div>
 <div class="result" id="out" aria-live="polite"></div>""", js="""
 var mode='j2w';$('dir').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.v;[].forEach.call($('dir').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('mw').hidden=mode!=='w2j';$('lj').textContent=mode==='j2w'?'현재 전세 보증금(원)':'현재 월세 보증금(원)';$('ld').textContent=mode==='j2w'?'바꾼 뒤 보증금(원)':'(사용 안 함)';$('D').disabled=mode!=='j2w';calc();};
@@ -429,12 +429,12 @@ function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.
 function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
 function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
 function calc(){var Y=BARO.num($('ys').value),NT=BARO.num($('ntx').value),F=Math.max(1,Math.round(BARO.num($('fam').value))),M=Y/12,base=Math.max(0,M-NT);
-var np=f10(Math.min(Math.max(base,400000),6370000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
+var np=f10(Math.min(Math.max(base,410000),6590000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
 var G=base*12,tb=Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)),c=tax(tb),fin=Math.max(0,c-credit(c,G)),it=f10(fin/12),lc=f10(it*0.1),tot=np+hi+lt+ei+it+lc,net=M-tot;
 $('out').innerHTML='<div>한 달 실수령액(추정)</div><div class="big">'+BARO.won(net)+'</div><div>세전 월급 '+BARO.won(M)+' · 공제 합계 '+BARO.won(tot)+' · 연 실수령 약 '+BARO.won(net*12)+'</div><table><tr><th>공제 항목</th><th>월 금액</th></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 0.9%</td><td>'+BARO.won(ei)+'</td></tr><tr><td>소득세(추정)</td><td>'+BARO.won(it)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lc)+'</td></tr></table>';
 window._r='연봉 '+BARO.won(Y)+' → 월 실수령 약 '+BARO.won(net);}
 $('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('ys').value=Number(b.dataset.v).toLocaleString('ko-KR');calc();};
-['ys','ntx','fam'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 상한·하한은 매년 7월 바뀝니다.")
+['ys','ntx','fam'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 기준소득월액은 2026년 7월~2027년 6월 하한 41만 원·상한 659만 원을 적용했으며 매년 7월 바뀝니다.")
 
 APPS["splitbank"] = dict(title="월급 통장 쪼개기", desc="월 실수령액을 넣으면 고정비·생활비·저축투자·비상금 통장에 얼마씩 나눌지, 비상금은 몇 달 만에 채우는지 바로 보여 줍니다.", body=r"""
 <div class="row2"><div class="field"><label for="inc">월 실수령액(원)</label><input id="inc" inputmode="numeric" value="3,000,000"></div>
@@ -548,7 +548,7 @@ APPS["hirecost"] = dict(title="직원 1명 인건비 계산기", desc="직원 �
 <div class="result" id="out" aria-live="polite"></div>""", js=r"""
 function f10(x){return Math.floor(x/10)*10}
 function calc(){var S=BARO.num($('sal').value),N=BARO.num($('nt2').value),IA=BARO.num($('ia').value)/100,H=Math.max(1,Math.round(BARO.num($('hc').value))),Gm=S+N;
-var np=S>0?f10(Math.min(Math.max(S,400000),6370000)*0.0475):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
+var np=S>0?f10(Math.min(Math.max(S,410000),6590000)*0.0475):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
 $('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
 window._r='월급 '+BARO.won(Gm)+' 직원 1명, 사장님 실제 부담 월 '+BARO.won(tot);}
 ['sal','nt2','ia','hc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="2026년 사업주 부담 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요.")
@@ -977,3 +977,63 @@ o.innerHTML='<div>실제 내 돈 대비 연 수익률</div><div class="big">'+y.
 '<p>매달 대출 상환액은 <a href="/apps/loan/">대출 이자 계산기</a>, 계약할 때 복비는 <a href="/apps/brokerfee/">부동산 중개수수료 계산기</a>로 확인해 보세요.</p>';
 window._r='임대 수익률 연 '+y.toFixed(2)+'% (월 순수익 '+BARO.won(net/12)+', 세전)';}
 ['pp','ac','dep','mr','loan','lr','oc'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 단순 계산이며 투자 권유가 아닙니다. 임대소득세·재산세·종합부동산세, 원금 상환, 시세 변동은 넣지 않았습니다. 취득세 등 세율과 과세 기준은 위택스·국세청·세무 전문가에게 확인하세요.")
+
+APPS["cgtax"] = dict(title="부동산 양도소득세 계산기", desc="집·토지·상가를 판 금액과 산 금액, 필요경비, 보유 기간을 넣으면 장기보유특별공제와 기본공제 250만 원을 빼고 2026년 세율로 양도소득세와 지방소득세를 계산합니다.", body=r"""
+<div class="field"><label for="kind">판 자산</label><select id="kind"><option value="h">주택·조합원입주권·분양권</option><option value="o">토지·건물·상가 등</option></select><small>1세대 1주택 비과세(양도가액 12억 원 이하)에 해당하면 세금이 없거나 크게 줄어요. 이 계산기는 과세되는 경우를 계산합니다.</small></div>
+<div class="row2"><div class="field"><label for="S">판 금액(양도가액, 원)</label><input id="S" inputmode="numeric" value="700,000,000"></div>
+<div class="field"><label for="B">산 금액(취득가액, 원)</label><input id="B" inputmode="numeric" value="450,000,000"></div></div>
+<div class="row2"><div class="field"><label for="F">필요경비(원)</label><input id="F" inputmode="numeric" value="20,000,000"><small>취득세·중개수수료·확장 공사비 등 증빙 있는 비용</small></div>
+<div class="field"><label for="H">보유 기간(만 년)</label><input id="H" inputmode="decimal" value="8"><small>산 날(잔금일)부터 판 날까지</small></div></div>
+<div class="field"><label><input type="checkbox" id="U"> 올해 다른 자산을 팔아 기본공제 250만 원을 이미 썼어요</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var BR=[[14e6,0.06,0],[5e7,0.15,1260000],[88e6,0.24,5760000],[15e7,0.35,15440000],[3e8,0.38,19940000],[5e8,0.40,25940000],[1e9,0.42,35940000],[Infinity,0.45,65940000]];
+function prog(x){for(var k=0;k<BR.length;k++){if(x<=BR[k][0])return [x*BR[k][1]-BR[k][2],BR[k][1]];}}
+function calc(){var h=$('kind').value==='h',S=BARO.num($('S').value),B=BARO.num($('B').value),F=BARO.num($('F').value),H=BARO.num($('H').value),used=$('U').checked,o=$('out');
+var gain=S-B-F;if(gain<=0){o.innerHTML='<div>양도차익이 없어요(손실 '+BARO.won(-gain)+')</div><div class="big">낼 세금 0원</div>';window._r='부동산 양도세 0원 (양도차익 없음)';return;}
+var yrs=Math.floor(H),lr=yrs>=3?Math.min(yrs*0.02,0.30):0,ltd=Math.floor(gain*lr),inc=gain-ltd,bd=used?0:Math.min(2500000,inc),base=Math.max(0,inc-bd),rt,tax,lab;
+if(H<1){rt=h?0.7:0.5;tax=base*rt;lab='단기 보유 '+(rt*100)+'%';}else if(H<2){rt=h?0.6:0.4;tax=base*rt;lab='단기 보유 '+(rt*100)+'%';}else{var p=prog(base);tax=p[0];rt=p[1];lab='기본세율(최고 구간 '+Math.round(rt*100)+'%)';}
+tax=Math.floor(Math.max(0,tax)/10)*10;var lt=Math.floor(tax*0.1/10)*10,tot=tax+lt;
+o.innerHTML='<div>내야 할 양도소득세(지방소득세 포함)</div><div class="big">'+BARO.won(tot)+'</div><div>양도차익 '+BARO.won(gain)+'의 약 '+(gain?(tot/gain*100).toFixed(1):0)+'% · 남는 돈 '+BARO.won(gain-tot)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>양도가액</td><td>'+BARO.won(S)+'</td></tr><tr><td>취득가액</td><td>−'+BARO.won(B)+'</td></tr><tr><td>필요경비</td><td>−'+BARO.won(F)+'</td></tr><tr><td>양도차익</td><td>'+BARO.won(gain)+'</td></tr><tr><td>장기보유특별공제 '+Math.round(lr*100)+'%</td><td>−'+BARO.won(ltd)+'</td></tr><tr><td>기본공제</td><td>−'+BARO.won(bd)+'</td></tr><tr><td>과세표준</td><td>'+BARO.won(base)+'</td></tr><tr><td>양도소득세 ('+lab+')</td><td>'+BARO.won(tax)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lt)+'</td></tr></table>'+
+(yrs<3?'<p>3년 이상 보유하면 장기보유특별공제(1년에 2%, 최대 30%)를 받아요.</p>':yrs<15?'<p>'+(15-yrs)+'년 더 보유하면 공제율이 최대 30%까지 올라가요.</p>':'')+
+'<p>해외주식을 팔았다면 <a href="/apps/ustax/">해외주식 양도세 계산기</a>, 중개보수는 <a href="/apps/brokerfee/">중개수수료 계산기</a>로 이어서 계산하세요.</p>';
+window._r='부동산 양도세 예상 '+BARO.won(tot)+' (양도차익 '+BARO.won(gain)+', 보유 '+H+'년)';}
+['kind','S','B','F','H','U'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 현행 소득세법 기본세율(6~45%), 단기 보유 세율(주택 1년 미만 70%·2년 미만 60%, 그 밖의 부동산 50%·40%), 일반 장기보유특별공제(3년 이상 연 2%, 최대 30%), 기본공제 연 250만 원을 적용했습니다. 1세대 1주택 비과세·고가주택 특례(최대 80% 공제), 다주택·비사업용 토지 중과, 미등기 양도, 2026년 세제개편안(국회 통과·시행 전)은 반영하지 않았습니다. 신고 전에는 국세청 홈택스 모의계산이나 세무 전문가에게 확인하세요.")
+
+APPS["fx"] = dict(title="환율·환전 수수료 계산기", desc="달러·엔·유로 등 금액을 원화로, 원화를 외화로 바꾸고, 은행 환전 수수료(스프레드)와 환율 우대율을 넣으면 실제로 받는 금액과 아끼는 돈을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="cur">통화</label><select id="cur"><option value="USD|1|달러">미국 달러(USD)</option><option value="JPY|100|엔">일본 엔(JPY, 100엔 기준)</option><option value="EUR|1|유로">유로(EUR)</option><option value="CNY|1|위안">중국 위안(CNY)</option><option value="GBP|1|파운드">영국 파운드(GBP)</option><option value="VND|100|동">베트남 동(VND, 100동 기준)</option><option value="THB|1|바트">태국 바트(THB)</option></select></div>
+<div class="field"><label for="R">매매기준율(원)</label><input id="R" inputmode="decimal" placeholder="예: 은행 고시 환율"><small>은행·포털에서 오늘 고시 환율을 확인해 넣으세요. 엔·동은 100단위 환율</small></div></div>
+<div class="row2"><div class="field"><label for="dir">무엇을 하나요</label><select id="dir"><option value="buy">원화로 외화 사기(여행 환전)</option><option value="sell">외화를 원화로 팔기</option></select></div>
+<div class="field"><label for="A">금액</label><input id="A" inputmode="decimal" value="1,000"><small id="AU">사려는 외화 금액</small></div></div>
+<div class="row2"><div class="field"><label for="SP">환전 수수료율(스프레드, %)</label><input id="SP" inputmode="decimal" value="1.75"><small>은행·통화·현찰/송금마다 다릅니다. 은행 고시표의 '현찰 살 때'와 기준율 차이로 확인</small></div>
+<div class="field"><label for="PR">환율 우대율(%)</label><input id="PR" inputmode="decimal" value="50"><small>앱 환전·주거래 우대 쿠폰 등</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var c=$('cur').value.split('|'),code=c[0],unit=+c[1],nm=c[2],R=BARO.num($('R').value),buy=$('dir').value==='buy',A=BARO.num($('A').value),sp=BARO.num($('SP').value)/100,pr=Math.min(100,Math.max(0,BARO.num($('PR').value)))/100,o=$('out');
+$('AU').textContent=buy?'사려는 외화 금액('+code+')':'팔려는 외화 금액('+code+')';
+if(R<=0){o.innerHTML='<div>오늘의 매매기준율을 넣으면 바로 계산해요.</div>';window._r='';return;}
+var eff=sp*(1-pr),rate=buy?R*(1+eff):R*(1-eff),noP=buy?R*(1+sp):R*(1-sp),krw=A/unit*rate,krw0=A/unit*noP,base=A/unit*R,save=Math.abs(krw0-krw),fee=Math.abs(krw-base);
+o.innerHTML='<div>'+(buy?'필요한 원화':'받는 원화')+'</div><div class="big">'+BARO.won(krw)+'</div><div>'+A.toLocaleString('ko-KR')+' '+nm+' · 적용 환율 '+rate.toFixed(2)+'원'+(unit>1?' (100'+nm+')':'')+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>매매기준율로 계산</td><td>'+BARO.won(base)+'</td></tr><tr><td>실제 낸 환전 수수료</td><td>'+BARO.won(fee)+'</td></tr><tr><td>우대 없이 했다면</td><td>'+BARO.won(krw0)+'</td></tr><tr><td>우대로 아낀 돈</td><td>'+BARO.won(save)+'</td></tr></table>'+
+'<p>수수료율 '+(sp*100).toFixed(2)+'% 중 '+Math.round(pr*100)+'%를 우대받아 실제 수수료율은 '+(eff*100).toFixed(2)+'%예요.</p><p>해외주식 수익의 세금은 <a href="/apps/ustax/">해외주식 양도세 계산기</a>에서 볼 수 있어요.</p>';
+window._r=A.toLocaleString('ko-KR')+' '+nm+' 환전 '+BARO.won(krw)+' (우대로 '+BARO.won(save)+' 절약)';}
+['cur','R','dir','A','SP','PR'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="정보 제공용 계산기이며 환율 전망이나 투자 권유가 아닙니다. 환율은 실시간으로 바뀌므로 거래하는 은행·증권사의 고시 환율과 수수료율을 넣어 계산하세요. 현찰·송금·카드 결제는 적용 환율이 서로 다릅니다.")
+
+APPS["annuity"] = dict(title="연금 수령액 계산기", desc="모은 노후 자금(연금저축·IRP·퇴직금 등)과 운용 수익률, 받을 기간을 넣으면 매달 받을 수 있는 금액을, 원하는 월 수령액을 넣으면 그 돈이 몇 년 버티는지 계산하고 나이별 연금소득세도 반영합니다.", body=r"""
+<div class="row2"><div class="field"><label for="P">연금 받기 시작할 때 모인 돈(원)</label><input id="P" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="r">받는 동안 연 수익률(%)</label><input id="r" inputmode="decimal" value="3"><small>예금 위주면 낮게, 투자형이면 조금 높게</small></div></div>
+<div class="row2"><div class="field"><label for="N">몇 년 동안 나눠 받을까요(년)</label><input id="N" inputmode="numeric" value="20"></div>
+<div class="field"><label for="W">또는 매달 받고 싶은 돈(세전, 원)</label><input id="W" inputmode="numeric" value="2,000,000"></div></div>
+<div class="field"><label for="age">연금 받기 시작하는 나이</label><select id="age"><option value="0.055">55~69세 (연금소득세 5.5%)</option><option value="0.044">70~79세 (4.4%)</option><option value="0.033">80세 이상 (3.3%)</option><option value="0">세금 없음(일반 예금 등)</option></select><small>연금저축·IRP를 연금으로 받을 때의 세율</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var P=BARO.num($('P').value),i=BARO.num($('r').value)/100/12,N=Math.round(BARO.num($('N').value)),n=N*12,W=BARO.num($('W').value),t=+$('age').value,o=$('out');
+if(P<=0||N<=0){o.innerHTML='모인 돈과 받을 기간을 넣어 주세요.';window._r='';return;}
+var m=i?P*i/(1-Math.pow(1+i,-n)):P/n,net=m*(1-t),yrsTxt,yrs=null;
+if(W>0){if(i&&P*i>=W){yrsTxt='원금이 줄지 않아 <b>평생</b> 받을 수 있어요(이자만으로 충당)';}else{var k=i?-Math.log(1-P*i/W)/Math.log(1+i):P/W;yrs=k/12;yrsTxt='약 <b>'+Math.floor(yrs)+'년 '+Math.round((yrs-Math.floor(yrs))*12)+'개월</b> 동안 받을 수 있어요';}}
+var tot=m*n,yr=m*12;
+o.innerHTML='<div>'+N+'년 동안 매달 받는 돈(세후)</div><div class="big">'+BARO.won(net)+'</div><div>세전 '+BARO.won(m)+' · '+N+'년 합계 '+BARO.won(tot)+' (불어난 이자 '+BARO.won(tot-P)+')</div>'+
+(W>0?'<div style="margin-top:8px">매달 '+BARO.won(W)+'씩 받으면 '+yrsTxt+'.</div>':'')+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>연간 수령액(세전)</td><td>'+BARO.won(yr)+'</td></tr><tr><td>연금소득세율</td><td>'+(t*100).toFixed(1)+'%</td></tr><tr><td>매달 세금</td><td>'+BARO.won(m*t)+'</td></tr></table>'+
+(t>0&&yr>15000000?'<p>사적연금(연금저축·IRP) 수령액이 1년에 1,500만 원을 넘으면 종합과세나 16.5% 분리과세를 골라야 해요. 나눠 받는 기간을 늘리면 1,500만 원 아래로 맞출 수 있어요.</p>':'')+
+'<p>은퇴까지 얼마를 모아야 하는지는 <a href="/apps/fire/">은퇴 자금 계산기</a>, 물가 영향은 <a href="/apps/inflation/">돈의 가치 계산기</a>로 이어서 보세요.</p>';
+window._r='노후 자금 '+BARO.won(P)+' → '+N+'년간 매달 '+BARO.won(net)+'(세후)'+(yrs?' / 월 '+BARO.won(W)+'이면 '+Math.floor(yrs)+'년':'');}
+['P','r','N','W','age'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="교육용 계산 예시이며 투자 권유가 아닙니다. 매달 말 같은 금액을 받고 수익률이 일정하다고 가정했고, 물가상승과 수수료는 넣지 않았습니다. 연금소득세율(55~69세 5.5%, 70~79세 4.4%, 80세 이상 3.3%, 지방세 포함)은 연금저축·IRP를 연금으로 받는 경우이며, 회사 퇴직금 재원 부분은 퇴직소득세 기준으로 따로 과세됩니다. 국민연금 예상액은 국민연금공단 '내 연금 알아보기'에서 확인하세요.")
