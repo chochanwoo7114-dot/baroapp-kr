@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "apps": [
   {
    "id": "compound",
@@ -1046,6 +1046,176 @@
    "path": "/apps/annuity/",
    "added": "2026-12-09",
    "batch": 7
+  },
+  {
+   "id": "stockpl",
+   "name": "주식 매매 손익 계산기",
+   "tagline": "수수료·세금 다 빼면 진짜 얼마 남았을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "stockradar"
+   ],
+   "hook": "수수료·증권거래세를 뺀 실제 손익 + 본전 매도가·목표 수익률 매도가를 한 화면에 — 한국 증권사 수수료 구조 기준",
+   "proof": "주식 수익률·손익 계산기는 국내외 앱스토어 금융 카테고리와 증권사 앱 부가 기능으로 꾸준히 상위에 있음",
+   "path": "/apps/stockpl/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "cardded",
+   "name": "신용카드 소득공제 계산기",
+   "tagline": "연말정산, 카드 더 쓰면 세금이 줄어들까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "bojo24",
+    "fingame"
+   ],
+   "hook": "총급여 25% 최소 사용액부터 신용 15%·체크 30%·전통시장·대중교통 40%와 기본·추가 한도까지 한국 연말정산 규칙으로 계산",
+   "proof": "매년 12~1월 '연말정산 카드 공제' 검색이 폭증하고 은행·카드사 앱마다 연말정산 계산 메뉴를 둠",
+   "path": "/apps/cardded/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "carloan",
+   "name": "자동차 할부 계산기",
+   "tagline": "차 할부, 매달 얼마고 이자는 총 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "fingame"
+   ],
+   "hook": "할부 이자에 취득세(부가세 뺀 공급가액 기준)까지 더한 실제 총비용과 36·48·60개월 비교",
+   "proof": "자동차 할부·대출 계산기는 해외 앱스토어 금융 상위권 단골이고 국내 캐피탈·자동차 플랫폼 필수 기능",
+   "path": "/apps/carloan/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "password",
+   "name": "비밀번호 생성기",
+   "tagline": "추측 못 하는 비밀번호, 1초 만에",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "aitx",
+    "matgimai"
+   ],
+   "hook": "기호·헷갈리는 글자 빼기 옵션과 강도(비트) 표시, 공유 버튼은 비밀번호가 아닌 강도만 전송",
+   "proof": "비밀번호 생성기는 브라우저 확장·유틸리티 앱 상위권의 대표 무료 도구로 매일 쓰임",
+   "path": "/apps/password/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "priority",
+   "name": "할 일 우선순위 정리",
+   "tagline": "오늘 뭐부터 해야 할지 1분 만에",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "aitx",
+    "matgimai"
+   ],
+   "hook": "!·* 표시 두 개만으로 아이젠하워 4칸 정리와 오늘 처리 순서를 한국어로 바로",
+   "proof": "할 일·생산성 앱(아이젠하워 매트릭스류)은 앱스토어 생산성 상위 20위에 여럿 있음",
+   "path": "/apps/priority/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "srt",
+   "name": "자막 SRT 만들기",
+   "tagline": "대본만 넣으면 자막 파일 완성",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "newsengine"
+   ],
+   "hook": "한국어 말하기 속도(1분 300자) 기준으로 시간 자동 배분, 긴 줄 자동 나눔, 캡컷·프리미어·유튜브용 SRT 바로 내려받기",
+   "proof": "자막 생성·편집 앱은 사진·비디오 카테고리 상위권이며 유튜버·숏폼 제작자가 매일 씀",
+   "path": "/apps/srt/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "royalty",
+   "name": "책 인세 계산기",
+   "tagline": "책 1,000부 팔면 작가는 얼마 받을까?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "newsengine"
+   ],
+   "hook": "종이책·전자책 인세와 3.3%·8.8% 원천징수 뒤 실제 입금액, 목표 금액까지 필요한 부수",
+   "proof": "작가·출판 계산 도구 수요가 꾸준하고 국내 전자책·자가출판 플랫폼 확산으로 '인세 계산' 검색이 늘어남",
+   "path": "/apps/royalty/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "linebreak",
+   "name": "인스타 줄바꿈 정리기",
+   "tagline": "인스타 캡션 빈 줄이 자꾸 붙는다면",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "mediair"
+   ],
+   "hook": "빈 줄·줄 앞 띄어쓰기를 보이지 않는 문자로 살리고 2,200자·해시태그 30개 제한까지 한 번에 확인",
+   "proof": "인스타 줄바꿈·캡션 포맷 앱과 웹 도구는 해외 앱스토어 유틸리티 상위권, 국내도 '인스타 줄바꿈' 검색 상시",
+   "path": "/apps/linebreak/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "contract",
+   "name": "근로계약서 초안 만들기",
+   "tagline": "알바·직원 근로계약서, 빠진 항목 없이",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "policyfund"
+   ],
+   "hook": "근로기준법 필수 기재 항목 체크·휴게시간 점검·시급 환산까지 해 주는 한국 소상공인용 초안",
+   "proof": "근로계약서 양식은 소상공인·HR 앱(알바 관리·전자계약) 상위권의 핵심 기능이고 서면 교부가 법적 의무",
+   "path": "/apps/contract/",
+   "added": "2026-12-10",
+   "batch": 8
+  },
+  {
+   "id": "graceloan",
+   "name": "거치 후 분할상환 계산기",
+   "tagline": "거치 끝나면 매달 얼마씩 갚아야 할까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "solo",
+    "intelcore"
+   ],
+   "hook": "정책자금에 흔한 '거치 후 분할상환' 조건 전용 — 거치 중 이자, 상환 첫 달 부담, 연차별 상환표",
+   "proof": "대출 상환 계산기는 금융 앱 상위권 단골이며 거치 조건은 정책자금·사업자 대출에서 가장 많이 묻는 항목",
+   "path": "/apps/graceloan/",
+   "added": "2026-12-10",
+   "batch": 8
   }
  ]
 }

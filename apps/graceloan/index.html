@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>거치 후 분할상환 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="정책자금·사업자 대출처럼 &#x27;몇 년 거치 후 몇 년 분할상환&#x27; 조건을 넣으면 거치 기간 동안 매달 내는 이자, 상환이 시작된 뒤 매달 갚을 돈, 해마다 나가는 돈과 총이자를 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/graceloan/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="거치 후 분할상환 계산기 — 설치 없이 바로"><meta property="og:description" content="정책자금·사업자 대출처럼 &#x27;몇 년 거치 후 몇 년 분할상환&#x27; 조건을 넣으면 거치 기간 동안 매달 내는 이자, 상환이 시작된 뒤 매달 갚을 돈, 해마다 나가는 돈과 총이자를 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/graceloan/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "거치 후 분할상환 계산기 — 바로앱", "url": "https://baroapp.kr/apps/graceloan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="graceloan">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>거치 후 분할상환 계산기</h1><p>정책자금·사업자 대출처럼 &#x27;몇 년 거치 후 몇 년 분할상환&#x27; 조건을 넣으면 거치 기간 동안 매달 내는 이자, 상환이 시작된 뒤 매달 갚을 돈, 해마다 나가는 돈과 총이자를 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="L">대출금(원)</label><input id="L" inputmode="numeric" value="100,000,000"></div>
+<div class="field"><label for="r">연 금리(%)</label><input id="r" inputmode="decimal" value="3"></div></div>
+<div class="row2"><div class="field"><label for="g">거치 기간(년, 이자만 냄)</label><input id="g" inputmode="decimal" value="2"></div>
+<div class="field"><label for="n">분할상환 기간(년)</label><input id="n" inputmode="decimal" value="3"></div></div>
+<div class="field"><label for="ty">상환 방식</label><select id="ty"><option value="p">원금균등 (매달 같은 원금 + 이자)</option><option value="a">원리금균등 (매달 같은 금액)</option></select></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 계산 예시이며 대출이나 특정 상품을 권유하지 않습니다. 금리가 바뀌지 않고 매달 갚는다고 가정했습니다. 정책자금의 금리·거치·상환 기간과 신청 자격은 중소벤처기업진흥공단·소상공인시장진흥공단 등 공식 기관의 공고에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var L=BARO.num($('L').value),i=BARO.num($('r').value)/100/12,g=Math.round(BARO.num($('g').value)*12),n=Math.round(BARO.num($('n').value)*12),pp=$('ty').value==='p',o=$('out');
+if(L<=0||n<=0){o.innerHTML='대출금과 분할상환 기간을 넣어 주세요.';window._r='';return;}
+var gi=L*i,yr={},bal=L,ti=gi*g,first=0,last=0,A=i?L*i/(1-Math.pow(1+i,-n)):L/n;
+for(var k=1;k<=g;k++){var y=Math.ceil(k/12);yr[y]=(yr[y]||[0,0]);yr[y][1]+=gi;}
+for(var k=1;k<=n;k++){var it=bal*i,pr=pp?L/n:A-it;bal-=pr;ti+=it;var pay=pr+it;if(k===1)first=pay;last=pay;var y=Math.ceil((g+k)/12);yr[y]=(yr[y]||[0,0]);yr[y][0]+=pr;yr[y][1]+=it;}
+var rows='';Object.keys(yr).forEach(function(y){rows+='<tr><td>'+y+'년차</td><td>'+BARO.won(yr[y][0])+'</td><td>'+BARO.won(yr[y][1])+'</td><td>'+BARO.won(yr[y][0]+yr[y][1])+'</td></tr>'});
+o.innerHTML='<div>상환 시작 후 첫 달 갚을 돈</div><div class="big">'+BARO.won(first)+'</div><div>거치 '+g+'개월 동안 매달 이자 '+BARO.won(gi)+' · 총이자 '+BARO.won(ti)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>거치 기간 이자 합계</td><td>'+BARO.won(gi*g)+'</td></tr><tr><td>상환 기간 이자 합계</td><td>'+BARO.won(ti-gi*g)+'</td></tr><tr><td>상환 마지막 달</td><td>'+BARO.won(last)+'</td></tr><tr><td>갚을 돈 총합(원금+이자)</td><td>'+BARO.won(L+ti)+'</td></tr></table>'+
+'<table><tr><th>연차</th><th>원금</th><th>이자</th><th>합계</th></tr>'+rows+'</table>'+
+'<p>거치가 끝나는 달부터 부담이 '+(gi>0?Math.round(first/gi*10)/10+'배':'크게')+' 늘어나요. 그때 매출로 감당되는지 <a href="/apps/bep/">손익분기점 계산기</a>로 미리 확인해 보세요.</p>';
+window._r=BARO.won(L)+' 대출, '+(g/12)+'년 거치 '+(n/12)+'년 상환 → 거치 중 월 '+BARO.won(gi)+', 상환 첫 달 '+BARO.won(first);}
+['L','r','g','n','ty'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 거치 후 분할상환 계산기 https://baroapp.kr/apps/graceloan/');};
+$('shareBtn').onclick=function(){BARO.share('거치 후 분할상환 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

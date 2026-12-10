@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자막 SRT 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="대본을 한 줄씩 붙여 넣으면 읽는 속도에 맞춰 시작·끝 시간을 자동으로 계산해 유튜브·프리미어·캡컷에 바로 올리는 SRT 자막 파일을 만들어 줍니다. 긴 줄은 자동으로 나눕니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/srt/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="자막 SRT 만들기 — 설치 없이 바로"><meta property="og:description" content="대본을 한 줄씩 붙여 넣으면 읽는 속도에 맞춰 시작·끝 시간을 자동으로 계산해 유튜브·프리미어·캡컷에 바로 올리는 SRT 자막 파일을 만들어 줍니다. 긴 줄은 자동으로 나눕니다."><meta property="og:url" content="https://baroapp.kr/apps/srt/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자막 SRT 만들기 — 바로앱", "url": "https://baroapp.kr/apps/srt/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="srt">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>자막 SRT 만들기</h1><p>대본을 한 줄씩 붙여 넣으면 읽는 속도에 맞춰 시작·끝 시간을 자동으로 계산해 유튜브·프리미어·캡컷에 바로 올리는 SRT 자막 파일을 만들어 줍니다. 긴 줄은 자동으로 나눕니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">대본 (한 줄 = 자막 한 장면)</label><textarea id="tx" rows="6">안녕하세요, 바로앱입니다.
+오늘은 자막 파일 만드는 법을 알려 드릴게요.
+대본을 한 줄씩 붙여 넣기만 하면 됩니다.</textarea></div>
+<div class="row2"><div class="field"><label for="cps">1초에 읽는 글자 수(공백 제외)</label><input id="cps" inputmode="decimal" value="5"><small>보통 유튜브 말하기 약 5자(1분 300자)</small></div>
+<div class="field"><label for="mx">자막 한 장면 최대 글자 수</label><input id="mx" inputmode="numeric" value="30"></div></div>
+<div class="row2"><div class="field"><label for="st">첫 자막 시작(초)</label><input id="st" inputmode="decimal" value="0"></div>
+<div class="field"><label for="gp">장면 사이 쉬는 시간(초)</label><input id="gp" inputmode="decimal" value="0.2"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">읽는 속도 평균으로 시간을 나눈 초안입니다. 실제 영상의 말소리와 맞춰 편집 프로그램에서 미세 조정하세요. 한 장면은 최소 1.2초로 잡았습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var SRT='';
+function ts(s){var ms=Math.round(s*1000),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),se=Math.floor(ms%60000/1000),r=ms%1000;function p(n,k){n=String(n);while(n.length<k)n='0'+n;return n}return p(h,2)+':'+p(m,2)+':'+p(se,2)+','+p(r,3)}
+function split(line,mx){if(line.length<=mx)return [line];var w=line.split(' '),out=[],cur='';w.forEach(function(x){if(cur&&(cur+' '+x).length>mx){out.push(cur);cur=x}else cur=cur?cur+' '+x:x;while(cur.length>mx){out.push(cur.slice(0,mx));cur=cur.slice(mx)}});if(cur)out.push(cur);return out}
+function calc(){var cps=Math.max(1,BARO.num($('cps').value)),mx=Math.max(5,Math.round(BARO.num($('mx').value))),t=Math.max(0,BARO.num($('st').value)),gp=Math.max(0,BARO.num($('gp').value)),o=$('out'),cues=[];
+$('tx').value.split('\n').map(function(s){return s.trim()}).filter(Boolean).forEach(function(l){split(l,mx).forEach(function(x){cues.push(x)})});
+if(!cues.length){o.innerHTML='대본을 한 줄 이상 넣어 주세요.';SRT='';window._r='';return;}
+var rows='';SRT='';cues.forEach(function(c,i){var d=Math.max(1.2,c.replace(/\s/g,'').length/cps),a=t,b=t+d;SRT+=(i+1)+'\n'+ts(a)+' --> '+ts(b)+'\n'+c+'\n\n';rows+='<tr><td>'+(i+1)+'</td><td>'+ts(a).slice(3)+'~'+ts(b).slice(3)+'</td><td>'+BARO.esc(c)+'</td></tr>';t=b+gp;});
+var end=t-gp;
+o.innerHTML='<div>자막 '+cues.length+'장면 · 전체 길이</div><div class="big">'+Math.floor(end/60)+'분 '+(end%60).toFixed(1)+'초</div>'+
+'<div class="field" style="margin-top:10px"><button type="button" class="btn navy" id="dl" style="width:100%">⬇ SRT 파일 내려받기</button></div>'+
+'<table><tr><th>#</th><th>시간</th><th>자막</th></tr>'+rows+'</table>'+
+'<p>올린 뒤 영상에 맞춰 시간을 조금씩 끌어 맞추면 끝이에요. 대본 전체 길이부터 맞추려면 <a href="/apps/script/">대본 읽는 시간 계산기</a>를 먼저 써 보세요.</p>';
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+SRT],{type:'text/plain;charset=utf-8'}));a.download='subtitle.srt';document.body.appendChild(a);a.click();a.remove();BARO.toast('SRT 파일을 내려받았어요');};
+window._r='대본으로 자막 '+cues.length+'장면 SRT 완성 (길이 '+end.toFixed(1)+'초)';}
+['tx','cps','mx','st','gp'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자막 SRT 만들기 https://baroapp.kr/apps/srt/');};
+$('shareBtn').onclick=function(){BARO.share('자막 SRT 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

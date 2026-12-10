@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비밀번호 생성기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="길이와 대문자·소문자·숫자·기호 포함 여부를 고르면 추측하기 어려운 무작위 비밀번호를 여러 개 만들고, 헷갈리는 글자(0·O·1·l·I) 빼기와 강도(비트) 표시까지 해 줍니다. 만든 비밀번호는 서버로 보내지 않습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/password/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="비밀번호 생성기 — 설치 없이 바로"><meta property="og:description" content="길이와 대문자·소문자·숫자·기호 포함 여부를 고르면 추측하기 어려운 무작위 비밀번호를 여러 개 만들고, 헷갈리는 글자(0·O·1·l·I) 빼기와 강도(비트) 표시까지 해 줍니다. 만든 비밀번호는 서버로 보내지 않습니다."><meta property="og:url" content="https://baroapp.kr/apps/password/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "비밀번호 생성기 — 바로앱", "url": "https://baroapp.kr/apps/password/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="password">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>비밀번호 생성기</h1><p>길이와 대문자·소문자·숫자·기호 포함 여부를 고르면 추측하기 어려운 무작위 비밀번호를 여러 개 만들고, 헷갈리는 글자(0·O·1·l·I) 빼기와 강도(비트) 표시까지 해 줍니다. 만든 비밀번호는 서버로 보내지 않습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="L">길이(자)</label><input id="L" inputmode="numeric" value="16"></div>
+<div class="field"><label for="N">몇 개 만들까요</label><input id="N" inputmode="numeric" value="5"></div></div>
+<div class="field"><label><input type="checkbox" id="u" checked style="width:auto"> 대문자 A-Z</label> <label><input type="checkbox" id="l" checked style="width:auto"> 소문자 a-z</label> <label><input type="checkbox" id="d" checked style="width:auto"> 숫자 0-9</label> <label><input type="checkbox" id="s" checked style="width:auto"> 기호 !@#$%</label> <label><input type="checkbox" id="x" style="width:auto"> 헷갈리는 글자 빼기</label></div>
+<div class="field"><button type="button" class="btn navy" id="go" style="width:100%">🔑 새로 만들기</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">비밀번호는 브라우저의 암호학적 난수(crypto.getRandomValues)로 이 기기 안에서만 만들어지며 저장·전송되지 않습니다. &#x27;결과 복사&#x27;·&#x27;공유&#x27; 버튼은 비밀번호가 아니라 강도 설명만 보냅니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var SET={u:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',l:'abcdefghijklmnopqrstuvwxyz',d:'0123456789',s:'!@#$%^&*-_=+?.~'},PW=[];
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+function calc(){var L=Math.min(64,Math.max(4,Math.round(BARO.num($('L').value)))),N=Math.min(20,Math.max(1,Math.round(BARO.num($('N').value)))),x=$('x').checked,o=$('out'),groups=[];
+['u','l','d','s'].forEach(function(k){if($(k).checked){var g=SET[k];if(x)g=g.replace(/[0O1lI]/g,'');groups.push(g)}});
+if(!groups.length){o.innerHTML='글자 종류를 하나 이상 골라 주세요.';window._r='';return;}
+var pool=groups.join(''),bits=L*Math.log2(pool.length),lv=bits<50?['약함','#c0392b']:bits<70?['보통','#d68910']:bits<100?['강함','#1e8449']:['매우 강함','#145a32'];PW=[];
+for(var j=0;j<N;j++){var c=groups.map(function(g){return g[rnd(g.length)]});while(c.length<L)c.push(pool[rnd(pool.length)]);for(var i=c.length-1;i>0;i--){var k=rnd(i+1),t=c[i];c[i]=c[k];c[k]=t}PW.push(c.slice(0,L).join(''));}
+o.innerHTML='<div>'+L+'자 · 글자 '+pool.length+'종</div><div class="big" style="color:'+lv[1]+'">'+lv[0]+' (약 '+Math.round(bits)+'비트)</div>'+
+'<table><tr><th>비밀번호</th><th></th></tr>'+PW.map(function(p,i){return '<tr><td style="font-family:monospace;word-break:break-all">'+BARO.esc(p)+'</td><td><button type="button" class="btn ghost" data-i="'+i+'" style="padding:4px 10px">복사</button></td></tr>'}).join('')+'</table>'+
+'<p>사이트마다 다른 비밀번호를 쓰고, 비밀번호 관리자나 휴대폰 기본 암호 저장 기능에 보관하세요. 16자 이상에 4종을 섞으면 대부분의 서비스에 충분해요.</p><p>업무 계정 정리가 많다면 <a href="/apps/prompt/">업무 프롬프트 만들기</a>로 AI에게 보안 점검표를 부탁해 보세요.</p>';
+window._r='방금 '+L+'자 비밀번호를 만들었어요 — 강도 '+lv[0]+'(약 '+Math.round(bits)+'비트)';}
+$('out').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var p=PW[+b.dataset.i];if(navigator.clipboard)navigator.clipboard.writeText(p).then(function(){BARO.toast('비밀번호를 복사했어요')});else prompt('복사하세요',p);});
+$('go').onclick=calc;['L','N','u','l','d','s','x'].forEach(function(k){$(k).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 비밀번호 생성기 https://baroapp.kr/apps/password/');};
+$('shareBtn').onclick=function(){BARO.share('비밀번호 생성기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

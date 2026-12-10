@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>할 일 우선순위 정리 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="오늘 할 일을 줄마다 적고 급한 일에 !, 중요한 일에 * 만 붙이면 &#x27;바로 할 일·계획할 일·맡길 일·뺄 일&#x27; 네 칸(아이젠하워 매트릭스)으로 나누고 오늘 처리 순서를 정해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/priority/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="할 일 우선순위 정리 — 설치 없이 바로"><meta property="og:description" content="오늘 할 일을 줄마다 적고 급한 일에 !, 중요한 일에 * 만 붙이면 &#x27;바로 할 일·계획할 일·맡길 일·뺄 일&#x27; 네 칸(아이젠하워 매트릭스)으로 나누고 오늘 처리 순서를 정해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/priority/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "할 일 우선순위 정리 — 바로앱", "url": "https://baroapp.kr/apps/priority/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="priority">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>할 일 우선순위 정리</h1><p>오늘 할 일을 줄마다 적고 급한 일에 !, 중요한 일에 * 만 붙이면 &#x27;바로 할 일·계획할 일·맡길 일·뺄 일&#x27; 네 칸(아이젠하워 매트릭스)으로 나누고 오늘 처리 순서를 정해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">할 일 (한 줄에 하나 · 급하면 ! · 중요하면 *)</label><textarea id="tx" rows="8">거래처 견적서 회신 ! *
+분기 사업계획 초안 *
+팀원 1:1 면담 준비 *
+택배 반품 접수 !
+단톡방 공지 답장 !
+운동 30분 *
+쇼핑몰 장바구니 구경</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">급함·중요함 판단은 쓰는 사람이 정합니다. 매일 아침 5분 정리용 도구이며 목록은 이 기기 화면에만 있고 저장되지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var L=$('tx').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),Q={a:[],b:[],c:[],d:[]},E=BARO.esc,o=$('out');
+if(!L.length){o.innerHTML='할 일을 한 줄에 하나씩 적어 주세요.';window._r='';return;}
+L.forEach(function(s){var u=s.indexOf('!')>=0,im=s.indexOf('*')>=0,t=s.replace(/[!*！＊]/g,'').trim()||s;Q[u&&im?'a':im?'b':u?'c':'d'].push(t)});
+function box(k,ti,sub,bg){return '<div style="background:'+bg+';border-radius:12px;padding:12px;min-width:0"><b>'+ti+' ('+Q[k].length+')</b><div style="font-size:.85em;opacity:.8">'+sub+'</div><ol style="margin:6px 0 0;padding-left:18px">'+(Q[k].map(function(x){return '<li>'+E(x)+'</li>'}).join('')||'<li style="list-style:none;margin-left:-18px">없음</li>')+'</ol></div>'}
+var order=Q.a.concat(Q.b.slice(0,2),Q.c);
+o.innerHTML='<div>오늘 먼저 할 일</div><div class="big">'+(Q.a.length?E(Q.a[0]):Q.b.length?E(Q.b[0]):E(order[0]||L[0]))+'</div><div>전체 '+L.length+'개 중 바로 할 일 '+Q.a.length+'개</div>'+
+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">'+box('a','① 바로 하기','급하고 중요','#fdecea')+box('b','② 일정 잡기','중요, 덜 급함','#e8f4fd')+box('c','③ 맡기기·짧게','급하지만 덜 중요','#fff6e0')+box('d','④ 빼기','급하지도 중요하지도 않음','#f0f0f0')+'</div>'+
+'<p><b>추천 순서:</b> '+(order.length?order.map(function(x,i){return (i+1)+'. '+E(x)}).join(' → '):'중요한 일부터 하나 고르세요')+'</p>'+
+'<p>②는 달력에 시간을 먼저 잡아 두고, ③은 다른 사람에게 맡기거나 15분 안에 끝내세요. 집중이 필요하면 <a href="/apps/pomodoro/">뽀모도로 집중 타이머</a>를 켜 보세요.</p>';
+window._r='오늘 할 일 '+L.length+'개 정리 — 바로 할 일 '+Q.a.length+'개, 첫 번째는 "'+(Q.a[0]||Q.b[0]||L[0])+'"';}
+$('tx').addEventListener('input',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 할 일 우선순위 정리 https://baroapp.kr/apps/priority/');};
+$('shareBtn').onclick=function(){BARO.share('할 일 우선순위 정리 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

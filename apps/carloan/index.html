@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차 할부 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="차량 가격·선수금·할부 금리·기간을 넣으면 매달 내는 할부금과 총이자, 취득세까지 더한 실제 총비용을 계산하고 36·48·60개월을 한 번에 비교합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/carloan/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="자동차 할부 계산기 — 설치 없이 바로"><meta property="og:description" content="차량 가격·선수금·할부 금리·기간을 넣으면 매달 내는 할부금과 총이자, 취득세까지 더한 실제 총비용을 계산하고 36·48·60개월을 한 번에 비교합니다."><meta property="og:url" content="https://baroapp.kr/apps/carloan/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자동차 할부 계산기 — 바로앱", "url": "https://baroapp.kr/apps/carloan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="carloan">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>자동차 할부 계산기</h1><p>차량 가격·선수금·할부 금리·기간을 넣으면 매달 내는 할부금과 총이자, 취득세까지 더한 실제 총비용을 계산하고 36·48·60개월을 한 번에 비교합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="P">차량 가격(부가세 포함, 원)</label><input id="P" inputmode="numeric" value="35,000,000"></div>
+<div class="field"><label for="A">선수금(원)</label><input id="A" inputmode="numeric" value="5,000,000"></div></div>
+<div class="row2"><div class="field"><label for="r">할부 금리(연 %)</label><input id="r" inputmode="decimal" value="5.9"><small>캐피탈·카드사 견적서의 금리</small></div>
+<div class="field"><label for="n">할부 기간(개월)</label><input id="n" inputmode="numeric" value="48"></div></div>
+<div class="field"><label for="tx">취득세율(%)</label><input id="tx" inputmode="decimal" value="7"><small>비영업용 승용차는 보통 7%. 경차·친환경차 감면은 위택스에서 확인</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 계산 예시이며 특정 금융상품을 권유하지 않습니다. 매달 같은 금액을 갚는 원리금균등 방식이며, 공채 매입·탁송료·등록 대행비·보험료는 넣지 않았습니다. 실제 금리·취득세 감면은 할부사 견적서와 위택스(지방세)에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function pm(L,i,n){return i?L*i/(1-Math.pow(1+i,-n)):L/n}
+function calc(){var P=BARO.num($('P').value),A=BARO.num($('A').value),i=BARO.num($('r').value)/100/12,n=Math.round(BARO.num($('n').value)),t=BARO.num($('tx').value)/100,o=$('out'),L=P-A;
+if(P<=0||n<=0||L<0){o.innerHTML='차량 가격·선수금·기간을 확인해 주세요.';window._r='';return;}
+var m=pm(L,i,n),int=m*n-L,acq=Math.round(P/1.1*t),tot=P+acq+int,rows='';
+[36,48,60].forEach(function(k){var x=pm(L,i,k);rows+='<tr><td>'+k+'개월</td><td>'+BARO.won(x)+'</td><td>'+BARO.won(x*k-L)+'</td></tr>';});
+o.innerHTML='<div>매달 내는 할부금</div><div class="big">'+BARO.won(m)+'</div><div>할부 원금 '+BARO.won(L)+' · 총이자 '+BARO.won(int)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>차량 가격</td><td>'+BARO.won(P)+'</td></tr><tr><td>취득세(공급가액 '+BARO.won(P/1.1)+' × '+(t*100).toFixed(1)+'%)</td><td>'+BARO.won(acq)+'</td></tr><tr><td>할부 이자 합계</td><td>'+BARO.won(int)+'</td></tr><tr><td><b>실제 총비용</b></td><td><b>'+BARO.won(tot)+'</b></td></tr></table>'+
+'<table><tr><th>기간</th><th>월 할부금</th><th>총이자</th></tr>'+rows+'</table>'+
+'<p>기간을 늘리면 월 부담은 줄지만 이자는 늘어요. 대출 한도와 다른 빚을 함께 보려면 <a href="/apps/dsr/">DSR 계산기</a>를 써 보세요.</p>';
+window._r='차값 '+BARO.won(P)+' '+n+'개월 할부 → 월 '+BARO.won(m)+', 이자·취득세 포함 총 '+BARO.won(tot);}
+['P','A','r','n','tx'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자동차 할부 계산기 https://baroapp.kr/apps/carloan/');};
+$('shareBtn').onclick=function(){BARO.share('자동차 할부 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -25,7 +25,7 @@ def page(path, title, desc, h1, lead, body, app, app_name, crumb):
     url = f"{BASE}{path}"
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": h1, "acceptedAnswer": {"@type": "Answer", "text": lead}}]}
     return f"""<!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | 바로앱</title>
 <meta name="description" content="{html.escape(desc)}">

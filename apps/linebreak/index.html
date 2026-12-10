@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인스타 줄바꿈 정리기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="인스타그램 캡션에 빈 줄을 넣으면 붙어 버리는 문제를 보이지 않는 공백 문자로 해결해 줍니다. 글자 수(2,200자)·해시태그 수(30개) 제한도 함께 확인하고 바로 복사할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/linebreak/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="인스타 줄바꿈 정리기 — 설치 없이 바로"><meta property="og:description" content="인스타그램 캡션에 빈 줄을 넣으면 붙어 버리는 문제를 보이지 않는 공백 문자로 해결해 줍니다. 글자 수(2,200자)·해시태그 수(30개) 제한도 함께 확인하고 바로 복사할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/linebreak/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "인스타 줄바꿈 정리기 — 바로앱", "url": "https://baroapp.kr/apps/linebreak/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="linebreak">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>인스타 줄바꿈 정리기</h1><p>인스타그램 캡션에 빈 줄을 넣으면 붙어 버리는 문제를 보이지 않는 공백 문자로 해결해 줍니다. 글자 수(2,200자)·해시태그 수(30개) 제한도 함께 확인하고 바로 복사할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">캡션 붙여 넣기</label><textarea id="tx" rows="8">오늘 문을 연 바로상점 ☕
+
+첫 손님 열 분께는
+아메리카노 한 잔을 드려요.
+
+
+매주 화요일은 쉬어요!
+
+#바로상점 #동네카페 #오픈이벤트</textarea></div>
+<div class="row2"><div class="field"><label for="ch">빈 줄에 넣을 문자</label><select id="ch"><option value="braille">점자 공백 ⠀ (기본)</option><option value="hangul">한글 채움 문자 ㅤ</option></select></div>
+<div class="field"><label><input type="checkbox" id="lead" checked style="width:auto"> 줄 앞 띄어쓰기도 유지</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">빈 줄 자리에 눈에 보이지 않는 문자를 넣는 방식입니다. 앱 업데이트에 따라 표시가 달라질 수 있으니 게시 전 미리보기로 확인하세요. 글자 수·해시태그 제한은 인스타그램 도움말 기준이며 바뀔 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var OUT='';
+function calc(){var raw=$('tx').value.replace(/\r/g,''),ch=$('ch').selectedIndex?'\u3164':'\u2800',o=$('out');
+if(!raw.trim()){o.innerHTML='캡션을 붙여 넣어 주세요.';OUT='';window._r='';return;}
+var fixed=0,lines=raw.split('\n').map(function(l){var t=l.replace(/\s+$/,'');if(!t.trim()){fixed++;return ch}if($('lead').checked){var m=t.match(/^ +/);if(m)t=t.replace(/^ +/,new Array(m[0].length+1).join('\u2800'));}return t});
+while(lines.length&&lines[lines.length-1]===ch){lines.pop();fixed--}
+OUT=lines.join('\n');var n=Array.from(OUT).length,tags=(OUT.match(/#[^\s#]+/g)||[]).length,warn=[];
+if(n>2200)warn.push('글자 수가 2,200자를 넘어 잘려요('+(n-2200)+'자 초과).');if(tags>30)warn.push('해시태그가 30개를 넘으면 캡션이 올라가지 않을 수 있어요.');
+o.innerHTML='<div>빈 줄 '+fixed+'곳을 살렸어요</div><div class="big">'+n.toLocaleString('ko-KR')+' / 2,200자</div><div>해시태그 '+tags+' / 30개 · 첫 줄: '+BARO.esc(lines[0]||'')+'</div>'+
+'<div class="field" style="margin-top:10px"><textarea id="res" rows="8" readonly>'+BARO.esc(OUT)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 변환된 캡션 복사</button></div>'+
+(warn.length?'<p style="color:#c0392b">'+warn.join(' ')+'</p>':'<p>첫 줄이 피드 미리보기로 보이니 가장 궁금한 말을 첫 줄에 두세요.</p>')+
+'<p>해시태그를 새로 고르려면 <a href="/apps/hashtag/">해시태그 만들기</a>, 글자 수만 세려면 <a href="/apps/charcount/">글자 수 세기</a>를 써 보세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(OUT).then(function(){BARO.toast('캡션을 복사했어요. 인스타에 붙여 넣으세요')});else prompt('복사하세요',OUT);};
+window._r='인스타 캡션 빈 줄 '+fixed+'곳 살림 · '+n+'자 · 해시태그 '+tags+'개';}
+['tx','ch','lead'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 인스타 줄바꿈 정리기 https://baroapp.kr/apps/linebreak/');};
+$('shareBtn').onclick=function(){BARO.share('인스타 줄바꿈 정리기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -12,7 +12,7 @@ for a in data["apps"]:
         "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"GIP Global Invest Partner"}},ensure_ascii=False)
     t = html.escape(s["title"]); d = html.escape(s["desc"])
     page = f"""<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t} — 무료 웹앱 | 바로앱 BARO APP</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#0F2347">
