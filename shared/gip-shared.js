@@ -148,6 +148,7 @@
   function moreBanners() {
     var R = document.documentElement; if (R.getAttribute('data-gbw-spread')) return; R.setAttribute('data-gbw-spread', '1');
     if (!document.getElementById('gbw-css')) addCss('gbw-css-shared', GBW_CSS);
+    if (!document.getElementById('gip-gap-style')) addCss('gip-gap-style', '.gbw .mk{margin-bottom:40px!important}.gbw a{height:auto!important;min-height:280px!important;aspect-ratio:auto!important;overflow:visible!important}@media (max-width:540px){.gbw .mk{margin-bottom:38px!important}.gbw a{min-height:236px!important}}');
     addCss('gbw-nav-css', 'html body .gbw nav.gbw-nav{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;width:auto!important;max-width:none!important;position:static!important}html body .gbw nav.gbw-nav a{margin:0!important;font-size:inherit!important;color:#fff!important;text-decoration:none!important;border:0!important}html body .gbw nav.gbw-nav li{margin:0!important;padding:0!important}');
     addCss('gbw-spread-css', 'html body section.gbw-row.gbw-sp{margin:40px auto!important}html body section.gbw-row.gbw-sp .gbw-k small{margin-left:6px;opacity:.7}');
     // 기존에 따로 들어가 있던 배너 줄은 모두 걷어 내고 같은 모양으로 다시 배치
