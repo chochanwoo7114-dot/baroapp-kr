@@ -282,3 +282,17 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 80); }); else setTimeout(add, 80);
 })();
+
+/* 비즈오토 PDF→엑셀 정리기 안내 (2026-12-10, 해외 1인 창업 사례 검증 후 적용) */
+(function () {
+  var ON = { 'bizauto.co.kr': 1, 'baroapp.kr': 1, 'intelcore.kr/solo': 1, 'policyfund.co.kr': 1, 'matgimai.com': 1, 'bojo24.co.kr': 1 };
+  function k() { return location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, ''); }
+  function add() {
+    if (!ON[k()] || document.getElementById('gip-pdfx')) return;
+    var w = document.createElement('div'); w.id = 'gip-pdfx';
+    w.innerHTML = '<a href="https://bizauto.co.kr/pdf-excel.html" target="_blank" rel="noopener" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;max-width:1060px;margin:24px auto 0;box-sizing:border-box;padding:16px 20px;border-radius:16px;background:#f0fdf4;border:1px solid #86efac;color:#14532d;text-decoration:none;font-family:\'Noto Sans KR\',system-ui,sans-serif"><b style="font-size:18px">PDF → 엑셀 정리기 (무료)</b><span style="font-size:14px">통장 거래내역·견적서 PDF를 엑셀로. 파일은 서버에 올라가지 않습니다.</span><span style="margin-left:auto;background:#14532d;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px">바로 쓰기 →</span></a>';
+    var ref = document.getElementById('gip-next') || document.getElementById('gip-badge-appx') || document.querySelector('footer');
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(w, ref); else document.body.appendChild(w);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 120); }); else setTimeout(add, 120);
+})();
