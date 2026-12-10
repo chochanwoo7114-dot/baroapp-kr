@@ -1,4 +1,4 @@
-/* GIP 공통 레이어 — 24개 홈페이지가 모두 이 파일 하나를 읽습니다.
+/* GIP 공통 레이어 — 39개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
    v1 2026-12-08: 24개국 언어 선택(번역 연결) + 상단 패밀리 띠 24곳 동기화
    v1.1 2026-12-08: 우측 '긴급 보안 경보' 카드
@@ -8,14 +8,45 @@
 (function () {
   if (window.__gipShared) return; window.__gipShared = 'v1.1';
   var SITES = [
-    ['GIP 지주','https://globalinvestpartner.com/'],['INTELCORE','https://intelcore.kr/'],['Q-LENS','https://intelcore.kr/qlens'],
-    ['BIZAUTO','https://bizauto.co.kr/'],['POLICY FUND','https://policyfund.co.kr/'],['BOJO24','https://bojo24.co.kr/'],
-    ['KIDSMONEY','https://kidsmoneyai.com/'],['NEWS ENGINE','https://newsengineai.com/'],['SOLO AI','https://intelcore.kr/solo/'],
-    ['MATGIM AI','https://matgimai.com/'],['BARO APP','https://baroapp.kr/'],['FINGAME','https://www.fingame.kr/'],
-    ['GIP-AITX','https://www.gipax.kr/'],['AGENT BUILD','https://www.gipax.kr/agentbuild'],['AGENT OPS','https://www.gipax.kr/agentops'],
-    ['VIBE BUILD','https://www.gipax.kr/vibe'],['MICRO SAAS','https://www.gipax.kr/saas'],['D2C LAB','https://www.gipax.kr/d2c'],
-    ['MONTHLY CREW','https://www.gipax.kr/crew'],['LENS AI','https://www.gipax.kr/lens'],['CONTENT FACTORY','https://www.gipax.kr/content'],
-    ['CREATOR SCHOOL','https://www.gipax.kr/creator'],['NICHE LAB','https://www.gipax.kr/niche'],['GIP RESERVE','https://www.gipax.kr/reserve']
+    ["GIP 지주", "https://globalinvestpartner.com/"],
+    ["인텔코어", "https://intelcore.kr/"],
+    ["큐렌즈", "https://intelcore.kr/qlens"],
+    ["상한가 레이더", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=상한가 레이더"],
+    ["주식도장", "https://stockdojo.kr/"],
+    ["메가섹터", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=메가섹터"],
+    ["GIP 터미널", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=GIP TERMINAL"],
+    ["오분경제", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=오분경제"],
+    ["GIP 모닝", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=GIP MORNING"],
+    ["직설 PLUS", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=직설 PLUS"],
+    ["ALL-ACCESS", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS"],
+    ["CLUB 1997", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=CLUB 1997"],
+    ["뉴스엔진", "https://newsengineai.com/"],
+    ["미디어·IR", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=Media IR"],
+    ["GIP 프레스", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=GIP PRESS"],
+    ["GIP 북스", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=GIP BOOKS"],
+    ["마이이북스토어", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어"],
+    ["전자책 공장", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=전자책 공장"],
+    ["바로앱", "https://baroapp.kr/"],
+    ["핀게임", "https://www.fingame.kr/"],
+    ["키즈머니", "https://kidsmoneyai.com/"],
+    ["보조24", "https://bojo24.co.kr/"],
+    ["정책자금", "https://policyfund.co.kr/"],
+    ["나홀로사장", "https://intelcore.kr/solo/"],
+    ["비즈오토", "https://bizauto.co.kr/"],
+    ["GIP-AITX", "https://www.gipax.kr/"],
+    ["에이전트빌드", "https://www.gipax.kr/agentbuild"],
+    ["에이전트옵스", "https://www.gipax.kr/agentops"],
+    ["바이브빌드", "https://www.gipax.kr/vibe"],
+    ["마이크로사스", "https://www.gipax.kr/saas"],
+    ["브랜드랩", "https://www.gipax.kr/d2c"],
+    ["콘텐츠팩토리", "https://www.gipax.kr/content"],
+    ["먼슬리크루", "https://www.gipax.kr/crew"],
+    ["렌즈 AI", "https://www.gipax.kr/lens"],
+    ["크리에이터스쿨", "https://www.gipax.kr/creator"],
+    ["니치랩", "https://www.gipax.kr/niche"],
+    ["GIP PROVEN", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=GIP PROVEN"],
+    ["K-메디투어", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=K-메디투어"],
+    ["삶의 신호", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=삶의 신호"]
   ];
   window.GIP_SITES = SITES;
   // 24개국 → 번역 언어
@@ -76,12 +107,13 @@
   function syncStrip() {
     var nav = document.querySelector('nav.gip-family'); if (!nav) return;
     var o = origin(), here = ('https://' + o.host + o.path).replace(/\/$/, '').replace(/\.html$/, '');
-    var html = '<strong>GIP FAMILY 24</strong>';
+    var html = '<strong>GIP FAMILY 39</strong>';
     SITES.forEach(function (s) {
       var u = s[1].replace(/\/$/, ''), curr = (u === here || u === here.replace('://gipax.kr', '://www.gipax.kr'));
       html += '<a href="' + s[1] + '"' + (curr ? ' aria-current="page"' : '') + '>' + s[0] + '</a>';
     });
     nav.innerHTML = html;
+    if (!document.getElementById('gip-family39-css')) { var fs = document.createElement('style'); fs.id = 'gip-family39-css'; fs.textContent = 'html body nav.gip-family{display:flex!important;flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;height:auto!important;max-height:none!important;justify-content:center!important;align-items:center;gap:4px 6px!important;padding:6px 8px!important;scroll-snap-type:none!important}html body nav.gip-family>*{flex:0 0 auto}html body nav.gip-family a{min-height:26px!important;padding:0 6px!important}html body nav.gip-family strong{position:static!important;box-shadow:none!important;width:100%;justify-content:center}html body nav.gip-family::after{display:none!important}'; document.head.appendChild(fs); }
   }
 
   // 우측 긴급 보안 경보 카드 (닫으면 이 탭에서는 작은 버튼으로 접힘)
