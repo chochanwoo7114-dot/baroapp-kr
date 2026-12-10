@@ -28,7 +28,9 @@
     ["콘텐츠팩토리", "https://www.gipax.kr/content"],
     ["크리에이터스쿨", "https://www.gipax.kr/creator"],
     ["K-메디투어", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=K-메디투어"],
-    ["삶의 신호", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=삶의 신호"]
+    ["삶의 신호", "https://chochanwoo7114-dot.github.io/gip-reserve/?p=삶의 신호"],
+    ["뷰티수출관", "https://www.gipax.kr/kbeauty"],
+    ["다국어 영상", "https://www.gipax.kr/dub"]
   ];
   window.GIP_SITES = SITES;
   // 24개국 → 번역 언어
@@ -89,7 +91,7 @@
   function syncStrip() {
     var nav = document.querySelector('nav.gip-family'); if (!nav) return;
     var o = origin(), here = ('https://' + o.host + o.path).replace(/\/$/, '').replace(/\.html$/, '');
-    var html = '<strong>GIP FAMILY 21</strong>';
+    var html = '<strong>GIP FAMILY 23</strong>';
     SITES.forEach(function (s) {
       var u = s[1].replace(/\/$/, ''), curr = (u === here || u === here.replace('://gipax.kr', '://www.gipax.kr'));
       html += '<a href="' + s[1] + '"' + (curr ? ' aria-current="page"' : '') + '>' + s[0] + '</a>';
