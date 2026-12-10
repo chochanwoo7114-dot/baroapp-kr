@@ -249,3 +249,18 @@
   function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { alertCard(); } catch (e) {} try { moreBanners(); } catch (e) {} try { rightRail(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* GIP 패밀리 공통 부록: AI 배지 아카데미 링크 (2026-12-10) */
+(function () {
+  function add() {
+    if (document.getElementById('gip-badge-appx') || /\/academy\/ai-badges/.test(location.pathname)) return;
+    var st = document.createElement('style'); st.id = 'gip-badge-appx-css';
+    st.textContent = '#gip-badge-appx{max-width:1060px;margin:32px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-badge-appx a{display:flex;gap:16px;align-items:center;flex-wrap:wrap;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0f2a4a,#7c2d12);border-radius:18px;padding:20px 22px;box-sizing:border-box;max-width:100%}#gip-badge-appx b{font-size:20px;display:block}#gip-badge-appx small{opacity:.88;font-size:14px;display:block;word-break:keep-all}#gip-badge-appx .go{margin-left:auto;background:#fde68a;color:#111;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;white-space:nowrap}';
+    document.head.appendChild(st);
+    var d = document.createElement('div'); d.id = 'gip-badge-appx';
+    d.innerHTML = '<a href="https://globalinvestpartner.com/academy/ai-badges.html" target="_blank" rel="noopener"><span><small>GIP 패밀리 부록</small><b>AI 배지 아카데미 — 공식 배지 6곳, 5단계</b><small>Anthropic · Google · Microsoft · IBM · AWS · HubSpot 배지와 자격증 따는 법</small></span><span class="go">무료로 시작 →</span></a>';
+    var nav = document.querySelector('nav.gip-family') || document.getElementById('gip-top39') || document.querySelector('footer');
+    if (nav && nav.parentNode) nav.parentNode.insertBefore(d, nav); else document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 50); }); else setTimeout(add, 50);
+})();
