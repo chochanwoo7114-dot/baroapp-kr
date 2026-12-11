@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상가 임대료 인상 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="지금 상가 보증금·월세와 건물주가 요구한 금액을 넣으면 인상률이 몇 %인지, 상가건물 임대차보호법의 5% 상한 안에서 올릴 수 있는 최대 금액, 환산보증금이 얼마인지 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/shoprent/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="상가 임대료 인상 계산기 — 설치 없이 바로"><meta property="og:description" content="지금 상가 보증금·월세와 건물주가 요구한 금액을 넣으면 인상률이 몇 %인지, 상가건물 임대차보호법의 5% 상한 안에서 올릴 수 있는 최대 금액, 환산보증금이 얼마인지 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/shoprent/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "상가 임대료 인상 계산기 — 바로앱", "url": "https://baroapp.kr/apps/shoprent/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="shoprent">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>상가 임대료 인상 계산기</h1><p>지금 상가 보증금·월세와 건물주가 요구한 금액을 넣으면 인상률이 몇 %인지, 상가건물 임대차보호법의 5% 상한 안에서 올릴 수 있는 최대 금액, 환산보증금이 얼마인지 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="d0">지금 보증금(원)</label><input id="d0" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="m0">지금 월세(원)</label><input id="m0" inputmode="numeric" value="2,000,000"></div></div>
+<div class="row2"><div class="field"><label for="d1">요구받은 보증금(원)</label><input id="d1" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="m1">요구받은 월세(원)</label><input id="m1" inputmode="numeric" value="2,200,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">법률 자문이 아닌 정보 제공용 계산 예시입니다. 상가건물 임대차보호법은 차임·보증금 증액을 청구 당시 금액의 5% 이내로, 증액 후 1년 이내 재증액을 제한하지만, 환산보증금이 지역별 기준을 넘는 경우 등 적용 여부와 해석은 사안마다 다릅니다. 기준 금액과 구체적 판단은 법제처 국가법령정보센터, 대한법률구조공단(132), 상가건물임대차분쟁조정위원회에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function pc(a,b){return a>0?((b-a)/a*100):0}
+function calc(){var d0=BARO.num($('d0').value),m0=BARO.num($('m0').value),d1=BARO.num($('d1').value),m1=BARO.num($('m1').value),o=$('out');
+if(d0+m0<=0){o.innerHTML='지금 보증금과 월세를 넣어 주세요.';window._r='';return;}
+var h0=d0+m0*100,h1=d1+m1*100,pm=pc(m0,m1),pd=pc(d0,d1),ph=pc(h0,h1),over=pm>5.0001||pd>5.0001;
+o.innerHTML='<div>월세 인상률 '+pm.toFixed(2)+'% · 보증금 인상률 '+pd.toFixed(2)+'%</div><div class="big">'+(over?'⚠️ 5% 상한 초과':'✅ 5% 안쪽')+'</div><div>'+(over?'요구액이 지금보다 5%를 넘게 올랐어요.':'요구액이 지금 금액의 5% 이내예요.')+'</div>'+
+'<table><tr><th>항목</th><th>지금</th><th>5% 상한</th><th>요구액</th></tr><tr><td>월세</td><td>'+BARO.won(m0)+'</td><td>'+BARO.won(m0*1.05)+'</td><td>'+BARO.won(m1)+'</td></tr><tr><td>보증금</td><td>'+BARO.won(d0)+'</td><td>'+BARO.won(d0*1.05)+'</td><td>'+BARO.won(d1)+'</td></tr></table>'+
+'<table><tr><th>환산보증금 (보증금 + 월세×100)</th><th>금액</th></tr><tr><td>지금</td><td>'+BARO.won(h0)+'</td></tr><tr><td>요구액 기준</td><td>'+BARO.won(h1)+' ('+(ph>=0?'+':'')+ph.toFixed(2)+'%)</td></tr><tr><td>월세 1년 차이</td><td>'+BARO.won((m1-m0)*12)+'</td></tr></table>'+
+'<p>환산보증금이 지역별 기준 금액 이하인지에 따라 법의 적용 범위가 달라져요. 기준 금액은 법령(상가건물 임대차보호법 시행령)이나 대한법률구조공단·상가건물임대차분쟁조정위원회에서 확인하세요. 같은 임대차에서 올린 지 1년이 안 됐다면 다시 올려 달라고 할 수 없어요.</p>'+
+'<p>월세가 매출에 비해 적당한지는 <a href="/apps/bep/">손익분기점 계산기</a>, 새 가게 비용은 <a href="/apps/startcost/">가게 창업 비용 계산기</a>로 확인해 보세요.</p>';
+window._r='상가 월세 '+BARO.won(m0)+'→'+BARO.won(m1)+' 인상률 '+pm.toFixed(1)+'% — '+(over?'5% 상한 초과':'5% 이내');}
+['d0','m0','d1','m1'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 상가 임대료 인상 계산기 https://baroapp.kr/apps/shoprent/');};
+$('shareBtn').onclick=function(){BARO.share('상가 임대료 인상 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1272,3 +1272,268 @@ o.innerHTML='<div>상환 시작 후 첫 달 갚을 돈</div><div class="big">'+B
 '<p>거치가 끝나는 달부터 부담이 '+(gi>0?Math.round(first/gi*10)/10+'배':'크게')+' 늘어나요. 그때 매출로 감당되는지 <a href="/apps/bep/">손익분기점 계산기</a>로 미리 확인해 보세요.</p>';
 window._r=BARO.won(L)+' 대출, '+(g/12)+'년 거치 '+(n/12)+'년 상환 → 거치 중 월 '+BARO.won(gi)+', 상환 첫 달 '+BARO.won(first);}
 ['L','r','g','n','ty'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="교육용 계산 예시이며 대출이나 특정 상품을 권유하지 않습니다. 금리가 바뀌지 않고 매달 갚는다고 가정했습니다. 정책자금의 금리·거치·상환 기간과 신청 자격은 중소벤처기업진흥공단·소상공인시장진흥공단 등 공식 기관의 공고에서 확인하세요.")
+
+
+APPS["pensionded"] = dict(title="연금저축·IRP 세액공제 계산기", desc="총급여와 올해 연금저축·IRP에 넣은 돈을 넣으면 연말정산에서 돌려받을 세액공제액과, 공제 한도(합산 900만 원)를 채우려면 얼마를 더 넣어야 하는지 계산합니다.", body=r"""
+<div class="field"><label for="ty">소득 종류</label><select id="ty"><option value="w">근로소득만 있음 (총급여 기준)</option><option value="c">종합소득 있음 (종합소득금액 기준)</option></select></div>
+<div class="field"><label for="G">총급여 또는 종합소득금액(원, 1년)</label><input id="G" inputmode="numeric" value="50,000,000"></div>
+<div class="row2"><div class="field"><label for="ps">올해 연금저축 납입액(원)</label><input id="ps" inputmode="numeric" value="4,000,000"></div>
+<div class="field"><label for="irp">올해 IRP 납입액(원)</label><input id="irp" inputmode="numeric" value="2,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var w=$('ty').value==='w',G=BARO.num($('G').value),P=BARO.num($('ps').value),I=BARO.num($('irp').value),o=$('out');
+var cut=w?55e6:45e6,rate=G<=cut?0.165:0.132,pe=Math.min(P,6e6),el=Math.min(pe+I,9e6),cr=el*rate,left=9e6-el,over=(P+I)-el;
+o.innerHTML='<div>연말정산에서 돌려받을 세액공제(최대)</div><div class="big">'+BARO.won(cr)+'</div><div>공제 대상 납입액 '+BARO.won(el)+' × 공제율 '+(rate*100).toFixed(1)+'% ('+(w?'총급여 5,500만 원':'종합소득금액 4,500만 원')+(G<=cut?' 이하':' 초과')+')</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>연금저축 공제 대상 (한도 600만 원)</td><td>'+BARO.won(pe)+'</td></tr><tr><td>IRP 포함 합산 (한도 900만 원)</td><td>'+BARO.won(el)+'</td></tr><tr><td>한도까지 더 넣을 수 있는 돈</td><td>'+BARO.won(left)+'</td></tr><tr><td>한도를 다 채우면 공제액</td><td>'+BARO.won(9e6*rate)+'</td></tr><tr><td>한도를 넘어 공제 안 되는 돈</td><td>'+BARO.won(over)+'</td></tr></table>'+
+(left>0?'<p>12월 31일까지 '+BARO.won(left)+'을 더 넣으면 세액공제가 '+BARO.won(left*rate)+' 늘어나요. '+(pe<6e6&&P<6e6?'연금저축은 600만 원까지만 공제되니 남은 몫은 IRP로 채우는 방법도 있어요.':'연금저축 한도(600만 원)는 다 찼으니 남은 몫은 IRP로 채워야 공제돼요.')+'</p>':'<p>올해 공제 한도를 다 채웠어요.</p>')+
+'<p>실제로 돌려받는 돈은 내가 낸 세금(결정세액)을 넘을 수 없어요. 내 세금 규모는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 나중에 받을 연금은 <a href="/apps/annuity/">연금 수령액 계산기</a>로 이어서 보세요.</p>';
+window._r='연금저축·IRP '+BARO.won(P+I)+' 납입 → 세액공제 최대 '+BARO.won(cr)+(left>0?' (한도까지 '+BARO.won(left)+' 남음)':' (한도 꽉 채움)');}
+['ty','G','ps','irp'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="교육용 계산 예시이며 특정 금융상품 가입을 권유하지 않습니다. 연금저축 연 600만 원·IRP 합산 900만 원 한도와 공제율 16.5%/13.2%(지방소득세 포함)를 적용했으며, ISA 만기 전환분 추가 공제·결정세액 한도는 반영하지 않았습니다. 공제 요건과 한도는 국세청 안내로 꼭 확인하고, 중도 해지하면 공제받은 세금을 다시 낼 수 있습니다.")
+
+APPS["debtplan"] = dict(title="빚 갚기 순서 계산기", desc="여러 대출·카드빚의 잔액·금리·최소 상환액과 한 달에 갚을 수 있는 돈을 넣으면, 금리 높은 것부터(눈사태)와 잔액 작은 것부터(눈덩이) 갚을 때 몇 달 만에 다 갚고 이자를 얼마 내는지 비교해 줍니다.", body=r"""
+<div class="field"><label for="tx">빚 목록 (한 줄에 하나: 이름, 잔액, 연 금리%, 매달 최소 상환액)</label><textarea id="tx" rows="5">카드론, 6,000,000, 15, 200,000
+마이너스통장, 2,000,000, 7, 50,000
+학자금 대출, 8,000,000, 2, 120,000</textarea><small>숫자 안의 쉼표는 그대로 둬도 됩니다. 칸 구분은 ", " (쉼표+띄어쓰기) 또는 | 로 해 주세요.</small></div>
+<div class="field"><label for="B">한 달에 빚 갚는 데 쓸 수 있는 돈(원)</label><input id="B" inputmode="numeric" value="600,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function parse(){var L=[];$('tx').value.split('\n').forEach(function(l){if(!l.trim())return;var p=l.split(/\s*\|\s*|,\s+|\t/);if(p.length<4)return;var b=BARO.num(p[1]),r=BARO.num(p[2]),m=BARO.num(p[3]);if(b>0)L.push({n:p[0].trim(),b:b,r:r/100,m:m});});return L;}
+function sim(D,B,mode){var d=D.map(function(x){return {n:x.n,b:x.b,r:x.r,m:x.m,done:0}}),ti=0,mo=0,order=[];
+while(mo<600&&d.some(function(x){return x.b>0.5})){mo++;var left=B;d.forEach(function(x){if(x.b>0){var it=x.b*x.r/12;x.b+=it;ti+=it;}});
+d.forEach(function(x){if(x.b>0){var p=Math.min(x.b,x.m,left);x.b-=p;left-=p;}});
+var t=d.filter(function(x){return x.b>0.5}).sort(mode==='a'?function(a,b){return b.r-a.r||a.b-b.b}:function(a,b){return a.b-b.b||b.r-a.r});
+t.forEach(function(x){if(left<=0)return;var p=Math.min(x.b,left);x.b-=p;left-=p;});
+d.forEach(function(x){if(x.b<=0.5&&!x.done){x.b=0;x.done=mo;order.push(x.n+' '+mo+'개월');}});}
+return {mo:mo,ti:ti,order:order,ok:!d.some(function(x){return x.b>0.5})};}
+function calc(){var D=parse(),B=BARO.num($('B').value),o=$('out');
+if(!D.length){o.innerHTML='빚 목록을 "이름, 잔액, 금리, 최소 상환액" 순서로 적어 주세요.';window._r='';return;}
+var mins=D.reduce(function(s,x){return s+x.m},0),tot=D.reduce(function(s,x){return s+x.b},0);
+if(B<mins){o.innerHTML='한 달에 갚을 돈('+BARO.won(B)+')이 최소 상환액 합계('+BARO.won(mins)+')보다 적어요. 최소 상환액부터 맞춰 주세요.';window._r='';return;}
+var A=sim(D,B,'a'),S=sim(D,B,'s');
+if(!A.ok){o.innerHTML='50년 안에 다 갚을 수 없어요. 한 달에 갚을 돈을 늘려 주세요.';window._r='';return;}
+var best=A.ti<=S.ti?'금리 높은 것부터(눈사태)':'잔액 작은 것부터(눈덩이)',diff=Math.abs(A.ti-S.ti);
+o.innerHTML='<div>빚 '+D.length+'개, 합계 '+BARO.won(tot)+'</div><div class="big">'+Math.floor(A.mo/12)+'년 '+(A.mo%12)+'개월이면 끝</div><div>이자를 가장 적게 내는 방법: '+best+(diff>=1?' (이자 '+BARO.won(diff)+' 절약)':'')+'</div>'+
+'<table><tr><th>방법</th><th>다 갚는 데</th><th>총이자</th></tr><tr><td>눈사태 (금리 높은 것부터)</td><td>'+A.mo+'개월</td><td>'+BARO.won(A.ti)+'</td></tr><tr><td>눈덩이 (잔액 작은 것부터)</td><td>'+S.mo+'개월</td><td>'+BARO.won(S.ti)+'</td></tr></table>'+
+'<table><tr><th>눈사태 순서</th><th>눈덩이 순서</th></tr>'+A.order.map(function(x,i){return '<tr><td>'+BARO.esc(x)+'</td><td>'+BARO.esc(S.order[i]||'')+'</td></tr>'}).join('')+'</table>'+
+'<p>눈사태는 이자를 아끼고, 눈덩이는 빚 개수가 빨리 줄어 끝까지 갚을 힘을 줘요. 중간에 목돈이 생기면 <a href="/apps/prepay/">중도상환수수료 계산기</a>로 수수료부터 확인하세요.</p>';
+window._r='빚 '+BARO.won(tot)+', 월 '+BARO.won(B)+'씩 갚으면 '+A.mo+'개월 만에 끝 — '+best+(diff>=1?'가 이자 '+BARO.won(diff)+' 덜 내요':'로 갚으면 돼요');}
+['tx','B'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 계산 예시이며 대출·금융상품을 권유하지 않습니다. 금리가 바뀌지 않고, 매달 이자가 붙은 뒤 최소 상환액을 먼저 내고 남는 돈을 한 곳에 몰아 갚는다고 가정했습니다. 실제 상환액·중도상환수수료·연체 이자는 각 금융회사 약정으로 확인하세요. 빚 문제 상담은 서민금융진흥원·신용회복위원회 같은 공식 기관을 이용하세요.")
+
+APPS["dedupe"] = dict(title="목록 중복 정리기", desc="이메일·연락처·상품명·키워드 목록을 붙여 넣으면 중복을 빼고, 몇 번씩 겹쳤는지 세고, 가나다순·많이 나온 순으로 정렬해 바로 복사할 수 있게 정리합니다.", body=r"""
+<div class="field"><label for="tx">목록 붙여 넣기 (엑셀 한 열을 그대로 붙여 넣어도 됩니다)</label><textarea id="tx" rows="8">kim@baro.kr
+lee@baro.kr
+Kim@baro.kr
+park@baro.kr
+ lee@baro.kr
+choi@baro.kr
+park@baro.kr
+
+lee@baro.kr</textarea></div>
+<div class="row2"><div class="field"><label for="sp">나누는 기준</label><select id="sp"><option value="n">줄바꿈</option><option value="c">쉼표(,)</option><option value="b">줄바꿈+쉼표 둘 다</option></select></div>
+<div class="field"><label for="so">정렬</label><select id="so"><option value="o">처음 나온 순서 그대로</option><option value="a">가나다·ABC 순</option><option value="f">많이 겹친 순</option></select></div></div>
+<div class="field"><label><input type="checkbox" id="ic" checked style="width:auto"> 대소문자 구분 안 함 (Kim = kim)</label> <label><input type="checkbox" id="tr" checked style="width:auto"> 앞뒤 띄어쓰기 지우기</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var OUT='';
+function calc(){var s=$('sp').value,raw=$('tx').value.replace(/\r/g,''),parts=s==='n'?raw.split('\n'):s==='c'?raw.split(','):raw.split(/[\n,]/),ic=$('ic').checked,tr=$('tr').checked,o=$('out');
+var map={},keys=[],total=0,blank=0;parts.forEach(function(x){var v=tr?x.trim():x;if(!v.trim()){blank++;return}total++;var k=ic?v.toLowerCase():v;if(!map[k]){map[k]={v:v,c:0};keys.push(k)}map[k].c++;});
+if(!total){o.innerHTML='정리할 목록을 붙여 넣어 주세요.';OUT='';window._r='';return;}
+var so=$('so').value,list=keys.slice();if(so==='a')list.sort(function(a,b){return map[a].v.localeCompare(map[b].v,'ko')});if(so==='f')list.sort(function(a,b){return map[b].c-map[a].c});
+OUT=list.map(function(k){return map[k].v}).join('\n');var dup=list.filter(function(k){return map[k].c>1}).sort(function(a,b){return map[b].c-map[a].c});
+o.innerHTML='<div>'+total.toLocaleString('ko-KR')+'개 중 중복 '+(total-keys.length).toLocaleString('ko-KR')+'개를 뺐어요'+(blank?' (빈 칸 '+blank+'개 제외)':'')+'</div><div class="big">고유 항목 '+keys.length.toLocaleString('ko-KR')+'개</div>'+
+(dup.length?'<table><tr><th>겹친 항목</th><th>나온 횟수</th></tr>'+dup.slice(0,10).map(function(k){return '<tr><td>'+BARO.esc(map[k].v)+'</td><td>'+map[k].c+'번</td></tr>'}).join('')+'</table>'+(dup.length>10?'<p>그 밖에 겹친 항목 '+(dup.length-10)+'개 더</p>':''):'<p>겹친 항목이 없어요.</p>')+
+'<div class="field" style="margin-top:10px"><textarea id="res" rows="8" readonly>'+BARO.esc(OUT)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 정리된 목록 복사</button></div>'+
+'<p>엑셀 안에서 중복을 표시하고 싶다면 <a href="/apps/excelfx/">엑셀 함수 만들기</a>의 "중복 찾기"를 써 보세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(OUT).then(function(){BARO.toast('정리된 목록을 복사했어요')});else prompt('복사하세요',OUT);};
+window._r='목록 '+total+'개 → 중복 '+(total-keys.length)+'개 빼고 '+keys.length+'개로 정리';}
+['tx','sp','so','ic','tr'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="붙여 넣은 목록은 이 기기 안에서만 정리됩니다. 개인정보가 담긴 목록은 사용 후 창을 닫아 주세요.")
+
+APPS["weekly"] = dict(title="주간 업무 보고 만들기", desc="이번 주 한 일·다음 주 할 일·이슈를 한 줄씩 적으면 보고 기간을 자동으로 넣고, 완료·진행 현황을 세어 개조식 보고서나 메일 본문으로 바로 정리해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="nm">이름·부서</label><input id="nm" value="마케팅팀 김바로"></div>
+<div class="field"><label for="st">형식</label><select id="st"><option value="g">개조식 (□ ○)</option><option value="m">메일 본문</option></select></div></div>
+<div class="field"><label for="dn">이번 주 한 일 (한 줄에 하나, 끝에 "완료" 또는 "60%")</label><textarea id="dn" rows="5">신제품 상세페이지 문구 수정 완료
+12월 뉴스레터 발송 완료
+블로그 체험단 모집 60%
+1월 광고 예산안 작성 30%</textarea></div>
+<div class="field"><label for="nx">다음 주 할 일</label><textarea id="nx" rows="4">체험단 선정·안내 문자 발송
+1월 광고 예산안 팀장 보고</textarea></div>
+<div class="field"><label for="is">이슈·요청 사항 (없으면 비워 두기)</label><textarea id="is" rows="2">상세페이지 사진 촬영 일정 확정 필요(디자인팀)</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var DOC='';
+function ln(i){return $(i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function f(d){return d.getFullYear()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2)}
+function calc(){var now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));var fri=new Date(mon);fri.setDate(mon.getDate()+4);
+var D=ln('dn'),N=ln('nx'),I=ln('is'),g=$('st').value==='g',done=0,prog=0,sum=0,o=$('out');
+if(!D.length){o.innerHTML='이번 주 한 일을 한 줄 이상 적어 주세요.';DOC='';window._r='';return;}
+var items=D.map(function(x){var m=x.match(/(\d{1,3})\s*%\s*$/);if(/완료\s*$/.test(x)){done++;sum+=100;return [x.replace(/\s*완료\s*$/,''),'완료']}if(m){prog++;var p=Math.min(100,+m[1]);sum+=p;return [x.replace(/\s*\d{1,3}\s*%\s*$/,''),'진행 '+p+'%']}prog++;return [x,'진행']});
+var per=f(mon)+' ~ '+f(fri),avg=Math.round(sum/D.length),head='주간 업무 보고 ('+per+')',who=$('nm').value.trim();
+if(g){DOC=head+'\n'+who+'\n\n□ 이번 주 실적 (완료 '+done+'건 · 진행 '+prog+'건)\n'+items.map(function(x){return '  ○ '+x[0]+' — '+x[1]}).join('\n')+'\n\n□ 다음 주 계획\n'+(N.length?N.map(function(x){return '  ○ '+x}).join('\n'):'  ○ (작성 예정)')+(I.length?'\n\n□ 이슈·요청\n'+I.map(function(x){return '  ○ '+x}).join('\n'):'');}
+else{DOC='제목: [주간 보고] '+who+' ('+per+')\n\n안녕하세요, '+who+'입니다.\n이번 주 업무 진행 상황을 보고드립니다.\n\n1. 이번 주 한 일 (완료 '+done+'건, 진행 '+prog+'건)\n'+items.map(function(x,i){return '  '+(i+1)+') '+x[0]+' ['+x[1]+']'}).join('\n')+'\n\n2. 다음 주 계획\n'+(N.length?N.map(function(x,i){return '  '+(i+1)+') '+x}).join('\n'):'  (작성 예정)')+(I.length?'\n\n3. 이슈·요청 사항\n'+I.map(function(x,i){return '  '+(i+1)+') '+x}).join('\n'):'')+'\n\n확인 부탁드립니다. 감사합니다.';}
+o.innerHTML='<div>'+BARO.esc(per)+' · 이번 주 '+D.length+'건</div><div class="big">완료 '+done+' · 진행 '+prog+'</div><div>평균 진척도 '+avg+'% · 다음 주 계획 '+N.length+'건'+(I.length?' · 이슈 '+I.length+'건':'')+'</div>'+
+'<div class="field" style="margin-top:10px"><textarea id="doc" rows="14" readonly>'+BARO.esc(DOC)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 보고서 복사</button></div>'+
+'<p>회의에서 나온 할 일은 <a href="/apps/minutes/">회의 할 일 뽑기</a>, 다음 주 일의 순서는 <a href="/apps/priority/">할 일 우선순위 정리</a>로 정해 보세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('보고서를 복사했어요')});else prompt('복사하세요',DOC);};
+window._r='이번 주 업무 '+D.length+'건 중 '+done+'건 완료, 평균 진척도 '+avg+'% — 주간 보고 1분 완성';}
+['nm','st','dn','nx','is'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="적은 내용을 정해진 틀에 맞춰 이어 붙인 초안입니다. 보고 기간은 오늘이 속한 주의 월요일~금요일로 자동 계산되며, 회사 양식에 맞게 고쳐 쓰세요.")
+
+APPS["meetcost"] = dict(title="회의 비용 계산기", desc="참석 인원·평균 연봉·회의 시간·주당 횟수를 넣으면 회의 한 번과 1년 동안 들어가는 인건비를 계산하고, 시간이나 인원을 줄이면 얼마나 아끼는지 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="P">참석 인원(명)</label><input id="P" inputmode="numeric" value="6"></div>
+<div class="field"><label for="Y">참석자 평균 연봉(원)</label><input id="Y" inputmode="numeric" value="50,000,000"></div></div>
+<div class="row2"><div class="field"><label for="T">회의 시간(분)</label><input id="T" inputmode="numeric" value="60"></div>
+<div class="field"><label for="R">준비·이동 시간(분, 1인당)</label><input id="R" inputmode="numeric" value="10"></div></div>
+<div class="field"><label for="F">한 주에 몇 번</label><input id="F" inputmode="decimal" value="1"><small>격주 회의는 0.5, 매일 회의는 5</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var P=Math.max(0,Math.round(BARO.num($('P').value))),Y=BARO.num($('Y').value),T=BARO.num($('T').value),R=BARO.num($('R').value),F=BARO.num($('F').value),o=$('out');
+if(P<=0||Y<=0||T<=0){o.innerHTML='인원·연봉·회의 시간을 넣어 주세요.';window._r='';return;}
+var h=Y/2508,one=P*h*(T+R)/60,yr=one*F*52,hrs=P*(T+R)/60*F*52,s15=P*h*Math.min(15,T)/60*F*52,s2=Math.min(2,P-1)*h*(T+R)/60*F*52;
+o.innerHTML='<div>회의 한 번에 드는 인건비</div><div class="big">'+BARO.won(one)+'</div><div>1년이면 '+BARO.won(yr)+' · 모두 합쳐 '+Math.round(hrs).toLocaleString('ko-KR')+'시간</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>1인 시간당 인건비 (연봉 ÷ 2,508시간)</td><td>'+BARO.won(h)+'</td></tr><tr><td>1분당 회의 비용</td><td>'+BARO.won(P*h/60)+'</td></tr><tr><td>한 달(4.3주)</td><td>'+BARO.won(one*F*52/12)+'</td></tr><tr><td>회의를 15분 줄이면 1년에</td><td>'+BARO.won(s15)+' 아낌</td></tr><tr><td>'+Math.min(2,P-1)+'명은 회의록으로 대신하면 1년에</td><td>'+BARO.won(s2)+' 아낌</td></tr></table>'+
+'<p>회의를 짧게 끝내려면 안건과 결정할 것을 미리 보내고, 끝난 뒤에는 <a href="/apps/minutes/">회의 할 일 뽑기</a>로 담당자·기한을 바로 정리하세요.</p>';
+window._r=P+'명이 '+T+'분 회의하면 한 번에 '+BARO.won(one)+', 1년이면 '+BARO.won(yr)+'이 들어요';}
+['P','Y','T','R','F'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="연봉을 1년 소정근로시간 2,508시간(월 209시간×12)으로 나눈 시간당 금액으로 계산한 예시입니다. 회사가 따로 내는 4대보험·퇴직금은 빠져 있어 실제 비용은 더 큽니다(직원 1명 인건비 계산기 참고).")
+
+APPS["citation"] = dict(title="참고문헌 표기 만들기", desc="책·학술지 논문·웹페이지·신문 기사의 저자·연도·제목·출판 정보를 넣으면 APA 7판 또는 국내 논문식 참고문헌과 본문 인용 표기를 만들어 주고, 여러 개를 모아 가나다순 목록으로 복사할 수 있습니다.", body=r"""
+<div class="row2"><div class="field"><label for="ty">자료 종류</label><select id="ty"><option value="b">책</option><option value="j">학술지 논문</option><option value="w">웹페이지</option><option value="n">신문·잡지 기사</option></select></div>
+<div class="field"><label for="sy">표기 방식</label><select id="sy"><option value="apa">APA 7판</option><option value="ko">국내 논문식 (『』「」)</option></select></div></div>
+<div class="row2"><div class="field"><label for="au">저자 (여러 명은 쉼표로)</label><input id="au" value="홍길동, 김바로"></div>
+<div class="field"><label for="yr">연도</label><input id="yr" inputmode="numeric" value="2025"></div></div>
+<div class="field"><label for="ti">제목</label><input id="ti" value="1인 기업의 AI 활용 실태 연구"></div>
+<div class="row2"><div class="field"><label for="pb">출판사 · 학술지 · 사이트 · 신문 이름</label><input id="pb" value="한국경영학회지"></div>
+<div class="field"><label for="vo">권(호) · 쪽 (논문만)</label><input id="vo" value="12(3), 45-67"></div></div>
+<div class="row2"><div class="field"><label for="ur">주소(URL, 있으면)</label><input id="ur" value=""></div>
+<div class="field"><label for="ac">접속일 (웹만, 예: 2026.12.11)</label><input id="ac" value=""></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var LIST=[],CUR='';
+function v(i){return $(i).value.trim()}
+function build(){var t=v('ty'),apa=v('sy')==='apa',A=v('au').split(/\s*,\s*/).filter(Boolean),y=v('yr')||'n.d.',ti=v('ti'),pb=v('pb'),vo=v('vo'),ur=v('ur'),ac=v('ac'),ko=/[가-힣]/.test(A.join('')+ti);
+var au=!A.length?'':apa&&!ko?(A.length===1?A[0]:A.length===2?A[0]+', & '+A[1]:A.slice(0,-1).join(', ')+', & '+A[A.length-1]):A.join(', ');
+var cite=!A.length?'('+(ti.slice(0,12))+', '+y+')':A.length===1?'('+A[0]+', '+y+')':A.length===2?'('+A[0]+(ko?'·':' & ')+A[1]+', '+y+')':'('+A[0]+(ko?' 외':' et al.')+', '+y+')';
+var H,P;if(apa){var a0=au?au+'. ':'';if(t==='b'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else if(t==='j'){H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>'+(vo?', '+BARO.esc(vo):'')+'.';P=a0+'('+y+'). '+ti+'. '+pb+(vo?', '+vo:'')+'.';}
+else if(t==='w'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else{H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+if(ur){H+=' '+BARO.esc(ur);P+=' '+ur;}}
+else{var a1=au+'('+y+'). ';if(t==='b')P=a1+'『'+ti+'』. '+pb+'.';else if(t==='j')P=a1+'「'+ti+'」. 『'+pb+'』'+(vo?', '+vo:'')+'.';else if(t==='w')P=a1+'「'+ti+'」. '+pb+'.'+(ur?' '+ur:'')+(ac?' ('+ac+' 접속)':'');else P=a1+'「'+ti+'」. 『'+pb+'』.'+(ur?' '+ur:'');H=BARO.esc(P);}
+return {h:H,p:P,c:cite};}
+function calc(){var o=$('out');if(!v('ti')){o.innerHTML='제목을 넣어 주세요.';window._r='';return;}var r=build();CUR=r.p;
+o.innerHTML='<div>참고문헌 목록에 넣을 표기</div><div style="font-size:18px;font-weight:700;color:var(--navy);margin:8px 0;word-break:break-all">'+r.h+'</div><div>본문 인용: <b>'+BARO.esc(r.c)+'</b></div>'+
+'<div class="tools-row"><button type="button" class="btn ghost" id="cp1">이 표기 복사</button><button type="button" class="btn navy" id="add">+ 목록에 담기</button></div>'+
+(LIST.length?'<p>담은 참고문헌 '+LIST.length+'개 (가나다·ABC 순)</p><div class="field"><textarea id="lst" rows="6" readonly>'+BARO.esc(LIST.slice().sort(function(a,b){return a.localeCompare(b,'ko')}).join('\n'))+'</textarea></div><div class="tools-row"><button type="button" class="btn navy" id="cpa">📋 목록 전체 복사</button><button type="button" class="btn ghost" id="clr">목록 비우기</button></div>':'<p>여러 자료를 차례로 넣고 "목록에 담기"를 누르면 참고문헌 목록이 정렬돼 쌓여요.</p>')+
+'<p>논문·원고 분량은 <a href="/apps/charcount/">글자 수 세기</a>로 확인하세요.</p>';
+$('cp1').onclick=function(){BARO.copy(CUR)};$('add').onclick=function(){if(LIST.indexOf(CUR)<0)LIST.push(CUR);calc();BARO.toast('목록에 담았어요')};
+if($('cpa'))$('cpa').onclick=function(){BARO.copy(LIST.slice().sort(function(a,b){return a.localeCompare(b,'ko')}).join('\n'))};if($('clr'))$('clr').onclick=function(){LIST=[];calc()};
+window._r='참고문헌 표기 완성: '+r.p;}
+['ty','sy','au','yr','ti','pb','vo','ur','ac'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="APA 7판과 국내 학술지에서 흔히 쓰는 표기를 단순화한 예시입니다. 영문 저자 이름은 'Kim, B.'처럼 성, 이름 첫 글자 순으로 적어 넣으세요. 학교·학회마다 세부 규정이 다르니 제출처의 작성 지침을 꼭 확인하세요.")
+
+APPS["contentcal"] = dict(title="콘텐츠 발행 달력 만들기", desc="시작일·기간·올릴 요일과 주제 목록, 콘텐츠 형식을 넣으면 날짜별로 무엇을 올릴지 자동으로 배치한 발행 달력을 만들고 엑셀·구글 시트에 바로 붙여 넣을 수 있게 복사해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="sd">시작일</label><input id="sd" type="date"></div>
+<div class="field"><label for="wk">기간(주)</label><input id="wk" inputmode="numeric" value="4"></div></div>
+<div class="field"><label>올릴 요일</label><div class="chips" id="days"></div></div>
+<div class="field"><label for="chn">채널</label><input id="chn" value="유튜브 쇼츠"></div>
+<div class="field"><label for="tp">주제 목록 (한 줄에 하나, 위에서부터 차례로 배치)</label><textarea id="tp" rows="6">연말정산 미리 챙길 3가지
+1인 사업자 부가세 신고 일정
+월급 통장 쪼개기 실전
+신년 목표 세우는 법
+겨울 난방비 아끼는 법
+청약 가점 올리는 법
+중고 거래 사기 피하는 법
+설 연휴 전 할 일
+통신비 줄이는 법
+자동차 보험 갱신 체크
+가계부 3분 정리법
+새해 저축 챌린지</textarea></div>
+<div class="field"><label for="fm">형식 돌려 쓰기 (쉼표로)</label><input id="fm" value="정보형, 사례형, 질문형"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var DW=['일','월','화','수','목','금','토'],SEL={1:1,3:1,5:1},TSV='';
+(function(){var d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));$('sd').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})();
+function chips(){$('days').innerHTML=[1,2,3,4,5,6,0].map(function(i){return '<button type="button" class="chip" data-d="'+i+'" aria-pressed="'+(SEL[i]?'true':'false')+'" style="'+(SEL[i]?'background:var(--navy);color:#fff':'')+'">'+DW[i]+'</button>'}).join('')}
+$('days').onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=+b.dataset.d;if(SEL[d])delete SEL[d];else SEL[d]=1;chips();calc();};
+function calc(){var o=$('out'),m=$('sd').value.match(/(\d{4})-(\d{2})-(\d{2})/),W=Math.min(26,Math.max(1,Math.round(BARO.num($('wk').value)))),T=$('tp').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),F=$('fm').value.split(',').map(function(x){return x.trim()}).filter(Boolean),ch=$('chn').value.trim();
+if(!m){o.innerHTML='시작일을 골라 주세요.';window._r='';return;}if(!Object.keys(SEL).length){o.innerHTML='올릴 요일을 하나 이상 골라 주세요.';window._r='';return;}if(!T.length){o.innerHTML='주제를 한 줄 이상 적어 주세요.';window._r='';return;}
+var d=new Date(+m[1],+m[2]-1,+m[3]),rows=[],k=0;for(var i=0;i<W*7;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(SEL[x.getDay()]){rows.push([(x.getMonth()+1)+'/'+x.getDate(),DW[x.getDay()],F.length?F[k%F.length]:'',k<T.length?T[k]:'(주제 추가 필요)']);k++;}}
+var lack=Math.max(0,rows.length-T.length);TSV='날짜\t요일\t채널\t형식\t주제\t상태\n'+rows.map(function(r){return r[0]+'\t'+r[1]+'\t'+ch+'\t'+r[2]+'\t'+r[3]+'\t준비'}).join('\n');
+o.innerHTML='<div>'+BARO.esc(ch)+' · '+W+'주 동안 주 '+Object.keys(SEL).length+'회</div><div class="big">발행 '+rows.length+'개 배치 완료</div><div>'+(lack?'주제가 '+lack+'개 모자라요. 아래 "(주제 추가 필요)" 칸을 채워 주세요.':'주제 '+T.length+'개 중 '+rows.length+'개를 배치했어요'+(T.length>rows.length?' (남은 '+(T.length-rows.length)+'개는 다음 달로)':'')+'.')+'</div>'+
+'<table><tr><th style="width:22%">날짜</th><th style="width:22%">형식</th><th>주제</th></tr>'+rows.map(function(r){return '<tr><td>'+r[0]+' ('+r[1]+')</td><td>'+BARO.esc(r[2])+'</td><td>'+BARO.esc(r[3])+'</td></tr>'}).join('')+'</table>'+
+'<div class="field" style="margin-top:10px"><button type="button" class="btn navy" id="cp" style="width:100%">📋 엑셀·구글 시트용으로 복사</button></div>'+
+'<p>제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 설명란은 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>로 이어서 채워 보세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(TSV).then(function(){BARO.toast('복사했어요. 시트 A1 칸에 붙여 넣으세요')});else prompt('복사하세요',TSV);};
+window._r=ch+' '+W+'주 발행 달력 완성 — 콘텐츠 '+rows.length+'개, 첫 발행 '+rows[0][0]+'('+rows[0][1]+')';}
+chips();['sd','wk','chn','tp','fm'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="시작일은 처음 열 때 다음 주 월요일로 자동 설정됩니다. 공휴일은 따로 빼지 않으니 달력을 보고 날짜를 조정하세요. 적은 주제는 이 기기 안에서만 배치됩니다.")
+
+APPS["payslip"] = dict(title="급여명세서 만들기", desc="직원 이름·지급일·기본급·수당·비과세 식대를 넣으면 4대보험과 소득세(추정)를 빼 실지급액을 계산하고, 법에 정한 항목(지급·공제 항목별 금액과 계산 방법)을 담은 임금명세서를 바로 복사할 수 있게 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="co">사업장 이름</label><input id="co" value="바로상점"></div>
+<div class="field"><label for="em">직원 이름 · 생년월일(또는 사번)</label><input id="em" value="김바로 · 1995.03.02"></div></div>
+<div class="row2"><div class="field"><label for="ym">귀속 연월</label><input id="ym" value="2026년 12월"></div>
+<div class="field"><label for="pd">지급일</label><input id="pd" value="2027.01.10"></div></div>
+<div class="row2"><div class="field"><label for="bs">기본급(원)</label><input id="bs" inputmode="numeric" value="2,500,000"></div>
+<div class="field"><label for="ot">연장·야간·휴일수당(원)</label><input id="ot" inputmode="numeric" value="143,544"></div></div>
+<div class="field"><label for="otm">수당 계산 방법</label><input id="otm" value="연장근로 8시간 × 통상시급 11,962원(기본급 ÷ 209시간) × 1.5"></div>
+<div class="row2"><div class="field"><label for="ml">식대(비과세, 원)</label><input id="ml" inputmode="numeric" value="200,000"><small>월 20만 원까지 비과세</small></div>
+<div class="field"><label for="et">기타 과세 수당(원)</label><input id="et" inputmode="numeric" value="0"></div></div>
+<div class="row2"><div class="field"><label for="fam">부양가족 수(본인 포함)</label><input id="fam" inputmode="numeric" value="1"></div>
+<div class="field"><label for="itx">소득세 직접 입력(원)</label><input id="itx" inputmode="numeric" value="" placeholder="비우면 추정값"><small>간이세액표 금액이 있으면 넣으세요</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var DOC='';
+function f10(x){return Math.floor(x/10)*10}
+function ded(G){if(G<=5e6)return G*0.7;if(G<=15e6)return 3.5e6+(G-5e6)*0.4;if(G<=45e6)return 7.5e6+(G-15e6)*0.15;if(G<=1e8)return 12e6+(G-45e6)*0.05;return Math.min(2e7,14.75e6+(G-1e8)*0.02);}
+function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.35,15.44e6],[3e8,.38,19.94e6],[5e8,.40,25.94e6],[1e9,.42,35.94e6],[Infinity,.45,65.94e6]];for(var i=0;i<B.length;i++)if(t<=B[i][0])return Math.max(0,t*B[i][1]-B[i][2]);}
+function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
+function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
+function v(i){return $(i).value.trim()}
+function calc(){var bs=BARO.num(v('bs')),ot=BARO.num(v('ot')),ml=BARO.num(v('ml')),et=BARO.num(v('et')),F=Math.max(1,Math.round(BARO.num(v('fam')))),o=$('out');
+if(bs<=0){o.innerHTML='기본급을 넣어 주세요.';DOC='';window._r='';return;}
+var nt=Math.min(ml,200000),gross=bs+ot+ml+et,base=gross-nt,np=f10(Math.min(Math.max(base,410000),6590000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);
+var G=base*12,est=f10(Math.max(0,tax(Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)))-credit(tax(Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F))),G))/12),man=v('itx')!=='',it=man?BARO.num(v('itx')):est,lc=f10(it*0.1),dd=np+hi+lt+ei+it+lc,net=gross-dd;
+var P=[['기본급',bs,'월 소정근로 기준'],['연장·야간·휴일수당',ot,v('otm')],['식대(비과세)',ml,'월 정액'],['기타 수당',et,'']].filter(function(x){return x[1]>0}),
+D=[['국민연금',np,'과세 급여 × 4.75%'],['건강보험',hi,'과세 급여 × 3.595%'],['장기요양보험',lt,'과세 급여 × 0.4724%'],['고용보험',ei,'과세 급여 × 0.9%'],['소득세',it,man?'간이세액표':'추정값(간이세액표로 확인)'],['지방소득세',lc,'소득세 × 10%']];
+DOC='임 금 명 세 서\n'+v('co')+' · '+v('ym')+' 귀속 · 지급일 '+v('pd')+'\n성명: '+v('em')+'\n\n[지급 항목]\n'+P.map(function(x){return '- '+x[0]+': '+BARO.won(x[1])+(x[2]?' ('+x[2]+')':'')}).join('\n')+'\n지급 합계: '+BARO.won(gross)+
+'\n\n[공제 항목]\n'+D.map(function(x){return '- '+x[0]+': '+BARO.won(x[1])+' ('+x[2]+')'}).join('\n')+'\n공제 합계: '+BARO.won(dd)+'\n\n실지급액: '+BARO.won(net);
+o.innerHTML='<div>'+BARO.esc(v('em').split('·')[0].trim())+'님 '+BARO.esc(v('ym'))+' 실지급액</div><div class="big">'+BARO.won(net)+'</div><div>지급 합계 '+BARO.won(gross)+' − 공제 합계 '+BARO.won(dd)+(man?'':' · 소득세는 추정값')+'</div>'+
+'<table><tr><th>지급 항목</th><th>금액</th></tr>'+P.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+BARO.won(x[1])+'</td></tr>'}).join('')+'</table>'+
+'<table><tr><th>공제 항목</th><th>금액</th></tr>'+D.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+BARO.won(x[1])+'</td></tr>'}).join('')+'</table>'+
+'<div class="field" style="margin-top:10px"><textarea id="doc" rows="12" readonly>'+BARO.esc(DOC)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 임금명세서 복사</button></div>'+
+'<p>수당 금액은 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>, 회사 부담 4대보험까지 합친 비용은 <a href="/apps/hirecost/">직원 1명 인건비 계산기</a>로 확인하세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('임금명세서를 복사했어요')});else prompt('복사하세요',DOC);};
+window._r=v('ym')+' 임금명세서 완성 — 지급 '+BARO.won(gross)+', 공제 '+BARO.won(dd)+', 실지급 '+BARO.won(net);}
+['co','em','ym','pd','bs','ot','otm','ml','et','fam','itx'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="작성 도우미이며 세무·노무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)을 적용했고, 소득세는 간이세액표 산식을 단순화한 추정값이니 국세청 근로소득 간이세액표 금액으로 바꿔 넣으세요. 국민연금은 신고한 기준소득월액, 건강보험은 보수월액 기준이라 실제 고지액과 다를 수 있습니다. 임금명세서 기재 항목은 고용노동부 안내로 확인하세요.")
+
+APPS["shoprent"] = dict(title="상가 임대료 인상 계산기", desc="지금 상가 보증금·월세와 건물주가 요구한 금액을 넣으면 인상률이 몇 %인지, 상가건물 임대차보호법의 5% 상한 안에서 올릴 수 있는 최대 금액, 환산보증금이 얼마인지 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="d0">지금 보증금(원)</label><input id="d0" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="m0">지금 월세(원)</label><input id="m0" inputmode="numeric" value="2,000,000"></div></div>
+<div class="row2"><div class="field"><label for="d1">요구받은 보증금(원)</label><input id="d1" inputmode="numeric" value="30,000,000"></div>
+<div class="field"><label for="m1">요구받은 월세(원)</label><input id="m1" inputmode="numeric" value="2,200,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function pc(a,b){return a>0?((b-a)/a*100):0}
+function calc(){var d0=BARO.num($('d0').value),m0=BARO.num($('m0').value),d1=BARO.num($('d1').value),m1=BARO.num($('m1').value),o=$('out');
+if(d0+m0<=0){o.innerHTML='지금 보증금과 월세를 넣어 주세요.';window._r='';return;}
+var h0=d0+m0*100,h1=d1+m1*100,pm=pc(m0,m1),pd=pc(d0,d1),ph=pc(h0,h1),over=pm>5.0001||pd>5.0001;
+o.innerHTML='<div>월세 인상률 '+pm.toFixed(2)+'% · 보증금 인상률 '+pd.toFixed(2)+'%</div><div class="big">'+(over?'⚠️ 5% 상한 초과':'✅ 5% 안쪽')+'</div><div>'+(over?'요구액이 지금보다 5%를 넘게 올랐어요.':'요구액이 지금 금액의 5% 이내예요.')+'</div>'+
+'<table><tr><th>항목</th><th>지금</th><th>5% 상한</th><th>요구액</th></tr><tr><td>월세</td><td>'+BARO.won(m0)+'</td><td>'+BARO.won(m0*1.05)+'</td><td>'+BARO.won(m1)+'</td></tr><tr><td>보증금</td><td>'+BARO.won(d0)+'</td><td>'+BARO.won(d0*1.05)+'</td><td>'+BARO.won(d1)+'</td></tr></table>'+
+'<table><tr><th>환산보증금 (보증금 + 월세×100)</th><th>금액</th></tr><tr><td>지금</td><td>'+BARO.won(h0)+'</td></tr><tr><td>요구액 기준</td><td>'+BARO.won(h1)+' ('+(ph>=0?'+':'')+ph.toFixed(2)+'%)</td></tr><tr><td>월세 1년 차이</td><td>'+BARO.won((m1-m0)*12)+'</td></tr></table>'+
+'<p>환산보증금이 지역별 기준 금액 이하인지에 따라 법의 적용 범위가 달라져요. 기준 금액은 법령(상가건물 임대차보호법 시행령)이나 대한법률구조공단·상가건물임대차분쟁조정위원회에서 확인하세요. 같은 임대차에서 올린 지 1년이 안 됐다면 다시 올려 달라고 할 수 없어요.</p>'+
+'<p>월세가 매출에 비해 적당한지는 <a href="/apps/bep/">손익분기점 계산기</a>, 새 가게 비용은 <a href="/apps/startcost/">가게 창업 비용 계산기</a>로 확인해 보세요.</p>';
+window._r='상가 월세 '+BARO.won(m0)+'→'+BARO.won(m1)+' 인상률 '+pm.toFixed(1)+'% — '+(over?'5% 상한 초과':'5% 이내');}
+['d0','m0','d1','m1'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="법률 자문이 아닌 정보 제공용 계산 예시입니다. 상가건물 임대차보호법은 차임·보증금 증액을 청구 당시 금액의 5% 이내로, 증액 후 1년 이내 재증액을 제한하지만, 환산보증금이 지역별 기준을 넘는 경우 등 적용 여부와 해석은 사안마다 다릅니다. 기준 금액과 구체적 판단은 법제처 국가법령정보센터, 대한법률구조공단(132), 상가건물임대차분쟁조정위원회에서 확인하세요.")
+
+APPS["shift"] = dict(title="알바 근무표 만들기", desc="직원별 근무 요일과 시간을 한 줄씩 적으면 주간 근무표를 표로 정리하고, 사람마다 주 근무시간·주휴수당 대상 여부·주급 추정액과 가게 전체 인건비를 계산합니다.", body=r"""
+<div class="field"><label for="tx">근무 (한 줄에 한 사람: 이름 | 요일 시작-끝 | …)</label><textarea id="tx" rows="5">김바로 | 월 10-15 | 수 10-15 | 금 10-15 | 토 12-18
+이하나 | 화 09-18 | 목 09-18
+박두리 | 토 18-22 | 일 10-16</textarea><small>시간은 10-15, 9:30-14, 18-22 처럼. 밤을 넘기면 22-06 처럼 적어요.</small></div>
+<div class="row2"><div class="field"><label for="w">시급(원)</label><input id="w" inputmode="numeric" value="12,000"><small>올해 최저임금 이상인지 꼭 확인</small></div>
+<div class="field"><label><input type="checkbox" id="brk" checked style="width:auto"> 법정 휴게시간 빼기 (4시간 30분 · 8시간 1시간)</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var DW=['월','화','수','목','금','토','일'],TSV='';
+function tm(s){var m=s.match(/^(\d{1,2})(?::(\d{2}))?$/);return m?(+m[1])*60+(+(m[2]||0)):null}
+function calc(){var W=BARO.num($('w').value),bk=$('brk').checked,o=$('out'),P=[],night=0,bad=[];
+$('tx').value.split('\n').forEach(function(l){if(!l.trim())return;var p=l.split('|').map(function(x){return x.trim()}),nm=p[0],g=['','','','','','',''],h=0;
+p.slice(1).forEach(function(s){var m=s.match(/^([월화수목금토일])\s*([\d:]+)\s*[-~]\s*([\d:]+)$/);if(!m){if(s)bad.push(nm+': '+s);return}var a=tm(m[2]),b=tm(m[3]);if(a===null||b===null){bad.push(nm+': '+s);return}if(b<=a)b+=1440;var d=b-a,br=bk?(d>=480?60:d>=240?30:0):0;if(a<360||b>1320)night=1;var di=DW.indexOf(m[1]);g[di]=(g[di]?g[di]+',':'')+m[2]+'-'+m[3];h+=(d-br)/60;});
+if(nm)P.push({n:nm,g:g,h:h});});
+if(!P.length){o.innerHTML='근무를 "이름 | 월 10-15" 처럼 적어 주세요.';window._r='';return;}
+var tot=0,th=0;P.forEach(function(x){x.j=x.h>=15?Math.min(8,x.h/40*8):0;x.pay=(x.h+x.j)*W;tot+=x.pay;th+=x.h;});
+TSV='이름\t'+DW.join('\t')+'\t주 시간\t주휴\t주급(추정)\n'+P.map(function(x){return x.n+'\t'+x.g.join('\t')+'\t'+x.h+'\t'+(x.j?x.j.toFixed(1)+'시간':'-')+'\t'+Math.round(x.pay)}).join('\n');
+o.innerHTML='<div>'+P.length+'명 · 주 '+(Math.round(th*10)/10)+'시간</div><div class="big">한 주 인건비 '+BARO.won(tot)+'</div><div>한 달(4.345주) 약 '+BARO.won(tot*4.345)+' · 주휴수당 포함 추정</div>'+
+'<table style="font-size:12px"><tr><th style="width:18%">이름</th>'+DW.map(function(d){return '<th style="text-align:center;padding:4px 1px">'+d+'</th>'}).join('')+'</tr>'+P.map(function(x){return '<tr><td>'+BARO.esc(x.n)+'</td>'+x.g.map(function(c){return '<td style="font-size:11px;padding:4px 1px;text-align:center">'+(c?c.split(','):[]).map(function(z){var q=z.split('-');return BARO.esc(q[0])+'<br>~'+BARO.esc(q[1]||'')}).join('<br>')+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+'<table><tr><th>이름</th><th>주 시간</th><th>주휴</th><th>주급(추정)</th></tr>'+P.map(function(x){return '<tr><td>'+BARO.esc(x.n)+'</td><td>'+(Math.round(x.h*10)/10)+'시간</td><td>'+(x.j?x.j.toFixed(1)+'시간':'대상 아님')+'</td><td>'+BARO.won(x.pay)+'</td></tr>'}).join('')+'</table>'+
+(bad.length?'<p style="color:#c0392b">읽지 못한 칸: '+BARO.esc(bad.join(', '))+'</p>':'')+(night?'<p style="color:#c0392b">밤 10시~아침 6시 근무가 있어요. 상시 5명 이상 사업장은 야간수당(50% 가산)이 붙으니 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>로 따로 확인하세요.</p>':'')+
+'<div class="field" style="margin-top:10px"><button type="button" class="btn navy" id="cp" style="width:100%">📋 엑셀·구글 시트용 근무표 복사</button></div>'+
+'<p>주 15시간 이상 일하면 주휴수당 대상이에요. 계약서는 <a href="/apps/contract/">근로계약서 초안 만들기</a>로 함께 준비하세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(TSV).then(function(){BARO.toast('근무표를 복사했어요. 시트에 붙여 넣으세요')});else prompt('복사하세요',TSV);};
+window._r='알바 '+P.length+'명 주간 근무표 완성 — 주 '+(Math.round(th*10)/10)+'시간, 한 주 인건비 약 '+BARO.won(tot);}
+['tx','w','brk'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();""", note="교육·정보 제공용 추정 계산입니다. 주휴수당은 주 15시간 이상이면 (주 근무시간 ÷ 40 × 8시간, 최대 8시간)으로 계산했고, 매주 소정근로일을 다 채웠다고 가정했습니다. 연장·야간·휴일 가산수당과 4대보험은 빠져 있습니다. 최저임금과 세부 요건은 고용노동부 안내로 확인하세요.")

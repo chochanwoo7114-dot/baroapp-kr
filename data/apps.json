@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "apps": [
   {
    "id": "compound",
@@ -1216,6 +1216,176 @@
    "path": "/apps/graceloan/",
    "added": "2026-12-10",
    "batch": 8
+  },
+  {
+   "id": "pensionded",
+   "name": "연금저축·IRP 세액공제 계산기",
+   "tagline": "올해 넣은 돈으로 얼마 돌려받을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "fingame"
+   ],
+   "hook": "12월 연말 직전 '한도까지 얼마 더 넣을지'를 바로 계산 — 연금저축 600만·합산 900만 한도 자동 적용",
+   "proof": "연금저축·IRP 세액공제는 매년 11~12월 금융 검색어 상위이며 증권사·은행 앱마다 같은 계산기를 두고 있음",
+   "path": "/apps/pensionded/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "debtplan",
+   "name": "빚 갚기 순서 계산기",
+   "tagline": "금리 순? 잔액 순? 어느 쪽이 빨리 끝날까",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "fingame",
+    "bojo24"
+   ],
+   "hook": "해외 인기 'Debt Payoff Planner'의 눈사태·눈덩이 비교를 원화·한국 대출 이름으로",
+   "proof": "Debt Payoff Planner·Undebt.it 등 빚 상환 플래너는 해외 금융 앱 상위권 유형",
+   "path": "/apps/debtplan/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "dedupe",
+   "name": "목록 중복 정리기",
+   "tagline": "겹친 이메일·키워드 한 번에 빼기",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "matgimai"
+   ],
+   "hook": "엑셀 기능을 몰라도 붙여 넣기만 하면 중복 횟수까지 세 줌 — 대소문자·띄어쓰기 무시 옵션",
+   "proof": "'중복 제거' 온라인 도구는 업무용 텍스트 도구 중 검색량 상위 유형",
+   "path": "/apps/dedupe/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "weekly",
+   "name": "주간 업무 보고 만들기",
+   "tagline": "한 줄씩 적으면 주간 보고 끝",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "matgimai",
+    "aitx"
+   ],
+   "hook": "한국 회사식 개조식(□ ○)과 메일 본문형을 골라 쓰고, 완료·진행률을 자동 집계",
+   "proof": "주간 보고 양식·템플릿은 직장인 검색어 상위이며 업무 툴마다 보고서 템플릿 제공",
+   "path": "/apps/weekly/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "meetcost",
+   "name": "회의 비용 계산기",
+   "tagline": "이 회의, 한 번에 얼마짜리?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "aitx",
+    "agentops",
+    "bizauto"
+   ],
+   "hook": "원화 연봉·월 209시간 기준으로 회의 1회·1년 비용과 15분 단축 효과를 바로 보여 줌",
+   "proof": "Meeting Cost Calculator는 해외 생산성 도구·팀 협업 툴에서 자주 공유되는 유형",
+   "path": "/apps/meetcost/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "citation",
+   "name": "참고문헌 표기 만들기",
+   "tagline": "APA·국내 논문식 참고문헌 1초 완성",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "creator",
+    "content",
+    "newsengine"
+   ],
+   "hook": "영어 위주 인용 생성기와 달리 국내 논문식(『』「」)과 한글 저자 '외' 표기 지원",
+   "proof": "Citation Machine·Scribbr 같은 인용 생성기는 학생·연구자 웹 도구 검색량 최상위권",
+   "path": "/apps/citation/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "contentcal",
+   "name": "콘텐츠 발행 달력 만들기",
+   "tagline": "주제만 적으면 한 달 업로드 일정 완성",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "crew"
+   ],
+   "hook": "요일·형식 돌려 쓰기를 자동 배치하고 구글 시트에 바로 붙여 넣는 표로 복사",
+   "proof": "콘텐츠 캘린더 템플릿은 크리에이터·마케터 도구(Notion·Later 등)의 기본 기능",
+   "path": "/apps/contentcal/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "payslip",
+   "name": "급여명세서 만들기",
+   "tagline": "직원 급여명세서 1분 작성",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "policyfund"
+   ],
+   "hook": "임금명세서 필수 항목(항목별 금액·계산 방법)을 담고 2026년 4대보험 요율로 공제액 자동 계산",
+   "proof": "임금명세서 교부 의무화 이후 급여명세서 양식·만들기는 소상공인 검색어 상위, 급여 관리 앱 다수",
+   "path": "/apps/payslip/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "shoprent",
+   "name": "상가 임대료 인상 계산기",
+   "tagline": "월세 인상, 5% 넘었을까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "solo",
+    "d2c"
+   ],
+   "hook": "상가 임대차 5% 상한·환산보증금을 한 화면에서 — 주택용 전월세 계산기와 다른 자영업자 전용",
+   "proof": "상가 임대료 인상 상한·환산보증금 계산은 자영업자 커뮤니티 단골 질문이며 부동산 계산기 사이트 상위 메뉴",
+   "path": "/apps/shoprent/",
+   "added": "2026-12-11",
+   "batch": 9
+  },
+  {
+   "id": "shift",
+   "name": "알바 근무표 만들기",
+   "tagline": "근무표 짜면서 주휴수당까지",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "policyfund"
+   ],
+   "hook": "근무표와 주휴수당 대상·주급 추정을 한 번에 — 시트 복사 지원",
+   "proof": "알바 스케줄·근무표 앱(시프티·알바천국 사장님 등)은 자영업자 앱 상위권 유형",
+   "path": "/apps/shift/",
+   "added": "2026-12-11",
+   "batch": 9
   }
  ]
 }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>참고문헌 표기 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="책·학술지 논문·웹페이지·신문 기사의 저자·연도·제목·출판 정보를 넣으면 APA 7판 또는 국내 논문식 참고문헌과 본문 인용 표기를 만들어 주고, 여러 개를 모아 가나다순 목록으로 복사할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/citation/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="참고문헌 표기 만들기 — 설치 없이 바로"><meta property="og:description" content="책·학술지 논문·웹페이지·신문 기사의 저자·연도·제목·출판 정보를 넣으면 APA 7판 또는 국내 논문식 참고문헌과 본문 인용 표기를 만들어 주고, 여러 개를 모아 가나다순 목록으로 복사할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/citation/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "참고문헌 표기 만들기 — 바로앱", "url": "https://baroapp.kr/apps/citation/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="citation">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>참고문헌 표기 만들기</h1><p>책·학술지 논문·웹페이지·신문 기사의 저자·연도·제목·출판 정보를 넣으면 APA 7판 또는 국내 논문식 참고문헌과 본문 인용 표기를 만들어 주고, 여러 개를 모아 가나다순 목록으로 복사할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ty">자료 종류</label><select id="ty"><option value="b">책</option><option value="j">학술지 논문</option><option value="w">웹페이지</option><option value="n">신문·잡지 기사</option></select></div>
+<div class="field"><label for="sy">표기 방식</label><select id="sy"><option value="apa">APA 7판</option><option value="ko">국내 논문식 (『』「」)</option></select></div></div>
+<div class="row2"><div class="field"><label for="au">저자 (여러 명은 쉼표로)</label><input id="au" value="홍길동, 김바로"></div>
+<div class="field"><label for="yr">연도</label><input id="yr" inputmode="numeric" value="2025"></div></div>
+<div class="field"><label for="ti">제목</label><input id="ti" value="1인 기업의 AI 활용 실태 연구"></div>
+<div class="row2"><div class="field"><label for="pb">출판사 · 학술지 · 사이트 · 신문 이름</label><input id="pb" value="한국경영학회지"></div>
+<div class="field"><label for="vo">권(호) · 쪽 (논문만)</label><input id="vo" value="12(3), 45-67"></div></div>
+<div class="row2"><div class="field"><label for="ur">주소(URL, 있으면)</label><input id="ur" value=""></div>
+<div class="field"><label for="ac">접속일 (웹만, 예: 2026.12.11)</label><input id="ac" value=""></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">APA 7판과 국내 학술지에서 흔히 쓰는 표기를 단순화한 예시입니다. 영문 저자 이름은 &#x27;Kim, B.&#x27;처럼 성, 이름 첫 글자 순으로 적어 넣으세요. 학교·학회마다 세부 규정이 다르니 제출처의 작성 지침을 꼭 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var LIST=[],CUR='';
+function v(i){return $(i).value.trim()}
+function build(){var t=v('ty'),apa=v('sy')==='apa',A=v('au').split(/\s*,\s*/).filter(Boolean),y=v('yr')||'n.d.',ti=v('ti'),pb=v('pb'),vo=v('vo'),ur=v('ur'),ac=v('ac'),ko=/[가-힣]/.test(A.join('')+ti);
+var au=!A.length?'':apa&&!ko?(A.length===1?A[0]:A.length===2?A[0]+', & '+A[1]:A.slice(0,-1).join(', ')+', & '+A[A.length-1]):A.join(', ');
+var cite=!A.length?'('+(ti.slice(0,12))+', '+y+')':A.length===1?'('+A[0]+', '+y+')':A.length===2?'('+A[0]+(ko?'·':' & ')+A[1]+', '+y+')':'('+A[0]+(ko?' 외':' et al.')+', '+y+')';
+var H,P;if(apa){var a0=au?au+'. ':'';if(t==='b'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else if(t==='j'){H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>'+(vo?', '+BARO.esc(vo):'')+'.';P=a0+'('+y+'). '+ti+'. '+pb+(vo?', '+vo:'')+'.';}
+else if(t==='w'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else{H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+if(ur){H+=' '+BARO.esc(ur);P+=' '+ur;}}
+else{var a1=au+'('+y+'). ';if(t==='b')P=a1+'『'+ti+'』. '+pb+'.';else if(t==='j')P=a1+'「'+ti+'」. 『'+pb+'』'+(vo?', '+vo:'')+'.';else if(t==='w')P=a1+'「'+ti+'」. '+pb+'.'+(ur?' '+ur:'')+(ac?' ('+ac+' 접속)':'');else P=a1+'「'+ti+'」. 『'+pb+'』.'+(ur?' '+ur:'');H=BARO.esc(P);}
+return {h:H,p:P,c:cite};}
+function calc(){var o=$('out');if(!v('ti')){o.innerHTML='제목을 넣어 주세요.';window._r='';return;}var r=build();CUR=r.p;
+o.innerHTML='<div>참고문헌 목록에 넣을 표기</div><div style="font-size:18px;font-weight:700;color:var(--navy);margin:8px 0;word-break:break-all">'+r.h+'</div><div>본문 인용: <b>'+BARO.esc(r.c)+'</b></div>'+
+'<div class="tools-row"><button type="button" class="btn ghost" id="cp1">이 표기 복사</button><button type="button" class="btn navy" id="add">+ 목록에 담기</button></div>'+
+(LIST.length?'<p>담은 참고문헌 '+LIST.length+'개 (가나다·ABC 순)</p><div class="field"><textarea id="lst" rows="6" readonly>'+BARO.esc(LIST.slice().sort(function(a,b){return a.localeCompare(b,'ko')}).join('\n'))+'</textarea></div><div class="tools-row"><button type="button" class="btn navy" id="cpa">📋 목록 전체 복사</button><button type="button" class="btn ghost" id="clr">목록 비우기</button></div>':'<p>여러 자료를 차례로 넣고 "목록에 담기"를 누르면 참고문헌 목록이 정렬돼 쌓여요.</p>')+
+'<p>논문·원고 분량은 <a href="/apps/charcount/">글자 수 세기</a>로 확인하세요.</p>';
+$('cp1').onclick=function(){BARO.copy(CUR)};$('add').onclick=function(){if(LIST.indexOf(CUR)<0)LIST.push(CUR);calc();BARO.toast('목록에 담았어요')};
+if($('cpa'))$('cpa').onclick=function(){BARO.copy(LIST.slice().sort(function(a,b){return a.localeCompare(b,'ko')}).join('\n'))};if($('clr'))$('clr').onclick=function(){LIST=[];calc()};
+window._r='참고문헌 표기 완성: '+r.p;}
+['ty','sy','au','yr','ti','pb','vo','ur','ac'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 참고문헌 표기 만들기 https://baroapp.kr/apps/citation/');};
+$('shareBtn').onclick=function(){BARO.share('참고문헌 표기 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

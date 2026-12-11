@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>급여명세서 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="직원 이름·지급일·기본급·수당·비과세 식대를 넣으면 4대보험과 소득세(추정)를 빼 실지급액을 계산하고, 법에 정한 항목(지급·공제 항목별 금액과 계산 방법)을 담은 임금명세서를 바로 복사할 수 있게 만들어 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/payslip/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="급여명세서 만들기 — 설치 없이 바로"><meta property="og:description" content="직원 이름·지급일·기본급·수당·비과세 식대를 넣으면 4대보험과 소득세(추정)를 빼 실지급액을 계산하고, 법에 정한 항목(지급·공제 항목별 금액과 계산 방법)을 담은 임금명세서를 바로 복사할 수 있게 만들어 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/payslip/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "급여명세서 만들기 — 바로앱", "url": "https://baroapp.kr/apps/payslip/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="payslip">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>급여명세서 만들기</h1><p>직원 이름·지급일·기본급·수당·비과세 식대를 넣으면 4대보험과 소득세(추정)를 빼 실지급액을 계산하고, 법에 정한 항목(지급·공제 항목별 금액과 계산 방법)을 담은 임금명세서를 바로 복사할 수 있게 만들어 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="co">사업장 이름</label><input id="co" value="바로상점"></div>
+<div class="field"><label for="em">직원 이름 · 생년월일(또는 사번)</label><input id="em" value="김바로 · 1995.03.02"></div></div>
+<div class="row2"><div class="field"><label for="ym">귀속 연월</label><input id="ym" value="2026년 12월"></div>
+<div class="field"><label for="pd">지급일</label><input id="pd" value="2027.01.10"></div></div>
+<div class="row2"><div class="field"><label for="bs">기본급(원)</label><input id="bs" inputmode="numeric" value="2,500,000"></div>
+<div class="field"><label for="ot">연장·야간·휴일수당(원)</label><input id="ot" inputmode="numeric" value="143,544"></div></div>
+<div class="field"><label for="otm">수당 계산 방법</label><input id="otm" value="연장근로 8시간 × 통상시급 11,962원(기본급 ÷ 209시간) × 1.5"></div>
+<div class="row2"><div class="field"><label for="ml">식대(비과세, 원)</label><input id="ml" inputmode="numeric" value="200,000"><small>월 20만 원까지 비과세</small></div>
+<div class="field"><label for="et">기타 과세 수당(원)</label><input id="et" inputmode="numeric" value="0"></div></div>
+<div class="row2"><div class="field"><label for="fam">부양가족 수(본인 포함)</label><input id="fam" inputmode="numeric" value="1"></div>
+<div class="field"><label for="itx">소득세 직접 입력(원)</label><input id="itx" inputmode="numeric" value="" placeholder="비우면 추정값"><small>간이세액표 금액이 있으면 넣으세요</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">작성 도우미이며 세무·노무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)을 적용했고, 소득세는 간이세액표 산식을 단순화한 추정값이니 국세청 근로소득 간이세액표 금액으로 바꿔 넣으세요. 국민연금은 신고한 기준소득월액, 건강보험은 보수월액 기준이라 실제 고지액과 다를 수 있습니다. 임금명세서 기재 항목은 고용노동부 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var DOC='';
+function f10(x){return Math.floor(x/10)*10}
+function ded(G){if(G<=5e6)return G*0.7;if(G<=15e6)return 3.5e6+(G-5e6)*0.4;if(G<=45e6)return 7.5e6+(G-15e6)*0.15;if(G<=1e8)return 12e6+(G-45e6)*0.05;return Math.min(2e7,14.75e6+(G-1e8)*0.02);}
+function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.35,15.44e6],[3e8,.38,19.94e6],[5e8,.40,25.94e6],[1e9,.42,35.94e6],[Infinity,.45,65.94e6]];for(var i=0;i<B.length;i++)if(t<=B[i][0])return Math.max(0,t*B[i][1]-B[i][2]);}
+function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
+function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
+function v(i){return $(i).value.trim()}
+function calc(){var bs=BARO.num(v('bs')),ot=BARO.num(v('ot')),ml=BARO.num(v('ml')),et=BARO.num(v('et')),F=Math.max(1,Math.round(BARO.num(v('fam')))),o=$('out');
+if(bs<=0){o.innerHTML='기본급을 넣어 주세요.';DOC='';window._r='';return;}
+var nt=Math.min(ml,200000),gross=bs+ot+ml+et,base=gross-nt,np=f10(Math.min(Math.max(base,410000),6590000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);
+var G=base*12,est=f10(Math.max(0,tax(Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)))-credit(tax(Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F))),G))/12),man=v('itx')!=='',it=man?BARO.num(v('itx')):est,lc=f10(it*0.1),dd=np+hi+lt+ei+it+lc,net=gross-dd;
+var P=[['기본급',bs,'월 소정근로 기준'],['연장·야간·휴일수당',ot,v('otm')],['식대(비과세)',ml,'월 정액'],['기타 수당',et,'']].filter(function(x){return x[1]>0}),
+D=[['국민연금',np,'과세 급여 × 4.75%'],['건강보험',hi,'과세 급여 × 3.595%'],['장기요양보험',lt,'과세 급여 × 0.4724%'],['고용보험',ei,'과세 급여 × 0.9%'],['소득세',it,man?'간이세액표':'추정값(간이세액표로 확인)'],['지방소득세',lc,'소득세 × 10%']];
+DOC='임 금 명 세 서\n'+v('co')+' · '+v('ym')+' 귀속 · 지급일 '+v('pd')+'\n성명: '+v('em')+'\n\n[지급 항목]\n'+P.map(function(x){return '- '+x[0]+': '+BARO.won(x[1])+(x[2]?' ('+x[2]+')':'')}).join('\n')+'\n지급 합계: '+BARO.won(gross)+
+'\n\n[공제 항목]\n'+D.map(function(x){return '- '+x[0]+': '+BARO.won(x[1])+' ('+x[2]+')'}).join('\n')+'\n공제 합계: '+BARO.won(dd)+'\n\n실지급액: '+BARO.won(net);
+o.innerHTML='<div>'+BARO.esc(v('em').split('·')[0].trim())+'님 '+BARO.esc(v('ym'))+' 실지급액</div><div class="big">'+BARO.won(net)+'</div><div>지급 합계 '+BARO.won(gross)+' − 공제 합계 '+BARO.won(dd)+(man?'':' · 소득세는 추정값')+'</div>'+
+'<table><tr><th>지급 항목</th><th>금액</th></tr>'+P.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+BARO.won(x[1])+'</td></tr>'}).join('')+'</table>'+
+'<table><tr><th>공제 항목</th><th>금액</th></tr>'+D.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+BARO.won(x[1])+'</td></tr>'}).join('')+'</table>'+
+'<div class="field" style="margin-top:10px"><textarea id="doc" rows="12" readonly>'+BARO.esc(DOC)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 임금명세서 복사</button></div>'+
+'<p>수당 금액은 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>, 회사 부담 4대보험까지 합친 비용은 <a href="/apps/hirecost/">직원 1명 인건비 계산기</a>로 확인하세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('임금명세서를 복사했어요')});else prompt('복사하세요',DOC);};
+window._r=v('ym')+' 임금명세서 완성 — 지급 '+BARO.won(gross)+', 공제 '+BARO.won(dd)+', 실지급 '+BARO.won(net);}
+['co','em','ym','pd','bs','ot','otm','ml','et','fam','itx'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 급여명세서 만들기 https://baroapp.kr/apps/payslip/');};
+$('shareBtn').onclick=function(){BARO.share('급여명세서 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

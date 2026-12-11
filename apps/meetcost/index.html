@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회의 비용 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="참석 인원·평균 연봉·회의 시간·주당 횟수를 넣으면 회의 한 번과 1년 동안 들어가는 인건비를 계산하고, 시간이나 인원을 줄이면 얼마나 아끼는지 보여 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/meetcost/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="회의 비용 계산기 — 설치 없이 바로"><meta property="og:description" content="참석 인원·평균 연봉·회의 시간·주당 횟수를 넣으면 회의 한 번과 1년 동안 들어가는 인건비를 계산하고, 시간이나 인원을 줄이면 얼마나 아끼는지 보여 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/meetcost/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "회의 비용 계산기 — 바로앱", "url": "https://baroapp.kr/apps/meetcost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="meetcost">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>회의 비용 계산기</h1><p>참석 인원·평균 연봉·회의 시간·주당 횟수를 넣으면 회의 한 번과 1년 동안 들어가는 인건비를 계산하고, 시간이나 인원을 줄이면 얼마나 아끼는지 보여 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="P">참석 인원(명)</label><input id="P" inputmode="numeric" value="6"></div>
+<div class="field"><label for="Y">참석자 평균 연봉(원)</label><input id="Y" inputmode="numeric" value="50,000,000"></div></div>
+<div class="row2"><div class="field"><label for="T">회의 시간(분)</label><input id="T" inputmode="numeric" value="60"></div>
+<div class="field"><label for="R">준비·이동 시간(분, 1인당)</label><input id="R" inputmode="numeric" value="10"></div></div>
+<div class="field"><label for="F">한 주에 몇 번</label><input id="F" inputmode="decimal" value="1"><small>격주 회의는 0.5, 매일 회의는 5</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">연봉을 1년 소정근로시간 2,508시간(월 209시간×12)으로 나눈 시간당 금액으로 계산한 예시입니다. 회사가 따로 내는 4대보험·퇴직금은 빠져 있어 실제 비용은 더 큽니다(직원 1명 인건비 계산기 참고). 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var P=Math.max(0,Math.round(BARO.num($('P').value))),Y=BARO.num($('Y').value),T=BARO.num($('T').value),R=BARO.num($('R').value),F=BARO.num($('F').value),o=$('out');
+if(P<=0||Y<=0||T<=0){o.innerHTML='인원·연봉·회의 시간을 넣어 주세요.';window._r='';return;}
+var h=Y/2508,one=P*h*(T+R)/60,yr=one*F*52,hrs=P*(T+R)/60*F*52,s15=P*h*Math.min(15,T)/60*F*52,s2=Math.min(2,P-1)*h*(T+R)/60*F*52;
+o.innerHTML='<div>회의 한 번에 드는 인건비</div><div class="big">'+BARO.won(one)+'</div><div>1년이면 '+BARO.won(yr)+' · 모두 합쳐 '+Math.round(hrs).toLocaleString('ko-KR')+'시간</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>1인 시간당 인건비 (연봉 ÷ 2,508시간)</td><td>'+BARO.won(h)+'</td></tr><tr><td>1분당 회의 비용</td><td>'+BARO.won(P*h/60)+'</td></tr><tr><td>한 달(4.3주)</td><td>'+BARO.won(one*F*52/12)+'</td></tr><tr><td>회의를 15분 줄이면 1년에</td><td>'+BARO.won(s15)+' 아낌</td></tr><tr><td>'+Math.min(2,P-1)+'명은 회의록으로 대신하면 1년에</td><td>'+BARO.won(s2)+' 아낌</td></tr></table>'+
+'<p>회의를 짧게 끝내려면 안건과 결정할 것을 미리 보내고, 끝난 뒤에는 <a href="/apps/minutes/">회의 할 일 뽑기</a>로 담당자·기한을 바로 정리하세요.</p>';
+window._r=P+'명이 '+T+'분 회의하면 한 번에 '+BARO.won(one)+', 1년이면 '+BARO.won(yr)+'이 들어요';}
+['P','Y','T','R','F'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 회의 비용 계산기 https://baroapp.kr/apps/meetcost/');};
+$('shareBtn').onclick=function(){BARO.share('회의 비용 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

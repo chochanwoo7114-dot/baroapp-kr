@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>콘텐츠 발행 달력 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="시작일·기간·올릴 요일과 주제 목록, 콘텐츠 형식을 넣으면 날짜별로 무엇을 올릴지 자동으로 배치한 발행 달력을 만들고 엑셀·구글 시트에 바로 붙여 넣을 수 있게 복사해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/contentcal/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="콘텐츠 발행 달력 만들기 — 설치 없이 바로"><meta property="og:description" content="시작일·기간·올릴 요일과 주제 목록, 콘텐츠 형식을 넣으면 날짜별로 무엇을 올릴지 자동으로 배치한 발행 달력을 만들고 엑셀·구글 시트에 바로 붙여 넣을 수 있게 복사해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/contentcal/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "콘텐츠 발행 달력 만들기 — 바로앱", "url": "https://baroapp.kr/apps/contentcal/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="contentcal">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>콘텐츠 발행 달력 만들기</h1><p>시작일·기간·올릴 요일과 주제 목록, 콘텐츠 형식을 넣으면 날짜별로 무엇을 올릴지 자동으로 배치한 발행 달력을 만들고 엑셀·구글 시트에 바로 붙여 넣을 수 있게 복사해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="sd">시작일</label><input id="sd" type="date"></div>
+<div class="field"><label for="wk">기간(주)</label><input id="wk" inputmode="numeric" value="4"></div></div>
+<div class="field"><label>올릴 요일</label><div class="chips" id="days"></div></div>
+<div class="field"><label for="chn">채널</label><input id="chn" value="유튜브 쇼츠"></div>
+<div class="field"><label for="tp">주제 목록 (한 줄에 하나, 위에서부터 차례로 배치)</label><textarea id="tp" rows="6">연말정산 미리 챙길 3가지
+1인 사업자 부가세 신고 일정
+월급 통장 쪼개기 실전
+신년 목표 세우는 법
+겨울 난방비 아끼는 법
+청약 가점 올리는 법
+중고 거래 사기 피하는 법
+설 연휴 전 할 일
+통신비 줄이는 법
+자동차 보험 갱신 체크
+가계부 3분 정리법
+새해 저축 챌린지</textarea></div>
+<div class="field"><label for="fm">형식 돌려 쓰기 (쉼표로)</label><input id="fm" value="정보형, 사례형, 질문형"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">시작일은 처음 열 때 다음 주 월요일로 자동 설정됩니다. 공휴일은 따로 빼지 않으니 달력을 보고 날짜를 조정하세요. 적은 주제는 이 기기 안에서만 배치됩니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var DW=['일','월','화','수','목','금','토'],SEL={1:1,3:1,5:1},TSV='';
+(function(){var d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));$('sd').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})();
+function chips(){$('days').innerHTML=[1,2,3,4,5,6,0].map(function(i){return '<button type="button" class="chip" data-d="'+i+'" aria-pressed="'+(SEL[i]?'true':'false')+'" style="'+(SEL[i]?'background:var(--navy);color:#fff':'')+'">'+DW[i]+'</button>'}).join('')}
+$('days').onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=+b.dataset.d;if(SEL[d])delete SEL[d];else SEL[d]=1;chips();calc();};
+function calc(){var o=$('out'),m=$('sd').value.match(/(\d{4})-(\d{2})-(\d{2})/),W=Math.min(26,Math.max(1,Math.round(BARO.num($('wk').value)))),T=$('tp').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),F=$('fm').value.split(',').map(function(x){return x.trim()}).filter(Boolean),ch=$('chn').value.trim();
+if(!m){o.innerHTML='시작일을 골라 주세요.';window._r='';return;}if(!Object.keys(SEL).length){o.innerHTML='올릴 요일을 하나 이상 골라 주세요.';window._r='';return;}if(!T.length){o.innerHTML='주제를 한 줄 이상 적어 주세요.';window._r='';return;}
+var d=new Date(+m[1],+m[2]-1,+m[3]),rows=[],k=0;for(var i=0;i<W*7;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(SEL[x.getDay()]){rows.push([(x.getMonth()+1)+'/'+x.getDate(),DW[x.getDay()],F.length?F[k%F.length]:'',k<T.length?T[k]:'(주제 추가 필요)']);k++;}}
+var lack=Math.max(0,rows.length-T.length);TSV='날짜\t요일\t채널\t형식\t주제\t상태\n'+rows.map(function(r){return r[0]+'\t'+r[1]+'\t'+ch+'\t'+r[2]+'\t'+r[3]+'\t준비'}).join('\n');
+o.innerHTML='<div>'+BARO.esc(ch)+' · '+W+'주 동안 주 '+Object.keys(SEL).length+'회</div><div class="big">발행 '+rows.length+'개 배치 완료</div><div>'+(lack?'주제가 '+lack+'개 모자라요. 아래 "(주제 추가 필요)" 칸을 채워 주세요.':'주제 '+T.length+'개 중 '+rows.length+'개를 배치했어요'+(T.length>rows.length?' (남은 '+(T.length-rows.length)+'개는 다음 달로)':'')+'.')+'</div>'+
+'<table><tr><th style="width:22%">날짜</th><th style="width:22%">형식</th><th>주제</th></tr>'+rows.map(function(r){return '<tr><td>'+r[0]+' ('+r[1]+')</td><td>'+BARO.esc(r[2])+'</td><td>'+BARO.esc(r[3])+'</td></tr>'}).join('')+'</table>'+
+'<div class="field" style="margin-top:10px"><button type="button" class="btn navy" id="cp" style="width:100%">📋 엑셀·구글 시트용으로 복사</button></div>'+
+'<p>제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 설명란은 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>로 이어서 채워 보세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(TSV).then(function(){BARO.toast('복사했어요. 시트 A1 칸에 붙여 넣으세요')});else prompt('복사하세요',TSV);};
+window._r=ch+' '+W+'주 발행 달력 완성 — 콘텐츠 '+rows.length+'개, 첫 발행 '+rows[0][0]+'('+rows[0][1]+')';}
+chips();['sd','wk','chn','tp','fm'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 콘텐츠 발행 달력 만들기 https://baroapp.kr/apps/contentcal/');};
+$('shareBtn').onclick=function(){BARO.share('콘텐츠 발행 달력 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

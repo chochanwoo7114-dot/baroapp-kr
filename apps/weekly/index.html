@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주간 업무 보고 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="이번 주 한 일·다음 주 할 일·이슈를 한 줄씩 적으면 보고 기간을 자동으로 넣고, 완료·진행 현황을 세어 개조식 보고서나 메일 본문으로 바로 정리해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/weekly/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="주간 업무 보고 만들기 — 설치 없이 바로"><meta property="og:description" content="이번 주 한 일·다음 주 할 일·이슈를 한 줄씩 적으면 보고 기간을 자동으로 넣고, 완료·진행 현황을 세어 개조식 보고서나 메일 본문으로 바로 정리해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/weekly/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "주간 업무 보고 만들기 — 바로앱", "url": "https://baroapp.kr/apps/weekly/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="weekly">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>주간 업무 보고 만들기</h1><p>이번 주 한 일·다음 주 할 일·이슈를 한 줄씩 적으면 보고 기간을 자동으로 넣고, 완료·진행 현황을 세어 개조식 보고서나 메일 본문으로 바로 정리해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">이름·부서</label><input id="nm" value="마케팅팀 김바로"></div>
+<div class="field"><label for="st">형식</label><select id="st"><option value="g">개조식 (□ ○)</option><option value="m">메일 본문</option></select></div></div>
+<div class="field"><label for="dn">이번 주 한 일 (한 줄에 하나, 끝에 "완료" 또는 "60%")</label><textarea id="dn" rows="5">신제품 상세페이지 문구 수정 완료
+12월 뉴스레터 발송 완료
+블로그 체험단 모집 60%
+1월 광고 예산안 작성 30%</textarea></div>
+<div class="field"><label for="nx">다음 주 할 일</label><textarea id="nx" rows="4">체험단 선정·안내 문자 발송
+1월 광고 예산안 팀장 보고</textarea></div>
+<div class="field"><label for="is">이슈·요청 사항 (없으면 비워 두기)</label><textarea id="is" rows="2">상세페이지 사진 촬영 일정 확정 필요(디자인팀)</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">적은 내용을 정해진 틀에 맞춰 이어 붙인 초안입니다. 보고 기간은 오늘이 속한 주의 월요일~금요일로 자동 계산되며, 회사 양식에 맞게 고쳐 쓰세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var DOC='';
+function ln(i){return $(i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function f(d){return d.getFullYear()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2)}
+function calc(){var now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));var fri=new Date(mon);fri.setDate(mon.getDate()+4);
+var D=ln('dn'),N=ln('nx'),I=ln('is'),g=$('st').value==='g',done=0,prog=0,sum=0,o=$('out');
+if(!D.length){o.innerHTML='이번 주 한 일을 한 줄 이상 적어 주세요.';DOC='';window._r='';return;}
+var items=D.map(function(x){var m=x.match(/(\d{1,3})\s*%\s*$/);if(/완료\s*$/.test(x)){done++;sum+=100;return [x.replace(/\s*완료\s*$/,''),'완료']}if(m){prog++;var p=Math.min(100,+m[1]);sum+=p;return [x.replace(/\s*\d{1,3}\s*%\s*$/,''),'진행 '+p+'%']}prog++;return [x,'진행']});
+var per=f(mon)+' ~ '+f(fri),avg=Math.round(sum/D.length),head='주간 업무 보고 ('+per+')',who=$('nm').value.trim();
+if(g){DOC=head+'\n'+who+'\n\n□ 이번 주 실적 (완료 '+done+'건 · 진행 '+prog+'건)\n'+items.map(function(x){return '  ○ '+x[0]+' — '+x[1]}).join('\n')+'\n\n□ 다음 주 계획\n'+(N.length?N.map(function(x){return '  ○ '+x}).join('\n'):'  ○ (작성 예정)')+(I.length?'\n\n□ 이슈·요청\n'+I.map(function(x){return '  ○ '+x}).join('\n'):'');}
+else{DOC='제목: [주간 보고] '+who+' ('+per+')\n\n안녕하세요, '+who+'입니다.\n이번 주 업무 진행 상황을 보고드립니다.\n\n1. 이번 주 한 일 (완료 '+done+'건, 진행 '+prog+'건)\n'+items.map(function(x,i){return '  '+(i+1)+') '+x[0]+' ['+x[1]+']'}).join('\n')+'\n\n2. 다음 주 계획\n'+(N.length?N.map(function(x,i){return '  '+(i+1)+') '+x}).join('\n'):'  (작성 예정)')+(I.length?'\n\n3. 이슈·요청 사항\n'+I.map(function(x,i){return '  '+(i+1)+') '+x}).join('\n'):'')+'\n\n확인 부탁드립니다. 감사합니다.';}
+o.innerHTML='<div>'+BARO.esc(per)+' · 이번 주 '+D.length+'건</div><div class="big">완료 '+done+' · 진행 '+prog+'</div><div>평균 진척도 '+avg+'% · 다음 주 계획 '+N.length+'건'+(I.length?' · 이슈 '+I.length+'건':'')+'</div>'+
+'<div class="field" style="margin-top:10px"><textarea id="doc" rows="14" readonly>'+BARO.esc(DOC)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 보고서 복사</button></div>'+
+'<p>회의에서 나온 할 일은 <a href="/apps/minutes/">회의 할 일 뽑기</a>, 다음 주 일의 순서는 <a href="/apps/priority/">할 일 우선순위 정리</a>로 정해 보세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('보고서를 복사했어요')});else prompt('복사하세요',DOC);};
+window._r='이번 주 업무 '+D.length+'건 중 '+done+'건 완료, 평균 진척도 '+avg+'% — 주간 보고 1분 완성';}
+['nm','st','dn','nx','is'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 주간 업무 보고 만들기 https://baroapp.kr/apps/weekly/');};
+$('shareBtn').onclick=function(){BARO.share('주간 업무 보고 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

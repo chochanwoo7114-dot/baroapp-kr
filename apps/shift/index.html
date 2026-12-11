@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알바 근무표 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="직원별 근무 요일과 시간을 한 줄씩 적으면 주간 근무표를 표로 정리하고, 사람마다 주 근무시간·주휴수당 대상 여부·주급 추정액과 가게 전체 인건비를 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/shift/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="알바 근무표 만들기 — 설치 없이 바로"><meta property="og:description" content="직원별 근무 요일과 시간을 한 줄씩 적으면 주간 근무표를 표로 정리하고, 사람마다 주 근무시간·주휴수당 대상 여부·주급 추정액과 가게 전체 인건비를 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/shift/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "알바 근무표 만들기 — 바로앱", "url": "https://baroapp.kr/apps/shift/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="shift">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>알바 근무표 만들기</h1><p>직원별 근무 요일과 시간을 한 줄씩 적으면 주간 근무표를 표로 정리하고, 사람마다 주 근무시간·주휴수당 대상 여부·주급 추정액과 가게 전체 인건비를 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">근무 (한 줄에 한 사람: 이름 | 요일 시작-끝 | …)</label><textarea id="tx" rows="5">김바로 | 월 10-15 | 수 10-15 | 금 10-15 | 토 12-18
+이하나 | 화 09-18 | 목 09-18
+박두리 | 토 18-22 | 일 10-16</textarea><small>시간은 10-15, 9:30-14, 18-22 처럼. 밤을 넘기면 22-06 처럼 적어요.</small></div>
+<div class="row2"><div class="field"><label for="w">시급(원)</label><input id="w" inputmode="numeric" value="12,000"><small>올해 최저임금 이상인지 꼭 확인</small></div>
+<div class="field"><label><input type="checkbox" id="brk" checked style="width:auto"> 법정 휴게시간 빼기 (4시간 30분 · 8시간 1시간)</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 추정 계산입니다. 주휴수당은 주 15시간 이상이면 (주 근무시간 ÷ 40 × 8시간, 최대 8시간)으로 계산했고, 매주 소정근로일을 다 채웠다고 가정했습니다. 연장·야간·휴일 가산수당과 4대보험은 빠져 있습니다. 최저임금과 세부 요건은 고용노동부 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var DW=['월','화','수','목','금','토','일'],TSV='';
+function tm(s){var m=s.match(/^(\d{1,2})(?::(\d{2}))?$/);return m?(+m[1])*60+(+(m[2]||0)):null}
+function calc(){var W=BARO.num($('w').value),bk=$('brk').checked,o=$('out'),P=[],night=0,bad=[];
+$('tx').value.split('\n').forEach(function(l){if(!l.trim())return;var p=l.split('|').map(function(x){return x.trim()}),nm=p[0],g=['','','','','','',''],h=0;
+p.slice(1).forEach(function(s){var m=s.match(/^([월화수목금토일])\s*([\d:]+)\s*[-~]\s*([\d:]+)$/);if(!m){if(s)bad.push(nm+': '+s);return}var a=tm(m[2]),b=tm(m[3]);if(a===null||b===null){bad.push(nm+': '+s);return}if(b<=a)b+=1440;var d=b-a,br=bk?(d>=480?60:d>=240?30:0):0;if(a<360||b>1320)night=1;var di=DW.indexOf(m[1]);g[di]=(g[di]?g[di]+',':'')+m[2]+'-'+m[3];h+=(d-br)/60;});
+if(nm)P.push({n:nm,g:g,h:h});});
+if(!P.length){o.innerHTML='근무를 "이름 | 월 10-15" 처럼 적어 주세요.';window._r='';return;}
+var tot=0,th=0;P.forEach(function(x){x.j=x.h>=15?Math.min(8,x.h/40*8):0;x.pay=(x.h+x.j)*W;tot+=x.pay;th+=x.h;});
+TSV='이름\t'+DW.join('\t')+'\t주 시간\t주휴\t주급(추정)\n'+P.map(function(x){return x.n+'\t'+x.g.join('\t')+'\t'+x.h+'\t'+(x.j?x.j.toFixed(1)+'시간':'-')+'\t'+Math.round(x.pay)}).join('\n');
+o.innerHTML='<div>'+P.length+'명 · 주 '+(Math.round(th*10)/10)+'시간</div><div class="big">한 주 인건비 '+BARO.won(tot)+'</div><div>한 달(4.345주) 약 '+BARO.won(tot*4.345)+' · 주휴수당 포함 추정</div>'+
+'<table style="font-size:12px"><tr><th style="width:18%">이름</th>'+DW.map(function(d){return '<th style="text-align:center;padding:4px 1px">'+d+'</th>'}).join('')+'</tr>'+P.map(function(x){return '<tr><td>'+BARO.esc(x.n)+'</td>'+x.g.map(function(c){return '<td style="font-size:11px;padding:4px 1px;text-align:center">'+(c?c.split(','):[]).map(function(z){var q=z.split('-');return BARO.esc(q[0])+'<br>~'+BARO.esc(q[1]||'')}).join('<br>')+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+'<table><tr><th>이름</th><th>주 시간</th><th>주휴</th><th>주급(추정)</th></tr>'+P.map(function(x){return '<tr><td>'+BARO.esc(x.n)+'</td><td>'+(Math.round(x.h*10)/10)+'시간</td><td>'+(x.j?x.j.toFixed(1)+'시간':'대상 아님')+'</td><td>'+BARO.won(x.pay)+'</td></tr>'}).join('')+'</table>'+
+(bad.length?'<p style="color:#c0392b">읽지 못한 칸: '+BARO.esc(bad.join(', '))+'</p>':'')+(night?'<p style="color:#c0392b">밤 10시~아침 6시 근무가 있어요. 상시 5명 이상 사업장은 야간수당(50% 가산)이 붙으니 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>로 따로 확인하세요.</p>':'')+
+'<div class="field" style="margin-top:10px"><button type="button" class="btn navy" id="cp" style="width:100%">📋 엑셀·구글 시트용 근무표 복사</button></div>'+
+'<p>주 15시간 이상 일하면 주휴수당 대상이에요. 계약서는 <a href="/apps/contract/">근로계약서 초안 만들기</a>로 함께 준비하세요.</p>';
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(TSV).then(function(){BARO.toast('근무표를 복사했어요. 시트에 붙여 넣으세요')});else prompt('복사하세요',TSV);};
+window._r='알바 '+P.length+'명 주간 근무표 완성 — 주 '+(Math.round(th*10)/10)+'시간, 한 주 인건비 약 '+BARO.won(tot);}
+['tx','w','brk'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 알바 근무표 만들기 https://baroapp.kr/apps/shift/');};
+$('shareBtn').onclick=function(){BARO.share('알바 근무표 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

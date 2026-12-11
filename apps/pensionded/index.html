@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연금저축·IRP 세액공제 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="총급여와 올해 연금저축·IRP에 넣은 돈을 넣으면 연말정산에서 돌려받을 세액공제액과, 공제 한도(합산 900만 원)를 채우려면 얼마를 더 넣어야 하는지 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/pensionded/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="연금저축·IRP 세액공제 계산기 — 설치 없이 바로"><meta property="og:description" content="총급여와 올해 연금저축·IRP에 넣은 돈을 넣으면 연말정산에서 돌려받을 세액공제액과, 공제 한도(합산 900만 원)를 채우려면 얼마를 더 넣어야 하는지 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/pensionded/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연금저축·IRP 세액공제 계산기 — 바로앱", "url": "https://baroapp.kr/apps/pensionded/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="pensionded">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>연금저축·IRP 세액공제 계산기</h1><p>총급여와 올해 연금저축·IRP에 넣은 돈을 넣으면 연말정산에서 돌려받을 세액공제액과, 공제 한도(합산 900만 원)를 채우려면 얼마를 더 넣어야 하는지 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="ty">소득 종류</label><select id="ty"><option value="w">근로소득만 있음 (총급여 기준)</option><option value="c">종합소득 있음 (종합소득금액 기준)</option></select></div>
+<div class="field"><label for="G">총급여 또는 종합소득금액(원, 1년)</label><input id="G" inputmode="numeric" value="50,000,000"></div>
+<div class="row2"><div class="field"><label for="ps">올해 연금저축 납입액(원)</label><input id="ps" inputmode="numeric" value="4,000,000"></div>
+<div class="field"><label for="irp">올해 IRP 납입액(원)</label><input id="irp" inputmode="numeric" value="2,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 계산 예시이며 특정 금융상품 가입을 권유하지 않습니다. 연금저축 연 600만 원·IRP 합산 900만 원 한도와 공제율 16.5%/13.2%(지방소득세 포함)를 적용했으며, ISA 만기 전환분 추가 공제·결정세액 한도는 반영하지 않았습니다. 공제 요건과 한도는 국세청 안내로 꼭 확인하고, 중도 해지하면 공제받은 세금을 다시 낼 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var w=$('ty').value==='w',G=BARO.num($('G').value),P=BARO.num($('ps').value),I=BARO.num($('irp').value),o=$('out');
+var cut=w?55e6:45e6,rate=G<=cut?0.165:0.132,pe=Math.min(P,6e6),el=Math.min(pe+I,9e6),cr=el*rate,left=9e6-el,over=(P+I)-el;
+o.innerHTML='<div>연말정산에서 돌려받을 세액공제(최대)</div><div class="big">'+BARO.won(cr)+'</div><div>공제 대상 납입액 '+BARO.won(el)+' × 공제율 '+(rate*100).toFixed(1)+'% ('+(w?'총급여 5,500만 원':'종합소득금액 4,500만 원')+(G<=cut?' 이하':' 초과')+')</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>연금저축 공제 대상 (한도 600만 원)</td><td>'+BARO.won(pe)+'</td></tr><tr><td>IRP 포함 합산 (한도 900만 원)</td><td>'+BARO.won(el)+'</td></tr><tr><td>한도까지 더 넣을 수 있는 돈</td><td>'+BARO.won(left)+'</td></tr><tr><td>한도를 다 채우면 공제액</td><td>'+BARO.won(9e6*rate)+'</td></tr><tr><td>한도를 넘어 공제 안 되는 돈</td><td>'+BARO.won(over)+'</td></tr></table>'+
+(left>0?'<p>12월 31일까지 '+BARO.won(left)+'을 더 넣으면 세액공제가 '+BARO.won(left*rate)+' 늘어나요. '+(pe<6e6&&P<6e6?'연금저축은 600만 원까지만 공제되니 남은 몫은 IRP로 채우는 방법도 있어요.':'연금저축 한도(600만 원)는 다 찼으니 남은 몫은 IRP로 채워야 공제돼요.')+'</p>':'<p>올해 공제 한도를 다 채웠어요.</p>')+
+'<p>실제로 돌려받는 돈은 내가 낸 세금(결정세액)을 넘을 수 없어요. 내 세금 규모는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 나중에 받을 연금은 <a href="/apps/annuity/">연금 수령액 계산기</a>로 이어서 보세요.</p>';
+window._r='연금저축·IRP '+BARO.won(P+I)+' 납입 → 세액공제 최대 '+BARO.won(cr)+(left>0?' (한도까지 '+BARO.won(left)+' 남음)':' (한도 꽉 채움)');}
+['ty','G','ps','irp'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연금저축·IRP 세액공제 계산기 https://baroapp.kr/apps/pensionded/');};
+$('shareBtn').onclick=function(){BARO.share('연금저축·IRP 세액공제 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

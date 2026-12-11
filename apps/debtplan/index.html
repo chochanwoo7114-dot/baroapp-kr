@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빚 갚기 순서 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="여러 대출·카드빚의 잔액·금리·최소 상환액과 한 달에 갚을 수 있는 돈을 넣으면, 금리 높은 것부터(눈사태)와 잔액 작은 것부터(눈덩이) 갚을 때 몇 달 만에 다 갚고 이자를 얼마 내는지 비교해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/debtplan/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="빚 갚기 순서 계산기 — 설치 없이 바로"><meta property="og:description" content="여러 대출·카드빚의 잔액·금리·최소 상환액과 한 달에 갚을 수 있는 돈을 넣으면, 금리 높은 것부터(눈사태)와 잔액 작은 것부터(눈덩이) 갚을 때 몇 달 만에 다 갚고 이자를 얼마 내는지 비교해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/debtplan/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "빚 갚기 순서 계산기 — 바로앱", "url": "https://baroapp.kr/apps/debtplan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="debtplan">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>빚 갚기 순서 계산기</h1><p>여러 대출·카드빚의 잔액·금리·최소 상환액과 한 달에 갚을 수 있는 돈을 넣으면, 금리 높은 것부터(눈사태)와 잔액 작은 것부터(눈덩이) 갚을 때 몇 달 만에 다 갚고 이자를 얼마 내는지 비교해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">빚 목록 (한 줄에 하나: 이름, 잔액, 연 금리%, 매달 최소 상환액)</label><textarea id="tx" rows="5">카드론, 6,000,000, 15, 200,000
+마이너스통장, 2,000,000, 7, 50,000
+학자금 대출, 8,000,000, 2, 120,000</textarea><small>숫자 안의 쉼표는 그대로 둬도 됩니다. 칸 구분은 ", " (쉼표+띄어쓰기) 또는 | 로 해 주세요.</small></div>
+<div class="field"><label for="B">한 달에 빚 갚는 데 쓸 수 있는 돈(원)</label><input id="B" inputmode="numeric" value="600,000"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 계산 예시이며 대출·금융상품을 권유하지 않습니다. 금리가 바뀌지 않고, 매달 이자가 붙은 뒤 최소 상환액을 먼저 내고 남는 돈을 한 곳에 몰아 갚는다고 가정했습니다. 실제 상환액·중도상환수수료·연체 이자는 각 금융회사 약정으로 확인하세요. 빚 문제 상담은 서민금융진흥원·신용회복위원회 같은 공식 기관을 이용하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function parse(){var L=[];$('tx').value.split('\n').forEach(function(l){if(!l.trim())return;var p=l.split(/\s*\|\s*|,\s+|\t/);if(p.length<4)return;var b=BARO.num(p[1]),r=BARO.num(p[2]),m=BARO.num(p[3]);if(b>0)L.push({n:p[0].trim(),b:b,r:r/100,m:m});});return L;}
+function sim(D,B,mode){var d=D.map(function(x){return {n:x.n,b:x.b,r:x.r,m:x.m,done:0}}),ti=0,mo=0,order=[];
+while(mo<600&&d.some(function(x){return x.b>0.5})){mo++;var left=B;d.forEach(function(x){if(x.b>0){var it=x.b*x.r/12;x.b+=it;ti+=it;}});
+d.forEach(function(x){if(x.b>0){var p=Math.min(x.b,x.m,left);x.b-=p;left-=p;}});
+var t=d.filter(function(x){return x.b>0.5}).sort(mode==='a'?function(a,b){return b.r-a.r||a.b-b.b}:function(a,b){return a.b-b.b||b.r-a.r});
+t.forEach(function(x){if(left<=0)return;var p=Math.min(x.b,left);x.b-=p;left-=p;});
+d.forEach(function(x){if(x.b<=0.5&&!x.done){x.b=0;x.done=mo;order.push(x.n+' '+mo+'개월');}});}
+return {mo:mo,ti:ti,order:order,ok:!d.some(function(x){return x.b>0.5})};}
+function calc(){var D=parse(),B=BARO.num($('B').value),o=$('out');
+if(!D.length){o.innerHTML='빚 목록을 "이름, 잔액, 금리, 최소 상환액" 순서로 적어 주세요.';window._r='';return;}
+var mins=D.reduce(function(s,x){return s+x.m},0),tot=D.reduce(function(s,x){return s+x.b},0);
+if(B<mins){o.innerHTML='한 달에 갚을 돈('+BARO.won(B)+')이 최소 상환액 합계('+BARO.won(mins)+')보다 적어요. 최소 상환액부터 맞춰 주세요.';window._r='';return;}
+var A=sim(D,B,'a'),S=sim(D,B,'s');
+if(!A.ok){o.innerHTML='50년 안에 다 갚을 수 없어요. 한 달에 갚을 돈을 늘려 주세요.';window._r='';return;}
+var best=A.ti<=S.ti?'금리 높은 것부터(눈사태)':'잔액 작은 것부터(눈덩이)',diff=Math.abs(A.ti-S.ti);
+o.innerHTML='<div>빚 '+D.length+'개, 합계 '+BARO.won(tot)+'</div><div class="big">'+Math.floor(A.mo/12)+'년 '+(A.mo%12)+'개월이면 끝</div><div>이자를 가장 적게 내는 방법: '+best+(diff>=1?' (이자 '+BARO.won(diff)+' 절약)':'')+'</div>'+
+'<table><tr><th>방법</th><th>다 갚는 데</th><th>총이자</th></tr><tr><td>눈사태 (금리 높은 것부터)</td><td>'+A.mo+'개월</td><td>'+BARO.won(A.ti)+'</td></tr><tr><td>눈덩이 (잔액 작은 것부터)</td><td>'+S.mo+'개월</td><td>'+BARO.won(S.ti)+'</td></tr></table>'+
+'<table><tr><th>눈사태 순서</th><th>눈덩이 순서</th></tr>'+A.order.map(function(x,i){return '<tr><td>'+BARO.esc(x)+'</td><td>'+BARO.esc(S.order[i]||'')+'</td></tr>'}).join('')+'</table>'+
+'<p>눈사태는 이자를 아끼고, 눈덩이는 빚 개수가 빨리 줄어 끝까지 갚을 힘을 줘요. 중간에 목돈이 생기면 <a href="/apps/prepay/">중도상환수수료 계산기</a>로 수수료부터 확인하세요.</p>';
+window._r='빚 '+BARO.won(tot)+', 월 '+BARO.won(B)+'씩 갚으면 '+A.mo+'개월 만에 끝 — '+best+(diff>=1?'가 이자 '+BARO.won(diff)+' 덜 내요':'로 갚으면 돼요');}
+['tx','B'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 빚 갚기 순서 계산기 https://baroapp.kr/apps/debtplan/');};
+$('shareBtn').onclick=function(){BARO.share('빚 갚기 순서 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
