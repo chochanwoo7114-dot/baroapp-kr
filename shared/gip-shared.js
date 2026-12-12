@@ -162,6 +162,8 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
   function addCss(id, txt) { if (document.getElementById(id)) return; var st = document.createElement('style'); st.id = id; st.textContent = txt; document.head.appendChild(st); }
   // GIP 패밀리 색 배너 30곳 — 5개씩 6줄로 나눠 본문 곳곳에 고르게 배치
+  var EN_DS = {"GIP": "Gateway to 24 family sites", "INTELCORE": "Economic intelligence & investing education", "Q-LENS": "Quant stock analysis education", "ALL-ACCESS": "Columns, briefings & books in one pass", "NEWSENGINE AI": "PR & IR engine for media", "MY EBOOK STORE": "E-books by Cho Chan Woo", "BARO APP": "No-install web app mall", "FINGAME": "Learn finance through games", "KIDSMONEY": "Money academy for kids", "BOJO24": "Free check for government benefits", "POLICY FUND": "Guide to policy funds", "SOLO AI": "AI for one-person businesses", "BIZAUTO": "Office automation for SMEs", "GIP-AITX": "AI transformation for SMEs", "AGENT BUILD": "24-hour AI agents by industry", "CONTENT FACTORY": "Monthly blog, social & video packages", "CREATOR SCHOOL": "Turn your career into books & courses", "K-MEDITOUR": "Clinic partner for international patients", "LIFE SIGNAL": "AI saju, horoscope & tarot", "K-BEAUTY EXPORT": "K-beauty export to Amazon & Walmart", "GIPAX DUB": "One video, many languages", "MATGIM AI": "AI assistant you can trust", "GIP GUARD": "Cyber security for small businesses", "AI WEB STUDIO": "Websites & ad creatives", "HALLYU NOW": "KOREA ON.art · K-culture"};
+  function isEn() { return /\/kwave(\/|$)/.test(location.pathname) || document.documentElement.getAttribute('data-gbw-lang') === 'en'; }
   function moreBanners() {
     var R = document.documentElement; if (R.getAttribute('data-gbw-spread')) return; R.setAttribute('data-gbw-spread', '1');
     if (!document.getElementById('gbw-css')) addCss('gbw-css-shared', GBW_CSS);
@@ -170,20 +172,20 @@
     addCss('gbw-spread-css', 'html body section.gbw-row.gbw-sp{margin:40px auto!important}html body section.gbw-row.gbw-sp .gbw-k small{margin-left:6px;opacity:.7}');
     // 기존에 따로 들어가 있던 배너 줄은 모두 걷어 내고 같은 모양으로 다시 배치
     [].forEach.call(document.querySelectorAll('section.gbw-row'), function (x) { x.parentNode.removeChild(x); });
-    var here = famHere(), N = FAM.length, PER = 5, groups = [];
+    var EN = isEn(), here = famHere(), N = FAM.length, PER = 5, groups = [];
     for (var g = 0; g < N; g += PER) groups.push(FAM.slice(g, g + PER));
     function row(list, gi) {
       var li = list.map(function (m) {
         var cur = famKey(m[0]) === here;
         return '<li><a href="' + esc(m[0]) + '" style="' + esc(m[1]) + '"' + (cur ? ' aria-current="page"' : '') + '>' +
           '<span><span class="mk"><img src="' + esc(m[5]) + '" alt="" width="62" height="62" loading="lazy" decoding="async"></span>' +
-          '<span class="en">' + esc(m[2]) + '</span><b class="ko">' + esc(m[3]) + '</b><span class="ds">' + esc(m[4]) + '</span></span>' +
-          '<span class="go">' + (cur ? '지금 보고 계신 곳' : '바로가기 →') + '</span>' + (cur ? '<span class="now">HERE</span>' : '') + '</a></li>';
+          (EN ? '<b class="ko">' + esc(m[2]) + '</b><span class="ds">' + esc(EN_DS[m[2]] || '') + '</span></span>' : '<span class="en">' + esc(m[2]) + '</span><b class="ko">' + esc(m[3]) + '</b><span class="ds">' + esc(m[4]) + '</span></span>') +
+          '<span class="go">' + (cur ? (EN ? 'You are here' : '지금 보고 계신 곳') : (EN ? 'Visit →' : '바로가기 →')) + '</span>' + (cur ? '<span class="now">HERE</span>' : '') + '</a></li>';
       }).join('');
       var sec = document.createElement('section'), from = gi * PER + 1, to = gi * PER + list.length;
-      var lab = 'GIP 패밀리 ' + N + '곳 중 ' + from + '–' + to;
+      var lab = EN ? 'GIP FAMILY ' + from + '–' + to + ' of ' + N : 'GIP 패밀리 ' + N + '곳 중 ' + from + '–' + to;
       sec.className = 'gbw gbw-row gbw-sp'; sec.id = 'gip-banners-' + (gi + 1); sec.setAttribute('aria-label', lab);
-      sec.innerHTML = '<p class="gbw-k">GIP 패밀리 <small>' + from + '–' + to + ' / ' + N + '곳</small></p><nav class="gbw-nav" aria-label="' + lab + '"><ul>' + li + '</ul></nav>';
+      sec.innerHTML = '<p class="gbw-k">' + (EN ? 'GIP FAMILY' : 'GIP 패밀리') + ' <small>' + from + '–' + to + ' / ' + N + (EN ? '' : '곳') + '</small></p><nav class="gbw-nav" aria-label="' + lab + '"><ul>' + li + '</ul></nav>';
       return sec;
     }
     // 끼워 넣을 자리: 바깥쪽 섹션(다른 섹션 안이 아닌 것) 중 블록 흐름에 있는 것
@@ -212,8 +214,8 @@
     addCss('gbw-mob-css', 'html body section.gbw-mob{display:none}@media (max-width:640px){html body section.gbw-row.gbw-sp{display:none!important}html body section.gbw-mob{display:block!important;margin:32px auto!important;padding:0 12px!important;max-width:640px}html body section.gbw-mob .gbw-k{margin:0 0 10px;font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:#0F2A4A}html body section.gbw-mob ul{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}html body section.gbw-mob li{margin:0!important;padding:0!important;min-width:0}html body section.gbw-mob a{display:flex!important;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:12px 6px 10px!important;border-radius:14px;color:#fff!important;text-decoration:none!important;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}html body section.gbw-mob img{width:42px!important;height:42px!important;border-radius:12px;background:#fff;object-fit:contain;padding:3px}html body section.gbw-mob b{font-size:12.5px;line-height:1.2;font-weight:800;word-break:keep-all}html body section.gbw-mob span{font-size:9.5px;opacity:.85;letter-spacing:.04em;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}');
     var mobList = FAM.filter(function (m) { return famKey(m[0]) !== here; });
     var mob = document.createElement('section'); mob.className = 'gbw-mob'; mob.id = 'gip-banners-mobile'; mob.setAttribute('aria-label', 'GIP 패밀리 ' + mobList.length + '곳');
-    mob.innerHTML = '<p class="gbw-k">GIP 패밀리 ' + mobList.length + '곳</p><ul>' + mobList.map(function (m) {
-      return '<li><a href="' + esc(m[0]) + '" style="' + esc(m[1]) + '"><img src="' + esc(m[5]) + '" alt="" width="42" height="42" loading="lazy" decoding="async"><b>' + esc(m[3]) + '</b><span>' + esc(m[2]) + '</span></a></li>';
+    mob.innerHTML = '<p class="gbw-k">' + (EN ? 'GIP FAMILY · ' + mobList.length + ' sites' : 'GIP 패밀리 ' + mobList.length + '곳') + '</p><ul>' + mobList.map(function (m) {
+      return '<li><a href="' + esc(m[0]) + '" style="' + esc(m[1]) + '"><img src="' + esc(m[5]) + '" alt="" width="42" height="42" loading="lazy" decoding="async">' + (EN ? '<b>' + esc(m[2]) + '</b><span>' + esc(EN_DS[m[2]] || '') + '</span>' : '<b>' + esc(m[3]) + '</b><span>' + esc(m[2]) + '</span>') + '</a></li>';
     }).join('') + '</ul>';
     if (placed[0]) placed[0].parentNode.insertBefore(mob, placed[0]);
     // 마지막 줄이 페이지 끝에 붙으면 우측 아래 알림 카드에 가리지 않도록 여백 확보
