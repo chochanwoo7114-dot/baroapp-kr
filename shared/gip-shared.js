@@ -258,7 +258,48 @@
     R.classList.add('gbr-on'); set(op ? op === '1' : innerWidth >= 1600);
     tg.addEventListener('click', function () { set(!el.classList.contains('open'), 1); });
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { alertCard(); } catch (e) {} try { moreBanners(); } catch (e) {} try { rightRail(); } catch (e) {} }
+
+  // 공통 품질 보강 10가지(2026-12-12): 모든 패밀리 사이트에 같은 기준 적용
+  function polish() {
+    var D = document, R = D.documentElement;
+    try {
+      // 1) 본문 바로가기(키보드·화면낭독기)
+      if (!D.getElementById('gip-skip')) {
+        var main = D.querySelector('main,[role=main],#main') || D.querySelector('section');
+        if (main) { if (!main.id) main.id = 'gip-main'; var a = D.createElement('a'); a.id = 'gip-skip'; a.href = '#' + main.id; a.textContent = '본문 바로가기'; D.body.insertBefore(a, D.body.firstChild); }
+      }
+      // 2·3) 이미지 지연 로딩·비동기 해석(첫 화면 2장은 제외)
+      [].forEach.call(D.querySelectorAll('img'), function (im, i) {
+        if (i > 1 && !im.hasAttribute('loading')) im.setAttribute('loading', 'lazy');
+        if (!im.hasAttribute('decoding')) im.setAttribute('decoding', 'async');
+        // 5) 설명 없는 이미지는 장식용으로 표시
+        if (!im.hasAttribute('alt')) im.setAttribute('alt', '');
+      });
+      // 4) 새 창 링크 보안
+      [].forEach.call(D.querySelectorAll('a[target=_blank]'), function (a) { if (!/noopener/.test(a.rel)) a.rel = (a.rel + ' noopener').trim(); });
+      // 6) 이름표 없는 입력칸에 이름 붙이기
+      [].forEach.call(D.querySelectorAll('input:not([type=hidden]),select,textarea'), function (el) {
+        if ((el.labels && el.labels.length) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+        var t = el.getAttribute('placeholder') || el.getAttribute('title') || (el.type === 'file' ? '파일 선택' : '') || el.getAttribute('name') || el.id || '입력';
+        el.setAttribute('aria-label', String(t).slice(0, 60));
+      });
+      // 버튼·링크 이름 보강(글자·이미지 설명이 모두 없을 때)
+      [].forEach.call(D.querySelectorAll('a[href],button'), function (el) {
+        if ((el.textContent || '').trim() || el.getAttribute('aria-label') || el.getAttribute('title') || el.querySelector('img[alt]:not([alt=""]),[aria-label]')) return;
+        var h = el.getAttribute('href') || ''; el.setAttribute('aria-label', h ? '바로가기: ' + h.replace(/^https?:\/\//, '').slice(0, 40) : '버튼');
+      });
+      // 7) 휴대폰 주소창 색
+      if (!D.querySelector('meta[name=theme-color]')) { var m = D.createElement('meta'); m.name = 'theme-color'; m.content = '#0F2A4A'; D.head.appendChild(m); }
+      // 8) 키보드 포커스 표시 · 9) 움직임 줄이기 설정 존중 · 10) 인쇄 때 배너 숨김
+      addCss('gip-polish-css', '#gip-skip{position:absolute;left:8px;top:-60px;z-index:2147483647;background:#0F2A4A;color:#fff;padding:10px 14px;border-radius:10px;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none}#gip-skip:focus{top:8px}:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media print{section.gbw-row,#gip-banners-mobile,#gbr,#gip-alert,#gip-fambanner,#upg-bar,#upg-top,.gip-strip{display:none!important}}#gip-offline{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483646;background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}');
+      // 11) 인터넷 끊김 안내
+      if (!R.getAttribute('data-gip-off')) { R.setAttribute('data-gip-off', '1');
+        window.addEventListener('offline', function () { if (D.getElementById('gip-offline')) return; var t = D.createElement('div'); t.id = 'gip-offline'; t.setAttribute('role', 'status'); t.textContent = '인터넷 연결이 끊겼어요. 다시 연결되면 자동으로 이어집니다.'; D.body.appendChild(t); });
+        window.addEventListener('online', function () { var t = D.getElementById('gip-offline'); if (t) t.remove(); });
+      }
+    } catch (e) {}
+  }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { alertCard(); } catch (e) {} try { moreBanners(); } catch (e) {} try { rightRail(); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
