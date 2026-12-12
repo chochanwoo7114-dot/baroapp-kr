@@ -208,6 +208,14 @@
       else if (ft) ft.parentNode.insertBefore(sec, ft); else document.body.appendChild(sec);
       placed.push(sec);
     });
+    // 휴대폰: 한 칸에 3개씩, 지금 사이트를 뺀 24곳을 한 묶음으로
+    addCss('gbw-mob-css', 'html body section.gbw-mob{display:none}@media (max-width:640px){html body section.gbw-row.gbw-sp{display:none!important}html body section.gbw-mob{display:block!important;margin:32px auto!important;padding:0 12px!important;max-width:640px}html body section.gbw-mob .gbw-k{margin:0 0 10px;font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:#0F2A4A}html body section.gbw-mob ul{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}html body section.gbw-mob li{margin:0!important;padding:0!important;min-width:0}html body section.gbw-mob a{display:flex!important;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:12px 6px 10px!important;border-radius:14px;color:#fff!important;text-decoration:none!important;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}html body section.gbw-mob img{width:42px!important;height:42px!important;border-radius:12px;background:#fff;object-fit:contain;padding:3px}html body section.gbw-mob b{font-size:12.5px;line-height:1.2;font-weight:800;word-break:keep-all}html body section.gbw-mob span{font-size:9.5px;opacity:.85;letter-spacing:.04em;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}');
+    var mobList = FAM.filter(function (m) { return famKey(m[0]) !== here; });
+    var mob = document.createElement('section'); mob.className = 'gbw-mob'; mob.id = 'gip-banners-mobile'; mob.setAttribute('aria-label', 'GIP 패밀리 ' + mobList.length + '곳');
+    mob.innerHTML = '<p class="gbw-k">GIP 패밀리 ' + mobList.length + '곳</p><ul>' + mobList.map(function (m) {
+      return '<li><a href="' + esc(m[0]) + '" style="' + esc(m[1]) + '"><img src="' + esc(m[5]) + '" alt="" width="42" height="42" loading="lazy" decoding="async"><b>' + esc(m[3]) + '</b><span>' + esc(m[2]) + '</span></a></li>';
+    }).join('') + '</ul>';
+    if (placed[0]) placed[0].parentNode.insertBefore(mob, placed[0]);
     // 마지막 줄이 페이지 끝에 붙으면 우측 아래 알림 카드에 가리지 않도록 여백 확보
     var last = placed[placed.length - 1];
     setTimeout(function () {
