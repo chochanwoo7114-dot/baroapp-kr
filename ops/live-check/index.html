@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>GIP 패밀리 라이브 크로스체크판</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F5F8;color:#0F1729;font:15px/1.6 "Noto Sans KR",system-ui,sans-serif}
+header{background:#0F2A4A;color:#fff;padding:24px max(4vw,16px)}h1{margin:0;font-size:clamp(22px,3vw,32px)}header p{margin:6px 0 0;color:#C9D4E8}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.sum span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-weight:800}.sum .ok{background:#16A34A;border-color:#16A34A}.sum .bad{background:#D7263D;border-color:#D7263D}
+main{max-width:1200px;margin:0 auto;padding:18px max(3vw,12px)}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+th,td{padding:10px 12px;border-bottom:1px solid #E5E7EB;text-align:left;vertical-align:top;font-size:14px}th{background:#F8FAFC;font-size:13px}td a{color:#1D4ED8;word-break:break-all}
+.b{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:800;font-size:12.5px}.b.ok{background:#DCFCE7;color:#166534}.b.no{background:#FEE2E2;color:#991B1B}.b.mid{background:#FEF3C7;color:#92400E}
+small{color:#64748B}@media(max-width:700px){td:nth-child(4),th:nth-child(4){display:none}}
+</style></head><body>
+<header><h1>GIP 패밀리 라이브 크로스체크판</h1><p>매일 09:17·17:43(KST)와 공통 레이어를 고칠 때마다 25곳 라이브 화면을 1280px·390px로 열어 점검하고, 저장소 원본과 라이브 HTML을 대조합니다.</p><div class="sum" id="sum"><span>불러오는 중…</span></div></header>
+<main><table><thead><tr><th>사이트</th><th>결과</th><th>라이브 대조</th><th>화면 점검 (1280 / 390)</th><th>문제</th></tr></thead><tbody id="tb"></tbody></table>
+<p><small>점검 항목: 응답 코드 · 스크립트 오류 · 소비자 안내 데스크 배너 24개(컴퓨터 2줄) · 우측 레일 24곳 · 삶의 신호 빨간 박스 · 가로 넘침 · 상하 빈 간격 3cm(113px) 초과 · 라이브와 원본 일치.</small></p></main>
+<script>
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('latest.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
+  document.getElementById('sum').innerHTML='<span>'+e(d.checkedAt)+'</span><span>공통 레이어 v'+e(d.sharedVersion)+'</span><span class="'+(d.pass===d.total?'ok':'bad')+'">통과 '+d.pass+' / '+d.total+'</span>';
+  document.getElementById('tb').innerHTML=d.results.map(function(r){
+    var c=r.compare.status,cb=c==='same'?'ok':(c==='skip'?'mid':'no'),cl={same:'일치',differs:'다름',unreachable:'조회 실패',skip:'-'}[c]||c;
+    var v=r.views.map(function(x){return x.w+'px: 데스크 '+x.desk+' · 레일 '+x.rail+' · 빈 간격 '+x.gaps.length}).join('<br>');
+    return '<tr><td><a href="'+e(r.url)+'" target="_blank" rel="noopener">'+e(r.url.replace(/^https:\/\//,''))+'</a></td><td><span class="b '+(r.ok?'ok':'no')+'">'+(r.ok?'통과':'확인 필요')+'</span></td><td><span class="b '+cb+'">'+cl+'</span></td><td><small>'+v+'</small></td><td>'+(r.fails.length?e(r.fails.join(' · ')):'-')+'</td></tr>';
+  }).join('');
+}).catch(function(){document.getElementById('sum').innerHTML='<span class="bad">아직 점검 결과가 없습니다 — 첫 자동 점검 후 표시됩니다.</span>'});
+</script></body></html>

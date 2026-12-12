@@ -1,0 +1,59 @@
+name: GIP 라이브 크로스체크
+# 매일 09:17(KST)·공통 레이어를 고칠 때마다 25곳 라이브 화면과 원본을 대조합니다. 무료(GitHub Actions, 공개 저장소).
+on:
+  schedule:
+    - cron: '17 0 * * *'
+    - cron: '43 8 * * *'
+  push:
+    branches: [main]
+    paths: ['shared/**', 'embed/**', 'ops/live-check/check.mjs', '.github/workflows/gip-live-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: gip-live-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 도구 설치
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1 pngjs@7 --no-save --silent
+          npx playwright install --with-deps chromium
+      - name: 배포 반영 대기 (푸시 때만)
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: 25곳 점검
+        id: run
+        run: node ops/live-check/check.mjs
+      - name: 결과 저장
+        if: always()
+        run: |
+          git config user.name "gip-live-check"
+          git config user.email "actions@users.noreply.github.com"
+          git add ops/live-check/latest.json ops/live-check/README.md || true
+          git commit -m "라이브 크로스체크 결과 $(date -u +%F_%H%M) [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push -q origin HEAD:main
+      - name: 실패 알림 (이슈)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=ops/live-check/failed.txt
+          N=$(gh issue list --label live-check --state open --json number -q '.[0].number' 2>/dev/null || true)
+          if [ -s "$F" ]; then
+            gh label create live-check --color D7263D 2>/dev/null || true
+            BODY="$(printf '라이브 크로스체크에서 문제를 찾았습니다 (%s).\n\n%s\n\n전체 결과: ops/live-check/README.md' "$(TZ=Asia/Seoul date '+%F %H:%M KST')" "$(cat $F)")"
+            if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "GIP 라이브 크로스체크 실패" --label live-check --body "$BODY"; fi
+            exit 1
+          elif [ -n "$N" ]; then
+            gh issue close "$N" --comment "다시 점검한 결과 25곳 모두 통과했습니다."
+          fi

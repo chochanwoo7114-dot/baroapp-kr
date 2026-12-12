@@ -1,5 +1,6 @@
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.9 2026-12-13: 큰 박스 맨 위(무료 진단 줄은 그 밑), 상하 빈 간격 3cm 이하, 하단 빨간 「삶의 신호 가서 내 사주 보기」, 바로앱 상자 데스크 위로
    v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」(마크+로고·작은 배너 12×2·국회일보사 운영·판매 대행 지팍스), 우측 흰 레일 접힘 상태도 24곳 모두 노출, GIP 지주 무료 도구 상자 밑 배너 12×2
    v1.7 2026-12-12: 25번째 패밀리 「한류지금 HALLYU NOW · KOREA ON.art」(gipax.kr/kwave) 추가 — 도메인 후보 koreaon.art(.net 등록 불가) — 띠·하단 안내 박스·우측 레일 모두
    v1 2026-12-08: 24개국 언어 선택(번역 연결) + 상단 패밀리 띠 24곳 동기화
@@ -8,7 +9,7 @@
    v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
    v1.4~1.6 2026-12-08: 바탕색 패밀리 배너 26곳 공통 목록(GIP 지주·Q-LENS·바로앱·핀게임 추가, 보안관 중복 제외) — 본문 배너 + 우측 레일 24곳 동일, 클릭 시 해당 홈페이지 이동 */
 (function () {
-  if (window.__gipShared) return; window.__gipShared = 'v1.1';
+  if (window.__gipShared) return; window.__gipShared = 'v1.9';
   var SITES = [
     ["GIP 지주", "https://globalinvestpartner.com/"],
     ["인텔코어", "https://intelcore.kr/"],
@@ -358,7 +359,59 @@
     hero.parentNode.insertBefore(box, hero.nextSibling);
   }
   window.GIP_FAM = FAM;
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { moreBanners(); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { hubTop(); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+
+  // v1.9 2026-12-13: ① 큰 박스 맨 위 — 무료 진단 줄(#gip-hero)은 첫 큰 박스 밑으로 ② 상하 빈 간격 3cm(113px) 이하 — 안팎 여백 48px 상한(같은 출처 iframe 포함)
+  //                   ③ 하단 「도움이 됐다면 → 삶의 신호 가서 내 사주 보기」 빨간 박스 ④ 바로앱 상자는 소비자 안내 데스크 위로
+  function placeTop(n) {
+    var hero = document.getElementById('gip-hero');
+    if (!hero) { if ((n || 0) < 40) setTimeout(function () { placeTop((n || 0) + 1); }, 150); else hubTop(); return; }
+    if (!hero.getAttribute('data-moved')) {
+      var big = null, hy = hero.getBoundingClientRect().top;
+      ['#gip-top5', '#gip-axhq', '.hero-masthead', '.h3-hero', '.gg-hero'].forEach(function (s) { var c = document.querySelector(s); if (c && c.offsetHeight > 250 && (!big || (big.compareDocumentPosition(c) & 2))) big = c; });
+      if (!big) { var nx = hero.nextElementSibling; while (nx && (/^(STYLE|SCRIPT|LINK|TEMPLATE|NOSCRIPT)$/.test(nx.tagName) || !nx.offsetHeight)) nx = nx.nextElementSibling; if (nx && nx.offsetHeight > 250 && nx.id !== 'gip-famtop') big = nx; }
+      if (big && big.getBoundingClientRect().top < hy + 3000) big.parentNode.insertBefore(hero, big.nextSibling);
+      hero.setAttribute('data-moved', '1');
+    }
+    hubTop();
+  }
+  var GAPMAX = 30;
+  function gapFix(doc) {
+    doc = doc || document; var W = doc.defaultView; if (!W || !doc.body) return;
+    var props = [['paddingTop', 'padding-top'], ['paddingBottom', 'padding-bottom'], ['marginTop', 'margin-top'], ['marginBottom', 'margin-bottom']];
+    var all = doc.body.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i]; if (/^(SCRIPT|STYLE|LINK|META|BR|svg|path|OPTION)$/i.test(e.tagName)) continue;
+      if (e.closest && e.closest('#gbr,#gip-lang,#gip-lang-panel,.gsn,.aic,dialog')) continue;
+      var cs = W.getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute') continue;
+      for (var k = 0; k < 4; k++) { var v = parseFloat(cs[props[k][0]]); if (v > GAPMAX) e.style.setProperty(props[k][1], GAPMAX + 'px', 'important'); }
+      if (cs.minHeight && parseFloat(cs.minHeight) > 0 && cs.minHeight.indexOf('px') > 0 && e.scrollHeight < parseFloat(cs.minHeight) - GAPMAX * 2 && !e.querySelector('canvas,iframe,video,img')) e.style.setProperty('min-height', '0', 'important');
+    }
+  }
+  function gapAll() {
+    try { gapFix(document); } catch (e) {}
+    [].forEach.call(document.querySelectorAll('iframe'), function (f) {
+      try { var d = f.contentDocument; if (!d || !d.body) return; gapFix(d); var h = d.body.scrollHeight + 8; if (h > 200 && f.style.height && Math.abs(parseFloat(f.style.height) - h) > 4) f.style.height = h + 'px'; } catch (e) {}
+    });
+  }
+  function sajuBox() {
+    if (document.getElementById('gip-saju') || /\/lifesignal(\/|$)/.test(location.pathname)) return;
+    addCss('gip-saju-css', '#gip-saju{max-width:1240px;margin:28px auto 0;padding:0 12px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-saju a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 22px;border-radius:18px;background:#C8102E;color:#fff!important;text-decoration:none!important;box-shadow:0 8px 22px rgba(200,16,46,.28);box-sizing:border-box}#gip-saju b{font-size:20px;font-weight:900;color:#fff}#gip-saju small{display:block;font-size:13px;font-weight:600;color:#fff;opacity:.92;margin-top:2px}#gip-saju .go{background:#fff;color:#C8102E;border-radius:999px;padding:9px 18px;font-weight:900;font-size:16px;white-space:nowrap}#gip-saju a:hover .go,#gip-saju a:focus-visible .go{background:#FFE4E6}#gip-saju a:focus-visible{outline:3px solid #111;outline-offset:3px}');
+    var d = document.createElement('div'); d.id = 'gip-saju';
+    d.innerHTML = '<a href="https://www.gipax.kr/lifesignal/"><span><b>도움이 됐다면</b><small>GIP 패밀리 「삶의 신호」 — 무료 오늘의 운세·띠별 운세·AI 사주</small></span><span class="go">삶의 신호 가서 내 사주 보기 →</span></a>';
+    var desk = document.getElementById('gip-desk'); if (desk && desk.parentNode) desk.parentNode.insertBefore(d, desk);
+  }
+  var BARO_ID = { 'globalinvestpartner.com': 'hub', 'intelcore.kr': 'intelcore', 'intelcore.kr/qlens': 'qlens', 'intelcore.kr/solo': 'solo', 'newsengineai.com': 'newsengine', 'fingame.kr': 'fingame', 'kidsmoneyai.com': 'kidsmoney', 'bojo24.co.kr': 'bojo24', 'policyfund.co.kr': 'policyfund', 'bizauto.co.kr': 'bizauto', 'gipax.kr': 'aitx', 'gipax.kr/agentbuild': 'agentbuild', 'gipax.kr/content': 'content', 'gipax.kr/creator': 'creator', 'matgimai.com': 'matgimai' };
+  function baroBox() {
+    var desk = document.getElementById('gip-desk'); if (!desk || location.hostname.replace(/^www\./, '') === 'baroapp.kr') return;
+    var box = document.getElementById('baroapp-widget');
+    if (!box) { box = document.createElement('div'); box.id = 'baroapp-widget'; }
+    var saju = document.getElementById('gip-saju'), ref = saju || desk;
+    if (box.nextElementSibling !== ref) ref.parentNode.insertBefore(box, ref);
+    if (!document.querySelector('script[src*="baroapp.kr/embed/widget.js"]')) {
+      var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
+    }
+  }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { moreBanners(); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { sajuBox(); } catch (e) {} try { baroBox(); setTimeout(baroBox, 2000); setTimeout(baroBox, 5000); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
