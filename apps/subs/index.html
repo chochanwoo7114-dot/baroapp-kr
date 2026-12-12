@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구독료 정리 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="OTT·음악·쇼핑 멤버십·AI 도구처럼 매달·매년 빠져나가는 구독을 한 줄씩 적으면 한 달·1년·10년 합계와 비싼 순서를 보여 주고, 잘 안 쓰는 구독을 끊으면 얼마를 아끼는지 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/subs/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="구독료 정리 계산기 — 설치 없이 바로"><meta property="og:description" content="OTT·음악·쇼핑 멤버십·AI 도구처럼 매달·매년 빠져나가는 구독을 한 줄씩 적으면 한 달·1년·10년 합계와 비싼 순서를 보여 주고, 잘 안 쓰는 구독을 끊으면 얼마를 아끼는지 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/subs/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "구독료 정리 계산기 — 바로앱", "url": "https://baroapp.kr/apps/subs/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="subs">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>구독료 정리 계산기</h1><p>OTT·음악·쇼핑 멤버십·AI 도구처럼 매달·매년 빠져나가는 구독을 한 줄씩 적으면 한 달·1년·10년 합계와 비싼 순서를 보여 주고, 잘 안 쓰는 구독을 끊으면 얼마를 아끼는지 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">구독 목록 (한 줄에 하나: 이름 금액 월/년/주 [안씀])</label><textarea id="tx" rows="7">영상 OTT 13,500 월
+음악 스트리밍 11,000 월
+쇼핑 멤버십 7,900 월
+AI 도구 29,000 월
+클라우드 저장공간 24,000 년
+헬스장 60,000 월 안씀</textarea><small>금액은 예시예요. 카드 명세서를 보고 내 금액으로 바꾸세요. 기간을 안 적으면 '월'로 봐요. 잘 안 쓰면 끝에 '안씀'.</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·생활 편의용 정리 도구이며 금융상품이나 투자를 권유하지 않습니다. 연 결제는 12로, 주 결제는 52주 ÷ 12달로 나눠 한 달 금액으로 바꿨습니다. 해지 조건과 위약금은 각 서비스 약관을 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var o=$('out'),L=[],bad=[];
+$('tx').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var ms=l.match(/[0-9][0-9,]*/g);if(!ms){bad.push(l);return}var am=ms[ms.length-1],pos=l.lastIndexOf(am),nm=l.slice(0,pos).trim()||'구독',rest=l.slice(pos+am.length),a=BARO.num(am),per=/년|연/.test(rest)?'년':/주/.test(rest)?'주':'월',mo=per==='년'?a/12:per==='주'?a*52/12:a;L.push({n:nm,a:a,p:per,m:mo,x:/안\s*씀|해지/.test(rest)});});
+if(!L.length){o.innerHTML='"넷플릭스 13500 월" 처럼 적어 주세요.';window._r='';return;}
+var M=0,X=0;L.forEach(function(s){M+=s.m;if(s.x)X+=s.m;});L.sort(function(a,b){return b.m-a.m});
+o.innerHTML='<div>구독 '+L.length+'개 · 하루 약 '+BARO.won(M*12/365)+'</div><div class="big">한 달 '+BARO.won(M)+'</div><div>1년 '+BARO.won(M*12)+' · 10년이면 '+BARO.won(M*120)+'</div>'+
+'<table><tr><th>구독</th><th>결제</th><th>한 달 환산</th></tr>'+L.map(function(s){return '<tr><td>'+BARO.esc(s.n)+(s.x?' <b style="color:#c0392b">안씀</b>':'')+'</td><td>'+BARO.won(s.a)+'/'+s.p+'</td><td>'+BARO.won(s.m)+'</td></tr>'}).join('')+'</table>'+
+(X>0?'<p><b>안 쓰는 구독을 끊으면 1년에 '+BARO.won(X*12)+' 아껴요.</b> (한 달 '+BARO.won(X)+')</p>':'<p>잘 안 쓰는 구독 끝에 \'안씀\'을 적으면 끊었을 때 아끼는 돈을 계산해 드려요.</p>')+
+(bad.length?'<p style="color:#c0392b">금액을 못 읽은 줄: '+BARO.esc(bad.join(', '))+'</p>':'')+
+'<p>아낀 돈을 어디에 둘지는 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 모으면 얼마가 되는지는 <a href="/apps/compound/">복리 계산기</a>로 이어서 보세요.</p>';
+window._r='내 구독료 한 달 '+BARO.won(M)+', 1년이면 '+BARO.won(M*12)+(X>0?' — 안 쓰는 것만 끊어도 1년 '+BARO.won(X*12)+' 절약':'');}
+$('tx').addEventListener('input',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 구독료 정리 계산기 https://baroapp.kr/apps/subs/');};
+$('shareBtn').onclick=function(){BARO.share('구독료 정리 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

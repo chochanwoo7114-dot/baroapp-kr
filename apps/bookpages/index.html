@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>책 쪽수·책등 두께 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="원고 글자 수와 한 쪽에 들어가는 글자 수, 장 수, 앞뒤 부속 쪽을 넣으면 예상 쪽수와 인쇄 대수에 맞춘 최종 쪽수, 종이 두께로 책등(세네카) 두께를 계산합니다. 원고를 붙여 넣으면 글자 수도 자동으로 셉니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/bookpages/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="책 쪽수·책등 두께 계산기 — 설치 없이 바로"><meta property="og:description" content="원고 글자 수와 한 쪽에 들어가는 글자 수, 장 수, 앞뒤 부속 쪽을 넣으면 예상 쪽수와 인쇄 대수에 맞춘 최종 쪽수, 종이 두께로 책등(세네카) 두께를 계산합니다. 원고를 붙여 넣으면 글자 수도 자동으로 셉니다."><meta property="og:url" content="https://baroapp.kr/apps/bookpages/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "책 쪽수·책등 두께 계산기 — 바로앱", "url": "https://baroapp.kr/apps/bookpages/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="bookpages">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>책 쪽수·책등 두께 계산기</h1><p>원고 글자 수와 한 쪽에 들어가는 글자 수, 장 수, 앞뒤 부속 쪽을 넣으면 예상 쪽수와 인쇄 대수에 맞춘 최종 쪽수, 종이 두께로 책등(세네카) 두께를 계산합니다. 원고를 붙여 넣으면 글자 수도 자동으로 셉니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">원고 붙여 넣기 (선택)</label><textarea id="tx" rows="3" placeholder="원고를 붙여 넣으면 아래 글자 수가 자동으로 바뀌어요"></textarea></div>
+<div class="row2"><div class="field"><label for="ch">원고 글자 수(공백 포함)</label><input id="ch" inputmode="numeric" value="150,000"></div>
+<div class="field"><label for="pp">한 쪽 글자 수</label><input id="pp" inputmode="numeric" value="650"><small>예시값 — 견본 책 한 쪽의 글자를 세어 넣으세요</small></div></div>
+<div class="row2"><div class="field"><label for="nc">장(챕터) 수</label><input id="nc" inputmode="numeric" value="10"></div>
+<div class="field"><label for="ce">장마다 더해지는 쪽</label><input id="ce" inputmode="decimal" value="1"><small>장 제목 쪽·빈 쪽</small></div></div>
+<div class="row2"><div class="field"><label for="fm">앞뒤 부속 쪽</label><input id="fm" inputmode="numeric" value="16"><small>표제지·차례·머리말·판권</small></div>
+<div class="field"><label for="im">그림·표 전용 쪽</label><input id="im" inputmode="numeric" value="0"></div></div>
+<div class="row2"><div class="field"><label for="un">인쇄 대수 단위</label><select id="un"><option value="16" selected>16쪽 (1대)</option><option value="8">8쪽</option><option value="4">4쪽</option><option value="2">2쪽 (맞추지 않음)</option></select></div>
+<div class="field"><label for="th">종이 한 장 두께(mm)</label><input id="th" inputmode="decimal" value="0.1"><small>예시값 — 인쇄소에 받은 값으로 바꾸세요</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">출판 기획용 어림 계산입니다. 한 쪽 글자 수와 종이 두께는 예시값이며 판형·글자 크기·줄 간격·종이 종류에 따라 크게 달라집니다. 최종 쪽수와 책등 두께는 조판 파일과 인쇄소 안내로 확정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},o=$('out'),C=g('ch'),P=g('pp'),U=+$('un').value||16;
+if(C<=0||P<=0){o.innerHTML='원고 글자 수와 한 쪽 글자 수를 넣어 주세요.';window._r='';return;}
+var body=Math.ceil(C/P),ex=Math.ceil(g('nc')*g('ce')),raw=body+ex+g('fm')+g('im'),fin=Math.ceil(raw/U)*U,sp=fin/2*g('th');
+o.innerHTML='<div>예상 쪽수 '+raw.toLocaleString('ko-KR')+'쪽 → '+U+'쪽 단위로 맞추면</div><div class="big">'+fin.toLocaleString('ko-KR')+'쪽 · 책등 '+(Math.round(sp*10)/10)+'mm</div><div>원고지(200자) '+Math.ceil(C/200).toLocaleString('ko-KR')+'매 분량</div>'+
+'<table><tr><th>항목</th><th>쪽</th></tr><tr><td>본문 (글자 수 ÷ 한 쪽 글자 수)</td><td>'+body.toLocaleString('ko-KR')+'</td></tr><tr><td>장 시작 쪽</td><td>'+ex+'</td></tr><tr><td>앞뒤 부속</td><td>'+g('fm')+'</td></tr><tr><td>그림·표</td><td>'+g('im')+'</td></tr><tr><td>대수 맞춤으로 늘어난 빈 쪽</td><td>'+(fin-raw)+'</td></tr></table>'+
+'<p>책등 두께 = 최종 쪽수 ÷ 2 × 종이 한 장 두께. 표지 종이·코팅 두께는 빠져 있으니 표지 시안 전 인쇄소 확인값을 쓰세요. '+(fin-raw>=U/2?'빈 쪽이 많으니 내용을 조금 줄이면 '+U+'쪽(한 대)을 덜 쓸 수 있어요.':'')+'</p>'+
+'<p>정가와 부수가 정해졌다면 <a href="/apps/royalty/">책 인세 계산기</a>로 작가 수입도 확인해 보세요.</p>';
+window._r='원고 '+C.toLocaleString('ko-KR')+'자 → 책 '+fin.toLocaleString('ko-KR')+'쪽, 책등 약 '+(Math.round(sp*10)/10)+'mm';}
+$('tx').addEventListener('input',function(){var t=this.value.replace(/\r?\n/g,'');if(t.length)$('ch').value=t.length.toLocaleString('ko-KR');calc();});
+['ch','pp','nc','ce','fm','im','un','th'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 책 쪽수·책등 두께 계산기 https://baroapp.kr/apps/bookpages/');};
+$('shareBtn').onclick=function(){BARO.share('책 쪽수·책등 두께 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고객 생애가치(LTV)·CAC 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="고객 1명의 한 달 평균 결제액·매출총이익률·월 이탈률과 고객 1명을 데려오는 비용(CAC)을 넣으면 LTV, LTV÷CAC 배수, 광고비를 회수하는 데 걸리는 개월 수를 계산합니다. 구독 서비스·정기 배송·학원·헬스장에 맞습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/ltv/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="고객 생애가치(LTV)·CAC 계산기 — 설치 없이 바로"><meta property="og:description" content="고객 1명의 한 달 평균 결제액·매출총이익률·월 이탈률과 고객 1명을 데려오는 비용(CAC)을 넣으면 LTV, LTV÷CAC 배수, 광고비를 회수하는 데 걸리는 개월 수를 계산합니다. 구독 서비스·정기 배송·학원·헬스장에 맞습니다."><meta property="og:url" content="https://baroapp.kr/apps/ltv/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "고객 생애가치(LTV)·CAC 계산기 — 바로앱", "url": "https://baroapp.kr/apps/ltv/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="ltv">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>고객 생애가치(LTV)·CAC 계산기</h1><p>고객 1명의 한 달 평균 결제액·매출총이익률·월 이탈률과 고객 1명을 데려오는 비용(CAC)을 넣으면 LTV, LTV÷CAC 배수, 광고비를 회수하는 데 걸리는 개월 수를 계산합니다. 구독 서비스·정기 배송·학원·헬스장에 맞습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ar">고객 1명 한 달 평균 결제액(원)</label><input id="ar" inputmode="numeric" value="30,000"></div>
+<div class="field"><label for="gm">매출총이익률(%)</label><input id="gm" inputmode="decimal" value="60"><small>(매출−원가)÷매출</small></div></div>
+<div class="row2"><div class="field"><label for="ch">월 이탈률(%)</label><input id="ch" inputmode="decimal" value="5"><small>한 달에 그만두는 고객 비율</small></div>
+<div class="field"><label for="cac">고객 1명 획득 비용 CAC(원)</label><input id="cac" inputmode="numeric" value="120,000"><small>광고·영업비 ÷ 새 고객 수</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">이탈률이 매달 같다고 가정한 단순 LTV 계산 예시이며 할인율(돈의 시간 가치)은 반영하지 않았습니다. 3배·12개월은 흔히 쓰는 참고 기준일 뿐 업종마다 다릅니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},A=g('ar'),G=g('gm')/100,C=g('ch')/100,K=g('cac'),o=$('out');
+if(A<=0||G<=0||C<=0){o.innerHTML='결제액·이익률·이탈률을 0보다 크게 넣어 주세요.';window._r='';return;}
+var mp=A*G,life=1/C,L=mp*life,r=K>0?L/K:Infinity,pb=K>0?K/mp:0,grade=r>=3?'✅ 건강해요 (3배 이상)':r>=1?'⚠️ 남긴 하지만 빠듯해요 (1~3배)':'❌ 고객을 데려올수록 손해예요 (1배 미만)';
+o.innerHTML='<div>고객 1명이 평생 남겨 주는 이익 (LTV)</div><div class="big">'+BARO.won(L)+'</div><div>LTV÷CAC '+(isFinite(r)?(Math.round(r*10)/10)+'배':'-')+' · '+grade+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>고객 1명 한 달 이익 (결제액×이익률)</td><td>'+BARO.won(mp)+'</td></tr><tr><td>평균 유지 기간 (1÷이탈률)</td><td>'+(Math.round(life*10)/10)+'개월</td></tr><tr><td>CAC 회수 기간</td><td>'+(K>0?(Math.round(pb*10)/10)+'개월':'-')+'</td></tr><tr><td>이탈률을 1%p 낮추면 LTV</td><td>'+(C>0.01?BARO.won(mp/(C-0.01)):'-')+'</td></tr><tr><td>LTV÷CAC 3배를 지키는 최대 CAC</td><td>'+BARO.won(L/3)+'</td></tr></table>'+
+'<p>LTV÷CAC 3배, 회수 기간 12개월 안쪽을 목표로 삼는 경우가 많아요. 이탈률을 낮추는 것이 광고비를 줄이는 것보다 LTV를 더 크게 올리는 경우가 많습니다. 광고 효율은 <a href="/apps/roas/">광고 ROAS 계산기</a>로 함께 보세요.</p>';
+window._r='고객 1명 LTV '+BARO.won(L)+', LTV÷CAC '+(isFinite(r)?(Math.round(r*10)/10)+'배':'-')+(K>0?' — 광고비 회수 '+(Math.round(pb*10)/10)+'개월':'');}
+['ar','gm','ch','cac'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 고객 생애가치(LTV)·CAC 계산기 https://baroapp.kr/apps/ltv/');};
+$('shareBtn').onclick=function(){BARO.share('고객 생애가치(LTV)·CAC 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

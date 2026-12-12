@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이미지 용량 줄이기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진·이미지 파일을 고르면 가로 크기와 화질을 조절해 JPEG·WebP로 다시 저장하고, 원래 용량과 줄어든 용량을 비교해 바로 내려받게 해 줍니다. 파일은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/imgshrink/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="이미지 용량 줄이기 — 설치 없이 바로"><meta property="og:description" content="사진·이미지 파일을 고르면 가로 크기와 화질을 조절해 JPEG·WebP로 다시 저장하고, 원래 용량과 줄어든 용량을 비교해 바로 내려받게 해 줍니다. 파일은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다."><meta property="og:url" content="https://baroapp.kr/apps/imgshrink/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이미지 용량 줄이기 — 바로앱", "url": "https://baroapp.kr/apps/imgshrink/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="imgshrink">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>이미지 용량 줄이기</h1><p>사진·이미지 파일을 고르면 가로 크기와 화질을 조절해 JPEG·WebP로 다시 저장하고, 원래 용량과 줄어든 용량을 비교해 바로 내려받게 해 줍니다. 파일은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">이미지 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 파일은 서버로 보내지 않아요.</small></div>
+<div class="row2"><div class="field"><label for="mw">최대 가로 크기</label><select id="mw"><option value="0">원본 크기 유지</option><option value="2560">2560px</option><option value="1920">1920px (블로그·홈페이지)</option><option value="1280" selected>1280px (메일·메신저)</option><option value="1080">1080px (인스타그램)</option><option value="800">800px (상세페이지 조각)</option></select></div>
+<div class="field"><label for="tp">저장 형식</label><select id="tp"><option value="image/jpeg">JPEG (어디서나 열림)</option><option value="image/webp">WebP (더 작음)</option></select></div></div>
+<div class="field"><label for="q">화질 <b id="qv">80</b>%</label><input id="q" type="range" min="30" max="100" step="5" value="80" style="padding:0"></div>
+<div class="result" id="out" aria-live="polite">예시 이미지를 준비하는 중…</div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">이미지는 브라우저 안에서만 다시 저장되고 서버로 올라가지 않습니다. 사진의 촬영 정보(위치·기기 등 EXIF)는 새 파일에 담기지 않습니다. 남의 사진은 저작권자의 허락을 받고 쓰세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var IM=null,SZ=0,NM='예시 이미지',U0=null,TM=null;
+function kb(b){return b>=1048576?(b/1048576).toFixed(2)+'MB':Math.max(1,Math.round(b/1024)).toLocaleString('ko-KR')+'KB'}
+function load(blob){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;run()};im.onerror=function(){$('out').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1600;c.height=1000;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,1600,1000);g.addColorStop(0,'#0F2347');g.addColorStop(1,'#E5B324');x.fillStyle=g;x.fillRect(0,0,1600,1000);
+for(var i=0;i<300;i++){x.fillStyle='hsla('+(i*37%360)+',70%,60%,.45)';x.beginPath();x.arc((i*97)%1600,(i*53)%1000,8+i%40,0,7);x.fill()}x.fillStyle='#fff';x.font='bold 96px sans-serif';x.fillText('BARO APP 예시',300,530);
+c.toBlob(function(b){if(IM)return;SZ=b.size;NM='예시 이미지.png';load(b)},'image/png')}
+function run(){if(!IM)return;var o=$('out'),W0=IM.naturalWidth,H0=IM.naturalHeight,mw=+$('mw').value||W0,s=Math.min(1,mw/W0),w=Math.max(1,Math.round(W0*s)),h=Math.max(1,Math.round(H0*s)),tp=$('tp').value,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
+if(tp==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(IM,0,0,w,h);
+c.toBlob(function(b){if(!b){o.innerHTML='이 브라우저에서는 이 형식으로 저장할 수 없어요. JPEG를 골라 주세요.';return}
+if(U0)URL.revokeObjectURL(U0);U0=URL.createObjectURL(b);var ext=b.type==='image/webp'?'webp':b.type==='image/png'?'png':'jpg',fn=NM.replace(/\.[^.]+$/,'')+'_small.'+ext,pct=Math.round((1-b.size/SZ)*100);
+o.innerHTML='<div>'+BARO.esc(NM)+' · '+W0+'×'+H0+'px → '+w+'×'+h+'px</div><div class="big">'+kb(SZ)+' → '+kb(b.size)+'</div><div>'+(pct>0?pct+'% 줄었어요':'용량이 줄지 않았어요. 화질을 낮추거나 가로 크기를 줄여 보세요')+(b.type!==tp?' (이 브라우저는 WebP 대신 '+ext.toUpperCase()+'로 저장해요)':'')+'</div>'+
+'<p style="margin:12px 0"><a class="btn navy" id="dl" href="'+U0+'" download="'+BARO.esc(fn)+'">⬇ 줄인 이미지 내려받기</a></p>'+
+'<img src="'+U0+'" alt="줄인 이미지 미리보기" style="max-width:100%;height:auto;border-radius:10px;display:block">'+
+'<p>상세페이지에 올릴 문구는 <a href="/apps/pagecheck/">상세페이지 문구 점검기</a>로, 인스타 글은 <a href="/apps/hashtag/">해시태그 만들기</a>로 이어서 준비하세요.</p>';
+window._r='사진 용량 '+kb(SZ)+' → '+kb(b.size)+(pct>0?' ('+pct+'% 줄임)':'')+', 설치 없이 브라우저에서 바로';},tp,(+$('q').value)/100)}
+function later(){clearTimeout(TM);TM=setTimeout(run,150)}
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;SZ=fl.size;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});
+$('q').addEventListener('input',function(){$('qv').textContent=this.value;later()});['mw','tp'].forEach(function(i){$(i).addEventListener('change',run)});sample();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 이미지 용량 줄이기 https://baroapp.kr/apps/imgshrink/');};
+$('shareBtn').onclick=function(){BARO.share('이미지 용량 줄이기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

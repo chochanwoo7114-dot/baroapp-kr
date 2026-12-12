@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차 유지비 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="한 달 주행거리·연비·주유 단가와 보험료·자동차세·정비비·주차비·할부금을 넣으면 내 차의 한 달·1년 유지비와 1km 달릴 때 드는 돈, 항목별 비중을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/carcost/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="자동차 유지비 계산기 — 설치 없이 바로"><meta property="og:description" content="한 달 주행거리·연비·주유 단가와 보험료·자동차세·정비비·주차비·할부금을 넣으면 내 차의 한 달·1년 유지비와 1km 달릴 때 드는 돈, 항목별 비중을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/carcost/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자동차 유지비 계산기 — 바로앱", "url": "https://baroapp.kr/apps/carcost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="carcost">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>자동차 유지비 계산기</h1><p>한 달 주행거리·연비·주유 단가와 보험료·자동차세·정비비·주차비·할부금을 넣으면 내 차의 한 달·1년 유지비와 1km 달릴 때 드는 돈, 항목별 비중을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="km">한 달 주행거리(km)</label><input id="km" inputmode="numeric" value="1,250"><small>1년 1만 5천 km면 1,250</small></div>
+<div class="field"><label for="ef">연비(km/L)</label><input id="ef" inputmode="decimal" value="12"><small>전기차는 km/kWh</small></div></div>
+<div class="row2"><div class="field"><label for="fp">주유 단가(원/L)</label><input id="fp" inputmode="numeric" value="1,700"><small>내가 주로 넣는 주유소 가격 (전기차는 충전 단가)</small></div>
+<div class="field"><label for="ins">자동차보험료(원/년)</label><input id="ins" inputmode="numeric" value="900,000"></div></div>
+<div class="row2"><div class="field"><label for="tax">자동차세(원/년)</label><input id="tax" inputmode="numeric" value="300,000"><small>고지서 금액(지방교육세 포함)</small></div>
+<div class="field"><label for="mt">정비·소모품(원/년)</label><input id="mt" inputmode="numeric" value="500,000"><small>엔진오일·타이어·세차 등</small></div></div>
+<div class="row2"><div class="field"><label for="pk">주차·통행료(원/월)</label><input id="pk" inputmode="numeric" value="100,000"></div>
+<div class="field"><label for="ln">할부·리스(원/월)</label><input id="ln" inputmode="numeric" value="0"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·생활 편의용 계산 예시이며 금융상품이나 투자를 권유하지 않습니다. 기본값은 예시이니 내 보험 증권·자동차세 고지서·주유 영수증 금액으로 바꿔 넣으세요. 감가상각(차값 하락)은 빠져 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},km=g('km'),ef=g('ef'),o=$('out');
+var I=[['기름값(충전비)',ef>0?km/ef*g('fp'):0],['보험료',g('ins')/12],['자동차세',g('tax')/12],['정비·소모품',g('mt')/12],['주차·통행료',g('pk')],['할부·리스',g('ln')]],M=0;
+I.forEach(function(x){M+=x[1]});if(M<=0){o.innerHTML='금액을 넣어 주세요.';window._r='';return;}
+var pk=km>0?M/km:0;
+o.innerHTML='<div>내 차 한 달 유지비</div><div class="big">'+BARO.won(M)+'</div><div>1년 '+BARO.won(M*12)+(km>0?' · 1km당 '+BARO.won(pk):'')+'</div>'+
+'<table><tr><th>항목</th><th>한 달</th><th>비중</th></tr>'+I.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+BARO.won(x[1])+'</td><td>'+Math.round(x[1]/M*100)+'%</td></tr>'}).join('')+'</table>'+
+(km>0&&ef>0?'<p>한 달 기름 '+(Math.round(km/ef*10)/10).toLocaleString('ko-KR')+'L. 주유 단가가 100원 오르면 한 달 '+BARO.won(km/ef*100)+' 더 들어요.</p>':'')+
+'<p>할부로 살 계획이라면 <a href="/apps/carloan/">자동차 할부 계산기</a>로 매달 낼 돈을 먼저 확인하세요.</p>';
+window._r='내 차 유지비 한 달 '+BARO.won(M)+', 1년 '+BARO.won(M*12)+(km>0?' — 1km 달릴 때마다 '+BARO.won(pk):'');}
+['km','ef','fp','ins','tax','mt','pk','ln'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자동차 유지비 계산기 https://baroapp.kr/apps/carcost/');};
+$('shareBtn').onclick=function(){BARO.share('자동차 유지비 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

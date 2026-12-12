@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이메일 서명 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="이름·직함·회사·전화·이메일·웹사이트를 넣으면 지메일·아웃룩·네이버 메일에 붙여 넣을 수 있는 깔끔한 이메일 서명을 만들어 주고, 서식 그대로 또는 HTML 코드로 복사할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/signature/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="이메일 서명 만들기 — 설치 없이 바로"><meta property="og:description" content="이름·직함·회사·전화·이메일·웹사이트를 넣으면 지메일·아웃룩·네이버 메일에 붙여 넣을 수 있는 깔끔한 이메일 서명을 만들어 주고, 서식 그대로 또는 HTML 코드로 복사할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/signature/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이메일 서명 만들기 — 바로앱", "url": "https://baroapp.kr/apps/signature/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="signature">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>이메일 서명 만들기</h1><p>이름·직함·회사·전화·이메일·웹사이트를 넣으면 지메일·아웃룩·네이버 메일에 붙여 넣을 수 있는 깔끔한 이메일 서명을 만들어 주고, 서식 그대로 또는 HTML 코드로 복사할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="n">이름</label><input id="n" value="홍길동"></div>
+<div class="field"><label for="j">직함·부서</label><input id="j" value="대표"></div></div>
+<div class="row2"><div class="field"><label for="co">회사</label><input id="co" value="바로상사"></div>
+<div class="field"><label for="ph">전화</label><input id="ph" inputmode="tel" value="010-1234-5678"></div></div>
+<div class="row2"><div class="field"><label for="em">이메일</label><input id="em" inputmode="email" value="hong@example.com"></div>
+<div class="field"><label for="web">웹사이트</label><input id="web" inputmode="url" value="https://example.com"></div></div>
+<div class="field"><label for="ad">주소 (선택)</label><input id="ad" value=""></div>
+<div class="row2"><div class="field"><label for="sl">한 줄 문구 (선택)</label><input id="sl" value="설치 없이 바로 쓰는 업무 도구를 만듭니다"></div>
+<div class="field"><label for="col">포인트 색</label><select id="col"><option value="#0F2347">네이비</option><option value="#B8860B">골드</option><option value="#1E7A4C">그린</option><option value="#B03A2E">레드</option><option value="#555555">그레이</option></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="cpRich">서명 복사 (서식 포함)</button><button type="button" class="btn ghost" id="cpHtml">HTML 코드 복사</button></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">기본값은 예시입니다. 서명은 이 기기 안에서만 만들어지며, 메일 프로그램에 따라 글꼴·여백이 조금 달라 보일 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var SIG='',TXT='';
+function v(i){return $(i).value.trim()}
+function calc(){var e=BARO.esc,c=$('col').value,N=v('n'),J=v('j'),CO=v('co'),P=v('ph'),E=v('em'),W=v('web'),A=v('ad'),S=v('sl'),o=$('out');
+if(!N&&!CO){o.innerHTML='이름이나 회사를 넣어 주세요.';SIG='';window._r='';return;}
+var wh=W;if(W&&!/^https?:\/\//i.test(W)&&/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(W))wh='https://'+W;var wok=/^https?:\/\/[^\s<>"]+$/i.test(wh),eok=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(E);
+var L=[];if(J||CO)L.push(e([J,CO].filter(Boolean).join(' | ')));var cl=[];if(P)cl.push('T. '+e(P));if(E)cl.push('E. '+(eok?'<a href="mailto:'+e(E)+'" style="color:'+c+';text-decoration:none">'+e(E)+'</a>':e(E)));if(cl.length)L.push(cl.join('&nbsp;&nbsp;'));
+if(W)L.push(wok?'<a href="'+e(wh)+'" style="color:'+c+';text-decoration:none">'+e(W.replace(/^https?:\/\//i,'').replace(/\/$/,''))+'</a>':e(W));
+SIG='<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,\'Malgun Gothic\',\'Apple SD Gothic Neo\',sans-serif;font-size:13px;color:#333333;line-height:1.6"><tr><td style="border-left:4px solid '+c+';padding:2px 0 2px 12px">'+
+(N?'<div style="font-size:16px;font-weight:bold;color:'+c+'">'+e(N)+'</div>':'')+L.map(function(x){return '<div>'+x+'</div>'}).join('')+(A?'<div style="color:#777777;font-size:12px">'+e(A)+'</div>':'')+(S?'<div style="color:#777777;font-size:12px;font-style:italic">'+e(S)+'</div>':'')+'</td></tr></table>';
+TXT=[N,[J,CO].filter(Boolean).join(' | '),[P&&'T. '+P,E&&'E. '+E].filter(Boolean).join('  '),W,A,S].filter(Boolean).join('\n');
+o.innerHTML='<div>미리보기</div><div id="sigbox" style="background:#fff;border-radius:10px;padding:16px;margin:8px 0;overflow-x:auto">'+SIG+'</div>'+
+'<p><b>붙여 넣는 곳</b> — 지메일: 설정 → 모든 설정 보기 → 서명 · 아웃룩: 설정 → 메일 → 작성 및 회신 → 전자 메일 서명 · 네이버 메일: 환경설정 → 서명 관리. \'서명 복사(서식 포함)\'를 누른 뒤 서명 칸에 붙여 넣으세요.</p>'+
+(W&&!wok?'<p style="color:#c0392b">웹사이트 주소를 링크로 만들 수 없어 글자로만 넣었어요. https:// 로 시작하게 적어 주세요.</p>':'')+(E&&!eok?'<p style="color:#c0392b">이메일 형식을 확인해 주세요.</p>':'')+
+'<p>첫 메일 본문은 <a href="/apps/bizmail/">업무 메일 만들기</a>로 10초 만에 써 보세요.</p>';
+window._r=TXT;}
+function fb(){var b=$('sigbox');if(!b)return;var r=document.createRange();r.selectNodeContents(b);var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(x){}s.removeAllRanges();BARO.toast(ok?'서명을 복사했어요. 메일 서명 칸에 붙여 넣으세요':'미리보기를 길게 눌러 복사하세요');}
+$('cpRich').onclick=function(){if(!SIG)return;try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([SIG],{type:'text/html'}),'text/plain':new Blob([TXT],{type:'text/plain'})})]).then(function(){BARO.toast('서명을 복사했어요. 메일 서명 칸에 붙여 넣으세요')},fb);return;}}catch(x){}fb();};
+$('cpHtml').onclick=function(){if(SIG)BARO.copy(SIG);};
+['n','j','co','ph','em','web','ad','sl','col'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 이메일 서명 만들기 https://baroapp.kr/apps/signature/');};
+$('shareBtn').onclick=function(){BARO.share('이메일 서명 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

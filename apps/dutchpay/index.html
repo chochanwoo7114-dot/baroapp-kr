@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>더치페이 정산 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="여러 사람이 나눠 낸 금액을 한 줄씩 적으면 1인당 부담액을 계산하고, 누가 누구에게 얼마를 보내면 끝나는지 송금 횟수가 가장 적은 정산표를 만들어 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/dutchpay/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="더치페이 정산 계산기 — 설치 없이 바로"><meta property="og:description" content="여러 사람이 나눠 낸 금액을 한 줄씩 적으면 1인당 부담액을 계산하고, 누가 누구에게 얼마를 보내면 끝나는지 송금 횟수가 가장 적은 정산표를 만들어 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/dutchpay/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "더치페이 정산 계산기 — 바로앱", "url": "https://baroapp.kr/apps/dutchpay/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="dutchpay">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>더치페이 정산 계산기</h1><p>여러 사람이 나눠 낸 금액을 한 줄씩 적으면 1인당 부담액을 계산하고, 누가 누구에게 얼마를 보내면 끝나는지 송금 횟수가 가장 적은 정산표를 만들어 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">낸 돈 (한 줄에 한 사람: 이름 금액)</label><textarea id="tx" rows="5">민수 120,000
+지영 45,000
+현우 0
+서연 30,000</textarea><small>돈을 안 낸 사람도 이름 0 으로 적어 주세요. 같은 이름은 합쳐서 계산해요.</small></div>
+<div class="field"><label for="u">송금 금액 단위</label><select id="u"><option value="1">1원 단위</option><option value="10" selected>10원 단위</option><option value="100">100원 단위</option><option value="1000">1,000원 단위</option></select></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·생활 편의용 계산 도구이며 금융상품이나 투자를 권유하지 않습니다. 모두 똑같이 나누는 방식으로 계산했습니다. 실제 송금 전에 금액을 한 번 더 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var o=$('out'),M={},order=[],U=+$('u').value||1;
+$('tx').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var m=l.match(/^(.+?)[\s:=,]+([0-9][0-9,]*)\s*원?$/),nm,a;if(m){nm=m[1].trim();a=BARO.num(m[2]);}else{nm=l;a=0;}if(!(nm in M)){M[nm]=0;order.push(nm);}M[nm]+=a;});
+var N=order.length;if(N<2){o.innerHTML='두 사람 이상을 "이름 금액" 처럼 적어 주세요.';window._r='';return;}
+var T=0;order.forEach(function(k){T+=M[k]});if(T<=0){o.innerHTML='낸 돈이 모두 0원이에요. 금액을 넣어 주세요.';window._r='';return;}
+var S=T/N,cr=[],dr=[];order.forEach(function(k){var b=M[k]-S;if(b>0.005)cr.push({n:k,b:b});else if(b<-0.005)dr.push({n:k,b:-b});});
+cr.sort(function(a,b){return b.b-a.b});dr.sort(function(a,b){return b.b-a.b});
+var tx=[],i=0,j=0;while(i<dr.length&&j<cr.length){var x=Math.min(dr[i].b,cr[j].b);tx.push([dr[i].n,cr[j].n,x]);dr[i].b-=x;cr[j].b-=x;if(dr[i].b<0.005)i++;if(cr[j].b<0.005)j++;}
+var ex=0,rd=0;tx.forEach(function(t){ex+=t[2];t[3]=Math.round(t[2]/U)*U;rd+=t[3];});
+o.innerHTML='<div>'+N+'명 · 총 '+BARO.won(T)+'</div><div class="big">1인당 '+BARO.won(S)+'</div><div>보낼 송금 '+tx.length+'번이면 정산 끝</div>'+
+'<table><tr><th>보내는 사람</th><th>받는 사람</th><th>금액</th></tr>'+(tx.length?tx.map(function(t){return '<tr><td>'+BARO.esc(t[0])+'</td><td>'+BARO.esc(t[1])+'</td><td>'+BARO.won(t[3])+'</td></tr>'}).join(''):'<tr><td colspan="3">모두 똑같이 냈어요. 보낼 돈이 없어요.</td></tr>')+'</table>'+
+'<table><tr><th>이름</th><th>낸 돈</th><th>더 낸 돈(+)/덜 낸 돈(−)</th></tr>'+order.map(function(k){var b=M[k]-S;return '<tr><td>'+BARO.esc(k)+'</td><td>'+BARO.won(M[k])+'</td><td>'+(b>=0?'+':'−')+BARO.won(Math.abs(b))+'</td></tr>'}).join('')+'</table>'+
+(Math.abs(rd-ex)>=1?'<p>'+U.toLocaleString('ko-KR')+'원 단위로 맞추느라 송금 합계가 '+BARO.won(Math.abs(rd-ex))+' '+(rd>ex?'많아요':'적어요')+'. 받는 사람끼리 조정하세요.</p>':'')+
+'<p>모임 통장이 따로 있다면 <a href="/apps/splitbank/">월급 통장 쪼개기</a>로 매달 모임비도 미리 떼어 두세요.</p>';
+window._r=N+'명 총 '+BARO.won(T)+' → 1인당 '+BARO.won(S)+', 송금 '+tx.length+'번이면 정산 끝\n'+tx.map(function(t){return t[0]+' → '+t[1]+' '+BARO.won(t[3])}).join('\n');}
+['tx','u'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 더치페이 정산 계산기 https://baroapp.kr/apps/dutchpay/');};
+$('shareBtn').onclick=function(){BARO.share('더치페이 정산 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

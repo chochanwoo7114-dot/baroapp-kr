@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광고 ROAS 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="광고비·광고 매출·판매가·개당 비용을 넣으면 ROAS와 손익분기 ROAS, 광고로 실제 남은 이익, 주문 1건 획득 비용(CPA)과 감당할 수 있는 최대 CPA를 계산해 광고를 늘릴지 줄일지 판단을 돕습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/roas/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="광고 ROAS 계산기 — 설치 없이 바로"><meta property="og:description" content="광고비·광고 매출·판매가·개당 비용을 넣으면 ROAS와 손익분기 ROAS, 광고로 실제 남은 이익, 주문 1건 획득 비용(CPA)과 감당할 수 있는 최대 CPA를 계산해 광고를 늘릴지 줄일지 판단을 돕습니다."><meta property="og:url" content="https://baroapp.kr/apps/roas/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "광고 ROAS 계산기 — 바로앱", "url": "https://baroapp.kr/apps/roas/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="roas">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>광고 ROAS 계산기</h1><p>광고비·광고 매출·판매가·개당 비용을 넣으면 ROAS와 손익분기 ROAS, 광고로 실제 남은 이익, 주문 1건 획득 비용(CPA)과 감당할 수 있는 최대 CPA를 계산해 광고를 늘릴지 줄일지 판단을 돕습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ad">광고비(원)</label><input id="ad" inputmode="numeric" value="1,000,000"></div>
+<div class="field"><label for="rv">광고로 생긴 매출(원)</label><input id="rv" inputmode="numeric" value="3,500,000"></div></div>
+<div class="row2"><div class="field"><label for="pr">판매가(원, 1개)</label><input id="pr" inputmode="numeric" value="35,000"></div>
+<div class="field"><label for="cs">개당 비용(원)</label><input id="cs" inputmode="numeric" value="21,000"><small>원가+포장·배송+플랫폼 수수료</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">경영 판단을 돕는 단순 계산 예시입니다. 광고 매출은 광고 관리자에 잡힌 전환 매출 기준이며, 반품·쿠폰·재구매 효과와 고정비는 빠져 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},A=g('ad'),R=g('rv'),P=g('pr'),C=g('cs'),o=$('out');
+if(A<=0||P<=0){o.innerHTML='광고비와 판매가를 넣어 주세요.';window._r='';return;}
+var mg=(P-C)/P,roas=R/A*100,be=mg>0?100/mg:Infinity,pf=R*mg-A,n=R/P,cpa=n>0?A/n:Infinity,mx=P-C,ok=pf>=0;
+o.innerHTML='<div>ROAS (광고비 1원당 매출)</div><div class="big">'+Math.round(roas).toLocaleString('ko-KR')+'%</div><div>손익분기 ROAS '+(isFinite(be)?Math.round(be).toLocaleString('ko-KR')+'%':'— (팔수록 손해)')+' · '+(ok?'✅ 광고로 이익이 나고 있어요':'⚠️ 광고할수록 손해예요')+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>마진율 (판매가−개당 비용)÷판매가</td><td>'+(Math.round(mg*1000)/10)+'%</td></tr><tr><td>광고로 판 개수</td><td>'+(Math.round(n*10)/10).toLocaleString('ko-KR')+'개</td></tr><tr><td>광고 뒤 남은 이익 (매출×마진율−광고비)</td><td>'+(pf<0?'−':'')+BARO.won(Math.abs(pf))+'</td></tr><tr><td>주문 1건 광고비 (CPA)</td><td>'+(isFinite(cpa)?BARO.won(cpa):'-')+'</td></tr><tr><td>감당 가능한 최대 CPA (개당 이익)</td><td>'+BARO.won(Math.max(0,mx))+'</td></tr></table>'+
+'<p>'+(ok?'ROAS가 손익분기보다 '+Math.round(roas-be)+'%p 높아요. 같은 효율이 유지되는지 보면서 예산을 조금씩 늘려 보세요.':(mg<=0?'개당 비용이 판매가보다 커요. 광고보다 가격·원가부터 점검하세요.':'ROAS를 '+Math.round(be)+'% 이상으로 올리거나 개당 비용을 줄여야 해요.'))+' 가격 구조는 <a href="/apps/margin/">1인 사업 마진 계산기</a>, 본전 판매량은 <a href="/apps/bep/">손익분기점 계산기</a>로 이어서 보세요.</p>';
+window._r='광고 ROAS '+Math.round(roas)+'% (손익분기 '+(isFinite(be)?Math.round(be)+'%':'-')+') — 광고 뒤 '+(pf<0?'손실 ':'이익 ')+BARO.won(Math.abs(pf));}
+['ad','rv','pr','cs'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 광고 ROAS 계산기 https://baroapp.kr/apps/roas/');};
+$('shareBtn').onclick=function(){BARO.share('광고 ROAS 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재고 발주점 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="하루 평균·최대 판매량과 입고까지 걸리는 기간을 넣으면 안전재고와 발주점(재고가 몇 개 남았을 때 주문할지), 지금 재고로 며칠 버티는지, 이번에 몇 개를 주문하면 되는지 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/reorder/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="재고 발주점 계산기 — 설치 없이 바로"><meta property="og:description" content="하루 평균·최대 판매량과 입고까지 걸리는 기간을 넣으면 안전재고와 발주점(재고가 몇 개 남았을 때 주문할지), 지금 재고로 며칠 버티는지, 이번에 몇 개를 주문하면 되는지 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/reorder/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "재고 발주점 계산기 — 바로앱", "url": "https://baroapp.kr/apps/reorder/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="reorder">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>재고 발주점 계산기</h1><p>하루 평균·최대 판매량과 입고까지 걸리는 기간을 넣으면 안전재고와 발주점(재고가 몇 개 남았을 때 주문할지), 지금 재고로 며칠 버티는지, 이번에 몇 개를 주문하면 되는지 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="da">하루 평균 판매량(개)</label><input id="da" inputmode="decimal" value="20"></div>
+<div class="field"><label for="dm">하루 최대 판매량(개)</label><input id="dm" inputmode="decimal" value="35"><small>최근 한두 달 중 가장 많이 팔린 날</small></div></div>
+<div class="row2"><div class="field"><label for="la">평균 입고 기간(일)</label><input id="la" inputmode="decimal" value="5"><small>주문부터 창고 도착까지</small></div>
+<div class="field"><label for="lm">가장 늦었던 입고 기간(일)</label><input id="lm" inputmode="decimal" value="8"></div></div>
+<div class="row2"><div class="field"><label for="st">지금 재고(개)</label><input id="st" inputmode="numeric" value="180"></div>
+<div class="field"><label for="cy">발주 주기(일)</label><input id="cy" inputmode="decimal" value="7"><small>한 번 주문으로 버틸 기간</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">최대-평균 방식으로 안전재고를 구한 단순 계산 예시입니다. 계절·행사로 판매가 크게 바뀌거나 유통기한이 있는 상품은 숫자를 따로 조정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return Math.max(0,BARO.num($(i).value))},da=g('da'),dm=Math.max(g('dm'),da),la=g('la'),lm=Math.max(g('lm'),la),st=g('st'),cy=g('cy'),o=$('out');
+if(da<=0){o.innerHTML='하루 평균 판매량을 넣어 주세요.';window._r='';return;}
+var ss=Math.ceil(dm*lm-da*la),rop=Math.ceil(da*la+ss),top=Math.ceil(da*(la+cy)+ss),q=Math.max(0,top-st),days=st/da,now=st<=rop;
+o.innerHTML='<div>재고가 이만큼 남으면 주문하세요 (발주점)</div><div class="big">'+rop.toLocaleString('ko-KR')+'개</div><div>'+(now?'⚠️ 지금 재고 '+st.toLocaleString('ko-KR')+'개 — 발주점 아래예요. 지금 '+q.toLocaleString('ko-KR')+'개 주문하세요':'✅ 지금 재고 '+st.toLocaleString('ko-KR')+'개 — 아직 여유 있어요 (발주점까지 약 '+Math.floor((st-rop)/da)+'일)')+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>안전재고 (최대 판매×최장 입고 − 평균 판매×평균 입고)</td><td>'+ss.toLocaleString('ko-KR')+'개</td></tr><tr><td>입고 기간 동안 평균 판매</td><td>'+Math.ceil(da*la).toLocaleString('ko-KR')+'개</td></tr><tr><td>지금 재고로 버티는 날</td><td>약 '+(Math.round(days*10)/10)+'일</td></tr><tr><td>주문 후 채울 목표 재고</td><td>'+top.toLocaleString('ko-KR')+'개</td></tr><tr><td>이번 주문 수량 (목표 − 지금 재고)</td><td>'+q.toLocaleString('ko-KR')+'개</td></tr></table>'+
+'<p>입고가 늦어질수록 안전재고가 커져 돈이 재고에 묶여요. 공급처와 입고 기간을 줄이는 것이 가장 큰 절약이에요. 판매가·원가 구조는 <a href="/apps/margin/">1인 사업 마진 계산기</a>로 함께 보세요.</p>';
+window._r='재고 '+rop+'개 남으면 주문 — 지금 재고 '+st+'개면 '+(now?'지금 '+q+'개 주문':'약 '+Math.floor((st-rop)/da)+'일 뒤 주문');}
+['da','dm','la','lm','st','cy'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 재고 발주점 계산기 https://baroapp.kr/apps/reorder/');};
+$('shareBtn').onclick=function(){BARO.share('재고 발주점 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

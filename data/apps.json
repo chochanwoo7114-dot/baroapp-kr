@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "apps": [
   {
    "id": "compound",
@@ -1386,6 +1386,176 @@
    "path": "/apps/shift/",
    "added": "2026-12-11",
    "batch": 9
+  },
+  {
+   "id": "dutchpay",
+   "name": "더치페이 정산 계산기",
+   "tagline": "누가 누구에게 얼마 보내면 끝날까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "fingame",
+    "kidsmoney"
+   ],
+   "hook": "여러 명이 나눠 낸 경우도 송금 횟수가 가장 적은 정산표 — 10원·100원 단위 맞춤",
+   "proof": "Splitwise·토스 정산하기처럼 모임비 정산은 금융·생활 앱 상위권 단골 기능",
+   "path": "/apps/dutchpay/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "subs",
+   "name": "구독료 정리 계산기",
+   "tagline": "매달 새는 구독료, 1년이면 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "fingame",
+    "bojo24"
+   ],
+   "hook": "월·연·주 결제를 한 달 금액으로 환산하고 '안씀'만 끊어도 아끼는 돈을 바로",
+   "proof": "Rocket Money·Bobby 등 구독 관리 앱은 해외 금융 앱 상위권 유형",
+   "path": "/apps/subs/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "carcost",
+   "name": "자동차 유지비 계산기",
+   "tagline": "내 차, 한 달에 진짜 얼마 들까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "fingame",
+    "bojo24"
+   ],
+   "hook": "기름값·보험·자동차세·주차·할부를 합쳐 1km당 비용까지 원 단위로",
+   "proof": "마이클·오일나우 등 차계부·유지비 앱은 자동차 분야 상위권 유형",
+   "path": "/apps/carcost/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "timezone",
+   "name": "해외 회의 시간 맞추기",
+   "tagline": "뉴욕·런던과 회의, 몇 시가 좋을까?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "matgimai",
+    "agentops",
+    "aitx"
+   ],
+   "hook": "서울 기준으로 4개 도시 현지 시간과 모두 근무 중인 시간대를 한 번에, 서머타임 자동",
+   "proof": "World Time Buddy·Timezone.io 같은 시간대 맞추기 도구는 업무 도구 검색 상위 유형",
+   "path": "/apps/timezone/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "signature",
+   "name": "이메일 서명 만들기",
+   "tagline": "지메일·아웃룩에 붙이는 깔끔한 서명",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "matgimai",
+    "crew"
+   ],
+   "hook": "한글 글꼴·네이버 메일까지 고려한 서명을 서식 그대로 복사",
+   "proof": "HubSpot 이메일 서명 생성기 등은 무료 업무 도구 중 검색 유입이 많은 유형",
+   "path": "/apps/signature/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "imgshrink",
+   "name": "이미지 용량 줄이기",
+   "tagline": "사진 용량, 화질은 살리고 확 줄이기",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "content",
+    "crew"
+   ],
+   "hook": "서버 업로드 없이 브라우저에서만 처리 — 인스타·상세페이지용 크기 프리셋",
+   "proof": "TinyPNG·iLoveIMG 같은 이미지 압축 도구는 전 세계 웹 도구 방문 상위권",
+   "path": "/apps/imgshrink/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "bookpages",
+   "name": "책 쪽수·책등 두께 계산기",
+   "tagline": "내 원고, 책으로 몇 쪽 될까?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "creator",
+    "newsengine",
+    "content"
+   ],
+   "hook": "원고지 매수·16쪽 대수 맞춤·책등(세네카) 두께까지 한국 출판 방식으로",
+   "proof": "KDP 책등 계산기·인쇄소 세네카 계산기는 자가출판 작가들이 반드시 쓰는 도구",
+   "path": "/apps/bookpages/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "roas",
+   "name": "광고 ROAS 계산기",
+   "tagline": "이 광고, 남는 장사일까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "d2c",
+    "crew",
+    "solo"
+   ],
+   "hook": "ROAS만이 아니라 손익분기 ROAS·광고 뒤 남은 이익·최대 CPA까지",
+   "proof": "ROAS 계산기는 스마트스토어·쿠팡 셀러 커뮤니티에서 가장 많이 찾는 광고 도구 유형",
+   "path": "/apps/roas/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "reorder",
+   "name": "재고 발주점 계산기",
+   "tagline": "재고 몇 개 남으면 주문해야 할까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "d2c",
+    "bizauto",
+    "agentbuild"
+   ],
+   "hook": "안전재고·발주점·이번 주문 수량을 판매량과 입고 기간만으로",
+   "proof": "재고 관리 앱(박스히어로·Sortly 등)은 자영업·셀러 업무 앱 상위권 유형",
+   "path": "/apps/reorder/",
+   "added": "2026-12-12",
+   "batch": 10
+  },
+  {
+   "id": "ltv",
+   "name": "고객 생애가치(LTV)·CAC 계산기",
+   "tagline": "고객 1명, 평생 얼마를 남길까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "saas",
+    "d2c",
+    "policyfund"
+   ],
+   "hook": "LTV÷CAC 배수와 광고비 회수 개월을 원 단위로, 이탈률 1%p 효과까지",
+   "proof": "LTV·CAC 계산기는 HubSpot·Shopify 등 SaaS·커머스 도구 사이트의 대표 무료 계산기",
+   "path": "/apps/ltv/",
+   "added": "2026-12-12",
+   "batch": 10
   }
  ]
 }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>해외 회의 시간 맞추기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="기준 도시의 회의 날짜·시간을 넣으면 뉴욕·런던·싱가포르 등 최대 4개 도시의 현지 시간과 날짜를 한 번에 보여 주고, 모든 도시가 근무시간(9~18시)에 걸리는 시간대를 찾아 줍니다. 서머타임도 자동 반영합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/timezone/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="해외 회의 시간 맞추기 — 설치 없이 바로"><meta property="og:description" content="기준 도시의 회의 날짜·시간을 넣으면 뉴욕·런던·싱가포르 등 최대 4개 도시의 현지 시간과 날짜를 한 번에 보여 주고, 모든 도시가 근무시간(9~18시)에 걸리는 시간대를 찾아 줍니다. 서머타임도 자동 반영합니다."><meta property="og:url" content="https://baroapp.kr/apps/timezone/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "해외 회의 시간 맞추기 — 바로앱", "url": "https://baroapp.kr/apps/timezone/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="timezone">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>해외 회의 시간 맞추기</h1><p>기준 도시의 회의 날짜·시간을 넣으면 뉴욕·런던·싱가포르 등 최대 4개 도시의 현지 시간과 날짜를 한 번에 보여 주고, 모든 도시가 근무시간(9~18시)에 걸리는 시간대를 찾아 줍니다. 서머타임도 자동 반영합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="d">회의 날짜</label><input id="d" type="date"></div>
+<div class="field"><label for="t">기준 도시 시간</label><input id="t" type="time" value="09:00"></div></div>
+<div class="row2"><div class="field"><label for="c0">기준 도시</label><select id="c0"></select></div>
+<div class="field"><label for="c1">상대 도시 1</label><select id="c1"></select></div></div>
+<div class="row2"><div class="field"><label for="c2">상대 도시 2</label><select id="c2"></select></div>
+<div class="field"><label for="c3">상대 도시 3</label><select id="c3"></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">브라우저에 들어 있는 세계 시간대 정보(서머타임 포함)로 계산합니다. 각 나라의 공휴일과 회사별 근무시간은 반영하지 않으니 초대장을 보내기 전에 상대에게 한 번 더 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var Z=[['서울','Asia/Seoul'],['도쿄','Asia/Tokyo'],['베이징·상하이','Asia/Shanghai'],['홍콩','Asia/Hong_Kong'],['타이베이','Asia/Taipei'],['싱가포르','Asia/Singapore'],['하노이·호찌민','Asia/Ho_Chi_Minh'],['방콕','Asia/Bangkok'],['자카르타','Asia/Jakarta'],['뉴델리·뭄바이','Asia/Kolkata'],['두바이','Asia/Dubai'],['런던','Europe/London'],['파리·베를린','Europe/Paris'],['뉴욕','America/New_York'],['시카고','America/Chicago'],['로스앤젤레스','America/Los_Angeles'],['토론토','America/Toronto'],['상파울루','America/Sao_Paulo'],['시드니','Australia/Sydney'],['오클랜드','Pacific/Auckland']],WD=['일','월','화','수','목','금','토'];
+var DEF=['Asia/Seoul','America/New_York','Europe/London','Asia/Singapore'];
+[0,1,2,3].forEach(function(k){$('c'+k).innerHTML=(k>1?'<option value="">(선택 안 함)</option>':'')+Z.map(function(z){return '<option value="'+z[1]+'"'+(z[1]===DEF[k]?' selected':'')+'>'+z[0]+'</option>'}).join('')});
+(function(){var n=new Date();$('d').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)})();
+function parts(tz,t){var p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(t)).forEach(function(x){p[x.type]=x.value});return {y:+p.year,mo:+p.month,d:+p.day,h:(+p.hour)%24,mi:+p.minute}}
+function off(tz,t){var p=parts(tz,t);return (Date.UTC(p.y,p.mo-1,p.d,p.h,p.mi)-Math.floor(t/60000)*60000)/60000}
+function inst(tz,y,mo,d,h,mi){var g=Date.UTC(y,mo-1,d,h,mi),t=g-off(tz,g)*60000;return g-off(tz,t)*60000}
+function nm(tz){for(var i=0;i<Z.length;i++)if(Z[i][1]===tz)return Z[i][0];return tz}
+function fmt(p){return p.mo+'월 '+p.d+'일('+WD[new Date(Date.UTC(p.y,p.mo-1,p.d)).getUTCDay()]+') '+('0'+p.h).slice(-2)+':'+('0'+p.mi).slice(-2)}
+function work(p){var x=p.h+p.mi/60;return x>=9&&x<18}
+function calc(){var o=$('out'),dv=$('d').value.split('-'),tv=$('t').value.split(':');if(dv.length<3||tv.length<2){o.innerHTML='날짜와 시간을 넣어 주세요.';window._r='';return;}
+var y=+dv[0],mo=+dv[1],d=+dv[2],h=+tv[0],mi=+tv[1],C=[];[0,1,2,3].forEach(function(k){var v=$('c'+k).value;if(v&&C.indexOf(v)<0)C.push(v)});
+var base=C[0],t=inst(base,y,mo,d,h,mi),R=C.map(function(z){var p=parts(z,t);return {z:z,p:p,w:work(p),o:off(z,t)}});
+var best=0,sl=[];for(var k=0;k<48;k++){var tk=inst(base,y,mo,d,Math.floor(k/2),k%2*30),sc=0;C.forEach(function(z){if(work(parts(z,tk)))sc++});sl.push(sc);if(sc>best)best=sc;}
+var rg=[],st=-1;for(k=0;k<=48;k++){if(k<48&&sl[k]===best){if(st<0)st=k}else if(st>=0){rg.push([st,k]);st=-1}}
+var hm=function(k){return ('0'+Math.floor(k/2)).slice(-2)+':'+(k%2?'30':'00')};
+o.innerHTML='<div>'+nm(base)+' '+fmt(R[0].p)+' 회의는</div><div class="big" style="font-size:24px">'+R.slice(1).map(function(r){return nm(r.z)+' '+('0'+r.p.h).slice(-2)+':'+('0'+r.p.mi).slice(-2)}).join(' · ')+'</div>'+
+'<table><tr><th>도시</th><th>현지 날짜·시간</th><th>시차</th><th>근무시간</th></tr>'+R.map(function(r){var df=(r.o-R[0].o)/60;return '<tr><td>'+nm(r.z)+'</td><td>'+fmt(r.p)+'</td><td>'+(df===0?'기준':(df>0?'+':'')+df+'시간')+'</td><td>'+(r.w?'✅ 근무 중':(r.p.h<7||r.p.h>=22?'🌙 한밤':'⚠️ 근무 외'))+'</td></tr>'}).join('')+'</table>'+
+(C.length>1?'<p><b>'+(best===C.length?'모든 도시가 근무시간(9~18시)인 때':'모두 맞는 때는 없어요. '+best+'개 도시가 근무 중인 때')+'</b> — '+nm(base)+' 기준 '+rg.slice(0,4).map(function(a){return hm(a[0])+'~'+hm(a[1]%48===0&&a[1]===48?48:a[1]).replace('24:00','24:00')}).join(', ')+'</p>':'')+
+'<p>회의가 끝나면 <a href="/apps/minutes/">회의 할 일 뽑기</a>로 담당자·기한을 바로 정리하세요.</p>';
+window._r=nm(base)+' '+fmt(R[0].p)+' 회의 = '+R.slice(1).map(function(r){return nm(r.z)+' '+fmt(r.p)}).join(' · ');}
+['d','t','c0','c1','c2','c3'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 해외 회의 시간 맞추기 https://baroapp.kr/apps/timezone/');};
+$('shareBtn').onclick=function(){BARO.share('해외 회의 시간 맞추기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
