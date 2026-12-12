@@ -242,26 +242,26 @@
     if (old) old.parentNode.removeChild(old);
     if (!document.getElementById('gbr-css')) addCss('gbr-css-shared', GBR_CSS);
     addCss('gbr-css-fix', 'html body .gbr .gbr-sv,html body .gbr .gbr-all{display:none!important}@media(max-width:760px){html.gbr-open body #gip-alert{display:none!important}}');
-    var here = famHere(), el = document.createElement('aside');
-    el.className = 'gbr'; el.id = 'gbr'; el.setAttribute('data-shared', '1'); el.setAttribute('aria-label', 'GIP 패밀리 ' + FAM.length + '곳 바로가기');
+    var EN = isEn(), here = famHere(), el = document.createElement('aside'), LIST = EN ? FAM.filter(function (m) { return famKey(m[0]) !== here; }) : FAM;
+    el.className = 'gbr'; el.id = 'gbr'; el.setAttribute('data-shared', '1'); el.setAttribute('aria-label', EN ? 'GIP FAMILY · ' + LIST.length + ' sites' : 'GIP 패밀리 ' + FAM.length + '곳 바로가기');
     var h = '<div class="gbr-hd"><button type="button" class="gbr-tg" aria-controls="gbr-ls"></button></div><ul class="gbr-ls" id="gbr-ls">';
-    FAM.forEach(function (m) {
+    LIST.forEach(function (m) {
       var bg = (m[1].match(/background\s*:\s*([^;]+)/) || [])[1] || '', c1 = (m[1].match(/--b1\s*:\s*(#[0-9A-Fa-f]{3,8})/) || [])[1] || '#334155';
       var cur = famKey(m[0]) === here;
-      h += '<li style="--c:' + c1 + (bg ? ';--bg:' + esc(bg) : '') + '"><a class="gbr-a" href="' + esc(m[0]) + '"' + (cur ? ' aria-current="page"' : '') + ' title="' + esc(m[3] + ' · ' + m[2] + ' — ' + m[4]) + '">' +
+      h += '<li style="--c:' + c1 + (bg ? ';--bg:' + esc(bg) : '') + '"><a class="gbr-a" href="' + esc(m[0]) + '"' + (cur ? ' aria-current="page"' : '') + ' title="' + esc(EN ? m[2] + ' — ' + (EN_DS[m[2]] || '') : m[3] + ' · ' + m[2] + ' — ' + m[4]) + '">' +
         '<span class="gbr-mk"><img loading="lazy" decoding="async" src="' + esc(m[5]) + '" alt="" width="30" height="30"></span>' +
-        '<span class="gbr-tx"><b>' + esc(m[3]) + '</b><small>' + esc(m[2]) + '</small></span></a></li>';
+        '<span class="gbr-tx"><b>' + esc(EN ? m[2] : m[3]) + '</b><small>' + esc(EN ? (EN_DS[m[2]] || '') : m[2]) + '</small></span></a></li>';
     });
     el.innerHTML = h + '</ul>'; document.body.appendChild(el);
     var R = document.documentElement, tg = el.querySelector('.gbr-tg'), op;
     try { op = localStorage.getItem('gbr-open'); } catch (e) {}
     function set(o, keep) {
       el.classList.toggle('open', o); R.classList.toggle('gbr-open', o); tg.setAttribute('aria-expanded', o ? 'true' : 'false');
-      tg.innerHTML = o ? 'GIP ' + FAM.length + '곳 · 접기' : 'GIP<br>' + FAM.length; tg.title = o ? '목록 접기' : 'GIP 패밀리 ' + FAM.length + '곳 펼치기';
+      tg.innerHTML = o ? (EN ? 'GIP ' + LIST.length + ' · Close' : 'GIP ' + FAM.length + '곳 · 접기') : 'GIP<br>' + LIST.length; tg.title = o ? (EN ? 'Close list' : '목록 접기') : (EN ? 'Open GIP FAMILY ' + LIST.length : 'GIP 패밀리 ' + FAM.length + '곳 펼치기');
       if (keep) { try { localStorage.setItem('gbr-open', o ? '1' : '0'); } catch (e) {} }
       setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 30);
     }
-    R.classList.add('gbr-on'); set(op ? op === '1' : innerWidth >= 1600);
+    R.classList.add('gbr-on'); set(op ? op === '1' : innerWidth >= (EN ? 1200 : 1600));
     tg.addEventListener('click', function () { set(!el.classList.contains('open'), 1); });
   }
 
