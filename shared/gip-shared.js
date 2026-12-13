@@ -1,5 +1,6 @@
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.20 2026-12-14: 인텔코어 「도움이 됐다면」 상자 → INTELCORE·운칠기삼·오늘의 일진 문구
    v1.19 2026-12-14: 홈 안 책 소개를 대표 도서 5권(같은 크기 표지 5개 + 표지 폭 책 설명·결제 창)으로 확장(gip-hub.js v1.6)
    v1.14 2026-12-13: 홈 안 책 소개는 『AI 활용해야 살아남는다』 1권만, 나머지는 BOOK STORE 링크(gip-hub.js v1.1)
    v1.13 2026-12-13: 'GIP 한눈 메뉴'(shared/gip-hub.js) — 공통 상자(상품·패밀리·함께 키우기·안내 데스크)를 위쪽 메뉴 안으로 통합, 우측 레일 기본 접힘
@@ -408,7 +409,9 @@
     if (document.getElementById('gip-saju') || /\/lifesignal(\/|$)/.test(location.pathname)) return;
     addCss('gip-saju-css', '#gip-saju{max-width:1240px;margin:28px auto 0;padding:0 12px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-saju a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 22px;border-radius:18px;background:#C8102E;color:#fff!important;text-decoration:none!important;box-shadow:0 8px 22px rgba(200,16,46,.28);box-sizing:border-box}#gip-saju b{font-size:20px;font-weight:900;color:#fff}#gip-saju small{display:block;font-size:13px;font-weight:600;color:#fff;opacity:.92;margin-top:2px}#gip-saju .go{background:#fff;color:#C8102E;border-radius:999px;padding:9px 18px;font-weight:900;font-size:16px;white-space:nowrap}#gip-saju a:hover .go,#gip-saju a:focus-visible .go{background:#FFE4E6}#gip-saju a:focus-visible{outline:3px solid #111;outline-offset:3px}');
     var d = document.createElement('div'); d.id = 'gip-saju';
-    d.innerHTML = '<a href="https://www.gipax.kr/lifesignal/"><span><b>도움이 됐다면</b><small>GIP 패밀리 「삶의 신호」 — 무료 오늘의 운세·띠별 운세·AI 사주</small></span><span class="go">삶의 신호 가서 내 사주 보기 →</span></a>';
+    var ic = /(^|\.)intelcore\.kr$/.test(location.hostname) && !/^\/(qlens|solo)/.test(location.pathname);  // v1.20: 인텔코어 전용 문구(운칠기삼·오늘의 일진)
+    d.innerHTML = ic ? '<a href="https://www.gipax.kr/lifesignal/"><span><b>INTELCORE 도움이 됐다면</b><small>운칠기삼(運七技三) — 오늘의 일진이 궁금하다면 GIP 패밀리 「삶의 신호」로</small></span><span class="go">오늘의 일진 보기 →</span></a>'
+      : '<a href="https://www.gipax.kr/lifesignal/"><span><b>도움이 됐다면</b><small>GIP 패밀리 「삶의 신호」 — 무료 오늘의 운세·띠별 운세·AI 사주</small></span><span class="go">삶의 신호 가서 내 사주 보기 →</span></a>';
     var desk = document.getElementById('gip-desk'); if (desk && desk.parentNode) desk.parentNode.insertBefore(d, desk);
   }
   var BARO_ID = { 'globalinvestpartner.com': 'hub', 'intelcore.kr': 'intelcore', 'intelcore.kr/qlens': 'qlens', 'intelcore.kr/solo': 'solo', 'newsengineai.com': 'newsengine', 'fingame.kr': 'fingame', 'kidsmoneyai.com': 'kidsmoney', 'bojo24.co.kr': 'bojo24', 'policyfund.co.kr': 'policyfund', 'bizauto.co.kr': 'bizauto', 'gipax.kr': 'aitx', 'gipax.kr/agentbuild': 'agentbuild', 'gipax.kr/content': 'content', 'gipax.kr/creator': 'creator', 'matgimai.com': 'matgimai' };
