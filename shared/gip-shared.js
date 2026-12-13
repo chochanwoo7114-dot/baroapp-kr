@@ -1,5 +1,6 @@
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.11 2026-12-13: 소비자 안내 데스크에 연락처 7개(대표전화 2·상품개발실·제휴·소비자 불만·해외 협력·이메일) 추가
    v1.10 2026-12-13: 소비자 안내 데스크 안 배너 30% 축소(높이 84→59px, 마크 36→25px, 줄 폭 70%)
    v1.9 2026-12-13: 큰 박스 맨 위(무료 진단 줄은 그 밑), 상하 빈 간격 3cm 이하, 하단 빨간 「삶의 신호 가서 내 사주 보기」, 바로앱 상자 데스크 위로
    v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」(마크+로고·작은 배너 12×2·국회일보사 운영·판매 대행 지팍스), 우측 흰 레일 접힘 상태도 24곳 모두 노출, GIP 지주 무료 도구 상자 밑 배너 12×2
@@ -10,7 +11,7 @@
    v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
    v1.4~1.6 2026-12-08: 바탕색 패밀리 배너 26곳 공통 목록(GIP 지주·Q-LENS·바로앱·핀게임 추가, 보안관 중복 제외) — 본문 배너 + 우측 레일 24곳 동일, 클릭 시 해당 홈페이지 이동 */
 (function () {
-  if (window.__gipShared) return; window.__gipShared = 'v1.10';
+  if (window.__gipShared) return; window.__gipShared = 'v1.11';
   var SITES = [
     ["GIP 지주", "https://globalinvestpartner.com/"],
     ["인텔코어", "https://intelcore.kr/"],
@@ -327,6 +328,7 @@
     '.gd-grid .mk{width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.gd-grid .mk img{width:30px;height:30px;object-fit:contain}.gd-grid b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;font-size:11.5px;line-height:1.15;font-weight:800;word-break:break-all;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25)}' +
     '#gip-desk .gd-op{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin:20px calc(-1 * clamp(14px,2.4vw,28px)) 0;padding:14px 18px;background:#0F2A4A;color:#E2E8F0;font-size:13.5px;line-height:1.55;text-align:center}#gip-desk .gd-op b{color:#FCD34D;margin-right:6px}#gip-desk .gd-op a{color:#fff;text-decoration:underline}' +
     '#gip-desk .gd-grid{max-width:70%;margin:0 auto!important;gap:6px}#gip-desk .gd-grid a{height:59px;gap:4px;padding:5px 3px;border-radius:9px}#gip-desk .gd-grid .mk{width:25px;height:25px;border-radius:7px}#gip-desk .gd-grid .mk img{width:21px;height:21px}#gip-desk .gd-grid b{font-size:10px}@media (max-width:720px){#gip-desk .gd-grid{max-width:100%}#gip-desk .gd-grid a{height:56px}}' + /* 2026-12-13 데스크 안 배너 30% 축소 */
+    '#gip-desk .gd-ct{margin:0 calc(-1 * clamp(14px,2.4vw,28px));padding:12px 18px 16px;background:#0B2140;color:#E2E8F0;text-align:center}#gip-desk .gd-ct-h{display:block;font-size:12px;letter-spacing:.12em;color:#FCD34D;margin-bottom:8px}#gip-desk .gd-ct ul{list-style:none!important;margin:0 auto!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 10px;max-width:1100px}#gip-desk .gd-ct li{margin:0!important;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.07);font-size:13px;line-height:1.4;min-width:0;word-break:break-all}#gip-desk .gd-ct li::before{display:none!important}#gip-desk .gd-ct li span{display:block;font-size:11.5px;color:#CBD5E1}#gip-desk .gd-ct a{color:#fff;font-weight:800;text-decoration:none}#gip-desk .gd-ct a:hover{text-decoration:underline}@media (max-width:480px){#gip-desk .gd-ct ul{grid-template-columns:repeat(2,minmax(0,1fr))}#gip-desk .gd-ct li:last-child{grid-column:1/-1}}' + /* 2026-12-13 데스크 연락처 */
     '#gip-famtop{max-width:960px;margin:12px auto 18px;padding:0}#gip-famtop .ft-k{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:13px;font-weight:900;color:#0F2A4A}#gip-famtop .ft-k a{font-size:12.5px;color:#1D4ED8}#gip-famtop .gd-grid a{height:76px}' +
     'html body nav.gip-family{display:none!important}' +
     '@media (max-width:1000px){.gd-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}@media (max-width:720px){.gd-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#gip-famtop{margin:10px 12px 16px}}@media (max-width:480px){.gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gd-grid a{height:78px}#gip-desk .gd-here .lg b{font-size:19px}}' +
@@ -346,7 +348,7 @@
     sec.innerHTML = '<div class="gd-in"><div class="gd-top"><div class="gd-tt"><small>GIP FAMILY CUSTOMER DESK</small><h2 id="gip-desk-h">GIP 패밀리 소비자 안내 데스크</h2><p>24개 홈 어디에서든 같은 창구로 안내해 드립니다. 아래에서 필요한 홈을 바로 고르세요.</p></div>' +
       '<a class="gd-here" href="' + esc(me[0]) + '" style="' + esc(st) + '" aria-label="' + esc((cur ? '지금 보고 계신 곳: ' : '') + me[3] + ' ' + me[2]) + '"><span class="mk"><img src="' + esc(me[5]) + '" alt="" width="48" height="48" decoding="async"></span><span class="lg"><em>' + esc(me[2]) + '</em><b>' + esc(me[3]) + '</b><span>' + esc(me[4]) + '</span></span></a></div>' +
       gdGrid(others, 'GIP 패밀리 24곳') +
-      '<div class="gd-op"><span><b>GIP 운영</b>국회일보사 · 대표 조찬우 · 서울 강남구 강남대로92길 31, 6층 107호 · 대표전화 <a href="tel:027833114">02-783-3114</a></span><span><b>각 홈 상품 판매 대행사</b>지팍스(GIPAX)</span></div></div>';
+      '<div class="gd-op"><span><b>GIP 운영</b>국회일보사 · 대표 조찬우 · 서울 강남구 강남대로92길 31, 6층 107호 · 대표전화 <a href="tel:027833114">02-783-3114</a> / <a href="tel:027835114">02-783-5114</a></span><span><b>각 홈 상품 판매 대행사</b>지팍스(GIPAX)</span></div><div class="gd-ct" role="region" aria-label="GIP 패밀리 연락처"><b class="gd-ct-h">문의 연락처</b><ul><li><span>대표전화</span><a href="tel:027833114">02-783-3114</a></li><li><span>대표전화</span><a href="tel:027835114">02-783-5114</a></li><li><span>상품개발실</span><a href="tel:027827114">02-782-7114</a></li><li><span>제휴 / 협력 문의</span><a href="tel:027837373">02-783-7373</a></li><li><span>소비자 불만 신고</span><a href="tel:027832999">02-783-2999</a></li><li><span>해외 협력 문의</span><a href="tel:027833353">02-783-3353</a></li><li><span>이메일</span><a href="mailto:news@dailypress.co.kr">news@dailypress.co.kr</a></li></ul></div></div>';
     var ft = document.querySelector('body > footer') || document.querySelector('footer'), nv = document.querySelector('nav.gip-family');
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else if (nv && nv.parentNode) nv.parentNode.insertBefore(sec, nv.nextSibling); else document.body.appendChild(sec);
   }
