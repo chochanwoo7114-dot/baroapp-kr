@@ -463,3 +463,10 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 120); }); else setTimeout(add, 120);
 })();
+
+/* 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 홈 1:1 적용 (2026-12-13) */
+(function () {
+  if (document.getElementById('gip-growth-js')) return;
+  var s = document.createElement('script'); s.id = 'gip-growth-js'; s.src = 'https://baroapp.kr/shared/growth24.js?v=1'; s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
