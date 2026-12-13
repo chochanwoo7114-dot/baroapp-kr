@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-13 07:57 KST",
+ "checkedAt": "2026-12-13 11:08 KST",
  "sharedVersion": "1.9",
- "pass": 18,
+ "pass": 25,
  "total": 25,
  "results": [
   {
@@ -206,26 +206,13 @@
      "saju": true,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [
-      [
-       13635,
-       117
-      ],
-      [
-       16801,
-       196
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 2곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 2곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -499,16 +486,9 @@
      "saju": true,
      "overflow": false,
      "title": "SOLO AI 1인 창조기업 홈페이지 (GIP · 유튜브·업종 39·홈페이지 전략)",
-     "gaps": [
-      [
-       37660,
-       290
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -520,59 +500,13 @@
      "saju": true,
      "overflow": false,
      "title": "SOLO AI 1인 창조기업 홈페이지 (GIP · 유튜브·업종 39·홈페이지 전략)",
-     "gaps": [
-      [
-       88712,
-       220
-      ],
-      [
-       88944,
-       233
-      ],
-      [
-       89189,
-       233
-      ],
-      [
-       89434,
-       233
-      ],
-      [
-       89679,
-       233
-      ],
-      [
-       89924,
-       233
-      ],
-      [
-       90169,
-       233
-      ],
-      [
-       90414,
-       233
-      ],
-      [
-       90659,
-       233
-      ],
-      [
-       106563,
-       114
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 10곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳",
-    "390px 빈 간격 3cm 초과 10곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://bizauto.co.kr/",
@@ -650,58 +584,13 @@
      "saju": true,
      "overflow": false,
      "title": "GIP-AITX | 중소기업 AI 전환 — 업종별 프로그램 개발 본부",
-     "gaps": [
-      [
-       12397,
-       1324
-      ],
-      [
-       13850,
-       731
-      ],
-      [
-       14711,
-       311
-      ],
-      [
-       17428,
-       1067
-      ],
-      [
-       46783,
-       845
-      ],
-      [
-       47755,
-       262
-      ],
-      [
-       48144,
-       262
-      ],
-      [
-       48533,
-       262
-      ],
-      [
-       48921,
-       457
-      ],
-      [
-       49505,
-       262
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 26곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 26곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/agentbuild",
@@ -737,54 +626,13 @@
      "saju": true,
      "overflow": false,
      "title": "AGENT BUILD 에이전트빌드 — 업종별 AI 에이전트 구축 (GIP)",
-     "gaps": [
-      [
-       36392,
-       220
-      ],
-      [
-       36624,
-       233
-      ],
-      [
-       36869,
-       233
-      ],
-      [
-       37114,
-       233
-      ],
-      [
-       37359,
-       233
-      ],
-      [
-       37604,
-       233
-      ],
-      [
-       37849,
-       233
-      ],
-      [
-       38094,
-       233
-      ],
-      [
-       38339,
-       233
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 9곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 9곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/content",
@@ -820,54 +668,13 @@
      "saju": true,
      "overflow": false,
      "title": "CONTENT FACTORY 콘텐츠팩토리 — AI 콘텐츠 에이전시 (GIP)",
-     "gaps": [
-      [
-       39533,
-       220
-      ],
-      [
-       39765,
-       233
-      ],
-      [
-       40010,
-       233
-      ],
-      [
-       40255,
-       233
-      ],
-      [
-       40500,
-       233
-      ],
-      [
-       40745,
-       233
-      ],
-      [
-       40990,
-       233
-      ],
-      [
-       41235,
-       233
-      ],
-      [
-       41480,
-       233
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 9곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 9곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/creator",
@@ -889,16 +696,9 @@
      "saju": true,
      "overflow": false,
      "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
-     "gaps": [
-      [
-       12845,
-       290
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -910,55 +710,13 @@
      "saju": true,
      "overflow": false,
      "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
-     "gaps": [
-      [
-       38025,
-       220
-      ],
-      [
-       38257,
-       233
-      ],
-      [
-       38502,
-       233
-      ],
-      [
-       38747,
-       233
-      ],
-      [
-       38992,
-       233
-      ],
-      [
-       39237,
-       233
-      ],
-      [
-       39482,
-       233
-      ],
-      [
-       39727,
-       233
-      ],
-      [
-       39972,
-       233
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 9곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳",
-    "390px 빈 간격 3cm 초과 9곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/meditour",
@@ -1078,22 +836,13 @@
      "saju": true,
      "overflow": false,
      "title": "뷰티수출관 — K-뷰티 아마존·월마트 수출 대행 | GIP",
-     "gaps": [
-      [
-       22033,
-       120
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/dub",
