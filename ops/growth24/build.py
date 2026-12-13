@@ -92,6 +92,7 @@ js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 
     css();
     var ref = document.getElementById('gip-next') || document.getElementById('gip-pdfx') || document.getElementById('gip-desk') || document.querySelector('nav.gip-family') || document.querySelector('footer');
     for (var i = 0; i < list.length; i++) { var c = card(list[i], i); if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref); else document.body.appendChild(c); }
+    feats();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 160); }); else setTimeout(add, 160);
   /*__FEATURES__*/
@@ -101,7 +102,7 @@ import glob
 feat = ''
 for f in sorted(glob.glob(os.path.join(HERE, 'features', '*.js'))):
     feat += '\n  /* ' + os.path.basename(f) + ' */\n  try { (function (K) {\n' + open(f).read() + '\n  })(key()); } catch (x) {}\n'
-js = js.replace('  /*__FEATURES__*/\n})();\n', feat + '})();\n')
+js = js.replace('  /*__FEATURES__*/\n})();\n', '  function feats() {\n' + feat + '  }\n})();\n')
 open(R + '/shared/growth24.js', 'w').write(js)
 
 # 전체 보기 페이지

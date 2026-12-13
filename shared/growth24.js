@@ -78,8 +78,10 @@
     css();
     var ref = document.getElementById('gip-next') || document.getElementById('gip-pdfx') || document.getElementById('gip-desk') || document.querySelector('nav.gip-family') || document.querySelector('footer');
     for (var i = 0; i < list.length; i++) { var c = card(list[i], i); if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref); else document.body.appendChild(c); }
+    feats();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 160); }); else setTimeout(add, 160);
+  function feats() {
 
   /* 20261213_bojo24_08.js */
   try { (function (K) {
@@ -94,4 +96,5 @@
     g.parentNode.insertBefore(d, g.nextSibling);
 
   })(key()); } catch (x) {}
+  }
 })();
