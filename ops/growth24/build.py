@@ -1,0 +1,159 @@
+import json, html, sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from data import G
+
+R = os.path.abspath(os.path.join(HERE, '..', '..'))
+ST = json.load(open(os.path.join(HERE, 'status.json')))
+D = {}
+for keys, home, co, grp, why, src, items in G:
+    for k in keys:
+        D.setdefault(k.split('#')[0] if k.startswith('bizauto') else k, []).append(
+            {"home": home, "co": co, "grp": grp, "why": why, "src": src, "it": items, "st": {k2: v for k2, v in ST.get(home, {}).items()}})
+
+js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 홈 1:1 적용 (2026-12-13)
+   gip-shared.js 가 읽어 들입니다. 데이터 수정은 이 파일 한 곳. */
+(function () {
+  if (window.__gipGrowth) return; window.__gipGrowth = 1;
+  var D = __DATA__;
+  function key() {
+    var h = location.hostname.replace(/^www\./, '').replace(/\.translate\.goog$/, '');
+    var p = location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '');
+    var k = h + p;
+    if (/gip-reserve/.test(p)) { var m = /[?&]p=([^&]+)/.exec(location.search); if (m) k += '?' + decodeURIComponent(m[1]); }
+    return k;
+  }
+  function e(t) { return String(t).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
+  function css() {
+    if (document.getElementById('gip-growth-css')) return;
+    var st = document.createElement('style'); st.id = 'gip-growth-css';
+    st.textContent = '.gip-growth{max-width:1060px;margin:32px auto 8px;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a}' +
+      '.gip-growth .gw{border:1px solid #dbe3ee;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 6px 24px rgba(15,42,74,.06)}' +
+      '.gip-growth .gh{background:#0F2A4A;color:#fff;padding:18px 22px}' +
+      '.gip-growth .gh small{display:block;color:#E8C76A;font-weight:800;letter-spacing:.12em;font-size:12px;margin-bottom:6px}' +
+      '.gip-growth .gh h3{margin:0;font-size:21px;line-height:1.4;color:#fff}' +
+      '.gip-growth .gh p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#d7e1ef}' +
+      '.gip-growth .gh .tag{display:inline-block;margin-top:10px;font-size:12.5px;background:rgba(232,199,106,.16);color:#F3DA97;border:1px solid rgba(232,199,106,.4);border-radius:999px;padding:3px 10px}' +
+      '.gip-growth ol{list-style:none;margin:0;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}' +
+      '.gip-growth li{border:1px solid #e6ebf2;border-radius:12px;padding:12px 14px;background:#fafcff;display:flex;gap:10px;align-items:flex-start;min-width:0}' +
+      '.gip-growth li .n{flex:0 0 26px;height:26px;border-radius:50%;background:#0F2A4A;color:#E8C76A;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}' +
+      '.gip-growth li b{display:block;font-size:15px;line-height:1.45;color:#0F2A4A}' +
+      '.gip-growth li span{display:block;font-size:14px;line-height:1.55;color:#334155;margin-top:3px;word-break:keep-all}' +
+      '.gip-growth li span:before{content:"우리 적용 → ";color:#B45309;font-weight:800}' +
+      '.gip-growth.cl li:nth-child(n+5){display:none}' +
+      '.gip-growth .ft{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:0 16px 16px}' +
+      '.gip-growth .ft button{border:0;background:#E8C76A;color:#0F2A4A;font-weight:900;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit}' +
+      '.gip-growth .ft a{color:#1d4ed8;font-size:13.5px;font-weight:700}' +
+      '.gip-growth .ft p{flex:1 1 100%;margin:0;font-size:12.5px;line-height:1.6;color:#64748b}' +
+      '.gip-growth li.ok{border-color:#86efac;background:#f0fdf4}.gip-growth li em{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:#e2e8f0;color:#475569}.gip-growth li.ok em{background:#16a34a;color:#fff}' +
+      '.gip-growth .pg{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:#d7e1ef}.gip-growth .pg i{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.gip-growth .pg i b{display:block;height:100%;background:#E8C76A}' +
+      '.gip-growth .mo{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}.gip-growth .mo button,.gip-growth .mo a,.gip-growth .mo span{font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;padding:8px 14px;border:1px solid #cbd5e1;background:#fff;color:#0F2A4A;cursor:pointer;text-decoration:none}.gip-growth .mo span{cursor:default;background:#fff7e6;border-color:#f3d48a;color:#92400e}' +
+      '@media(max-width:640px){.gip-growth ol{grid-template-columns:1fr;padding:12px}.gip-growth .gh h3{font-size:18px}.gip-growth .gh{padding:16px}}';
+    document.head.appendChild(st);
+  }
+  function streak(k) {
+    try { var S = JSON.parse(localStorage.getItem('gipStreak') || '{}'), t = new Date(), td = t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate();
+      var y = new Date(t - 864e5), yd = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate(), r = S[k] || { d: '', n: 0 };
+      if (r.d !== td) { r.n = r.d === yd ? r.n + 1 : 1; r.d = td; S[k] = r; localStorage.setItem('gipStreak', JSON.stringify(S)); }
+      return r.n; } catch (x) { return 0; }
+  }
+  function mo(d) {
+    var n = streak(key());
+    return '<div class="mo">' + (n > 1 ? '<span>🔥 ' + n + '일 연속 방문 중</span>' : '<span>오늘 첫 방문을 기록했어요</span>') +
+      '<button type="button" data-gw="share">친구에게 ' + e(d.home) + ' 소개하기</button>' +
+      '<a href="mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[' + d.home + '] 바라는 점') + '">이 홈에 바라는 점 보내기</a></div>';
+  }
+  function bindShare(w, d) {
+    var b = w.querySelector('[data-gw=share]'); if (!b) return;
+    b.addEventListener('click', function () {
+      var u = location.origin + location.pathname + (location.search ? location.search + '&' : '?') + 'ref=friend';
+      var t = d.home + ' — GIP 패밀리 홈';
+      if (navigator.share) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
+      try { navigator.clipboard.writeText(u).then(function () { b.textContent = '주소를 복사했어요. 친구에게 붙여 넣어 보내세요'; }); } catch (x) { prompt('이 주소를 복사해 보내세요', u); }
+    });
+  }
+  function card(d, i) {
+    var w = document.createElement('section'); w.className = 'gip-growth cl'; w.id = 'gip-growth' + (i ? '-' + i : '');
+    var li = '';
+    var st = d.st || {}, done = 0;
+    for (var j = 0; j < d.it.length; j++) { var dt = st[String(j + 1)]; if (dt) done++;
+      li += '<li class="' + (dt ? 'ok' : '') + '"><i class="n">' + (j + 1) + '</i><div><b>' + e(d.it[j][0]) + '</b><span>' + e(d.it[j][1]) + '</span><em>' + (dt ? '적용 완료 ' + e(dt.slice(5).replace('-', '/')) : '적용 예정 · 에이전트 협의 중') + '</em></div></li>'; }
+    w.innerHTML = '<div class="gw"><div class="gh"><small>VENTURE GROWTH ENGINE 10</small><h3>' + e(d.co) + '의 성장 동력 10가지 → ' + e(d.home) + '에 이렇게 적용합니다</h3><p>' + e(d.why) + '</p><span class="tag">' + e(d.grp) + '</span>' + '<div class="pg"><span>적용 진행 ' + done + ' / 10</span><i><b style="width:' + (done * 10) + '%"></b></i></div></div>' +
+      '<ol>' + li + '</ol>' + (i ? '' : mo(d)) + '<div class="ft"><button type="button" aria-expanded="false">10가지 모두 보기</button><a href="https://baroapp.kr/growth24/" target="_blank" rel="noopener">24개 벤처기업 × 24개 홈 전체 보기 →</a>' +
+      '<p>공개된 보도·기업 자료를 바탕으로 GIP가 정리한 벤치마킹입니다. 해당 기업과 제휴·후원 관계가 아니며, 투자 권유가 아닙니다.' + (d.src ? ' <a href="' + e(d.src) + '" target="_blank" rel="noopener nofollow">근거 기사</a>' : '') + '</p></div></div>';
+    bindShare(w, d);
+    var b = w.querySelector('.ft button');
+    b.addEventListener('click', function () { var c = w.classList.toggle('cl'); b.textContent = c ? '10가지 모두 보기' : '접기'; b.setAttribute('aria-expanded', c ? 'false' : 'true'); });
+    return w;
+  }
+  function add() {
+    var list = D[key()]; if (!list || document.getElementById('gip-growth')) return;
+    css();
+    var ref = document.getElementById('gip-next') || document.getElementById('gip-pdfx') || document.getElementById('gip-desk') || document.querySelector('nav.gip-family') || document.querySelector('footer');
+    for (var i = 0; i < list.length; i++) { var c = card(list[i], i); if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref); else document.body.appendChild(c); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 160); }); else setTimeout(add, 160);
+  /*__FEATURES__*/
+})();
+'''.replace('__DATA__', json.dumps(D, ensure_ascii=False))
+import glob
+feat = ''
+for f in sorted(glob.glob(os.path.join(HERE, 'features', '*.js'))):
+    feat += '\n  /* ' + os.path.basename(f) + ' */\n  try { (function (K) {\n' + open(f).read() + '\n  })(key()); } catch (x) {}\n'
+js = js.replace('  /*__FEATURES__*/\n})();\n', feat + '})();\n')
+open(R + '/shared/growth24.js', 'w').write(js)
+
+# 전체 보기 페이지
+rows = ''
+for n, (keys, home, co, grp, why, src, items) in enumerate(G, 1):
+    stt = ST.get(home, {})
+    lis = ''.join('<li%s><b>%s</b><span>%s</span><em>%s</em></li>' % (' class="ok"' if stt.get(str(i)) else '', html.escape(a), html.escape(b), ('적용 완료 ' + stt[str(i)][5:].replace('-', '/')) if stt.get(str(i)) else '적용 예정') for i, (a, b) in enumerate(items, 1))
+    done = len(stt)
+    s = (' · <a href="%s" target="_blank" rel="noopener nofollow">근거 기사</a>' % html.escape(src)) if src else ''
+    rows += ('<article class="c" id="g%d"><header><em>%02d</em><div><h2>%s <i>→</i> %s</h2><p class="g">%s%s · 적용 %d/10</p></div></header>'
+             '<p class="w">%s</p><ol>%s</ol></article>') % (n, n, html.escape(co), html.escape(home), html.escape(grp), s, done, html.escape(why), lis)
+toc = ''.join('<a href="#g%d"><b>%s</b><span>%s</span></a>' % (n, html.escape(g[2]), html.escape(g[1])) for n, g in enumerate(G, 1))
+page = '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>벤처 성장 엔진 10 · 24개 벤처기업 × GIP 24개 홈 | 바로앱</title>
+<meta name="description" content="벤처기업협회 회장단·대표 유니콘 11곳·아정당 등 24개 벤처기업의 성장 동력 10가지를 GIP 24개 홈에 1:1로 적용한 벤치마킹 정리">
+<link rel="canonical" href="https://baroapp.kr/growth24/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a;background:#f5f7fb;word-break:keep-all}
+.hero{background:#0F2A4A;color:#fff;padding:48px 20px 40px}.hero .in,.wrap{max-width:1080px;margin:0 auto}
+.hero small{color:#E8C76A;font-weight:900;letter-spacing:.14em}.hero h1{margin:10px 0 12px;font-size:32px;line-height:1.35}.hero p{margin:0;color:#d7e1ef;line-height:1.7;font-size:16px;max-width:760px}
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px auto 8px;padding:0 16px;max-width:1080px}
+.toc a{background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:10px 12px;text-decoration:none;color:#0F2A4A;min-width:0}.toc b{display:block;font-size:14px}.toc span{display:block;font-size:12.5px;color:#B45309;margin-top:2px}
+.wrap{padding:8px 16px 48px}.c{background:#fff;border:1px solid #dbe3ee;border-radius:18px;padding:20px;margin:16px 0}
+.c header{display:flex;gap:14px;align-items:flex-start}.c em{font-style:normal;font-weight:900;color:#E8C76A;background:#0F2A4A;border-radius:12px;padding:8px 10px;font-size:15px}
+.c h2{margin:0;font-size:20px;line-height:1.4}.c h2 i{color:#B45309;font-style:normal}.c .g{margin:4px 0 0;font-size:13px;color:#64748b}.c .g a{color:#1d4ed8}
+.c .w{margin:12px 0;line-height:1.7;color:#334155}.c ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:n}
+.c li{counter-increment:n;border:1px solid #e6ebf2;background:#fafcff;border-radius:12px;padding:10px 12px}.c li b{display:block;font-size:14.5px;color:#0F2A4A}.c li b:before{content:counter(n) ". ";color:#B45309}
+.c li span{display:block;font-size:13.5px;color:#334155;margin-top:3px;line-height:1.55}.c li em{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:#e2e8f0;color:#475569}.c li.ok{background:#f0fdf4;border-color:#86efac}.c li.ok em{background:#16a34a;color:#fff}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.sys div{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:14px}.sys b{display:block;color:#0F2A4A;margin-bottom:4px}.sys p{margin:0;font-size:13.5px;line-height:1.6;color:#334155}
+@media(max-width:760px){.sys{grid-template-columns:1fr}}
+.c li span:before{content:"우리 적용 → ";color:#B45309;font-weight:800}
+.note{font-size:13px;color:#64748b;line-height:1.7;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:14px 16px}
+@media(max-width:760px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.c ol{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style></head><body>
+<section class="hero"><div class="in"><small>VENTURE GROWTH ENGINE 10 · 2026-12-13</small>
+<h1>24개 벤처기업의 성장 동력 240가지를<br>GIP 24개 홈에 1:1로 옮겼습니다</h1>
+<p>벤처기업협회 회장단(회장사 컴투스·직전 회장사 인텔리안테크·부회장사 6곳), 신임 이사사 2곳, 한국 대표 유니콘 11곳, 생활서비스 중개 플랫폼 아정당, 벤처천억 성장 기업 콜로세움, 벤처 1세대 휴맥스에서 회사마다 강점 10가지를 뽑아 성격이 가장 닮은 우리 홈에 맞게 다시 가공했습니다.</p></div></section>
+<nav class="toc">''' + toc + '''</nav>
+<main class="wrap"><h2 style="margin:18px 0 0;font-size:22px">유니콘 생태계로 가는 GIP 성장 시스템</h2><div class="sys">
+<div><b>① 24개 홈 1:1 성장 엔진</b><p>홈마다 닮은 벤처기업 1곳의 강점 10가지를 우리 방식으로 바꿔 적용합니다. 지금까지 적용 완료 ''' + str(sum(len(v) for k,v in ST.items() if not k.startswith('_'))) + ''' / 240.</p></div>
+<div><b>② 매일 에이전트 협의체</b><p>홈마다 전담 에이전트가 있고, 매일 3개 홈 에이전트가 모여 다음 항목을 정해 실제 기능으로 올립니다. 8일이면 24개 홈이 한 바퀴 돕니다.</p></div>
+<div><b>③ 공통 모멘텀 도구</b><p>24개 홈 모두에 연속 방문 기록·친구에게 소개하기·바라는 점 보내기를 넣었습니다. 좋은 기능은 다른 홈에도 퍼뜨립니다.</p></div></div>''' + rows + '''
+<p class="note">공개된 보도·기업 자료를 바탕으로 GIP가 정리한 벤치마킹이며, 각 기업과 제휴·후원 관계가 아닙니다. 수치는 근거 기사에 나온 것만 적었고, 투자 권유가 아닙니다. 벤처기업협회 부회장사 전체 명단은 협회가 공개한 보도자료로 확인된 곳만 넣었습니다.</p>
+</main><script src="https://baroapp.kr/shared/gip-shared.js?v=26" defer></script></body></html>'''
+import os
+os.makedirs(R + '/growth24', exist_ok=True)
+open(R + '/growth24/index.html', 'w').write(page)
+
+md = ['# 벤처 성장 엔진 10 — 24개 벤처기업 × GIP 24개 홈 (2026-12-13)\n']
+for n, (keys, home, co, grp, why, src, items) in enumerate(G, 1):
+    md.append('## %02d. %s → %s\n- 구분: %s\n- 짝을 지은 이유: %s\n- 근거: %s\n' % (n, co, home, grp, why, src or '공개 기업 정보(일반 알려진 사업 모델)'))
+    for i, (a, b) in enumerate(items, 1): md.append('%d. **%s** → %s' % (i, a, b))
+    md.append('')
+open(os.path.join(HERE, 'GIP_벤처성장엔진10_24x24.md'), 'w').write('\n'.join(md))
+print(len(D), 'keys', os.path.getsize(R + '/shared/growth24.js'))
