@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영업일 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="두 날짜 사이의 영업일(주말·공휴일 제외) 수와, 오늘부터 N영업일 뒤가 며칠인지 계산합니다. 납기·계약 기한·처리 기간 계산에 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/workdays/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="영업일 계산기 — 설치 없이 바로"><meta property="og:description" content="두 날짜 사이의 영업일(주말·공휴일 제외) 수와, 오늘부터 N영업일 뒤가 며칠인지 계산합니다. 납기·계약 기한·처리 기간 계산에 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/workdays/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "영업일 계산기 — 바로앱", "url": "https://baroapp.kr/apps/workdays/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="workdays">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>영업일 계산기</h1><p>두 날짜 사이의 영업일(주말·공휴일 제외) 수와, 오늘부터 N영업일 뒤가 며칠인지 계산합니다. 납기·계약 기한·처리 기간 계산에 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="fr">시작일</label><input id="fr" type="date" value="2026-12-14"></div>
+<div class="field"><label for="to">종료일</label><input id="to" type="date" value="2026-12-31"></div></div>
+<div class="row2"><div class="field"><label for="nd">시작일 다음부터 N영업일 뒤</label><input id="nd" inputmode="numeric" value="10"></div>
+<div class="field"><label><input type="checkbox" id="sat" style="width:auto"> 토요일도 영업일로 세기</label></div></div>
+<div class="field"><label for="hol">쉬는 날(공휴일·회사 휴무일) — 한 줄에 하나, 2026-12-25 형식</label><textarea id="hol" style="min-height:70px">2026-12-25</textarea><small>공휴일·대체공휴일은 해마다 달라요. 공식 달력을 보고 넣어 주세요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">기간 계산은 시작일과 종료일을 모두 포함해 셉니다. 계약·법정 기한은 &#x27;초일 불산입&#x27; 등 계산 방식이 따로 정해진 경우가 있으니 해당 계약서나 기관 안내를 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var W='일월화수목금토';function s(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function calc(){var F=new Date($('fr').value+'T00:00:00'),T=new Date($('to').value+'T00:00:00'),o=$('out');if(isNaN(F)||isNaN(T)){o.innerHTML='날짜를 넣어 주세요.';window._r='';return;}
+var H={};$('hol').value.split(/\s+/).forEach(function(x){if(/^\d{4}-\d{2}-\d{2}$/.test(x))H[x]=1});var sat=$('sat').checked;
+function biz(d){var w=d.getDay();return !(w===0||(w===6&&!sat)||H[s(d)]);}
+var a=F<=T?F:T,b=F<=T?T:F,cnt=0,cal=0,hc=0,d=new Date(a);while(d<=b&&cal<4000){cal++;if(biz(d))cnt++;else if(H[s(d)]&&d.getDay()!==0&&!(d.getDay()===6&&!sat))hc++;d.setDate(d.getDate()+1);}
+var N=Math.max(0,Math.min(1000,Math.round(BARO.num($('nd').value)))),e=new Date(F),k=0;while(k<N){e.setDate(e.getDate()+1);if(biz(e))k++;}
+o.innerHTML='<div>'+s(a)+' ~ '+s(b)+' (양 끝 날 포함)</div><div class="big">영업일 '+cnt+'일</div><div>달력 기준 '+cal+'일 · 주말 '+(cal-cnt-hc)+'일 · 쉬는 날 '+hc+'일 제외</div>'+
+'<table><tr><th>계산</th><th>날짜</th></tr><tr><td>'+s(F)+' 다음 날부터 '+N+'영업일째</td><td>'+s(e)+' ('+W[e.getDay()]+')</td></tr></table>';
+window._r=s(a)+'~'+s(b)+' 영업일 '+cnt+'일, '+s(F)+'부터 '+N+'영업일 뒤는 '+s(e)+'('+W[e.getDay()]+')';}
+['fr','to','nd','sat','hol'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 영업일 계산기 https://baroapp.kr/apps/workdays/');};
+$('shareBtn').onclick=function(){BARO.share('영업일 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>목표 금액 월 저축액 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="모으고 싶은 금액과 기간, 지금 모은 돈, 예상 연이율을 넣으면 매달 얼마씩 넣어야 목표에 닿는지 거꾸로 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/savegoal/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="목표 금액 월 저축액 계산기 — 설치 없이 바로"><meta property="og:description" content="모으고 싶은 금액과 기간, 지금 모은 돈, 예상 연이율을 넣으면 매달 얼마씩 넣어야 목표에 닿는지 거꾸로 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/savegoal/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "목표 금액 월 저축액 계산기 — 바로앱", "url": "https://baroapp.kr/apps/savegoal/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="savegoal">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>목표 금액 월 저축액 계산기</h1><p>모으고 싶은 금액과 기간, 지금 모은 돈, 예상 연이율을 넣으면 매달 얼마씩 넣어야 목표에 닿는지 거꾸로 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="t">목표 금액(원)</label><input id="t" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="c">지금 모은 돈(원)</label><input id="c" inputmode="numeric" value="5,000,000"></div></div>
+<div class="row2"><div class="field"><label for="y">기간(년)</label><input id="y" inputmode="decimal" value="3"></div>
+<div class="field"><label for="r">예상 연이율(%)</label><input id="r" inputmode="decimal" value="3"><small>0을 넣으면 이자 없이 계산</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">매달 말에 넣고 월 복리로 이자가 붙는다고 가정한 교육용 예시이며 투자 권유가 아닙니다. 이자소득세와 실제 상품 조건은 반영하지 않았습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var T=BARO.num($('t').value),C=BARO.num($('c').value),Y=BARO.num($('y').value),r=BARO.num($('r').value)/100,o=$('out');
+var n=Math.round(Y*12);if(T<=0||n<1){o.innerHTML='목표 금액과 기간을 넣어 주세요.';window._r='';return;}
+var i=r/12,g=Math.pow(1+i,n),fc=C*g,need=T-fc;
+if(need<=0){o.innerHTML='<div class="big">🎉 지금 모은 돈만으로 닿아요</div><div>'+n+'개월 뒤 예상 '+BARO.won(fc)+'</div>';window._r='지금 모은 돈만으로 '+n+'개월 뒤 목표 달성';return;}
+var pmt=i>0?need*i/(g-1):need/n,plain=Math.max(0,T-C)/n,paid=C+pmt*n;
+o.innerHTML='<div>매달 넣어야 할 돈</div><div class="big">'+BARO.won(pmt)+'</div><div>'+n+'개월 동안 · 내 돈 '+BARO.won(paid)+' + 이자 '+BARO.won(T-paid)+' = '+BARO.won(T)+'</div>'+
+'<table><tr><th>비교</th><th>매달</th></tr><tr><td>이자 없이 모으면</td><td>'+BARO.won(plain)+'</td></tr><tr><td>연 '+(r*100)+'% 월 복리라면</td><td>'+BARO.won(pmt)+'</td></tr><tr><td>기간을 1년 늘리면</td><td>'+BARO.won(i>0?(T-C*Math.pow(1+i,n+12))*i/(Math.pow(1+i,n+12)-1):(T-C)/(n+12))+'</td></tr></table>';
+window._r=Y+'년 뒤 '+BARO.won(T)+' 모으려면 매달 '+BARO.won(pmt)+'씩';}
+['t','c','y','r'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 목표 금액 월 저축액 계산기 https://baroapp.kr/apps/savegoal/');};
+$('shareBtn').onclick=function(){BARO.share('목표 금액 월 저축액 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

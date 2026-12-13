@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개인정보 가리기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="AI나 단톡방에 붙여 넣기 전에, 글 속 휴대폰 번호·주민등록번호·이메일·카드 번호를 찾아 별표(*)로 가려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/mask/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="개인정보 가리기 — 설치 없이 바로"><meta property="og:description" content="AI나 단톡방에 붙여 넣기 전에, 글 속 휴대폰 번호·주민등록번호·이메일·카드 번호를 찾아 별표(*)로 가려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/mask/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "개인정보 가리기 — 바로앱", "url": "https://baroapp.kr/apps/mask/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="mask">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>개인정보 가리기</h1><p>AI나 단톡방에 붙여 넣기 전에, 글 속 휴대폰 번호·주민등록번호·이메일·카드 번호를 찾아 별표(*)로 가려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="txt">가릴 글 붙여 넣기</label><textarea id="txt" style="min-height:130px">고객 홍길동 님 문의입니다.
+연락처 010-1234-5678, 메일 gildong.hong@example.com
+주민번호 900101-1234567 / 결제 카드 1234-5678-9012-3456
+사무실 02-123-4567 로 회신 부탁드립니다.</textarea></div>
+<div class="field"><label><input type="checkbox" id="nm" style="width:auto" checked> '세 글자 이름 + 님·씨' 가운데 글자도 가리기</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">정해진 모양(숫자 자리수·@ 등)으로 찾는 간이 도구라 주소·계좌번호·띄어 쓴 번호 등은 놓칠 수 있습니다. 붙여 넣기 전에 한 번 더 눈으로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var t=$('txt').value,c={rrn:0,card:0,ph:0,em:0,nm:0};
+t=t.replace(/\b(\d{6})[- ]?([1-8])\d{6}\b/g,function(m,a,b){c.rrn++;return a+'-'+b+'******'});
+t=t.replace(/\b(\d{4})[- ](\d{4})[- ](\d{4})[- ](\d{4})\b/g,function(m,a,b,x,d){c.card++;return a+'-****-****-'+d});
+t=t.replace(/\b(01[016789]|0\d{1,2})[- .]?(\d{3,4})[- .]?(\d{4})\b/g,function(m,a,b,d){c.ph++;return a+'-'+'*'.repeat(b.length)+'-'+d});
+t=t.replace(/([A-Za-z0-9._%+-]{1,64})@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,function(m,u,dm){c.em++;return u.slice(0,2)+'*'.repeat(Math.max(2,u.length-2))+'@'+dm});
+var NO=/^(담당자|관리자|사용자|운영자|신청자|작성자|대표자|보호자|구매자|판매자|참석자|수신자|발신자|고객사|선생|교수|사장|부장|과장|대리|팀장|고객|회원|기사|원장|실장|이사|대표)$/;
+if($('nm').checked)t=t.replace(/([가-힣])([가-힣])([가-힣])(\s*)(님|씨)/g,function(m,a,b,x,sp,h){if(NO.test(a+b+x))return m;c.nm++;return a+'*'+x+sp+h});
+var tot=c.rrn+c.card+c.ph+c.em+c.nm;
+$('out').innerHTML='<div><b>가린 곳 '+tot+'군데</b> · 주민번호 '+c.rrn+' · 카드 '+c.card+' · 전화 '+c.ph+' · 이메일 '+c.em+' · 이름 '+c.nm+'</div><pre style="white-space:pre-wrap;word-break:break-all;font:inherit;margin:10px 0 0;background:#fff;padding:12px;border-radius:10px">'+BARO.esc(t)+'</pre>';
+window._r=t;}
+['txt','nm'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 개인정보 가리기 https://baroapp.kr/apps/mask/');};
+$('shareBtn').onclick=function(){BARO.share('개인정보 가리기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

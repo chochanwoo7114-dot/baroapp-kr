@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글 바뀐 곳 찾기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="고치기 전 글과 고친 글을 나란히 붙여 넣으면 빠진 줄은 빨간색, 새로 들어간 줄은 초록색으로 표시합니다. 계약서·보도자료·기획서 수정본 확인에 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/textdiff/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="글 바뀐 곳 찾기 — 설치 없이 바로"><meta property="og:description" content="고치기 전 글과 고친 글을 나란히 붙여 넣으면 빠진 줄은 빨간색, 새로 들어간 줄은 초록색으로 표시합니다. 계약서·보도자료·기획서 수정본 확인에 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/textdiff/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "글 바뀐 곳 찾기 — 바로앱", "url": "https://baroapp.kr/apps/textdiff/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="textdiff">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>글 바뀐 곳 찾기</h1><p>고치기 전 글과 고친 글을 나란히 붙여 넣으면 빠진 줄은 빨간색, 새로 들어간 줄은 초록색으로 표시합니다. 계약서·보도자료·기획서 수정본 확인에 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="a">고치기 전</label><textarea id="a" style="min-height:140px">제1조 계약 기간은 2027년 1월 1일부터 12월 31일까지로 한다.
+제2조 대금은 매월 말일에 지급한다.
+제3조 계약 해지는 30일 전에 서면으로 알린다.</textarea></div>
+<div class="field"><label for="b">고친 뒤</label><textarea id="b" style="min-height:140px">제1조 계약 기간은 2027년 1월 1일부터 12월 31일까지로 한다.
+제2조 대금은 매월 10일에 지급한다.
+제3조 계약 해지는 30일 전에 서면으로 알린다.
+제4조 비밀 유지 의무는 계약 종료 후 1년간 유지된다.</textarea></div></div>
+<div class="field"><label><input type="checkbox" id="ws" style="width:auto" checked> 줄 앞뒤 빈칸 차이는 무시</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">줄 단위로 비교합니다(한 줄 안에서 일부만 고쳐도 그 줄 전체가 &#x27;삭제+추가&#x27;로 보입니다). 중요한 계약서는 원본 파일로도 다시 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var ws=$('ws').checked,A=$('a').value.split('\n'),B=$('b').value.split('\n');A=A.slice(0,800);B=B.slice(0,800);
+function k(x){return ws?x.trim():x}var n=A.length,m=B.length,L=[];for(var i=0;i<=n;i++){L.push(new Array(m+1).fill(0));}
+for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)L[i][j]=k(A[i])===k(B[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+var out=[],add=0,del=0,txt='';i=0;j=0;while(i<n||j<m){if(i<n&&j<m&&k(A[i])===k(B[j])){out.push(['=',B[j]]);i++;j++;}else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){out.push(['+',B[j]]);add++;j++;}else{out.push(['-',A[i]]);del++;i++;}}
+var h=out.map(function(r){var bg=r[0]==='+'?'#DCFCE7':r[0]==='-'?'#FEE2E2':'transparent',tx=r[0]==='-'?'line-through':'none';txt+=(r[0]==='='?'  ':r[0]+' ')+r[1]+'\n';return '<div style="background:'+bg+';text-decoration:'+tx+';padding:3px 8px;border-radius:6px;white-space:pre-wrap;word-break:break-all"><b>'+(r[0]==='='?'&nbsp;':r[0])+'</b> '+BARO.esc(r[1])+'</div>'}).join('');
+$('out').innerHTML='<div><b>'+(add+del?'바뀐 줄: 추가 '+add+' · 삭제 '+del:'두 글이 같아요')+'</b></div><div style="margin-top:8px;background:#fff;border-radius:10px;padding:8px">'+h+'</div>';
+window._r=(add+del?'추가 '+add+'줄 · 삭제 '+del+'줄 바뀜':'두 글이 같아요')+'\n'+txt;}
+['a','b','ws'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 글 바뀐 곳 찾기 https://baroapp.kr/apps/textdiff/');};
+$('shareBtn').onclick=function(){BARO.share('글 바뀐 곳 찾기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

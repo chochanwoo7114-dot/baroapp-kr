@@ -1758,3 +1758,173 @@ o.innerHTML='<div>고객 1명이 평생 남겨 주는 이익 (LTV)</div><div cla
 '<p>LTV÷CAC 3배, 회수 기간 12개월 안쪽을 목표로 삼는 경우가 많아요. 이탈률을 낮추는 것이 광고비를 줄이는 것보다 LTV를 더 크게 올리는 경우가 많습니다. 광고 효율은 <a href="/apps/roas/">광고 ROAS 계산기</a>로 함께 보세요.</p>';
 window._r='고객 1명 LTV '+BARO.won(L)+', LTV÷CAC '+(isFinite(r)?(Math.round(r*10)/10)+'배':'-')+(K>0?' — 광고비 회수 '+(Math.round(pb*10)/10)+'개월':'');}
 ['ar','gm','ch','cac'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="이탈률이 매달 같다고 가정한 단순 LTV 계산 예시이며 할인율(돈의 시간 가치)은 반영하지 않았습니다. 3배·12개월은 흔히 쓰는 참고 기준일 뿐 업종마다 다릅니다.")
+
+# ---- batch 11 (2026-12-13) ----
+APPS["cagr"] = dict(title="연평균 수익률(CAGR) 계산기", desc="처음 금액과 지금(또는 목표) 금액, 기간을 넣으면 해마다 몇 %씩 불어난 것인지 연평균 수익률(CAGR)과 72의 법칙으로 본 '두 배 되는 기간'을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="a">처음 금액(원)</label><input id="a" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="b">지금·목표 금액(원)</label><input id="b" inputmode="numeric" value="20,000,000"></div></div>
+<div class="field"><label for="y">기간(년)</label><input id="y" inputmode="decimal" value="7"><small>6개월은 0.5처럼 넣으세요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var A=BARO.num($('a').value),B=BARO.num($('b').value),Y=BARO.num($('y').value),o=$('out');
+if(A<=0||B<=0||Y<=0){o.innerHTML='금액과 기간을 0보다 크게 넣어 주세요.';window._r='';return;}
+var c=Math.pow(B/A,1/Y)-1,tot=(B/A-1)*100,dbl=c>0?72/(c*100):0,rows='',v=A;
+for(var k=1;k<=Math.min(30,Math.ceil(Y));k++){v=A*Math.pow(1+c,Math.min(k,Y));rows+='<tr><td>'+(k>Y?Y:k)+'년</td><td>'+BARO.won(v)+'</td></tr>';}
+o.innerHTML='<div>연평균 수익률 (CAGR)</div><div class="big">'+(c*100).toFixed(2)+'%</div><div>전체 '+(tot>=0?'+':'')+tot.toFixed(1)+'% · '+BARO.won(B-A)+(c>0?' · 이 속도면 약 '+dbl.toFixed(1)+'년마다 두 배 (72의 법칙)':'')+'</div>'+
+'<table><tr><th>기간</th><th>해마다 같은 비율로 불었다면</th></tr>'+rows+'</table><p>단순히 전체 수익률÷년수('+(tot/Y).toFixed(2)+'%)로 나누면 복리 효과 때문에 실제보다 높게 보입니다.</p>';
+window._r=Y+'년 동안 '+BARO.won(A)+' → '+BARO.won(B)+', 연평균 '+(c*100).toFixed(2)+'%씩 불어난 셈';}
+['a','b','y'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 투자 권유가 아닙니다. 과거 수익률은 미래 수익을 보장하지 않으며 세금·수수료는 빠져 있습니다.")
+
+APPS["savegoal"] = dict(title="목표 금액 월 저축액 계산기", desc="모으고 싶은 금액과 기간, 지금 모은 돈, 예상 연이율을 넣으면 매달 얼마씩 넣어야 목표에 닿는지 거꾸로 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="t">목표 금액(원)</label><input id="t" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="c">지금 모은 돈(원)</label><input id="c" inputmode="numeric" value="5,000,000"></div></div>
+<div class="row2"><div class="field"><label for="y">기간(년)</label><input id="y" inputmode="decimal" value="3"></div>
+<div class="field"><label for="r">예상 연이율(%)</label><input id="r" inputmode="decimal" value="3"><small>0을 넣으면 이자 없이 계산</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var T=BARO.num($('t').value),C=BARO.num($('c').value),Y=BARO.num($('y').value),r=BARO.num($('r').value)/100,o=$('out');
+var n=Math.round(Y*12);if(T<=0||n<1){o.innerHTML='목표 금액과 기간을 넣어 주세요.';window._r='';return;}
+var i=r/12,g=Math.pow(1+i,n),fc=C*g,need=T-fc;
+if(need<=0){o.innerHTML='<div class="big">🎉 지금 모은 돈만으로 닿아요</div><div>'+n+'개월 뒤 예상 '+BARO.won(fc)+'</div>';window._r='지금 모은 돈만으로 '+n+'개월 뒤 목표 달성';return;}
+var pmt=i>0?need*i/(g-1):need/n,plain=Math.max(0,T-C)/n,paid=C+pmt*n;
+o.innerHTML='<div>매달 넣어야 할 돈</div><div class="big">'+BARO.won(pmt)+'</div><div>'+n+'개월 동안 · 내 돈 '+BARO.won(paid)+' + 이자 '+BARO.won(T-paid)+' = '+BARO.won(T)+'</div>'+
+'<table><tr><th>비교</th><th>매달</th></tr><tr><td>이자 없이 모으면</td><td>'+BARO.won(plain)+'</td></tr><tr><td>연 '+(r*100)+'% 월 복리라면</td><td>'+BARO.won(pmt)+'</td></tr><tr><td>기간을 1년 늘리면</td><td>'+BARO.won(i>0?(T-C*Math.pow(1+i,n+12))*i/(Math.pow(1+i,n+12)-1):(T-C)/(n+12))+'</td></tr></table>';
+window._r=Y+'년 뒤 '+BARO.won(T)+' 모으려면 매달 '+BARO.won(pmt)+'씩';}
+['t','c','y','r'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="매달 말에 넣고 월 복리로 이자가 붙는다고 가정한 교육용 예시이며 투자 권유가 아닙니다. 이자소득세와 실제 상품 조건은 반영하지 않았습니다.")
+
+APPS["workdays"] = dict(title="영업일 계산기", desc="두 날짜 사이의 영업일(주말·공휴일 제외) 수와, 오늘부터 N영업일 뒤가 며칠인지 계산합니다. 납기·계약 기한·처리 기간 계산에 씁니다.", body=r"""
+<div class="row2"><div class="field"><label for="fr">시작일</label><input id="fr" type="date" value="2026-12-14"></div>
+<div class="field"><label for="to">종료일</label><input id="to" type="date" value="2026-12-31"></div></div>
+<div class="row2"><div class="field"><label for="nd">시작일 다음부터 N영업일 뒤</label><input id="nd" inputmode="numeric" value="10"></div>
+<div class="field"><label><input type="checkbox" id="sat" style="width:auto"> 토요일도 영업일로 세기</label></div></div>
+<div class="field"><label for="hol">쉬는 날(공휴일·회사 휴무일) — 한 줄에 하나, 2026-12-25 형식</label><textarea id="hol" style="min-height:70px">2026-12-25</textarea><small>공휴일·대체공휴일은 해마다 달라요. 공식 달력을 보고 넣어 주세요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var W='일월화수목금토';function s(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function calc(){var F=new Date($('fr').value+'T00:00:00'),T=new Date($('to').value+'T00:00:00'),o=$('out');if(isNaN(F)||isNaN(T)){o.innerHTML='날짜를 넣어 주세요.';window._r='';return;}
+var H={};$('hol').value.split(/\s+/).forEach(function(x){if(/^\d{4}-\d{2}-\d{2}$/.test(x))H[x]=1});var sat=$('sat').checked;
+function biz(d){var w=d.getDay();return !(w===0||(w===6&&!sat)||H[s(d)]);}
+var a=F<=T?F:T,b=F<=T?T:F,cnt=0,cal=0,hc=0,d=new Date(a);while(d<=b&&cal<4000){cal++;if(biz(d))cnt++;else if(H[s(d)]&&d.getDay()!==0&&!(d.getDay()===6&&!sat))hc++;d.setDate(d.getDate()+1);}
+var N=Math.max(0,Math.min(1000,Math.round(BARO.num($('nd').value)))),e=new Date(F),k=0;while(k<N){e.setDate(e.getDate()+1);if(biz(e))k++;}
+o.innerHTML='<div>'+s(a)+' ~ '+s(b)+' (양 끝 날 포함)</div><div class="big">영업일 '+cnt+'일</div><div>달력 기준 '+cal+'일 · 주말 '+(cal-cnt-hc)+'일 · 쉬는 날 '+hc+'일 제외</div>'+
+'<table><tr><th>계산</th><th>날짜</th></tr><tr><td>'+s(F)+' 다음 날부터 '+N+'영업일째</td><td>'+s(e)+' ('+W[e.getDay()]+')</td></tr></table>';
+window._r=s(a)+'~'+s(b)+' 영업일 '+cnt+'일, '+s(F)+'부터 '+N+'영업일 뒤는 '+s(e)+'('+W[e.getDay()]+')';}
+['fr','to','nd','sat','hol'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="기간 계산은 시작일과 종료일을 모두 포함해 셉니다. 계약·법정 기한은 '초일 불산입' 등 계산 방식이 따로 정해진 경우가 있으니 해당 계약서나 기관 안내를 확인하세요.")
+
+APPS["mask"] = dict(title="개인정보 가리기", desc="AI나 단톡방에 붙여 넣기 전에, 글 속 휴대폰 번호·주민등록번호·이메일·카드 번호를 찾아 별표(*)로 가려 줍니다.", body=r"""
+<div class="field"><label for="txt">가릴 글 붙여 넣기</label><textarea id="txt" style="min-height:130px">고객 홍길동 님 문의입니다.
+연락처 010-1234-5678, 메일 gildong.hong@example.com
+주민번호 900101-1234567 / 결제 카드 1234-5678-9012-3456
+사무실 02-123-4567 로 회신 부탁드립니다.</textarea></div>
+<div class="field"><label><input type="checkbox" id="nm" style="width:auto" checked> '세 글자 이름 + 님·씨' 가운데 글자도 가리기</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var t=$('txt').value,c={rrn:0,card:0,ph:0,em:0,nm:0};
+t=t.replace(/\b(\d{6})[- ]?([1-8])\d{6}\b/g,function(m,a,b){c.rrn++;return a+'-'+b+'******'});
+t=t.replace(/\b(\d{4})[- ](\d{4})[- ](\d{4})[- ](\d{4})\b/g,function(m,a,b,x,d){c.card++;return a+'-****-****-'+d});
+t=t.replace(/\b(01[016789]|0\d{1,2})[- .]?(\d{3,4})[- .]?(\d{4})\b/g,function(m,a,b,d){c.ph++;return a+'-'+'*'.repeat(b.length)+'-'+d});
+t=t.replace(/([A-Za-z0-9._%+-]{1,64})@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,function(m,u,dm){c.em++;return u.slice(0,2)+'*'.repeat(Math.max(2,u.length-2))+'@'+dm});
+var NO=/^(담당자|관리자|사용자|운영자|신청자|작성자|대표자|보호자|구매자|판매자|참석자|수신자|발신자|고객사|선생|교수|사장|부장|과장|대리|팀장|고객|회원|기사|원장|실장|이사|대표)$/;
+if($('nm').checked)t=t.replace(/([가-힣])([가-힣])([가-힣])(\s*)(님|씨)/g,function(m,a,b,x,sp,h){if(NO.test(a+b+x))return m;c.nm++;return a+'*'+x+sp+h});
+var tot=c.rrn+c.card+c.ph+c.em+c.nm;
+$('out').innerHTML='<div><b>가린 곳 '+tot+'군데</b> · 주민번호 '+c.rrn+' · 카드 '+c.card+' · 전화 '+c.ph+' · 이메일 '+c.em+' · 이름 '+c.nm+'</div><pre style="white-space:pre-wrap;word-break:break-all;font:inherit;margin:10px 0 0;background:#fff;padding:12px;border-radius:10px">'+BARO.esc(t)+'</pre>';
+window._r=t;}
+['txt','nm'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="정해진 모양(숫자 자리수·@ 등)으로 찾는 간이 도구라 주소·계좌번호·띄어 쓴 번호 등은 놓칠 수 있습니다. 붙여 넣기 전에 한 번 더 눈으로 확인하세요.")
+
+APPS["textdiff"] = dict(title="글 바뀐 곳 찾기", desc="고치기 전 글과 고친 글을 나란히 붙여 넣으면 빠진 줄은 빨간색, 새로 들어간 줄은 초록색으로 표시합니다. 계약서·보도자료·기획서 수정본 확인에 씁니다.", body=r"""
+<div class="row2"><div class="field"><label for="a">고치기 전</label><textarea id="a" style="min-height:140px">제1조 계약 기간은 2027년 1월 1일부터 12월 31일까지로 한다.
+제2조 대금은 매월 말일에 지급한다.
+제3조 계약 해지는 30일 전에 서면으로 알린다.</textarea></div>
+<div class="field"><label for="b">고친 뒤</label><textarea id="b" style="min-height:140px">제1조 계약 기간은 2027년 1월 1일부터 12월 31일까지로 한다.
+제2조 대금은 매월 10일에 지급한다.
+제3조 계약 해지는 30일 전에 서면으로 알린다.
+제4조 비밀 유지 의무는 계약 종료 후 1년간 유지된다.</textarea></div></div>
+<div class="field"><label><input type="checkbox" id="ws" style="width:auto" checked> 줄 앞뒤 빈칸 차이는 무시</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var ws=$('ws').checked,A=$('a').value.split('\n'),B=$('b').value.split('\n');A=A.slice(0,800);B=B.slice(0,800);
+function k(x){return ws?x.trim():x}var n=A.length,m=B.length,L=[];for(var i=0;i<=n;i++){L.push(new Array(m+1).fill(0));}
+for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)L[i][j]=k(A[i])===k(B[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+var out=[],add=0,del=0,txt='';i=0;j=0;while(i<n||j<m){if(i<n&&j<m&&k(A[i])===k(B[j])){out.push(['=',B[j]]);i++;j++;}else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){out.push(['+',B[j]]);add++;j++;}else{out.push(['-',A[i]]);del++;i++;}}
+var h=out.map(function(r){var bg=r[0]==='+'?'#DCFCE7':r[0]==='-'?'#FEE2E2':'transparent',tx=r[0]==='-'?'line-through':'none';txt+=(r[0]==='='?'  ':r[0]+' ')+r[1]+'\n';return '<div style="background:'+bg+';text-decoration:'+tx+';padding:3px 8px;border-radius:6px;white-space:pre-wrap;word-break:break-all"><b>'+(r[0]==='='?'&nbsp;':r[0])+'</b> '+BARO.esc(r[1])+'</div>'}).join('');
+$('out').innerHTML='<div><b>'+(add+del?'바뀐 줄: 추가 '+add+' · 삭제 '+del:'두 글이 같아요')+'</b></div><div style="margin-top:8px;background:#fff;border-radius:10px;padding:8px">'+h+'</div>';
+window._r=(add+del?'추가 '+add+'줄 · 삭제 '+del+'줄 바뀜':'두 글이 같아요')+'\n'+txt;}
+['a','b','ws'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="줄 단위로 비교합니다(한 줄 안에서 일부만 고쳐도 그 줄 전체가 '삭제+추가'로 보입니다). 중요한 계약서는 원본 파일로도 다시 확인하세요.")
+
+APPS["bookpl"] = dict(title="책 제작 손익 계산기", desc="정가·공급률·인쇄 부수·권당 제작비·편집 디자인비·인세율을 넣으면 몇 부를 팔아야 본전인지(손익분기 부수)와 다 팔았을 때 남는 돈을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="pr">정가(원)</label><input id="pr" inputmode="numeric" value="18,000"></div>
+<div class="field"><label for="sr">공급률(%)</label><input id="sr" inputmode="decimal" value="60"><small>서점·총판에 넘기는 값 ÷ 정가</small></div></div>
+<div class="row2"><div class="field"><label for="run">인쇄 부수(부)</label><input id="run" inputmode="numeric" value="1,000"></div>
+<div class="field"><label for="uc">권당 제작비(원)</label><input id="uc" inputmode="numeric" value="3,500"><small>종이·인쇄·제본</small></div></div>
+<div class="row2"><div class="field"><label for="fx">편집·디자인·마케팅 등 고정비(원)</label><input id="fx" inputmode="numeric" value="3,000,000"></div>
+<div class="field"><label for="ry">인세율(정가 기준 %)</label><input id="ry" inputmode="decimal" value="10"><small>자가 출판이면 0</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var g=function(i){return BARO.num($(i).value)},P=g('pr'),S=g('sr')/100,R=Math.round(g('run')),U=g('uc'),F=g('fx'),Y=g('ry')/100,o=$('out');
+if(P<=0||S<=0||R<=0){o.innerHTML='정가·공급률·부수를 넣어 주세요.';window._r='';return;}
+var net=P*S,roy=P*Y,per=net-roy,cost=F+U*R;
+if(per<=0){o.innerHTML='한 권 팔 때 받는 돈('+BARO.won(net)+')이 인세('+BARO.won(roy)+')보다 작아요. 공급률·인세율을 확인해 주세요.';window._r='';return;}
+var be=Math.ceil(cost/per),all=per*R-cost;
+o.innerHTML='<div>손익분기 판매 부수</div><div class="big">'+be.toLocaleString('ko-KR')+'부'+(be>R?' (인쇄 부수 초과)':'')+'</div><div>인쇄한 '+R.toLocaleString('ko-KR')+'부의 '+Math.round(be/R*100)+'%를 팔아야 본전</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>한 권 팔 때 받는 돈 (정가×공급률)</td><td>'+BARO.won(net)+'</td></tr><tr><td>한 권당 인세</td><td>'+BARO.won(roy)+'</td></tr><tr><td>한 권당 남는 돈</td><td>'+BARO.won(per)+'</td></tr><tr><td>총 제작비 (고정비 + 제작비×부수)</td><td>'+BARO.won(cost)+'</td></tr><tr><td>'+R.toLocaleString('ko-KR')+'부 다 팔면</td><td>'+(all>=0?'+':'')+BARO.won(all)+'</td></tr><tr><td>절반만 팔면</td><td>'+BARO.won(per*Math.floor(R/2)-cost)+'</td></tr></table><p>쪽수에 따른 책등 두께는 <a href="/apps/bookpages/">책 쪽수·책등 계산기</a>, 저자 인세는 <a href="/apps/royalty/">책 인세 계산기</a>로 함께 보세요.</p>';
+window._r='책 '+R.toLocaleString('ko-KR')+'부 찍으면 '+be.toLocaleString('ko-KR')+'부 팔아야 본전 (다 팔면 '+BARO.won(all)+')';}
+['pr','sr','run','uc','fx','ry'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="입력값은 예시이며 실제 공급률·제작비는 출판사·서점·인쇄소마다 다릅니다. 인세를 판매 부수가 아닌 발행 부수로 정산하는 계약도 있으니 계약서를 확인하세요. 반품·물류·세금은 빠져 있습니다.")
+
+APPS["videosize"] = dict(title="영상 파일 크기·비트레이트 계산기", desc="영상 길이와 비트레이트를 넣으면 파일 크기를, 거꾸로 올릴 수 있는 최대 용량을 넣으면 맞춰야 할 비트레이트를 계산합니다. 업로드 용량 제한·메신저 전송에 맞춰 인코딩할 때 씁니다.", body=r"""
+<div class="row2"><div class="field"><label for="mn">영상 길이(분)</label><input id="mn" inputmode="decimal" value="10"></div>
+<div class="field"><label for="sc">+ 초</label><input id="sc" inputmode="numeric" value="0"></div></div>
+<div class="row2"><div class="field"><label for="vb">영상 비트레이트(Mbps)</label><input id="vb" inputmode="decimal" value="8"></div>
+<div class="field"><label for="ab">오디오 비트레이트(kbps)</label><input id="ab" inputmode="numeric" value="192"></div></div>
+<div class="field"><label for="lim">거꾸로 계산: 최대 파일 크기(MB)</label><input id="lim" inputmode="decimal" value="500"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function f(x){return (Math.round(x*10)/10).toLocaleString('ko-KR')}
+function calc(){var g=function(i){return BARO.num($(i).value)},T=g('mn')*60+g('sc'),V=g('vb'),A=g('ab'),L=g('lim'),o=$('out');
+if(T<=0){o.innerHTML='영상 길이를 넣어 주세요.';window._r='';return;}
+var kbps=V*1000+A,MB=kbps*T/8/1000,MiB=MB*1e6/1048576,tv=L>0?L*8*1000/T-A:0;
+o.innerHTML='<div>예상 파일 크기</div><div class="big">'+f(MB)+' MB</div><div>'+f(MB/1000)+' GB · 컴퓨터 표시 기준 약 '+f(MiB)+' MiB · 1분당 '+f(MB/(T/60))+' MB</div>'+
+'<table><tr><th>거꾸로 계산</th><th>값</th></tr><tr><td>'+f(L)+' MB 안에 넣으려면 영상 비트레이트</td><td>'+(tv>0?f(tv)+' kbps ('+f(tv/1000)+' Mbps) 이하':'오디오만으로도 넘쳐요')+'</td></tr><tr><td>지금 설정으로 '+f(L)+' MB에 담기는 최대 길이</td><td>'+(kbps>0?f(L*8*1000/kbps/60)+'분':'-')+'</td></tr></table>';
+window._r=Math.floor(T/60)+'분 '+Math.round(T%60)+'초 영상('+V+'Mbps+'+A+'kbps) ≈ '+f(MB)+' MB';}
+['mn','sc','vb','ab','lim'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="평균 비트레이트로 계산한 추정치입니다. 실제 파일은 가변 비트레이트(VBR)·컨테이너 정보 때문에 몇 % 다를 수 있으니 여유를 두고 설정하세요. 1MB=1,000,000바이트 기준입니다.")
+
+APPS["subgoal"] = dict(title="구독자 목표 달성 예측", desc="지금 구독자(팔로워) 수와 한 달에 늘어나는 수 또는 월 성장률을 넣으면 목표 숫자에 언제 닿는지, 1천·1만·10만 고비는 몇 달 뒤인지 예측합니다.", body=r"""
+<div class="row2"><div class="field"><label for="cur">지금 구독자·팔로워(명)</label><input id="cur" inputmode="numeric" value="2,300"></div>
+<div class="field"><label for="tg">목표(명)</label><input id="tg" inputmode="numeric" value="10,000"></div></div>
+<div class="row2"><div class="field"><label for="add">한 달에 늘어나는 수(명)</label><input id="add" inputmode="numeric" value="400"><small>최근 3개월 평균을 넣어 보세요</small></div>
+<div class="field"><label for="gr">또는 월 성장률(%)</label><input id="gr" inputmode="decimal" value="8"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function ym(m){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월'}
+function calc(){var g=function(i){return BARO.num($(i).value)},C=g('cur'),T=g('tg'),A=g('add'),G=g('gr')/100,o=$('out');
+if(C<=0||T<=0){o.innerHTML='지금 숫자와 목표를 넣어 주세요.';window._r='';return;}
+function lin(t){return t<=C?0:A>0?Math.ceil((t-C)/A):Infinity}function cmp(t){return t<=C?0:G>0?Math.ceil(Math.log(t/C)/Math.log(1+G)):Infinity}
+function sh(m){return m===0?'이미 달성':!isFinite(m)?'-':m>600?'50년 넘게':m+'개월 ('+ym(m)+')'}
+var ml=lin(T),mc=cmp(T),rows=[1000,10000,100000,1000000].filter(function(x){return x>C}).slice(0,3).map(function(x){return '<tr><td>'+x.toLocaleString('ko-KR')+'명</td><td>'+sh(lin(x))+'</td><td>'+sh(cmp(x))+'</td></tr>'}).join('');
+o.innerHTML='<div>'+T.toLocaleString('ko-KR')+'명까지 (매달 '+A.toLocaleString('ko-KR')+'명씩)</div><div class="big">'+sh(ml)+'</div><div>월 '+(G*100)+'%씩 불어나면 '+sh(mc)+'</div>'+
+'<table><tr><th>고비</th><th>매달 같은 수</th><th>월 성장률</th></tr>'+rows+'</table><p>한 달 늘어나는 수를 2배로 만들면 '+(A>0&&T>C?Math.ceil((T-C)/(A*2))+'개월':'-')+'로 줄어요. 올릴 영상 제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 발행 계획은 <a href="/apps/contentcal/">콘텐츠 발행 달력</a>으로 세워 보세요.</p>';
+window._r=T.toLocaleString('ko-KR')+'명까지 '+(isFinite(ml)?ml+'개월 남았어요 ('+ym(ml)+' 예상)':'계산 불가');}
+['cur','tg','add','gr'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="지금의 증가 속도가 그대로 이어진다고 가정한 단순 예측입니다. 실제 성장은 콘텐츠·알고리즘·계절에 따라 크게 달라집니다.")
+
+APPS["promo"] = dict(title="할인 행사 손익 계산기", desc="판매가·원가·할인율을 넣으면 할인 뒤에도 지금과 같은 이익을 남기려면 판매량을 몇 % 늘려야 하는지 계산합니다. 블랙프라이데이·특가·쿠폰 행사 전에 확인하세요.", body=r"""
+<div class="row2"><div class="field"><label for="pr">지금 판매가(원)</label><input id="pr" inputmode="numeric" value="20,000"></div>
+<div class="field"><label for="co">개당 원가(원)</label><input id="co" inputmode="numeric" value="12,000"><small>매입가+포장+배송+수수료</small></div></div>
+<div class="row2"><div class="field"><label for="dc">할인율(%)</label><input id="dc" inputmode="decimal" value="20"></div>
+<div class="field"><label for="q">지금 한 달 판매량(개)</label><input id="q" inputmode="numeric" value="300"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var g=function(i){return BARO.num($(i).value)},P=g('pr'),C=g('co'),D=g('dc')/100,Q=g('q'),o=$('out');
+if(P<=0){o.innerHTML='판매가를 넣어 주세요.';window._r='';return;}
+var m0=P-C,np=P*(1-D),m1=np-C;
+if(m0<=0){o.innerHTML='지금도 개당 '+BARO.won(m0)+'로 남는 게 없어요. 원가를 다시 확인해 주세요.';window._r='';return;}
+if(m1<=0){o.innerHTML='<div class="big">❌ 팔수록 손해</div><div>'+(D*100)+'% 할인하면 판매가 '+BARO.won(np)+'로 원가 '+BARO.won(C)+'보다 낮거나 같아요. 최대 할인율은 '+(m0/P*100).toFixed(1)+'% 미만입니다.</div>';window._r=(D*100)+'% 할인은 팔수록 손해';return;}
+var mult=m0/m1,inc=(mult-1)*100,rows=[5,10,15,20,30].map(function(d){var mm=P*(1-d/100)-C;return '<tr><td>'+d+'%</td><td>'+BARO.won(mm)+'</td><td>'+(mm>0?'+'+Math.round((m0/mm-1)*100)+'%':'손해')+'</td></tr>'}).join('');
+o.innerHTML='<div>같은 이익을 내려면 판매량을</div><div class="big">+'+inc.toFixed(1)+'%</div><div>'+(Q>0?'한 달 '+Q.toLocaleString('ko-KR')+'개 → '+Math.ceil(Q*mult).toLocaleString('ko-KR')+'개를 팔아야 지금 이익 '+BARO.won(m0*Q)+'과 같아요. ':'')+'개당 이익 '+BARO.won(m0)+' → '+BARO.won(m1)+'</div>'+
+'<table><tr><th>할인율</th><th>개당 이익</th><th>필요한 판매량 증가</th></tr>'+rows+'</table><p>할인 대신 사은품·묶음 판매로 같은 혜택을 주면 이익이 덜 깎이는지도 비교해 보세요. 광고비까지 따지려면 <a href="/apps/roas/">광고 ROAS 계산기</a>를 함께 쓰세요.</p>';
+window._r=(D*100)+'% 할인하면 판매량을 '+inc.toFixed(1)+'% 늘려야 지금 이익과 같아요';}
+['pr','co','dc','q'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="원가가 판매량과 상관없이 개당 같다고 가정한 단순 계산이며 고정비·광고비·부가세는 빠져 있습니다.")
+
+APPS["dayrate"] = dict(title="프리랜서 적정 단가 계산기", desc="1년에 벌고 싶은 돈과 사업 경비, 일하는 주 수, 주당 '돈 받는 시간'을 넣으면 받아야 할 시간당·하루·한 달 단가를 계산합니다. 견적 낼 때 기준으로 씁니다.", body=r"""
+<div class="row2"><div class="field"><label for="inc">1년 목표 소득(원)</label><input id="inc" inputmode="numeric" value="48,000,000"></div>
+<div class="field"><label for="ex">1년 사업 경비(원)</label><input id="ex" inputmode="numeric" value="6,000,000"><small>장비·프로그램·사무실·보험 등</small></div></div>
+<div class="row2"><div class="field"><label for="wk">1년에 일하는 주(주)</label><input id="wk" inputmode="numeric" value="46"><small>휴가·명절·아픈 날 빼고</small></div>
+<div class="field"><label for="hr">주당 돈 받는 시간(시간)</label><input id="hr" inputmode="decimal" value="25"><small>영업·행정 시간 제외</small></div></div>
+<div class="field"><label for="buf">비수기·미수금 여유분(%)</label><input id="buf" inputmode="decimal" value="10"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var g=function(i){return BARO.num($(i).value)},I=g('inc'),E=g('ex'),W=g('wk'),H=g('hr'),B=g('buf')/100,o=$('out');
+if(I<=0||W<=0||H<=0||W>52){o.innerHTML='목표 소득·주 수(52 이하)·시간을 넣어 주세요.';window._r='';return;}
+var hrs=W*H,base=(I+E)/hrs,rate=base*(1+B);
+o.innerHTML='<div>받아야 할 시간당 단가</div><div class="big">'+BARO.won(rate)+'</div><div>여유분 빼면 '+BARO.won(base)+' · 1년 돈 받는 시간 '+hrs.toLocaleString('ko-KR')+'시간</div>'+
+'<table><tr><th>단위</th><th>단가</th></tr><tr><td>하루(8시간)</td><td>'+BARO.won(rate*8)+'</td></tr><tr><td>반나절(4시간)</td><td>'+BARO.won(rate*4)+'</td></tr><tr><td>한 달(월평균)</td><td>'+BARO.won(rate*hrs/12)+'</td></tr><tr><td>20시간짜리 프로젝트</td><td>'+BARO.won(rate*20)+'</td></tr></table><p>세금은 빠진 금액입니다. 3.3% 원천징수 뒤 실제 받는 돈은 <a href="/apps/freelance33/">프리랜서 3.3% 계산기</a>로 확인하세요.</p>';
+window._r='연 '+BARO.won(I)+' 벌려면 시간당 '+BARO.won(rate)+', 하루 '+BARO.won(rate*8)+'은 받아야 해요';}
+['inc','ex','wk','hr','buf'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="목표 소득과 경비를 돈 받는 시간으로 나눈 단순 계산입니다. 종합소득세·4대 보험료는 반영하지 않았으며, 시장 단가는 업종·경력마다 다릅니다.")
