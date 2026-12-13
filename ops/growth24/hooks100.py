@@ -157,3 +157,36 @@ if __name__ == '__main__':
     data = json.dumps({k: [v[0], v[1], [h for _, h in v[2]]] for k, v in H.items()}, ensure_ascii=False)
     open(os.path.join(here, 'features', '20261213_all_hookloop.js'), 'w').write(tpl.replace('__HK__', data).replace('__HC__', json.dumps([h for _, h in COMMON], ensure_ascii=False)))
     print('feature written')
+
+# 카페24 '3가지만 결정하면 시작' 참고 — 홈별 3단계 시작 (2026-12-13)
+STEPS = {
+ "globalinvestpartner.com": ["위쪽 '나에게 맞는 시작'에서 내 상황 고르기", "추천 홈 3곳 중 한 곳 둘러보기", "무료 기능부터 써 보기"],
+ "intelcore.kr": ["오늘의 브리핑 읽기", "관심 주제 칼럼 저장하기", "매일 아침 다시 와서 이어 읽기"],
+ "intelcore.kr/qlens": ["교육용 견본 분석 보기", "아는 회사 하나 골라 따라 읽기", "필요하면 강좌로 깊게 배우기"],
+ "chochanwoo7114-dot.github.io/gip-reserve?ALL-ACCESS": ["포함 내역 확인", "자주 볼 것 표시해 보기", "맞으면 구독 — 해지 언제든"],
+ "chochanwoo7114-dot.github.io/gip-reserve?마이이북스토어": ["주제로 책 고르기", "첫 장 미리 읽기", "마음에 들 때 구매"],
+ "newsengineai.com": ["회사·제품 소개 보내기", "보도자료 견본 받아 보기", "고친 뒤 배포 여부 결정"],
+ "baroapp.kr": ["필요한 계산기 고르기", "내 숫자 넣어 바로 확인", "자주 쓰는 앱 즐겨찾기"],
+ "fingame.kr": ["게임 하나 고르기", "한 판 해 보기", "다음 날 한 단계 높은 판 도전"],
+ "kidsmoneyai.com": ["아이 나이 고르기", "부모와 첫 수업 함께 하기", "오늘의 용돈 퀴즈로 이어 가기"],
+ "bojo24.co.kr": ["가구·나이·소득 조건 넣기", "받을 수 있는 지원 목록 보기", "정부 신청처로 바로 가기"],
+ "policyfund.co.kr": ["업종·업력·규모 고르기", "맞는 자금 종류 확인", "필요하면 사업계획서 코칭 상담"],
+ "intelcore.kr/solo": ["1인 창업 자가 진단", "AI에게 맡길 일 나누기", "회원 등급 고르고 시작"],
+ "bizauto.co.kr": ["반복 업무 목록 적기", "자동화 가능 여부 무료 점검", "작은 업무부터 자동으로"],
+ "gipax.kr": ["AI 준비도 무료 진단", "바꿀 업무 5가지 고르기", "작게 시범 도입"],
+ "gipax.kr/agentbuild": ["우리 업종 견본 대화 보기", "자주 묻는 질문 정리해 보내기", "상담원 시범 운영"],
+ "gipax.kr/content": ["이번 달 글감 견본 받기", "발행 채널 고르기", "월 패키지로 꾸준히"],
+ "gipax.kr/creator": ["내 경력 목차 견본 만들기", "첫 장 함께 쓰기", "책·강의로 펼치기"],
+ "gipax.kr/meditour": ["다국어 상담 견본 체험", "자주 묻는 안내 정리", "언어 골라 시작"],
+ "gipax.kr/lifesignal": ["오늘의 신호 무료로 보기", "사주·별자리·타로 비교", "내일 다시 와서 확인"],
+ "gipax.kr/kbeauty": ["수출 가능 품목 무료 점검", "나라·몰 고르기", "1개 품목 시험 수출"],
+ "gipax.kr/dub": ["1분 견본 더빙 듣기", "언어 고르기", "내 영상으로 시작"],
+ "matgimai.com": ["미뤄 둔 일 하나 적기", "AI 비서에게 맡기기", "결과 받아 보고 다음 일 맡기기"],
+ "gipguard.kr": ["보안 자가 점검표 체크", "약한 곳 확인", "필요한 보안 상품만 고르기"],
+ "gipax.kr/kwave": ["오늘의 K-컬처 소식 보기", "관심 분야 고르기", "매일 새 소식 받아 보기"],
+}
+assert set(STEPS) == set(H)
+if __name__ == '__main__':
+    p = os.path.join(here, 'features', '20261213_all_hookloop.js'); t = open(p).read()
+    open(p, 'w').write(t.replace('__ST__', json.dumps(STEPS, ensure_ascii=False)))
+    print('steps applied')

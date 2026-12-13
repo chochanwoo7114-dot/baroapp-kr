@@ -4,8 +4,40 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.1';
+  if (window.__gipHub) return; window.__gipHub = '1.2';
   var D = document;
+  var HM = [
+    ['GIP 지주','https://globalinvestpartner.com','24곳 관문 경제 칼럼 회사 소개'],
+    ['인텔코어','https://intelcore.kr','경제 브리핑 칼럼 투자 공부 뉴스'],
+    ['큐렌즈','https://intelcore.kr/qlens','기업 분석 재무제표 숫자 주식 공부'],
+    ['ALL-ACCESS 통합 구독','https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS','구독 칼럼 브리핑 책 한 번에'],
+    ['뉴스엔진','https://newsengineai.com','보도자료 홍보 IR 언론 기사'],
+    ['마이이북스토어','https://chochanwoo7114-dot.github.io/gip-reserve/?p='+encodeURIComponent('마이이북스토어'),'책 전자책 BOOK STORE 서점'],
+    ['바로앱','https://baroapp.kr','계산기 웹 앱 도구 무료'],
+    ['핀게임','https://www.fingame.kr','금융 게임 복리 퀴즈'],
+    ['용돈학교','https://kidsmoneyai.com','어린이 용돈 금융 교육 부모'],
+    ['보조24','https://bojo24.co.kr','지원금 정부 혜택 조회 가구'],
+    ['정책자금','https://policyfund.co.kr','기업 정책자금 지원금 대출 사업계획서'],
+    ['나홀로사장','https://intelcore.kr/solo/','1인 창업 혼자 사업 자격 진단'],
+    ['일손덜기 비즈오토','https://bizauto.co.kr','업무 자동화 중소기업 반복 업무 M&A'],
+    ['일터새단장 GIP-AITX','https://www.gipax.kr','AI 전환 회사 진단 도입'],
+    ['밤낮상담원','https://www.gipax.kr/agentbuild','AI 상담원 챗봇 24시간 고객 문의'],
+    ['콘텐츠방앗간','https://www.gipax.kr/content','블로그 SNS 콘텐츠 글감 영상'],
+    ['경력 책방','https://www.gipax.kr/creator','경력 책 쓰기 강의 전자책 출판'],
+    ['K-메디투어','https://www.gipax.kr/meditour','병원 외국인 환자 다국어 상담'],
+    ['삶의 신호','https://www.gipax.kr/lifesignal/','사주 운세 타로 별자리'],
+    ['뷰티수출관','https://www.gipax.kr/kbeauty','화장품 수출 해외 온라인몰'],
+    ['다국어 영상','https://www.gipax.kr/dub','더빙 번역 영상 외국어'],
+    ['맡김','https://matgimai.com','AI 비서 일정 업무 맡기기'],
+    ['GIP 보안관','https://gipguard.kr','보안 해킹 점검 중소기업'],
+    ['AI 웹스튜디오','https://bizauto.co.kr/#webmall','홈페이지 제작 광고 디자인']];
+  var SEG = [
+    ['사장님','매출·일손·자금이 고민이라면',[12,14,10]],
+    ['혼자 창업 준비','작게 시작해 키우고 싶다면',[11,16,21]],
+    ['직장인·투자 공부','경제 흐름을 읽고 싶다면',[1,2,3]],
+    ['부모님','아이 돈 교육과 집안 지원금',[8,9,7]],
+    ['해외로 넓히기','외국 손님·외국 시장',[19,17,20]],
+    ['책·글 좋아하는 분','읽고, 쓰고, 남기고 싶다면',[5,16,4]]];
   var G = [
     { k: 'prods', t: '상품·가격', s: ['#gip-prods', '#gip-cross', 'section.gst', '#gip-next'] },
     { k: 'fam', t: 'GIP 패밀리', s: ['#gip-fambanner', '#gip-eco', '#gip-syn39', '#gip-merged', 'section.gbw-row', '#baroapp-widget', '#gip-badge-appx', '#gip-saju'] },
@@ -23,7 +55,11 @@
     '#gip-hub-pn .gp{display:none;padding:0 0 18px}#gip-hub-pn .gp.on{display:block}#gip-hub-pn .gp>*{margin-left:auto!important;margin-right:auto!important;max-width:1200px}' +
     '#gip-hub-pn .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-width:1200px;margin:0 auto;padding:4px 16px 8px}' +
     '#gip-hub-pn .toc a{display:block;background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:10px 12px;color:#0F2A4A;text-decoration:none;font:600 14px/1.45 "Noto Sans KR",system-ui,sans-serif}#gip-hub-pn .toc a:hover{border-color:#0F2A4A}' +
-    '@media print{#gip-hub{display:none!important}}';
+    '#gip-hub-pn .fd{max-width:1200px;margin:0 auto;padding:4px 16px 10px}#gip-hub-pn .fd label{display:block;font:800 15px "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A;margin-bottom:6px}#gip-hub-pn .fd input{width:100%;box-sizing:border-box;border:2px solid #0F2A4A;border-radius:14px;padding:12px 14px;font:500 16px "Noto Sans KR",system-ui,sans-serif}' +
+    '#gip-hub-pn .sg{max-width:1200px;margin:0 auto;padding:0 16px 8px;color:#475569}#gip-hub-pn .seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-width:1200px;margin:0 auto;padding:0 16px 10px}#gip-hub-pn .seg button{text-align:left;border:1px solid #dbe3ee;background:#fff;border-radius:14px;padding:12px;cursor:pointer;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-hub-pn .seg button b{display:block;color:#0F2A4A;font-size:15px}#gip-hub-pn .seg button span{color:#64748b;font-size:13px}#gip-hub-pn .seg button.on{border:2px solid #0F2A4A;background:#FFFBEB}' +
+    '#gip-note{background:#0F2A4A;color:#FDE68A;font:600 13.5px/1.4 "Noto Sans KR",system-ui,sans-serif;text-align:center;padding:8px 40px 8px 12px;position:relative}#gip-note a{color:#fff;text-decoration:underline}#gip-note button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#FDE68A;font-size:16px;cursor:pointer}' +
+    '#gip-end{max-width:1100px;margin:36px auto;padding:0 16px;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-end .in{background:linear-gradient(135deg,#0F2A4A,#1e3a5f);color:#fff;border-radius:20px;padding:28px 22px;text-align:center}#gip-end h2{margin:0 0 8px;font-size:24px;color:#fff;border:0;padding:0}#gip-end p{margin:0 0 16px;color:#cbd5e1}#gip-end .go{display:inline-block;background:#FDE68A;color:#0F2A4A;border-radius:999px;padding:12px 24px;font-weight:800;text-decoration:none}#gip-end .tr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:18px;font-size:12.5px;color:#cbd5e1}' +
+    '@media print{#gip-hub,#gip-note,#gip-end{display:none!important}}';
   function q(s, r) { return (r || D).querySelectorAll(s); }
   function hdr() { var h = D.querySelector('body > header, header.site-head, header'); return h && h.parentNode && !h.closest('section,article,#gip-hub') ? h : null; }
   var bar, pn, P = {}, B = {}, toc;
@@ -35,7 +71,7 @@
     pn = D.createElement('div'); pn.id = 'gip-hub-pn'; pn.hidden = true; pn.setAttribute('role', 'region');
     pn.innerHTML = '<div class="ph"><span id="gip-hub-tt"></span><button type="button" data-x>닫기 ✕</button></div>';
     bar.appendChild(pn);
-    var tabs = [{ k: 'page', t: '이 페이지 목차' }].concat(G);
+    var tabs = [{ k: 'find', t: '🔍 찾기' }, { k: 'start', t: '나에게 맞는 시작' }, { k: 'page', t: '이 페이지 목차' }].concat(G);
     tabs.forEach(function (g) {
       var b = D.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'gip-hub-pn'); b.dataset.k = g.k; b.textContent = g.t;
       hb.appendChild(b); B[g.k] = b;
@@ -43,6 +79,19 @@
       b.addEventListener('click', function () { if (b.getAttribute('aria-expanded') === 'true') close(); else open(g.k); });
     });
     toc = D.createElement('div'); toc.className = 'toc'; P.page.appendChild(toc);
+    P.find.innerHTML = '<div class="fd"><label for="gip-hub-q">어떤 서비스를 찾고 계시나요?</label><input id="gip-hub-q" type="search" placeholder="예: 지원금, 보도자료, 사주, 자동화, 책" autocomplete="off"></div><div class="toc" id="gip-hub-fr"></div>';
+    var qi = P.find.querySelector('input'), fr = P.find.querySelector('#gip-hub-fr');
+    function rf() { var v = (qi.value || '').trim().toLowerCase(), h = '';
+      HM.forEach(function (m) { if (!v || (m[0] + ' ' + m[2]).toLowerCase().indexOf(v) >= 0) h += '<a href="' + m[1] + '"><b>' + m[0] + '</b><br><span style="color:#64748b;font-weight:500;font-size:13px">' + m[2] + '</span></a>'; });
+      fr.innerHTML = h || '<p style="padding:6px 4px">찾는 서비스가 없나요? <a href="mailto:news@dailypress.co.kr">news@dailypress.co.kr</a> 또는 02-783-3114로 물어보세요.</p>'; }
+    qi.addEventListener('input', rf); rf();
+    var sh = '<p class="sg">지금 상황과 가장 닮은 것을 고르면, 먼저 가 볼 곳 3곳을 알려 드립니다.</p><div class="seg">';
+    SEG.forEach(function (g, i) { sh += '<button type="button" data-i="' + i + '"><b>' + g[0] + '</b><span>' + g[1] + '</span></button>'; });
+    P.start.innerHTML = sh + '</div><div class="toc" id="gip-hub-sr"></div>';
+    [].forEach.call(q('.seg button', P.start), function (b) { b.addEventListener('click', function () {
+      [].forEach.call(q('.seg button', P.start), function (x) { x.classList.toggle('on', x === b); });
+      var g = SEG[+b.dataset.i], h = '', n = 1; g[2].forEach(function (ix) { var m = HM[ix]; h += '<a href="' + m[1] + '"><b>' + (n++) + '. ' + m[0] + '</b><br><span style="color:#64748b;font-weight:500;font-size:13px">' + m[2] + '</span></a>'; });
+      P.start.querySelector('#gip-hub-sr').innerHTML = h; }); });
     pn.querySelector('[data-x]').addEventListener('click', close);
     var h = hdr();
     if (h) { h.parentNode.insertBefore(bar, h.nextSibling); var cs = getComputedStyle(h); if (cs.position === 'sticky' || cs.position === 'fixed') bar.style.top = Math.round(h.getBoundingClientRect().height) + 'px'; }
@@ -60,6 +109,7 @@
     D.getElementById('gip-hub-tt').textContent = B[k].firstChild.textContent;
     pn.hidden = false; pn.scrollTop = 0;
     if (k === 'page') makeToc();
+    if (k === 'find') setTimeout(function () { var i = D.getElementById('gip-hub-q'); if (i) i.focus(); }, 30);
     try { window.dispatchEvent(new Event('resize')); } catch (x) {}
   }
   function close() { pn.hidden = true; for (var x in B) B[x].setAttribute('aria-expanded', 'false'); }
@@ -87,7 +137,7 @@
       });
     });
     var gd = D.getElementById('gw-guide'); if (gd) gd.parentNode.removeChild(gd);
-    for (var k in B) { if (k === 'page') continue; var c = P[k].children.length; B[k].innerHTML = ''; B[k].appendChild(D.createTextNode(G.filter(function (g) { return g.k === k; })[0].t)); if (c) { var b = D.createElement('b'); b.textContent = c; B[k].appendChild(b); } B[k].hidden = !c; }
+    for (var k in B) { if (k === 'page' || k === 'find' || k === 'start') continue; var c = P[k].children.length; B[k].innerHTML = ''; B[k].appendChild(D.createTextNode(G.filter(function (g) { return g.k === k; })[0].t)); if (c) { var b = D.createElement('b'); b.textContent = c; B[k].appendChild(b); } B[k].hidden = !c; }
     if (location.hash) { var t = D.getElementById(location.hash.slice(1)); if (t && pn.contains(t) && !sweep.done) { sweep.done = 1; show(t); } }
     return moved;
   }
@@ -111,6 +161,28 @@
     D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var t = D.getElementById(a.getAttribute('href').slice(1)); if (t && t.getAttribute('data-gip-books-off')) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, true);
   }
   window.__gipBooksOff = !/gip-reserve/.test(location.pathname);
-  function go() { books(); build(); sweep(); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
+
+  /* v1.2 (2026-12-13): 카페24·가비아 참고 — 위쪽 공지 띠, 마지막 '무료로 시작' 띠(사실 기반 신뢰 표시) */
+  var NOTES = ['구독은 해지 언제든, 위약금 없이 — 결제 전에 가격·범위를 먼저 안내합니다',
+               '무엇을 찾을지 막막하다면 위쪽 <b>🔍 찾기</b>에서 24개 서비스를 한 번에 찾아보세요',
+               'BOOK STORE 대표 도서 『AI 활용해야 살아남는다』 — <a href="https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어') + '">보러 가기</a>'];
+  function note() {
+    if (D.getElementById('gip-note') || !bar || D.querySelector('#gip-hook39,.g2c-b')) return; try { if (sessionStorage.getItem('gipNoteX')) return; } catch (x) {}
+    var n = D.createElement('div'); n.id = 'gip-note'; n.setAttribute('role', 'note'); var i = Math.floor(Date.now() / 864e5) % NOTES.length;
+    n.innerHTML = '<span>' + NOTES[i] + '</span><button type="button" aria-label="공지 닫기">✕</button>';
+    n.querySelector('button').addEventListener('click', function () { n.parentNode.removeChild(n); try { sessionStorage.setItem('gipNoteX', '1'); } catch (x) {} });
+    bar.parentNode.insertBefore(n, bar);
+    var k = 0; setInterval(function () { if (!n.parentNode || document.hidden) return; k++; n.firstChild.innerHTML = NOTES[(i + k) % NOTES.length]; }, 7000);
+  }
+  function endBand() {
+    if (D.getElementById('gip-end')) return;
+    var f = D.querySelector('body > footer, footer'); if (!f) return;
+    var cta = D.querySelector('#gw-hook .gb'), href = cta ? cta.getAttribute('href') : '#gip-hub', lab = cta ? cta.textContent.replace(/\s*→\s*$/, '') : '무료로 먼저 둘러보기';
+    var e = D.createElement('section'); e.id = 'gip-end'; e.setAttribute('aria-label', '시작하기');
+    e.innerHTML = '<div class="in"><h2>부담 없이, 무료로 먼저 써 보세요</h2><p>마음에 들 때만 결제하세요. 구독은 해지 언제든, 위약금 없습니다.</p><a class="go" href="' + href + '">' + lab + ' →</a>' +
+      '<div class="tr"><span>운영 국회일보사</span><span>사업자등록번호 868-15-02223</span><span>출판사 신고 제2026-000457호</span><span>대표 조찬우 · 1997년 데일리머니 창간 발행인</span><span>대표전화 02-783-3114</span></div></div>';
+    f.parentNode.insertBefore(e, f);
+  }
+  function go() { books(); build(); note(); sweep(); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
