@@ -65,11 +65,12 @@ def cp_products():
         p['_src'] = f'"{kw}" 검색'; out.append(p)
     if not os.environ.get('COUPANG_ACCESS_KEY'):
         # API 키 발급 전(최종 승인 전): 파트너스 화면에서 직접 만든 링크 사용
-        man = list(CFG.get('manual_coupang', []))
+        today = NOW.strftime('%Y-%m-%d')
+        man = [m for m in CFG.get('manual_coupang', []) if not m.get('until') or m['until'] >= today]  # 특가는 기한 지나면 자동 제외
         random.shuffle(man)
         # 제철 상품 먼저: 지금 달이 season_months 에 들면 그 상품을 앞으로(겨울 12~2월)
         now_seasons = {k for k, ms in CFG.get('season_months', {}).items() if NOW.month in ms}
-        man.sort(key=lambda m: 0 if m.get('season') in now_seasons else 1)
+        man.sort(key=lambda m: 0 if m.get('season') == 'sale' else 1 if m.get('season') in now_seasons else 2)  # 특가 → 제철 → 나머지
         out.extend(man)
     seen, uniq = set(), []
     for p in out:
