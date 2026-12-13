@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-13 20:12 KST",
- "sharedVersion": "1.10",
+ "checkedAt": "2026-12-13 20:31 KST",
+ "sharedVersion": "1.11",
  "pass": 25,
  "total": 25,
  "results": [
@@ -17,7 +17,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -31,7 +31,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -59,7 +59,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -73,7 +73,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -101,7 +101,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -115,7 +115,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -143,7 +143,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -157,7 +157,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -185,7 +185,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -199,7 +199,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -227,7 +227,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -241,7 +241,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -269,7 +269,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -283,7 +283,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -311,7 +311,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -325,7 +325,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -353,7 +353,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -367,7 +367,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -395,7 +395,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -409,7 +409,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -437,7 +437,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -451,7 +451,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -479,7 +479,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -493,7 +493,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -521,7 +521,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -535,7 +535,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -563,7 +563,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -577,7 +577,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -605,7 +605,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -619,7 +619,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -647,7 +647,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -661,7 +661,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -689,7 +689,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -703,7 +703,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -731,7 +731,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -745,7 +745,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -773,7 +773,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -787,7 +787,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -815,7 +815,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -829,7 +829,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -857,7 +857,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -871,7 +871,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -899,7 +899,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -913,7 +913,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -941,7 +941,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -955,7 +955,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -979,7 +979,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -993,7 +993,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -1021,7 +1021,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -1035,7 +1035,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.10",
+     "shared": "v1.11",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
