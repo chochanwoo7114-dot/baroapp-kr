@@ -1,5 +1,6 @@
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.13 2026-12-13: 'GIP 한눈 메뉴'(shared/gip-hub.js) — 공통 상자(상품·패밀리·함께 키우기·안내 데스크)를 위쪽 메뉴 안으로 통합, 우측 레일 기본 접힘
    v1.12 2026-12-13: 소비자 안내 데스크에 '구독·환불 안심 약속' 6가지(해지·사전 안내·갱신 알림·청약철회·불만 접수·1372)
    v1.11 2026-12-13: 소비자 안내 데스크에 연락처 7개(대표전화 2·상품개발실·제휴·소비자 불만·해외 협력·이메일) 추가
    v1.10 2026-12-13: 소비자 안내 데스크 안 배너 30% 축소(높이 84→59px, 마크 36→25px, 줄 폭 70%)
@@ -12,7 +13,7 @@
    v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
    v1.4~1.6 2026-12-08: 바탕색 패밀리 배너 26곳 공통 목록(GIP 지주·Q-LENS·바로앱·핀게임 추가, 보안관 중복 제외) — 본문 배너 + 우측 레일 24곳 동일, 클릭 시 해당 홈페이지 이동 */
 (function () {
-  if (window.__gipShared) return; window.__gipShared = 'v1.12';
+  if (window.__gipShared) return; window.__gipShared = 'v1.13';
   var SITES = [
     ["GIP 지주", "https://globalinvestpartner.com/"],
     ["인텔코어", "https://intelcore.kr/"],
@@ -266,7 +267,7 @@
       if (keep) { try { localStorage.setItem('gbr-open2', o ? '1' : '0'); } catch (e) {} }
       setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 30);
     }
-    R.classList.add('gbr-on'); set(op ? op === '1' : innerWidth >= 1100);
+    R.classList.add('gbr-on'); set(op ? op === '1' : false);  // v1.13: 기본은 접힘(한눈 메뉴로 통합)
     tg.addEventListener('click', function () { set(!el.classList.contains('open'), 1); });
   }
 
@@ -474,5 +475,12 @@
 (function () {
   if (document.getElementById('gip-growth-js')) return;
   var s = document.createElement('script'); s.id = 'gip-growth-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/growth24.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
+
+/* GIP 한눈 메뉴 — 공통 상자를 위쪽 메뉴로 통합 (2026-12-13) */
+(function () {
+  if (document.getElementById('gip-hub-js')) return;
+  var s = document.createElement('script'); s.id = 'gip-hub-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-hub.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
