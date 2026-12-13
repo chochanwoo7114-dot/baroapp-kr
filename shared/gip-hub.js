@@ -7,7 +7,7 @@
   if (window.__gipHub) return; window.__gipHub = '1.4';
   var D = document;
   var HM = [
-    ['GIP 지주','https://globalinvestpartner.com','24곳 관문 경제 칼럼 회사 소개'],
+    ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
     ['인텔코어','https://intelcore.kr','경제 브리핑 칼럼 투자 공부 뉴스'],
     ['큐렌즈','https://intelcore.kr/qlens','기업 분석 재무제표 숫자 주식 공부'],
     ['ALL-ACCESS 통합 구독','https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS','구독 칼럼 브리핑 책 한 번에'],
