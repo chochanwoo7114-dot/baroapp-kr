@@ -14,7 +14,7 @@
    v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
    v1.4~1.6 2026-12-08: 바탕색 패밀리 배너 26곳 공통 목록(GIP 지주·Q-LENS·바로앱·핀게임 추가, 보안관 중복 제외) — 본문 배너 + 우측 레일 24곳 동일, 클릭 시 해당 홈페이지 이동 */
 (function () {
-  if (window.__gipShared) return; window.__gipShared = 'v1.16'; window.__gipBooksOff = !/gip-reserve/.test(location.pathname);  // v1.14: 홈 안 책 목록 대신 대표 도서 1권 + BOOK STORE 링크
+  if (window.__gipShared) return; window.__gipShared = 'v1.17'; window.__gipBooksOff = !/gip-reserve/.test(location.pathname);  // v1.14: 홈 안 책 목록 대신 대표 도서 1권 + BOOK STORE 링크
   var SITES = [
     ["GIP 지주", "https://globalinvestpartner.com/"],
     ["인텔코어", "https://intelcore.kr/"],

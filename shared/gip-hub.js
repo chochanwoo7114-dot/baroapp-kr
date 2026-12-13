@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.3';
+  if (window.__gipHub) return; window.__gipHub = '1.4';
   var D = document;
   var HM = [
     ['GIP 지주','https://globalinvestpartner.com','24곳 관문 경제 칼럼 회사 소개'],
@@ -41,8 +41,7 @@
   var G = [
     { k: 'prods', t: '상품·가격', s: ['#gip-prods', '#gip-cross', 'section.gst', '#gip-next'] },
     { k: 'fam', t: 'GIP 패밀리', s: ['#gip-fambanner', '#gip-eco', '#gip-syn39', '#gip-merged', 'section.gbw-row', '#baroapp-widget', '#gip-badge-appx', '#gip-saju'] },
-    { k: 'grow', t: '함께 키우기', s: ['#gip-curator', '#gip-lead', '#gip-growth'] },
-    { k: 'help', t: '고객 안내·연락처', s: ['#gip-desk'] }
+    { k: 'grow', t: '함께 키우기', s: ['#gip-curator', '#gip-lead', '#gip-growth'] }
   ];
   var CSS = '#gip-hub{position:sticky;top:0;z-index:9000;background:rgba(255,255,255,.97);border-bottom:1px solid #dbe3ee;box-shadow:0 2px 10px rgba(15,42,74,.06);font-family:"Noto Sans KR",system-ui,sans-serif}' +
     '#gip-hub .hb{max-width:1200px;margin:0 auto;padding:6px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#gip-hub .hb::-webkit-scrollbar{display:none}' +
@@ -71,12 +70,12 @@
     pn = D.createElement('div'); pn.id = 'gip-hub-pn'; pn.hidden = true; pn.setAttribute('role', 'region');
     pn.innerHTML = '<div class="ph"><span id="gip-hub-tt"></span><button type="button" data-x>닫기 ✕</button></div>';
     bar.appendChild(pn);
-    var tabs = [{ k: 'find', t: '🔍 찾기' }, { k: 'start', t: '나에게 맞는 시작' }, { k: 'page', t: '이 페이지 목차' }].concat(G);
+    var tabs = [{ k: 'find', t: '🔍 찾기' }, { k: 'start', t: '나에게 맞는 시작' }, { k: 'page', t: '이 페이지 목차' }].concat(G).concat([{ k: 'desk', t: '고객 안내·연락처' }]);
     tabs.forEach(function (g) {
       var b = D.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'gip-hub-pn'); b.dataset.k = g.k; b.textContent = g.t;
       hb.appendChild(b); B[g.k] = b;
       var p = D.createElement('div'); p.className = 'gp'; p.dataset.k = g.k; pn.appendChild(p); P[g.k] = p;
-      b.addEventListener('click', function () { if (b.getAttribute('aria-expanded') === 'true') close(); else open(g.k); });
+      b.addEventListener('click', function () { if (g.k === 'desk') { close(); var dk = D.getElementById('gip-desk'); if (dk) dk.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (b.getAttribute('aria-expanded') === 'true') close(); else open(g.k); });
     });
     toc = D.createElement('div'); toc.className = 'toc'; P.page.appendChild(toc);
     P.find.innerHTML = '<div class="fd"><label for="gip-hub-q">어떤 서비스를 찾고 계시나요?</label><input id="gip-hub-q" type="search" placeholder="예: 지원금, 보도자료, 사주, 자동화, 책" autocomplete="off"></div><div class="toc" id="gip-hub-fr"></div>';
@@ -137,7 +136,7 @@
       });
     });
     var gd = D.getElementById('gw-guide'); if (gd) gd.parentNode.removeChild(gd);
-    for (var k in B) { if (k === 'page' || k === 'find' || k === 'start') continue; var c = P[k].children.length; B[k].innerHTML = ''; B[k].appendChild(D.createTextNode(G.filter(function (g) { return g.k === k; })[0].t)); if (c) { var b = D.createElement('b'); b.textContent = c; B[k].appendChild(b); } B[k].hidden = !c; }
+    for (var k in B) { if (k === 'page' || k === 'find' || k === 'start' || k === 'desk') continue; var c = P[k].children.length; B[k].innerHTML = ''; B[k].appendChild(D.createTextNode(G.filter(function (g) { return g.k === k; })[0].t)); if (c) { var b = D.createElement('b'); b.textContent = c; B[k].appendChild(b); } B[k].hidden = !c; }
     if (location.hash) { var t = D.getElementById(location.hash.slice(1)); if (t && pn.contains(t) && !sweep.done) { sweep.done = 1; show(t); } }
     return moved;
   }
