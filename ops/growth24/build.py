@@ -58,11 +58,24 @@ js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 
       if (r.d !== td) { r.n = r.d === yd ? r.n + 1 : 1; r.d = td; S[k] = r; localStorage.setItem('gipStreak', JSON.stringify(S)); }
       return r.n; } catch (x) { return 0; }
   }
+  function fixAlt() {  // 약점 전환: 빈 대체 글 채우기
+    try { var im = document.querySelectorAll('img:not([alt]),img[alt=""]'); for (var i = 0; i < im.length; i++) { var a = im[i].closest('a'), t = (a && (a.getAttribute('aria-label') || a.title || a.innerText)) || im[i].title || ''; t = String(t).replace(/\s+/g, ' ').trim().slice(0, 60); if (t) im[i].setAttribute('alt', t); } } catch (x) {}
+  }
+  function guide() {  // 약점 전환: 첫 방문 길잡이
+    if (document.getElementById('gw-guide') || !document.getElementById('gip-next')) return;
+    var b = document.createElement('button'); b.id = 'gw-guide'; b.type = 'button'; b.textContent = '처음 오셨나요? 3단계 길잡이';
+    b.style.cssText = 'position:fixed;left:12px;bottom:84px;z-index:9990;border:0;border-radius:999px;padding:9px 14px;background:#0F2A4A;color:#E8C76A;font:800 13px "Noto Sans KR",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer';
+    b.addEventListener('click', function () { var n = document.getElementById('gip-next'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.remove(); try { localStorage.setItem('gwGuide', '1'); } catch (x) {} });
+    try { if (localStorage.getItem('gwGuide')) return; } catch (x) {}
+    document.body.appendChild(b); setTimeout(function () { if (b.parentNode) b.remove(); }, 20000);
+  }
   function mo(d) {
     var n = streak(key());
     return '<div class="mo">' + (n > 1 ? '<span>🔥 ' + n + '일 연속 방문 중</span>' : '<span>오늘 첫 방문을 기록했어요</span>') +
       '<button type="button" data-gw="share">친구에게 ' + e(d.home) + ' 소개하기</button>' +
-      '<a href="mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[' + d.home + '] 바라는 점') + '">이 홈에 바라는 점 보내기</a></div>';
+      '<a href="mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[' + d.home + '] 바라는 점') + '">이 홈에 바라는 점 보내기</a>' +
+      '<a href="https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent(d.home.split(/[ (]/)[0]) + '" target="_blank" rel="noopener">사전 예약 우선권 받기</a>' +
+      '<a href="mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[' + d.home + '] 첫 후기') + '&body=' + encodeURIComponent('써 보신 솔직한 후기를 적어 주세요. 게시는 동의를 받은 뒤에만 합니다.') + '">첫 후기 주인공 되기</a></div>';
   }
   function bindShare(w, d) {
     var b = w.querySelector('[data-gw=share]'); if (!b) return;
@@ -92,6 +105,7 @@ js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 
     css();
     var ref = document.getElementById('gip-next') || document.getElementById('gip-pdfx') || document.getElementById('gip-desk') || document.querySelector('nav.gip-family') || document.querySelector('footer');
     for (var i = 0; i < list.length; i++) { var c = card(list[i], i); if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref); else document.body.appendChild(c); }
+    fixAlt(); guide();
     feats();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 160); }); else setTimeout(add, 160);
@@ -139,7 +153,7 @@ page = '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name=
 </style></head><body>
 <section class="hero"><div class="in"><small>VENTURE GROWTH ENGINE 10 · 2026-12-13</small>
 <h1>24개 벤처기업의 성장 동력 240가지를<br>GIP 24개 홈에 1:1로 옮겼습니다</h1>
-<p>벤처기업협회 회장단(회장사 컴투스·직전 회장사 인텔리안테크·부회장사 6곳), 신임 이사사 2곳, 한국 대표 유니콘 11곳, 생활서비스 중개 플랫폼 아정당, 벤처천억 성장 기업 콜로세움, 벤처 1세대 휴맥스에서 회사마다 강점 10가지를 뽑아 성격이 가장 닮은 우리 홈에 맞게 다시 가공했습니다.</p></div></section>
+<p>벤처기업협회 회장단(회장사 컴투스·직전 회장사 인텔리안테크·부회장사 6곳), 신임 이사사 2곳, 한국 대표 유니콘 11곳, 생활서비스 중개 플랫폼 아정당, 벤처천억 성장 기업 콜로세움, 벤처 1세대 휴맥스에서 회사마다 강점 10가지를 뽑아 성격이 가장 닮은 우리 홈에 맞게 다시 가공했습니다. <a href="/growth24/100days/" style="color:#E8C76A;font-weight:800">→ 24개 홈 초격차 전략·100일 마케팅 작전 보기</a></p></div></section>
 <nav class="toc">''' + toc + '''</nav>
 <main class="wrap"><h2 style="margin:18px 0 0;font-size:22px">유니콘 생태계로 가는 GIP 성장 시스템</h2><div class="sys">
 <div><b>① 24개 홈 1:1 성장 엔진</b><p>홈마다 닮은 벤처기업 1곳의 강점 10가지를 우리 방식으로 바꿔 적용합니다. 지금까지 적용 완료 ''' + str(sum(len(v) for k,v in ST.items() if not k.startswith('_'))) + ''' / 240.</p></div>
