@@ -1,0 +1,44 @@
+name: GIP 판매 엔진 (쿠팡·Threads·Instagram·카톡 딜 페이지)
+# 하루 세 번(08:37·12:37·19:37 KST) 상품을 고르고 판매 글을 써서 게시합니다. 무료(GitHub Actions, 공개 저장소).
+# 키는 저장소 Settings > Secrets and variables > Actions 에만 넣습니다(파일에 쓰지 않음).
+on:
+  schedule:
+    - cron: '37 23 * * *'
+    - cron: '37 3 * * *'
+    - cron: '37 10 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'morning / noon / evening'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: gip-sales-engine
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 상품 고르기 → 글 쓰기 → 게시
+        env:
+          SLOT: ${{ github.event.inputs.slot }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python ops/sales-engine/engine.py
+      - name: 딜 페이지·기록 저장
+        run: |
+          git config user.name "gip-sales-engine"
+          git config user.email "actions@users.noreply.github.com"
+          git add deals/deals.json ops/sales-engine/out/latest.json
+          git commit -m "판매 엔진 $(TZ=Asia/Seoul date '+%F %H:%M') [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push -q origin HEAD:main
