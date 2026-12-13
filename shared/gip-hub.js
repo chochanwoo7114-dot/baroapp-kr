@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.4';
+  if (window.__gipHub) return; window.__gipHub = '1.5';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -179,20 +179,23 @@
     var cta = D.querySelector('#gw-hook .gb'), href = cta ? cta.getAttribute('href') : '#gip-hub', lab = cta ? cta.textContent.replace(/\s*→\s*$/, '') : '무료로 먼저 둘러보기';
     var e = D.createElement('section'); e.id = 'gip-end'; e.setAttribute('aria-label', '시작하기');
     e.innerHTML = '<div class="in"><h2>부담 없이, 무료로 먼저 써 보세요</h2><p>마음에 들 때만 결제하세요. 구독은 해지 언제든, 위약금 없습니다.</p><a class="go" href="' + href + '">' + lab + ' →</a>' +
-      '<div class="tr"><span>운영 국회일보사</span><span>사업자등록번호 868-15-02223</span><span>출판사 신고 제2026-000457호</span><span>대표 조찬우 · 1997년 데일리머니 창간 발행인</span><span>대표전화 02-783-3114</span></div></div>';
+      '<div class="tr"><span>운영 국회일보사</span><span>사업자등록번호 868-15-02223</span><span>출판사 신고 제2026-000457호</span><span>대표 조찬우 · 1997년 데일리머니 창간 발행인</span></div><div class="tr" style="margin-top:8px"><span>대표전화 02-783-3114 / 02-783-5114</span><span>상품개발실 02-782-7114</span><span>제휴·협력 02-783-7373</span><span>소비자 불만 신고 02-783-2999</span><span>해외 협력 02-783-3353</span><span>news@dailypress.co.kr</span></div></div>';
     f.parentNode.insertBefore(e, f);
   }
 
   /* v1.3 (2026-12-14): 카페24·가비아식 오른쪽 퀵메뉴 — 24개 홈 배너를 오른쪽에 항상 띄움(예전 레일 대체) */
-  var QCSS = '#gip-qm{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:8990;width:184px;background:#fff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 10px 30px rgba(15,42,74,.16);font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden}' +
-    '#gip-qm .qh{display:flex;align-items:center;justify-content:space-between;background:#0F2A4A;color:#FDE68A;padding:9px 12px;font:800 13.5px/1.2 "Noto Sans KR",system-ui,sans-serif}#gip-qm .qh small{color:#cbd5e1;font-weight:600;font-size:11.5px}' +
-    '#gip-qm ul{list-style:none;margin:0;padding:6px;max-height:min(62vh,560px);overflow-y:auto;scrollbar-width:thin}#gip-qm li a{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:10px;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;line-height:1.25}' +
+  var CTS = [['대표전화','02-783-3114'],['대표전화','02-783-5114'],['상품개발실','02-782-7114'],['제휴·협력','02-783-7373'],['소비자 불만','02-783-2999'],['해외 협력','02-783-3353']], MAIL = 'news@dailypress.co.kr';
+  var QCSS = '#gip-qm{display:block!important;flex-direction:column;position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:8990;width:184px;box-sizing:border-box;background:#fff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 10px 30px rgba(15,42,74,.16);font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden}' +
+    '#gip-qm .qh{display:flex!important;align-items:center;justify-content:space-between;background:#0F2A4A;color:#FDE68A;padding:9px 12px;font:800 13.5px/1.2 "Noto Sans KR",system-ui,sans-serif}#gip-qm .qh small{color:#cbd5e1;font-weight:600;font-size:11.5px}' +
+    '#gip-qm>*{box-sizing:border-box;width:100%}#gip-qm ul{list-style:none;margin:0;padding:6px;max-height:min(560px,calc(100vh - 340px));overflow-y:auto;scrollbar-width:thin}#gip-qm li a{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:10px;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;line-height:1.25}' +
     '#gip-qm li a:hover,#gip-qm li a:focus-visible{background:#F1F5F9;outline:none}#gip-qm li a[aria-current]{background:#FFFBEB;box-shadow:inset 3px 0 0 #B45309}#gip-qm li img{width:24px;height:24px;border-radius:7px;flex:0 0 auto;background:#f1f5f9}' +
     '#gip-qm li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gip-qm .qf{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e2e8f0}#gip-qm .qf button{border:0;background:#fff;padding:9px 0;font:700 12.5px "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A;cursor:pointer}#gip-qm .qf button+button{border-left:1px solid #e2e8f0}#gip-qm .qf button:hover{background:#F8FAFC}' +
     '@media(min-width:761px) and (max-width:1279px){#gip-qm{width:62px}#gip-qm .qh{justify-content:center;padding:8px 4px;font-size:11.5px}#gip-qm .qh small,#gip-qm li span{display:none}#gip-qm li a{justify-content:center;padding:5px}#gip-qm li img{width:28px;height:28px}#gip-qm .qf{grid-template-columns:1fr}#gip-qm .qf button+button{border-left:0;border-top:1px solid #e2e8f0}html.gqm-on body{padding-right:74px!important}}' +
     '@media(min-width:1280px){html.gqm-on body{padding-right:200px!important}}' +
     '@media(max-width:760px){#gip-qm{top:auto;bottom:86px;right:10px;transform:none;width:auto;border-radius:999px}#gip-qm ul,#gip-qm .qf{display:none}#gip-qm .qh{cursor:pointer;border-radius:999px;padding:10px 14px}#gip-qm .qh small{display:none}' +
-    '#gip-qm.sheet{left:10px;right:10px;bottom:76px;border-radius:18px;display:flex;flex-direction:column}#gip-qm.sheet .qh{border-radius:0;justify-content:space-between}#gip-qm.sheet ul{width:auto;box-sizing:border-box}#gip-qm.sheet .qf{width:100%}#gip-qm.sheet ul{display:grid;grid-template-columns:1fr 1fr;max-height:55vh}#gip-qm.sheet .qf{display:grid}#gip-qm.sheet .qh small{display:inline}}' +
+    '#gip-qm.sheet{left:10px;right:10px;bottom:76px;border-radius:18px;display:flex!important;flex-direction:column;z-index:9600}#gip-qm.sheet .qh{border-radius:0;justify-content:space-between}#gip-qm.sheet ul{width:auto;box-sizing:border-box}#gip-qm.sheet .qf{width:100%}#gip-qm.sheet ul{display:grid;grid-template-columns:1fr 1fr;max-height:55vh}#gip-qm.sheet .qf{display:grid}#gip-qm.sheet .qh small{display:inline}}' +
+    '#gip-qm .qc{border-top:1px solid #e2e8f0;padding:6px 10px 8px;background:#F8FAFC}#gip-qm .qc b{display:block;font-size:11.5px;color:#B45309;margin:0 0 3px}#gip-qm .qc a{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;line-height:1.55;color:#0f172a;text-decoration:none}#gip-qm .qc a span{color:#64748b}#gip-qm .qc a:hover strong{color:#1D4ED8}#gip-qm .qc .qm{display:block;text-align:center;font-weight:700;margin-top:2px;color:#0F2A4A}#gip-qm .qci{display:none}' +
+    '@media(min-width:761px) and (max-width:1279px){#gip-qm .qc{display:none}#gip-qm .qci{display:block;text-align:center;padding:7px 0;border-top:1px solid #e2e8f0;font-size:18px;text-decoration:none}}@media(max-width:760px){#gip-qm .qc{display:none}#gip-qm.sheet .qc{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#gip-qm.sheet .qc b,#gip-qm.sheet .qc .qm{grid-column:1/-1}}' +
     'html.gqm-on #gbr{display:none!important}html.gqm-on body .cx-rail{right:auto!important}@media print{#gip-qm{display:none!important}}';
   function quick() {
     if (D.getElementById('gip-qm')) return;
@@ -204,7 +207,8 @@
     var q = D.createElement('nav'); q.id = 'gip-qm'; q.setAttribute('aria-label', 'GIP 패밀리 ' + items.length + '곳 바로가기');
     var h = '<div class="qh" role="button" tabindex="0" aria-label="GIP 패밀리 목록 열기·닫기">GIP 24 <small>패밀리 바로가기</small></div><ul>';
     items.forEach(function (it) { h += '<li><a href="' + it[0].replace(/"/g, '&quot;') + '" title="' + it[2].replace(/"/g, '&quot;') + '"' + (it[3] ? ' aria-current="page"' : '') + '>' + (it[1] ? '<img src="' + it[1].replace(/"/g, '&quot;') + '" alt="" width="24" height="24" loading="lazy" decoding="async">' : '') + '<span>' + it[2].replace(/[<>&]/g, '') + '</span></a></li>'; });
-    q.innerHTML = h + '</ul><div class="qf"><button type="button" data-f>🔍 찾기</button><button type="button" data-t>▲ TOP</button></div>';
+    var ch = '<div class="qc" aria-label="문의 연락처"><b>📞 문의 연락처</b>'; CTS.forEach(function (c) { ch += '<a href="tel:' + c[1].replace(/-/g, '') + '"><span>' + c[0] + '</span><strong>' + c[1] + '</strong></a>'; }); ch += '<a class="qm" href="mailto:' + MAIL + '">' + MAIL + '</a></div><a class="qci" href="#gip-desk" title="문의 연락처" aria-label="문의 연락처 보기">📞</a>';
+    q.innerHTML = h + '</ul>' + ch + '<div class="qf"><button type="button" data-f>🔍 찾기</button><button type="button" data-t>▲ TOP</button></div>';
     D.body.appendChild(q); D.documentElement.classList.add('gqm-on'); D.documentElement.classList.remove('gbr-on', 'gbr-open');
     q.querySelector('[data-t]').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
     q.querySelector('[data-f]').addEventListener('click', function () { q.classList.remove('sheet'); scrollTo({ top: 0 }); open('find'); });
