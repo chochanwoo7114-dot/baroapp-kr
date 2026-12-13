@@ -67,6 +67,9 @@ def cp_products():
         # API 키 발급 전(최종 승인 전): 파트너스 화면에서 직접 만든 링크 사용
         man = list(CFG.get('manual_coupang', []))
         random.shuffle(man)
+        # 제철 상품 먼저: 지금 달이 season_months 에 들면 그 상품을 앞으로(겨울 12~2월)
+        now_seasons = {k for k, ms in CFG.get('season_months', {}).items() if NOW.month in ms}
+        man.sort(key=lambda m: 0 if m.get('season') in now_seasons else 1)
         out.extend(man)
     seen, uniq = set(), []
     for p in out:
@@ -86,6 +89,8 @@ def cp_report():
 # ───────────────────────── 글 작성 (규칙 기반, 유료 AI 없음) ─────────────────────────
 HOOKS = ['오늘의 추천 한 가지', '살까 말까 고민이라면 이것부터 확인', '생활이 조금 편해지는 물건', '선물 고민 중이라면 참고하세요', '장바구니에 담아 둘 만한 것', '일하는 책상 위 정리템']
 
+WINTER_HOOKS = ['겨울 준비, 장바구니에 담아 둘 것', '추운 출근길에 챙기면 좋은 것', '난방비 걱정 덜어 주는 겨울 살림', '연말연시 선물로 고민 중이라면']
+
 def won(n):
     try: return f"{int(n):,}원"
     except Exception: return ''
@@ -99,7 +104,7 @@ def compose_cp(p, url):
     name = p.get('productName', '')[:60]
     price = won(p.get('productPrice'))
     rocket = '로켓배송 · ' if p.get('isRocket') else ''
-    hook = random.choice(HOOKS)
+    hook = random.choice(WINTER_HOOKS if p.get('season') == 'winter' else HOOKS)
     th = f"[광고] {DISCLOSE}\n\n{hook}\n\n✔ {name}\n✔ {rocket}{price}\n✔ 출처: {p.get('_src','쿠팡')}\n\n👉 {url}\n\n가격·재고는 바뀔 수 있어요. 구매 전 상세 페이지를 꼭 확인하세요.\n{tags(p)}"
     ig = th.replace(f"👉 {url}", "👉 프로필 링크 · baroapp.kr/deals 에서 바로 가기") + '\n\n' + TAIL
     kk = f"[광고] {DISCLOSE}\n{hook}\n{name} {price}\n{url}"

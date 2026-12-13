@@ -58,15 +58,15 @@
  ],
  "slots": {
   "morning": {
-   "coupang": 2,
+   "coupang": 3,
    "own": 1
   },
   "noon": {
-   "coupang": 2,
+   "coupang": 3,
    "own": 1
   },
   "evening": {
-   "coupang": 3,
+   "coupang": 4,
    "own": 1
   }
  },
@@ -220,7 +220,8 @@
    "categoryName": "가전디지털",
    "_src": "가습기",
    "productUrl": "https://link.coupang.com/a/jrjpDVCbrU",
-   "productImage": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b964/7c61c7452760aff8e94613ed54a6ec4a93aebff6db2a1f0f92a6f61febb8.png"
+   "productImage": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b964/7c61c7452760aff8e94613ed54a6ec4a93aebff6db2a1f0f92a6f61febb8.png",
+   "season": "winter"
   },
   {
    "productName": "케어팟 저온 가열식 가습기 X50V",
@@ -229,7 +230,310 @@
    "categoryName": "가전디지털",
    "_src": "가습기",
    "productUrl": "https://link.coupang.com/a/jrjpQM8qQu",
-   "productImage": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg"
+   "productImage": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "앤커 사운드코어 P30i 노이즈캔슬링 이어폰",
+   "productPrice": 32900,
+   "isRocket": false,
+   "categoryName": "가전디지털",
+   "_src": "무선 이어폰",
+   "productUrl": "https://link.coupang.com/a/jrjB8V4qt2",
+   "productImage": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/10b7/a07a5ea10e4da5d66462c987bbfabde8877ac7a98a3358263d51af35711c.jpg"
+  },
+  {
+   "productName": "TECNONEXO 커널형 블루투스 이어폰 LX-96",
+   "productPrice": 17900,
+   "isRocket": false,
+   "categoryName": "가전디지털",
+   "_src": "무선 이어폰",
+   "productUrl": "https://link.coupang.com/a/jrjClK8ROK",
+   "productImage": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b879/6f9f93894f40bfcffe1c8bef49494758a70f1fcaf8b635f89fd7d1055bf2.jpg"
+  },
+  {
+   "productName": "2027 시스템 다이어리 A5(이니셜 각인)",
+   "productPrice": 17000,
+   "isRocket": false,
+   "categoryName": "문구/오피스",
+   "_src": "2027 다이어리",
+   "productUrl": "https://link.coupang.com/a/jrjCQONCeq",
+   "productImage": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a354/e9246ba71213eeb19167f7b7065f45125ecac90bfcbd494bba55a689f198.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "여정 가죽 다이어리(만년필 포함)",
+   "productPrice": 10000,
+   "isRocket": false,
+   "categoryName": "문구/오피스",
+   "_src": "2027 다이어리",
+   "productUrl": "https://link.coupang.com/a/jrjC3C95R6",
+   "productImage": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/12fe/50d12e56cffe302630c1a62e4cd647852579905cc0d0548cac0cd9610abb.png",
+   "season": "winter"
+  },
+  {
+   "productName": "에너자이저 개별스위치 멀티탭 4구 16A",
+   "productPrice": 29180,
+   "isRocket": false,
+   "categoryName": "가전디지털",
+   "_src": "멀티탭",
+   "productUrl": "https://link.coupang.com/a/jrjDyBhC7o",
+   "productImage": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/04/13/17/0/a1cff090-c95f-4211-ac14-9c75659b6189.jpg"
+  },
+  {
+   "productName": "초간단 재무제표: 80분에 마스터한다!",
+   "productPrice": 15300,
+   "isRocket": false,
+   "categoryName": "도서",
+   "_src": "주식 투자 책",
+   "productUrl": "https://link.coupang.com/a/jrjEgBqDPU",
+   "productImage": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/52ee/275f7b2d0103a6da878ec72ee4b0181b6194c24a53f702eb5aa51ea8b054.jpg"
+  },
+  {
+   "productName": "주식투자 처음공부(이레미디어)",
+   "productPrice": 19800,
+   "isRocket": false,
+   "categoryName": "도서",
+   "_src": "주식 투자 책",
+   "productUrl": "https://link.coupang.com/a/jrjEuUh6ia",
+   "productImage": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail-product-api/A00077021/64413569/71559720/main/9791191328295_L.jpg"
+  },
+  {
+   "productName": "아카시아 꿀스틱·호두정과 연말 간식 선물세트",
+   "productPrice": 12880,
+   "isRocket": false,
+   "categoryName": "식품",
+   "_src": "연말 선물세트",
+   "productUrl": "https://link.coupang.com/a/jrjEZPVsqG",
+   "productImage": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/03d9/caf6e8d15818c0abcb92f6012b9cbe4ebf73b9f91675edcc97489db7d9d0.png",
+   "season": "winter"
+  },
+  {
+   "productName": "국산 꿀스틱 간식 세트 250g×2",
+   "productPrice": 21790,
+   "isRocket": false,
+   "categoryName": "식품",
+   "_src": "연말 선물세트",
+   "productUrl": "https://link.coupang.com/a/jrjFcKsTRY",
+   "productImage": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3c24/850cf84347f4101d22cfd7b15e26bc43e5d3640e903d57dca206cdd228e9.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "테팔 316 스텐 이지 오픈 텀블러 450ml",
+   "productPrice": 21570,
+   "isRocket": false,
+   "categoryName": "주방용품",
+   "_src": "보온 텀블러",
+   "productUrl": "https://link.coupang.com/a/jrjFHI9Dno",
+   "productImage": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/04/08/15/5/db7ad856-b49d-4288-a566-f0c5024a980b.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "프라데라 대용량 보온·보냉 텀블러 1.2L",
+   "productPrice": 22900,
+   "isRocket": false,
+   "categoryName": "주방용품",
+   "_src": "보온 텀블러",
+   "productUrl": "https://link.coupang.com/a/jrjFUFmiya",
+   "productImage": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/da91d93c929d7ee2d85e54177d8d1f830dc579bcb5c4d13dfb70e0c25bcb_1796031798739.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "오플문방구 2027 업무용 탁상 달력 5개",
+   "productPrice": 35000,
+   "isRocket": false,
+   "categoryName": "문구/오피스",
+   "_src": "2027 탁상 달력",
+   "productUrl": "https://link.coupang.com/a/jrjGpMOpLo",
+   "productImage": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d903/ca89edc67fb26f520267246a441fc13cb4e2fa1e48b1c97123d92acd4557.png",
+   "season": "winter"
+  },
+  {
+   "productName": "모뉴 2027 더베이직 XL 대형 탁상 달력 A4",
+   "productPrice": 12970,
+   "isRocket": false,
+   "categoryName": "문구/오피스",
+   "_src": "2027 탁상 달력",
+   "productUrl": "https://link.coupang.com/a/jrjGCQhL52",
+   "productImage": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/114f/25621d110b49f00d1d2c095f4474457f06cc4697c84646881788adf6fb2f.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "루니스 3면 발난로 파티션 히터(무릎담요 포함)",
+   "productPrice": 33310,
+   "isRocket": false,
+   "categoryName": "가전디지털",
+   "_src": "사무실 발난로",
+   "productUrl": "https://link.coupang.com/a/jrjHal1jau",
+   "productImage": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/320fc339-80d5-43aa-b88f-93ad9f9c8bdd_fixing_v2.png",
+   "season": "winter"
+  },
+  {
+   "productName": "휴고스 4구 하이라이트 히터(리모컨)",
+   "productPrice": 247900,
+   "isRocket": false,
+   "categoryName": "가전디지털",
+   "_src": "난로",
+   "productUrl": "https://link.coupang.com/a/jrjHos8Dbo",
+   "productImage": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/dd0c/704843b095cb8c187d32ec22c3d5512045e9b42f5ec132552e7c795df408.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "국산 탄소 전기요 장판 매트(더블)",
+   "productPrice": 89800,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "전기요",
+   "productUrl": "https://link.coupang.com/a/jrjIBTEiIK",
+   "productImage": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f79b/9b598cebb3909934642dc127ce50ac9124ca820a694bac1939bd69352009.png",
+   "season": "winter"
+  },
+  {
+   "productName": "일신한일 두툼한 탄소 전기매트 퀸(150×200)",
+   "productPrice": 139000,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "전기요",
+   "productUrl": "https://link.coupang.com/a/jrjIOV3Tau",
+   "productImage": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c8d1/70857831dc64bc6bcd9a12e0bfc49c255b82136260c92158d6dfda61549f.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "늘따따 손난로 핫팩 특대형 160g 60개(KC인증)",
+   "productPrice": 46400,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "핫팩",
+   "productUrl": "https://link.coupang.com/a/jrjJjWSEhw",
+   "productImage": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/images/27b6812d-69da-48b5-b1d6-156a81434bfa15334086132813852172.png",
+   "season": "winter"
+  },
+  {
+   "productName": "손일병 핫팩 100g 60개",
+   "productPrice": 36000,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "핫팩",
+   "productUrl": "https://link.coupang.com/a/jrjJxuUig8",
+   "productImage": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c2db/7f825a24ea3e24e2841c8792a790928d3f2e6eae3cd80e53d0007283814f.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "국산 창문 단열 뽁뽁이 에어캡",
+   "productPrice": 44980,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "창문 단열",
+   "productUrl": "https://link.coupang.com/a/jrjJ3tkOHI",
+   "productImage": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d241/04e384f60c4ca3c3b2e69ae8c8a0fee052a96e8c7e8598c3a7b9395f186d.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "쾌청 2겹 5중 창문 단열 에어캡",
+   "productPrice": 15070,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "창문 단열",
+   "productUrl": "https://link.coupang.com/a/jrjKf747fo",
+   "productImage": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/56926670140810-9f6d9735-0dc0-40da-a867-5207d6e7aecc.JPG",
+   "season": "winter"
+  },
+  {
+   "productName": "히트포뮬러 초극세 기모 발열 내복 세트 1+1",
+   "productPrice": 26970,
+   "isRocket": false,
+   "categoryName": "패션",
+   "_src": "발열 내의",
+   "productUrl": "https://link.coupang.com/a/jrjKLn3cmy",
+   "productImage": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/fdb4/4515f4115fca9d3c7fa75458a5e11c40c82f43ae3ee4e31e090110c5eeb1.png",
+   "season": "winter"
+  },
+  {
+   "productName": "마른파이브 여성용 히트터치 기모 내의 세트",
+   "productPrice": 16900,
+   "isRocket": false,
+   "categoryName": "패션",
+   "_src": "발열 내의",
+   "productUrl": "https://link.coupang.com/a/jrjKYdpePk",
+   "productImage": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/87316674966930-e1d7409c-f43b-4607-8720-ed5d817242df.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "제주 타이벡 감귤 특등급 5kg",
+   "productPrice": 34550,
+   "isRocket": false,
+   "categoryName": "식품",
+   "_src": "귤",
+   "productUrl": "https://link.coupang.com/a/jrjLsRpvqu",
+   "productImage": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/66d2/42bef797d5dc9995af2e1600860071d0cd60b0aed7b814ffa7cf1f9dae87.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "제주 조생감귤 특품 10kg",
+   "productPrice": 37800,
+   "isRocket": false,
+   "categoryName": "식품",
+   "_src": "귤",
+   "productUrl": "https://link.coupang.com/a/jrjLFRPTXM",
+   "productImage": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a0f8/cc3faf0797950c19b7ca0c57d9b2bd420c7f799d08ef06e8833ba463014e.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "코코베딩 모노 극세사 이불세트(이불+패드+베개커버)",
+   "productPrice": 139780,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "극세사 이불",
+   "productUrl": "https://link.coupang.com/a/jrjMdAHb40",
+   "productImage": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d65d/e5c9228f5b62443784d6ab7613ce6c01346bd6bfeee8bc00ec278e37ce09.jpg",
+   "season": "winter"
+  },
+  {
+   "productName": "해트케 프레오스 압력이불",
+   "productPrice": 109000,
+   "isRocket": false,
+   "categoryName": "생활용품",
+   "_src": "이불",
+   "productUrl": "https://link.coupang.com/a/jrjMqX83CS",
+   "productImage": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c575/526eb897d6cfba7bf92540eb66f49c9b7fadbefdd34634114914351b22a7.png",
+   "season": "winter"
+  },
+  {
+   "productName": "히트맨 충전식 25단 온도조절 발열장갑",
+   "productPrice": 144000,
+   "isRocket": false,
+   "categoryName": "패션",
+   "_src": "발열 장갑",
+   "productUrl": "https://link.coupang.com/a/jrjMWZpzl6",
+   "productImage": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/4936/3c8212bf620ff06f4eb3e5a8862badb2cf8723faa21af6e25db2d75a4ed0.png",
+   "season": "winter"
+  },
+  {
+   "productName": "핫터치 스마트 발열장갑 3단 온도조절(KC인증)",
+   "productPrice": 63800,
+   "isRocket": false,
+   "categoryName": "패션",
+   "_src": "발열 장갑",
+   "productUrl": "https://link.coupang.com/a/jrjM97h9Uq",
+   "productImage": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/017b/d780264ea56fe6c1929100a9e4fc8a5b1942600f6c420094553a53443715.png",
+   "season": "winter"
+  },
+  {
+   "productName": "비바어스 자동차 성에 제거 눈쓸개",
+   "productPrice": 16900,
+   "isRocket": false,
+   "categoryName": "자동차용품",
+   "_src": "차량 성에 제거",
+   "productUrl": "https://link.coupang.com/a/jrjNFkMhLE",
+   "productImage": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f1f0/f134f70893f3c6ca407e160ca3de2583b45c76c4654fc18e55ef1e8c2f96.jpg",
+   "season": "winter"
   }
- ]
+ ],
+ "season_months": {
+  "winter": [
+   12,
+   1,
+   2
+  ]
+ }
 }
