@@ -119,5 +119,27 @@
    "url": "https://intelcore.kr/masters/",
    "tags": "#투자공부 #워런버핏 #인텔코어"
   }
+ ],
+ "manual_coupang": [
+  {
+   "productName": "박곰희 연금 부자 수업",
+   "productPrice": 18900,
+   "isRocket": true,
+   "categoryName": "도서",
+   "_src": "재테크 책",
+   "productUrl": "https://link.coupang.com/a/jrhK47EFYO",
+   "productImage": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/06/24/18/5/b9b087e1-d5d2-4b5b-a0b5-30562db797b4.jpg",
+   "productId": 8866673415
+  },
+  {
+   "productName": "빅 트레이더의 주도주 매매법",
+   "productPrice": 31500,
+   "isRocket": true,
+   "categoryName": "도서",
+   "_src": "재테크 책",
+   "productUrl": "https://link.coupang.com/a/jrhIdavuxM",
+   "productImage": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/11/05/15/0/ecb9ea54-3317-43ff-8d76-c155f4fd34f9.jpg",
+   "productId": 8431034329
+  }
  ]
 }

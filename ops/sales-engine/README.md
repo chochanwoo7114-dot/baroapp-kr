@@ -9,6 +9,11 @@
 5. GIP 자체 상품(24개 홈 무료 서비스·GIP BOOKS)을 매회 1개씩 섞어 게시
 6. 쿠팡 성과(클릭·주문·수수료 7일치)를 매회 기록 → out/latest.json
 
+## 진행 상태 (2026-12-13)
+- 쿠팡 파트너스 가입 완료: 국회일보사(법인/개인 사업자, 세금계산서 제공), 등록 채널 4곳(baroapp.kr/deals · 스레드 @chanwoo.c · 인스타 chanwoo.c · intelcorenews.wordpress.com)
+- 파트너스 API는 누적 판매 15만 원 → 최종 승인 뒤 열림. 그 전에는 config.json 'manual_coupang'(파트너스 화면에서 직접 만든 link.coupang.com 링크)을 엔진이 사용
+- 최종 승인 조건: 등록 채널에 링크가 게시된 화면 스크린샷을 마이페이지에 등록
+
 ## 대표님이 한 번만 하실 일 (키는 파일에 쓰지 않고 Secrets에만)
 | 순서 | 할 일 | 넣는 곳 |
 |---|---|---|

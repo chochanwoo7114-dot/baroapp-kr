@@ -1,7 +1,47 @@
 {
- "updated": "2026-12-13 11:27 KST",
+ "updated": "2026-12-13 12:20 KST",
  "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "items": [
+  {
+   "kind": "coupang",
+   "title": "박곰희 연금 부자 수업",
+   "price": 18900,
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/06/24/18/5/b9b087e1-d5d2-4b5b-a0b5-30562db797b4.jpg",
+   "url": "https://link.coupang.com/a/jrhK47EFYO",
+   "src": "재테크 책",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n생활이 조금 편해지는 물건\n박곰희 연금 부자 수업 18,900원\nhttps://link.coupang.com/a/jrhK47EFYO",
+   "at": "2026-12-13 12:20"
+  },
+  {
+   "kind": "coupang",
+   "title": "빅 트레이더의 주도주 매매법",
+   "price": 31500,
+   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/11/05/15/0/ecb9ea54-3317-43ff-8d76-c155f4fd34f9.jpg",
+   "url": "https://link.coupang.com/a/jrhIdavuxM",
+   "src": "재테크 책",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n살까 말까 고민이라면 이것부터 확인\n빅 트레이더의 주도주 매매법 31,500원\nhttps://link.coupang.com/a/jrhIdavuxM",
+   "at": "2026-12-13 12:20"
+  },
+  {
+   "kind": "own",
+   "title": "투자 대가 104인 교과서 — 무료 공개",
+   "price": null,
+   "image": null,
+   "url": "https://intelcore.kr/masters/",
+   "src": null,
+   "kakao": "투자 대가 104인 교과서 — 무료 공개\n그레이엄부터 버핏·린치·달리오까지 104인의 철학·방법·한계를 한 권씩 정리했습니다.\nhttps://intelcore.kr/masters/",
+   "at": "2026-12-13 12:20"
+  },
+  {
+   "kind": "own",
+   "title": "맡김AI — 말 한마디로 일을 맡기는 AI 비서",
+   "price": null,
+   "image": null,
+   "url": "https://matgimai.com/",
+   "src": null,
+   "kakao": "맡김AI — 말 한마디로 일을 맡기는 AI 비서\n전화·예약·일정 정리를 맡기고, 돈이 나가는 순간에는 꼭 사람 승인을 받습니다. 베타 사전 신청 중.\nhttps://matgimai.com/",
+   "at": "2026-12-13 12:20"
+  },
   {
    "kind": "own",
    "title": "보조24 — 내가 받을 정부 지원금 3분 무료 조회",

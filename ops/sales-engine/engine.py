@@ -63,6 +63,11 @@ def cp_products():
     r = cp('GET', CP_BASE + '/products/search', {'keyword': kw, 'limit': 10, 'subId': sub, 'imageSize': '512x512'})
     for p in ((r or {}).get('data') or {}).get('productData', [])[:3]:
         p['_src'] = f'"{kw}" 검색'; out.append(p)
+    if not os.environ.get('COUPANG_ACCESS_KEY'):
+        # API 키 발급 전(최종 승인 전): 파트너스 화면에서 직접 만든 링크 사용
+        man = list(CFG.get('manual_coupang', []))
+        random.shuffle(man)
+        out.extend(man)
     seen, uniq = set(), []
     for p in out:
         k = p.get('productId')
@@ -146,7 +151,7 @@ def main():
     plan = CFG['slots'][slot]
     posts = []
     cands = cp_products()
-    log(f'[{NOW:%Y-%m-%d %H:%M} KST · {slot}] 쿠팡 후보 {len(cands)}개' + ('' if os.environ.get('COUPANG_ACCESS_KEY') else ' (쿠팡 키 없음 → 자체 상품만)'))
+    log(f'[{NOW:%Y-%m-%d %H:%M} KST · {slot}] 쿠팡 후보 {len(cands)}개' + ('' if os.environ.get('COUPANG_ACCESS_KEY') else ' (API 키 발급 전 → 파트너스 화면에서 만든 링크 사용)'))
     for p in cands[:plan['coupang']]:
         url = p.get('productUrl') or ''
         posts.append({'kind': 'coupang', 'title': p.get('productName', '')[:60], 'price': p.get('productPrice'), 'image': p.get('productImage'),
@@ -164,7 +169,12 @@ def main():
     try: old = json.load(open(dpath, encoding='utf-8'))['items']
     except Exception: old = []
     keep = [{k: ps.get(k) for k in ('kind', 'title', 'price', 'image', 'url', 'src', 'kakao')} | {'at': NOW.strftime('%Y-%m-%d %H:%M')} for ps in posts if ps.get('url')]
-    items = (keep + old)[:60]
+    items, seenu = [], set()
+    for it in keep + old:  # 같은 상품·서비스가 여러 번 쌓이지 않게 주소 기준으로 한 번만
+        u = it.get('url')
+        if u in seenu: continue
+        seenu.add(u); items.append(it)
+    items = items[:60]
     rep = cp_report() if os.environ.get('COUPANG_ACCESS_KEY') else None
     json.dump({'updated': NOW.strftime('%Y-%m-%d %H:%M KST'), 'disclosure': DISCLOSE, 'items': items}, open(dpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
