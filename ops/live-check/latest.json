@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-13 20:31 KST",
+ "checkedAt": "2026-12-13 21:00 KST",
  "sharedVersion": "1.11",
  "pass": 25,
  "total": 25,
@@ -724,8 +724,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "be257aafcacd",
-    "live": "be257aafcacd"
+    "raw": "9cb94abe2cb2",
+    "live": "9cb94abe2cb2"
    },
    "views": [
     {
@@ -808,8 +808,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "614fa051eb02",
-    "live": "614fa051eb02"
+    "raw": "b36033840adb",
+    "live": "b36033840adb"
    },
    "views": [
     {
@@ -850,8 +850,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "b9b8de35dc7a",
-    "live": "b9b8de35dc7a"
+    "raw": "ef75f82b6986",
+    "live": "ef75f82b6986"
    },
    "views": [
     {
@@ -892,8 +892,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "f48920047a2b",
-    "live": "f48920047a2b"
+    "raw": "b56e47c377cd",
+    "live": "b56e47c377cd"
    },
    "views": [
     {
@@ -934,8 +934,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "fb2a18823725",
-    "live": "fb2a18823725"
+    "raw": "7a24338ebba1",
+    "live": "7a24338ebba1"
    },
    "views": [
     {
