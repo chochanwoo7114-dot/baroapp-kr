@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-13 21:00 KST",
- "sharedVersion": "1.11",
+ "checkedAt": "2026-12-13 21:27 KST",
+ "sharedVersion": "1.12",
  "pass": 25,
  "total": 25,
  "results": [
@@ -10,14 +10,14 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "fcc64b5e9101",
-    "live": "fcc64b5e9101"
+    "raw": "6e51b33c17b8",
+    "live": "6e51b33c17b8"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -31,7 +31,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -52,14 +52,14 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "725059f0b73b",
-    "live": "725059f0b73b"
+    "raw": "fc92f89273b8",
+    "live": "fc92f89273b8"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -73,7 +73,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -94,14 +94,14 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "072ea96a2393",
-    "live": "072ea96a2393"
+    "raw": "b7555156b541",
+    "live": "b7555156b541"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -115,7 +115,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -136,14 +136,14 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "8023575bad19",
-    "live": "8023575bad19"
+    "raw": "bb6c862091be",
+    "live": "bb6c862091be"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -157,7 +157,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -178,14 +178,14 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "3a4b9dc3d4b5",
-    "live": "3a4b9dc3d4b5"
+    "raw": "30512e350f1d",
+    "live": "30512e350f1d"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -199,7 +199,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -220,14 +220,14 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "8023575bad19",
-    "live": "8023575bad19"
+    "raw": "bb6c862091be",
+    "live": "bb6c862091be"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -241,7 +241,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -262,14 +262,14 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "9727a4aae145",
-    "live": "9727a4aae145"
+    "raw": "4bed5cf623e5",
+    "live": "4bed5cf623e5"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -283,7 +283,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -304,14 +304,14 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "957d80f67951",
-    "live": "957d80f67951"
+    "raw": "19ec369dfb6d",
+    "live": "19ec369dfb6d"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -325,7 +325,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -346,14 +346,14 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "f44b750b1950",
-    "live": "f44b750b1950"
+    "raw": "42d9f48664d0",
+    "live": "42d9f48664d0"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -367,7 +367,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -388,14 +388,14 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "f528a4abf939",
-    "live": "f528a4abf939"
+    "raw": "7c4b44526475",
+    "live": "7c4b44526475"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -409,7 +409,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -430,14 +430,14 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "cfcf7112399e",
-    "live": "cfcf7112399e"
+    "raw": "d3dc8835635d",
+    "live": "d3dc8835635d"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -451,7 +451,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -472,14 +472,14 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "a85e7c9b4c43",
-    "live": "a85e7c9b4c43"
+    "raw": "e762f6e8bbd8",
+    "live": "e762f6e8bbd8"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -493,7 +493,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -514,14 +514,14 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "7eaee71e0c5d",
-    "live": "7eaee71e0c5d"
+    "raw": "2cda7d175151",
+    "live": "2cda7d175151"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -535,7 +535,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -556,14 +556,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "96f839f9ffaf",
-    "live": "96f839f9ffaf"
+    "raw": "d23785c61f83",
+    "live": "d23785c61f83"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -577,7 +577,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -598,14 +598,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "4ff912eba5e7",
-    "live": "4ff912eba5e7"
+    "raw": "a3a59e16f853",
+    "live": "a3a59e16f853"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -619,7 +619,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -640,14 +640,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "26c13d513f00",
-    "live": "26c13d513f00"
+    "raw": "465060bb6f25",
+    "live": "465060bb6f25"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -661,7 +661,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -682,14 +682,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "2a446f95efe6",
-    "live": "2a446f95efe6"
+    "raw": "f04f13594278",
+    "live": "f04f13594278"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -703,7 +703,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -724,14 +724,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "9cb94abe2cb2",
-    "live": "9cb94abe2cb2"
+    "raw": "cd919923a1d5",
+    "live": "cd919923a1d5"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -745,7 +745,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -773,7 +773,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -787,7 +787,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -808,14 +808,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "b36033840adb",
-    "live": "b36033840adb"
+    "raw": "3be4dedab636",
+    "live": "3be4dedab636"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -829,7 +829,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -850,14 +850,14 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "ef75f82b6986",
-    "live": "ef75f82b6986"
+    "raw": "2f1b611adcaf",
+    "live": "2f1b611adcaf"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -871,7 +871,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -892,14 +892,14 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "b56e47c377cd",
-    "live": "b56e47c377cd"
+    "raw": "0b85a37705a1",
+    "live": "0b85a37705a1"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -913,7 +913,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -941,7 +941,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -955,7 +955,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -979,7 +979,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -993,7 +993,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -1021,7 +1021,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -1035,7 +1035,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.11",
+     "shared": "v1.12",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
