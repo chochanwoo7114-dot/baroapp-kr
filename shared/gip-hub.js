@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.0';
+  if (window.__gipHub) return; window.__gipHub = '1.1';
   var D = document;
   var G = [
     { k: 'prods', t: '상품·가격', s: ['#gip-prods', '#gip-cross', 'section.gst', '#gip-next'] },
@@ -91,6 +91,26 @@
     if (location.hash) { var t = D.getElementById(location.hash.slice(1)); if (t && pn.contains(t) && !sweep.done) { sweep.done = 1; show(t); } }
     return moved;
   }
-  function go() { build(); sweep(); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(sweep, ms); }); }
+
+  /* v1.1 (2026-12-13): 홈 안의 책 소개는 『AI 활용해야 살아남는다』 한 권만 보여 주고, 나머지는 BOOK STORE 링크로 */
+  var STORE = 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어');
+  var BK = ['#books', '#books-new', '#bookstore', '#gip-bookshelf', '#gip-launch-books', '#gip-enbooks', '#store', '.gbx'];
+  function books() {
+    if (/gip-reserve/.test(location.pathname)) return;
+    var hid = [];
+    BK.forEach(function (sel) { [].forEach.call(q(sel), function (el) { if (el.closest('#gip-hub') || el.hidden) return; if (sel === '#store' && !/북스|책|BOOK/i.test((el.textContent || '').slice(0, 300))) return; el.hidden = true; el.style.setProperty('display', 'none', 'important'); el.setAttribute('data-gip-books-off', '1'); hid.push(el); }); });
+    if (!hid.length || D.getElementById('gip-book1')) return;
+    if (!D.getElementById('gip-book1-css')) { var st = D.createElement('style'); st.id = 'gip-book1-css';
+      st.textContent = '#gip-book1{max-width:1060px;margin:28px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-book1 .bk{display:flex;gap:22px;align-items:center;border:1px solid #dbe3ee;border-radius:18px;background:#fff;padding:20px;box-shadow:0 8px 24px rgba(15,42,74,.08);color:#0f172a}#gip-book1 img{width:150px;height:auto;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.18);flex:0 0 auto}#gip-book1 small{color:#B45309;font-weight:800;letter-spacing:.06em}#gip-book1 h2{margin:6px 0 6px;font-size:24px;line-height:1.35}#gip-book1 p{margin:0 0 12px;color:#475569;line-height:1.65}#gip-book1 .bt{display:flex;flex-wrap:wrap;gap:8px}#gip-book1 .bt a{display:inline-block;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;font-size:15px}#gip-book1 .b1{background:#0F2A4A;color:#FDE68A}#gip-book1 .b2{border:1px solid #0F2A4A;color:#0F2A4A}@media(max-width:560px){#gip-book1 .bk{flex-direction:column;text-align:center}#gip-book1 .bt{justify-content:center}#gip-book1 h2{font-size:20px}}';
+      D.head.appendChild(st); }
+    var c = D.createElement('section'); c.id = 'gip-book1'; c.setAttribute('aria-label', '대표 도서');
+    c.innerHTML = '<div class="bk"><img src="https://baroapp.kr/brand/books/ai-survival-300.webp" alt="『AI 활용해야 살아남는다』 표지" width="150" height="222" loading="lazy" decoding="async">' +
+      '<div><small>BOOK STORE · 대표 도서</small><h2>『AI 활용해야 살아남는다』</h2><p>단순 질문자에서 AI 지휘자로 올라서는 생존 설계도<br>조찬우 지음 · 국회일보사</p>' +
+      '<div class="bt"><a class="b1" href="' + STORE + '">BOOK STORE에서 보기 →</a><a class="b2" href="' + STORE + '">다른 책 모두 보기</a></div></div></div>';
+    hid[0].parentNode.insertBefore(c, hid[0]);
+    D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var t = D.getElementById(a.getAttribute('href').slice(1)); if (t && t.getAttribute('data-gip-books-off')) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, true);
+  }
+  window.__gipBooksOff = !/gip-reserve/.test(location.pathname);
+  function go() { books(); build(); sweep(); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
