@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-13 23:09 KST",
+ "checkedAt": "2026-12-14 05:51 KST",
  "sharedVersion": "1.14",
  "pass": 0,
  "total": 25,
@@ -215,10 +215,16 @@
      "saju": true,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       6418,
+       132
+      ]
+     ],
      "errors": [],
      "fails": [
-      "데스크 줄 수 1"
+      "데스크 줄 수 1",
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -238,7 +244,8 @@
    ],
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 1"
+    "1280px 데스크 줄 수 1",
+    "1280px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -293,8 +300,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "50fa98fb41b2",
-    "live": "50fa98fb41b2"
+    "raw": "931c9dd7fe03",
+    "live": "931c9dd7fe03"
    },
    "views": [
     {
