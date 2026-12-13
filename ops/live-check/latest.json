@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 05:51 KST",
+ "checkedAt": "2026-12-14 06:55 KST",
  "sharedVersion": "1.14",
  "pass": 0,
  "total": 25,
@@ -17,7 +17,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -33,7 +33,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -63,7 +63,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -72,7 +72,7 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       12274,
+       12472,
        114
       ]
      ],
@@ -85,7 +85,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -116,7 +116,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -132,7 +132,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -162,7 +162,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -178,7 +178,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -208,7 +208,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -217,7 +217,7 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       6418,
+       6360,
        132
       ]
      ],
@@ -230,7 +230,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -261,7 +261,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -277,7 +277,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -307,7 +307,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -323,7 +323,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -353,7 +353,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -369,7 +369,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -399,7 +399,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -415,7 +415,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -445,23 +445,53 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
      "saju": true,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [],
+     "gaps": [
+      [
+       3566,
+       119
+      ],
+      [
+       5733,
+       120
+      ],
+      [
+       7337,
+       128
+      ],
+      [
+       7866,
+       121
+      ],
+      [
+       8404,
+       121
+      ],
+      [
+       9546,
+       124
+      ],
+      [
+       10213,
+       126
+      ]
+     ],
      "errors": [],
      "fails": [
-      "데스크 줄 수 1"
+      "데스크 줄 수 1",
+      "빈 간격 3cm 초과 7곳"
      ]
     },
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -475,7 +505,8 @@
    ],
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 1"
+    "1280px 데스크 줄 수 1",
+    "1280px 빈 간격 3cm 초과 7곳"
    ]
   },
   {
@@ -491,7 +522,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -507,7 +538,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -537,7 +568,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -553,7 +584,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -583,7 +614,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -599,7 +630,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -629,7 +660,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -645,7 +676,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -675,7 +706,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -691,7 +722,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -721,7 +752,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -737,7 +768,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -767,7 +798,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -783,7 +814,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -813,7 +844,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -829,7 +860,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -859,7 +890,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -875,7 +906,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -905,7 +936,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -921,7 +952,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -951,7 +982,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -967,7 +998,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -997,7 +1028,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1013,7 +1044,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1043,7 +1074,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1059,7 +1090,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1085,7 +1116,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1101,7 +1132,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1131,7 +1162,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
@@ -1147,7 +1178,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.15",
+     "shared": "v1.16",
      "desk": 24,
      "deskRows": 1,
      "rail": 24,
