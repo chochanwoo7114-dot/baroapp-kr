@@ -70,7 +70,7 @@ def cp_products():
         out.extend(man)
     seen, uniq = set(), []
     for p in out:
-        k = p.get('productId')
+        k = p.get('productId') or p.get('productUrl')
         if k and k not in seen: seen.add(k); uniq.append(p)
     return uniq
 
