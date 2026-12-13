@@ -1,2 +1,3 @@
 ops/kdp-studio/out/*/*.png
 __pycache__/
+ops/kdp-studio/out/

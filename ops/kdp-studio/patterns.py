@@ -13,13 +13,14 @@ def P(cx, cy, r, a):
     return cx + r * math.cos(a), cy + r * math.sin(a)
 
 
-def finish(ctx, paint, k, lw=LW_MAIN):
+def finish(ctx, paint, k, lw=None):
+    lw = lw or LW_MAIN
     if paint:
         ctx.set_source_rgb(*paint(k)); ctx.fill_preserve()
     ctx.set_source_rgb(0, 0, 0); ctx.set_line_width(lw); ctx.stroke()
 
 
-def circle(ctx, cx, cy, r, paint=None, k=0, lw=LW_MAIN):
+def circle(ctx, cx, cy, r, paint=None, k=0, lw=None):
     ctx.new_path(); ctx.arc(cx, cy, r, 0, 2 * math.pi); ctx.close_path(); finish(ctx, paint, k, lw)
 
 
@@ -234,18 +235,21 @@ NAMES = {
 }
 
 
-def medallion2(ctx, cx, cy, R, rng, paint=None):
-    n = rng.choice([8, 10, 12, 16])
-    kinds = ['petal', 'leaves', 'beads', 'zigzag', 'interlace', 'scallop', 'petal']
-    nr = rng.choice([4, 5, 6])
-    fr = sorted(rng.sample([0.16, 0.26, 0.36, 0.46, 0.55, 0.64, 0.72, 0.8], nr - 1)) + [0.9]
+def medallion2(ctx, cx, cy, R, rng, paint=None, cfg=None):
+    cfg = cfg or {}
+    n = rng.choice(cfg.get('ns', [8, 10, 12, 16]))
+    kinds = cfg.get('kinds', ['petal', 'leaves', 'beads', 'zigzag', 'interlace', 'scallop', 'petal'])
+    lo, hi = cfg.get('rings', (4, 6))
+    nr = rng.randint(lo, hi)
+    pool = [0.16, 0.26, 0.36, 0.46, 0.55, 0.64, 0.72, 0.8]
+    fr = sorted(rng.sample(pool, min(nr - 1, len(pool)))) + [0.9]
     r0 = R * fr[0]
-    shape = rng.choice(['point', 'round', 'heart'])
+    shape = rng.choice(cfg.get('shapes', ['point', 'round', 'heart']))
     rosette(ctx, cx, cy, r0, n if n <= 10 else n // 2, paint, 0)
     used = []
     for j, f in enumerate(fr[1:]):
         r1 = R * f
-        kind = rng.choice([k for k in kinds if not used or k != used[-1]])
+        kind = rng.choice([k for k in kinds if not used or k != used[-1]] or kinds)
         if r1 - r0 < 14: kind = 'beads'
         if kind == 'petal': ring_petals(ctx, cx, cy, r0, r1, n * (2 if j % 2 and n <= 10 else 1), -math.pi / 2 + (math.pi / n if j % 2 else 0), shape, paint, j + 1)
         elif kind == 'leaves': circle(ctx, cx, cy, r0, None, 0, LW_DETAIL); ring_leaves(ctx, cx, cy, r0, r1, n, -math.pi / 2, paint, j + 1); circle(ctx, cx, cy, r1, None, 0, LW_DETAIL)
@@ -261,37 +265,44 @@ def medallion2(ctx, cx, cy, R, rng, paint=None):
     return shape
 
 
-def draw_page_v2(ctx, x0, y0, x1, y1, rng, paint=None):
-    """레이아웃 3종(single / quad / triple) × 배경 3종 × 테두리 3종 → 겹치지 않는 50장"""
-    w = (x1 - x0) * rng.choice([0.06, 0.075])
+def draw_page_v2(ctx, x0, y0, x1, y1, rng, paint=None, cfg=None):
+    """배치(single/triple/quad/six) × 배경 × 테두리 — cfg로 책마다 다르게"""
+    cfg = cfg or {}
+    w = (x1 - x0) * rng.choice(cfg.get('border_w', [0.06, 0.075]))
     border_band(ctx, x0, y0, x1, y1, w, rng, paint)
     ix0, iy0, ix1, iy1 = x0 + w, y0 + w, x1 - w, y1 - w
-    bgk = rng.choice(list(BG))
-    layout = rng.choice(['single', 'single', 'quad', 'triple'])
+    bgs = cfg.get('bgs', list(BG))
+    layout = rng.choice(cfg.get('layouts', ['single', 'single', 'quad', 'triple']))
+    IW, IH = ix1 - ix0, iy1 - iy0
     if layout == 'single':
-        cx, cy = (ix0 + ix1) / 2, (iy0 + iy1) / 2; R = min(ix1 - ix0, iy1 - iy0) / 2 - 12
-        meds = [(cx, cy, R)]
+        R = min(IW, IH) / 2 - 12; meds = [((ix0 + ix1) / 2, (iy0 + iy1) / 2, R)]
     elif layout == 'quad':
-        R = min(ix1 - ix0, iy1 - iy0) / 4 - 10
-        qx = [(ix0 + ix1) / 2 - (ix1 - ix0) / 4, (ix0 + ix1) / 2 + (ix1 - ix0) / 4]
-        qy = [(iy0 + iy1) / 2 - (iy1 - iy0) / 4, (iy0 + iy1) / 2 + (iy1 - iy0) / 4]
-        meds = [(x, y, R) for y in qy for x in qx]
+        R = min(IW, IH) / 4 - 10
+        meds = [(ix0 + IW * fx, iy0 + IH * fy, R) for fy in (0.25, 0.75) for fx in (0.25, 0.75)]
+    elif layout == 'six':
+        R = min(IW / 4, IH / 6) - 8
+        meds = [(ix0 + IW * fx, iy0 + IH * fy, R) for fy in (1 / 6, 3 / 6, 5 / 6) for fx in (0.25, 0.75)]
     else:
-        R = min((ix1 - ix0) / 2 - 14, (iy1 - iy0) / 6 - 8)
-        meds = [((ix0 + ix1) / 2, iy0 + (iy1 - iy0) * f, R) for f in (1 / 6, 3 / 6, 5 / 6)]
-    # 배경: 메달리온 밖에만
-    ctx.save(); ctx.new_path(); ctx.rectangle(ix0, iy0, ix1 - ix0, iy1 - iy0)
-    for (cx, cy, R) in meds:
-        ctx.new_sub_path(); ctx.arc_negative(cx, cy, R + 6, 2 * math.pi, 0)
-    ctx.set_fill_rule(cairo_even_odd()); ctx.clip()
-    BG[bgk](ctx, ix0, iy0, ix1, iy1, rng.choice([46, 56, 64]))
-    ctx.restore()
+        R = min(IW / 2 - 14, IH / 6 - 8)
+        meds = [((ix0 + ix1) / 2, iy0 + IH * f, R) for f in (1 / 6, 3 / 6, 5 / 6)]
+    bgk = None
+    if bgs:
+        bgk = rng.choice(bgs)
+        ctx.save(); ctx.new_path(); ctx.rectangle(ix0, iy0, IW, IH)
+        for (cx, cy, R_) in meds:
+            ctx.new_sub_path(); ctx.arc_negative(cx, cy, R_ + 6, 2 * math.pi, 0)
+        ctx.set_fill_rule(cairo_even_odd()); ctx.clip()
+        BG[bgk](ctx, ix0, iy0, ix1, iy1, rng.choice(cfg.get('bg_sizes', [46, 56, 64])) * (x1 - x0) / 540)
+        ctx.restore()
     shape = None
-    for (cx, cy, R) in meds:
-        circle(ctx, cx, cy, R + 6, None, 0)
-        shape = medallion2(ctx, cx, cy, R, rng, paint)
-    en, ko = NAMES[shape]; ben, bko = NAMES[bgk]
-    return f'{en} Medallion on {ben}', f'{ko} 메달리온 · {bko}'
+    for (cx, cy, R_) in meds:
+        circle(ctx, cx, cy, R_ + 6, None, 0)
+        shape = medallion2(ctx, cx, cy, R_, rng, paint, cfg)
+    en, ko = NAMES[shape]
+    lay = {'single': '', 'triple': 'Triple ', 'quad': 'Four ', 'six': 'Six '}[layout]
+    if bgk:
+        ben, bko = NAMES[bgk]; return f'{lay}{en} Medallion{"s" if lay else ""} on {ben}', f'{ko} 메달리온 · {bko}', layout
+    return f'{lay}{en} Medallion{"s" if lay else ""}', f'{ko} 메달리온', layout
 
 
 def cairo_even_odd():

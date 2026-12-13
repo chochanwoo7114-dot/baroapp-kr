@@ -1,0 +1,3827 @@
+{
+ "updated": "2026-12-13",
+ "editor_in_chief": {
+  "id": "KDP-EIC",
+  "role": "편집국장",
+  "name": "KDP 컬러링북 편집국장",
+  "duties": [
+   "100권 일정·우선순위 결정",
+   "권별 사양 승인(제목·난이도·판형)",
+   "출고 전 최종 데스킹(점검 20항목 전부 통과 확인)",
+   "주간 등록 한도(형식별 주 2권) 배분",
+   "대표 보고(주 1회)"
+  ]
+ },
+ "leads": [
+  {
+   "id": "KDP-S01-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S01",
+   "sector_ko": "단청",
+   "sector_en": "Dancheong",
+   "engine": "medallion",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S02-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S02",
+   "sector_ko": "창살·건축",
+   "sector_en": "Hanok Lattice",
+   "engine": "lattice",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S03-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S03",
+   "sector_ko": "보자기",
+   "sector_en": "Bojagi",
+   "engine": "bojagi",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S04-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S04",
+   "sector_ko": "한글",
+   "sector_en": "Hangul",
+   "engine": "hangul",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S05-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S05",
+   "sector_ko": "연꽃·한국 만다라",
+   "sector_en": "Korean Mandala",
+   "engine": "medallion",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S06-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S06",
+   "sector_ko": "기하·쪽매맞춤",
+   "sector_en": "Geometry",
+   "engine": "geometry",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S07-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S07",
+   "sector_ko": "큰 그림·쉬운 칸",
+   "sector_en": "Large Print",
+   "engine": "medallion-easy",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S08-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S08",
+   "sector_ko": "어린이 첫 무늬",
+   "sector_en": "Kids",
+   "engine": "kids",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S09-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S09",
+   "sector_ko": "한국 명절·사계절",
+   "sector_en": "Korean Seasons",
+   "engine": "seasons",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  },
+  {
+   "id": "KDP-S10-LEAD",
+   "role": "섹터 팀장",
+   "sector": "S10",
+   "sector_ko": "착시·미로 결합",
+   "sector_en": "Op Art & Maze",
+   "engine": "opart",
+   "reports_to": "KDP-EIC",
+   "duties": [
+    "섹터 10권 사양 설계(서로 겹치지 않게)",
+    "무늬 엔진 품질 관리",
+    "10권 상호 중복 검사",
+    "권별 에이전트 지시·검수"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "no": 1,
+   "id": "B001",
+   "agent": "KDP-S01-B01",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Dancheong",
+   "subtitle": "50 Korean Temple Patterns to Color for Adults",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 1,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20269132,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "제작 대상",
+   "cfg": {},
+   "intro": "A first journey through dancheong: lotus, peony and pomegranate medallions on traditional lattice grounds, from calm single designs to rich four-medallion pages."
+  },
+  {
+   "no": 2,
+   "id": "B002",
+   "agent": "KDP-S01-B02",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Colors of the Palace",
+   "subtitle": "Korean Royal Dancheong Designs for Relaxation",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 2,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20277051,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "제작 대상",
+   "cfg": {
+    "layouts": [
+     "quad",
+     "triple",
+     "six",
+     "single"
+    ],
+    "bgs": [
+     "diamond",
+     "gwigap"
+    ],
+    "shapes": [
+     "round",
+     "heart"
+    ]
+   },
+   "intro": "Royal palaces in Korea were painted in their own grand style. These pages gather many medallions per page, like the busy, festive ceilings of a palace hall."
+  },
+  {
+   "no": 3,
+   "id": "B003",
+   "agent": "KDP-S01-B03",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Lotus & Cloud",
+   "subtitle": "Classic Dancheong Motifs Coloring Book",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 3,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20284970,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "제작 대상",
+   "cfg": {
+    "shapes": [
+     "point"
+    ],
+    "kinds": [
+     "petal",
+     "leaves",
+     "scallop",
+     "interlace",
+     "petal"
+    ],
+    "bgs": [
+     "chilbo"
+    ]
+   },
+   "intro": "The lotus rises clean from muddy water, and clouds carry wishes to the sky. Every design here is built from lotus petals and soft cloud-like scallops."
+  },
+  {
+   "no": 4,
+   "id": "B004",
+   "agent": "KDP-S01-B04",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Five Colors of Korea",
+   "subtitle": "Obangsaek Pattern Coloring for Mindful Adults",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 4,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20292889,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "제작 대상",
+   "cfg": {
+    "ns": [
+     10
+    ],
+    "kinds": [
+     "petal",
+     "beads",
+     "zigzag",
+     "petal"
+    ],
+    "bgs": [
+     "chilbo",
+     "diamond"
+    ]
+   },
+   "intro": "Obangsaek, the five colors of Korea, stand for the five directions. Each design has five clear zones so you can try the classic blue, red, yellow, white and black."
+  },
+  {
+   "no": 5,
+   "id": "B005",
+   "agent": "KDP-S01-B05",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Temple Eaves",
+   "subtitle": "Intricate Dancheong Borders and Medallions",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 5,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20300808,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "제작 대상",
+   "cfg": {
+    "layouts": [
+     "triple",
+     "single"
+    ],
+    "border_w": [
+     0.09,
+     0.1
+    ],
+    "bgs": [
+     "diamond"
+    ]
+   },
+   "intro": "Under the eaves of a Korean temple, painted bands run along every beam. These pages use wide decorative borders around tall stacked medallions."
+  },
+  {
+   "no": 6,
+   "id": "B006",
+   "agent": "KDP-S01-B06",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Dancheong Easy",
+   "subtitle": "Large Korean Temple Patterns for Beginners",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 6,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20308727,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "제작 대상",
+   "cfg": {
+    "layouts": [
+     "single"
+    ],
+    "bgs": [],
+    "rings": [
+     3,
+     4
+    ],
+    "ns": [
+     6,
+     8,
+     10
+    ],
+    "kinds": [
+     "petal",
+     "scallop",
+     "beads",
+     "leaves"
+    ],
+    "shapes": [
+     "point",
+     "round",
+     "heart"
+    ],
+    "border_w": [
+     0.06,
+     0.07,
+     0.08
+    ],
+    "lw": 1.5
+   },
+   "intro": "Big spaces, bold lines and one medallion per page. A gentle start for beginners, seniors, and anyone who wants to relax without fine detail."
+  },
+  {
+   "no": 7,
+   "id": "B007",
+   "agent": "KDP-S01-B07",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Dancheong Master",
+   "subtitle": "Highly Detailed Korean Patterns for Experts",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 7,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20316646,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "제작 대상",
+   "cfg": {
+    "layouts": [
+     "quad",
+     "six",
+     "single"
+    ],
+    "rings": [
+     6,
+     7
+    ],
+    "ns": [
+     12,
+     16
+    ],
+    "bg_sizes": [
+     38,
+     44
+    ]
+   },
+   "intro": "For experienced colorists: up to seven rings per medallion, small lattice grounds and six-medallion pages. Fine-tip markers or sharp pencils recommended."
+  },
+  {
+   "no": 8,
+   "id": "B008",
+   "agent": "KDP-S01-B08",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Gates of Korea",
+   "subtitle": "Palace and Temple Ornaments to Color",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 8,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20324565,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "제작 대상",
+   "cfg": {
+    "layouts": [
+     "triple",
+     "quad"
+    ],
+    "bgs": [
+     "gwigap",
+     "diamond"
+    ],
+    "shapes": [
+     "heart",
+     "point"
+    ]
+   },
+   "intro": "Gates mark the line between the outside world and a sacred place. These designs recall the painted ornaments above palace and temple gates."
+  },
+  {
+   "no": 9,
+   "id": "B009",
+   "agent": "KDP-S01-B09",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Dancheong Pocket",
+   "subtitle": "50 Small Korean Patterns for Travel Coloring",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 9,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 7.99,
+   "seed": 20332484,
+   "designs": 50,
+   "trim": [
+    6,
+    9
+   ],
+   "scheme": 8,
+   "status": "제작 대상",
+   "cfg": {
+    "layouts": [
+     "single",
+     "triple"
+    ],
+    "rings": [
+     3,
+     5
+    ]
+   },
+   "intro": "A travel-size companion: 50 compact Korean patterns on 6 x 9 inch pages that fit in a bag for trains, planes and cafes."
+  },
+  {
+   "no": 10,
+   "id": "B010",
+   "agent": "KDP-S01-B10",
+   "lead": "KDP-S01-LEAD",
+   "sector": "S01",
+   "title": "Dancheong Collection",
+   "subtitle": "The Best 100 Korean Temple Patterns",
+   "series": "Colors of Korea · Dancheong",
+   "vol": 10,
+   "keywords": [
+    "korean coloring book",
+    "dancheong",
+    "korean patterns",
+    "temple art coloring",
+    "asian art adults",
+    "k-culture gift",
+    "relaxation coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 12.99,
+   "seed": 20340403,
+   "designs": 100,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "제작 대상",
+   "cfg": {},
+   "intro": "The complete collection: 100 original dancheong designs from easy single medallions to dense expert pages, in one large book."
+  },
+  {
+   "no": 11,
+   "id": "B011",
+   "agent": "KDP-S02-B01",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Hanok Windows",
+   "subtitle": "50 Korean Lattice Patterns to Color",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 1,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20348322,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 12,
+   "id": "B012",
+   "agent": "KDP-S02-B02",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Changsal",
+   "subtitle": "Traditional Korean Window Geometry for Adults",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 2,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20356241,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 13,
+   "id": "B013",
+   "agent": "KDP-S02-B03",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Light Through Paper",
+   "subtitle": "Korean Door and Window Designs Coloring Book",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 3,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20364160,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 14,
+   "id": "B014",
+   "agent": "KDP-S02-B04",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Hanok Lines",
+   "subtitle": "Calm Geometric Coloring from Korean Houses",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 4,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20372079,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 15,
+   "id": "B015",
+   "agent": "KDP-S02-B05",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Palace Doors",
+   "subtitle": "Ornate Korean Lattice for Expert Colorists",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 5,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20379998,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 16,
+   "id": "B016",
+   "agent": "KDP-S02-B06",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Simple Lattice",
+   "subtitle": "Big, Easy Korean Window Patterns",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 6,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20387917,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 17,
+   "id": "B017",
+   "agent": "KDP-S02-B07",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Roof Tiles & Walls",
+   "subtitle": "Korean Architectural Patterns to Color",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 7,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20395836,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 18,
+   "id": "B018",
+   "agent": "KDP-S02-B08",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Hanok Night",
+   "subtitle": "Black Background Lattice Coloring Book",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 8,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20403755,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 19,
+   "id": "B019",
+   "agent": "KDP-S02-B09",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Square & Circle",
+   "subtitle": "Korean Geometric Harmony Coloring",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 9,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20411674,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 20,
+   "id": "B020",
+   "agent": "KDP-S02-B10",
+   "lead": "KDP-S02-LEAD",
+   "sector": "S02",
+   "title": "Hanok Collection",
+   "subtitle": "100 Korean Architectural Patterns",
+   "series": "Colors of Korea · Hanok Lattice",
+   "vol": 10,
+   "keywords": [
+    "korean window patterns",
+    "hanok",
+    "geometric coloring",
+    "architecture coloring",
+    "line art adults",
+    "mindful coloring",
+    "korean design"
+   ],
+   "engine": "lattice",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20419593,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 21,
+   "id": "B021",
+   "agent": "KDP-S03-B01",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Bojagi",
+   "subtitle": "50 Korean Patchwork Quilt Designs to Color",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 1,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20427512,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 22,
+   "id": "B022",
+   "agent": "KDP-S03-B02",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Wrapping Cloth",
+   "subtitle": "Korean Bojagi Patterns for Quilters and Colorists",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 2,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20435431,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 23,
+   "id": "B023",
+   "agent": "KDP-S03-B03",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Patchwork Calm",
+   "subtitle": "Easy Bojagi Blocks for Relaxation",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 3,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20443350,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 24,
+   "id": "B024",
+   "agent": "KDP-S03-B04",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Bojagi Stars",
+   "subtitle": "Star and Diamond Patchwork Coloring Book",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 4,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20451269,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 25,
+   "id": "B025",
+   "agent": "KDP-S03-B05",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Silk Squares",
+   "subtitle": "Fine Korean Patchwork for Expert Colorists",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 5,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20459188,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 26,
+   "id": "B026",
+   "agent": "KDP-S03-B06",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Quilt Planner",
+   "subtitle": "Color Your Bojagi Before You Sew",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 6,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20467107,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 27,
+   "id": "B027",
+   "agent": "KDP-S03-B07",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Bojagi Borders",
+   "subtitle": "Strips, Frames and Corners to Color",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 7,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20475026,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 28,
+   "id": "B028",
+   "agent": "KDP-S03-B08",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Bojagi Large Print",
+   "subtitle": "Bold Patchwork Designs for Seniors",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 8,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20482945,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 29,
+   "id": "B029",
+   "agent": "KDP-S03-B09",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Bojagi Night",
+   "subtitle": "Black Background Patchwork Coloring",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 9,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20490864,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 30,
+   "id": "B030",
+   "agent": "KDP-S03-B10",
+   "lead": "KDP-S03-LEAD",
+   "sector": "S03",
+   "title": "Bojagi Collection",
+   "subtitle": "100 Korean Patchwork Designs",
+   "series": "Colors of Korea · Bojagi",
+   "vol": 10,
+   "keywords": [
+    "bojagi",
+    "patchwork quilt coloring",
+    "quilt patterns",
+    "korean textile",
+    "fabric art",
+    "crafting gift",
+    "adults coloring"
+   ],
+   "engine": "bojagi",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20498783,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 31,
+   "id": "B031",
+   "agent": "KDP-S04-B01",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Hangul Coloring",
+   "subtitle": "Learn the Korean Alphabet by Coloring",
+   "series": "Colors of Korea · Hangul",
+   "vol": 1,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20506702,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 32,
+   "id": "B032",
+   "agent": "KDP-S04-B02",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "First 100 Korean Words",
+   "subtitle": "Color and Learn Korean for Beginners",
+   "series": "Colors of Korea · Hangul",
+   "vol": 2,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20514621,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 33,
+   "id": "B033",
+   "agent": "KDP-S04-B03",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "K-Pop Words",
+   "subtitle": "Color Korean Phrases Every Fan Knows",
+   "series": "Colors of Korea · Hangul",
+   "vol": 3,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20522540,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 34,
+   "id": "B034",
+   "agent": "KDP-S04-B04",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Korean Food Words",
+   "subtitle": "Color and Learn Kimchi to Bibimbap",
+   "series": "Colors of Korea · Hangul",
+   "vol": 4,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20530459,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 35,
+   "id": "B035",
+   "agent": "KDP-S04-B05",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Hangul Mandalas",
+   "subtitle": "Korean Letters in Circular Patterns",
+   "series": "Colors of Korea · Hangul",
+   "vol": 5,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20538378,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 36,
+   "id": "B036",
+   "agent": "KDP-S04-B06",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Love in Korean",
+   "subtitle": "Romantic Korean Words to Color",
+   "series": "Colors of Korea · Hangul",
+   "vol": 6,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20546297,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 37,
+   "id": "B037",
+   "agent": "KDP-S04-B07",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Korean Proverbs",
+   "subtitle": "50 Wise Sayings to Color and Learn",
+   "series": "Colors of Korea · Hangul",
+   "vol": 7,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20554216,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 38,
+   "id": "B038",
+   "agent": "KDP-S04-B08",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Hangul for Kids",
+   "subtitle": "Big Korean Letters to Color, Ages 4-8",
+   "series": "Colors of Korea · Hangul",
+   "vol": 8,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20562135,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 39,
+   "id": "B039",
+   "agent": "KDP-S04-B09",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Travel Korean",
+   "subtitle": "Useful Korean Phrases to Color",
+   "series": "Colors of Korea · Hangul",
+   "vol": 9,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20570054,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 40,
+   "id": "B040",
+   "agent": "KDP-S04-B10",
+   "lead": "KDP-S04-LEAD",
+   "sector": "S04",
+   "title": "Hangul Collection",
+   "subtitle": "Learn and Color 200 Korean Words",
+   "series": "Colors of Korea · Hangul",
+   "vol": 10,
+   "keywords": [
+    "hangul coloring",
+    "learn korean",
+    "korean alphabet",
+    "kpop fan gift",
+    "korean words",
+    "language learning",
+    "calligraphy coloring"
+   ],
+   "engine": "hangul",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20577973,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 41,
+   "id": "B041",
+   "agent": "KDP-S05-B01",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Korean Lotus Mandalas",
+   "subtitle": "50 Calming Designs for Adults",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 1,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20585892,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 42,
+   "id": "B042",
+   "agent": "KDP-S05-B02",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Temple Bell Mandalas",
+   "subtitle": "Meditative Korean Circle Patterns",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 2,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20593811,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 43,
+   "id": "B043",
+   "agent": "KDP-S05-B03",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Moon Jar Mandalas",
+   "subtitle": "Soft Round Designs Inspired by Korean Pottery",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 3,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20601730,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 44,
+   "id": "B044",
+   "agent": "KDP-S05-B04",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Mandala Easy",
+   "subtitle": "Large Mandalas for Beginners and Seniors",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 4,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20609649,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 45,
+   "id": "B045",
+   "agent": "KDP-S05-B05",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Mandala Master",
+   "subtitle": "Ultra-Detailed Mandalas for Experts",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 5,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20617568,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 46,
+   "id": "B046",
+   "agent": "KDP-S05-B06",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Night Mandalas",
+   "subtitle": "Black Background Mandala Coloring Book",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 6,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20625487,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 47,
+   "id": "B047",
+   "agent": "KDP-S05-B07",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "5-Minute Mandalas",
+   "subtitle": "Quick Small Mandalas for Busy Days",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 7,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20633406,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 48,
+   "id": "B048",
+   "agent": "KDP-S05-B08",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Mandala Journal",
+   "subtitle": "Color a Mandala, Write a Line, 50 Days",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 8,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20641325,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 49,
+   "id": "B049",
+   "agent": "KDP-S05-B09",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Sleep Mandalas",
+   "subtitle": "Gentle Patterns to Color Before Bed",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 9,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20649244,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 50,
+   "id": "B050",
+   "agent": "KDP-S05-B10",
+   "lead": "KDP-S05-LEAD",
+   "sector": "S05",
+   "title": "Mandala Collection",
+   "subtitle": "100 Korean-Inspired Mandalas",
+   "series": "Colors of Korea · Korean Mandala",
+   "vol": 10,
+   "keywords": [
+    "lotus mandala",
+    "korean mandala",
+    "meditation coloring",
+    "zen patterns",
+    "temple art",
+    "stress relief",
+    "adults coloring"
+   ],
+   "engine": "medallion",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20657163,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 51,
+   "id": "B051",
+   "agent": "KDP-S06-B01",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Geometric Calm",
+   "subtitle": "50 Symmetry Patterns to Color",
+   "series": "Colors of Korea · Geometry",
+   "vol": 1,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20665082,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 52,
+   "id": "B052",
+   "agent": "KDP-S06-B02",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Tessellations",
+   "subtitle": "Repeating Tile Patterns Coloring Book",
+   "series": "Colors of Korea · Geometry",
+   "vol": 2,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20673001,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 53,
+   "id": "B053",
+   "agent": "KDP-S06-B03",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Sacred Geometry",
+   "subtitle": "Circles, Stars and Polygons to Color",
+   "series": "Colors of Korea · Geometry",
+   "vol": 3,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20680920,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 54,
+   "id": "B054",
+   "agent": "KDP-S06-B04",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Hexagon World",
+   "subtitle": "Honeycomb Patterns for Adults",
+   "series": "Colors of Korea · Geometry",
+   "vol": 4,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20688839,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 55,
+   "id": "B055",
+   "agent": "KDP-S06-B05",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Star Polygons",
+   "subtitle": "Mathematical Star Designs to Color",
+   "series": "Colors of Korea · Geometry",
+   "vol": 5,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20696758,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 56,
+   "id": "B056",
+   "agent": "KDP-S06-B06",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Geometry for Kids",
+   "subtitle": "Simple Shapes and Patterns, Ages 6-10",
+   "series": "Colors of Korea · Geometry",
+   "vol": 6,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20704677,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 57,
+   "id": "B057",
+   "agent": "KDP-S06-B07",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Tile Mosaics",
+   "subtitle": "Mosaic Floor Patterns to Color",
+   "series": "Colors of Korea · Geometry",
+   "vol": 7,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20712596,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 58,
+   "id": "B058",
+   "agent": "KDP-S06-B08",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Geometric Night",
+   "subtitle": "Black Background Geometry Coloring",
+   "series": "Colors of Korea · Geometry",
+   "vol": 8,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20720515,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 59,
+   "id": "B059",
+   "agent": "KDP-S06-B09",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Spirograph Patterns",
+   "subtitle": "Looping Curves to Color",
+   "series": "Colors of Korea · Geometry",
+   "vol": 9,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20728434,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 60,
+   "id": "B060",
+   "agent": "KDP-S06-B10",
+   "lead": "KDP-S06-LEAD",
+   "sector": "S06",
+   "title": "Geometry Collection",
+   "subtitle": "100 Mathematical Patterns",
+   "series": "Colors of Korea · Geometry",
+   "vol": 10,
+   "keywords": [
+    "geometric coloring book",
+    "tessellation",
+    "sacred geometry",
+    "symmetry patterns",
+    "math art",
+    "op art",
+    "adults coloring"
+   ],
+   "engine": "geometry",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20736353,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 61,
+   "id": "B061",
+   "agent": "KDP-S07-B01",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Easy Large Print Patterns",
+   "subtitle": "Bold, Simple Designs for Seniors",
+   "series": "Colors of Korea · Large Print",
+   "vol": 1,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20744272,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 62,
+   "id": "B062",
+   "agent": "KDP-S07-B02",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Big & Easy Mandalas",
+   "subtitle": "Large Print Coloring for Adults",
+   "series": "Colors of Korea · Large Print",
+   "vol": 2,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20752191,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 63,
+   "id": "B063",
+   "agent": "KDP-S07-B03",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Simple Korean Patterns",
+   "subtitle": "Large Print for Seniors and Beginners",
+   "series": "Colors of Korea · Large Print",
+   "vol": 3,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20760110,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 64,
+   "id": "B064",
+   "agent": "KDP-S07-B04",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Calm Squares",
+   "subtitle": "Big Geometric Shapes for Relaxation",
+   "series": "Colors of Korea · Large Print",
+   "vol": 4,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20768029,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 65,
+   "id": "B065",
+   "agent": "KDP-S07-B05",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Bold Borders",
+   "subtitle": "Easy Frames and Borders to Color",
+   "series": "Colors of Korea · Large Print",
+   "vol": 5,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20775948,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 66,
+   "id": "B066",
+   "agent": "KDP-S07-B06",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Large Print Quilts",
+   "subtitle": "Easy Patchwork Blocks for Seniors",
+   "series": "Colors of Korea · Large Print",
+   "vol": 6,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20783867,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 67,
+   "id": "B067",
+   "agent": "KDP-S07-B07",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Gentle Circles",
+   "subtitle": "Very Easy Round Designs",
+   "series": "Colors of Korea · Large Print",
+   "vol": 7,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20791786,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 68,
+   "id": "B068",
+   "agent": "KDP-S07-B08",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Memory Lane Patterns",
+   "subtitle": "Familiar Shapes for Calm Afternoons",
+   "series": "Colors of Korea · Large Print",
+   "vol": 8,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20799705,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 69,
+   "id": "B069",
+   "agent": "KDP-S07-B09",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "One Page a Day",
+   "subtitle": "50 Easy Designs for Daily Calm",
+   "series": "Colors of Korea · Large Print",
+   "vol": 9,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20807624,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 70,
+   "id": "B070",
+   "agent": "KDP-S07-B10",
+   "lead": "KDP-S07-LEAD",
+   "sector": "S07",
+   "title": "Large Print Collection",
+   "subtitle": "100 Easy Patterns for Seniors",
+   "series": "Colors of Korea · Large Print",
+   "vol": 10,
+   "keywords": [
+    "large print coloring",
+    "easy coloring seniors",
+    "simple patterns",
+    "dementia friendly",
+    "bold lines",
+    "big designs",
+    "elderly gift"
+   ],
+   "engine": "medallion-easy",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20815543,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 같은 엔진 설정만 추가하면 제작 가능",
+   "cfg": {}
+  },
+  {
+   "no": 71,
+   "id": "B071",
+   "agent": "KDP-S08-B01",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "My First Patterns",
+   "subtitle": "Easy Shapes to Color, Ages 4-8",
+   "series": "Colors of Korea · Kids",
+   "vol": 1,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20823462,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 72,
+   "id": "B072",
+   "agent": "KDP-S08-B02",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Kids Mandalas",
+   "subtitle": "Simple Circles for Little Hands",
+   "series": "Colors of Korea · Kids",
+   "vol": 2,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20831381,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 73,
+   "id": "B073",
+   "agent": "KDP-S08-B03",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Shapes & Colors",
+   "subtitle": "Learn Shapes by Coloring, Ages 3-5",
+   "series": "Colors of Korea · Kids",
+   "vol": 3,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20839300,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 74,
+   "id": "B074",
+   "agent": "KDP-S08-B04",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Korean Patterns for Kids",
+   "subtitle": "Easy Dancheong and Bojagi, Ages 5-9",
+   "series": "Colors of Korea · Kids",
+   "vol": 4,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20847219,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 75,
+   "id": "B075",
+   "agent": "KDP-S08-B05",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Hangul ABC for Kids",
+   "subtitle": "Color the Korean Alphabet",
+   "series": "Colors of Korea · Kids",
+   "vol": 5,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20855138,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 76,
+   "id": "B076",
+   "agent": "KDP-S08-B06",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Symmetry Fun",
+   "subtitle": "Finish the Other Half, Ages 6-9",
+   "series": "Colors of Korea · Kids",
+   "vol": 6,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20863057,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 77,
+   "id": "B077",
+   "agent": "KDP-S08-B07",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Big Blocks",
+   "subtitle": "Bold Patterns for Toddlers",
+   "series": "Colors of Korea · Kids",
+   "vol": 7,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20870976,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 78,
+   "id": "B078",
+   "agent": "KDP-S08-B08",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Kids Geometry",
+   "subtitle": "Triangles, Squares and Stars, Ages 6-10",
+   "series": "Colors of Korea · Kids",
+   "vol": 8,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20878895,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 79,
+   "id": "B079",
+   "agent": "KDP-S08-B09",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Calm Kids",
+   "subtitle": "Easy Patterns for Quiet Time",
+   "series": "Colors of Korea · Kids",
+   "vol": 9,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20886814,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 80,
+   "id": "B080",
+   "agent": "KDP-S08-B10",
+   "lead": "KDP-S08-LEAD",
+   "sector": "S08",
+   "title": "Kids Collection",
+   "subtitle": "100 Easy Patterns for Ages 4-8",
+   "series": "Colors of Korea · Kids",
+   "vol": 10,
+   "keywords": [
+    "kids coloring book",
+    "easy patterns kids",
+    "shapes coloring",
+    "ages 4-8",
+    "preschool activity",
+    "simple mandalas",
+    "korean for kids"
+   ],
+   "engine": "kids",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20894733,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 81,
+   "id": "B081",
+   "agent": "KDP-S09-B01",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Seollal",
+   "subtitle": "Korean New Year Patterns to Color",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 1,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20902652,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 82,
+   "id": "B082",
+   "agent": "KDP-S09-B02",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Chuseok",
+   "subtitle": "Korean Harvest Moon Designs to Color",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 2,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20910571,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 83,
+   "id": "B083",
+   "agent": "KDP-S09-B03",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Four Seasons of Korea",
+   "subtitle": "Spring to Winter Pattern Coloring",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 3,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20918490,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 84,
+   "id": "B084",
+   "agent": "KDP-S09-B04",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Korean Fans",
+   "subtitle": "Buchae Folding Fan Designs to Color",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 4,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20926409,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 85,
+   "id": "B085",
+   "agent": "KDP-S09-B05",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Lanterns of Korea",
+   "subtitle": "Lantern Festival Patterns",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 5,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20934328,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 86,
+   "id": "B086",
+   "agent": "KDP-S09-B06",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Hanbok Patterns",
+   "subtitle": "Traditional Clothing Motifs to Color",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 6,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20942247,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 87,
+   "id": "B087",
+   "agent": "KDP-S09-B07",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Korean Kites",
+   "subtitle": "Yeon Kite Designs to Color",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 7,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20950166,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 88,
+   "id": "B088",
+   "agent": "KDP-S09-B08",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Winter in Korea",
+   "subtitle": "Snowflake and Hanok Patterns",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 8,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20958085,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 89,
+   "id": "B089",
+   "agent": "KDP-S09-B09",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Korean Gift Wraps",
+   "subtitle": "Design Your Own Wrapping Patterns",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 9,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20966004,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 90,
+   "id": "B090",
+   "agent": "KDP-S09-B10",
+   "lead": "KDP-S09-LEAD",
+   "sector": "S09",
+   "title": "Korea Through the Year",
+   "subtitle": "100 Holiday and Season Patterns",
+   "series": "Colors of Korea · Korean Seasons",
+   "vol": 10,
+   "keywords": [
+    "korean holiday",
+    "chuseok",
+    "seollal",
+    "four seasons coloring",
+    "korean traditions",
+    "family activity",
+    "gift"
+   ],
+   "engine": "seasons",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20973923,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 91,
+   "id": "B091",
+   "agent": "KDP-S10-B01",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Optical Illusions",
+   "subtitle": "50 Op Art Designs to Color",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 1,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20981842,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 0,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 92,
+   "id": "B092",
+   "agent": "KDP-S10-B02",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "3D Patterns",
+   "subtitle": "Depth Illusions for Adults",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 2,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20989761,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 1,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 93,
+   "id": "B093",
+   "agent": "KDP-S10-B03",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Maze Mandalas",
+   "subtitle": "Solve the Maze, Then Color It",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 3,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 20997680,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 2,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 94,
+   "id": "B094",
+   "agent": "KDP-S10-B04",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Impossible Shapes",
+   "subtitle": "Mind-Bending Designs to Color",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 4,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21005599,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 3,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 95,
+   "id": "B095",
+   "agent": "KDP-S10-B05",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Op Art for Teens",
+   "subtitle": "Cool Illusions to Color",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 5,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21013518,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 4,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 96,
+   "id": "B096",
+   "agent": "KDP-S10-B06",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Spiral Illusions",
+   "subtitle": "Hypnotic Curves to Color",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 6,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21021437,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 5,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 97,
+   "id": "B097",
+   "agent": "KDP-S10-B07",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Maze Adventure",
+   "subtitle": "50 Mazes to Solve and Color, Ages 7-12",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 7,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21029356,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 6,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 98,
+   "id": "B098",
+   "agent": "KDP-S10-B08",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Hidden Shapes",
+   "subtitle": "Color to Reveal the Picture",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 8,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21037275,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 7,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 99,
+   "id": "B099",
+   "agent": "KDP-S10-B09",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Black & White Illusions",
+   "subtitle": "Op Art Night Edition",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 9,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21045194,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 8,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  },
+  {
+   "no": 100,
+   "id": "B100",
+   "agent": "KDP-S10-B10",
+   "lead": "KDP-S10-LEAD",
+   "sector": "S10",
+   "title": "Illusion Collection",
+   "subtitle": "100 Op Art and Maze Designs",
+   "series": "Colors of Korea · Op Art & Maze",
+   "vol": 10,
+   "keywords": [
+    "optical illusion coloring",
+    "op art",
+    "maze coloring",
+    "brain teaser",
+    "3d patterns",
+    "teens coloring",
+    "puzzle gift"
+   ],
+   "engine": "opart",
+   "author": "GIP Books",
+   "publisher": "Assembly Daily News (GIP Books)",
+   "price_usd": 8.99,
+   "seed": 21053113,
+   "designs": 50,
+   "trim": [
+    8.5,
+    11
+   ],
+   "scheme": 9,
+   "status": "대기 — 엔진 준비 중",
+   "cfg": {}
+  }
+ ],
+ "schemes": [
+  [
+   [
+    0.08,
+    0.13,
+    0.27
+   ],
+   [
+    0.78,
+    0.06,
+    0.18
+   ],
+   [
+    0.78,
+    0.06,
+    0.18
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ]
+  ],
+  [
+   [
+    0.36,
+    0.05,
+    0.1
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ],
+   [
+    0.36,
+    0.05,
+    0.1
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ]
+  ],
+  [
+   [
+    0.1,
+    0.3,
+    0.28
+   ],
+   [
+    0.93,
+    0.55,
+    0.62
+   ],
+   [
+    0.1,
+    0.3,
+    0.28
+   ],
+   [
+    0.93,
+    0.55,
+    0.62
+   ]
+  ],
+  [
+   [
+    0.1,
+    0.1,
+    0.12
+   ],
+   [
+    0.12,
+    0.37,
+    0.66
+   ],
+   [
+    0.12,
+    0.37,
+    0.66
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ]
+  ],
+  [
+   [
+    0.2,
+    0.12,
+    0.08
+   ],
+   [
+    0.18,
+    0.49,
+    0.36
+   ],
+   [
+    0.55,
+    0.2,
+    0.1
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ]
+  ],
+  [
+   [
+    0.12,
+    0.37,
+    0.66
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ],
+   [
+    0.12,
+    0.37,
+    0.66
+   ],
+   [
+    0.78,
+    0.06,
+    0.18
+   ]
+  ],
+  [
+   [
+    0.05,
+    0.05,
+    0.07
+   ],
+   [
+    0.83,
+    0.68,
+    0.3
+   ],
+   [
+    0.05,
+    0.05,
+    0.07
+   ],
+   [
+    0.83,
+    0.68,
+    0.3
+   ]
+  ],
+  [
+   [
+    0.45,
+    0.06,
+    0.08
+   ],
+   [
+    0.12,
+    0.3,
+    0.22
+   ],
+   [
+    0.45,
+    0.06,
+    0.08
+   ],
+   [
+    0.95,
+    0.72,
+    0.02
+   ]
+  ],
+  [
+   [
+    0.16,
+    0.42,
+    0.52
+   ],
+   [
+    0.98,
+    0.6,
+    0.2
+   ],
+   [
+    0.16,
+    0.42,
+    0.52
+   ],
+   [
+    0.98,
+    0.6,
+    0.2
+   ]
+  ],
+  [
+   [
+    0.08,
+    0.13,
+    0.27
+   ],
+   [
+    0.83,
+    0.68,
+    0.3
+   ],
+   [
+    0.08,
+    0.13,
+    0.27
+   ],
+   [
+    0.83,
+    0.68,
+    0.3
+   ]
+  ]
+ ]
+}
