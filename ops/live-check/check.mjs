@@ -43,16 +43,28 @@ async function compare(u) {
   return { status: sha(raw) === sha(live) ? 'same' : 'differs', repo: hit[1], path, raw: sha(raw), live: sha(live) };
 }
 
-function gaps(png, w) {
-  const img = PNG.sync.read(png), out = []; let s = null;
+function flatRows(png, w) {
+  const img = PNG.sync.read(png), rows = [];
   for (let y = 0; y < img.height; y++) {
     let mn = 255, mx = 0;
     for (let x = 8; x < w - 8; x += 2) { const i = (y * img.width + x) * 4, g = (img.data[i] * 299 + img.data[i + 1] * 587 + img.data[i + 2] * 114) / 1000; if (g < mn) mn = g; if (g > mx) mx = g; }
-    const flat = mx - mn <= 6;
-    if (flat && s === null) s = y;
-    if (!flat && s !== null) { if (y - s > GAP) out.push([s, y - s]); s = null; }
+    rows.push(mx - mn <= 6);
   }
-  return out;
+  return rows;
+}
+function gapsOf(flat) { const out = []; let s = null; flat.forEach((f, y) => { if (f && s === null) s = y; if (!f && s !== null) { if (y - s > GAP) out.push([s, y - s]); s = null; } }); return out; }
+// 긴 페이지는 전체 캡처가 깨지므로(브라우저 한계 약 16,000px) 화면 높이씩 나눠 찍어 이어 붙인다
+async function pageGaps(pg, w) {
+  // 고정 머리띠(sticky)가 가리는 위쪽 160px은 버리고 겹쳐 찍는다
+  const H = await pg.evaluate(() => document.documentElement.scrollHeight), VH = 900, TOP = 160, STEP = VH - TOP, flat = [];
+  for (let y = 0; y < H; y += (y === 0 ? VH : STEP)) {
+    const want = y === 0 ? 0 : y - TOP;
+    await pg.evaluate(yy => scrollTo(0, yy), want); await pg.waitForTimeout(120);
+    const sy = await pg.evaluate(() => scrollY), rows = flatRows(await pg.screenshot(), w);
+    const take = Math.min(y === 0 ? VH : STEP, H - y);
+    for (let k = 0; k < take; k++) { const r = rows[y + k - sy]; flat.push(r === undefined ? false : r); }
+  }
+  return gapsOf(flat).filter(g => g[0] + g[1] < flat.length - 200); // 맨 아래 고정 단추용 여백은 제외
 }
 
 async function view(browser, u, w) {
@@ -71,10 +83,11 @@ async function view(browser, u, w) {
       saju: !!document.getElementById('gip-saju') || /lifesignal/.test(location.pathname), overflow: document.documentElement.scrollWidth > innerWidth + 1,
       title: document.title.slice(0, 60) };
   });
+  await pg.evaluate(async () => { const im = [...document.images]; im.forEach(i => { i.loading = 'eager'; }); await Promise.race([Promise.all(im.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]); });
   await pg.addStyleTag({ content: '*{content-visibility:visible!important}' });
-  await pg.evaluate(() => { for (const e of document.querySelectorAll('body *')) if (getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden'; });
+  await pg.evaluate(() => { for (const e of document.querySelectorAll('body *')) { if (getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden'; } });
   let gp = [];
-  try { gp = gaps(await pg.screenshot({ fullPage: true }), w); } catch (e) { errs.push('shot: ' + String(e).slice(0, 80)); }
+  try { gp = await pageGaps(pg, w); } catch (e) { errs.push('shot: ' + String(e).slice(0, 80)); }
   await pg.close();
   const fails = [];
   if (status && status >= 400) fails.push('HTTP ' + status);

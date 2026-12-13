@@ -374,7 +374,7 @@
     }
     hubTop();
   }
-  var GAPMAX = 30;
+  var GAPMAX = 24;
   function gapFix(doc) {
     doc = doc || document; var W = doc.defaultView; if (!W || !doc.body) return;
     var props = [['paddingTop', 'padding-top'], ['paddingBottom', 'padding-bottom'], ['marginTop', 'margin-top'], ['marginBottom', 'margin-bottom']];
@@ -384,6 +384,8 @@
       if (e.closest && e.closest('#gbr,#gip-lang,#gip-lang-panel,.gsn,.aic,dialog')) continue;
       var cs = W.getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute') continue;
       for (var k = 0; k < 4; k++) { var v = parseFloat(cs[props[k][0]]); if (v > GAPMAX) e.style.setProperty(props[k][1], GAPMAX + 'px', 'important'); }
+      if ((cs.display.indexOf('grid') > -1 || cs.display.indexOf('flex') > -1) && parseFloat(cs.rowGap) > GAPMAX) e.style.setProperty('row-gap', GAPMAX + 'px', 'important');
+      var pe = e.parentElement; if (pe && parseFloat(cs.marginBottom) > 0) { var pcs = W.getComputedStyle(pe); if (pcs.display.indexOf('grid') > -1 && parseFloat(pcs.rowGap) >= 12) e.style.setProperty('margin-bottom', '0px', 'important'); }
       if (cs.minHeight && parseFloat(cs.minHeight) > 0 && cs.minHeight.indexOf('px') > 0 && e.scrollHeight < parseFloat(cs.minHeight) - GAPMAX * 2 && !e.querySelector('canvas,iframe,video,img')) e.style.setProperty('min-height', '0', 'important');
     }
   }
