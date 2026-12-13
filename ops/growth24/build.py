@@ -12,6 +12,28 @@ for keys, home, co, grp, why, src, items in G:
         D.setdefault(k.split('#')[0] if k.startswith('bizauto') else k, []).append(
             {"home": home, "co": co, "grp": grp, "why": why, "src": src, "it": items, "st": {k2: v for k2, v in ST.get(home, {}).items()}})
 
+# 상품 한눈에 패널 데이터 (products.py · analyze.py 결과)
+import re as _re
+try:
+    _PO = json.load(open(os.path.join(HERE, 'products_out.json')))
+except Exception:
+    _PO = {"rows": [], "best": []}
+import analyze as _AN
+_URL = {}
+for keys, home, *_ in G:
+    k = keys[0]
+    _URL[home] = ('https://' + k.replace('?', '/?p=')) if 'gip-reserve' in k else 'https://' + ('www.' + k if k.startswith('gipax.kr') else k)
+PD = {}
+for keys, home, *_ in G:
+    items = [{"n": r["product"], "l": _re.sub(r'\s*[—-]?\s*모델은[^)]*', '', r["label"]).replace('()', '').strip(), "b": 1 if r["best"] else 0,
+              "s": 1 if r["kind"] in ("B2B고가", "B2B중가", "B2B구독") else 0, "u": 1 if r["bill"] == "sub" else 0, "q": 1 if r["price"] == 0 else 0}
+             for r in _PO["rows"] if r["home"] == home]
+    if not items: continue
+    pt = _AN.PARTNER.get(home)
+    for k in keys:
+        kk = k.split('#')[0] if k.startswith('bizauto') else k
+        PD.setdefault(kk, []).append({"home": home, "it": items, "pt": pt, "pu": _URL.get(pt, '')})
+
 js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 홈 1:1 적용 (2026-12-13)
    gip-shared.js 가 읽어 들입니다. 데이터 수정은 이 파일 한 곳. */
 (function () {
@@ -105,13 +127,34 @@ js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 
     css();
     var ref = document.getElementById('gip-next') || document.getElementById('gip-pdfx') || document.getElementById('gip-desk') || document.querySelector('nav.gip-family') || document.querySelector('footer');
     for (var i = 0; i < list.length; i++) { var c = card(list[i], i); if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref); else document.body.appendChild(c); }
-    fixAlt(); guide();
+    fixAlt(); guide(); prods();
     feats();
+  }
+  function prods() {  // 상품 한눈에 — 결제 개통 전 사전 예약·문의·견본 요청 창구 (2026-12-13)
+    var L = PD[key()]; if (!L || document.getElementById('gip-prods')) return;
+    var st = document.createElement('style'); st.textContent = '#gip-prods{max-width:1060px;margin:14px auto 8px;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-prods .pw{border:1px solid #dbe3ee;border-radius:18px;background:#fff;padding:18px 18px 14px}#gip-prods h3{margin:0 0 4px;font-size:19px;color:#0F2A4A}#gip-prods .sb{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:#475569}#gip-prods h4{margin:14px 0 8px;font-size:15px;color:#0F2A4A}#gip-prods ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#gip-prods li{border:1px solid #e6ebf2;border-radius:12px;padding:10px 12px;background:#fafcff;min-width:0}#gip-prods li b{display:block;font-size:14.5px;color:#0F2A4A;line-height:1.45}#gip-prods li i{font-style:normal;display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;background:#E8C76A;color:#0F2A4A;border-radius:999px;padding:1px 8px;vertical-align:1px}#gip-prods li span{display:block;font-size:13.5px;color:#334155;margin:3px 0 7px;word-break:keep-all}#gip-prods li a{display:inline-block;margin:0 6px 4px 0;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;border:1px solid #cbd5e1;color:#0F2A4A;text-decoration:none;background:#fff}#gip-prods li a.r{background:#0F2A4A;color:#E8C76A;border-color:#0F2A4A}#gip-prods .pt{margin:12px 0 0;font-size:13.5px}#gip-prods .pt a{color:#1d4ed8;font-weight:800}#gip-prods .nt{margin:8px 0 0;font-size:12px;color:#64748b;line-height:1.6}#gip-prods.cl li.x{display:none}#gip-prods .tg{margin-top:10px;border:0;background:#E8C76A;color:#0F2A4A;font:900 14px inherit;font-family:inherit;border-radius:999px;padding:8px 16px;cursor:pointer}@media(max-width:640px){#gip-prods ul{grid-template-columns:1fr}}';
+    document.head.appendChild(st);
+    var R = 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=', M = 'mailto:news@dailypress.co.kr?subject=';
+    var h = '', n = 0;
+    for (var g = 0; g < L.length; g++) { var d = L[g]; h += (L.length > 1 ? '<h4>' + e(d.home) + '</h4>' : '') + '<ul>';
+      var its = d.it.slice().sort(function (a, b) { return b.b - a.b; });
+      for (var j = 0; j < its.length; j++) { var p = its[j]; n++;
+        h += '<li' + (n > 4 ? ' class="x"' : '') + '><b>' + e(p.n) + (p.b ? '<i>추천</i>' : '') + '</b><span>' + e(p.q ? p.l + ' — 상담 때 가격·범위 안내' : p.l) + '</span>' +
+          '<a class="r" href="' + R + encodeURIComponent(p.n.split(/[(]/)[0].trim()) + '" target="_blank" rel="noopener">사전 예약(우선권)</a>' +
+          '<a href="' + M + encodeURIComponent('[' + d.home + '] ' + p.n + ' 문의') + '">이 상품 문의</a>' +
+          (p.s ? '<a href="' + M + encodeURIComponent('[' + d.home + '] ' + p.n + ' 견본 요청') + '&body=' + encodeURIComponent('업종과 원하는 결과물을 적어 주시면 견본을 먼저 보내 드립니다.') + '">견본 먼저 받기</a>' : '') + '</li>'; }
+      h += '</ul>' + (d.pt && d.pu ? '<p class="pt">이 상품과 함께 많이 찾는 곳: <a href="' + e(d.pu) + '" target="_blank" rel="noopener">' + e(d.pt) + ' →</a></p>' : ''); }
+    var w = document.createElement('section'); w.id = 'gip-prods'; if (n > 4) w.className = 'cl'; w.setAttribute('aria-label', '이 홈의 상품 한눈에');
+    w.innerHTML = '<div class="pw"><h3>이 홈의 상품 한눈에 · ' + n + '개</h3><p class="sb">카드 결제는 개통 준비 중입니다. 지금 사전 예약하시면 개통 때 먼저 안내해 드리며, 확정 가격·포함 범위는 상담 때 문서로 안내합니다.</p>' + h +
+      (n > 4 ? '<button type="button" class="tg" aria-expanded="false">상품 ' + n + '개 모두 보기</button>' : '') + '<p class="nt">가격은 이 홈페이지에 공개된 가격 그대로이며 표기된 부가세 기준을 따릅니다. 문의: 02-783-3114 · news@dailypress.co.kr · 투자 관련 상품은 정보 제공·교육 목적이며 투자 권유가 아닙니다.</p></div>';
+    var last = document.querySelectorAll('section.gip-growth'); last = last[last.length - 1];
+    if (last && last.parentNode) last.parentNode.insertBefore(w, last.nextSibling);
+    var tg = w.querySelector('.tg'); if (tg) tg.addEventListener('click', function () { var c = w.classList.toggle('cl'); tg.textContent = c ? '상품 ' + n + '개 모두 보기' : '접기'; tg.setAttribute('aria-expanded', c ? 'false' : 'true'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 160); }); else setTimeout(add, 160);
   /*__FEATURES__*/
 })();
-'''.replace('__DATA__', json.dumps(D, ensure_ascii=False))
+'''.replace('__DATA__', json.dumps(D, ensure_ascii=False)).replace('var D = ', 'var PD = ' + json.dumps(PD, ensure_ascii=False) + ';\n  var D = ', 1)
 import glob
 feat = ''
 for f in sorted(glob.glob(os.path.join(HERE, 'features', '*.js'))):
