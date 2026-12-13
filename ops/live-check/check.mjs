@@ -56,7 +56,8 @@ function gapsOf(flat) { const out = []; let s = null; flat.forEach((f, y) => { i
 // 긴 페이지는 전체 캡처가 깨지므로(브라우저 한계 약 16,000px) 화면 높이씩 나눠 찍어 이어 붙인다
 async function pageGaps(pg, w) {
   // 고정 머리띠(sticky)가 가리는 위쪽 160px은 버리고 겹쳐 찍는다
-  const H = await pg.evaluate(() => document.documentElement.scrollHeight), VH = 900, TOP = 160, STEP = VH - TOP, flat = [];
+  await pg.setViewportSize({ width: w, height: 2400 }); await pg.waitForTimeout(300);
+  const H = await pg.evaluate(() => document.documentElement.scrollHeight), VH = 2400, TOP = 160, STEP = VH - TOP, flat = [];
   for (let y = 0; y < H; y += (y === 0 ? VH : STEP)) {
     const want = y === 0 ? 0 : y - TOP;
     await pg.evaluate(yy => scrollTo(0, yy), want); await pg.waitForTimeout(120);
@@ -102,17 +103,22 @@ async function view(browser, u, w) {
 }
 
 const browser = await chromium.launch();
-const results = [];
-for (const u of URLS) {
-  const cmp = await compare(u);
-  const v = [];
-  for (const w of [1280, 390]) v.push(await view(browser, u, w));
-  const fails = [...v.flatMap(x => x.fails.map(f => x.w + 'px ' + f))];
-  if (cmp.status === 'differs') fails.push('라이브≠원본(배포 지연 또는 다른 작업 덮어쓰기)');
-  if (cmp.status === 'unreachable') fails.push('라이브 또는 원본 조회 실패');
-  results.push({ url: u, compare: cmp, views: v, ok: fails.length === 0, fails });
-  console.log((fails.length ? 'FAIL ' : 'OK   ') + u + (fails.length ? '  — ' + fails.join(' · ') : ''));
+const results = new Array(URLS.length);
+let next = 0;
+async function worker() {
+  while (next < URLS.length) {
+    const idx = next++, u = URLS[idx];
+    const cmp = await compare(u);
+    const v = [];
+    for (const w of [1280, 390]) v.push(await view(browser, u, w));
+    const fails = [...v.flatMap(x => x.fails.map(f => x.w + 'px ' + f))];
+    if (cmp.status === 'differs') fails.push('라이브≠원본(배포 지연 또는 다른 작업 덮어쓰기)');
+    if (cmp.status === 'unreachable') fails.push('라이브 또는 원본 조회 실패');
+    results[idx] = { url: u, compare: cmp, views: v, ok: fails.length === 0, fails };
+    console.log((fails.length ? 'FAIL ' : 'OK   ') + u + (fails.length ? '  — ' + fails.join(' · ') : ''));
+  }
 }
+await Promise.all([worker(), worker(), worker(), worker()]);
 await browser.close();
 const now = new Date(Date.now() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 16) + ' KST';
 const pass = results.filter(r => r.ok).length;
