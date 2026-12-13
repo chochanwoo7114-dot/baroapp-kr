@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.6';
+  if (window.__gipHub) return; window.__gipHub = '1.7';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -141,7 +141,8 @@
     return moved;
   }
 
-  /* v1.6 (2026-12-14): 홈 안 책 소개를 대표 도서 5권으로 — 같은 크기 표지 5개, 표지 폭에 맞춘 책 설명·결제 창, 24개 홈 모두
+  /* v1.7 (2026-12-14): 5권 전자책 정가 확정(19,900~39,900원, 정가 범위 19,900~59,900원 안)
+     v1.6 (2026-12-14): 홈 안 책 소개를 대표 도서 5권으로 — 같은 크기 표지 5개, 표지 폭에 맞춘 책 설명·결제 창, 24개 홈 모두
      (v1.1 2026-12-13 『AI 활용해야 살아남는다』 1권 → 5권으로 확장. 나머지 책은 BOOK STORE 링크) */
   var STORE = 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어');
   var BK = ['#books', '#books-new', '#bookstore', '#gip-bookshelf', '#gip-launch-books', '#gip-enbooks', '#store', '.gbx'];
@@ -151,13 +152,13 @@
     ['ai-survival-300.webp', 'AI 활용해야 살아남는다', '단순 질문자에서 AI 지휘자로',
       '같은 AI, 다른 결과 — 차이는 질문에서 납니다. 40년 경력 기자가 개인·기업·정부 현장에서 바로 쓰는 질문법과 AI 지휘 스킬을 8부로 정리했고, 별책 부록 『AI 지휘자의 실전 노트』를 함께 드립니다.', 19900, '대표 도서'],
     ['agentic-shock-300.webp', '에이전틱 쇼크', '인간의 명령을 넘어 자율 실행으로 진화한 AI 제국',
-      'AI가 명령을 기다리지 않고 스스로 일하는 순간, 업무와 산업 지형이 다시 짜입니다. 에이전트의 등장부터 조직의 변화, 먼저 움직인 사람의 생존 전략까지 짚습니다.', 0, '예약 접수'],
+      'AI가 명령을 기다리지 않고 스스로 일하는 순간, 업무와 산업 지형이 다시 짜입니다. 에이전트의 등장부터 조직의 변화, 먼저 움직인 사람의 생존 전략까지 짚습니다.', 29900, '예약 판매'],
     ['silicon-curtain-300.webp', '실리콘 커튼', '반도체 공급망 전쟁과 쪼개지는 세계',
-      '반도체로 갈라진 세계, 새 냉전의 지도를 읽습니다. 수출통제의 설계도, 동맹 칩 블록, 장비 봉쇄의 정치학, 대만해협이라는 변수와 한국이 설 자리를 다룹니다.', 0, '예약 접수'],
+      '반도체로 갈라진 세계, 새 냉전의 지도를 읽습니다. 수출통제의 설계도, 동맹 칩 블록, 장비 봉쇄의 정치학, 대만해협이라는 변수와 한국이 설 자리를 다룹니다.', 29900, '예약 판매'],
     ['geo-risk-300.webp', '지정학적 리스크의 가격', '분쟁과 봉쇄 속에서 돈의 흐름을 읽는 법',
-      '전쟁과 자본 — 분쟁과 봉쇄가 일어날 때 돈은 어디로 움직이는가. 해상 물류·원자재·방어 자산으로 이어지는 흐름을 읽는 눈을 길러 줍니다(투자 권유가 아닌 교육용).', 0, '예약 접수'],
+      '전쟁과 자본 — 분쟁과 봉쇄가 일어날 때 돈은 어디로 움직이는가. 해상 물류·원자재·방어 자산으로 이어지는 흐름을 읽는 눈을 길러 줍니다(투자 권유가 아닌 교육용).', 39900, '예약 판매'],
     ['gold-digital-300.webp', '금의 귀환과 디지털 자산', '통화 불신 시대, 신뢰를 담보하는 자산들',
-      '불신의 자산 — 통화에 대한 믿음이 흔들릴 때 금과 디지털 자산이 왜 다시 주목받는지, 신뢰를 담보하는 자산의 조건을 짚습니다(투자 권유가 아닌 교육용).', 0, '예약 접수']
+      '불신의 자산 — 통화에 대한 믿음이 흔들릴 때 금과 디지털 자산이 왜 다시 주목받는지, 신뢰를 담보하는 자산의 조건을 짚습니다(투자 권유가 아닌 교육용).', 39900, '예약 판매']
   ];
   var B5CSS = '#gip-book5{max-width:1240px;margin:28px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a}' +
     '#gip-book5 *{box-sizing:border-box}#gip-book5 .h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-bottom:14px}' +
@@ -216,7 +217,7 @@
     var c = D.createElement('section'); c.id = 'gip-book5'; c.setAttribute('aria-labelledby', 'gip-book5-h');
     c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">표지가 완성된 대표 도서 5권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
       '<div class="g">' + B5.map(bookCard).join('') + '</div>' +
-      '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 가격이 ‘공개 예정’인 책은 가격을 알린 뒤 결제를 받습니다. 문의 02-783-3114</p>';
+      '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 문의 02-783-3114</p>';
     wire(c);
     var at = hid[0] || (function () { var f = q('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
     if (at && at.parentNode) at.parentNode.insertBefore(c, at); else (D.querySelector('main') || D.body).appendChild(c);
