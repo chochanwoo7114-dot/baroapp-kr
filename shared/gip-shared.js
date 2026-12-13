@@ -1,5 +1,6 @@
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.10 2026-12-13: 소비자 안내 데스크 안 배너 30% 축소(높이 84→59px, 마크 36→25px, 줄 폭 70%)
    v1.9 2026-12-13: 큰 박스 맨 위(무료 진단 줄은 그 밑), 상하 빈 간격 3cm 이하, 하단 빨간 「삶의 신호 가서 내 사주 보기」, 바로앱 상자 데스크 위로
    v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」(마크+로고·작은 배너 12×2·국회일보사 운영·판매 대행 지팍스), 우측 흰 레일 접힘 상태도 24곳 모두 노출, GIP 지주 무료 도구 상자 밑 배너 12×2
    v1.7 2026-12-12: 25번째 패밀리 「한류지금 HALLYU NOW · KOREA ON.art」(gipax.kr/kwave) 추가 — 도메인 후보 koreaon.art(.net 등록 불가) — 띠·하단 안내 박스·우측 레일 모두
@@ -9,7 +10,7 @@
    v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
    v1.4~1.6 2026-12-08: 바탕색 패밀리 배너 26곳 공통 목록(GIP 지주·Q-LENS·바로앱·핀게임 추가, 보안관 중복 제외) — 본문 배너 + 우측 레일 24곳 동일, 클릭 시 해당 홈페이지 이동 */
 (function () {
-  if (window.__gipShared) return; window.__gipShared = 'v1.9';
+  if (window.__gipShared) return; window.__gipShared = 'v1.10';
   var SITES = [
     ["GIP 지주", "https://globalinvestpartner.com/"],
     ["인텔코어", "https://intelcore.kr/"],
@@ -325,6 +326,7 @@
     '.gd-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;padding:8px 4px;border-radius:12px;color:#fff!important;text-decoration:none!important;text-align:center;box-shadow:0 2px 6px rgba(15,23,42,.14);transition:transform .15s,box-shadow .15s}.gd-grid a:hover,.gd-grid a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.22)}.gd-grid a:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
     '.gd-grid .mk{width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.gd-grid .mk img{width:30px;height:30px;object-fit:contain}.gd-grid b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;font-size:11.5px;line-height:1.15;font-weight:800;word-break:break-all;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25)}' +
     '#gip-desk .gd-op{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin:20px calc(-1 * clamp(14px,2.4vw,28px)) 0;padding:14px 18px;background:#0F2A4A;color:#E2E8F0;font-size:13.5px;line-height:1.55;text-align:center}#gip-desk .gd-op b{color:#FCD34D;margin-right:6px}#gip-desk .gd-op a{color:#fff;text-decoration:underline}' +
+    '#gip-desk .gd-grid{max-width:70%;margin:0 auto!important;gap:6px}#gip-desk .gd-grid a{height:59px;gap:4px;padding:5px 3px;border-radius:9px}#gip-desk .gd-grid .mk{width:25px;height:25px;border-radius:7px}#gip-desk .gd-grid .mk img{width:21px;height:21px}#gip-desk .gd-grid b{font-size:10px}@media (max-width:720px){#gip-desk .gd-grid{max-width:100%}#gip-desk .gd-grid a{height:56px}}' + /* 2026-12-13 데스크 안 배너 30% 축소 */
     '#gip-famtop{max-width:960px;margin:12px auto 18px;padding:0}#gip-famtop .ft-k{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:13px;font-weight:900;color:#0F2A4A}#gip-famtop .ft-k a{font-size:12.5px;color:#1D4ED8}#gip-famtop .gd-grid a{height:76px}' +
     'html body nav.gip-family{display:none!important}' +
     '@media (max-width:1000px){.gd-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}@media (max-width:720px){.gd-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#gip-famtop{margin:10px 12px 16px}}@media (max-width:480px){.gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gd-grid a{height:78px}#gip-desk .gd-here .lg b{font-size:19px}}' +
