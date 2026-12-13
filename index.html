@@ -442,20 +442,20 @@ document.addEventListener('keydown',function(e){if(M.hidden)return;if(e.key==='E
     </div>
     <form id="mk-form" novalidate>
       <div class="r2">
-        <label>앱 이름<input name="name" required maxlength="40" placeholder="예: 주식도장 STOCKDOJO"></label>
+        <label>앱 이름<input aria-label="앱 이름" name="name" required maxlength="40" placeholder="예: 주식도장 STOCKDOJO"></label>
         <label>분야<select name="cat" required>
           <option value="">선택</option><option>돈·재테크</option><option>AI 도구</option><option>공부·학습</option><option>업무·비즈니스</option><option>정책·지원금</option><option>생활·편의</option><option>게임</option><option>쇼핑·커머스</option><option>건강·운동</option><option>여행</option><option>보안·점검</option><option>기타</option>
         </select></label>
       </div>
-      <label>한 줄 소개<input name="tagline" required maxlength="60" placeholder="60자 이내"></label>
+      <label>한 줄 소개<input aria-label="한 줄 소개" name="tagline" required maxlength="60" placeholder="60자 이내"></label>
       <div class="r2">
-        <label>바로 써보기 주소<input name="url" type="url" required placeholder="https://"></label>
+        <label>바로 써보기 주소<input aria-label="바로 써보기 주소" name="url" type="url" required placeholder="https://"></label>
         <label>가격 형태<select name="price"><option>무료</option><option>부분 유료</option><option>유료</option></select></label>
       </div>
       <label>이용 방법 3단계<textarea name="steps" rows="3" maxlength="200" placeholder="1. … / 2. … / 3. …"></textarea></label>
       <div class="r2">
-        <label>이런 분께 추천<input name="target" maxlength="50" placeholder="예: 주식을 처음 시작하는 직장인"></label>
-        <label>만든 사람·연락 이메일<input name="maker" required maxlength="80" placeholder="이름 / email@example.com"></label>
+        <label>이런 분께 추천<input aria-label="이런 분께 추천" name="target" maxlength="50" placeholder="예: 주식을 처음 시작하는 직장인"></label>
+        <label>만든 사람·연락 이메일<input aria-label="만든 사람·연락 이메일" name="maker" required maxlength="80" placeholder="이름 / email@example.com"></label>
       </div>
       <label class="agree"><input type="checkbox" name="ok" required>입점 검토를 위해 위 정보(연락 이메일 포함)를 국회일보사가 받는 것에 동의합니다. 검토가 끝나면 입점 여부와 관계없이 6개월 안에 지웁니다.</label>
       <button class="btn" type="submit">무료 입점 신청</button>
