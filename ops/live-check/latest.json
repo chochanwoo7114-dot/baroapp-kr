@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-14 08:14 KST",
+ "checkedAt": "2026-12-14 08:38 KST",
  "sharedVersion": "1.19",
- "pass": 15,
+ "pass": 13,
  "total": 25,
  "results": [
   {
@@ -66,9 +66,16 @@
      "saju": true,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
-     "gaps": [],
+     "gaps": [
+      [
+       12472,
+       114
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -85,8 +92,10 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://intelcore.kr/qlens",
@@ -192,9 +201,16 @@
      "saju": true,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       6357,
+       132
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -211,8 +227,10 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -413,40 +431,9 @@
      "saju": true,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       3566,
-       119
-      ],
-      [
-       5733,
-       120
-      ],
-      [
-       7337,
-       128
-      ],
-      [
-       7866,
-       121
-      ],
-      [
-       8404,
-       121
-      ],
-      [
-       9546,
-       124
-      ],
-      [
-       10213,
-       126
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 7곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -467,7 +454,6 @@
    ],
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 7곳",
     "390px 가로 넘침"
    ]
   },
