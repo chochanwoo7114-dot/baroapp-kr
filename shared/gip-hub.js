@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.2';
+  if (window.__gipHub) return; window.__gipHub = '1.3';
   var D = document;
   var HM = [
     ['GIP 지주','https://globalinvestpartner.com','24곳 관문 경제 칼럼 회사 소개'],
@@ -183,6 +183,37 @@
       '<div class="tr"><span>운영 국회일보사</span><span>사업자등록번호 868-15-02223</span><span>출판사 신고 제2026-000457호</span><span>대표 조찬우 · 1997년 데일리머니 창간 발행인</span><span>대표전화 02-783-3114</span></div></div>';
     f.parentNode.insertBefore(e, f);
   }
-  function go() { books(); build(); note(); sweep(); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
+
+  /* v1.3 (2026-12-14): 카페24·가비아식 오른쪽 퀵메뉴 — 24개 홈 배너를 오른쪽에 항상 띄움(예전 레일 대체) */
+  var QCSS = '#gip-qm{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:8990;width:184px;background:#fff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 10px 30px rgba(15,42,74,.16);font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden}' +
+    '#gip-qm .qh{display:flex;align-items:center;justify-content:space-between;background:#0F2A4A;color:#FDE68A;padding:9px 12px;font:800 13.5px/1.2 "Noto Sans KR",system-ui,sans-serif}#gip-qm .qh small{color:#cbd5e1;font-weight:600;font-size:11.5px}' +
+    '#gip-qm ul{list-style:none;margin:0;padding:6px;max-height:min(62vh,560px);overflow-y:auto;scrollbar-width:thin}#gip-qm li a{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:10px;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;line-height:1.25}' +
+    '#gip-qm li a:hover,#gip-qm li a:focus-visible{background:#F1F5F9;outline:none}#gip-qm li a[aria-current]{background:#FFFBEB;box-shadow:inset 3px 0 0 #B45309}#gip-qm li img{width:24px;height:24px;border-radius:7px;flex:0 0 auto;background:#f1f5f9}' +
+    '#gip-qm li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gip-qm .qf{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e2e8f0}#gip-qm .qf button{border:0;background:#fff;padding:9px 0;font:700 12.5px "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A;cursor:pointer}#gip-qm .qf button+button{border-left:1px solid #e2e8f0}#gip-qm .qf button:hover{background:#F8FAFC}' +
+    '@media(min-width:761px) and (max-width:1279px){#gip-qm{width:62px}#gip-qm .qh{justify-content:center;padding:8px 4px;font-size:11.5px}#gip-qm .qh small,#gip-qm li span{display:none}#gip-qm li a{justify-content:center;padding:5px}#gip-qm li img{width:28px;height:28px}#gip-qm .qf{grid-template-columns:1fr}#gip-qm .qf button+button{border-left:0;border-top:1px solid #e2e8f0}html.gqm-on body{padding-right:74px!important}}' +
+    '@media(min-width:1280px){html.gqm-on body{padding-right:200px!important}}' +
+    '@media(max-width:760px){#gip-qm{top:auto;bottom:86px;right:10px;transform:none;width:auto;border-radius:999px}#gip-qm ul,#gip-qm .qf{display:none}#gip-qm .qh{cursor:pointer;border-radius:999px;padding:10px 14px}#gip-qm .qh small{display:none}' +
+    '#gip-qm.sheet{left:10px;right:10px;bottom:76px;border-radius:18px;display:flex;flex-direction:column}#gip-qm.sheet .qh{border-radius:0;justify-content:space-between}#gip-qm.sheet ul{width:auto;box-sizing:border-box}#gip-qm.sheet .qf{width:100%}#gip-qm.sheet ul{display:grid;grid-template-columns:1fr 1fr;max-height:55vh}#gip-qm.sheet .qf{display:grid}#gip-qm.sheet .qh small{display:inline}}' +
+    'html.gqm-on #gbr{display:none!important}html.gqm-on body .cx-rail{right:auto!important}@media print{#gip-qm{display:none!important}}';
+  function quick() {
+    if (D.getElementById('gip-qm')) return;
+    var src = D.querySelectorAll('#gbr .gbr-a'), items = [];
+    [].forEach.call(src, function (a) { var im = a.querySelector('img'), b = a.querySelector('.gbr-tx b'); items.push([a.getAttribute('href'), im ? im.getAttribute('src') : '', b ? b.textContent : '', a.hasAttribute('aria-current')]); });
+    if (!items.length) HM.forEach(function (m) { items.push([m[1], '', m[0], location.href.indexOf(m[1].replace(/\/$/, '')) === 0]); });
+    if (!items.length) return;
+    var st = D.createElement('style'); st.id = 'gip-qm-css'; st.textContent = QCSS; D.head.appendChild(st);
+    var q = D.createElement('nav'); q.id = 'gip-qm'; q.setAttribute('aria-label', 'GIP 패밀리 ' + items.length + '곳 바로가기');
+    var h = '<div class="qh" role="button" tabindex="0" aria-label="GIP 패밀리 목록 열기·닫기">GIP 24 <small>패밀리 바로가기</small></div><ul>';
+    items.forEach(function (it) { h += '<li><a href="' + it[0].replace(/"/g, '&quot;') + '" title="' + it[2].replace(/"/g, '&quot;') + '"' + (it[3] ? ' aria-current="page"' : '') + '>' + (it[1] ? '<img src="' + it[1].replace(/"/g, '&quot;') + '" alt="" width="24" height="24" loading="lazy" decoding="async">' : '') + '<span>' + it[2].replace(/[<>&]/g, '') + '</span></a></li>'; });
+    q.innerHTML = h + '</ul><div class="qf"><button type="button" data-f>🔍 찾기</button><button type="button" data-t>▲ TOP</button></div>';
+    D.body.appendChild(q); D.documentElement.classList.add('gqm-on'); D.documentElement.classList.remove('gbr-on', 'gbr-open');
+    q.querySelector('[data-t]').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+    q.querySelector('[data-f]').addEventListener('click', function () { q.classList.remove('sheet'); scrollTo({ top: 0 }); open('find'); });
+    var hd = q.querySelector('.qh'); function tog() { if (innerWidth <= 760) q.classList.toggle('sheet'); }
+    hd.addEventListener('click', tog); hd.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    function place() { var a = D.getElementById('gip-alert'); if (a && innerWidth > 600) a.style.right = (q.offsetWidth + 24) + 'px'; }
+    place(); setTimeout(place, 1500); setTimeout(place, 4000); addEventListener('resize', place);
+  }
+  function go() { books(); build(); note(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
