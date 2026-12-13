@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.5';
+  if (window.__gipHub) return; window.__gipHub = '1.6';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -141,22 +141,85 @@
     return moved;
   }
 
-  /* v1.1 (2026-12-13): 홈 안의 책 소개는 『AI 활용해야 살아남는다』 한 권만 보여 주고, 나머지는 BOOK STORE 링크로 */
+  /* v1.6 (2026-12-14): 홈 안 책 소개를 대표 도서 5권으로 — 같은 크기 표지 5개, 표지 폭에 맞춘 책 설명·결제 창, 24개 홈 모두
+     (v1.1 2026-12-13 『AI 활용해야 살아남는다』 1권 → 5권으로 확장. 나머지 책은 BOOK STORE 링크) */
   var STORE = 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어');
   var BK = ['#books', '#books-new', '#bookstore', '#gip-bookshelf', '#gip-launch-books', '#gip-enbooks', '#store', '.gbx'];
+  var CV = 'https://baroapp.kr/brand/books/';
+  /* [표지 파일, 제목, 부제, 설명, 정가(원, 0 = 가격 공개 예정), 상태] — 정가는 확정된 값만 넣습니다 */
+  var B5 = [
+    ['ai-survival-300.webp', 'AI 활용해야 살아남는다', '단순 질문자에서 AI 지휘자로',
+      '같은 AI, 다른 결과 — 차이는 질문에서 납니다. 40년 경력 기자가 개인·기업·정부 현장에서 바로 쓰는 질문법과 AI 지휘 스킬을 8부로 정리했고, 별책 부록 『AI 지휘자의 실전 노트』를 함께 드립니다.', 19900, '대표 도서'],
+    ['agentic-shock-300.webp', '에이전틱 쇼크', '인간의 명령을 넘어 자율 실행으로 진화한 AI 제국',
+      'AI가 명령을 기다리지 않고 스스로 일하는 순간, 업무와 산업 지형이 다시 짜입니다. 에이전트의 등장부터 조직의 변화, 먼저 움직인 사람의 생존 전략까지 짚습니다.', 0, '예약 접수'],
+    ['silicon-curtain-300.webp', '실리콘 커튼', '반도체 공급망 전쟁과 쪼개지는 세계',
+      '반도체로 갈라진 세계, 새 냉전의 지도를 읽습니다. 수출통제의 설계도, 동맹 칩 블록, 장비 봉쇄의 정치학, 대만해협이라는 변수와 한국이 설 자리를 다룹니다.', 0, '예약 접수'],
+    ['geo-risk-300.webp', '지정학적 리스크의 가격', '분쟁과 봉쇄 속에서 돈의 흐름을 읽는 법',
+      '전쟁과 자본 — 분쟁과 봉쇄가 일어날 때 돈은 어디로 움직이는가. 해상 물류·원자재·방어 자산으로 이어지는 흐름을 읽는 눈을 길러 줍니다(투자 권유가 아닌 교육용).', 0, '예약 접수'],
+    ['gold-digital-300.webp', '금의 귀환과 디지털 자산', '통화 불신 시대, 신뢰를 담보하는 자산들',
+      '불신의 자산 — 통화에 대한 믿음이 흔들릴 때 금과 디지털 자산이 왜 다시 주목받는지, 신뢰를 담보하는 자산의 조건을 짚습니다(투자 권유가 아닌 교육용).', 0, '예약 접수']
+  ];
+  var B5CSS = '#gip-book5{max-width:1240px;margin:28px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a}' +
+    '#gip-book5 *{box-sizing:border-box}#gip-book5 .h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-bottom:14px}' +
+    '#gip-book5 .h small{color:#B45309;font-weight:800;letter-spacing:.08em;font-size:12.5px}#gip-book5 .h h2{margin:4px 0 0;font-size:clamp(20px,2.6vw,26px);line-height:1.3;color:#0F2A4A}' +
+    '#gip-book5 .h a{color:#0F2A4A;font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid #0F2A4A;border-radius:999px;padding:8px 14px;white-space:nowrap}' +
+    '#gip-book5 .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}' +
+    '#gip-book5 .c{display:flex;flex-direction:column;background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(15,42,74,.07)}' +
+    '#gip-book5 .cv{position:relative;width:100%;aspect-ratio:300/445;border-radius:6px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.22);background:#0F2A4A}' +
+    '#gip-book5 .cv img{display:block;width:100%;height:100%;object-fit:cover}#gip-book5 .cv i{position:absolute;left:6px;top:6px;font:800 11px/1 "Noto Sans KR",sans-serif;font-style:normal;background:#FDE68A;color:#0F2A4A;border-radius:999px;padding:5px 8px}' +
+    '#gip-book5 h3{margin:10px 0 2px;font-size:16px;line-height:1.35;word-break:keep-all}#gip-book5 .s{margin:0 0 6px;font-size:13px;line-height:1.45;color:#B45309;font-weight:700;word-break:keep-all}' +
+    '#gip-book5 .d{margin:0 0 10px;font-size:13px;line-height:1.6;color:#475569;word-break:keep-all;flex:1}' +
+    '#gip-book5 .p{border:1px solid #0F2A4A;border-radius:10px;padding:9px;background:#f8fafc;font-size:13px}' +
+    '#gip-book5 .p .r{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}#gip-book5 .p .r span{color:#475569}#gip-book5 .p .r b{font-variant-numeric:tabular-nums}' +
+    '#gip-book5 .p .q{display:inline-flex;align-items:center;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff}#gip-book5 .p .q button{width:28px;height:28px;border:0;background:#fff;font:800 15px sans-serif;color:#0F2A4A;cursor:pointer}#gip-book5 .p .q output{min-width:24px;text-align:center;font-weight:800}' +
+    '#gip-book5 .p .m{display:flex;gap:4px;margin:4px 0 8px}#gip-book5 .p .m label{flex:1;text-align:center;border:1px solid #cbd5e1;border-radius:7px;padding:5px 0;font-size:12px;cursor:pointer;background:#fff;color:#0F2A4A}' +
+    '#gip-book5 .p .m input{position:absolute;opacity:0;pointer-events:none}#gip-book5 .p .m label:has(input:checked){background:#0F2A4A;color:#FDE68A;border-color:#0F2A4A;font-weight:800}#gip-book5 .p .m label:focus-within{outline:2px solid #1D4ED8;outline-offset:1px}' +
+    '#gip-book5 .p .t{border-top:1px dashed #cbd5e1;padding-top:6px}#gip-book5 .p .t b{font-size:15px;color:#0F2A4A}#gip-book5 .p .t .dc{color:#B45309}' +
+    '#gip-book5 .p a.buy{display:block;text-align:center;background:#0F2A4A;color:#FDE68A;border-radius:8px;padding:10px 0;font-weight:800;font-size:14.5px;text-decoration:none;margin-top:6px}#gip-book5 .p a.buy:hover{background:#163b66}' +
+    '#gip-book5 .ft{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#64748b}' +
+    '@media(max-width:1100px){#gip-book5 .g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
+    '@media(max-width:760px){#gip-book5 .g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}#gip-book5 .c{flex:0 0 74%;scroll-snap-align:start}}';
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function bookCard(b, i) {
+    var t = b[1].replace(/[&<>"]/g, ''), pay = b[4] ?
+      '<div class="r"><span>전자책 정가</span><b>' + won(b[4]) + '</b></div>' :
+      '<div class="r"><span>전자책 정가</span><b>공개 예정</b></div>';
+    return '<article class="c" data-i="' + i + '"><div class="cv"><img src="' + CV + b[0] + '" alt="『' + t + '』 표지" width="300" height="445" loading="lazy" decoding="async"><i>' + b[5] + '</i></div>' +
+      '<h3>『' + t + '』</h3><p class="s">' + b[2] + '</p><p class="d">' + b[3] + '</p>' +
+      '<div class="p" role="group" aria-label="『' + t + '』 결제 창">' + pay +
+      '<div class="r"><span>수량</span><span class="q"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><output>1</output><button type="button" data-q="1" aria-label="수량 늘리기">+</button></span></div>' +
+      '<div class="m" role="radiogroup" aria-label="결제 수단"><label><input type="radio" name="gb5m' + i + '" value="카드" checked>카드</label><label><input type="radio" name="gb5m' + i + '" value="계좌이체">계좌이체</label><label><input type="radio" name="gb5m' + i + '" value="간편결제">간편결제</label></div>' +
+      '<div class="r t">' + (b[4] ? '<span>예약 10% 할인<br>결제 예정액</span><b class="sum"></b>' : '<span>예약 독자 10% 할인</span><b class="dc">가격 공개 때 적용</b>') + '</div>' +
+      '<a class="buy" href="' + STORE + '">' + (b[4] ? '결제하기(사전 예약)' : '사전 예약하기') + '</a></div></article>';
+  }
+  function wire(c) {
+    [].forEach.call(c.querySelectorAll('.c'), function (card) {
+      var b = B5[+card.getAttribute('data-i')], out = card.querySelector('output'), sum = card.querySelector('.sum'), buy = card.querySelector('a.buy'), n = 1;
+      function upd() {
+        out.textContent = n;
+        if (sum) sum.textContent = won(Math.round(b[4] * n * 0.9 / 10) * 10);
+        var m = card.querySelector('input:checked');
+        buy.href = STORE + '&book=' + encodeURIComponent(b[1]) + '&qty=' + n + '&pay=' + encodeURIComponent(m ? m.value : '카드') + '&from=' + encodeURIComponent(location.hostname + location.pathname);
+      }
+      [].forEach.call(card.querySelectorAll('[data-q]'), function (x) { x.addEventListener('click', function () { n = Math.min(99, Math.max(1, n + +x.getAttribute('data-q'))); upd(); }); });
+      [].forEach.call(card.querySelectorAll('input'), function (x) { x.addEventListener('change', upd); });
+      upd();
+    });
+  }
   function books() {
     if (/gip-reserve/.test(location.pathname)) return;
     var hid = [];
-    BK.forEach(function (sel) { [].forEach.call(q(sel), function (el) { if (el.closest('#gip-hub') || el.hidden) return; if (sel === '#store' && !/북스|책|BOOK/i.test((el.textContent || '').slice(0, 300))) return; el.hidden = true; el.style.setProperty('display', 'none', 'important'); el.setAttribute('data-gip-books-off', '1'); hid.push(el); }); });
-    if (!hid.length || D.getElementById('gip-book1')) return;
-    if (!D.getElementById('gip-book1-css')) { var st = D.createElement('style'); st.id = 'gip-book1-css';
-      st.textContent = '#gip-book1{max-width:1060px;margin:28px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-book1 .bk{display:flex;gap:22px;align-items:center;border:1px solid #dbe3ee;border-radius:18px;background:#fff;padding:20px;box-shadow:0 8px 24px rgba(15,42,74,.08);color:#0f172a}#gip-book1 img{width:150px;height:auto;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.18);flex:0 0 auto}#gip-book1 small{color:#B45309;font-weight:800;letter-spacing:.06em}#gip-book1 h2{margin:6px 0 6px;font-size:24px;line-height:1.35}#gip-book1 p{margin:0 0 12px;color:#475569;line-height:1.65}#gip-book1 .bt{display:flex;flex-wrap:wrap;gap:8px}#gip-book1 .bt a{display:inline-block;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;font-size:15px}#gip-book1 .b1{background:#0F2A4A;color:#FDE68A}#gip-book1 .b2{border:1px solid #0F2A4A;color:#0F2A4A}@media(max-width:560px){#gip-book1 .bk{flex-direction:column;text-align:center}#gip-book1 .bt{justify-content:center}#gip-book1 h2{font-size:20px}}';
-      D.head.appendChild(st); }
-    var c = D.createElement('section'); c.id = 'gip-book1'; c.setAttribute('aria-label', '대표 도서');
-    c.innerHTML = '<div class="bk"><img src="https://baroapp.kr/brand/books/ai-survival-300.webp" alt="『AI 활용해야 살아남는다』 표지" width="150" height="222" loading="lazy" decoding="async">' +
-      '<div><small>BOOK STORE · 대표 도서</small><h2>『AI 활용해야 살아남는다』</h2><p>단순 질문자에서 AI 지휘자로 올라서는 생존 설계도<br>조찬우 지음 · 국회일보사</p>' +
-      '<div class="bt"><a class="b1" href="' + STORE + '">BOOK STORE에서 보기 →</a><a class="b2" href="' + STORE + '">다른 책 모두 보기</a></div></div></div>';
-    hid[0].parentNode.insertBefore(c, hid[0]);
+    BK.forEach(function (sel) { [].forEach.call(q(sel), function (el) { if (el.closest('#gip-hub') || el.closest('#gip-book5') || el.hidden) return; if (sel === '#store' && !/북스|책|BOOK/i.test((el.textContent || '').slice(0, 300))) return; el.hidden = true; el.style.setProperty('display', 'none', 'important'); el.setAttribute('data-gip-books-off', '1'); hid.push(el); }); });
+    var old = D.getElementById('gip-book1'); if (old) old.parentNode.removeChild(old);
+    if (D.getElementById('gip-book5')) return;
+    if (!D.getElementById('gip-book5-css')) { var st = D.createElement('style'); st.id = 'gip-book5-css'; st.textContent = B5CSS; D.head.appendChild(st); }
+    var c = D.createElement('section'); c.id = 'gip-book5'; c.setAttribute('aria-labelledby', 'gip-book5-h');
+    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">표지가 완성된 대표 도서 5권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
+      '<div class="g">' + B5.map(bookCard).join('') + '</div>' +
+      '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 가격이 ‘공개 예정’인 책은 가격을 알린 뒤 결제를 받습니다. 문의 02-783-3114</p>';
+    wire(c);
+    var at = hid[0] || (function () { var f = q('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
+    if (at && at.parentNode) at.parentNode.insertBefore(c, at); else (D.querySelector('main') || D.body).appendChild(c);
     D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var t = D.getElementById(a.getAttribute('href').slice(1)); if (t && t.getAttribute('data-gip-books-off')) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, true);
   }
   window.__gipBooksOff = !/gip-reserve/.test(location.pathname);
