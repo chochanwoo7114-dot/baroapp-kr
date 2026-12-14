@@ -1,6 +1,6 @@
 /* GIP 궁금증 30 — 24개 홈 공통 (2026-12-14)
    홈마다 이용자가 꼭 궁금해하는 질문 30개와 답변. 답변 첫 문장은 무료로 보여 주고,
-   전체 답변은 질문마다 990원 결제 창(부가세 별도)으로 엽니다.
+   (2026-12-14) 990원 결제 창 삭제 — 모든 답변 무료 공개.
    결제(PG) 연결 전에는 '결제하기'를 누르면 마이이북스토어 사전 예약으로 접수됩니다.
    데이터: https://baroapp.kr/shared/faq30/{홈 키}.json  →  [{"q":"질문","a":"답변"}, …] */
 (function () {
@@ -75,27 +75,15 @@
   }
   function answer(box, k, i) {
     var it = (DATA[k] || [])[i]; if (!it) return;
-    var s = split(it.a), free = esc(s[0]), rest = s[1];
-    var item = '[' + (NAME[k] || k) + '] Q' + (i + 1) + ' 전체 답변';
-    var h = '<p class="fr">' + free + '</p>';
-    if (rest) {
-      h += '<div class="lk" aria-hidden="true"><p>' + esc(rest).slice(0, 140) + '…</p><span>🔒 전체 답변은 990원</span></div>' +
-        '<div class="pw" role="group" aria-label="Q' + (i + 1) + ' 전체 답변 결제 창"><div class="r"><span>Q' + (i + 1) + ' 전체 답변 열기</span><b>990원 <small>부가세 별도</small></b></div>' +
-        '<div class="m" role="radiogroup" aria-label="결제 수단"><label><input type="radio" name="gfm' + i + '" value="카드" checked>카드</label><label><input type="radio" name="gfm' + i + '" value="계좌이체">계좌이체</label><label><input type="radio" name="gfm' + i + '" value="간편결제">간편결제</label></div>' +
-        '<a class="buy" href="#">990원 결제하기</a><p>결제(PG) 연결 전에는 사전 예약으로 접수되고, 결제가 열리면 전체 답변을 바로 보내 드립니다. 디지털 답변은 열람 후 환불되지 않습니다.</p></div>';
-    }
-    box.innerHTML = h;
-    var buy = box.querySelector('a.buy');
-    if (buy) {
-      var upd = function () { var m = box.querySelector('input:checked'); buy.href = STORE + '&book=' + encodeURIComponent(item) + '&qty=1&pay=' + encodeURIComponent(m ? m.value : '카드') + '&price=' + PRICE + '&from=' + encodeURIComponent(host() + location.pathname); };
-      [].forEach.call(box.querySelectorAll('input'), function (x) { x.addEventListener('change', upd); }); upd();
-    }
+    /* 2026-12-14: 990원 결제 창 삭제 — 답변 전체를 무료로 보여 줌 */
+    var s = split(it.a), rest = s[1];
+    box.innerHTML = '<p class="fr">' + esc(s[0]) + '</p>' + (rest ? '<p class="fr" style="margin-top:6px">' + esc(rest).replace(/\n/g, '<br>') + '</p>' : '');
   }
   function mount(ks) {
     if (D.getElementById('gip-faq30')) return;
     if (!D.getElementById('gip-faq30-css')) { var st = D.createElement('style'); st.id = 'gip-faq30-css'; st.textContent = CSS; D.head.appendChild(st); }
     var sec = D.createElement('section'); sec.id = 'gip-faq30'; sec.setAttribute('aria-labelledby', 'gip-faq30-h');
-    sec.innerHTML = '<div class="fh"><div><small>GIP FAQ 30 · 꼭 필요한 정보</small><h2 id="gip-faq30-h"></h2><p>질문을 누르면 핵심 답이 바로 보입니다. 더 자세한 전체 답변은 질문마다 990원에 열 수 있습니다.</p></div></div>' +
+    sec.innerHTML = '<div class="fh"><div><small>GIP FAQ 30 · 꼭 필요한 정보</small><h2 id="gip-faq30-h"></h2><p>질문을 누르면 답변 전체가 바로 열립니다. 모두 무료입니다.</p></div></div>' +
       (ks.length > 1 ? '<div class="tb" role="group" aria-label="질문 묶음">' + ks.map(function (k, i) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(NAME[k] || k) + '</button>'; }).join('') + '</div>' : '') +
       '<ol></ol><button type="button" class="mo">질문 30개 모두 보기</button>';
     var at = D.getElementById('gip-book5') || (function () { var f = D.querySelectorAll('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();

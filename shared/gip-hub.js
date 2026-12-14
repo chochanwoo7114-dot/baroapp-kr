@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '2.1';
+  if (window.__gipHub) return; window.__gipHub = '2.2';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -108,10 +108,21 @@
     for (var x in P) { P[x].classList.toggle('on', x === k); B[x].setAttribute('aria-expanded', x === k ? 'true' : 'false'); }
     D.getElementById('gip-hub-tt').textContent = B[k].firstChild.textContent;
     pn.hidden = false; pn.scrollTop = 0;
+    try { var hub = D.getElementById('gip-hub'), hr = hub.getBoundingClientRect(), stTop = parseFloat(getComputedStyle(hub).top) || 0; if (getComputedStyle(hub).position === 'sticky' && hr.top > stTop + 40) window.scrollBy(0, hr.top - stTop); } catch (x) {}
+    fitPn(); setTimeout(fitPn, 120);
     if (k === 'page') makeToc();
     if (k === 'find') setTimeout(function () { var i = D.getElementById('gip-hub-q'); if (i) i.focus(); }, 30);
     try { window.dispatchEvent(new Event('resize')); } catch (x) {}
   }
+  /* 2026-12-14: 열린 패널이 화면 아래로 잘려 끝까지 스크롤되지 않던 문제 — 패널 높이를 남은 화면 높이에 맞춤 */
+  function fitPn() {
+    if (!pn || pn.hidden) return;
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    var t = Math.max(0, pn.getBoundingClientRect().top);
+    pn.style.maxHeight = Math.max(220, Math.floor(vh - t - 8)) + 'px';
+  }
+  window.addEventListener('scroll', fitPn, { passive: true }); window.addEventListener('resize', fitPn);
+  try { if (window.visualViewport) window.visualViewport.addEventListener('resize', fitPn); } catch (e) {}
   function close() { pn.hidden = true; for (var x in B) B[x].setAttribute('aria-expanded', 'false'); }
   function show(t) { var gp = t.closest('.gp'); if (!gp) return; open(gp.dataset.k); setTimeout(function () { pn.scrollTop = Math.max(0, t.offsetTop - 56); }, 30); }
   function makeToc() {
@@ -346,6 +357,34 @@
   /* v2.0 (2026-12-14): 피클 기능 검증 → 'GIP 내 비서'(말 한마디로 찾기·할 일 제안·함께한 기록·마감 알림·친구 초대·기억 공개 범위) 공통 로더 */
   function assist() { if (D.getElementById('gip-assist-js')) return; window.GIP_HM = HM; var s = D.createElement('script'); s.id = 'gip-assist-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-assist.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true; D.body.appendChild(s); }
   function faq30() { if (D.getElementById('gip-faq30-js')) return; var s = D.createElement('script'); s.id = 'gip-faq30-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-faq30.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true; D.body.appendChild(s); }
-  function go() { try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
+  /* 2026-12-14: 옆으로 넘기는 박스(가로 스크롤)를 마우스로도 넘길 수 있게 — 휠·끌기·얇은 스크롤바 */
+  function hscroll() {
+    if (!D.getElementById('gip-hs-css')) { var st = D.createElement('style'); st.id = 'gip-hs-css'; st.textContent = '.gip-hs{scrollbar-width:thin!important;scrollbar-color:#94a3b8 transparent}.gip-hs::-webkit-scrollbar{display:block!important;height:6px!important}.gip-hs::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:6px}.gip-hs.gip-hs-drag{cursor:grabbing;user-select:none}'; D.head.appendChild(st); }
+    var all = D.querySelectorAll('body *'), n = 0;
+    for (var i = 0; i < all.length && n < 400; i++) {
+      var e = all[i]; if (e.__gipHs || e.closest('svg')) continue;
+      if (e.scrollWidth <= e.clientWidth + 8 || e.clientWidth < 120) continue;
+      var cs = getComputedStyle(e); if (!/(auto|scroll)/.test(cs.overflowX)) continue;
+      e.__gipHs = 1; n++; e.classList.add('gip-hs'); hsWire(e);
+    }
+  }
+  function hsWire(e) {
+    e.addEventListener('wheel', function (ev) {
+      if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+      if (e.scrollWidth <= e.clientWidth + 4) return;
+      if (e.scrollHeight > e.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(e).overflowY)) return;
+      var d = ev.deltaY * (ev.deltaMode === 1 ? 32 : 1), max = e.scrollWidth - e.clientWidth;
+      if ((d > 0 && e.scrollLeft >= max - 1) || (d < 0 && e.scrollLeft <= 0)) return;
+      ev.preventDefault(); e.scrollLeft += d;
+    }, { passive: false });
+    var down = false, sx = 0, sl = 0, moved = false;
+    e.addEventListener('pointerdown', function (ev) { if (ev.pointerType !== 'mouse' || ev.button !== 0 || /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) return; down = true; moved = false; sx = ev.clientX; sl = e.scrollLeft; });
+    e.addEventListener('pointermove', function (ev) { if (!down) return; var dx = ev.clientX - sx; if (Math.abs(dx) > 5) { moved = true; e.classList.add('gip-hs-drag'); } if (moved) e.scrollLeft = sl - dx; });
+    var up = function () { down = false; setTimeout(function () { e.classList.remove('gip-hs-drag'); }, 0); };
+    e.addEventListener('pointerup', up); e.addEventListener('pointerleave', up);
+    e.addEventListener('click', function (ev) { if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; } }, true);
+    e.addEventListener('dragstart', function (ev) { if (down) ev.preventDefault(); });
+  }
+  function go() { try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
