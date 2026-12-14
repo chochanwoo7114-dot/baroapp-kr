@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>화면 비율·해상도 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="16:9·9:16·4:5 같은 비율과 가로 크기를 넣으면 맞는 세로 크기를 계산하고, 가지고 있는 이미지 크기가 몇 대 몇인지도 알려 줍니다. 쇼츠·릴스·썸네일 만들 때 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/aspect/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="화면 비율·해상도 계산기 — 설치 없이 바로"><meta property="og:description" content="16:9·9:16·4:5 같은 비율과 가로 크기를 넣으면 맞는 세로 크기를 계산하고, 가지고 있는 이미지 크기가 몇 대 몇인지도 알려 줍니다. 쇼츠·릴스·썸네일 만들 때 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/aspect/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "화면 비율·해상도 계산기 — 바로앱", "url": "https://baroapp.kr/apps/aspect/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="aspect">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>화면 비율·해상도 계산기</h1><p>16:9·9:16·4:5 같은 비율과 가로 크기를 넣으면 맞는 세로 크기를 계산하고, 가지고 있는 이미지 크기가 몇 대 몇인지도 알려 줍니다. 쇼츠·릴스·썸네일 만들 때 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>비율 고르기</label><div class="chips" id="rc"></div></div>
+<div class="row2"><div class="field"><label for="ra">비율 가로</label><input id="ra" inputmode="decimal" value="16"></div>
+<div class="field"><label for="rb">비율 세로</label><input id="rb" inputmode="decimal" value="9"></div></div>
+<div class="field"><label for="w">원하는 가로(px)</label><input id="w" inputmode="numeric" value="1920"></div>
+<div class="row2"><div class="field"><label for="iw">가진 이미지 가로(px)</label><input id="iw" inputmode="numeric" value="1080"></div>
+<div class="field"><label for="ih">가진 이미지 세로(px)</label><input id="ih" inputmode="numeric" value="1350"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">플랫폼별 권장 크기는 수시로 바뀌니 올리기 전 각 플랫폼 고객센터의 최신 안내를 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var R=[['16:9 가로 영상',16,9],['9:16 쇼츠·릴스',9,16],['4:5 세로 피드',4,5],['1:1 정사각',1,1],['4:3',4,3],['21:9 와이드',21,9]];
+$('rc').innerHTML=R.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+x[0]+'</button>'}).join('');
+$('rc').onclick=function(e){var b=e.target.closest('button');if(!b)return;var x=R[+b.dataset.i];$('ra').value=x[1];$('rb').value=x[2];if(x[1]<x[2])$('w').value='1080';calc();};
+function gcd(a,b){return b?gcd(b,a%b):a}
+function calc(){var g=function(i){return BARO.num($(i).value)},A=g('ra'),B=g('rb'),W=g('w'),IW=Math.round(g('iw')),IH=Math.round(g('ih')),o=$('out');
+if(A<=0||B<=0||W<=0){o.innerHTML='비율과 가로 크기를 넣어 주세요.';window._r='';return;}
+var H=W*B/A,He=Math.round(H/2)*2,rows=[720,1080,1280,1920,2560,3840].map(function(x){var h=x*B/A;return '<tr><td>'+x+' × '+(Math.round(h*10)/10)+'</td><td>'+(Math.abs(h-Math.round(h))<1e-9&&Math.round(h)%2===0?'✅ 딱 맞음':'반올림 필요')+'</td></tr>'}).join('');
+var r2='';if(IW>0&&IH>0){var c=gcd(IW,IH),d=IW/IH,near=R.map(function(x){return [x[0],Math.abs(x[1]/x[2]-d)]}).sort(function(a,b){return a[1]-b[1]})[0];
+r2='<table><tr><th>가진 이미지 '+IW+' × '+IH+'</th><th>값</th></tr><tr><td>약분한 비율</td><td>'+(IW/c)+' : '+(IH/c)+'</td></tr><tr><td>가로÷세로</td><td>'+d.toFixed(3)+'</td></tr><tr><td>가장 가까운 비율</td><td>'+near[0]+(near[1]<0.005?' (일치)':' (잘라내기 필요)')+'</td></tr></table>';}
+o.innerHTML='<div>'+A+':'+B+' 비율, 가로 '+W+'px이면 세로</div><div class="big">'+(Math.round(H*100)/100)+'px</div><div>'+(He!==H?'영상 인코딩에는 짝수 '+He+'px을 권해요':'정수·짝수라 바로 쓸 수 있어요')+'</div><table><tr><th>자주 쓰는 가로</th><th>상태</th></tr>'+rows+'</table>'+r2+
+'<p>영상 용량은 <a href="/apps/videosize/">영상 파일 크기 계산기</a>, 이미지 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 이어서 확인하세요.</p>';
+window._r=A+':'+B+' 비율 가로 '+W+'px → 세로 '+(Math.round(H*100)/100)+'px';}
+['ra','rb','w','iw','ih'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 화면 비율·해상도 계산기 https://baroapp.kr/apps/aspect/');};
+$('shareBtn').onclick=function(){BARO.share('화면 비율·해상도 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

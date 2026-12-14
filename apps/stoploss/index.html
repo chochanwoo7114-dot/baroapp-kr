@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손절·익절가 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="산 가격과 수량, 손절·익절 비율을 넣으면 손절가·익절가와 각각의 손익, 손익비, 본전이 되는 승률을 바로 계산합니다. 매매 전에 &#x27;어디서 나올지&#x27; 미리 정해 두세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/stoploss/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="손절·익절가 계산기 — 설치 없이 바로"><meta property="og:description" content="산 가격과 수량, 손절·익절 비율을 넣으면 손절가·익절가와 각각의 손익, 손익비, 본전이 되는 승률을 바로 계산합니다. 매매 전에 &#x27;어디서 나올지&#x27; 미리 정해 두세요."><meta property="og:url" content="https://baroapp.kr/apps/stoploss/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "손절·익절가 계산기 — 바로앱", "url": "https://baroapp.kr/apps/stoploss/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="stoploss">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>손절·익절가 계산기</h1><p>산 가격과 수량, 손절·익절 비율을 넣으면 손절가·익절가와 각각의 손익, 손익비, 본전이 되는 승률을 바로 계산합니다. 매매 전에 &#x27;어디서 나올지&#x27; 미리 정해 두세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="bp">산 가격(원)</label><input id="bp" inputmode="numeric" value="50,000"></div>
+<div class="field"><label for="qt">수량(주)</label><input id="qt" inputmode="numeric" value="100"></div></div>
+<div class="row2"><div class="field"><label for="sl">손절 비율(%)</label><input id="sl" inputmode="decimal" value="5"><small>산 가격보다 몇 % 내리면 판다</small></div>
+<div class="field"><label for="tp">익절 비율(%)</label><input id="tp" inputmode="decimal" value="10"><small>산 가격보다 몇 % 오르면 판다</small></div></div>
+<div class="field"><label for="fe">수수료·세금 합계(사고팔 때 합쳐 %, 매수 금액 기준)</label><input id="fe" inputmode="decimal" value="0.2"><small>증권사·시장마다 다르니 내 거래 내역을 보고 넣으세요</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 계산기이며 매수·매도 권유나 수익 보장이 아닙니다. 실제 체결가는 호가 단위·슬리피지 때문에 달라질 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},B=g('bp'),Q=g('qt'),S=g('sl')/100,T=g('tp')/100,F=g('fe')/100,o=$('out');
+if(B<=0||Q<=0||S<=0||T<=0||S>=1){o.innerHTML='산 가격·수량·손절(100% 미만)·익절 비율을 넣어 주세요.';window._r='';return;}
+var amt=B*Q,sp=B*(1-S),tpp=B*(1+T),cost=amt*F,loss=(sp-B)*Q-cost,gain=(tpp-B)*Q-cost;
+var rr=gain>0?gain/(-loss):0,be=gain>0?(-loss)/(gain-loss)*100:100;
+var ch=rr>=3?'🦅 독수리형 (손익비 3 이상)':rr>=2?'🐺 늑대형 (손익비 2 이상)':rr>=1?'🐢 거북이형 (손익비 1~2)':'🐟 붕어형 (잃을 때가 더 큼)';
+o.innerHTML='<div>손절가 / 익절가</div><div class="big">'+BARO.won(sp)+' / '+BARO.won(tpp)+'</div><div>손익비 1 : '+rr.toFixed(2)+' — '+ch+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>매수 금액</td><td>'+BARO.won(amt)+'</td></tr><tr><td>손절하면 (비용 포함)</td><td>'+BARO.won(loss)+'</td></tr><tr><td>익절하면 (비용 포함)</td><td>+'+BARO.won(gain)+'</td></tr><tr><td>수수료·세금 추정</td><td>'+BARO.won(cost)+'</td></tr><tr><td>본전이 되는 승률</td><td>'+be.toFixed(1)+'%</td></tr></table>'+
+'<p>10번 매매해서 '+Math.ceil(be/10)+'번 이상 익절해야 손해가 아니에요. 여러 번 나눠 샀다면 <a href="/apps/avgprice/">물타기 평단 계산기</a>로 평균 단가부터 구하세요.</p>';
+window._r='손익비 1:'+rr.toFixed(1)+' '+ch.split(' (')[0]+' — 10번 중 '+Math.ceil(be/10)+'번만 맞혀도 본전';}
+['bp','qt','sl','tp','fe'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 손절·익절가 계산기 https://baroapp.kr/apps/stoploss/');};
+$('shareBtn').onclick=function(){BARO.share('손절·익절가 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

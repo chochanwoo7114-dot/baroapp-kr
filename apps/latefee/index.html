@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지연이자 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="받을 돈(또는 줄 돈)과 약속한 날, 실제로 낸 날, 연 이율을 넣으면 늦어진 날짜 수와 지연이자를 계산합니다. 거래처 미수금·대여금·물품 대금 독촉할 때 기준으로 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/latefee/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="지연이자 계산기 — 설치 없이 바로"><meta property="og:description" content="받을 돈(또는 줄 돈)과 약속한 날, 실제로 낸 날, 연 이율을 넣으면 늦어진 날짜 수와 지연이자를 계산합니다. 거래처 미수금·대여금·물품 대금 독촉할 때 기준으로 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/latefee/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "지연이자 계산기 — 바로앱", "url": "https://baroapp.kr/apps/latefee/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="latefee">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>지연이자 계산기</h1><p>받을 돈(또는 줄 돈)과 약속한 날, 실제로 낸 날, 연 이율을 넣으면 늦어진 날짜 수와 지연이자를 계산합니다. 거래처 미수금·대여금·물품 대금 독촉할 때 기준으로 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="amt">원금(원)</label><input id="amt" inputmode="numeric" value="5,000,000"></div>
+<div class="row2"><div class="field"><label for="due">갚기로 한 날</label><input type="date" id="due"></div>
+<div class="field"><label for="paid">실제 낸 날(또는 오늘)</label><input type="date" id="paid"></div></div>
+<div class="field"><label for="rt">연 지연 이율(%)</label><input id="rt" inputmode="decimal" value="12"><small>계약서에 정한 연체 이율을 넣으세요. 정한 게 없으면 민법·상법의 법정이율, 소송 중이면 소송촉진법 이율이 적용될 수 있으니 공식 기관에서 확인하세요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">1년을 365일로 보고 약속한 날 다음 날부터 낸 날까지 단리로 계산했으며 원 단위 미만은 버렸습니다(약정에 따라 첫날·끝날 포함 방식이 다를 수 있음). 법률 자문이 아니므로 적용 이율과 청구 가능 여부는 계약서와 법률구조공단 등 공식 기관에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var t=new Date();t.setHours(12,0,0,0);$('paid').value=iso(t);var d0=new Date(t);d0.setDate(d0.getDate()-44);$('due').value=iso(d0);
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
+function calc(){var A=BARO.num($('amt').value),R=BARO.num($('rt').value)/100,a=pd($('due').value),b=pd($('paid').value),o=$('out');
+if(A<=0||isNaN(a)||isNaN(b)){o.innerHTML='원금과 두 날짜를 넣어 주세요.';window._r='';return;}
+var days=Math.round((b-a)/864e5);if(days<=0){o.innerHTML='<div class="big">늦지 않았어요</div><div>낸 날이 약속한 날과 같거나 빨라 지연이자가 없어요.</div>';window._r='기한 안에 냈어요';return;}
+var day=A*R/365,it=Math.floor(day*days),rows=[30,60,90,180,365].map(function(n){return '<tr><td>'+n+'일 늦으면</td><td>'+BARO.won(Math.floor(day*n))+'</td></tr>'}).join('');
+o.innerHTML='<div>'+days+'일 늦었을 때 지연이자</div><div class="big">'+BARO.won(it)+'</div><div>원금과 합치면 '+BARO.won(A+it)+' · 하루에 '+BARO.won(day)+'씩 늘어요</div><table><tr><th>늦어진 기간</th><th>지연이자</th></tr>'+rows+'</table>'+
+'<p>독촉 메일은 <a href="/apps/bizmail/">업무 메일 만들기</a>로 정중하게, 청구서는 <a href="/apps/quote/">견적서 만들기</a>로 다시 보낼 수 있어요.</p>';
+window._r=BARO.won(A)+' '+days+'일 연체 → 지연이자 '+BARO.won(it)+' (연 '+(R*100)+'%)';}
+['amt','due','paid','rt'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 지연이자 계산기 https://baroapp.kr/apps/latefee/');};
+$('shareBtn').onclick=function(){BARO.share('지연이자 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

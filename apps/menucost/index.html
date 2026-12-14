@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메뉴 원가율 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="재료를 산 값과 양, 한 그릇에 쓰는 양을 넣으면 메뉴 한 개의 재료 원가와 원가율을 계산하고, 내가 정한 목표 원가율에 맞는 판매가를 알려 줍니다. 식당·카페 메뉴 가격 정할 때 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/menucost/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="메뉴 원가율 계산기 — 설치 없이 바로"><meta property="og:description" content="재료를 산 값과 양, 한 그릇에 쓰는 양을 넣으면 메뉴 한 개의 재료 원가와 원가율을 계산하고, 내가 정한 목표 원가율에 맞는 판매가를 알려 줍니다. 식당·카페 메뉴 가격 정할 때 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/menucost/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "메뉴 원가율 계산기 — 바로앱", "url": "https://baroapp.kr/apps/menucost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="menucost">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>메뉴 원가율 계산기</h1><p>재료를 산 값과 양, 한 그릇에 쓰는 양을 넣으면 메뉴 한 개의 재료 원가와 원가율을 계산하고, 내가 정한 목표 원가율에 맞는 판매가를 알려 줍니다. 식당·카페 메뉴 가격 정할 때 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div id="rows"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 재료 추가</button></div>
+<div class="row2" style="margin-top:14px"><div class="field"><label for="pr">지금 판매가(원)</label><input id="pr" inputmode="numeric" value="9,000"></div>
+<div class="field"><label for="tg">목표 원가율(%)</label><input id="tg" inputmode="decimal" value="33"><small>내 가게 기준으로 직접 정하세요</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">재료비만 계산합니다. 포장재·배달 수수료·인건비·임대료·버리는 양(손실)은 빠져 있으니 필요하면 재료로 한 줄 더 넣으세요. 판매가는 100원 단위로 올림했습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var box=$('rows');
+function row(n,p,q,u){var d=document.createElement('div');d.className='mrow';d.style.cssText='background:#F6F8FC;border-radius:12px;padding:10px 12px;margin-bottom:10px';
+d.innerHTML='<div class="field" style="margin-bottom:8px"><label>재료 이름</label><input data-k="n" value="'+n+'"></div><div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="field"><label>산 값(원)</label><input data-k="p" inputmode="numeric" value="'+p+'" style="min-width:0"></div><div class="field"><label>산 양(g·개)</label><input data-k="q" inputmode="decimal" value="'+q+'" style="min-width:0"></div><div class="field"><label>1인분 양</label><input data-k="u" inputmode="decimal" value="'+u+'" style="min-width:0"></div></div>';
+box.appendChild(d);d.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc)});}
+row('돼지고기 앞다리','13,000','1000','150');row('김치','30,000','10000','200');row('두부','1,500','300','150');row('양념·채소 등','500','1','1');
+$('add').onclick=function(){if(box.children.length<15){row('','','','');}};
+function calc(){var tot=0,lines=[];[].forEach.call(box.children,function(d){var v=function(k){return d.querySelector('[data-k='+k+']').value},p=BARO.num(v('p')),q=BARO.num(v('q')),u=BARO.num(v('u'));if(p>0&&q>0&&u>0){var c=p/q*u;tot+=c;lines.push([v('n')||'재료',c]);}});
+var P=BARO.num($('pr').value),T=BARO.num($('tg').value)/100,o=$('out');
+if(!tot){o.innerHTML='재료의 산 값·산 양·1인분 양을 넣어 주세요.';window._r='';return;}
+var rt=P>0?tot/P*100:0,sug=T>0?Math.ceil(tot/T/100)*100:0;
+o.innerHTML='<div>한 그릇 재료 원가</div><div class="big">'+BARO.won(tot)+'</div><div>'+(P>0?'판매가 '+BARO.won(P)+' 기준 원가율 <b>'+rt.toFixed(1)+'%</b> · 재료비 빼고 '+BARO.won(P-tot)+' 남음':'판매가를 넣으면 원가율이 나와요')+'</div>'+
+'<table><tr><th>재료</th><th>1인분 원가</th></tr>'+lines.map(function(l){return '<tr><td>'+BARO.esc(l[0])+'</td><td>'+BARO.won(l[1])+'</td></tr>'}).join('')+'</table>'+
+(sug?'<table><tr><th>목표 원가율 '+(T*100)+'%에 맞춘 판매가</th><th>'+BARO.won(sug)+'</th></tr></table>':'')+
+'<p>인건비·임대료까지 넣은 본전 매출은 <a href="/apps/bep/">손익분기점 계산기</a>, 할인 행사 전에는 <a href="/apps/promo/">할인 행사 손익 계산기</a>로 확인하세요.</p>';
+window._r='메뉴 1개 재료비 '+BARO.won(tot)+(P>0?', 원가율 '+rt.toFixed(1)+'%':'')+(sug?' → 목표 맞춤 가격 '+BARO.won(sug):'');}
+['pr','tg'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 메뉴 원가율 계산기 https://baroapp.kr/apps/menucost/');};
+$('shareBtn').onclick=function(){BARO.share('메뉴 원가율 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

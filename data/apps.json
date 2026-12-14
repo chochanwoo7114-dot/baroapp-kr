@@ -1726,6 +1726,176 @@
    "path": "/apps/dayrate/",
    "added": "2026-12-13",
    "batch": 11
+  },
+  {
+   "id": "stoploss",
+   "name": "손절·익절가 계산기",
+   "tagline": "어디서 팔지 미리 정하기",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "stockradar",
+    "qlens",
+    "fingame"
+   ],
+   "hook": "손절·익절가에 손익비·본전 승률과 캐릭터 유형까지",
+   "proof": "손절가·목표가 계산기는 주식 앱·트레이딩 커뮤니티에서 매일 찾는 기본 도구",
+   "path": "/apps/stoploss/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "emergency",
+   "name": "비상금 목표 계산기",
+   "tagline": "몇 달 버틸 수 있을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "hub",
+    "kidsmoney",
+    "bojo24"
+   ],
+   "hook": "한 달 생활비×개월로 목표와 달성 시점, 비상금 유형 캐릭터",
+   "proof": "비상금(emergency fund) 계산기는 해외 가계부·재테크 앱의 대표 기능",
+   "path": "/apps/emergency/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "refinance",
+   "name": "대출 갈아타기 이득 계산기",
+   "tagline": "갈아타면 진짜 이득일까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "policyfund",
+    "bojo24",
+    "hub"
+   ],
+   "hook": "중도상환수수료·부대 비용까지 빼고 본전 개월 수 계산",
+   "proof": "대환대출 비교 서비스·대출 갈아타기 계산기는 핀테크 앱의 인기 기능",
+   "path": "/apps/refinance/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "typing",
+   "name": "한글 타자 속도 측정",
+   "tagline": "1분에 몇 타?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "aitx",
+    "matgimai"
+   ],
+   "hook": "겹모음·겹받침까지 키 누름 수로 세는 한글 타수, 최고 기록 저장",
+   "proof": "타자 연습·타자 속도 측정은 오래 꾸준히 쓰이는 한국 대표 연습 도구 분야",
+   "path": "/apps/typing/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "jsonfmt",
+   "name": "JSON 정리·검사기",
+   "tagline": "틀린 곳 몇째 줄?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "agentbuild",
+    "vibe",
+    "saas"
+   ],
+   "hook": "오류 위치를 줄·칸으로 한국어 안내, 목록 JSON을 엑셀용 CSV로",
+   "proof": "JSON 포매터·검사기는 개발자 도구 사이트에서 가장 많이 찾는 도구 중 하나",
+   "path": "/apps/jsonfmt/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "aspect",
+   "name": "화면 비율·해상도 계산기",
+   "tagline": "9:16이면 세로 몇 px?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "lens"
+   ],
+   "hook": "쇼츠·릴스 비율 버튼, 짝수 해상도 안내, 가진 이미지 비율 판별",
+   "proof": "화면 비율 계산기는 영상·디자인 제작자가 꾸준히 찾는 도구",
+   "path": "/apps/aspect/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "contrast",
+   "name": "글자색·배경색 대비 검사기",
+   "tagline": "이 색, 잘 읽힐까?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "d2c",
+    "vibe",
+    "content"
+   ],
+   "hook": "WCAG 대비 판정을 한국어로, 가장 잘 읽히는 글자색 추천",
+   "proof": "색 대비 검사기는 디자인·접근성 분야의 대표 무료 도구",
+   "path": "/apps/contrast/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "printdpi",
+   "name": "인쇄 해상도(DPI) 계산기",
+   "tagline": "A4에 뽑으면 선명할까?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "mediair",
+    "d2c"
+   ],
+   "hook": "픽셀→인쇄 크기, A4·엽서·명함 버튼, 종이 방향 자동 맞춤",
+   "proof": "DPI·인쇄 크기 계산기는 인쇄·출판·사진 분야에서 꾸준히 찾는 도구",
+   "path": "/apps/printdpi/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "menucost",
+   "name": "메뉴 원가율 계산기",
+   "tagline": "한 그릇 재료비는?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "solo",
+    "d2c",
+    "policyfund"
+   ],
+   "hook": "재료 산 값·양으로 1인분 원가 자동 계산, 목표 원가율 맞춤 가격",
+   "proof": "레시피 원가 계산은 외식업 POS·원가 관리 앱의 핵심 기능",
+   "path": "/apps/menucost/",
+   "added": "2026-12-14",
+   "batch": 12
+  },
+  {
+   "id": "latefee",
+   "name": "지연이자 계산기",
+   "tagline": "늦게 받은 돈, 이자는?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "policyfund"
+   ],
+   "hook": "날짜만 고르면 지연 일수·이자, 30~365일 표와 독촉 메일 연결",
+   "proof": "지연이자·연체이자 계산기는 법률·금융 정보 사이트에서 꾸준히 찾는 도구",
+   "path": "/apps/latefee/",
+   "added": "2026-12-14",
+   "batch": 12
   }
  ]
 }

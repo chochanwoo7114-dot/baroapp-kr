@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글자색·배경색 대비 검사기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="글자색과 배경색을 고르면 명도 대비 비율을 계산해 작은 글씨·큰 글씨로 읽기 쉬운지 웹 접근성 기준(WCAG)으로 판정합니다. 썸네일·카드뉴스·버튼 색 정할 때 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/contrast/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="글자색·배경색 대비 검사기 — 설치 없이 바로"><meta property="og:description" content="글자색과 배경색을 고르면 명도 대비 비율을 계산해 작은 글씨·큰 글씨로 읽기 쉬운지 웹 접근성 기준(WCAG)으로 판정합니다. 썸네일·카드뉴스·버튼 색 정할 때 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/contrast/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "글자색·배경색 대비 검사기 — 바로앱", "url": "https://baroapp.kr/apps/contrast/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="contrast">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>글자색·배경색 대비 검사기</h1><p>글자색과 배경색을 고르면 명도 대비 비율을 계산해 작은 글씨·큰 글씨로 읽기 쉬운지 웹 접근성 기준(WCAG)으로 판정합니다. 썸네일·카드뉴스·버튼 색 정할 때 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="fg">글자색</label><div style="display:flex;gap:8px"><input type="color" id="fgc" value="#ffffff" style="width:52px;padding:2px" aria-label="글자색 고르기"><input id="fg" value="#FFFFFF" style="min-width:0"></div></div>
+<div class="field"><label for="bg">배경색</label><div style="display:flex;gap:8px"><input type="color" id="bgc" value="#3b82f6" style="width:52px;padding:2px" aria-label="배경색 고르기"><input id="bg" value="#3B82F6" style="min-width:0"></div></div></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="sw">글자·배경 바꾸기</button></div>
+<div id="pv" style="border-radius:14px;padding:18px;margin-top:12px"><div style="font-size:28px;font-weight:900">큰 제목 미리보기</div><div style="font-size:16px">작은 본문 글씨는 이렇게 보여요. 바로앱 1234</div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">WCAG 2.x 상대 휘도 공식으로 계산합니다. 대비만으로 가독성이 다 정해지지는 않으니 글자 크기·굵기·화면 밝기도 함께 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function hx(s){s=String(s).trim().replace('#','');if(/^[0-9a-f]{3}$/i.test(s))s=s.replace(/./g,'$&$&');return /^[0-9a-f]{6}$/i.test(s)?s.toUpperCase():null}
+function L(h){return [0,2,4].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}).reduce(function(a,c,i){return a+c*[0.2126,0.7152,0.0722][i]},0)}
+function ratio(a,b){var x=L(a),y=L(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function ok(b){return b?'✅ 통과':'❌ 부족'}
+function calc(src){var F=hx($('fg').value),B=hx($('bg').value),o=$('out');if(src==='c'){F=$('fgc').value.slice(1).toUpperCase();B=$('bgc').value.slice(1).toUpperCase();$('fg').value='#'+F;$('bg').value='#'+B;}
+if(!F||!B){o.innerHTML='색을 #RRGGBB 모양(예: #1F2937)으로 넣어 주세요.';window._r='';return;}
+$('fgc').value='#'+F.toLowerCase();$('bgc').value='#'+B.toLowerCase();$('pv').style.color='#'+F;$('pv').style.background='#'+B;
+var r=ratio(F,B),rb=ratio('000000',B),rw=ratio('FFFFFF',B),best=rb>=rw?['검은색 #000000',rb]:['흰색 #FFFFFF',rw];
+var lv=r>=7?'👓 누구나 편한 색':r>=4.5?'👍 본문도 OK':r>=3?'🔠 큰 글씨만 OK':'🙈 읽기 힘든 색';
+o.innerHTML='<div>명도 대비</div><div class="big">'+r.toFixed(2)+' : 1 · '+lv+'</div>'+
+'<table><tr><th>기준 (WCAG 2.x)</th><th>필요</th><th>결과</th></tr><tr><td>작은 본문 글씨 AA</td><td>4.5 : 1</td><td>'+ok(r>=4.5)+'</td></tr><tr><td>큰 글씨(굵은 약 19px·보통 24px 이상) AA</td><td>3 : 1</td><td>'+ok(r>=3)+'</td></tr><tr><td>작은 글씨 AAA</td><td>7 : 1</td><td>'+ok(r>=7)+'</td></tr><tr><td>큰 글씨 AAA</td><td>4.5 : 1</td><td>'+ok(r>=4.5)+'</td></tr></table>'+
+'<p>이 배경에서 가장 잘 읽히는 글자색은 <b>'+best[0]+'</b>('+best[1].toFixed(2)+' : 1)이에요. 카드뉴스 문구는 <a href="/apps/linebreak/">인스타 줄바꿈 정리기</a>로 다듬어 보세요.</p>';
+window._r='글자 #'+F+' / 배경 #'+B+' 대비 '+r.toFixed(2)+':1 — '+lv;}
+['fg','bg'].forEach(function(x){$(x).addEventListener('input',function(){calc()})});['fgc','bgc'].forEach(function(x){$(x).addEventListener('input',function(){calc('c')})});
+$('sw').onclick=function(){var t=$('fg').value;$('fg').value=$('bg').value;$('bg').value=t;calc();};calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 글자색·배경색 대비 검사기 https://baroapp.kr/apps/contrast/');};
+$('shareBtn').onclick=function(){BARO.share('글자색·배경색 대비 검사기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

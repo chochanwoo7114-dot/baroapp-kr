@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대출 갈아타기 이득 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="남은 대출 원금·기간·지금 금리와 새 금리, 중도상환수수료·부대 비용을 넣으면 갈아탔을 때 줄어드는 이자와 비용을 뺀 실제 이득, 몇 달 만에 본전을 찾는지 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/refinance/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="대출 갈아타기 이득 계산기 — 설치 없이 바로"><meta property="og:description" content="남은 대출 원금·기간·지금 금리와 새 금리, 중도상환수수료·부대 비용을 넣으면 갈아탔을 때 줄어드는 이자와 비용을 뺀 실제 이득, 몇 달 만에 본전을 찾는지 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/refinance/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "대출 갈아타기 이득 계산기 — 바로앱", "url": "https://baroapp.kr/apps/refinance/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="refinance">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>대출 갈아타기 이득 계산기</h1><p>남은 대출 원금·기간·지금 금리와 새 금리, 중도상환수수료·부대 비용을 넣으면 갈아탔을 때 줄어드는 이자와 비용을 뺀 실제 이득, 몇 달 만에 본전을 찾는지 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="bal">남은 대출 원금(원)</label><input id="bal" inputmode="numeric" value="100,000,000"></div>
+<div class="field"><label for="mon">남은 기간(개월)</label><input id="mon" inputmode="numeric" value="120"></div></div>
+<div class="row2"><div class="field"><label for="r0">지금 금리(연 %)</label><input id="r0" inputmode="decimal" value="5.5"></div>
+<div class="field"><label for="r1">새 대출 금리(연 %)</label><input id="r1" inputmode="decimal" value="4.5"></div></div>
+<div class="row2"><div class="field"><label for="pf">중도상환수수료율(%)</label><input id="pf" inputmode="decimal" value="1.2"><small>지금 대출 약정서·앱에서 확인</small></div>
+<div class="field"><label for="oc">기타 비용(원)</label><input id="oc" inputmode="numeric" value="100,000"><small>인지세·설정비 등 내가 낼 몫</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">원리금균등 상환·고정 금리를 가정한 교육용 계산이며 대출 권유가 아닙니다. 실제 금리·수수료·한도는 금융회사 심사로 정해지니 해당 금융회사와 금융감독원 등 공식 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function pmt(P,r,n){var i=r/12;return i===0?P/n:P*i/(1-Math.pow(1+i,-n))}
+function calc(){var g=function(i){return BARO.num($(i).value)},P=g('bal'),N=Math.round(g('mon')),R0=g('r0')/100,R1=g('r1')/100,o=$('out');
+if(P<=0||N<=0||N>600){o.innerHTML='원금과 남은 기간(600개월 이하)을 넣어 주세요.';window._r='';return;}
+var m0=pmt(P,R0,N),m1=pmt(P,R1,N),i0=m0*N-P,i1=m1*N-P,fee=P*g('pf')/100,cost=fee+g('oc'),save=i0-i1,net=save-cost,d=m0-m1,be=d>0?Math.ceil(cost/d):Infinity;
+o.innerHTML='<div>갈아타면 실제 이득 (비용 뺀 금액)</div><div class="big">'+(net>=0?'+':'')+BARO.won(net)+'</div><div>'+(net>0?'✅ 갈아타는 쪽이 유리해요':'⚠️ 비용이 더 커요. 지금 대출을 유지하는 쪽이 나을 수 있어요')+'</div>'+
+'<table><tr><th>항목</th><th>지금 대출</th><th>새 대출</th></tr><tr><td>월 상환액</td><td>'+BARO.won(m0)+'</td><td>'+BARO.won(m1)+'</td></tr><tr><td>남은 총이자</td><td>'+BARO.won(i0)+'</td><td>'+BARO.won(i1)+'</td></tr></table>'+
+'<table><tr><th>비용·효과</th><th>값</th></tr><tr><td>줄어드는 이자</td><td>'+BARO.won(save)+'</td></tr><tr><td>중도상환수수료</td><td>'+BARO.won(fee)+'</td></tr><tr><td>기타 비용</td><td>'+BARO.won(g('oc'))+'</td></tr><tr><td>본전 찾는 시점</td><td>'+(isFinite(be)?be+'개월째':'-')+'</td></tr></table>'+
+'<p>중도상환수수료는 남은 기간에 따라 줄어드는 경우가 많으니 몇 달 뒤 갈아타는 것도 비교해 보세요: <a href="/apps/prepay/">중도상환수수료 계산기</a> · <a href="/apps/dsr/">DSR 계산기</a></p>';
+window._r='대출 갈아타기: 월 '+BARO.won(d)+' 줄고, 비용 빼고 '+(net>=0?'+':'')+BARO.won(net)+(isFinite(be)?' ('+be+'개월이면 본전)':'');}
+['bal','mon','r0','r1','pf','oc'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 대출 갈아타기 이득 계산기 https://baroapp.kr/apps/refinance/');};
+$('shareBtn').onclick=function(){BARO.share('대출 갈아타기 이득 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

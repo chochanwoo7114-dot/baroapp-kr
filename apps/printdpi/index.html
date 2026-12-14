@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인쇄 해상도(DPI) 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="이미지 가로·세로 픽셀을 넣으면 300dpi로 몇 cm까지 선명하게 뽑을 수 있는지, 원하는 종이(A4·엽서·명함 등)에 맞추면 실제 몇 dpi가 되는지 계산합니다. 책 표지·전단·현수막 인쇄 전에 확인하세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/printdpi/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="인쇄 해상도(DPI) 계산기 — 설치 없이 바로"><meta property="og:description" content="이미지 가로·세로 픽셀을 넣으면 300dpi로 몇 cm까지 선명하게 뽑을 수 있는지, 원하는 종이(A4·엽서·명함 등)에 맞추면 실제 몇 dpi가 되는지 계산합니다. 책 표지·전단·현수막 인쇄 전에 확인하세요."><meta property="og:url" content="https://baroapp.kr/apps/printdpi/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "인쇄 해상도(DPI) 계산기 — 바로앱", "url": "https://baroapp.kr/apps/printdpi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="printdpi">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>인쇄 해상도(DPI) 계산기</h1><p>이미지 가로·세로 픽셀을 넣으면 300dpi로 몇 cm까지 선명하게 뽑을 수 있는지, 원하는 종이(A4·엽서·명함 등)에 맞추면 실제 몇 dpi가 되는지 계산합니다. 책 표지·전단·현수막 인쇄 전에 확인하세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="pw">이미지 가로(px)</label><input id="pw" inputmode="numeric" value="3000"></div>
+<div class="field"><label for="ph">이미지 세로(px)</label><input id="ph" inputmode="numeric" value="2000"></div></div>
+<div class="field"><label for="dp">목표 해상도(dpi)</label><input id="dp" inputmode="numeric" value="300"><small>가까이 보는 인쇄물은 보통 300, 멀리서 보는 큰 포스터는 더 낮아도 됩니다</small></div>
+<div class="field"><label>뽑을 종이</label><div class="chips" id="pc"></div></div>
+<div class="row2"><div class="field"><label for="mw">종이 가로(mm)</label><input id="mw" inputmode="decimal" value="210"></div>
+<div class="field"><label for="mh">종이 세로(mm)</label><input id="mh" inputmode="decimal" value="297"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">종이에 꽉 채운다고 보고 계산한 값입니다. 재단 여백·인쇄 방식·종이 질에 따라 결과가 달라지니 최종 파일 규격은 인쇄소 안내를 따르세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var PP=[['A4',210,297],['A5',148,210],['B5(국내)',182,257],['A3',297,420],['엽서',100,148],['명함',90,50]];
+$('pc').innerHTML=PP.map(function(x,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-i="'+i+'">'+x[0]+'</button>'}).join('');
+$('pc').onclick=function(e){var b=e.target.closest('button');if(!b)return;var x=PP[+b.dataset.i];$('mw').value=x[1];$('mh').value=x[2];[].forEach.call($('pc').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function f1(x){return (Math.round(x*10)/10).toLocaleString('ko-KR')}
+function calc(){var g=function(i){return BARO.num($(i).value)},W=Math.round(g('pw')),H=Math.round(g('ph')),D=g('dp'),MW=g('mw'),MH=g('mh'),o=$('out');
+if(W<=0||H<=0||D<=0||MW<=0||MH<=0){o.innerHTML='픽셀·dpi·종이 크기를 넣어 주세요.';window._r='';return;}
+var cw=W/D*2.54,ch=H/D*2.54,a=Math.min(W/(MW/25.4),H/(MH/25.4)),b=Math.min(W/(MH/25.4),H/(MW/25.4)),rot=b>a,real=Math.max(a,b),nw=Math.ceil(MW/25.4*D),nh=Math.ceil(MH/25.4*D);
+var v=real>=300?'✅ 선명해요':real>=200?'🙂 쓸 만해요 (가까이 보면 살짝 부드러움)':real>=150?'⚠️ 멀리서 보는 용도만':'❌ 흐릿하게 나올 수 있어요';
+o.innerHTML='<div>'+MW+'×'+MH+'mm 종이에 꽉 채우면</div><div class="big">'+Math.floor(real)+' dpi · '+v+'</div><div>'+(rot?'종이를 가로로 돌려 놓은 기준이에요. ':'')+D+'dpi로 뽑으려면 '+nw.toLocaleString('ko-KR')+' × '+nh.toLocaleString('ko-KR')+'px이 필요해요</div>'+
+'<table><tr><th>이 이미지로 '+D+'dpi 인쇄 시</th><th>최대 크기</th></tr><tr><td>가로 × 세로</td><td>'+f1(cw)+' × '+f1(ch)+' cm</td></tr><tr><td>인치</td><td>'+f1(W/D)+' × '+f1(H/D)+' in</td></tr><tr><td>픽셀 합계</td><td>약 '+f1(W*H/1e6)+'백만 화소</td></tr></table>'+
+'<p>책 판형·쪽수가 정해졌다면 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 표지 전체 크기도 확인하세요. 인쇄소에 따라 재단 여백(도련)을 위해 사방 몇 mm를 더 요구합니다.</p>';
+window._r=W+'×'+H+'px 이미지를 '+MW+'×'+MH+'mm에 뽑으면 '+Math.floor(real)+'dpi '+v.split(' (')[0];}
+['pw','ph','dp','mw','mh'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 인쇄 해상도(DPI) 계산기 https://baroapp.kr/apps/printdpi/');};
+$('shareBtn').onclick=function(){BARO.share('인쇄 해상도(DPI) 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

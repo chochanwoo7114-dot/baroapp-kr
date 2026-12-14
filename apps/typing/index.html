@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한글 타자 속도 측정 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="제시된 문장을 따라 치면 1분에 몇 타를 치는지(타수)와 정확도를 바로 보여 줍니다. 쌍자음·겹받침도 키를 누른 횟수대로 셉니다. 매일 한 번씩 기록을 올려 보세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/typing/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="한글 타자 속도 측정 — 설치 없이 바로"><meta property="og:description" content="제시된 문장을 따라 치면 1분에 몇 타를 치는지(타수)와 정확도를 바로 보여 줍니다. 쌍자음·겹받침도 키를 누른 횟수대로 셉니다. 매일 한 번씩 기록을 올려 보세요."><meta property="og:url" content="https://baroapp.kr/apps/typing/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "한글 타자 속도 측정 — 바로앱", "url": "https://baroapp.kr/apps/typing/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="typing">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>한글 타자 속도 측정</h1><p>제시된 문장을 따라 치면 1분에 몇 타를 치는지(타수)와 정확도를 바로 보여 줍니다. 쌍자음·겹받침도 키를 누른 횟수대로 셉니다. 매일 한 번씩 기록을 올려 보세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>따라 칠 문장</label><div id="tg" style="background:#fff;border:1.5px solid #cfd6e4;border-radius:12px;padding:14px;font-size:19px;line-height:1.6;word-break:keep-all"></div></div>
+<div class="field"><label for="ty">여기에 입력하세요 (다 치면 Enter)</label><textarea id="ty" style="min-height:80px;font-size:19px" autocomplete="off" spellcheck="false"></textarea></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="nx">다른 문장</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">타수는 실제 키를 누른 횟수(겹모음·겹받침 2타, 쌍자음 1타, 띄어쓰기·문장부호 1타)로 세고 정확도를 곱한 값입니다. 측정 프로그램마다 세는 방식이 달라 숫자가 다를 수 있습니다. 기록은 이 기기에만 저장됩니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var S=['작은 습관이 쌓이면 일 년 뒤에는 전혀 다른 사람이 되어 있다.','오늘 할 일을 세 가지만 정하고 가장 어려운 일부터 시작하자.','좋은 질문은 좋은 답보다 더 멀리 데려다준다.','천천히 정확하게 치다 보면 빠르기는 저절로 따라온다.','회의는 짧게 끝내고 결정한 내용은 바로 적어 두자.','돈을 모으는 첫걸음은 어디에 쓰는지 아는 것이다.'],k=0,t0=0,done=false;
+var CJ=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],JV=[1,1,1,1,1,1,1,1,1,2,2,2,1,1,2,2,2,1,1,2,1],JT=[0,1,1,2,1,2,2,1,1,2,2,2,2,2,2,2,1,1,2,1,1,1,1,1,1,1,1,1];
+function strokes(s){var n=0;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c>=0xAC00&&c<=0xD7A3){c-=0xAC00;n+=CJ[Math.floor(c/588)]+JV[Math.floor(c%588/28)]+JT[c%28];}else n+=1;}return n}
+function show(){$('tg').textContent=S[k];$('ty').value='';t0=0;done=false;best=BARO.store.get('typing_best',0);idle();}
+var best=0;function idle(){$('out').innerHTML='<div>문장을 따라 치기 시작하면 시간이 재져요.</div><div class="big">'+(best?'최고 기록 '+best+'타':'첫 기록에 도전!')+'</div><div>이 문장은 '+strokes(S[k])+'타(키 누름 수)예요.</div>';window._r=best?'내 한글 타자 최고 기록 '+best+'타/분':'';}
+function grade(c){return c>=500?'⚡ 번개손':c>=350?'🐆 치타손':c>=250?'🐇 토끼손':c>=150?'🐕 강아지손':'🐢 거북이손'}
+function fin(){var tg=S[k],v=$('ty').value.replace(/\n/g,''),sec=Math.max(1,(Date.now()-t0)/1000),ok=0;for(var i=0;i<tg.length;i++)if(v[i]===tg[i])ok++;
+var acc=Math.round(ok/Math.max(tg.length,v.length)*100),cpm=Math.round(strokes(v)/sec*60*acc/100);done=true;if(cpm>best){best=cpm;BARO.store.set('typing_best',best);}
+$('out').innerHTML='<div>1분당 타수 (정확도 반영)</div><div class="big">'+cpm+'타 · '+grade(cpm)+'</div><div>걸린 시간 '+sec.toFixed(1)+'초 · 정확도 '+acc+'% · 최고 기록 '+best+'타</div><table><tr><th>다음 목표</th><th>방법</th></tr><tr><td>정확도 100%</td><td>틀린 글자가 없을 때까지 천천히</td></tr><tr><td>+50타</td><td>'+(cpm+50)+'타를 목표로 같은 문장 3번 반복</td></tr></table><p>[다른 문장] 버튼으로 새 문장에 도전하세요. 업무 글쓰기는 <a href="/apps/bizmail/">업무 메일 만들기</a>로 시간을 더 아낄 수 있어요.</p>';
+window._r='내 한글 타자 '+cpm+'타/분 '+grade(cpm)+' (정확도 '+acc+'%)';}
+$('ty').addEventListener('input',function(){if(done)return;if(!t0&&this.value)t0=Date.now();if(!this.value){t0=0;return;}if(this.value.length>=S[k].length&&this.value.slice(-1)===S[k].slice(-1))fin();});
+$('ty').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(t0&&!done)fin();}});
+$('nx').onclick=function(){k=(k+1)%S.length;show();$('ty').focus();};
+$('ty').addEventListener('paste',function(e){e.preventDefault();BARO.toast('붙여넣기는 기록에 들어가지 않아요');});
+show();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 한글 타자 속도 측정 https://baroapp.kr/apps/typing/');};
+$('shareBtn').onclick=function(){BARO.share('한글 타자 속도 측정 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
