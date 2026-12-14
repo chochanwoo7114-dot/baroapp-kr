@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIP 쿠팡 셀렉트 — 오늘의 세일 · 베스트 100 · 겨울 베스트 100</title>
+<meta name="description" content="매일 새로 고르는 쿠팡 세일 기획전, 많이 찾는 베스트 100, 겨울 베스트 100. 쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/deals/coupang/"><meta name="theme-color" content="#0F2A4A">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#F6F7FB;color:#111827;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+.ad{background:#111827;color:#FDE68A;font-size:13.5px;font-weight:700;padding:9px 16px;text-align:center}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 8px}header h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.15;color:#0F2A4A}header p{margin:6px 0 0;color:#475569}
+.tabs{position:sticky;top:0;z-index:5;background:#F6F7FB;padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#0F2A4A;font:800 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#0F2A4A;color:#FDE68A;border-color:#0F2A4A}
+section{padding:8px 0 30px}section[hidden]{display:none}
+h2{margin:8px 0 4px;font-size:clamp(20px,2.6vw,26px);color:#0F2A4A}.src{margin:0 0 12px;color:#64748B;font-size:13.5px}
+h3{margin:22px 0 8px;font-size:18px;color:#0F2A4A}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.c{position:relative;background:#fff;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.c img{width:100%;aspect-ratio:1;object-fit:cover;background:#F1F5F9;display:block}.c .ph{aspect-ratio:1;display:grid;place-items:center;background:#0F2A4A;color:#FCD34D;font-weight:900;padding:12px;text-align:center}
+.c .b{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}.c .k{font-size:12px;color:#64748B}.c .t{font-size:14px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c .pr{font-weight:900;color:#C8102E;font-size:16px}.c .pr s{color:#94A3B8;font-weight:500;font-size:12.5px;margin-left:4px}.c .go{margin-top:auto;font-size:13px;font-weight:800;color:#0F2A4A}
+.c .rk{position:absolute;left:8px;top:8px;background:#0F2A4Acc;color:#fff;font:800 12px sans-serif;border-radius:999px;padding:3px 8px}.c .nw{position:absolute;right:8px;top:8px;background:#C8102E;color:#fff;font:800 11.5px sans-serif;border-radius:6px;padding:3px 7px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.ev .c img{aspect-ratio:auto;height:auto}.ev .c .b{padding:10px 12px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.flt button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;font:600 13.5px "Noto Sans KR",sans-serif;cursor:pointer;color:#0F2A4A}.flt button[aria-pressed=true]{background:#0F2A4A;color:#fff}
+.bn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px}.bn figure{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:10px;overflow:hidden}.bn figcaption{font-weight:800;color:#0F2A4A;margin:0 0 6px;font-size:14.5px}.bn iframe{display:block;width:100%;height:140px;border:0}
+.note{margin:18px 0 0;font-size:13px;color:#64748B;line-height:1.7}.empty{background:#fff;border-radius:14px;padding:24px;text-align:center;color:#475569}
+</style>
+</head><body>
+<div class="ad">[광고] 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</div>
+<div class="w">
+<header><h1>GIP 쿠팡 셀렉트</h1><p id="up">매일 새로 고릅니다 — 오늘의 세일 · 많이 찾는 베스트 100 · 겨울 베스트 100</p></header>
+<div class="tabs" role="tablist" aria-label="상품 묶음">
+<button role="tab" aria-selected="true" aria-controls="t-sale" id="b-sale">🔥 오늘의 세일</button>
+<button role="tab" aria-selected="false" aria-controls="t-best" id="b-best">🏆 베스트 100</button>
+<button role="tab" aria-selected="false" aria-controls="t-winter" id="b-winter">❄️ 겨울 베스트 100</button>
+<button role="tab" aria-selected="false" aria-controls="t-live" id="b-live">⏱ 실시간 카테고리 베스트</button>
+</div>
+<section id="t-sale" role="tabpanel" aria-labelledby="b-sale"><h2>오늘의 세일</h2><p class="src">쿠팡이 파트너스에 공개한 진행 중인 기획전·특가만 모았습니다. 행사가 끝나면 자동으로 빠집니다.</p><div id="gold"></div><div class="ev" id="ev"></div></section>
+<section id="t-best" role="tabpanel" aria-labelledby="b-best" hidden><h2>많이 찾는 베스트 100</h2><p class="src" id="bsrc"></p><div class="flt" id="bf"></div><div class="g" id="bg"></div></section>
+<section id="t-winter" role="tabpanel" aria-labelledby="b-winter" hidden><h2>겨울 베스트 100</h2><p class="src" id="wsrc"></p><div class="flt" id="wf"></div><div class="g" id="wg"></div></section>
+<section id="t-live" role="tabpanel" aria-labelledby="b-live" hidden><h2>실시간 카테고리 베스트 15</h2><p class="src">쿠팡이 카테고리별 베스트 상품을 직접 바꿔 보여 주는 배너입니다. 열 때마다 최신 상품이 나옵니다.</p><div class="bn" id="bn"></div></section>
+<p class="note">가격·재고·할인은 쿠팡에서 수시로 바뀌며, 표시된 가격은 고른 시점 기준입니다. 구매 전 쿠팡 상품 페이지에서 꼭 확인하세요. ‘베스트’는 쿠팡 공식 판매 순위가 아니라, 파트너스 API 승인 전까지는 쿠팡 파트너스 검색에서 리뷰가 많은 상품 순으로 고른 목록입니다. 문의 02-783-3114 · 국회일보사</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n?Number(n).toLocaleString('ko-KR')+'원':'';
+const card=(x,i,isNew)=>`<a class="c" href="${e(x.u)}" target="_blank" rel="sponsored noopener">${x.img?`<img src="${e(x.img)}" alt="" loading="lazy" width="212" height="212">`:`<div class="ph">${e(x.t)}</div>`}${i!=null?`<span class="rk">${i+1}</span>`:''}${isNew?'<span class="nw">오늘의 추천</span>':''}<div class="b"><span class="k">${e(x.k||'')}</span><span class="t">${e(x.t)}</span><span class="pr">${won(x.p)}${x.o&&x.o>x.p?`<s>${won(x.o)}</s>`:''}</span><span class="go">쿠팡에서 보기 →</span></div></a>`;
+function list(box,flt,data){
+  const cats=['전체',...new Set(data.items.map(x=>x.k).filter(Boolean))];let cur='전체';const nw=new Set(data.new||[]);
+  const draw=()=>{const it=data.items.map((x,i)=>[x,i]).filter(([x])=>cur==='전체'||x.k===cur);box.innerHTML=it.length?it.map(([x,i],n)=>card(x,n,nw.has(i)&&cur==='전체')).join(''):'<div class="empty">준비 중입니다.</div>';
+    flt.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}">${e(c)}</button>`).join('')};
+  flt.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.textContent;draw()});draw();
+}
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);$(b.getAttribute('aria-controls')).hidden=!on});if(t.id==='b-live')live();try{history.replaceState(null,'','#'+t.id.slice(2))}catch(x){}}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b)));
+let D=null,liveDone=false;
+function live(){if(liveDone||!D)return;liveDone=true;$('bn').innerHTML=D.banners.map(b=>`<figure><figcaption>${e(b.n)} 베스트</figcaption><iframe src="https://ads-partners.coupang.com/widgets.html?id=${b.id}&template=carousel&trackingCode=${e(D.trackingCode)}&subId=&width=680&height=140&tsource=" loading="lazy" title="${e(b.n)} 베스트 상품" scrolling="no" referrerpolicy="unsafe-url"></iframe></figure>`).join('')}
+fetch('today.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;
+  $('up').textContent='마지막 업데이트 '+d.updated+' · 하루 세 번 새로 고릅니다';
+  $('gold').innerHTML=d.sale.gold.length?'<h3>골드박스 오늘의 특가</h3><div class="g">'+d.sale.gold.map(x=>card(x)).join('')+'</div><h3>진행 중인 기획전·특가</h3>':'';
+  $('ev').innerHTML=d.sale.events.map(v=>`<a class="c" href="${e(v.u)}" target="_blank" rel="sponsored noopener"><img src="${e(v.img)}" alt="" loading="lazy"><div class="b"><span class="t">${e(v.t)}</span><span class="k">${v.end?'~ '+e(v.end.slice(5).replace('-','/'))+' 까지':'상시 특가'}</span><span class="go">기획전 보기 →</span></div></a>`).join('');
+  $('bsrc').textContent='기준: '+d.best.src+' · 매일 순서와 오늘의 추천 12가 바뀝니다';$('wsrc').textContent='기준: '+d.winter.src+' · 매일 순서와 오늘의 추천 12가 바뀝니다';
+  list($('bg'),$('bf'),d.best);list($('wg'),$('wf'),d.winter);
+  const h=location.hash.slice(1);const t=tabs.find(b=>b.id==='b-'+h);if(t)show(t);
+}).catch(()=>{$('ev').innerHTML='<div class="empty">잠시 후 다시 열어 주세요.</div>'});
+}
+</script>
+<script src="https://baroapp.kr/shared/gip-shared.js?v=26" defer></script>
+</body></html>

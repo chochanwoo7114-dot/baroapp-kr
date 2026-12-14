@@ -35,10 +35,15 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python ops/sales-engine/engine.py
+      - name: 쿠팡 셀렉트(오늘의 세일·베스트 100·겨울 100) 새로 고침
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: python ops/sales-engine/select.py
       - name: 딜 페이지·기록 저장
         run: |
           git config user.name "gip-sales-engine"
           git config user.email "actions@users.noreply.github.com"
-          git add deals/deals.json ops/sales-engine/out/latest.json
+          git add deals/deals.json deals/coupang/today.json ops/sales-engine/out/latest.json
           git commit -m "판매 엔진 $(TZ=Asia/Seoul date '+%F %H:%M') [skip ci]" || exit 0
           git pull --rebase -q origin main && git push -q origin HEAD:main
