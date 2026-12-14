@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.9';
+  if (window.__gipHub) return; window.__gipHub = '2.0';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -343,7 +343,9 @@
     }, true);
   }
   /* v1.9 (2026-12-14): 홈별 '궁금증 30'(질문 30 + 질문마다 990원 결제 창) 공통 로더 */
+  /* v2.0 (2026-12-14): 피클 기능 검증 → 'GIP 내 비서'(말 한마디로 찾기·할 일 제안·함께한 기록·마감 알림·친구 초대·기억 공개 범위) 공통 로더 */
+  function assist() { if (D.getElementById('gip-assist-js')) return; window.GIP_HM = HM; var s = D.createElement('script'); s.id = 'gip-assist-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-assist.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true; D.body.appendChild(s); }
   function faq30() { if (D.getElementById('gip-faq30-js')) return; var s = D.createElement('script'); s.id = 'gip-faq30-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-faq30.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true; D.body.appendChild(s); }
-  function go() { try { faq30(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
+  function go() { try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
