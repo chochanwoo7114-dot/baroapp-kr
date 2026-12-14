@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.7';
+  if (window.__gipHub) return; window.__gipHub = '1.8';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -283,8 +283,9 @@
     place(); setTimeout(place, 1500); setTimeout(place, 4000); addEventListener('resize', place);
   }
 
-  /* v1.6 (2026-12-14): 상단 12개국 국기 번역 띠 + 전화번호 AI 자동 응답 */
-  var FL = [['us','English','en'],['jp','日本語','ja'],['cn','简体中文','zh-CN'],['tw','繁體中文','zh-TW'],['vn','Tiếng Việt','vi'],['th','ไทย','th'],['id','Bahasa Indonesia','id'],['in','हिन्दी','hi'],['de','Deutsch','de'],['fr','Français','fr'],['es','Español','es'],['sa','العربية','ar']];
+  /* v1.8 (2026-12-14): 상단 국기 번역 띠 12개국 → 24개국(한국=원문 포함), 24개 홈 공통
+     v1.6 (2026-12-14): 상단 12개국 국기 번역 띠 + 전화번호 AI 자동 응답 */
+  var FL = [['kr','한국어(원문)','ko'],['us','USA · English','en'],['gb','UK · English','en'],['jp','日本 · 日本語','ja'],['cn','中国 · 简体中文','zh-CN'],['hk','香港 · 繁體中文','zh-TW'],['sg','Singapore · English','en'],['in','भारत · हिन्दी','hi'],['ca','Canada · English','en'],['au','Australia · English','en'],['de','Deutschland · Deutsch','de'],['fr','France · Français','fr'],['it','Italia · Italiano','it'],['es','España · Español','es'],['ch','Schweiz · Deutsch','de'],['vn','Việt Nam · Tiếng Việt','vi'],['id','Indonesia · Bahasa Indonesia','id'],['th','ไทย · ภาษาไทย','th'],['tw','台灣 · 繁體中文','zh-TW'],['br','Brasil · Português','pt'],['mx','México · Español','es'],['ae','الإمارات · العربية','ar'],['sa','السعودية · العربية','ar'],['za','South Africa · English','en']];  // v1.8: 24개국(GIP 24개국 네트워크와 같은 목록)
   var onPx = /\.translate\.goog$/.test(location.hostname);
   function orig() { if (!onPx) return { h: location.hostname, p: location.pathname, q: location.search };
     var h = location.hostname.replace(/\.translate\.goog$/, '').replace(/--/g, '\u0000').replace(/-/g, '.').replace(/\u0000/g, '-');
@@ -301,11 +302,11 @@
       '#gip-flags a img{width:22px;height:15px;border-radius:2px;display:block;object-fit:cover}#gip-flags a:hover,#gip-flags a:focus-visible{border-color:#FDE68A;outline:none;background:rgba(253,230,138,.15)}#gip-flags a[aria-current]{border-color:#FDE68A;box-shadow:0 0 0 2px rgba(253,230,138,.35)}#gip-flags a.ko{width:auto;padding:0 8px;font-size:12px}' +
       '@media(max-width:600px){#gip-flags .fw{justify-content:flex-start}#gip-flags .fl{display:none}}@media print{#gip-flags{display:none}}';
     D.head.appendChild(st);
-    var h = '<div class="fw"><span class="fl">🌐 12개국 언어로 보기</span>' + (onPx ? '<a class="ko" href="' + trU('ko') + '" lang="ko"><img src="https://baroapp.kr/brand/flags/kr.svg" alt="" width="22" height="15">&nbsp;원문</a>' : '');
-    FL.forEach(function (f) { h += '<a href="' + trU(f[2]) + '" lang="' + f[2] + '" title="' + f[1] + '" aria-label="' + f[1] + '로 보기"' + (f[2] === cur ? ' aria-current="true"' : '') + '><img src="https://baroapp.kr/brand/flags/' + f[0] + '.svg" alt="" width="22" height="15" decoding="async"></a>'; });
+    var h = '<div class="fw"><span class="fl">🌐 24개국 언어로 보기</span>';
+    var seen = {}; FL.forEach(function (f) { var on = f[2] === cur && !seen[cur]; if (on) seen[cur] = 1; h += '<a href="' + trU(f[2]) + '" lang="' + f[2] + '" title="' + f[1] + '" aria-label="' + f[1] + '로 보기"' + (on ? ' aria-current="true"' : '') + '><img src="https://baroapp.kr/brand/flags/' + f[0] + '.svg" alt="" width="22" height="15" decoding="async"></a>'; });
     h += '</div>';
     var en = D.getElementById('gip-en-bar');
-    var b = D.createElement('div'); b.id = 'gip-flags'; b.setAttribute('role', 'navigation'); b.setAttribute('aria-label', '12개국 언어 번역'); b.innerHTML = h;
+    var b = D.createElement('div'); b.id = 'gip-flags'; b.setAttribute('role', 'navigation'); b.setAttribute('aria-label', '24개국 언어 번역'); b.innerHTML = h;
     if (en) { en.innerHTML = ''; en.appendChild(b); en.style.setProperty('padding', '0', 'important'); en.style.setProperty('background', 'transparent', 'important'); }
     else if (bar && bar.parentNode) { var nt = D.getElementById('gip-note'); bar.parentNode.insertBefore(b, nt && nt.parentNode === bar.parentNode ? nt : bar); }
     else D.body.insertBefore(b, D.body.firstChild);
