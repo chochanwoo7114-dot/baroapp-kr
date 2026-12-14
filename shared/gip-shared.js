@@ -1,5 +1,6 @@
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.21 2026-12-14: 국기·언어 번역을 페이지 안 번역으로 교체(translate.goog 지역 차단 해결)
    v1.20 2026-12-14: 인텔코어 「도움이 됐다면」 상자 → INTELCORE·운칠기삼·오늘의 일진 문구
    v1.19 2026-12-14: 홈 안 책 소개를 대표 도서 5권(같은 크기 표지 5개 + 표지 폭 책 설명·결제 창)으로 확장(gip-hub.js v1.6)
    v1.14 2026-12-13: 홈 안 책 소개는 『AI 활용해야 살아남는다』 1권만, 나머지는 BOOK STORE 링크(gip-hub.js v1.1)
@@ -16,6 +17,26 @@
    v1.3 2026-12-08: GIP GUARD 전용 도메인 이전 → 링크 https://gipguard.kr/#gg-core
    v1.4~1.6 2026-12-08: 바탕색 패밀리 배너 26곳 공통 목록(GIP 지주·Q-LENS·바로앱·핀게임 추가, 보안관 중복 제외) — 본문 배너 + 우측 레일 24곳 동일, 클릭 시 해당 홈페이지 이동 */
 (function () {
+  /* v1.21 2026-12-14: 국기·언어 번역 — translate.goog 주소(한국 등 일부 지역에서 '이 지역에서 사용 불가'로 막힘) 대신
+     같은 페이지 안에서 바로 번역(구글 웹사이트 번역기). 고른 언어는 쿠키로 기억 → 같은 도메인 다른 페이지도 자동 번역. 한국어=원문 복귀 */
+  window.GIPTR = window.GIPTR || (function () {
+    var D = document, LS = ['en','ja','zh-CN','zh-TW','hi','de','fr','it','es','vi','id','th','pt','ar'];
+    function root() { var h = location.hostname, p = h.split('.'); if (p.length > 2 && /^(co|or|go|ne|ac)$/.test(p[p.length - 2])) return p.slice(-3).join('.'); return p.length > 2 ? p.slice(-2).join('.') : h; }
+    function setC(v) { var ex = v ? ';max-age=2592000' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT'; ['', ';domain=' + location.hostname, ';domain=.' + root()].forEach(function (d) { D.cookie = 'googtrans=' + (v || '') + ';path=/' + d + ex; }); }
+    function cur() { var m = D.cookie.match(/(?:^|; )googtrans=\/[^\/;]*\/([^;]+)/); var l = m ? decodeURIComponent(m[1]) : 'ko'; return LS.indexOf(l) < 0 ? 'ko' : l; }
+    function css() { if (D.getElementById('gip-gt-css')) return; var s = D.createElement('style'); s.id = 'gip-gt-css';
+      s.textContent = '.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,#gip-gt{display:none!important}html,body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}'; (D.head || D.documentElement).appendChild(s); }
+    function apply(l) { if (l === 'ko') return; var t = 0; (function f() { var c = D.querySelector('select.goog-te-combo'); if (c && c.options.length > 1) { if (c.value !== l) { c.value = l; c.dispatchEvent(new Event('change')); } } else if (t++ < 60) setTimeout(f, 250); })(); }
+    function init() { if (!D.getElementById('gip-gt')) { var d = D.createElement('div'); d.id = 'gip-gt'; D.body.appendChild(d); try { new google.translate.TranslateElement({ pageLanguage: 'ko', autoDisplay: false }, 'gip-gt'); } catch (e) {} } apply(cur()); }
+    function load() { css(); if (window.google && google.translate && google.translate.TranslateElement) { init(); return; } if (D.getElementById('gip-gt-js')) return; window.__gipGTinit = init; var s = D.createElement('script'); s.id = 'gip-gt-js'; s.src = 'https://translate.google.com/translate_a/element.js?cb=__gipGTinit'; (D.head || D.documentElement).appendChild(s); }
+    function mark(l) { [].forEach.call(D.querySelectorAll('[data-gtl]'), function (a) { if (a.getAttribute('data-gtl') === l && !a.__seen) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); var f = D.querySelector('[data-gtl="' + l + '"]'); if (f) { [].forEach.call(D.querySelectorAll('[data-gtl]'), function (a) { a.removeAttribute('aria-current'); }); f.setAttribute('aria-current', 'true'); } }
+    function go(l) { if (l === 'ko') { var was = cur() !== 'ko' || /translated-/.test(D.documentElement.className); setC(null); mark('ko'); if (was) location.reload(); return; }
+      if (LS.indexOf(l) < 0) return; setC('/ko/' + l); mark(l); load(); apply(l); }
+    function bind(root) { root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-gtl]'); if (!a || a.getAttribute('data-gtl-href')) return; e.preventDefault(); go(a.getAttribute('data-gtl')); }); }
+    var q = new URLSearchParams(location.search).get('lang'); if (q && (q === 'ko' || LS.indexOf(q) >= 0)) { if (q === 'ko') setC(null); else setC('/ko/' + q); }
+    if (cur() !== 'ko') { css(); if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', load); else load(); }
+    return { go: go, cur: cur, bind: bind, mark: mark, list: LS };
+  })();
   if (window.__gipShared) return; window.__gipShared = 'v1.19'; window.__gipBooksOff = !/gip-reserve/.test(location.pathname);  // v1.14: 홈 안 책 목록 대신 대표 도서 1권 + BOOK STORE 링크
   var SITES = [
     ["GIP 지주", "https://globalinvestpartner.com/"],
@@ -85,20 +106,20 @@
   function langBar() {
     if (document.getElementById('gip-lang') || document.getElementById('kwFlags')) return; // 한류지금은 자체 13개국 국기 번역 사용
     css();
-    var cur = (new URLSearchParams(location.search).get('_x_tr_tl')) || 'ko';
-    var box = document.createElement('div'); box.id = 'gip-lang';
+    var cur = window.GIPTR.cur();
+    var box = document.createElement('div'); box.id = 'gip-lang'; box.className = 'notranslate'; box.setAttribute('translate', 'no'); window.GIPTR.bind(box);
     var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'gip-lang-panel');
     btn.textContent = '🌐 24개국 언어';
     var pan = document.createElement('div'); pan.id = 'gip-lang-panel'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', '24개국 언어 선택');
     var html = '<h2>24개국 언어로 보기</h2><p>나라를 고르면 이 페이지를 그 나라 언어로 바로 번역해 보여 드립니다(자동 번역).</p><ul>';
     COUNTRIES.forEach(function (c) {
-      html += '<li><a href="' + tr(c[2]) + '" lang="' + c[2] + '"' + (c[2] === cur ? ' aria-current="true"' : '') + '><span aria-hidden="true">' + c[0] + '</span><span>' + c[1] + '</span></a></li>';
+      html += '<li><a href="#lang-' + c[2] + '" data-gtl="' + c[2] + '" lang="' + c[2] + '"' + (c[2] === cur ? ' aria-current="true"' : '') + '><span aria-hidden="true">' + c[0] + '</span><span>' + c[1] + '</span></a></li>';
     });
-    pan.innerHTML = html + '</ul>';
+    pan.innerHTML = html + '</ul>'; pan.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-gtl]')) { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
     btn.addEventListener('click', function () { var o = pan.hidden; pan.hidden = !o; btn.setAttribute('aria-expanded', String(o)); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pan.hidden) { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
-    box.appendChild(btn); box.appendChild(pan); var nav = document.querySelector('nav.gip-family'); if (nav) { box.className = 'in-nav'; nav.appendChild(box); } else document.body.appendChild(box);
+    box.appendChild(btn); box.appendChild(pan); var nav = document.querySelector('nav.gip-family'); if (nav) { box.className = 'in-nav notranslate'; nav.appendChild(box); } else document.body.appendChild(box);
   }
   function syncStrip() {
     var nav = document.querySelector('nav.gip-family'); if (!nav) return;
