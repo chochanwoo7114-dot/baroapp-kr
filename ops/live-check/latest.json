@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 09:16 KST",
+ "checkedAt": "2026-12-14 09:49 KST",
  "sharedVersion": "1.20",
  "pass": 15,
  "total": 25,
@@ -10,14 +10,14 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "3c9cb3412e77",
-    "live": "3c9cb3412e77"
+    "raw": "74c2c2eaf71a",
+    "live": "74c2c2eaf71a"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -31,7 +31,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -59,7 +59,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -73,7 +73,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -101,7 +101,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -115,7 +115,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -143,7 +143,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -157,7 +157,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -178,14 +178,14 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "2fc3e9e6edf9",
-    "live": "2fc3e9e6edf9"
+    "raw": "fab04d69847d",
+    "live": "fab04d69847d"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -199,7 +199,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -227,7 +227,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -241,7 +241,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -262,14 +262,14 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "931c9dd7fe03",
-    "live": "931c9dd7fe03"
+    "raw": "661d8d2d5d28",
+    "live": "661d8d2d5d28"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -285,7 +285,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -318,7 +318,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -332,7 +332,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -364,7 +364,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -378,7 +378,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -406,52 +406,21 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
      "saju": true,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       3566,
-       119
-      ],
-      [
-       5733,
-       120
-      ],
-      [
-       7337,
-       128
-      ],
-      [
-       7866,
-       121
-      ],
-      [
-       8404,
-       121
-      ],
-      [
-       9546,
-       124
-      ],
-      [
-       10213,
-       126
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 7곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -467,7 +436,6 @@
    ],
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 7곳",
     "390px 가로 넘침"
    ]
   },
@@ -484,7 +452,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -498,7 +466,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -526,7 +494,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -540,7 +508,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -568,7 +536,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -582,7 +550,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -610,7 +578,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -624,7 +592,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -652,7 +620,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -666,7 +634,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -694,7 +662,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -708,7 +676,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -736,7 +704,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -750,7 +718,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -778,7 +746,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -792,7 +760,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -824,7 +792,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -838,7 +806,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -870,7 +838,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -884,7 +852,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -916,7 +884,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -930,7 +898,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -962,7 +930,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -976,7 +944,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -1008,7 +976,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -1022,7 +990,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -1050,7 +1018,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -1064,7 +1032,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,
@@ -1092,7 +1060,7 @@
     {
      "w": 1280,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 2,
      "rail": 24,
@@ -1106,7 +1074,7 @@
     {
      "w": 390,
      "status": 200,
-     "shared": "v1.18",
+     "shared": "v1.19",
      "desk": 24,
      "deskRows": 6,
      "rail": 24,

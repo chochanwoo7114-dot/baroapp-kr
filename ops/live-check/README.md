@@ -1,6 +1,6 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-14 09:16 KST
+- 점검 시각: 2026-12-14 09:49 KST
 - 공통 레이어: v1.20
 - 통과: **15 / 25**
 
@@ -15,7 +15,7 @@
 | https://baroapp.kr/ | ❌ | same | 1280px 가로 넘침 · 390px 가로 넘침 |
 | https://www.fingame.kr/ | ❌ | same | 390px 가로 넘침 |
 | https://kidsmoneyai.com/ | ✅ | same | - |
-| https://bojo24.co.kr/ | ❌ | same | 1280px 빈 간격 3cm 초과 7곳 · 390px 가로 넘침 |
+| https://bojo24.co.kr/ | ❌ | same | 390px 가로 넘침 |
 | https://policyfund.co.kr/ | ✅ | same | - |
 | https://intelcore.kr/solo/ | ✅ | same | - |
 | https://bizauto.co.kr/ | ✅ | same | - |
