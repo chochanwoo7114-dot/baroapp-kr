@@ -247,7 +247,7 @@ def post_form(url, data):
 def ig_carousel(urls, cap):
     tok, uid = os.environ.get('IG_TOKEN'), os.environ.get('IG_USER_ID')
     if not (tok and uid): return 'DRY(Instagram 키 없음)'
-    b = f'https://graph.instagram.com/v21.0/{uid}'
+    b = ('https://graph.instagram.com/v21.0/' if tok.startswith('IG') else 'https://graph.facebook.com/v21.0/') + uid  # IGAA(인스타 로그인)·EAA(페이스북 로그인) 토큰 모두 지원
     kids = [post_form(b + '/media', {'image_url': u, 'is_carousel_item': 'true', 'access_token': tok})['id'] for u in urls]
     time.sleep(10)
     c = post_form(b + '/media', {'media_type': 'CAROUSEL', 'children': ','.join(kids), 'caption': cap, 'access_token': tok})
