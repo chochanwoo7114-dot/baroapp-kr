@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-15 07:06 KST",
+ "checkedAt": "2026-12-15 08:28 KST",
  "sharedVersion": "1.21",
  "pass": 24,
  "total": 25,
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "1e6c134688ca",
-    "live": "1e6c134688ca"
+    "raw": "5661e922f439",
+    "live": "5661e922f439"
    },
    "views": [
     {
@@ -52,8 +52,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "63030ffe3404",
-    "live": "63030ffe3404"
+    "raw": "d6b56ff3c44e",
+    "live": "d6b56ff3c44e"
    },
    "views": [
     {
@@ -94,8 +94,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "c93e984fd63a",
-    "live": "c93e984fd63a"
+    "raw": "a641ab7da092",
+    "live": "a641ab7da092"
    },
    "views": [
     {
@@ -178,8 +178,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "dca185f4d659",
-    "live": "dca185f4d659"
+    "raw": "33150dc925e0",
+    "live": "33150dc925e0"
    },
    "views": [
     {
@@ -194,7 +194,7 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       6542,
+       6539,
        117
       ]
      ],
@@ -313,8 +313,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "346dff0e4d57",
-    "live": "346dff0e4d57"
+    "raw": "bbaad74c4f3a",
+    "live": "bbaad74c4f3a"
    },
    "views": [
     {
@@ -565,8 +565,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "1c0452bf2eb1",
-    "live": "1c0452bf2eb1"
+    "raw": "a721318d933f",
+    "live": "a721318d933f"
    },
    "views": [
     {
@@ -817,8 +817,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "1d6f7fa78b5f",
-    "live": "1d6f7fa78b5f"
+    "raw": "9815c3adcd75",
+    "live": "9815c3adcd75"
    },
    "views": [
     {
@@ -943,8 +943,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "3525a88ebb7a",
-    "live": "3525a88ebb7a"
+    "raw": "c0cfa40da7a5",
+    "live": "c0cfa40da7a5"
    },
    "views": [
     {
