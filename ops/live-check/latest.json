@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 16:00 KST",
+ "checkedAt": "2026-12-14 18:05 KST",
  "sharedVersion": "1.20",
  "pass": 25,
  "total": 25,
@@ -178,8 +178,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "fab04d69847d",
-    "live": "fab04d69847d"
+    "raw": "2854aecb42c8",
+    "live": "2854aecb42c8"
    },
    "views": [
     {
@@ -304,8 +304,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "bc70e9c931f2",
-    "live": "bc70e9c931f2"
+    "raw": "505ccb8b953d",
+    "live": "505ccb8b953d"
    },
    "views": [
     {
@@ -808,8 +808,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "3be4dedab636",
-    "live": "3be4dedab636"
+    "raw": "07d3b3806656",
+    "live": "07d3b3806656"
    },
    "views": [
     {
@@ -850,8 +850,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "2f1b611adcaf",
-    "live": "2f1b611adcaf"
+    "raw": "6486b9ced32e",
+    "live": "6486b9ced32e"
    },
    "views": [
     {
@@ -892,8 +892,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "51ecd52f59df",
-    "live": "51ecd52f59df"
+    "raw": "18bc5829ea5d",
+    "live": "18bc5829ea5d"
    },
    "views": [
     {
@@ -905,7 +905,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "맡김AI (Matgim AI) — 말 한마디면, 일이 끝나 있습니다 | 한국형 AI 비서",
+     "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다 | 한국형",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -919,7 +919,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "맡김AI (Matgim AI) — 말 한마디면, 일이 끝나 있습니다 | 한국형 AI 비서",
+     "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다 | 한국형",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -934,8 +934,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "8c9664125955",
-    "live": "8c9664125955"
+    "raw": "9c1419d9a1c5",
+    "live": "9c1419d9a1c5"
    },
    "views": [
     {
@@ -1014,8 +1014,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "ea6ca69e5e81",
-    "live": "ea6ca69e5e81"
+    "raw": "e9865e3cea8a",
+    "live": "e9865e3cea8a"
    },
    "views": [
     {
