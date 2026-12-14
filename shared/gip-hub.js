@@ -305,6 +305,26 @@
   function trU(l) { var o = orig(); if (l === 'ko') return 'https://' + o.h + o.p + o.q;
     if (l === 'en' && /globalinvestpartner\.com$/.test(o.h) && (o.p === '/' || o.p === '/index.html')) return 'https://globalinvestpartner.com/en/';
     return 'https://' + o.h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog' + o.p + o.q + (o.q ? '&' : '?') + '_x_tr_sl=ko&_x_tr_tl=' + l + '&_x_tr_hl=' + l + '&_x_tr_pto=wapp'; }
+  /* v1.21 2026-12-14: 국기·언어 번역 — translate.goog 주소(한국 등 일부 지역에서 '이 지역에서 사용 불가'로 막힘) 대신
+     같은 페이지 안에서 바로 번역(구글 웹사이트 번역기). 고른 언어는 쿠키로 기억 → 같은 도메인 다른 페이지도 자동 번역. 한국어=원문 복귀 */
+  window.GIPTR = window.GIPTR || (function () {
+    var D = document, LS = ['en','ja','zh-CN','zh-TW','hi','de','fr','it','es','vi','id','th','pt','ar'];
+    function root() { var h = location.hostname, p = h.split('.'); if (p.length > 2 && /^(co|or|go|ne|ac)$/.test(p[p.length - 2])) return p.slice(-3).join('.'); return p.length > 2 ? p.slice(-2).join('.') : h; }
+    function setC(v) { var ex = v ? ';max-age=2592000' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT'; ['', ';domain=' + location.hostname, ';domain=.' + root()].forEach(function (d) { D.cookie = 'googtrans=' + (v || '') + ';path=/' + d + ex; }); }
+    function cur() { var m = D.cookie.match(/(?:^|; )googtrans=\/[^\/;]*\/([^;]+)/); var l = m ? decodeURIComponent(m[1]) : 'ko'; return LS.indexOf(l) < 0 ? 'ko' : l; }
+    function css() { if (D.getElementById('gip-gt-css')) return; var s = D.createElement('style'); s.id = 'gip-gt-css';
+      s.textContent = '.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,#gip-gt{display:none!important}html,body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}'; (D.head || D.documentElement).appendChild(s); }
+    function apply(l) { if (l === 'ko') return; var t = 0; (function f() { var c = D.querySelector('select.goog-te-combo'); if (c && c.options.length > 1) { if (c.value !== l) { c.value = l; c.dispatchEvent(new Event('change')); } } else if (t++ < 60) setTimeout(f, 250); })(); }
+    function init() { if (!D.getElementById('gip-gt')) { var d = D.createElement('div'); d.id = 'gip-gt'; D.body.appendChild(d); try { new google.translate.TranslateElement({ pageLanguage: 'ko', autoDisplay: false }, 'gip-gt'); } catch (e) {} } apply(cur()); }
+    function load() { css(); if (window.google && google.translate && google.translate.TranslateElement) { init(); return; } if (D.getElementById('gip-gt-js')) return; window.__gipGTinit = init; var s = D.createElement('script'); s.id = 'gip-gt-js'; s.src = 'https://translate.google.com/translate_a/element.js?cb=__gipGTinit'; (D.head || D.documentElement).appendChild(s); }
+    function mark(l) { [].forEach.call(D.querySelectorAll('[data-gtl]'), function (a) { if (a.getAttribute('data-gtl') === l && !a.__seen) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); var f = D.querySelector('[data-gtl="' + l + '"]'); if (f) { [].forEach.call(D.querySelectorAll('[data-gtl]'), function (a) { a.removeAttribute('aria-current'); }); f.setAttribute('aria-current', 'true'); } }
+    function go(l) { if (l === 'ko') { var was = cur() !== 'ko' || /translated-/.test(D.documentElement.className); setC(null); mark('ko'); if (was) location.reload(); return; }
+      if (LS.indexOf(l) < 0) return; setC('/ko/' + l); mark(l); load(); apply(l); }
+    function bind(root) { root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-gtl]'); if (!a || a.getAttribute('data-gtl-href')) return; e.preventDefault(); go(a.getAttribute('data-gtl')); }); }
+    var q = new URLSearchParams(location.search).get('lang'); if (q && (q === 'ko' || LS.indexOf(q) >= 0)) { if (q === 'ko') setC(null); else setC('/ko/' + q); }
+    if (cur() !== 'ko') { css(); if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', load); else load(); }
+    return { go: go, cur: cur, bind: bind, mark: mark, list: LS };
+  })();
   function flags() {
     var slot = D.getElementById('gip-flag-slot');
     if (D.getElementById('gip-flags') || (D.getElementById('kwFlags') && !slot)) return;
