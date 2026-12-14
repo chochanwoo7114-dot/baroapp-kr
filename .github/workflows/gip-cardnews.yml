@@ -1,0 +1,49 @@
+name: GIP 카드뉴스 공장 (데일리머니·경제투데이 → 카드 6장 → 인스타·스레드)
+# 매일 07:05 · 12:05 · 18:05 KST. 우리 매체 새 기사만 카드로 만듭니다. 무료(GitHub Actions).
+# 선택 Secrets: GEMINI_API_KEY(각색, 무료 등급) · IG_TOKEN/IG_USER_ID · THREADS_TOKEN/THREADS_USER_ID — 없으면 카드만 만들어 갤러리에 올림.
+on:
+  schedule:
+    - cron: '5 22 * * *'
+    - cron: '5 3 * * *'
+    - cron: '5 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gip-cardnews
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 한글 글꼴·Pillow
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk >/dev/null
+          pip -q install pillow
+      - name: 새 기사 → 카드 만들기
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python ops/cardnews/cardnews.py
+      - name: 카드 저장·배포
+        run: |
+          git config user.name "gip-cardnews"
+          git config user.email "actions@users.noreply.github.com"
+          git add cardnews
+          git commit -m "카드뉴스 $(TZ=Asia/Seoul date '+%F %H:%M') [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push -q origin HEAD:main
+      - name: 인스타·스레드 송출(배포 확인 후)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+        run: |
+          python ops/cardnews/cardnews.py publish
+          git add cardnews/index.json
+          git commit -m "카드뉴스 송출 기록 [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push -q origin HEAD:main
