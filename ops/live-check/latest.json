@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-15 08:28 KST",
+ "checkedAt": "2026-12-15 08:52 KST",
  "sharedVersion": "1.21",
  "pass": 24,
  "total": 25,
@@ -194,7 +194,7 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       6539,
+       6542,
        117
       ]
      ],
@@ -943,8 +943,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "c0cfa40da7a5",
-    "live": "c0cfa40da7a5"
+    "raw": "eabf2680dd2c",
+    "live": "eabf2680dd2c"
    },
    "views": [
     {
