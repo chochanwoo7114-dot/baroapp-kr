@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 18:05 KST",
+ "checkedAt": "2026-12-14 20:41 KST",
  "sharedVersion": "1.20",
  "pass": 25,
  "total": 25,
@@ -850,8 +850,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "6486b9ced32e",
-    "live": "6486b9ced32e"
+    "raw": "d346d8189d4d",
+    "live": "d346d8189d4d"
    },
    "views": [
     {
@@ -1014,8 +1014,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "e9865e3cea8a",
-    "live": "e9865e3cea8a"
+    "raw": "7e18c70c5409",
+    "live": "7e18c70c5409"
    },
    "views": [
     {
