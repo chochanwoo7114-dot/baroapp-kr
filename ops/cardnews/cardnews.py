@@ -244,9 +244,22 @@ def post_form(url, data):
         return json.loads(r.read().decode())
 
 
+def get_json(url):
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
 def ig_carousel(urls, cap):
     tok, uid = os.environ.get('IG_TOKEN'), os.environ.get('IG_USER_ID')
-    if not (tok and uid): return 'DRY(Instagram 키 없음)'
+    if not tok: return 'DRY(Instagram 키 없음)'
+    if not uid:  # 사용자 ID 비어 있으면 토큰으로 자동 조회
+        q = urllib.parse.quote(tok)
+        if tok.startswith('IG'):
+            uid = get_json('https://graph.instagram.com/v21.0/me?fields=user_id&access_token=' + q).get('user_id')
+        else:
+            for pg in get_json('https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account&access_token=' + q).get('data', []):
+                if pg.get('instagram_business_account'): uid = pg['instagram_business_account']['id']; break
+        if not uid: return 'SKIP(인스타 계정 ID를 찾지 못함 — 페이지 연결 확인)'
     b = ('https://graph.instagram.com/v21.0/' if tok.startswith('IG') else 'https://graph.facebook.com/v21.0/') + uid  # IGAA(인스타 로그인)·EAA(페이스북 로그인) 토큰 모두 지원
     kids = [post_form(b + '/media', {'image_url': u, 'is_carousel_item': 'true', 'access_token': tok})['id'] for u in urls]
     time.sleep(10)
@@ -257,7 +270,8 @@ def ig_carousel(urls, cap):
 
 def threads_carousel(urls, cap):
     tok, uid = os.environ.get('THREADS_TOKEN'), os.environ.get('THREADS_USER_ID')
-    if not (tok and uid): return 'DRY(Threads 키 없음)'
+    if not tok: return 'DRY(Threads 키 없음)'
+    if not uid: uid = get_json('https://graph.threads.net/v1.0/me?fields=id&access_token=' + urllib.parse.quote(tok)).get('id', 'me')
     b = f'https://graph.threads.net/v1.0/{uid}'
     kids = [post_form(b + '/threads', {'media_type': 'IMAGE', 'image_url': u, 'is_carousel_item': 'true', 'access_token': tok})['id'] for u in urls]
     time.sleep(10)

@@ -1,6 +1,6 @@
 name: GIP 카드뉴스 공장 (데일리머니·경제투데이 → 카드 6장 → 인스타·스레드)
 # 매일 07:05 · 12:05 · 18:05 KST. 우리 매체 새 기사만 카드로 만듭니다. 무료(GitHub Actions).
-# 선택 Secrets: GEMINI_API_KEY(각색, 무료 등급) · IG_TOKEN/IG_USER_ID · THREADS_TOKEN/THREADS_USER_ID — 없으면 카드만 만들어 갤러리에 올림.
+# 선택 Secrets: GEMINI_API_KEY(각색, 무료 등급) · IG_TOKEN · THREADS_TOKEN (IG_USER_ID·THREADS_USER_ID는 비워 두면 토큰으로 자동 조회) — 없으면 카드만 만듦
 on:
   schedule:
     - cron: '5 22 * * *'
