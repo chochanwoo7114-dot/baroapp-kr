@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 23:21 KST",
+ "checkedAt": "2026-12-15 05:10 KST",
  "sharedVersion": "1.21",
  "pass": 25,
  "total": 25,
@@ -136,8 +136,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "82857ad1ada8",
-    "live": "82857ad1ada8"
+    "raw": "583c78a71221",
+    "live": "583c78a71221"
    },
    "views": [
     {
@@ -220,8 +220,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "82857ad1ada8",
-    "live": "82857ad1ada8"
+    "raw": "583c78a71221",
+    "live": "583c78a71221"
    },
    "views": [
     {
@@ -304,8 +304,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "505ccb8b953d",
-    "live": "505ccb8b953d"
+    "raw": "ef647507fdf5",
+    "live": "ef647507fdf5"
    },
    "views": [
     {
@@ -388,8 +388,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "95411b45998f",
-    "live": "95411b45998f"
+    "raw": "acc15465ed69",
+    "live": "acc15465ed69"
    },
    "views": [
     {
@@ -472,8 +472,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "933218431118",
-    "live": "933218431118"
+    "raw": "0d979b5bdb2f",
+    "live": "0d979b5bdb2f"
    },
    "views": [
     {
@@ -556,8 +556,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "334043c1fa8d",
-    "live": "334043c1fa8d"
+    "raw": "62c771c3cca4",
+    "live": "62c771c3cca4"
    },
    "views": [
     {
@@ -598,8 +598,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "cc283579bba4",
-    "live": "cc283579bba4"
+    "raw": "86fc7aa4b40b",
+    "live": "86fc7aa4b40b"
    },
    "views": [
     {
@@ -640,8 +640,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "c196a9e32876",
-    "live": "c196a9e32876"
+    "raw": "e41ee63308eb",
+    "live": "e41ee63308eb"
    },
    "views": [
     {
@@ -682,8 +682,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "3b669dced02d",
-    "live": "3b669dced02d"
+    "raw": "0057eab397b9",
+    "live": "0057eab397b9"
    },
    "views": [
     {
@@ -766,8 +766,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "f9b923fb9baa",
-    "live": "f9b923fb9baa"
+    "raw": "764b79e81343",
+    "live": "764b79e81343"
    },
    "views": [
     {
@@ -892,8 +892,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "18bc5829ea5d",
-    "live": "18bc5829ea5d"
+    "raw": "b32390550685",
+    "live": "b32390550685"
    },
    "views": [
     {
