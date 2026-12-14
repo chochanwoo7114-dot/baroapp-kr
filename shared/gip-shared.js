@@ -1,3 +1,29 @@
+/* gip-mk-card 2026-12-15: 24개 홈 마케팅 전용 에이전트(MK-01~24) 아침 회의 결과 — '오늘의 제안' 카드 */
+(function () {
+  try {
+    if (/(^|\.)claude\.ai$|claudeusercontent/.test(location.hostname)) return;
+    var d = new Date(Date.now() + 9 * 3600e3), stamp = '' + d.getUTCFullYear() + (d.getUTCMonth() + 1) + d.getUTCDate();
+    function here() { return location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, ''); }
+    function keys() { var h = here(), L = []; if (/gip-reserve/.test(h)) { var p = ''; try { p = new URLSearchParams(location.search).get('p') || ''; } catch (e) {} L.push('gip-reserve?p=' + p); } else L.push(h); if (h === 'bizauto.co.kr') L.push('bizauto.co.kr#webmall'); return L; }
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function render() {
+      var M = window.GIP_MK; if (!M || !M.items || document.getElementById('gip-mk')) return;
+      var cards = keys().map(function (k) { return M.items[k]; }).filter(Boolean); if (!cards.length) return;
+      var box = document.createElement('section'); box.id = 'gip-mk'; box.setAttribute('aria-label', '오늘의 제안');
+      box.innerHTML = cards.map(function (c) { return '<div class="gmk-c"><span class="gmk-k">오늘의 제안 · ' + esc(M.date || '') + '</span><b>' + esc(c.head) + '</b><p>' + esc(c.body) + '</p><a href="' + esc(c.href) + '"' + (/^https?:/.test(c.href) && c.href.indexOf(location.hostname) < 0 ? ' target="_blank" rel="noopener"' : '') + '>' + esc(c.cta) + ' →</a></div>'; }).join('');
+      var st = document.createElement('style'); st.id = 'gmk-css';
+      st.textContent = '#gip-mk{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));box-sizing:border-box}#gip-mk .gmk-c{border:2px solid #FCD34D;border-radius:16px;padding:14px 16px;background:#FFFBEB;color:#1F2937;font:15px/1.55 system-ui,"Noto Sans KR",sans-serif}#gip-mk .gmk-k{display:block;font-size:12px;font-weight:800;color:#92400E;letter-spacing:.02em}#gip-mk b{display:block;font-size:18px;margin:3px 0 2px;color:#111827}#gip-mk p{margin:0 0 8px}#gip-mk a{display:inline-block;min-height:40px;line-height:40px;padding:0 14px;border-radius:999px;background:#0F2A4A;color:#fff!important;font-weight:800;text-decoration:none}@media print{#gip-mk{display:none}}';
+      document.head.appendChild(st);
+      var Y = function (el) { return el.getBoundingClientRect().top + window.scrollY; };
+      var tops = [].slice.call(document.querySelectorAll('section, main > *, body > div > *, .hero, [class*=hero]')).filter(function (el) { var r = el.getBoundingClientRect(), cs = getComputedStyle(el); if (r.height < 160 || r.height > window.innerHeight * 2.2 || r.width < 300 || cs.position === 'fixed' || cs.position === 'sticky') return false; if (/gbw|gip-|gmk/.test(String(el.className) + ' ' + el.id) || el.closest('#gip-desk,.gbw,#gip-mk,nav,footer,form,dialog')) return false; var t = Y(el); return t < 1400 && t + r.height > 200; });
+      tops.sort(function (a, b) { return Y(a) - Y(b); });
+      var at = tops.filter(function (el) { return !tops.some(function (o) { return o !== el && o.contains(el); }); })[0];
+      if (at && at.parentNode) at.parentNode.insertBefore(box, at.nextSibling); else document.body.insertBefore(box, document.body.firstChild);
+    }
+    function go() { if (window.GIP_MK) return render(); var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/mk_today.js?d=' + stamp; s.async = true; s.onload = render; document.head.appendChild(s); }
+    if (document.readyState === 'complete') setTimeout(go, 300); else window.addEventListener('load', function () { setTimeout(go, 300); });
+  } catch (e) {}
+})();
 /* gip-artifact-fix 2026-12-15: 라이브 사이트에 남은 비공개 아티팩트 주소(claude.ai/artifact/…)를 공개 주소로 바꿈 — 방문자에게 '열리지 않는 링크' 차단 */
 (function () {
   try {
