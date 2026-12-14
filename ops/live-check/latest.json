@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 11:55 KST",
+ "checkedAt": "2026-12-14 14:18 KST",
  "sharedVersion": "1.20",
  "pass": 15,
  "total": 25,
@@ -399,8 +399,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "f244dadf6f6f",
-    "live": "f244dadf6f6f"
+    "raw": "95411b45998f",
+    "live": "95411b45998f"
    },
    "views": [
     {
@@ -445,8 +445,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "96280ab2de0a",
-    "live": "96280ab2de0a"
+    "raw": "59a480a6c376",
+    "live": "59a480a6c376"
    },
    "views": [
     {
@@ -487,8 +487,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "7471cfbdb80c",
-    "live": "7471cfbdb80c"
+    "raw": "933218431118",
+    "live": "933218431118"
    },
    "views": [
     {
