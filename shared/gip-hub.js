@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '2.4';
+  if (window.__gipHub) return; window.__gipHub = '1.7';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -398,6 +398,40 @@
     var p = D.createElement('p'); p.id = 'gip-slogan'; p.innerHTML = '<i>GIP</i><span>AI 시대 우리 모두 패러다임을 바꿔야 살아남는다</span>';
     h1.parentNode.insertBefore(p, h1);
   }
-  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  /* v1.7 (2026-12-14): 한류지금 K-컬처 24개 분야 배너 — 홈 중간중간 3개 + 24개 전체 띠 1개 */
+  var KW = [['kpop','K-pop','세계 차트를 흔드는 K-팝 소식','#D6264F'],['drama','K-drama','지금 세계가 정주행하는 K-드라마','#1F4FA8'],['music','K-music','OST부터 국악까지, 한국의 소리','#3B3F8F'],['food','K-food','김치에서 길거리 음식까지 K-푸드','#C98A00'],
+    ['beauty','K-beauty','전 세계가 따라 하는 K-뷰티 루틴','#D2558A'],['medical','K-medical','한국으로 오는 의료 여행','#0E8A6A'],['culture','K-culture','한글·예절·생활, 한국 문화 이야기','#B4441E'],['travel','K-travel','서울 너머, 외국인이 찾는 한국 여행','#2C8DC9'],
+    ['webtoon','K-webtoon','세계 독자를 사로잡은 K-웹툰','#7A3FC2'],['film','K-film','세계 영화제가 주목한 한국 영화','#5A5A5A'],['variety','K-variety','세계가 웃는 한국 예능','#E06C1F'],['fashion','K-fashion','서울 거리에서 시작된 K-패션','#A0306E'],
+    ['game','K-games','e스포츠 강국의 K-게임','#2E7D32'],['language','Korean','세계가 배우는 한국어','#00838F'],['books','K-books','번역으로 만나는 한국 문학','#6D4C41'],['art','K-art','한국 미술·공예의 아름다움','#8E7A1F'],
+    ['tech','K-tech','반도체·AI, 한국 기술의 현장','#0B5CAD'],['sports','K-sports','세계 무대를 누비는 한국 선수들','#C62828'],['heritage','K-heritage','한복·고궁, 한국의 유산','#8D2F2F'],['drinks','K-drinks','막걸리·전통주, 한국의 맛','#7A5C00'],
+    ['character','K-character','세계로 간 한국 캐릭터·애니','#E65A9A'],['study','Study in Korea','한국으로 오는 유학생 이야기','#1565C0'],['design','K-design','한국 디자인·건축의 힘','#37474F'],['startup','K-startup','세계로 뻗는 한국 스타트업','#00897B']];
+  function kwU(k) { return 'https://www.gipax.kr/kwave/?cat=' + k + '&utm_source=' + encodeURIComponent(location.hostname) + '&utm_medium=kband'; }
+  function kband() {
+    if (/\/kwave/.test(location.pathname) || D.getElementById('gip-kb-css')) return;
+    var st = D.createElement('style'); st.id = 'gip-kb-css';
+    st.textContent = '.gip-kb{max-width:1060px;margin:26px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}.gip-kb a{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(110deg,var(--kc) 0%,var(--kc) 38%,#14213D 100%);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(20,33,61,.18)}' +
+      '.gip-kb .kt{display:flex;flex-direction:column;gap:2px;min-width:0}.gip-kb small{font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.9}.gip-kb b{font-size:19px;line-height:1.35;word-break:keep-all}.gip-kb .kg{margin-left:auto;flex:0 0 auto;background:#fff;color:#14213D;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}.gip-kb a:hover .kg,.gip-kb a:focus-visible .kg{background:#FDE68A}.gip-kb .km{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:0 0 auto}' +
+      '.gip-kbs{max-width:1060px;margin:30px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}.gip-kbs h2{font-size:20px;margin:0 0 4px;color:#14213D;border:0;padding:0}.gip-kbs p{margin:0 0 10px;color:#475569;font-size:14px}.gip-kbs ul{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:172px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}' +
+      '.gip-kbs li{scroll-snap-align:start}.gip-kbs li a{display:flex;flex-direction:column;justify-content:space-between;height:112px;padding:12px;border-radius:14px;background:var(--kc);color:#fff;text-decoration:none;box-sizing:border-box}.gip-kbs li a small{font-size:11.5px;font-weight:800;letter-spacing:.06em;opacity:.9}.gip-kbs li a b{font-size:14px;line-height:1.35;word-break:keep-all}.gip-kbs li a:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}' +
+      '@media(max-width:600px){.gip-kb a{flex-wrap:wrap;gap:10px;padding:14px}.gip-kb b{font-size:16px}.gip-kb .kg{margin-left:0}.gip-kb .km{display:none}}@media print{.gip-kb,.gip-kbs{display:none}}';
+    D.head.appendChild(st);
+    var BAD2 = '#gip-hub,#gip-desk,#gip-end,footer,header,nav,#gip-fambanner,#gip-eco,.gbw-row,#gw-hook,#gip-flags,#legal,.gip-legal';
+    var secs = [].filter.call(D.querySelectorAll('main > section, body > section, main > div > section'), function (x) { return !x.closest(BAD2) && !x.hidden && x.getBoundingClientRect().height > 120 && !x.matches(BAD2); });
+    if (secs.length < 4) secs = [].filter.call(D.querySelectorAll('section'), function (x) { return !(x.parentElement && x.parentElement.closest('section')) && !x.closest(BAD2) && !x.hidden && x.getBoundingClientRect().height > 120 && !x.matches(BAD2); });
+    if (secs.length < 4) return;
+    var key = location.hostname + location.pathname, hi = 0; for (var i = 0; i < key.length; i++) hi += key.charCodeAt(i);
+    var day = Math.floor((Date.now() + 324e5) / 864e5), base = (hi + day * 3) % KW.length;
+    [0.25, 0.5, 0.75].forEach(function (f, j) {
+      var k = KW[(base + j * 8) % KW.length], tgt = secs[Math.max(1, Math.min(Math.floor(secs.length * f), secs.length - 1))];
+      var w = D.createElement('aside'); w.className = 'gip-kb'; w.setAttribute('aria-label', '한류지금 ' + k[1]);
+      w.innerHTML = '<a href="' + kwU(k[0]) + '" style="--kc:' + k[3] + '"><span class="km" aria-hidden="true">K</span><span class="kt"><small>한류지금 · ' + k[1] + '</small><b>' + k[2] + '</b></span><span class="kg">보러 가기 →</span></a>';
+      tgt.parentNode.insertBefore(w, tgt);
+    });
+    var mid = secs[Math.max(1, Math.floor(secs.length * 0.62))];
+    var S = D.createElement('section'); S.className = 'gip-kbs'; S.setAttribute('aria-labelledby', 'gip-kbs-t');
+    S.innerHTML = '<h2 id="gip-kbs-t">한류지금 · K-컬처 24개 분야</h2><p>세계 24개국이 지금 보는 한국 — 분야를 누르면 소식·영상·팬 이야기가 열립니다.</p><ul>' + KW.map(function (k) { return '<li><a href="' + kwU(k[0]) + '" style="--kc:' + k[3] + '"><small>' + k[1] + '</small><b>' + k[2] + '</b></a></li>'; }).join('') + '</ul>';
+    mid.parentNode.insertBefore(S, mid.nextSibling);
+  }
+  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
