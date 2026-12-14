@@ -58,6 +58,7 @@
     '#gip-hub-pn .sg{max-width:1200px;margin:0 auto;padding:0 16px 8px;color:#475569}#gip-hub-pn .seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-width:1200px;margin:0 auto;padding:0 16px 10px}#gip-hub-pn .seg button{text-align:left;border:1px solid #dbe3ee;background:#fff;border-radius:14px;padding:12px;cursor:pointer;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-hub-pn .seg button b{display:block;color:#0F2A4A;font-size:15px}#gip-hub-pn .seg button span{color:#64748b;font-size:13px}#gip-hub-pn .seg button.on{border:2px solid #0F2A4A;background:#FFFBEB}' +
     '#gip-note{background:#0F2A4A;color:#FDE68A;font:600 13.5px/1.4 "Noto Sans KR",system-ui,sans-serif;text-align:center;padding:8px 40px 8px 12px;position:relative}#gip-note a{color:#fff;text-decoration:underline}#gip-note button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#FDE68A;font-size:16px;cursor:pointer}' +
     '#gip-end{max-width:1100px;margin:36px auto;padding:0 16px;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-end .in{background:linear-gradient(135deg,#0F2A4A,#1e3a5f);color:#fff;border-radius:20px;padding:28px 22px;text-align:center}#gip-end h2{margin:0 0 8px;font-size:24px;color:#fff;border:0;padding:0}#gip-end p{margin:0 0 16px;color:#cbd5e1}#gip-end .go{display:inline-block;background:#FDE68A;color:#0F2A4A;border-radius:999px;padding:12px 24px;font-weight:800;text-decoration:none}#gip-end .tr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:18px;font-size:12.5px;color:#cbd5e1}' +
+    'html{overflow-x:clip}@supports not (overflow:clip){html,body{overflow-x:hidden}}' +
     '@media print{#gip-hub,#gip-note,#gip-end{display:none!important}}';
   function q(s, r) { return (r || D).querySelectorAll(s); }
   function hdr() { var h = D.querySelector('body > header, header.site-head, header'); return h && h.parentNode && !h.closest('section,article,#gip-hub') ? h : null; }
@@ -281,6 +282,65 @@
     function place() { var a = D.getElementById('gip-alert'); if (a && innerWidth > 600) a.style.right = (q.offsetWidth + 24) + 'px'; }
     place(); setTimeout(place, 1500); setTimeout(place, 4000); addEventListener('resize', place);
   }
-  function go() { books(); build(); note(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
+
+  /* v1.6 (2026-12-14): 상단 12개국 국기 번역 띠 + 전화번호 AI 자동 응답 */
+  var FL = [['us','English','en'],['jp','日本語','ja'],['cn','简体中文','zh-CN'],['tw','繁體中文','zh-TW'],['vn','Tiếng Việt','vi'],['th','ไทย','th'],['id','Bahasa Indonesia','id'],['in','हिन्दी','hi'],['de','Deutsch','de'],['fr','Français','fr'],['es','Español','es'],['sa','العربية','ar']];
+  var onPx = /\.translate\.goog$/.test(location.hostname);
+  function orig() { if (!onPx) return { h: location.hostname, p: location.pathname, q: location.search };
+    var h = location.hostname.replace(/\.translate\.goog$/, '').replace(/--/g, '\u0000').replace(/-/g, '.').replace(/\u0000/g, '-');
+    return { h: h, p: location.pathname, q: location.search.replace(/[?&]_x_tr_[^&]*/g, '').replace(/^&/, '?') }; }
+  function trU(l) { var o = orig(); if (l === 'ko') return 'https://' + o.h + o.p + o.q;
+    if (l === 'en' && /globalinvestpartner\.com$/.test(o.h) && (o.p === '/' || o.p === '/index.html')) return 'https://globalinvestpartner.com/en/';
+    return 'https://' + o.h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog' + o.p + o.q + (o.q ? '&' : '?') + '_x_tr_sl=ko&_x_tr_tl=' + l + '&_x_tr_hl=' + l + '&_x_tr_pto=wapp'; }
+  function flags() {
+    if (D.getElementById('gip-flags') || D.getElementById('kwFlags')) return;
+    var cur = new URLSearchParams(location.search).get('_x_tr_tl') || 'ko';
+    var st = D.createElement('style'); st.id = 'gip-flags-css';
+    st.textContent = '#gip-flags{background:#0A1E37;color:#E2E8F0;font:600 12.5px/1 "Noto Sans KR",system-ui,sans-serif}#gip-flags .fw{max-width:1200px;margin:0 auto;padding:6px 12px;display:flex;align-items:center;justify-content:flex-end;gap:6px;overflow-x:auto;scrollbar-width:none}#gip-flags .fw::-webkit-scrollbar{display:none}' +
+      '#gip-flags .fl{color:#FDE68A;white-space:nowrap;margin-right:4px}#gip-flags a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:5px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);text-decoration:none;color:#fff}' +
+      '#gip-flags a img{width:22px;height:15px;border-radius:2px;display:block;object-fit:cover}#gip-flags a:hover,#gip-flags a:focus-visible{border-color:#FDE68A;outline:none;background:rgba(253,230,138,.15)}#gip-flags a[aria-current]{border-color:#FDE68A;box-shadow:0 0 0 2px rgba(253,230,138,.35)}#gip-flags a.ko{width:auto;padding:0 8px;font-size:12px}' +
+      '@media(max-width:600px){#gip-flags .fw{justify-content:flex-start}#gip-flags .fl{display:none}}@media print{#gip-flags{display:none}}';
+    D.head.appendChild(st);
+    var h = '<div class="fw"><span class="fl">🌐 12개국 언어로 보기</span>' + (onPx ? '<a class="ko" href="' + trU('ko') + '" lang="ko"><img src="https://baroapp.kr/brand/flags/kr.svg" alt="" width="22" height="15">&nbsp;원문</a>' : '');
+    FL.forEach(function (f) { h += '<a href="' + trU(f[2]) + '" lang="' + f[2] + '" title="' + f[1] + '" aria-label="' + f[1] + '로 보기"' + (f[2] === cur ? ' aria-current="true"' : '') + '><img src="https://baroapp.kr/brand/flags/' + f[0] + '.svg" alt="" width="22" height="15" decoding="async"></a>'; });
+    h += '</div>';
+    var en = D.getElementById('gip-en-bar');
+    var b = D.createElement('div'); b.id = 'gip-flags'; b.setAttribute('role', 'navigation'); b.setAttribute('aria-label', '12개국 언어 번역'); b.innerHTML = h;
+    if (en) { en.innerHTML = ''; en.appendChild(b); en.style.setProperty('padding', '0', 'important'); en.style.setProperty('background', 'transparent', 'important'); }
+    else if (bar && bar.parentNode) { var nt = D.getElementById('gip-note'); bar.parentNode.insertBefore(b, nt && nt.parentNode === bar.parentNode ? nt : bar); }
+    else D.body.insertBefore(b, D.body.firstChild);
+  }
+  function telAI() {
+    if (window.__gipTelAI) return; window.__gipTelAI = 1;
+    var st = D.createElement('style'); st.id = 'gip-tel-css';
+    st.textContent = '#gip-tel{position:fixed;inset:0;z-index:2147483100;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}#gip-tel[hidden]{display:none}#gip-tel .tb{background:#fff;color:#0f172a;border-radius:18px;max-width:380px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:"Noto Sans KR",system-ui,sans-serif}' +
+      '#gip-tel h2{margin:0 0 4px;font-size:18px;color:#0F2A4A}#gip-tel p{margin:0 0 14px;color:#475569;font-size:14px;line-height:1.55}#gip-tel .ta{display:grid;gap:8px}#gip-tel .ta a,#gip-tel .ta button{display:block;text-align:center;border-radius:12px;padding:12px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:0}#gip-tel .t1{background:#0F2A4A;color:#FDE68A}#gip-tel .t2{background:#F1F5F9;color:#0F2A4A;border:1px solid #CBD5E1!important}#gip-tel .t3{background:none;color:#64748b;font-weight:600!important;font-size:13px!important}#gip-tel small{display:block;margin-top:10px;color:#64748b;font-size:12px;line-height:1.5}';
+    D.head.appendChild(st);
+    var m = D.createElement('div'); m.id = 'gip-tel'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'gip-tel-t');
+    m.innerHTML = '<div class="tb"><h2 id="gip-tel-t">📞 <span></span></h2><p>전화 전에 <b>AI 자동 응답</b>이 24시간 먼저 답해 드립니다. 해결이 안 되면 대화 내용을 담당자에게 넘겨 드립니다.</p><div class="ta"><button type="button" class="t1">🤖 AI 자동 응답으로 바로 묻기</button><a class="t2" href="#">전화 걸기</a><button type="button" class="t3">닫기</button></div><small>AI 답변은 안내용이며, 가격·계약·환불 같은 중요한 내용은 담당자가 다시 확인해 드립니다.</small></div>';
+    D.body.appendChild(m);
+    var lab = m.querySelector('h2 span'), call = m.querySelector('.t2'), last = null;
+    function close() { m.hidden = true; if (last) try { last.focus(); } catch (x) {} }
+    m.querySelector('.t3').addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+    call.addEventListener('click', function () { m.__ok = 1; setTimeout(close, 50); });
+    m.querySelector('.t1').addEventListener('click', function () {
+      close(); var topic = lab.textContent;
+      var fab = D.querySelector('.csd-fab, #csd-fab, [data-csd-open], .aic-fab');
+      if (fab) { fab.click(); setTimeout(function () { var i = D.querySelector('#csd .csd-in input, #csd .csd-in textarea, .csd-in input, .csd-in textarea'); if (i) { i.value = topic + ' 관련 문의: '; i.focus(); } }, 400); }
+      else location.href = 'mailto:news@dailypress.co.kr?subject=' + encodeURIComponent('[' + topic + '] 문의');
+    });
+    D.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"]'); if (!a || m.contains(a)) return;
+      e.preventDefault(); last = a;
+      var row = a.closest('li,div,p') || a, t = (row.textContent || '').replace(/\s+/g, ' ').trim();
+      var nm = (t.match(/(대표전화|상품개발실|제휴[ ·/]*협력[^0-9]*|소비자 불만[^0-9]*|해외 협력[^0-9]*)/) || [])[1] || '전화 문의';
+      lab.textContent = nm.replace(/[:\s]+$/, '') + ' · ' + a.getAttribute('href').replace('tel:', '').replace(/^(02)(\d{3})(\d{4})$/, '$1-$2-$3');
+      call.setAttribute('href', a.getAttribute('href'));
+      m.hidden = false; m.querySelector('.t1').focus();
+    }, true);
+  }
+  function go() { books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); }, ms); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
