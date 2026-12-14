@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 09:49 KST",
+ "checkedAt": "2026-12-14 11:55 KST",
  "sharedVersion": "1.20",
  "pass": 15,
  "total": 25,
@@ -136,8 +136,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "c1f8a8f066a8",
-    "live": "c1f8a8f066a8"
+    "raw": "82857ad1ada8",
+    "live": "82857ad1ada8"
    },
    "views": [
     {
@@ -220,8 +220,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "c1f8a8f066a8",
-    "live": "c1f8a8f066a8"
+    "raw": "82857ad1ada8",
+    "live": "82857ad1ada8"
    },
    "views": [
     {
@@ -357,8 +357,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "897732ccfeaa",
-    "live": "897732ccfeaa"
+    "raw": "7e49f6f953d2",
+    "live": "7e49f6f953d2"
    },
    "views": [
     {
@@ -571,8 +571,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "8befcd93a6c3",
-    "live": "8befcd93a6c3"
+    "raw": "c4c38ee41f9f",
+    "live": "c4c38ee41f9f"
    },
    "views": [
     {
@@ -613,8 +613,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "eeac44019354",
-    "live": "eeac44019354"
+    "raw": "cc283579bba4",
+    "live": "cc283579bba4"
    },
    "views": [
     {
@@ -655,8 +655,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "ba46299e1226",
-    "live": "ba46299e1226"
+    "raw": "c196a9e32876",
+    "live": "c196a9e32876"
    },
    "views": [
     {
@@ -697,8 +697,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "e06b805cfd1d",
-    "live": "e06b805cfd1d"
+    "raw": "e027d7a463f3",
+    "live": "e027d7a463f3"
    },
    "views": [
     {
@@ -923,8 +923,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "d4b949f3d117",
-    "live": "d4b949f3d117"
+    "raw": "51ecd52f59df",
+    "live": "51ecd52f59df"
    },
    "views": [
     {
