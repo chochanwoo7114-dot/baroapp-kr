@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-14 20:41 KST",
- "sharedVersion": "1.20",
+ "checkedAt": "2026-12-14 22:30 KST",
+ "sharedVersion": "1.21",
  "pass": 25,
  "total": 25,
  "results": [
@@ -514,8 +514,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "1d61483c6640",
-    "live": "1d61483c6640"
+    "raw": "138cf335751e",
+    "live": "138cf335751e"
    },
    "views": [
     {
@@ -527,7 +527,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "BIZAUTO 비즈오토 | 반복 업무는 엔진에 — 중소기업 업무 자동화 실행 엔진",
+     "title": "BIZAUTO 비즈오토 | 반복 업무는 AI 엔진에 — 중소기업 업무 자동화 실행 엔진",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -541,7 +541,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "BIZAUTO 비즈오토 | 반복 업무는 엔진에 — 중소기업 업무 자동화 실행 엔진",
+     "title": "BIZAUTO 비즈오토 | 반복 업무는 AI 엔진에 — 중소기업 업무 자동화 실행 엔진",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -766,8 +766,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "b0ea6dcca1ea",
-    "live": "b0ea6dcca1ea"
+    "raw": "f9b923fb9baa",
+    "live": "f9b923fb9baa"
    },
    "views": [
     {
@@ -985,7 +985,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "BIZAUTO 비즈오토 | 반복 업무는 엔진에 — 중소기업 업무 자동화 실행 엔진",
+     "title": "AI 웹스튜디오 | 홈페이지·광고 제작 — GIP-QUANTUM",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -999,7 +999,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "BIZAUTO 비즈오토 | 반복 업무는 엔진에 — 중소기업 업무 자동화 실행 엔진",
+     "title": "AI 웹스튜디오 | 홈페이지·광고 제작 — GIP-QUANTUM",
      "gaps": [],
      "errors": [],
      "fails": []
