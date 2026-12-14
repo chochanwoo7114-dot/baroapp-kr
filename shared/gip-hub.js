@@ -106,7 +106,7 @@
   }
   function open(k) {
     for (var x in P) { P[x].classList.toggle('on', x === k); B[x].setAttribute('aria-expanded', x === k ? 'true' : 'false'); }
-    D.getElementById('gip-hub-tt').textContent = B[k].firstChild.textContent;
+    var tt = D.getElementById('gip-hub-tt'); if (tt && B[k] && B[k].firstChild) tt.textContent = B[k].firstChild.textContent;
     pn.hidden = false; pn.scrollTop = 0;
     try { var hub = D.getElementById('gip-hub'), hr = hub.getBoundingClientRect(), stTop = parseFloat(getComputedStyle(hub).top) || 0; if (getComputedStyle(hub).position === 'sticky' && hr.top > stTop + 40) window.scrollBy(0, hr.top - stTop); } catch (x) {}
     fitPn(); setTimeout(fitPn, 120);
