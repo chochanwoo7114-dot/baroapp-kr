@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14 14:46 KST",
+ "checkedAt": "2026-12-14 16:00 KST",
  "sharedVersion": "1.20",
  "pass": 25,
  "total": 25,
@@ -262,8 +262,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "661d8d2d5d28",
-    "live": "661d8d2d5d28"
+    "raw": "66c6b1f996b5",
+    "live": "66c6b1f996b5"
    },
    "views": [
     {
@@ -556,8 +556,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "c4c38ee41f9f",
-    "live": "c4c38ee41f9f"
+    "raw": "334043c1fa8d",
+    "live": "334043c1fa8d"
    },
    "views": [
     {
@@ -724,8 +724,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "cd919923a1d5",
-    "live": "cd919923a1d5"
+    "raw": "95f827a108c7",
+    "live": "95f827a108c7"
    },
    "views": [
     {
@@ -766,8 +766,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "0abfbf305c44",
-    "live": "0abfbf305c44"
+    "raw": "b0ea6dcca1ea",
+    "live": "b0ea6dcca1ea"
    },
    "views": [
     {
