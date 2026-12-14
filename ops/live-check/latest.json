@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-14 14:33 KST",
+ "checkedAt": "2026-12-14 14:46 KST",
  "sharedVersion": "1.20",
- "pass": 15,
+ "pass": 25,
  "total": 25,
  "results": [
   {
@@ -274,13 +274,11 @@
      "deskRows": 2,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -290,20 +288,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "1280px 가로 넘침",
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.fingame.kr/",
@@ -337,19 +330,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "FINGAME 핀게임 — 게임으로 배우는 무료 금융 교육 (GIP)",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://kidsmoneyai.com/",
@@ -425,19 +414,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://policyfund.co.kr/",
@@ -697,8 +682,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "e027d7a463f3",
-    "live": "e027d7a463f3"
+    "raw": "3b669dced02d",
+    "live": "3b669dced02d"
    },
    "views": [
     {
@@ -765,19 +750,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/lifesignal/",
@@ -811,19 +792,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "삶의 신호 · AI 사주·운세·타로",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/kbeauty",
@@ -857,19 +834,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "뷰티수출관 — K-뷰티 아마존·월마트 수출 대행 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/dub",
@@ -903,19 +876,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://matgimai.com/",
@@ -949,19 +918,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "맡김AI (Matgim AI) — 말 한마디면, 일이 끝나 있습니다 | 한국형 AI 비서",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://gipguard.kr/",
@@ -995,19 +960,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "GIP 보안관 — 중소기업 4대 보안 상품 · 무료 공격표면 점검 · 3중 방화벽 · 양자내성암호",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://bizauto.co.kr/#webmall",
@@ -1079,19 +1040,15 @@
      "deskRows": 6,
      "rail": 24,
      "saju": true,
-     "overflow": true,
+     "overflow": false,
      "title": "한류지금 HALLYU NOW · The Korean Wave — 전 세계 팬이 보는 한국, 소식·영상·팬 이",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   }
  ]
 }
