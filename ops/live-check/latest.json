@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-15 05:10 KST",
+ "checkedAt": "2026-12-15 05:29 KST",
  "sharedVersion": "1.21",
  "pass": 25,
  "total": 25,
@@ -262,8 +262,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "66c6b1f996b5",
-    "live": "66c6b1f996b5"
+    "raw": "91639fa984e3",
+    "live": "91639fa984e3"
    },
    "views": [
     {
@@ -766,8 +766,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "764b79e81343",
-    "live": "764b79e81343"
+    "raw": "5081f8c54de1",
+    "live": "5081f8c54de1"
    },
    "views": [
     {
@@ -892,8 +892,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "b32390550685",
-    "live": "b32390550685"
+    "raw": "2eb7e860f3c7",
+    "live": "2eb7e860f3c7"
    },
    "views": [
     {
