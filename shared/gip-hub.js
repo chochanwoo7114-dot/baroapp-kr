@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '2.3';
+  if (window.__gipHub) return; window.__gipHub = '2.4';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -388,6 +388,16 @@
     e.addEventListener('click', function (ev) { if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; } }, true);
     e.addEventListener('dragstart', function (ev) { if (down) ev.preventDefault(); });
   }
-  function go() { try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  /* 2026-12-14: 24개 홈 상단 박스 공통 문구 */
+  function slogan() {
+    if (D.getElementById('gip-slogan')) return;
+    var h1 = D.querySelector('main h1, body h1'); if (!h1) return;
+    if (!D.getElementById('gip-slogan-css')) { var st = D.createElement('style'); st.id = 'gip-slogan-css';
+      st.textContent = '#gip-slogan{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 16px;border-radius:999px;background:#1B2A6B;color:#FDE68A;font:800 clamp(13px,1.6vw,16px)/1.35 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;box-shadow:0 6px 18px rgba(27,42,107,.25);max-width:100%;word-break:keep-all;text-align:left}#gip-slogan i{font-style:normal;background:#FDE68A;color:#1B2A6B;border-radius:999px;padding:1px 8px;font-size:.8em;flex:none}';
+      D.head.appendChild(st); }
+    var p = D.createElement('p'); p.id = 'gip-slogan'; p.innerHTML = '<i>GIP</i><span>AI 시대 우리 모두 패러다임을 바꿔야 살아남는다</span>';
+    h1.parentNode.insertBefore(p, h1);
+  }
+  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
