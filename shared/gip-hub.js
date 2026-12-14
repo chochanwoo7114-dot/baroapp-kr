@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '2.2';
+  if (window.__gipHub) return; window.__gipHub = '2.3';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -363,7 +363,7 @@
     var all = D.querySelectorAll('body *'), n = 0;
     for (var i = 0; i < all.length && n < 400; i++) {
       var e = all[i]; if (e.__gipHs || e.closest('svg')) continue;
-      if (e.scrollWidth <= e.clientWidth + 8 || e.clientWidth < 120) continue;
+      if (e.scrollWidth <= e.clientWidth + 40 || e.clientWidth < 120 || e.clientHeight > 420) continue;
       var cs = getComputedStyle(e); if (!/(auto|scroll)/.test(cs.overflowX)) continue;
       e.__gipHs = 1; n++; e.classList.add('gip-hs'); hsWire(e);
     }
@@ -371,6 +371,7 @@
   function hsWire(e) {
     e.addEventListener('wheel', function (ev) {
       if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+      if (e.clientHeight > Math.min(420, window.innerHeight * 0.5) || e.closest('#gip-hub, header, nav')) return;
       if (e.scrollWidth <= e.clientWidth + 4) return;
       if (e.scrollHeight > e.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(e).overflowY)) return;
       var d = ev.deltaY * (ev.deltaMode === 1 ? 32 : 1), max = e.scrollWidth - e.clientWidth;
