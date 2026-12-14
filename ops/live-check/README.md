@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-15 05:54 KST
+- 점검 시각: 2026-12-15 06:30 KST
 - 공통 레이어: v1.21
-- 통과: **23 / 25**
+- 통과: **24 / 25**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | https://www.gipax.kr/content | ✅ | same | - |
 | https://www.gipax.kr/creator | ✅ | same | - |
 | https://www.gipax.kr/meditour | ✅ | same | - |
-| https://www.gipax.kr/lifesignal/ | ❌ | differs | 라이브≠원본(배포 지연 또는 다른 작업 덮어쓰기) |
+| https://www.gipax.kr/lifesignal/ | ✅ | same | - |
 | https://www.gipax.kr/kbeauty | ✅ | same | - |
 | https://www.gipax.kr/dub | ✅ | same | - |
 | https://matgimai.com/ | ✅ | same | - |
