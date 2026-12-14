@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '2.0';
+  if (window.__gipHub) return; window.__gipHub = '2.1';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -165,7 +165,7 @@
     '#gip-book5 *{box-sizing:border-box}#gip-book5 .h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-bottom:14px}' +
     '#gip-book5 .h small{color:#B45309;font-weight:800;letter-spacing:.08em;font-size:12.5px}#gip-book5 .h h2{margin:4px 0 0;font-size:clamp(20px,2.6vw,26px);line-height:1.3;color:#0F2A4A}' +
     '#gip-book5 .h a{color:#0F2A4A;font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid #0F2A4A;border-radius:999px;padding:8px 14px;white-space:nowrap}' +
-    '#gip-book5 .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}' +
+    '#gip-book5 .g{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}' +
     '#gip-book5 .c{display:flex;flex-direction:column;background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(15,42,74,.07)}' +
     '#gip-book5 .cv{position:relative;width:100%;aspect-ratio:300/445;border-radius:6px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.22);background:#0F2A4A}' +
     '#gip-book5 .cv img{display:block;width:100%;height:100%;object-fit:cover}#gip-book5 .cv i{position:absolute;left:6px;top:6px;font:800 11px/1 "Noto Sans KR",sans-serif;font-style:normal;background:#FDE68A;color:#0F2A4A;border-radius:999px;padding:5px 8px}' +
@@ -174,7 +174,7 @@
     '#gip-book5 .p{border:1px solid #0F2A4A;border-radius:10px;padding:9px;background:#f8fafc;font-size:13px}' +
     '#gip-book5 .p .r{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}#gip-book5 .p .r span{color:#475569}#gip-book5 .p .r b{font-variant-numeric:tabular-nums}' +
     '#gip-book5 .p .q{display:inline-flex;align-items:center;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff}#gip-book5 .p .q button{width:28px;height:28px;border:0;background:#fff;font:800 15px sans-serif;color:#0F2A4A;cursor:pointer}#gip-book5 .p .q output{min-width:24px;text-align:center;font-weight:800}' +
-    '#gip-book5 .p .m{display:flex;gap:4px;margin:4px 0 8px}#gip-book5 .p .m label{flex:1;text-align:center;border:1px solid #cbd5e1;border-radius:7px;padding:5px 0;font-size:12px;cursor:pointer;background:#fff;color:#0F2A4A}' +
+    '#gip-book5 .p .m{display:flex;gap:4px;margin:4px 0 8px}#gip-book5 .p .m label{position:relative;flex:1;text-align:center;border:1px solid #cbd5e1;border-radius:7px;padding:5px 0;font-size:12px;cursor:pointer;background:#fff;color:#0F2A4A}' +
     '#gip-book5 .p .m input{position:absolute;opacity:0;pointer-events:none}#gip-book5 .p .m label:has(input:checked){background:#0F2A4A;color:#FDE68A;border-color:#0F2A4A;font-weight:800}#gip-book5 .p .m label:focus-within{outline:2px solid #1D4ED8;outline-offset:1px}' +
     '#gip-book5 .p .t{border-top:1px dashed #cbd5e1;padding-top:6px}#gip-book5 .p .t b{font-size:15px;color:#0F2A4A}#gip-book5 .p .t .dc{color:#B45309}' +
     '#gip-book5 .p a.buy{display:block;text-align:center;background:#0F2A4A;color:#FDE68A;border-radius:8px;padding:10px 0;font-weight:800;font-size:14.5px;text-decoration:none;margin-top:6px}#gip-book5 .p a.buy:hover{background:#163b66}' +
