@@ -81,7 +81,7 @@
       li += '<li class="' + (dt ? 'ok' : '') + '"><i class="n">' + (j + 1) + '</i><div><b>' + e(d.it[j][0]) + '</b><span>' + e(d.it[j][1]) + '</span><em>' + (dt ? '적용 완료 ' + e(dt.slice(5).replace('-', '/')) : '적용 예정 · 에이전트 협의 중') + '</em></div></li>'; }
     w.innerHTML = '<div class="gw"><div class="gh"><small>VENTURE GROWTH ENGINE 10</small><h3>' + e(d.co) + '의 성장 동력 10가지 → ' + e(d.home) + '에 이렇게 적용합니다</h3><p>' + e(d.why) + '</p><span class="tag">' + e(d.grp) + '</span>' + '<div class="pg"><span>적용 진행 ' + done + ' / 10</span><i><b style="width:' + (done * 10) + '%"></b></i></div></div>' +
       '<ol>' + li + '</ol>' + (i ? '' : mo(d)) + '<div class="ft"><button type="button" aria-expanded="false">10가지 모두 보기</button><a href="https://baroapp.kr/growth24/" target="_blank" rel="noopener">24개 벤처기업 × 24개 홈 전체 보기 →</a>' +
-      '<p>공개된 보도·기업 자료를 바탕으로 GIP가 정리한 벤치마킹입니다. 해당 기업과 제휴·후원 관계가 아니며, 투자 권유가 아닙니다.' + (d.src ? ' <a href="' + e(d.src) + '" target="_blank" rel="noopener nofollow">근거 기사</a>' : '') + '</p></div></div>';
+      '<p>공개된 보도·기업 자료를 바탕으로 GIP가 정리한 성장 사례 분석입니다. 해당 기업과 제휴·후원 관계가 아니며, 투자 권유가 아닙니다.' + (d.src ? ' <a href="' + e(d.src) + '" target="_blank" rel="noopener nofollow">근거 기사</a>' : '') + '</p></div></div>';
     bindShare(w, d);
     var b = w.querySelector('.ft button');
     b.addEventListener('click', function () { var c = w.classList.toggle('cl'); b.textContent = c ? '10가지 모두 보기' : '접기'; b.setAttribute('aria-expanded', c ? 'false' : 'true'); });
