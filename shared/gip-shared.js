@@ -33,8 +33,8 @@
     function go(l) { if (window.__kwGo && window.__kwGo(l)) return; if (l === 'ko') { var was = cur() !== 'ko' || /translated-/.test(D.documentElement.className); setC(null); mark('ko'); if (was) location.reload(); return; }
       if (LS.indexOf(l) < 0) return; setC('/ko/' + l); mark(l); load(); apply(l); }
     function bind(root) { root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-gtl]'); if (!a || a.getAttribute('data-gtl-href')) return; e.preventDefault(); go(a.getAttribute('data-gtl')); }); }
-    var q = new URLSearchParams(location.search).get('lang'); if (q && (q === 'ko' || LS.indexOf(q) >= 0)) { if (q === 'ko') setC(null); else setC('/ko/' + q); }
-    if (cur() !== 'ko') { css(); if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', load); else load(); }
+    var q = new URLSearchParams(location.search).get('gtl'); if (q && (q === 'ko' || LS.indexOf(q) >= 0)) { if (q === 'ko') setC(null); else setC('/ko/' + q); }
+    var did = 0; function auto() { if (did++ || window.__kwCur || cur() === 'ko') return; load(); } if (cur() !== 'ko') { css(); D.addEventListener('DOMContentLoaded', auto); setTimeout(auto, 1200); }
     return { go: go, cur: cur, bind: bind, mark: mark, list: LS };
   })();
   if (window.__gipShared) return; window.__gipShared = 'v1.19'; window.__gipBooksOff = !/gip-reserve/.test(location.pathname);  // v1.14: 홈 안 책 목록 대신 대표 도서 1권 + BOOK STORE 링크
