@@ -305,7 +305,8 @@
     if (l === 'en' && /globalinvestpartner\.com$/.test(o.h) && (o.p === '/' || o.p === '/index.html')) return 'https://globalinvestpartner.com/en/';
     return 'https://' + o.h.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog' + o.p + o.q + (o.q ? '&' : '?') + '_x_tr_sl=ko&_x_tr_tl=' + l + '&_x_tr_hl=' + l + '&_x_tr_pto=wapp'; }
   function flags() {
-    if (D.getElementById('gip-flags') || D.getElementById('kwFlags')) return;
+    var slot = D.getElementById('gip-flag-slot');
+    if (D.getElementById('gip-flags') || (D.getElementById('kwFlags') && !slot)) return;
     var cur = new URLSearchParams(location.search).get('_x_tr_tl') || 'ko';
     var st = D.createElement('style'); st.id = 'gip-flags-css';
     st.textContent = '#gip-flags{background:#0A1E37;color:#E2E8F0;font:600 12.5px/1 "Noto Sans KR",system-ui,sans-serif}#gip-flags .fw{max-width:1200px;margin:0 auto;padding:6px 12px;display:flex;align-items:center;justify-content:flex-end;gap:6px;overflow-x:auto;scrollbar-width:none}#gip-flags .fw::-webkit-scrollbar{display:none}' +
@@ -318,7 +319,8 @@
     h += '</div>';
     var en = D.getElementById('gip-en-bar');
     var b = D.createElement('div'); b.id = 'gip-flags'; b.setAttribute('role', 'navigation'); b.setAttribute('aria-label', '24개국 언어 번역'); b.innerHTML = h;
-    if (en) { en.innerHTML = ''; en.appendChild(b); en.style.setProperty('padding', '0', 'important'); en.style.setProperty('background', 'transparent', 'important'); }
+    if (slot) { slot.appendChild(b); }
+    else if (en) { en.innerHTML = ''; en.appendChild(b); en.style.setProperty('padding', '0', 'important'); en.style.setProperty('background', 'transparent', 'important'); }
     else if (bar && bar.parentNode) { var nt = D.getElementById('gip-note'); bar.parentNode.insertBefore(b, nt && nt.parentNode === bar.parentNode ? nt : bar); }
     else D.body.insertBefore(b, D.body.firstChild);
   }
