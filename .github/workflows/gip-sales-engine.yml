@@ -39,7 +39,7 @@ jobs:
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-        run: python ops/sales-engine/select.py
+        run: python ops/sales-engine/coupang_select.py
       - name: 딜 페이지·기록 저장
         run: |
           git config user.name "gip-sales-engine"
