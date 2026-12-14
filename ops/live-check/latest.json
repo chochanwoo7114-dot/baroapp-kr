@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-15 05:29 KST",
+ "checkedAt": "2026-12-15 05:54 KST",
  "sharedVersion": "1.21",
- "pass": 25,
+ "pass": 23,
  "total": 25,
  "results": [
   {
@@ -192,9 +192,16 @@
      "saju": true,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       6542,
+       117
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -211,8 +218,10 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -388,8 +397,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "acc15465ed69",
-    "live": "acc15465ed69"
+    "raw": "f3c47fd1b6f3",
+    "live": "f3c47fd1b6f3"
    },
    "views": [
     {
@@ -556,8 +565,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "62c771c3cca4",
-    "live": "62c771c3cca4"
+    "raw": "558bbda90ee2",
+    "live": "558bbda90ee2"
    },
    "views": [
     {
@@ -763,11 +772,11 @@
   {
    "url": "https://www.gipax.kr/lifesignal/",
    "compare": {
-    "status": "same",
+    "status": "differs",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "5081f8c54de1",
-    "live": "5081f8c54de1"
+    "raw": "8d14c5a48c3a",
+    "live": "d236ea8767a6"
    },
    "views": [
     {
@@ -799,8 +808,10 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브≠원본(배포 지연 또는 다른 작업 덮어쓰기)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kbeauty",
@@ -808,8 +819,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "07d3b3806656",
-    "live": "07d3b3806656"
+    "raw": "cefc4c6f5062",
+    "live": "cefc4c6f5062"
    },
    "views": [
     {
@@ -850,8 +861,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "d346d8189d4d",
-    "live": "d346d8189d4d"
+    "raw": "09165f37d9ce",
+    "live": "09165f37d9ce"
    },
    "views": [
     {
@@ -892,8 +903,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "2eb7e860f3c7",
-    "live": "2eb7e860f3c7"
+    "raw": "f9e67e2a4512",
+    "live": "f9e67e2a4512"
    },
    "views": [
     {
@@ -905,7 +916,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다 | 한국형",
+     "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -919,7 +930,7 @@
      "rail": 24,
      "saju": true,
      "overflow": false,
-     "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다 | 한국형",
+     "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다",
      "gaps": [],
      "errors": [],
      "fails": []
