@@ -81,7 +81,7 @@
       li += '<li class="' + (dt ? 'ok' : '') + '"><i class="n">' + (j + 1) + '</i><div><b>' + e(d.it[j][0]) + '</b><span>' + e(d.it[j][1]) + '</span><em>' + (dt ? '적용 완료 ' + e(dt.slice(5).replace('-', '/')) : '적용 예정 · 에이전트 협의 중') + '</em></div></li>'; }
     w.innerHTML = '<div class="gw"><div class="gh"><small>VENTURE GROWTH ENGINE 10</small><h3>' + e(d.co) + '의 성장 동력 10가지 → ' + e(d.home) + '에 이렇게 적용합니다</h3><p>' + e(d.why) + '</p><span class="tag">' + e(d.grp) + '</span>' + '<div class="pg"><span>적용 진행 ' + done + ' / 10</span><i><b style="width:' + (done * 10) + '%"></b></i></div></div>' +
       '<ol>' + li + '</ol>' + (i ? '' : mo(d)) + '<div class="ft"><button type="button" aria-expanded="false">10가지 모두 보기</button><a href="https://baroapp.kr/growth24/" target="_blank" rel="noopener">24개 벤처기업 × 24개 홈 전체 보기 →</a>' +
-      '<p>공개된 보도·기업 자료를 바탕으로 GIP가 정리한 성장 사례 분석입니다. 해당 기업과 제휴·후원 관계가 아니며, 투자 권유가 아닙니다.' + (d.src ? ' <a href="' + e(d.src) + '" target="_blank" rel="noopener nofollow">근거 기사</a>' : '') + '</p></div></div>';
+      '<p>공개된 보도·기업 자료를 바탕으로 GIP가 정리한 벤치마킹입니다. 해당 기업과 제휴·후원 관계가 아니며, 투자 권유가 아닙니다.' + (d.src ? ' <a href="' + e(d.src) + '" target="_blank" rel="noopener nofollow">근거 기사</a>' : '') + '</p></div></div>';
     bindShare(w, d);
     var b = w.querySelector('.ft button');
     b.addEventListener('click', function () { var c = w.classList.toggle('cl'); b.textContent = c ? '10가지 모두 보기' : '접기'; b.setAttribute('aria-expanded', c ? 'false' : 'true'); });
@@ -515,6 +515,46 @@
       w.document.write('<!doctype html><meta charset="utf-8"><title>사고 대응 1장</title><body style="font-family:sans-serif;line-height:1.7;padding:24px">' + d.firstChild.innerHTML.replace(/<button[\s\S]*?<\/button>/g, '') + '</body>');
       w.document.close(); w.focus(); w.print();
     });
+    g.parentNode.insertBefore(d, g.nextSibling);
+
+  })(key()); } catch (x) {}
+
+  /* 20261216_newsengine_n1.js */
+  try { (function (K) {
+    // 뉴스엔진 다음 단계 아이디어 '제목 점검기' — 보도자료 제목을 넣으면 길이·핵심어를 바로 점검 (2026-12-16)
+    // 입력한 글은 이 화면 안에서만 계산하고 어디에도 보내지 않습니다. 점수·통계를 지어내지 않습니다.
+    if (K !== 'newsengineai.com' || document.getElementById('gw-ne-tc1')) return;
+    var g = document.getElementById('gip-growth'); if (!g) return;
+    var d = document.createElement('div'); d.id = 'gw-ne-tc1';
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var ip = 'width:100%;box-sizing:border-box;min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:8px 12px;font:inherit;font-size:15px;margin-top:4px';
+    d.innerHTML = '<div style="border:1px solid #dbe3ee;background:#f8fafc;border-radius:14px;padding:14px 16px;color:#0f172a;line-height:1.6;font-size:14.5px">' +
+      '<b style="display:block;font-size:16px;color:#0F2A4A;margin-bottom:4px">📰 보도자료 제목 점검기</b>' +
+      '<span style="display:block;font-size:13.5px;color:#334155;margin-bottom:8px">제목과 꼭 들어가야 할 핵심어를 넣으면 길이·핵심어 위치·과장 표현을 바로 봅니다. 입력한 글은 이 화면 밖으로 보내지 않습니다.</span>' +
+      '<label style="display:block;font-weight:700;font-size:14px">제목<input id="gw-ne-t" type="text" maxlength="200" placeholder="예: OO시, 소상공인 디지털 전환 교육 참가자 모집" style="' + ip + '"></label>' +
+      '<label style="display:block;font-weight:700;font-size:14px;margin-top:8px">핵심어(쉼표로 구분)<input id="gw-ne-k" type="text" maxlength="100" placeholder="예: 소상공인, 디지털 전환" style="' + ip + '"></label>' +
+      '<ul id="gw-ne-r" aria-live="polite" style="margin:10px 0 0;padding:0;list-style:none"></ul>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a href="#consult" style="display:inline-flex;align-items:center;min-height:40px;border:1px solid #0F2A4A;color:#0F2A4A;font-weight:800;border-radius:999px;padding:0 16px;font-size:14px;text-decoration:none">제목·본문 상담 남기기</a></div>' +
+      '<div style="margin-top:8px;font-size:12.5px;color:#64748b">글자 수와 단어 위치만 세는 간단한 점검입니다. 기사 채택이나 노출을 약속하지 않습니다.</div></div>';
+    var T = d.querySelector('#gw-ne-t'), KW = d.querySelector('#gw-ne-k'), R = d.querySelector('#gw-ne-r');
+    var BAN = /(최고|유일|1위|보장|최초|국내 최대|세계 최대)/g;
+    function li(ok, s) { return '<li style="margin:4px 0;padding:6px 10px;background:#fff;border-radius:8px;border:1px solid ' + (ok ? '#bbf7d0' : '#fde68a') + '">' + (ok ? '✅ ' : '⚠️ ') + s + '</li>'; }
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function run() {
+      var t = T.value.trim(); if (!t) { R.innerHTML = ''; return; }
+      var n = t.length, ns = t.replace(/\s/g, '').length, h = '';
+      h += li(n <= 40, '글자 수 ' + n + '자(공백 빼면 ' + ns + '자)' + (n > 40 ? ' — 검색 결과·휴대폰 화면에서 뒷부분이 잘릴 수 있으니 줄여 보세요.' : ''));
+      var ks = KW.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      for (var i = 0; i < ks.length && i < 5; i++) {
+        var p = t.indexOf(ks[i]);
+        h += p < 0 ? li(false, "핵심어 '" + esc(ks[i]) + "' — 제목에 없습니다.") : li(p < 15, "핵심어 '" + esc(ks[i]) + "' " + (p + 1) + '번째 글자부터' + (p < 15 ? ' — 앞부분에 있어 눈에 잘 띕니다.' : ' — 앞쪽으로 옮기면 더 잘 보입니다.'));
+      }
+      var b = t.match(BAN);
+      h += li(!b, b ? '확인이 필요한 표현: ' + esc(b.join(', ')) + ' — 근거 자료가 없으면 빼는 것이 안전합니다.' : '과장으로 읽힐 표현이 보이지 않습니다.');
+      h += li(!/[!?]{2,}/.test(t), /[!?]{2,}/.test(t) ? '느낌표·물음표가 겹쳐 있습니다. 보도자료 제목에서는 빼는 편이 좋습니다.' : '문장 부호가 깔끔합니다.');
+      R.innerHTML = h;
+    }
+    T.addEventListener('input', run); KW.addEventListener('input', run);
     g.parentNode.insertBefore(d, g.nextSibling);
 
   })(key()); } catch (x) {}
