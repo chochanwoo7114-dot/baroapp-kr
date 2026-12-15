@@ -1,0 +1,20 @@
+name: GIP 반려동물 쇼츠 자동 제작
+on:
+  schedule:
+    - cron: '41 0 * * *'   # 매일 09:41 KST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk >/dev/null
+      - run: python3 ops/petshorts/make.py 2
+      - run: |
+          git config user.name "GIP Bot"; git config user.email "noreply@anthropic.com"
+          git add pets
+          git commit -m "반려동물 쇼츠 자동 제작 [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*7)); done
