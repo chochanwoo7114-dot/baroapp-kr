@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-15 08:52 KST",
+ "checkedAt": "2026-12-15 14:18 KST",
  "sharedVersion": "1.21",
  "pass": 24,
  "total": 25,
@@ -52,8 +52,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "d6b56ff3c44e",
-    "live": "d6b56ff3c44e"
+    "raw": "0216ccb95bc0",
+    "live": "0216ccb95bc0"
    },
    "views": [
     {
@@ -194,7 +194,7 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       6542,
+       6752,
        117
       ]
      ],
@@ -775,8 +775,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "aa9e9b7da1f5",
-    "live": "aa9e9b7da1f5"
+    "raw": "db22e12b80c1",
+    "live": "db22e12b80c1"
    },
    "views": [
     {
@@ -943,8 +943,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "eabf2680dd2c",
-    "live": "eabf2680dd2c"
+    "raw": "1c09a4022463",
+    "live": "1c09a4022463"
    },
    "views": [
     {
