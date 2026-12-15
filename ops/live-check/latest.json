@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-15 14:48 KST",
+ "checkedAt": "2026-12-15 21:08 KST",
  "sharedVersion": "1.21",
- "pass": 24,
+ "pass": 23,
  "total": 25,
  "results": [
   {
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "5661e922f439",
-    "live": "5661e922f439"
+    "raw": "df49afc724ee",
+    "live": "df49afc724ee"
    },
    "views": [
     {
@@ -194,7 +194,7 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       6752,
+       6755,
        117
       ]
      ],
@@ -271,8 +271,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "52ccbdf09f4b",
-    "live": "52ccbdf09f4b"
+    "raw": "ee88175002f7",
+    "live": "ee88175002f7"
    },
    "views": [
     {
@@ -397,8 +397,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "df29cc35cd8b",
-    "live": "df29cc35cd8b"
+    "raw": "27a44890f099",
+    "live": "27a44890f099"
    },
    "views": [
     {
@@ -520,11 +520,9 @@
   {
    "url": "https://bizauto.co.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "bizauto-co-kr",
-    "path": "index.html",
-    "raw": "21e8c0f3bee7",
-    "live": "21e8c0f3bee7"
+    "path": "index.html"
    },
    "views": [
     {
@@ -556,8 +554,10 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/",
@@ -901,8 +901,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "feec5e93236e",
-    "live": "feec5e93236e"
+    "raw": "1780c04b71ef",
+    "live": "1780c04b71ef"
    },
    "views": [
     {
@@ -943,8 +943,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "1c09a4022463",
-    "live": "1c09a4022463"
+    "raw": "bc3877fbaed1",
+    "live": "bc3877fbaed1"
    },
    "views": [
     {
