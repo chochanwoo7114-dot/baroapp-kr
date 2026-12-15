@@ -1,7 +1,47 @@
 {
- "updated": "2026-12-15 04:57 KST",
+ "updated": "2026-12-15 16:54 KST",
  "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "items": [
+  {
+   "kind": "coupang",
+   "title": "손일병 핫팩 100g 60개",
+   "price": 36000,
+   "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c2db/7f825a24ea3e24e2841c8792a790928d3f2e6eae3cd80e53d0007283814f.jpg",
+   "url": "https://link.coupang.com/a/jrjJxuUig8",
+   "src": "핫팩",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울 준비, 장바구니에 담아 둘 것\n손일병 핫팩 100g 60개 36,000원\nhttps://link.coupang.com/a/jrjJxuUig8",
+   "at": "2026-12-15 16:54"
+  },
+  {
+   "kind": "coupang",
+   "title": "2027 시스템 다이어리 A5(이니셜 각인)",
+   "price": 17000,
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a354/e9246ba71213eeb19167f7b7065f45125ecac90bfcbd494bba55a689f198.jpg",
+   "url": "https://link.coupang.com/a/jrjCQONCeq",
+   "src": "2027 다이어리",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n연말연시 선물로 고민 중이라면\n2027 시스템 다이어리 A5(이니셜 각인) 17,000원\nhttps://link.coupang.com/a/jrjCQONCeq",
+   "at": "2026-12-15 16:54"
+  },
+  {
+   "kind": "coupang",
+   "title": "케어팟 저온 가열식 가습기 X50V",
+   "price": 231280,
+   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg",
+   "url": "https://link.coupang.com/a/jrjpQM8qQu",
+   "src": "가습기",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n연말연시 선물로 고민 중이라면\n케어팟 저온 가열식 가습기 X50V 231,280원\nhttps://link.coupang.com/a/jrjpQM8qQu",
+   "at": "2026-12-15 16:54"
+  },
+  {
+   "kind": "own",
+   "title": "GIP 보안관 — 우리 가게 보안 무료 점검",
+   "price": null,
+   "image": null,
+   "url": "https://gipguard.kr/",
+   "src": null,
+   "kakao": "GIP 보안관 — 우리 가게 보안 무료 점검\n중소기업·소상공인 홈페이지와 계정 보안을 무료로 먼저 점검해 드립니다.\nhttps://gipguard.kr/",
+   "at": "2026-12-15 16:54"
+  },
   {
    "kind": "coupang",
    "title": "휴고스 4구 하이라이트 히터(리모컨)",
@@ -153,16 +193,6 @@
    "at": "2026-12-13 12:49"
   },
   {
-   "kind": "own",
-   "title": "GIP 보안관 — 우리 가게 보안 무료 점검",
-   "price": null,
-   "image": null,
-   "url": "https://gipguard.kr/",
-   "src": null,
-   "kakao": "GIP 보안관 — 우리 가게 보안 무료 점검\n중소기업·소상공인 홈페이지와 계정 보안을 무료로 먼저 점검해 드립니다.\nhttps://gipguard.kr/",
-   "at": "2026-12-13 12:49"
-  },
-  {
    "kind": "coupang",
    "title": "제주 조생감귤 특품 10kg",
    "price": 37800,
@@ -191,16 +221,6 @@
    "src": "창문 단열",
    "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n살까 말까 고민이라면 이것부터 확인\n국산 창문 단열 뽁뽁이 에어캡 44,980원\nhttps://link.coupang.com/a/jrjJ3tkOHI",
    "at": "2026-12-13 12:48"
-  },
-  {
-   "kind": "coupang",
-   "title": "케어팟 저온 가열식 가습기 X50V",
-   "price": 231280,
-   "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9d2c/16c8977a1162e0ce1b0ce9f8895611ab57c7fa859af8774b69b2acbfe61e.jpg",
-   "url": "https://link.coupang.com/a/jrjpQM8qQu",
-   "src": "가습기",
-   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n선물 고민 중이라면 참고하세요\n케어팟 저온 가열식 가습기 X50V 231,280원\nhttps://link.coupang.com/a/jrjpQM8qQu",
-   "at": "2026-12-13 12:43"
   },
   {
    "kind": "coupang",
