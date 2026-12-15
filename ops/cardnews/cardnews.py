@@ -8,6 +8,7 @@
   https://baroapp.kr/cardnews/ 갤러리에 올려 두고, 손으로 올릴 수 있게 캡션도 함께 저장.
 - 키는 저장소 Secrets 에만 둡니다(파일에 쓰지 않음). 투자 권유·수익 보장 표현은 걸러 냄.
 """
+import urllib.error
 import hashlib, html, json, math, os, random, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -240,13 +241,21 @@ def caption(a, c):
 # ───────────────────────── 송출 ─────────────────────────
 def post_form(url, data):
     req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), method='POST')
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode('utf-8', 'replace')
+        body = re.sub(r'access_token=[^&\s"]+', 'access_token=***', body)
+        raise RuntimeError(f'HTTP {e.code} {url.split("?")[0].rsplit("/", 1)[-1]}: {body[:300]}')
 
 
 def get_json(url):
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'HTTP {e.code} me: {e.read().decode("utf-8", "replace")[:300]}')
 
 
 def ig_carousel(urls, cap):
@@ -330,15 +339,21 @@ def main():
 def publish():
     """배포 후 실행: 아직 게시 안 된 세트를 인스타·스레드에 올림"""
     dbp = os.path.join(OUT, 'index.json'); db = json.load(open(dbp, encoding='utf-8'))
+    sent = 0
     for s in db['sets'][:4]:
         if s.get('posted', {}).get('done'): continue
+        if sent >= 1: break  # 한 번 실행에 1세트만 (하루 3회 = 하루 최대 3건)
         urls = [SITE + f for f in s['files']]
         if not wait_live(urls[0]): log('아직 배포 전', urls[0]); continue
         res = {}
+        prev = s.get('posted', {})
         for name, fn in (('instagram', ig_carousel), ('threads', threads_carousel)):
+            if str(prev.get(name, '')).startswith('OK'): res[name] = prev[name]; continue
             try: res[name] = fn(urls, s['caption'])
-            except Exception as e: res[name] = 'ERR ' + str(e)[:120]
-        res['done'] = not all(str(v).startswith('DRY') for v in res.values()) and True
+            except Exception as e: res[name] = 'ERR ' + str(e)[:400]
+        oks = [k for k in ('instagram', 'threads') if str(res[k]).startswith('OK')]
+        res['done'] = len(oks) == 2 or (bool(oks) and all(str(res[k]).startswith(('OK', 'DRY')) for k in ('instagram', 'threads')))
+        if any(str(v).startswith(('OK', 'ERR')) for v in res.values()): sent += 1
         s['posted'] = res; log('송출', s['title'][:30], res)
     json.dump(db, open(dbp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
