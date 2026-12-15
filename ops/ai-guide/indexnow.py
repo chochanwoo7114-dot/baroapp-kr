@@ -6,7 +6,13 @@ KEY = '78c3124981b88eb812880ecdc18b00d2'
 HOSTS = ['globalinvestpartner.com','baroapp.kr','www.gipax.kr','intelcore.kr','kidsmoneyai.com','policyfund.co.kr','www.fingame.kr','gipguard.kr','newsengineai.com','bojo24.co.kr','matgimai.com','bizauto.co.kr']
 UA = {'User-Agent': 'GIP-IndexNow/1.0 (+https://globalinvestpartner.com/ai/)'}
 def get(u):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r: return r.read().decode('utf-8', 'replace')
+    import time
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r: return r.read().decode('utf-8', 'replace')
+        except Exception:
+            if i == 2: raise
+            time.sleep(5 * (i + 1))
 tot = 0
 for h in HOSTS:
     try:
