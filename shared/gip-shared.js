@@ -710,3 +710,10 @@
   var s = document.createElement('script'); s.id = 'gip-svc100-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-svc100.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* GIP 통합 상담 접수 — 24개 홈 한 창구, 담당 홈 자동 배정 (2026-12-15) */
+(function () {
+  if (document.getElementById('gip-intake-js')) return;
+  var s = document.createElement('script'); s.id = 'gip-intake-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-intake.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
