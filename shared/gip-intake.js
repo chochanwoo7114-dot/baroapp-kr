@@ -8,6 +8,7 @@
   var INBOX = 'https://formsubmit.co/ajax/chochanwoo7114@gmail.com';
   // [담당 홈, 주소, 키워드]
   var K = [
+    ['공공 쇼츠 광고 대행', 'https://www.gipax.kr/adshorts/', '자치단체 지자체 군청 시청 구청 도청 공공기관 공기업 기관 홍보영상 광고영상 쇼츠광고 15초 30초 1분 릴스 틱톡광고'],
     ['정책자금', 'https://policyfund.co.kr', '정책자금 정책 자금 대출 융자 사업계획서 창업지원 벤처 중기부 소상공인 보증 지원사업'],
     ['보조24', 'https://bojo24.co.kr', '지원금 보조금 수당 혜택 가구 육아 출산 장학 주거 에너지바우처 연금 건강보험 주민센터 복지'],
     ['맡김 AI', 'https://matgimai.com', 'AI 비서 비서 전화 응대 견적 미수금 일정 답장 문자 메일 고객 문의 대신'],
