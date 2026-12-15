@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카드 할부 수수료 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="결제 금액·할부 개월·할부 수수료율(연 %)을 넣으면 매달 내는 돈과 총 수수료를 회차별 표로 계산합니다. 일시불·무이자와 비교해 할부가 얼마짜리인지 확인하세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/cardinst/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="카드 할부 수수료 계산기 — 설치 없이 바로"><meta property="og:description" content="결제 금액·할부 개월·할부 수수료율(연 %)을 넣으면 매달 내는 돈과 총 수수료를 회차별 표로 계산합니다. 일시불·무이자와 비교해 할부가 얼마짜리인지 확인하세요."><meta property="og:url" content="https://baroapp.kr/apps/cardinst/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "카드 할부 수수료 계산기 — 바로앱", "url": "https://baroapp.kr/apps/cardinst/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="cardinst">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>카드 할부 수수료 계산기</h1><p>결제 금액·할부 개월·할부 수수료율(연 %)을 넣으면 매달 내는 돈과 총 수수료를 회차별 표로 계산합니다. 일시불·무이자와 비교해 할부가 얼마짜리인지 확인하세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="amt">결제 금액(원)</label><input id="amt" inputmode="numeric" value="1,200,000"></div>
+<div class="field"><label for="rt">할부 수수료율(연 %)</label><input id="rt" inputmode="decimal" value="16"><small>카드사 앱·명세서의 '할부 수수료율'</small></div></div>
+<div class="field"><label>할부 개월</label><div class="chips" id="mc"></div></div>
+<div class="field"><label for="free">무이자 개월(부분 무이자면 입력)</label><input id="free" inputmode="numeric" value="0"><small>예: 10개월 중 1~3회차 무이자면 3</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">원금을 개월 수로 똑같이 나누고 남은 원금에 매달 수수료(연율÷12)를 붙이는 일반적인 방식의 예시이며, 원 단위 미만은 버렸습니다. 카드사마다 계산 방식·수수료율이 다르니 카드사 안내로 확인하세요. 교육용 도구이며 금융상품 권유가 아닙니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var N=6;$('mc').innerHTML=[2,3,6,10,12,24].map(function(m){return '<button type="button" class="chip" aria-pressed="'+(m===N)+'" data-m="'+m+'">'+m+'개월</button>'}).join('');
+$('mc').onclick=function(e){var b=e.target.closest('button');if(!b)return;N=+b.dataset.m;[].forEach.call($('mc').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function calc(){var P=BARO.num($('amt').value),R=BARO.num($('rt').value)/100,F=Math.max(0,Math.round(BARO.num($('free').value))),o=$('out');
+if(P<=0){o.innerHTML='결제 금액을 넣어 주세요.';window._r='';return;}
+var pr=Math.floor(P/N),bal=P,tot=0,rows='',first=0;
+for(var k=1;k<=N;k++){var p=k===N?bal:pr,f=k<=F?0:Math.floor(bal*R/12);tot+=f;if(k===1)first=p+f;rows+='<tr><td>'+k+'회차</td><td>'+BARO.won(p)+'</td><td>'+BARO.won(f)+'</td><td>'+BARO.won(p+f)+'</td></tr>';bal-=p;}
+var eff=tot/P*100;
+o.innerHTML='<div>'+N+'개월 할부 총 수수료</div><div class="big">'+BARO.won(tot)+'</div><div>첫 달 '+BARO.won(first)+' 청구 · 일시불보다 '+eff.toFixed(1)+'% 더 내요</div>'+
+'<table><tr><th>회차</th><th>원금</th><th>수수료</th><th>청구액</th></tr>'+rows+'<tr><td><b>합계</b></td><td>'+BARO.won(P)+'</td><td>'+BARO.won(tot)+'</td><td>'+BARO.won(P+tot)+'</td></tr></table>'+
+'<p>매달 새는 돈은 <a href="/apps/subs/">구독료 정리 계산기</a>, 갚을 순서는 <a href="/apps/debtplan/">빚 갚기 순서 계산기</a>로 확인해 보세요.</p>';
+window._r=BARO.won(P)+' '+N+'개월 할부, 수수료만 '+BARO.won(tot)+' 더 내요';}
+['amt','rt','free'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 카드 할부 수수료 계산기 https://baroapp.kr/apps/cardinst/');};
+$('shareBtn').onclick=function(){BARO.share('카드 할부 수수료 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

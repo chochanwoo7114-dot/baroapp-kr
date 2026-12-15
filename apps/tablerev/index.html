@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매장 테이블 회전율·매출 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="좌석 수·하루 회전율·좌석 채움률·객단가·영업일을 넣으면 하루 손님 수와 월 예상 매출을 계산하고, 목표 매출을 내려면 회전율이나 객단가를 얼마로 올려야 하는지 거꾸로 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/tablerev/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="매장 테이블 회전율·매출 계산기 — 설치 없이 바로"><meta property="og:description" content="좌석 수·하루 회전율·좌석 채움률·객단가·영업일을 넣으면 하루 손님 수와 월 예상 매출을 계산하고, 목표 매출을 내려면 회전율이나 객단가를 얼마로 올려야 하는지 거꾸로 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/tablerev/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "매장 테이블 회전율·매출 계산기 — 바로앱", "url": "https://baroapp.kr/apps/tablerev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="tablerev">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>매장 테이블 회전율·매출 계산기</h1><p>좌석 수·하루 회전율·좌석 채움률·객단가·영업일을 넣으면 하루 손님 수와 월 예상 매출을 계산하고, 목표 매출을 내려면 회전율이나 객단가를 얼마로 올려야 하는지 거꾸로 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="seat">좌석 수</label><input id="seat" inputmode="numeric" value="30"></div>
+<div class="field"><label for="turn">하루 회전율(회)</label><input id="turn" inputmode="decimal" value="2.5"><small>좌석 하나에 하루 몇 팀이 앉나</small></div></div>
+<div class="row2"><div class="field"><label for="fill">좌석 채움률(%)</label><input id="fill" inputmode="decimal" value="70"><small>4인석에 2명이면 50%</small></div>
+<div class="field"><label for="ppl">객단가(1인 평균 결제, 원)</label><input id="ppl" inputmode="numeric" value="12,000"></div></div>
+<div class="row2"><div class="field"><label for="days">월 영업일</label><input id="days" inputmode="numeric" value="26"></div>
+<div class="field"><label for="goal">목표 월매출(원)</label><input id="goal" inputmode="numeric" value="20,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">하루 손님 = 좌석 수 × 회전율 × 좌석 채움률, 월 매출 = 손님 × 객단가 × 영업일로 단순하게 계산한 예시입니다. 포장·배달 매출, 요일·계절 차이, 부가세는 반영하지 않았습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},S=g('seat'),T=g('turn'),F=g('fill')/100,C=g('ppl'),D=g('days'),G=g('goal'),o=$('out');
+if(S<=0||T<=0||F<=0||C<=0||D<=0){o.innerHTML='좌석 수·회전율·채움률·객단가·영업일을 넣어 주세요.';window._r='';return;}
+var guest=S*T*F,daily=guest*C,mon=daily*D,needT=G>0?G/(D*C*S*F):0,needC=G>0?G/(D*guest):0,gap=G-mon;
+o.innerHTML='<div>월 예상 매출</div><div class="big">'+BARO.won(mon)+'</div><div>하루 손님 약 '+guest.toFixed(1)+'명 · 하루 매출 '+BARO.won(daily)+'</div>'+
+(G>0?'<table><tr><th>목표 '+BARO.won(G)+'까지</th><th>값</th></tr><tr><td>모자라는(넘는) 매출</td><td>'+(gap>0?BARO.won(gap)+' 부족':BARO.won(-gap)+' 초과 ✅')+'</td></tr><tr><td>필요한 하루 회전율 (객단가 그대로)</td><td>'+needT.toFixed(2)+'회</td></tr><tr><td>필요한 객단가 (회전율 그대로)</td><td>'+BARO.won(needC)+'</td></tr><tr><td>필요한 하루 손님</td><td>'+(G/D/C).toFixed(1)+'명</td></tr></table>':'')+
+'<p>남는 돈까지 보려면 <a href="/apps/menucost/">메뉴 원가율 계산기</a>와 <a href="/apps/bep/">손익분기점 계산기</a>로 이어서 확인하세요.</p>';
+window._r='좌석 '+S+'석·회전율 '+T+'회면 월 매출 약 '+BARO.won(mon)+(G>0?' — 목표까지 회전율 '+needT.toFixed(2)+'회 필요':'');}
+['seat','turn','fill','ppl','days','goal'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 매장 테이블 회전율·매출 계산기 https://baroapp.kr/apps/tablerev/');};
+$('shareBtn').onclick=function(){BARO.share('매장 테이블 회전율·매출 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

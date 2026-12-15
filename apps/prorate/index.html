@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월급 일할 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="월 중간에 입사하거나 퇴사한 달의 월급을 근무한 날만큼 나눠 계산합니다. 달력 일수 기준과 30일 기준을 나란히 보여 줘서 회사 규정에 맞는 금액을 바로 고를 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/prorate/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="월급 일할 계산기 — 설치 없이 바로"><meta property="og:description" content="월 중간에 입사하거나 퇴사한 달의 월급을 근무한 날만큼 나눠 계산합니다. 달력 일수 기준과 30일 기준을 나란히 보여 줘서 회사 규정에 맞는 금액을 바로 고를 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/prorate/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "월급 일할 계산기 — 바로앱", "url": "https://baroapp.kr/apps/prorate/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="prorate">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>월급 일할 계산기</h1><p>월 중간에 입사하거나 퇴사한 달의 월급을 근무한 날만큼 나눠 계산합니다. 달력 일수 기준과 30일 기준을 나란히 보여 줘서 회사 규정에 맞는 금액을 바로 고를 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="pay">월급(원)</label><input id="pay" inputmode="numeric" value="3,000,000"></div>
+<div class="row2"><div class="field"><label for="a">근무 시작일(그 달)</label><input type="date" id="a"></div>
+<div class="field"><label for="b">근무 마지막 날(그 달)</label><input type="date" id="b"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">세전 월급을 근무한 날(시작일·마지막 날 포함)만큼 나눈 예시이며 원 단위 미만은 버렸습니다. 주휴·수당·4대보험·세금은 반영하지 않았습니다. 일할 계산 방식은 회사 규정마다 다르니 취업규칙과 고용노동부 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?{y:+m[1],m:+m[2],d:+m[3],t:Date.UTC(+m[1],+m[2]-1,+m[3])}:null}
+var t=new Date();t.setHours(12,0,0,0);var s=new Date(t.getFullYear(),t.getMonth(),10,12),e=new Date(t.getFullYear(),t.getMonth()+1,0,12);$('a').value=iso(s);$('b').value=iso(e);
+function calc(){var P=BARO.num($('pay').value),A=pd($('a').value),B=pd($('b').value),o=$('out');
+if(P<=0||!A||!B){o.innerHTML='월급과 두 날짜를 넣어 주세요.';window._r='';return;}
+if(A.y!==B.y||A.m!==B.m||B.t<A.t){o.innerHTML='같은 달 안의 시작일과 마지막 날을 넣어 주세요(마지막 날이 시작일보다 같거나 뒤).';window._r='';return;}
+var dim=new Date(Date.UTC(A.y,A.m,0)).getUTCDate(),w=Math.round((B.t-A.t)/864e5)+1,cal=Math.floor(P*w/dim),th=Math.floor(P/30*Math.min(w,30)),wd=0;
+for(var x=A.t;x<=B.t;x+=864e5){var g=new Date(x).getUTCDay();if(g>0&&g<6)wd++;}
+o.innerHTML='<div>'+A.m+'월에 '+w+'일 근무 (그 달 '+dim+'일)</div><div class="big">'+BARO.won(cal)+'</div><div>달력 일수 기준 · 하루 '+BARO.won(P/dim)+'</div>'+
+'<table><tr><th>계산 방식</th><th>금액</th></tr><tr><td>달력 일수 기준 (월급×'+w+'÷'+dim+')</td><td>'+BARO.won(cal)+'</td></tr><tr><td>30일 기준 (월급÷30×'+Math.min(w,30)+')</td><td>'+BARO.won(th)+'</td></tr><tr><td>참고: 이 기간 평일 수</td><td>'+wd+'일</td></tr></table>'+
+'<p>어느 방식을 쓰는지는 취업규칙·근로계약서를 확인하세요. 세금 뗀 금액은 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 명세서는 <a href="/apps/payslip/">급여명세서 만들기</a>로 이어서 만드세요.</p>';
+window._r='월급 '+BARO.won(P)+', '+A.m+'월 '+w+'일 근무 → 일할 월급 '+BARO.won(cal);}
+['pay','a','b'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 월급 일할 계산기 https://baroapp.kr/apps/prorate/');};
+$('shareBtn').onclick=function(){BARO.share('월급 일할 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

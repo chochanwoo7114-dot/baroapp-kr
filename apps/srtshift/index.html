@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자막 싱크 맞추기(SRT 시간 밀기) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="자막이 영상보다 빠르거나 느릴 때 SRT 내용을 붙여 넣고 초만 입력하면 모든 자막 시간을 한 번에 앞뒤로 옮겨 줍니다. 번호 다시 매기기와 .srt 파일 내려받기까지 됩니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/srtshift/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="자막 싱크 맞추기(SRT 시간 밀기) — 설치 없이 바로"><meta property="og:description" content="자막이 영상보다 빠르거나 느릴 때 SRT 내용을 붙여 넣고 초만 입력하면 모든 자막 시간을 한 번에 앞뒤로 옮겨 줍니다. 번호 다시 매기기와 .srt 파일 내려받기까지 됩니다."><meta property="og:url" content="https://baroapp.kr/apps/srtshift/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자막 싱크 맞추기(SRT 시간 밀기) — 바로앱", "url": "https://baroapp.kr/apps/srtshift/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="srtshift">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>자막 싱크 맞추기(SRT 시간 밀기)</h1><p>자막이 영상보다 빠르거나 느릴 때 SRT 내용을 붙여 넣고 초만 입력하면 모든 자막 시간을 한 번에 앞뒤로 옮겨 줍니다. 번호 다시 매기기와 .srt 파일 내려받기까지 됩니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="src">SRT 자막 붙여 넣기</label><textarea id="src" style="min-height:170px;font-family:monospace;font-size:14px">1
+00:00:01,000 --> 00:00:03,200
+안녕하세요, 바로앱입니다.
+
+2
+00:00:03,500 --> 00:00:06,000
+오늘은 자막 싱크 맞추는 법을 알려 드릴게요.</textarea></div>
+<div class="row2"><div class="field"><label for="sh">옮길 시간(초)</label><input id="sh" inputmode="decimal" value="1.5"><small>늦추려면 +, 당기려면 − (예: -0.8)</small></div>
+<div class="field"><label for="from">몇 번 자막부터</label><input id="from" inputmode="numeric" value="1"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="dl">.srt 내려받기</button></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">SRT 형식(번호, 시작 --&gt; 끝 시간, 대사)만 처리하며 자막 번호는 1번부터 다시 매깁니다. 프레임 단위로 어긋나는 경우(프레임 속도 차이)는 시간 밀기로 맞지 않을 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function p2(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+function fmt(ms){ms=Math.max(0,Math.round(ms));var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return p2(h,2)+':'+p2(m,2)+':'+p2(s,2)+','+p2(ms%1e3,3)}
+function prs(t){var m=/(\d+):(\d+):(\d+)[,.](\d+)/.exec(t);return m?((+m[1])*3600+(+m[2])*60+(+m[3]))*1e3+(+(m[4]+'00').slice(0,3)):NaN}
+var OUT='';function calc(){var S=$('src').value.replace(/\r/g,'').trim(),D=BARO.num($('sh').value)*1000,F=Math.max(1,Math.round(BARO.num($('from').value))),o=$('out');
+if(!S){o.innerHTML='SRT 자막을 붙여 넣어 주세요.';window._r='';OUT='';return;}
+var blocks=S.split(/\n\s*\n/),cnt=0,clip=0,res=[],first='';
+blocks.forEach(function(b,i){var L=b.split('\n'),ti=L.findIndex(function(x){return x.indexOf('-->')>=0});if(ti<0)return;var pr=L[ti].split('-->'),a=prs(pr[0]),z=prs(pr[1]);if(isNaN(a)||isNaN(z))return;
+var no=res.length+1;if(no>=F){a+=D;z+=D;cnt++;if(a<0)clip++;}var line=fmt(a)+' --> '+fmt(z);if(!first&&no>=F)first=line;res.push(no+'\n'+line+'\n'+L.slice(ti+1).join('\n'));});
+if(!res.length){o.innerHTML='시간 줄(00:00:01,000 --> 00:00:03,000)을 찾지 못했어요. SRT 형식인지 확인해 주세요.';window._r='';OUT='';return;}
+OUT=res.join('\n\n')+'\n';
+o.innerHTML='<div>자막 '+res.length+'개 중 '+cnt+'개를 '+(D>=0?'+':'')+(D/1000)+'초 옮겼어요</div><div class="big">'+BARO.esc(first||'-')+'</div>'+(clip?'<div>⚠️ '+clip+'개는 0초보다 앞이 되어 0초로 맞췄어요.</div>':'')+
+'<textarea readonly style="min-height:160px;font-family:monospace;font-size:14px;width:100%;margin-top:10px">'+BARO.esc(OUT)+'</textarea>'+
+'<p>대본으로 새 자막을 만들려면 <a href="/apps/srt/">자막 SRT 만들기</a>, 영상 용량은 <a href="/apps/videosize/">영상 파일 크기 계산기</a>로 확인하세요.</p>';
+window._r='자막 '+cnt+'개 싱크를 '+(D>=0?'+':'')+(D/1000)+'초 맞췄어요 — 첫 줄 '+first;}
+['src','sh','from'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('dl').onclick=function(){if(!OUT)return;var b=new Blob([OUT],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='subtitle_shifted.srt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);};
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자막 싱크 맞추기(SRT 시간 밀기) https://baroapp.kr/apps/srtshift/');};
+$('shareBtn').onclick=function(){BARO.share('자막 싱크 맞추기(SRT 시간 밀기) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

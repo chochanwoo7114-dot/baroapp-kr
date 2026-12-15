@@ -2132,3 +2132,205 @@ o.innerHTML='<div>'+days+'일 늦었을 때 지연이자</div><div class="big">'
 '<p>독촉 메일은 <a href="/apps/bizmail/">업무 메일 만들기</a>로 정중하게, 청구서는 <a href="/apps/quote/">견적서 만들기</a>로 다시 보낼 수 있어요.</p>';
 window._r=BARO.won(A)+' '+days+'일 연체 → 지연이자 '+BARO.won(it)+' (연 '+(R*100)+'%)';}
 ['amt','due','paid','rt'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="1년을 365일로 보고 약속한 날 다음 날부터 낸 날까지 단리로 계산했으며 원 단위 미만은 버렸습니다(약정에 따라 첫날·끝날 포함 방식이 다를 수 있음). 법률 자문이 아니므로 적용 이율과 청구 가능 여부는 계약서와 법률구조공단 등 공식 기관에서 확인하세요.")
+
+APPS["cardinst"] = dict(title="카드 할부 수수료 계산기", desc="결제 금액·할부 개월·할부 수수료율(연 %)을 넣으면 매달 내는 돈과 총 수수료를 회차별 표로 계산합니다. 일시불·무이자와 비교해 할부가 얼마짜리인지 확인하세요.", body=r"""
+<div class="row2"><div class="field"><label for="amt">결제 금액(원)</label><input id="amt" inputmode="numeric" value="1,200,000"></div>
+<div class="field"><label for="rt">할부 수수료율(연 %)</label><input id="rt" inputmode="decimal" value="16"><small>카드사 앱·명세서의 '할부 수수료율'</small></div></div>
+<div class="field"><label>할부 개월</label><div class="chips" id="mc"></div></div>
+<div class="field"><label for="free">무이자 개월(부분 무이자면 입력)</label><input id="free" inputmode="numeric" value="0"><small>예: 10개월 중 1~3회차 무이자면 3</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var N=6;$('mc').innerHTML=[2,3,6,10,12,24].map(function(m){return '<button type="button" class="chip" aria-pressed="'+(m===N)+'" data-m="'+m+'">'+m+'개월</button>'}).join('');
+$('mc').onclick=function(e){var b=e.target.closest('button');if(!b)return;N=+b.dataset.m;[].forEach.call($('mc').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function calc(){var P=BARO.num($('amt').value),R=BARO.num($('rt').value)/100,F=Math.max(0,Math.round(BARO.num($('free').value))),o=$('out');
+if(P<=0){o.innerHTML='결제 금액을 넣어 주세요.';window._r='';return;}
+var pr=Math.floor(P/N),bal=P,tot=0,rows='',first=0;
+for(var k=1;k<=N;k++){var p=k===N?bal:pr,f=k<=F?0:Math.floor(bal*R/12);tot+=f;if(k===1)first=p+f;rows+='<tr><td>'+k+'회차</td><td>'+BARO.won(p)+'</td><td>'+BARO.won(f)+'</td><td>'+BARO.won(p+f)+'</td></tr>';bal-=p;}
+var eff=tot/P*100;
+o.innerHTML='<div>'+N+'개월 할부 총 수수료</div><div class="big">'+BARO.won(tot)+'</div><div>첫 달 '+BARO.won(first)+' 청구 · 일시불보다 '+eff.toFixed(1)+'% 더 내요</div>'+
+'<table><tr><th>회차</th><th>원금</th><th>수수료</th><th>청구액</th></tr>'+rows+'<tr><td><b>합계</b></td><td>'+BARO.won(P)+'</td><td>'+BARO.won(tot)+'</td><td>'+BARO.won(P+tot)+'</td></tr></table>'+
+'<p>매달 새는 돈은 <a href="/apps/subs/">구독료 정리 계산기</a>, 갚을 순서는 <a href="/apps/debtplan/">빚 갚기 순서 계산기</a>로 확인해 보세요.</p>';
+window._r=BARO.won(P)+' '+N+'개월 할부, 수수료만 '+BARO.won(tot)+' 더 내요';}
+['amt','rt','free'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="원금을 개월 수로 똑같이 나누고 남은 원금에 매달 수수료(연율÷12)를 붙이는 일반적인 방식의 예시이며, 원 단위 미만은 버렸습니다. 카드사마다 계산 방식·수수료율이 다르니 카드사 안내로 확인하세요. 교육용 도구이며 금융상품 권유가 아닙니다.")
+
+APPS["rentded"] = dict(title="월세 세액공제 계산기", desc="총급여와 매달 내는 월세, 낸 개월 수를 넣으면 연말정산 월세 세액공제로 돌려받을 수 있는 금액을 계산합니다. 무주택 직장인 세입자라면 꼭 확인하세요.", body=r"""
+<div class="field"><label for="sal">올해 총급여(원)</label><input id="sal" inputmode="numeric" value="40,000,000"><small>연봉에서 비과세 수당(식대 등)을 뺀 금액</small></div>
+<div class="row2"><div class="field"><label for="rent">한 달 월세(원)</label><input id="rent" inputmode="numeric" value="600,000"><small>관리비는 빼고 넣으세요</small></div>
+<div class="field"><label for="mo">올해 낸 개월 수</label><input id="mo" inputmode="numeric" value="12"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var S=BARO.num($('sal').value),M=BARO.num($('rent').value),n=Math.min(12,Math.max(0,Math.round(BARO.num($('mo').value)))),o=$('out');
+if(S<=0||M<=0||n<=0){o.innerHTML='총급여·월세·개월 수를 넣어 주세요.';window._r='';return;}
+var rate=S<=55e6?0.17:S<=80e6?0.15:0,paid=M*n,base=Math.min(paid,1e7),ded=Math.floor(base*rate),loc=Math.floor(ded*0.1);
+if(rate===0){o.innerHTML='<div class="big">대상이 아닐 수 있어요</div><div>총급여 8,000만 원 초과면 월세 세액공제 대상에서 빠져요. 정확한 기준은 국세청 홈택스에서 확인하세요.</div>';window._r='총급여 8천만 원 초과 — 월세 세액공제 대상 아님';return;}
+o.innerHTML='<div>월세 세액공제 예상액</div><div class="big">'+BARO.won(ded)+'</div><div>지방소득세까지 합치면 최대 '+BARO.won(ded+loc)+' 줄어들 수 있어요</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>올해 낸 월세</td><td>'+BARO.won(paid)+'</td></tr><tr><td>공제 대상 금액(한도 1,000만 원)</td><td>'+BARO.won(base)+'</td></tr><tr><td>공제율</td><td>'+(rate*100)+'%</td></tr><tr><td>한 달 월세당 돌려받는 돈</td><td>'+BARO.won(M*rate)+'</td></tr></table>'+
+'<p>확인할 것: 무주택 세대주(또는 조건 맞는 세대원), 전입신고, 계약서 주소 일치, 국민주택규모 또는 기준시가 조건. 다른 공제는 <a href="/apps/cardded/">신용카드 소득공제</a>·<a href="/apps/pensionded/">연금저축·IRP 세액공제</a>로 함께 보세요.</p>';
+window._r='월세 '+BARO.won(M)+' 내면 연말정산에서 약 '+BARO.won(ded)+' 돌려받아요';}
+['sal','rent','mo'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도를 적용한 예시이며 종합소득금액 기준·낼 세금(결정세액) 한도는 반영하지 않았습니다. 세법은 해마다 바뀔 수 있으니 공제율·한도·대상 조건은 국세청 홈택스 등 공식 안내로 꼭 확인하세요. 교육용 도구이며 세무 자문이 아닙니다.")
+
+APPS["acqtax"] = dict(title="주택 취득세 계산기", desc="집값과 전용면적을 넣으면 1주택 매매 기준 취득세·지방교육세·농어촌특별세를 합친 총 세금을 계산합니다. 6억~9억 구간의 단계별 세율도 자동으로 적용합니다.", body=r"""
+<div class="field"><label for="pr">매매 가격(원)</label><input id="pr" inputmode="numeric" value="750,000,000"></div>
+<div class="field"><label>전용면적</label><div class="chips" id="ar"><button type="button" class="chip" aria-pressed="true" data-v="0">85㎡ 이하</button><button type="button" class="chip" aria-pressed="false" data-v="1">85㎡ 초과</button></div></div>
+<div class="field"><label>취득 후 주택 수</label><div class="chips" id="hc"><button type="button" class="chip" aria-pressed="true" data-v="1">1주택(일시적 2주택 포함)</button><button type="button" class="chip" aria-pressed="false" data-v="2">2주택 이상</button></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var BIG=0,H=1;function grp(id,cb){$(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($(id).children,function(c){c.setAttribute('aria-pressed',c===b)});cb(+b.dataset.v);calc();};}
+grp('ar',function(v){BIG=v});grp('hc',function(v){H=v});
+function calc(){var P=BARO.num($('pr').value),o=$('out');
+if(P<=0){o.innerHTML='매매 가격을 넣어 주세요.';window._r='';return;}
+if(H>1){o.innerHTML='<div class="big">중과세율 확인 필요</div><div>2주택 이상은 지역(조정대상지역 여부)·주택 수에 따라 중과세율이 적용될 수 있어 여기서 계산하지 않아요. 위택스나 관할 시·군·구청 세무과에서 확인하세요.</div>';window._r='2주택 이상 취득세 — 공식 확인 필요';return;}
+var r=P<=6e8?0.01:P<=9e8?Math.round((P*2/3e8-3)/100*1e4)/1e4:0.03,acq=Math.floor(P*r),edu=Math.floor(acq*0.1),agr=BIG?Math.floor(P*0.002):0,tot=acq+edu+agr;
+o.innerHTML='<div>총 내야 할 세금(1주택 기준)</div><div class="big">'+BARO.won(tot)+'</div><div>집값의 '+(tot/P*100).toFixed(2)+'% · 취득세율 '+(r*100).toFixed(2)+'%</div>'+
+'<table><tr><th>세목</th><th>금액</th></tr><tr><td>취득세 ('+(r*100).toFixed(2)+'%)</td><td>'+BARO.won(acq)+'</td></tr><tr><td>지방교육세 (취득세의 10%)</td><td>'+BARO.won(edu)+'</td></tr><tr><td>농어촌특별세 (85㎡ 초과 0.2%)</td><td>'+BARO.won(agr)+'</td></tr><tr><td><b>합계</b></td><td><b>'+BARO.won(tot)+'</b></td></tr></table>'+
+'<p>생애최초 구입 감면 등은 조건이 있으니 공식 기관에서 확인하세요. 중개 비용은 <a href="/apps/brokerfee/">부동산 중개수수료 계산기</a>, 대출 한도는 <a href="/apps/dsr/">DSR 계산기</a>로 함께 보세요.</p>';
+window._r=BARO.won(P)+' 집 사면 취득세 등 약 '+BARO.won(tot)+' (1주택 기준)';}
+$('pr').addEventListener('input',calc);calc();""", note="유상 매매로 주택을 취득해 1주택(일시적 2주택 포함)이 되는 경우의 표준 세율(6억 이하 1%, 6억~9억 단계 세율, 9억 초과 3%)로 계산한 예시입니다. 감면·중과·신고 기한은 바뀔 수 있으니 위택스와 관할 지자체에서 꼭 확인하세요. 교육용 도구이며 세무 자문·투자 권유가 아닙니다.")
+
+APPS["wageconv"] = dict(title="시급·월급·연봉 변환기", desc="시급·일급·월급·연봉 중 하나만 넣으면 나머지를 주휴시간까지 반영해 한 번에 바꿔 줍니다. 채용 공고·알바 제안·연봉 협상 때 금액을 같은 기준으로 비교하세요.", body=r"""
+<div class="field"><label>무엇을 알고 있나요?</label><div class="chips" id="ty"></div></div>
+<div class="row2"><div class="field"><label for="amt">금액(원)</label><input id="amt" inputmode="numeric" value="10,320"></div>
+<div class="field"><label for="wh">주 소정근로시간</label><input id="wh" inputmode="decimal" value="40"><small>주 15시간 이상이면 주휴시간 포함</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var T='h',L={h:'시급',d:'일급',m:'월급',y:'연봉'};$('ty').innerHTML=Object.keys(L).map(function(k){return '<button type="button" class="chip" aria-pressed="'+(k===T)+'" data-k="'+k+'">'+L[k]+'</button>'}).join('');
+$('ty').onclick=function(e){var b=e.target.closest('button');if(!b)return;T=b.dataset.k;[].forEach.call($('ty').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function calc(){var A=BARO.num($('amt').value),W=Math.min(52,Math.max(1,BARO.num($('wh').value))),o=$('out');
+if(A<=0){o.innerHTML='금액을 넣어 주세요.';window._r='';return;}
+var hol=W>=15?Math.min(8,W/5):0,mh=Math.round((W+hol)*365/7/12),dh=Math.min(8,W/5),h=T==='h'?A:T==='d'?A/dh:T==='m'?A/mh:A/12/mh;
+var d=h*dh,m=h*mh,y=m*12;
+o.innerHTML='<div>'+L[T]+' '+BARO.won(A)+'을 바꾸면</div><div class="big">시급 '+BARO.won(h)+'</div>'+
+'<table><tr><th>기준</th><th>금액</th></tr><tr><td>시급</td><td>'+BARO.won(h)+'</td></tr><tr><td>일급 (하루 '+dh+'시간)</td><td>'+BARO.won(d)+'</td></tr><tr><td>월급 (월 '+mh+'시간)</td><td>'+BARO.won(m)+'</td></tr><tr><td>연봉 (월급×12)</td><td>'+BARO.won(y)+'</td></tr></table>'+
+'<div>월 '+mh+'시간 = (주 '+W+'시간 + 주휴 '+hol+'시간) × 365÷7÷12</div>'+
+'<p>세금 뗀 실수령은 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 주휴수당·최저임금 확인은 <a href="/apps/weeklypay/">주휴수당·월급 계산기</a>로 이어서 보세요.</p>';
+window._r=L[T]+' '+BARO.won(A)+' = 시급 '+BARO.won(h)+' · 월 '+BARO.won(m)+' · 연 '+BARO.won(y);}
+['amt','wh'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="하루 소정근로시간은 주 소정근로시간÷5(최대 8시간), 월 환산시간은 주휴시간을 포함해 365÷7÷12주로 계산한 예시입니다. 연장·야간 수당, 상여금, 세금은 반영하지 않았습니다. 최저임금 등 기준 금액은 고용노동부·최저임금위원회 공식 안내로 확인하세요.")
+
+APPS["resign"] = dict(title="사직서 만들기", desc="이름·소속·입사일·퇴사 희망일과 사유만 고르면 회사에 낼 수 있는 정중한 사직서를 바로 만들고 인쇄합니다. 퇴사 전에 챙길 퇴직금·연차도 함께 확인하세요.", body=r"""
+<div class="row2"><div class="field"><label for="nm">이름</label><input id="nm" value="홍길동"></div>
+<div class="field"><label for="co">회사 이름</label><input id="co" value="(주)바로상사"></div></div>
+<div class="row2"><div class="field"><label for="dp">소속 부서</label><input id="dp" value="영업팀"></div>
+<div class="field"><label for="ps">직위</label><input id="ps" value="대리"></div></div>
+<div class="row2"><div class="field"><label for="st">입사일</label><input type="date" id="st"></div>
+<div class="field"><label for="ed">퇴사 희망일</label><input type="date" id="ed"></div></div>
+<div class="field"><label>퇴사 사유</label><div class="chips" id="rs"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">사직서 인쇄</button></div>""", js=r"""
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function ko(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일':'____년 __월 __일'}
+var t=new Date();t.setHours(12,0,0,0);var e=new Date(t);e.setDate(e.getDate()+30);var s=new Date(t);s.setFullYear(s.getFullYear()-3);$('st').value=iso(s);$('ed').value=iso(e);
+var RS=['일신상의 사유','이직','학업','건강 회복','가족 돌봄','창업'],R=RS[0];$('rs').innerHTML=RS.map(function(x){return '<button type="button" class="chip" aria-pressed="'+(x===R)+'">'+x+'</button>'}).join('');
+$('rs').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;R=b.textContent;[].forEach.call($('rs').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+var TX='';function calc(){var v=function(i){return $(i).value.trim()},o=$('out'),today=ko(iso(new Date()));
+var days=Math.round((Date.parse(v('ed'))-Date.parse(iso(new Date())))/864e5);
+TX='사 직 서\n\n소속: '+v('dp')+'\n직위: '+v('ps')+'\n성명: '+v('nm')+'\n입사일: '+ko(v('st'))+'\n퇴사 희망일: '+ko(v('ed'))+'\n\n본인은 '+R+'(으)로 인하여 '+ko(v('ed'))+'부로 퇴사하고자 하오니 허락하여 주시기 바랍니다.\n그동안 베풀어 주신 배려와 가르침에 깊이 감사드리며, 남은 기간 동안 업무 인수인계를 성실히 마치겠습니다.\n\n'+today+'\n\n위 본인 '+v('nm')+' (서명 또는 인)\n\n'+v('co')+' 대표이사 귀하';
+o.innerHTML='<div>사직서 미리보기</div><pre id="doc" style="white-space:pre-wrap;word-break:keep-all;background:#fff;border-radius:12px;padding:16px;font-family:inherit;line-height:1.7">'+BARO.esc(TX)+'</pre>'+
+(isFinite(days)?'<div>퇴사 희망일까지 '+(days>=0?days+'일 남았어요':'날짜가 지났어요')+(days>=0&&days<30?' — 회사 규정상 보통 30일 전에 알리는 경우가 많아요':'')+'</div>':'')+
+'<p>퇴사 전 체크: <a href="/apps/severance/">퇴직금 계산기</a> · <a href="/apps/annualleave/">연차 계산기</a> · 인수인계 메일은 <a href="/apps/bizmail/">업무 메일 만들기</a></p>';
+window._r=v('nm')+' 사직서 완성 — '+ko(v('ed'))+' 퇴사, 사유: '+R+'\n\n'+TX.replace(/\n\n/g,'\n');}
+['nm','co','dp','ps','st','ed'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>사직서</title><body style="font-family:serif;max-width:640px;margin:60px auto;font-size:17px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^사 직 서/,'<h1 style="text-align:center;letter-spacing:12px">사 직 서</h1>')+'</body>');w.document.close();w.focus();w.print();};""", note="일반적인 사직서 양식 예시입니다. 회사에 정해진 양식이 있으면 그 양식을 쓰고, 퇴사 통보 시기·퇴직금·실업급여 등은 근로계약서·취업규칙과 고용노동부 등 공식 기관 안내로 확인하세요.")
+
+APPS["cardnews"] = dict(title="카드뉴스 문구 나누기", desc="긴 글을 붙여 넣고 장 수와 한 장 글자 수를 고르면 표지-본문-마무리 순서의 카드뉴스 문구로 자동으로 나눠 줍니다. 인스타 캐러셀·블로그 카드 만들 때 문구부터 정리하세요.", body=r"""
+<div class="field"><label for="tt">표지 제목</label><input id="tt" value="월급날 돈이 사라지는 3가지 이유"></div>
+<div class="field"><label for="tx">본문 글</label><textarea id="tx" style="min-height:160px">월급이 들어오면 며칠 안에 반이 사라진다는 사람이 많다. 첫째 이유는 자동이체다. 구독료와 보험료가 월급날 한꺼번에 빠져나간다. 둘째 이유는 기준 없는 소비다. 쓸 돈을 정하지 않으면 남는 돈이 저축이 된다. 셋째 이유는 비상금이 없어서다. 갑자기 돈 쓸 일이 생기면 카드 할부로 막게 된다. 해결법은 간단하다. 월급날 저축부터 먼저 빼고, 생활비 통장을 따로 두고, 석 달치 비상금을 모은다.</textarea></div>
+<div class="row2"><div class="field"><label for="cnt">본문 장 수(최대)</label><input id="cnt" inputmode="numeric" value="5"></div>
+<div class="field"><label for="mx">한 장 최대 글자 수</label><input id="mx" inputmode="numeric" value="60"></div></div>
+<div class="field"><label for="cta">마지막 장 문구</label><input id="cta" value="저장해 두고 다음 월급날 꼭 해 보세요!"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var T=$('tt').value.trim(),X=$('tx').value.replace(/\s+/g,' ').trim(),C=Math.min(15,Math.max(1,Math.round(BARO.num($('cnt').value)))),MX=Math.max(20,Math.round(BARO.num($('mx').value))),o=$('out');
+if(!X){o.innerHTML='본문 글을 붙여 넣어 주세요.';window._r='';return;}
+var ss=X.match(/[^.!?。]+[.!?。]?/g).map(function(s){return s.trim()}).filter(Boolean),cards=[],cur='';
+ss.forEach(function(s){if(cur&&(cur+' '+s).length>MX){cards.push(cur);cur=s;}else cur=cur?cur+' '+s:s;});if(cur)cards.push(cur);
+var over=cards.length>C;if(over){var per=Math.ceil(ss.length/C);cards=[];for(var i=0;i<ss.length;i+=per)cards.push(ss.slice(i,i+per).join(' '));}
+var all=[T||'제목'].concat(cards,[$('cta').value.trim()||'저장·공유해 주세요']),n=all.length;
+var box=function(i,s){var cov=i===0,end=i===n-1;return '<div style="background:'+(cov?'#0F2347':'#fff')+';color:'+(cov?'#fff':'#0F2347')+';border-radius:12px;padding:14px 16px;margin:8px 0;border:1.5px solid #cfd6e4"><small style="opacity:.7">'+(i+1)+'/'+n+(cov?' · 표지':end?' · 마무리':'')+' · '+s.length+'자</small><div style="font-size:'+(cov?'20':'16')+'px;font-weight:'+(cov?'800':'500')+';line-height:1.55;word-break:keep-all">'+BARO.esc(s)+'</div></div>'};
+var longest=Math.max.apply(null,cards.map(function(c){return c.length}));
+o.innerHTML='<div>총 '+n+'장 카드뉴스</div><div class="big">표지 1 + 본문 '+cards.length+' + 마무리 1</div>'+(longest>MX?'<div>⚠️ 한 장이 '+longest+'자예요. 장 수를 늘리거나 문장을 줄여 보세요.</div>':'')+all.map(function(s,i){return box(i,s)}).join('')+
+'<p>표지 문구는 <a href="/apps/headline/">보도자료 제목 점검기</a>, 해시태그는 <a href="/apps/hashtag/">해시태그 만들기</a>, 줄바꿈은 <a href="/apps/linebreak/">인스타 줄바꿈 정리기</a>로 마무리하세요.</p>';
+window._r='카드뉴스 '+n+'장 문구 완성: '+(T||'제목')+'\n'+all.map(function(s,i){return (i+1)+'/'+n+' '+s}).join('\n');}
+['tt','tx','cnt','mx','cta'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="문장 부호(. ! ?)를 기준으로 문장을 나눈 뒤 한 장 글자 수에 맞게 묶습니다. 한 문장이 너무 길면 그대로 한 장에 들어가니 직접 다듬어 주세요.")
+
+APPS["srtshift"] = dict(title="자막 싱크 맞추기(SRT 시간 밀기)", desc="자막이 영상보다 빠르거나 느릴 때 SRT 내용을 붙여 넣고 초만 입력하면 모든 자막 시간을 한 번에 앞뒤로 옮겨 줍니다. 번호 다시 매기기와 .srt 파일 내려받기까지 됩니다.", body=r"""
+<div class="field"><label for="src">SRT 자막 붙여 넣기</label><textarea id="src" style="min-height:170px;font-family:monospace;font-size:14px">1
+00:00:01,000 --> 00:00:03,200
+안녕하세요, 바로앱입니다.
+
+2
+00:00:03,500 --> 00:00:06,000
+오늘은 자막 싱크 맞추는 법을 알려 드릴게요.</textarea></div>
+<div class="row2"><div class="field"><label for="sh">옮길 시간(초)</label><input id="sh" inputmode="decimal" value="1.5"><small>늦추려면 +, 당기려면 − (예: -0.8)</small></div>
+<div class="field"><label for="from">몇 번 자막부터</label><input id="from" inputmode="numeric" value="1"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="dl">.srt 내려받기</button></div>""", js=r"""
+function p2(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+function fmt(ms){ms=Math.max(0,Math.round(ms));var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return p2(h,2)+':'+p2(m,2)+':'+p2(s,2)+','+p2(ms%1e3,3)}
+function prs(t){var m=/(\d+):(\d+):(\d+)[,.](\d+)/.exec(t);return m?((+m[1])*3600+(+m[2])*60+(+m[3]))*1e3+(+(m[4]+'00').slice(0,3)):NaN}
+var OUT='';function calc(){var S=$('src').value.replace(/\r/g,'').trim(),D=BARO.num($('sh').value)*1000,F=Math.max(1,Math.round(BARO.num($('from').value))),o=$('out');
+if(!S){o.innerHTML='SRT 자막을 붙여 넣어 주세요.';window._r='';OUT='';return;}
+var blocks=S.split(/\n\s*\n/),cnt=0,clip=0,res=[],first='';
+blocks.forEach(function(b,i){var L=b.split('\n'),ti=L.findIndex(function(x){return x.indexOf('-->')>=0});if(ti<0)return;var pr=L[ti].split('-->'),a=prs(pr[0]),z=prs(pr[1]);if(isNaN(a)||isNaN(z))return;
+var no=res.length+1;if(no>=F){a+=D;z+=D;cnt++;if(a<0)clip++;}var line=fmt(a)+' --> '+fmt(z);if(!first&&no>=F)first=line;res.push(no+'\n'+line+'\n'+L.slice(ti+1).join('\n'));});
+if(!res.length){o.innerHTML='시간 줄(00:00:01,000 --> 00:00:03,000)을 찾지 못했어요. SRT 형식인지 확인해 주세요.';window._r='';OUT='';return;}
+OUT=res.join('\n\n')+'\n';
+o.innerHTML='<div>자막 '+res.length+'개 중 '+cnt+'개를 '+(D>=0?'+':'')+(D/1000)+'초 옮겼어요</div><div class="big">'+BARO.esc(first||'-')+'</div>'+(clip?'<div>⚠️ '+clip+'개는 0초보다 앞이 되어 0초로 맞췄어요.</div>':'')+
+'<textarea readonly style="min-height:160px;font-family:monospace;font-size:14px;width:100%;margin-top:10px">'+BARO.esc(OUT)+'</textarea>'+
+'<p>대본으로 새 자막을 만들려면 <a href="/apps/srt/">자막 SRT 만들기</a>, 영상 용량은 <a href="/apps/videosize/">영상 파일 크기 계산기</a>로 확인하세요.</p>';
+window._r='자막 '+cnt+'개 싱크를 '+(D>=0?'+':'')+(D/1000)+'초 맞췄어요 — 첫 줄 '+first;}
+['src','sh','from'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('dl').onclick=function(){if(!OUT)return;var b=new Blob([OUT],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='subtitle_shifted.srt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);};""", note="SRT 형식(번호, 시작 --> 끝 시간, 대사)만 처리하며 자막 번호는 1번부터 다시 매깁니다. 프레임 단위로 어긋나는 경우(프레임 속도 차이)는 시간 밀기로 맞지 않을 수 있습니다.")
+
+APPS["noticepay"] = dict(title="해고예고수당 계산기", desc="월급과 입사일·해고 통보일·해고일을 넣으면 30일 전에 알렸는지 확인하고, 아니라면 받을(줄) 해고예고수당 30일분을 계산합니다. 사장님과 직원 모두 기준을 확인하세요.", body=r"""
+<div class="row2"><div class="field"><label for="pay">월 통상임금(원)</label><input id="pay" inputmode="numeric" value="2,500,000"><small>기본급+고정 수당(매달 똑같이 받는 돈)</small></div>
+<div class="field"><label for="mh">월 소정근로시간</label><input id="mh" inputmode="numeric" value="209"><small>주 40시간이면 209</small></div></div>
+<div class="field"><label for="st">입사일</label><input type="date" id="st"></div>
+<div class="row2"><div class="field"><label for="nt">해고를 알린 날</label><input type="date" id="nt"></div>
+<div class="field"><label for="ed">해고일(마지막 근무 다음 날)</label><input type="date" id="ed"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
+var t=new Date();t.setHours(12,0,0,0);var a=new Date(t);a.setFullYear(a.getFullYear()-1);var b=new Date(t);b.setDate(b.getDate()+10);$('st').value=iso(a);$('nt').value=iso(t);$('ed').value=iso(b);
+function calc(){var P=BARO.num($('pay').value),MH=Math.max(1,BARO.num($('mh').value)),s=pd($('st').value),n=pd($('nt').value),e=pd($('ed').value),o=$('out');
+if(P<=0||isNaN(s)||isNaN(n)||isNaN(e)){o.innerHTML='통상임금과 세 날짜를 넣어 주세요.';window._r='';return;}
+var notice=Math.round((e-n)/864e5),ten=Math.round((e-s)/864e5),hr=P/MH,day=hr*8,fee=Math.floor(day*30),sd=new Date(s);sd.setUTCMonth(sd.getUTCMonth()+3);var short=e<sd.getTime();
+var head,big,r;
+if(notice>=30){head='해고 '+notice+'일 전에 알렸어요';big='해고예고수당 없음';r='30일 전 예고 — 해고예고수당 대상 아님';}
+else if(short){head='계속 근로 3개월 미만';big='예외일 수 있어요';r='근속 3개월 미만 — 해고예고 예외 가능(공식 확인)';}
+else{head='예고 기간 '+Math.max(0,notice)+'일 (30일 미만)';big=BARO.won(fee);r='30일 전에 알리지 않은 해고 → 해고예고수당 약 '+BARO.won(fee);}
+o.innerHTML='<div>'+head+'</div><div class="big">'+big+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>근속 기간</td><td>'+ten+'일</td></tr><tr><td>통상시급 (월급÷'+MH+')</td><td>'+BARO.won(hr)+'</td></tr><tr><td>1일 통상임금 (8시간)</td><td>'+BARO.won(day)+'</td></tr><tr><td>30일분</td><td>'+BARO.won(fee)+'</td></tr></table>'+
+'<p>해고예고수당은 퇴직금과 별개예요. <a href="/apps/severance/">퇴직금 계산기</a>와 <a href="/apps/annualleave/">연차 계산기</a>(남은 연차 수당)도 함께 확인하세요.</p>';
+window._r=r;}
+['pay','mh','st','nt','ed'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="근로기준법의 '30일 전 예고 또는 30일분 이상 통상임금' 원칙을 1일 8시간 기준으로 계산한 예시입니다. 근속 3개월 미만 등 예외, 해고 자체의 정당성, 5인 미만 사업장 적용 여부 등은 고용노동부(국번 없이 1350) 등 공식 기관에서 확인하세요. 법률 자문이 아닙니다.")
+
+APPS["prorate"] = dict(title="월급 일할 계산기", desc="월 중간에 입사하거나 퇴사한 달의 월급을 근무한 날만큼 나눠 계산합니다. 달력 일수 기준과 30일 기준을 나란히 보여 줘서 회사 규정에 맞는 금액을 바로 고를 수 있습니다.", body=r"""
+<div class="field"><label for="pay">월급(원)</label><input id="pay" inputmode="numeric" value="3,000,000"></div>
+<div class="row2"><div class="field"><label for="a">근무 시작일(그 달)</label><input type="date" id="a"></div>
+<div class="field"><label for="b">근무 마지막 날(그 달)</label><input type="date" id="b"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?{y:+m[1],m:+m[2],d:+m[3],t:Date.UTC(+m[1],+m[2]-1,+m[3])}:null}
+var t=new Date();t.setHours(12,0,0,0);var s=new Date(t.getFullYear(),t.getMonth(),10,12),e=new Date(t.getFullYear(),t.getMonth()+1,0,12);$('a').value=iso(s);$('b').value=iso(e);
+function calc(){var P=BARO.num($('pay').value),A=pd($('a').value),B=pd($('b').value),o=$('out');
+if(P<=0||!A||!B){o.innerHTML='월급과 두 날짜를 넣어 주세요.';window._r='';return;}
+if(A.y!==B.y||A.m!==B.m||B.t<A.t){o.innerHTML='같은 달 안의 시작일과 마지막 날을 넣어 주세요(마지막 날이 시작일보다 같거나 뒤).';window._r='';return;}
+var dim=new Date(Date.UTC(A.y,A.m,0)).getUTCDate(),w=Math.round((B.t-A.t)/864e5)+1,cal=Math.floor(P*w/dim),th=Math.floor(P/30*Math.min(w,30)),wd=0;
+for(var x=A.t;x<=B.t;x+=864e5){var g=new Date(x).getUTCDay();if(g>0&&g<6)wd++;}
+o.innerHTML='<div>'+A.m+'월에 '+w+'일 근무 (그 달 '+dim+'일)</div><div class="big">'+BARO.won(cal)+'</div><div>달력 일수 기준 · 하루 '+BARO.won(P/dim)+'</div>'+
+'<table><tr><th>계산 방식</th><th>금액</th></tr><tr><td>달력 일수 기준 (월급×'+w+'÷'+dim+')</td><td>'+BARO.won(cal)+'</td></tr><tr><td>30일 기준 (월급÷30×'+Math.min(w,30)+')</td><td>'+BARO.won(th)+'</td></tr><tr><td>참고: 이 기간 평일 수</td><td>'+wd+'일</td></tr></table>'+
+'<p>어느 방식을 쓰는지는 취업규칙·근로계약서를 확인하세요. 세금 뗀 금액은 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 명세서는 <a href="/apps/payslip/">급여명세서 만들기</a>로 이어서 만드세요.</p>';
+window._r='월급 '+BARO.won(P)+', '+A.m+'월 '+w+'일 근무 → 일할 월급 '+BARO.won(cal);}
+['pay','a','b'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="세전 월급을 근무한 날(시작일·마지막 날 포함)만큼 나눈 예시이며 원 단위 미만은 버렸습니다. 주휴·수당·4대보험·세금은 반영하지 않았습니다. 일할 계산 방식은 회사 규정마다 다르니 취업규칙과 고용노동부 안내로 확인하세요.")
+
+APPS["tablerev"] = dict(title="매장 테이블 회전율·매출 계산기", desc="좌석 수·하루 회전율·좌석 채움률·객단가·영업일을 넣으면 하루 손님 수와 월 예상 매출을 계산하고, 목표 매출을 내려면 회전율이나 객단가를 얼마로 올려야 하는지 거꾸로 알려 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="seat">좌석 수</label><input id="seat" inputmode="numeric" value="30"></div>
+<div class="field"><label for="turn">하루 회전율(회)</label><input id="turn" inputmode="decimal" value="2.5"><small>좌석 하나에 하루 몇 팀이 앉나</small></div></div>
+<div class="row2"><div class="field"><label for="fill">좌석 채움률(%)</label><input id="fill" inputmode="decimal" value="70"><small>4인석에 2명이면 50%</small></div>
+<div class="field"><label for="ppl">객단가(1인 평균 결제, 원)</label><input id="ppl" inputmode="numeric" value="12,000"></div></div>
+<div class="row2"><div class="field"><label for="days">월 영업일</label><input id="days" inputmode="numeric" value="26"></div>
+<div class="field"><label for="goal">목표 월매출(원)</label><input id="goal" inputmode="numeric" value="20,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var g=function(i){return BARO.num($(i).value)},S=g('seat'),T=g('turn'),F=g('fill')/100,C=g('ppl'),D=g('days'),G=g('goal'),o=$('out');
+if(S<=0||T<=0||F<=0||C<=0||D<=0){o.innerHTML='좌석 수·회전율·채움률·객단가·영업일을 넣어 주세요.';window._r='';return;}
+var guest=S*T*F,daily=guest*C,mon=daily*D,needT=G>0?G/(D*C*S*F):0,needC=G>0?G/(D*guest):0,gap=G-mon;
+o.innerHTML='<div>월 예상 매출</div><div class="big">'+BARO.won(mon)+'</div><div>하루 손님 약 '+guest.toFixed(1)+'명 · 하루 매출 '+BARO.won(daily)+'</div>'+
+(G>0?'<table><tr><th>목표 '+BARO.won(G)+'까지</th><th>값</th></tr><tr><td>모자라는(넘는) 매출</td><td>'+(gap>0?BARO.won(gap)+' 부족':BARO.won(-gap)+' 초과 ✅')+'</td></tr><tr><td>필요한 하루 회전율 (객단가 그대로)</td><td>'+needT.toFixed(2)+'회</td></tr><tr><td>필요한 객단가 (회전율 그대로)</td><td>'+BARO.won(needC)+'</td></tr><tr><td>필요한 하루 손님</td><td>'+(G/D/C).toFixed(1)+'명</td></tr></table>':'')+
+'<p>남는 돈까지 보려면 <a href="/apps/menucost/">메뉴 원가율 계산기</a>와 <a href="/apps/bep/">손익분기점 계산기</a>로 이어서 확인하세요.</p>';
+window._r='좌석 '+S+'석·회전율 '+T+'회면 월 매출 약 '+BARO.won(mon)+(G>0?' — 목표까지 회전율 '+needT.toFixed(2)+'회 필요':'');}
+['seat','turn','fill','ppl','days','goal'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="하루 손님 = 좌석 수 × 회전율 × 좌석 채움률, 월 매출 = 손님 × 객단가 × 영업일로 단순하게 계산한 예시입니다. 포장·배달 매출, 요일·계절 차이, 부가세는 반영하지 않았습니다.")

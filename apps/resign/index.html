@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사직서 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="이름·소속·입사일·퇴사 희망일과 사유만 고르면 회사에 낼 수 있는 정중한 사직서를 바로 만들고 인쇄합니다. 퇴사 전에 챙길 퇴직금·연차도 함께 확인하세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/resign/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사직서 만들기 — 설치 없이 바로"><meta property="og:description" content="이름·소속·입사일·퇴사 희망일과 사유만 고르면 회사에 낼 수 있는 정중한 사직서를 바로 만들고 인쇄합니다. 퇴사 전에 챙길 퇴직금·연차도 함께 확인하세요."><meta property="og:url" content="https://baroapp.kr/apps/resign/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사직서 만들기 — 바로앱", "url": "https://baroapp.kr/apps/resign/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="resign">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>사직서 만들기</h1><p>이름·소속·입사일·퇴사 희망일과 사유만 고르면 회사에 낼 수 있는 정중한 사직서를 바로 만들고 인쇄합니다. 퇴사 전에 챙길 퇴직금·연차도 함께 확인하세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">이름</label><input id="nm" value="홍길동"></div>
+<div class="field"><label for="co">회사 이름</label><input id="co" value="(주)바로상사"></div></div>
+<div class="row2"><div class="field"><label for="dp">소속 부서</label><input id="dp" value="영업팀"></div>
+<div class="field"><label for="ps">직위</label><input id="ps" value="대리"></div></div>
+<div class="row2"><div class="field"><label for="st">입사일</label><input type="date" id="st"></div>
+<div class="field"><label for="ed">퇴사 희망일</label><input type="date" id="ed"></div></div>
+<div class="field"><label>퇴사 사유</label><div class="chips" id="rs"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">사직서 인쇄</button></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">일반적인 사직서 양식 예시입니다. 회사에 정해진 양식이 있으면 그 양식을 쓰고, 퇴사 통보 시기·퇴직금·실업급여 등은 근로계약서·취업규칙과 고용노동부 등 공식 기관 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function ko(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일':'____년 __월 __일'}
+var t=new Date();t.setHours(12,0,0,0);var e=new Date(t);e.setDate(e.getDate()+30);var s=new Date(t);s.setFullYear(s.getFullYear()-3);$('st').value=iso(s);$('ed').value=iso(e);
+var RS=['일신상의 사유','이직','학업','건강 회복','가족 돌봄','창업'],R=RS[0];$('rs').innerHTML=RS.map(function(x){return '<button type="button" class="chip" aria-pressed="'+(x===R)+'">'+x+'</button>'}).join('');
+$('rs').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;R=b.textContent;[].forEach.call($('rs').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+var TX='';function calc(){var v=function(i){return $(i).value.trim()},o=$('out'),today=ko(iso(new Date()));
+var days=Math.round((Date.parse(v('ed'))-Date.parse(iso(new Date())))/864e5);
+TX='사 직 서\n\n소속: '+v('dp')+'\n직위: '+v('ps')+'\n성명: '+v('nm')+'\n입사일: '+ko(v('st'))+'\n퇴사 희망일: '+ko(v('ed'))+'\n\n본인은 '+R+'(으)로 인하여 '+ko(v('ed'))+'부로 퇴사하고자 하오니 허락하여 주시기 바랍니다.\n그동안 베풀어 주신 배려와 가르침에 깊이 감사드리며, 남은 기간 동안 업무 인수인계를 성실히 마치겠습니다.\n\n'+today+'\n\n위 본인 '+v('nm')+' (서명 또는 인)\n\n'+v('co')+' 대표이사 귀하';
+o.innerHTML='<div>사직서 미리보기</div><pre id="doc" style="white-space:pre-wrap;word-break:keep-all;background:#fff;border-radius:12px;padding:16px;font-family:inherit;line-height:1.7">'+BARO.esc(TX)+'</pre>'+
+(isFinite(days)?'<div>퇴사 희망일까지 '+(days>=0?days+'일 남았어요':'날짜가 지났어요')+(days>=0&&days<30?' — 회사 규정상 보통 30일 전에 알리는 경우가 많아요':'')+'</div>':'')+
+'<p>퇴사 전 체크: <a href="/apps/severance/">퇴직금 계산기</a> · <a href="/apps/annualleave/">연차 계산기</a> · 인수인계 메일은 <a href="/apps/bizmail/">업무 메일 만들기</a></p>';
+window._r=v('nm')+' 사직서 완성 — '+ko(v('ed'))+' 퇴사, 사유: '+R+'\n\n'+TX.replace(/\n\n/g,'\n');}
+['nm','co','dp','ps','st','ed'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>사직서</title><body style="font-family:serif;max-width:640px;margin:60px auto;font-size:17px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^사 직 서/,'<h1 style="text-align:center;letter-spacing:12px">사 직 서</h1>')+'</body>');w.document.close();w.focus();w.print();};
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사직서 만들기 https://baroapp.kr/apps/resign/');};
+$('shareBtn').onclick=function(){BARO.share('사직서 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

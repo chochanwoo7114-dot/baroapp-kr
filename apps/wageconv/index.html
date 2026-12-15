@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시급·월급·연봉 변환기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="시급·일급·월급·연봉 중 하나만 넣으면 나머지를 주휴시간까지 반영해 한 번에 바꿔 줍니다. 채용 공고·알바 제안·연봉 협상 때 금액을 같은 기준으로 비교하세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/wageconv/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="시급·월급·연봉 변환기 — 설치 없이 바로"><meta property="og:description" content="시급·일급·월급·연봉 중 하나만 넣으면 나머지를 주휴시간까지 반영해 한 번에 바꿔 줍니다. 채용 공고·알바 제안·연봉 협상 때 금액을 같은 기준으로 비교하세요."><meta property="og:url" content="https://baroapp.kr/apps/wageconv/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "시급·월급·연봉 변환기 — 바로앱", "url": "https://baroapp.kr/apps/wageconv/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="wageconv">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>시급·월급·연봉 변환기</h1><p>시급·일급·월급·연봉 중 하나만 넣으면 나머지를 주휴시간까지 반영해 한 번에 바꿔 줍니다. 채용 공고·알바 제안·연봉 협상 때 금액을 같은 기준으로 비교하세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>무엇을 알고 있나요?</label><div class="chips" id="ty"></div></div>
+<div class="row2"><div class="field"><label for="amt">금액(원)</label><input id="amt" inputmode="numeric" value="10,320"></div>
+<div class="field"><label for="wh">주 소정근로시간</label><input id="wh" inputmode="decimal" value="40"><small>주 15시간 이상이면 주휴시간 포함</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">하루 소정근로시간은 주 소정근로시간÷5(최대 8시간), 월 환산시간은 주휴시간을 포함해 365÷7÷12주로 계산한 예시입니다. 연장·야간 수당, 상여금, 세금은 반영하지 않았습니다. 최저임금 등 기준 금액은 고용노동부·최저임금위원회 공식 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var T='h',L={h:'시급',d:'일급',m:'월급',y:'연봉'};$('ty').innerHTML=Object.keys(L).map(function(k){return '<button type="button" class="chip" aria-pressed="'+(k===T)+'" data-k="'+k+'">'+L[k]+'</button>'}).join('');
+$('ty').onclick=function(e){var b=e.target.closest('button');if(!b)return;T=b.dataset.k;[].forEach.call($('ty').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function calc(){var A=BARO.num($('amt').value),W=Math.min(52,Math.max(1,BARO.num($('wh').value))),o=$('out');
+if(A<=0){o.innerHTML='금액을 넣어 주세요.';window._r='';return;}
+var hol=W>=15?Math.min(8,W/5):0,mh=Math.round((W+hol)*365/7/12),dh=Math.min(8,W/5),h=T==='h'?A:T==='d'?A/dh:T==='m'?A/mh:A/12/mh;
+var d=h*dh,m=h*mh,y=m*12;
+o.innerHTML='<div>'+L[T]+' '+BARO.won(A)+'을 바꾸면</div><div class="big">시급 '+BARO.won(h)+'</div>'+
+'<table><tr><th>기준</th><th>금액</th></tr><tr><td>시급</td><td>'+BARO.won(h)+'</td></tr><tr><td>일급 (하루 '+dh+'시간)</td><td>'+BARO.won(d)+'</td></tr><tr><td>월급 (월 '+mh+'시간)</td><td>'+BARO.won(m)+'</td></tr><tr><td>연봉 (월급×12)</td><td>'+BARO.won(y)+'</td></tr></table>'+
+'<div>월 '+mh+'시간 = (주 '+W+'시간 + 주휴 '+hol+'시간) × 365÷7÷12</div>'+
+'<p>세금 뗀 실수령은 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 주휴수당·최저임금 확인은 <a href="/apps/weeklypay/">주휴수당·월급 계산기</a>로 이어서 보세요.</p>';
+window._r=L[T]+' '+BARO.won(A)+' = 시급 '+BARO.won(h)+' · 월 '+BARO.won(m)+' · 연 '+BARO.won(y);}
+['amt','wh'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 시급·월급·연봉 변환기 https://baroapp.kr/apps/wageconv/');};
+$('shareBtn').onclick=function(){BARO.share('시급·월급·연봉 변환기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

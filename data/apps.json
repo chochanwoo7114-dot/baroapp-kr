@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "apps": [
   {
    "id": "compound",
@@ -1896,6 +1896,176 @@
    "path": "/apps/latefee/",
    "added": "2026-12-14",
    "batch": 12
+  },
+  {
+   "id": "cardinst",
+   "name": "카드 할부 수수료 계산기",
+   "tagline": "6개월 할부, 수수료 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "kidsmoney",
+    "fingame"
+   ],
+   "hook": "회차별 원금·수수료 표와 부분 무이자까지 원 단위로",
+   "proof": "카드 할부 수수료 계산은 카드사 앱·금융 계산기 사이트에서 매일 찾는 기능",
+   "path": "/apps/cardinst/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "rentded",
+   "name": "월세 세액공제 계산기",
+   "tagline": "월세 내면 얼마 돌려받을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "bojo24",
+    "intelcore",
+    "hub"
+   ],
+   "hook": "총급여 구간별 공제율·1,000만 원 한도를 반영해 연말정산 환급 예상",
+   "proof": "연말정산 시즌 '월세 세액공제' 계산기는 세무·금융 사이트 상위 검색 도구",
+   "path": "/apps/rentded/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "acqtax",
+   "name": "주택 취득세 계산기",
+   "tagline": "집 사면 세금 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "policyfund"
+   ],
+   "hook": "6억~9억 단계 세율·지방교육세·농특세를 한 번에, 다주택은 공식 확인 안내",
+   "proof": "부동산 앱·포털 계산기 메뉴에 빠지지 않는 대표 계산기",
+   "path": "/apps/acqtax/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "wageconv",
+   "name": "시급·월급·연봉 변환기",
+   "tagline": "시급 1만 원이면 월급은?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "solo",
+    "matgimai"
+   ],
+   "hook": "주휴시간 포함 월 환산시간(209시간)을 주 근무시간에 맞춰 자동 계산",
+   "proof": "알바·채용 앱 사용자가 공고 비교할 때 매일 찾는 변환 도구",
+   "path": "/apps/wageconv/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "resign",
+   "name": "사직서 만들기",
+   "tagline": "정중한 사직서 1분 완성",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "matgimai",
+    "aitx"
+   ],
+   "hook": "사유 고르면 바로 인쇄, 퇴직금·연차 확인까지 이어서",
+   "proof": "'사직서 양식'은 문서 양식 사이트에서 꾸준히 상위권 검색어",
+   "path": "/apps/resign/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "cardnews",
+   "name": "카드뉴스 문구 나누기",
+   "tagline": "긴 글을 카드 7장으로",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "crew"
+   ],
+   "hook": "표지-본문-마무리 순서로 한 장 글자 수에 맞춰 자동 분할",
+   "proof": "인스타 캐러셀·카드뉴스 제작 도구(미리캔버스 등)가 디자인 앱 상위권",
+   "path": "/apps/cardnews/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "srtshift",
+   "name": "자막 싱크 맞추기",
+   "tagline": "자막이 1초 빨라요",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "mediair"
+   ],
+   "hook": "SRT를 붙여 넣고 초만 넣으면 전체·특정 번호부터 시간 이동, 파일 저장",
+   "proof": "자막 싱크 조절은 영상 편집·자막 커뮤니티에서 꾸준히 묻는 작업",
+   "path": "/apps/srtshift/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "noticepay",
+   "name": "해고예고수당 계산기",
+   "tagline": "30일 전에 안 알렸다면?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "policyfund"
+   ],
+   "hook": "통보일·해고일로 예고 기간을 세고 30일분 통상임금 자동 계산",
+   "proof": "노무 계산기(퇴직금·주휴·해고예고) 묶음은 노무·HR 사이트 대표 메뉴",
+   "path": "/apps/noticepay/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "prorate",
+   "name": "월급 일할 계산기",
+   "tagline": "중간 입사, 이번 달 월급은?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "agentops"
+   ],
+   "hook": "달력 일수 기준과 30일 기준을 나란히, 평일 수까지",
+   "proof": "급여 담당자·사장님이 입·퇴사 달마다 찾는 '월급 일할 계산'",
+   "path": "/apps/prorate/",
+   "added": "2026-12-15",
+   "batch": 13
+  },
+  {
+   "id": "tablerev",
+   "name": "매장 테이블 회전율·매출 계산기",
+   "tagline": "좌석 30개면 매출은?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "solo",
+    "d2c",
+    "policyfund"
+   ],
+   "hook": "목표 매출에서 필요한 회전율·객단가를 거꾸로 계산",
+   "proof": "외식업 창업·운영 커뮤니티에서 회전율·객단가 계산을 꾸준히 찾음",
+   "path": "/apps/tablerev/",
+   "added": "2026-12-15",
+   "batch": 13
   }
  ]
 }
