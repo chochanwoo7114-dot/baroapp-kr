@@ -48,22 +48,32 @@
   window.GIP100 = { homes: H, common: C, rules: R };
   var host = location.hostname.replace(/^www\./, ''), path = location.pathname.replace(/\/$/, '');
   function here() {
-    var best = null, bl = -1;
+    var best = null, bl = -1, qp = new URLSearchParams(location.search).get('p');
     H.forEach(function (h) {
-      try { var u = new URL(h[1], location.href), hh = u.hostname.replace(/^www\./, ''); if (hh !== host) return; if (u.hash || u.search) return; var p = u.pathname.replace(/\/$/, ''); if (path.indexOf(p) === 0 && p.length > bl) { best = h; bl = p.length; } } catch (e) {}
+      try {
+        var u = new URL(h[1], location.href), hh = u.hostname.replace(/^www\./, ''); if (hh !== host) return;
+        if (u.search) { var up = u.searchParams.get('p'); if (up && qp && up === qp) { best = h; bl = 999; } return; }
+        if (u.hash) return;
+        var p = u.pathname.replace(/\/$/, ''); if (path.indexOf(p) === 0 && p.length > bl) { best = h; bl = p.length; }
+      } catch (e) {}
     });
     return best;
   }
-  function strip() {
-    if (D.getElementById('gip-s100') || /\/gip100/.test(path)) return;
-    var h = here(); if (!h) return;
-    if (!D.getElementById('gip-s100-css')) { var st = D.createElement('style'); st.id = 'gip-s100-css'; st.textContent = '#gip-s100{max-width:1200px;margin:24px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-s100 *{box-sizing:border-box}#gip-s100 .s-in{background:#FFF7ED;border:2px solid #C2410C;border-radius:16px;padding:18px 18px}#gip-s100 .s-k{display:inline-block;background:#C2410C;color:#fff;font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 11px}#gip-s100 h2{margin:8px 0 10px;font-size:clamp(18px,2.6vw,23px);color:#7C2D12;word-break:keep-all}#gip-s100 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#gip-s100 li{background:#fff;border:1px solid #FED7AA;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5;color:#1F2937;word-break:keep-all}#gip-s100 li i{font-style:normal;font-weight:900;color:#C2410C;margin-right:6px;font-size:12.5px}#gip-s100 .s-f{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:#7C2D12}#gip-s100 .s-f a{font-weight:900;color:#fff;background:#1B2A6B;border-radius:9px;padding:7px 12px;text-decoration:none}@media(max-width:900px){#gip-s100 ol{grid-template-columns:1fr 1fr}}@media(max-width:520px){#gip-s100 ol{grid-template-columns:1fr}}'; D.head.appendChild(st); }
+  function strip(h, anchorEl, sid) {
+    sid = sid || 'gip-s100';
+    if (D.getElementById(sid) || /\/gip100/.test(path)) return;
+    h = h || here(); if (!h) return;
+    if (!D.getElementById('gip-s100-css')) { var st = D.createElement('style'); st.id = 'gip-s100-css'; st.textContent = '#gip-s100,.gip-s100x{max-width:1200px;margin:24px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}.gip-s100x *{box-sizing:border-box}.gip-s100x .s-in{background:#FFF7ED;border:2px solid #C2410C;border-radius:16px;padding:18px 18px}.gip-s100x .s-k{display:inline-block;background:#C2410C;color:#fff;font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 11px}.gip-s100x h2{margin:8px 0 10px;font-size:clamp(18px,2.6vw,23px);color:#7C2D12;word-break:keep-all}.gip-s100x ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gip-s100x li{background:#fff;border:1px solid #FED7AA;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5;color:#1F2937;word-break:keep-all}.gip-s100x li i{font-style:normal;font-weight:900;color:#C2410C;margin-right:6px;font-size:12.5px}.gip-s100x .s-f{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:#7C2D12}.gip-s100x .s-f a{font-weight:900;color:#fff;background:#1B2A6B;border-radius:9px;padding:7px 12px;text-decoration:none}@media(max-width:900px){.gip-s100x ol{grid-template-columns:1fr 1fr}}@media(max-width:520px){.gip-s100x ol{grid-template-columns:1fr}}'; D.head.appendChild(st); }
     var idx = H.indexOf(h), start = idx * 4 + 1;
-    var sec = D.createElement('section'); sec.id = 'gip-s100'; sec.setAttribute('aria-label', 'GIP 서비스 100 중 이 홈의 서비스');
+    var sec = D.createElement('section'); sec.id = sid; sec.className = 'gip-s100x'; sec.setAttribute('aria-label', 'GIP 서비스 100 중 이 홈의 서비스');
     sec.innerHTML = '<div class="s-in"><span class="s-k">GIP SERVICE 100 · 에이전트 단톡방이 함께 일합니다</span><h2>' + h[0] + ' 담당 · GIP 100 서비스</h2><ol>' + h[2].map(function (t, i) { var n = start + i; return '<li><i>' + (n < 10 ? '00' : n < 100 ? '0' : '') + n + '</i>' + t + '</li>'; }).join('') + '</ol><p class="s-f"><span>24개 홈 에이전트가 한 단톡방에서 손님 일을 나눠 맡습니다 — 다른 홈이 더 잘하는 일은 요약을 붙여 바로 연결합니다.</span><a href="https://globalinvestpartner.com/gip100/">GIP 100 서비스·단톡방 룰 전체 보기 →</a></p></div>';
     var o = D.getElementById('gip-only30'), fs = D.querySelectorAll('body > footer, footer'), f = fs.length ? fs[fs.length - 1] : null, at = o || f;
+    if (anchorEl && anchorEl.parentNode) { anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling); return; }
     if (at && at.parentNode) at.parentNode.insertBefore(sec, at); else D.body.appendChild(sec);
   }
-  function go() { try { strip(); } catch (e) {} }
+  function go() {
+    try { strip(); } catch (e) {}
+    try { var wm = D.getElementById('webmall'); if (wm) { var ws = null; H.forEach(function (h) { if (/#webmall$/.test(h[1])) ws = h; }); if (ws) strip(ws, wm.closest('section') || wm, 'gip-s100-web'); } } catch (e) {}
+  }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 50); }); else setTimeout(go, 50);
 })();

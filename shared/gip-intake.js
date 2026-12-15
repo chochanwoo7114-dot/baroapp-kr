@@ -70,10 +70,11 @@
       b.disabled = true; b.textContent = '접수 중…';
       var data = { _subject: '[GIP 접수 ' + id + '][담당: ' + owner + '] ' + n, _template: 'table', _captcha: 'false', '접수번호': id, '담당 홈': owner, '담당 홈 주소': to ? to[1] : 'https://globalinvestpartner.com', '접수한 홈': from + ' (' + location.href.split('#')[0] + ')', '이름': n, '연락처': c, '필요한 일': t, '접수 시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) };
       if (/@/.test(c)) data._replyto = c;
-      fetch(INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      var ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(function () { ac.abort(); }, 12000);
+      fetch(INBOX, { method: 'POST', signal: ac ? ac.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
         .then(function () { m.className = 'i-msg ok'; m.innerHTML = '접수되었습니다. 접수번호 <b>' + id + '</b> · 담당 <b>' + esc(owner) + '</b>' + (to ? ' — <a href="' + to[1] + '">담당 홈 둘러보기 →</a>' : '') + '<br>영업일 기준으로 연락드립니다. 급하시면 02-783-3114 로 접수번호를 말씀해 주세요.'; D.getElementById('gip-in-form').reset(); rt.textContent = '내용을 적으시면 담당 홈이 여기에 표시됩니다.'; try { localStorage.setItem('gip_last_intake', id); } catch (e) {} })
-        .catch(function () { m.className = 'i-msg err'; m.innerHTML = '전송이 잠시 안 됩니다. <a href="mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[GIP 접수 ' + id + '][담당: ' + owner + '] ' + n) + '&body=' + encodeURIComponent('필요한 일: ' + t + '\n이름: ' + n + '\n연락처: ' + c + '\n접수한 홈: ' + from) + '">메일로 보내기</a> 또는 02-783-3114 로 연락 주세요.'; })
+        .catch(function () { var mu = 'mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[GIP 접수 ' + id + '][담당: ' + owner + '] ' + n) + '&body=' + encodeURIComponent('접수번호: ' + id + '\n담당 홈: ' + owner + '\n필요한 일: ' + t + '\n이름: ' + n + '\n연락처: ' + c + '\n접수한 홈: ' + from); m.className = 'i-msg err'; m.innerHTML = '접수 서버 응답이 늦어 <b>메일 창</b>으로 대신 보냅니다. 열린 메일에서 <b>보내기</b>만 누르세요. (접수번호 ' + id + ' · 담당 ' + esc(owner) + ') 메일이 안 열리면 <a href="' + mu + '">여기</a>를 누르거나 02-783-3114 로 연락 주세요.'; try { location.href = mu; } catch (e) {} })
         .then(function () { b.disabled = false; b.textContent = '상담 접수하기'; });
     });
   }
