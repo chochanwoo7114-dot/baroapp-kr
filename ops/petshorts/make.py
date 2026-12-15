@@ -8,6 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, 'pets'); os.makedirs(OUT, exist_ok=True)
 DBF = os.path.join(OUT, 'index.json')
 UA = {'User-Agent': 'GIP-PetShorts/1.0 (https://baroapp.kr/pets/; news@dailypress.co.kr)'}
+WORDS = {'dog': re.compile(r'\b(dog|dogs|puppy|puppies|hund|chien|perro|cane|shiba|corgi|retriever|husky|beagle|poodle|terrier)\b', re.I),
+         'cat': re.compile(r'\b(cat|cats|kitten|kittens|kitty|katze|chat|gato|gatto|neko)\b', re.I)}
+BAD = re.compile(r'compilation|tiktok|youtube|funniest|vine|news|slaughter|dead|injur|abuse|fight', re.I)
 OKLIC = re.compile(r'^(public domain|pd|cc0|cc by(-sa)? ?[0-9.]*)', re.I)
 QUERIES = {'dog': ['puppy playing', 'dog playing', 'funny dog', 'dog running', 'dog snow'],
            'cat': ['kitten playing', 'cat playing', 'funny cat', 'cat jumping', 'cat box']}
@@ -27,6 +30,7 @@ def pick(kind, used):
         for p in pages:
             ii = (p.get('imageinfo') or [{}])[0]; t = p.get('title', '')
             if t in used or not ii.get('url'): continue
+            if not WORDS[kind].search(t) or BAD.search(t): continue
             if ii.get('size', 0) > 80_000_000 or ii.get('size', 0) < 200_000: continue
             em = ii.get('extmetadata', {}); lic = (em.get('LicenseShortName', {}) or {}).get('value', '')
             if not OKLIC.match(lic.strip()): continue
