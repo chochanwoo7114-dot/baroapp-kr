@@ -1,0 +1,13 @@
+name: GIP AI 홍보 핑 (IndexNow)
+# 매일 1회: 24개 홈 sitemap·llms.txt를 IndexNow로 알려 빙(ChatGPT 검색)·네이버·얀덱스 색인을 빠르게 갱신
+on:
+  schedule:
+    - cron: '17 23 * * *'   # 매일 08:17 KST
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ops/ai-guide/indexnow.py
