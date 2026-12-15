@@ -280,7 +280,6 @@ def ig_carousel(urls, cap):
 def threads_carousel(urls, cap):
     tok, uid = ''.join((os.environ.get('THREADS_TOKEN') or '').split()), os.environ.get('THREADS_USER_ID')
     if not tok: return 'DRY(Threads 키 없음)'
-    print('threads token len', len(tok), 'prefix', tok[:3])
     if not uid: uid = get_json('https://graph.threads.net/v1.0/me?fields=id&access_token=' + urllib.parse.quote(tok)).get('id', 'me')
     b = f'https://graph.threads.net/v1.0/{uid}'
     kids = [post_form(b + '/threads', {'media_type': 'IMAGE', 'image_url': u, 'is_carousel_item': 'true', 'access_token': tok})['id'] for u in urls]
