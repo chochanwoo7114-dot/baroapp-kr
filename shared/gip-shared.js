@@ -696,3 +696,10 @@
   var s = document.createElement('script'); s.id = 'gip-hub-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-hub.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* GIP ONLY 30 — AI 에이전트 비서 시대, GIP만 할 수 있는 서비스 30 (2026-12-15) */
+(function () {
+  if (document.getElementById('gip-only30-js')) return;
+  var s = document.createElement('script'); s.id = 'gip-only30-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-only30.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
