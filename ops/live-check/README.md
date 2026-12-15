@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-15 21:08 KST
+- 점검 시각: 2026-12-15 21:27 KST
 - 공통 레이어: v1.21
-- 통과: **23 / 25**
+- 통과: **24 / 25**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 | https://bojo24.co.kr/ | ✅ | same | - |
 | https://policyfund.co.kr/ | ✅ | same | - |
 | https://intelcore.kr/solo/ | ✅ | same | - |
-| https://bizauto.co.kr/ | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
+| https://bizauto.co.kr/ | ✅ | same | - |
 | https://www.gipax.kr/ | ✅ | same | - |
 | https://www.gipax.kr/agentbuild | ✅ | same | - |
 | https://www.gipax.kr/content | ✅ | same | - |
