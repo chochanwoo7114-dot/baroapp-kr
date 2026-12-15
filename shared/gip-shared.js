@@ -703,3 +703,10 @@
   var s = document.createElement('script'); s.id = 'gip-only30-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-only30.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* GIP SERVICE 100 — 홈별 서비스 띠 + 에이전트 단톡방 룰 (2026-12-15) */
+(function () {
+  if (document.getElementById('gip-svc100-js') || window.GIP100) return;
+  var s = document.createElement('script'); s.id = 'gip-svc100-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-svc100.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
