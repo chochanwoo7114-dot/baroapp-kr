@@ -1,3 +1,49 @@
+/* gip-bubble: 홈별 지원금 안내 말풍선 + 협찬 문의 (본문 삽입형, 2026-12-15) */
+(function(){
+  if (/(^|\.)claude\.ai$|claudeusercontent|anthropic/.test(location.hostname)) return;
+  var H=location.hostname.replace(/^www\./,''),P=location.pathname,Q=decodeURIComponent(location.search||'');
+  var PF='https://policyfund.co.kr/',BJ='https://bojo24.co.kr/';
+  var T={
+    biz:['AI·디지털 전환을 준비하는 회사라면','정부는 매년 중소기업 AI·클라우드·데이터 바우처 사업을 공고합니다. 우리 회사가 받을 수 있는 사업을 정책자금 길잡이에서 먼저 찾아보세요.',PF,'우리 회사 지원 사업 찾기'],
+    sec:['보안 투자, 혼자 다 내지 마세요','KISA 등 공공기관의 중소기업 정보보호 지원 사업을 활용하면 진단·솔루션 비용 일부를 지원받을 수 있습니다. 대상·비율은 해마다 공고로 정해집니다.','https://gipguard.kr/#gg-pledge','보안 지원 사업 보기'],
+    exp:['해외 고객을 만나는 회사라면','KOTRA 수출바우처처럼 통번역·해외 홍보·마케팅 비용을 지원하는 사업이 있습니다. 공고 시기와 조건을 정책자금 길잡이에서 확인하세요.',PF,'수출 지원 사업 찾기'],
+    solo:['혼자 일하는 사장님이라면','소상공인시장진흥공단의 정책자금·교육·컨설팅 지원 사업이 매년 열립니다. 업종과 매출에 맞는 사업을 골라 보세요.',PF,'사장님 지원 사업 찾기'],
+    fam:['우리 가족이 받을 수 있는 지원금','아동·청년·부모·어르신 지원금은 신청해야 받는 것이 많습니다. 보조24에서 우리 가족 조건으로 받을 수 있는 혜택부터 확인하세요.',BJ,'우리 가족 혜택 찾기'],
+    cre:['창작·콘텐츠로 일한다면','한국콘텐츠진흥원 등에서 창작·제작·사업화 지원 사업을 공고합니다. 개인은 보조24, 회사는 정책자금 길잡이에서 조건을 확인하세요.',PF,'콘텐츠 지원 사업 찾기'],
+    inv:['투자보다 먼저 챙길 공짜 돈','사업을 하신다면 갚지 않아도 되는 정부 지원 사업부터 확인하세요. 융자·보증·바우처를 한곳에서 찾을 수 있습니다.',PF,'정책자금 찾기'],
+    pf:['놓치기 쉬운 개인 혜택도 함께','회사 지원 사업과 별도로, 대표님과 가족이 받을 수 있는 개인·가구 지원금이 있습니다. 보조24에서 함께 확인하세요.',BJ,'개인·가구 혜택 찾기'],
+    bj:['사업을 하신다면 회사 지원 사업도','개인 혜택과 별도로, 사업자는 정책자금·바우처·보증 지원을 받을 수 있습니다. 정책자금 길잡이에서 업종별로 찾아보세요.',PF,'회사 지원 사업 찾기']
+  };
+  var k=null;
+  if(/gipguard\.kr$/.test(H))k='sec';
+  else if(/bojo24\.co\.kr$/.test(H))k='bj';
+  else if(/policyfund\.co\.kr$/.test(H))k='pf';
+  else if(/kidsmoneyai\.com$/.test(H))k='fam';
+  else if(/bizauto\.co\.kr$|matgimai\.com$/.test(H))k='biz';
+  else if(/intelcore\.kr$/.test(H))k=/\/solo\//.test(P)?'solo':'inv';
+  else if(/newsengineai\.com$|globalinvestpartner\.com$/.test(H))k='inv';
+  else if(/fingame\.kr$|baroapp\.kr$/.test(H))k='fam';
+  else if(/gipax\.kr$/.test(H)){ if(/meditour|kbeauty|dub/.test(P))k='exp'; else if(/content|creator|lifesignal/.test(P))k=/lifesignal/.test(P)?'fam':'cre'; else k='biz'; }
+  else if(/github\.io$/.test(H)&&/gip-reserve/.test(P))k=/이북|ebook/i.test(Q)?'cre':'inv';
+  if(!k)return;
+  var t=T[k],SP='mailto:news@dailypress.co.kr?subject='+encodeURIComponent('[말풍선 협찬 문의] '+(document.title||H).slice(0,40))+'&body='+encodeURIComponent('회사명:\n담당자·연락처:\n협찬하고 싶은 홈페이지: '+H+P+'\n원하는 문구·기간:');
+  function build(){
+    if(document.getElementById('gip-bubble'))return;
+    var st=document.createElement('style');st.id='gip-bubble-css';
+    st.textContent='#gip-bubble{max-width:1100px;margin:22px auto;padding:0 16px;display:flex;gap:12px;align-items:flex-start;font:500 15px/1.6 "Noto Sans KR",system-ui,sans-serif;color:#0f1b33}#gip-bubble .gb-av{flex:none;width:48px;height:48px;border-radius:50%;background:#ffcf4a;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 10px rgba(0,0,0,.12)}#gip-bubble .gb-b{position:relative;flex:1;background:#fff;border:2px solid #0f2147;border-radius:18px;padding:14px 16px}#gip-bubble .gb-b:before{content:"";position:absolute;left:-11px;top:16px;border:10px solid transparent;border-right-color:#0f2147;border-left:0}#gip-bubble .gb-b:after{content:"";position:absolute;left:-7px;top:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}#gip-bubble b{display:block;font-size:16.5px;margin-bottom:2px}#gip-bubble p{margin:0 0 8px;color:#334155}#gip-bubble .gb-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#gip-bubble a.gb-go{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:#0f2147;color:#fff;font-weight:800;text-decoration:none}#gip-bubble a.gb-sp{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:12px;border:1px dashed #94a3b8;color:#475569;font-size:13.5px;text-decoration:none}#gip-bubble small{display:block;margin-top:6px;font-size:12px;color:#64748b}';
+    document.head.appendChild(st);
+    var d=document.createElement('aside');d.id='gip-bubble';d.setAttribute('aria-label','지원금 안내 말풍선');
+    d.innerHTML='<div class="gb-av" aria-hidden="true">💬</div><div class="gb-b"><b>'+t[0]+'</b><p>'+t[1]+'</p><div class="gb-r"><a class="gb-go" href="'+t[2]+'">'+t[3]+' →</a><a class="gb-sp" href="'+SP+'">이 말풍선 자리 협찬 문의 · 02-783-7373</a></div><small>지원 대상·금액·기간은 각 기관 공고가 기준입니다. GIP는 신청을 대신 약속하지 않습니다.</small></div>';
+    var secs=document.querySelectorAll('main section, body > section, body > div > section'),anchor=null;
+    for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect();if(secs[i].offsetHeight>150&&r.top+window.scrollY>40){anchor=secs[i];break}}
+    var ab=function(e){return e.getBoundingClientRect().top+window.scrollY};
+    if(!anchor||ab(anchor)>3500){var h1=document.querySelector('h1');var hs=h1&&h1.closest('section,header,main>div,body>div');if(hs&&hs.offsetHeight>0&&ab(hs)<3500)anchor=hs}
+    if(anchor&&anchor.parentNode&&anchor.tagName!=='MAIN'&&anchor!==document.body)anchor.parentNode.insertBefore(d,anchor.nextSibling);
+    else{var f=document.querySelector('footer');(f&&f.parentNode)?f.parentNode.insertBefore(d,f):document.body.appendChild(d)}
+  }
+  if(document.readyState==='complete')setTimeout(build,600);else window.addEventListener('load',function(){setTimeout(build,600)});
+})();
+
 /* gip-saveas 2026-12-15: 모든 문서 내려받기에 '다른 이름으로 저장' — 파일 이름을 바꾸고, 지원 브라우저(PC 크롬·엣지)에서는 저장 위치까지 고르게 함 */
 (function () {
   if (window.__gipSaveAs) return; window.__gipSaveAs = 1;
