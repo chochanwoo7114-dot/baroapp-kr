@@ -64,7 +64,7 @@ def build(sp,out):
     for i in range(1,len(S)):
         fc+=f'[{cur}][v{i}]xfade=transition=fade:duration=0.6:offset={off:.2f}[x{i}];'; cur=f'x{i}'; off+=S[i][1]
     tot=off+0.6
-    fc+=f"aevalsrc='0.04*sin(2*PI*196*t)*(0.6+0.4*sin(2*PI*0.2*t))+0.03*sin(2*PI*246.94*t)':s=44100:d={tot:.2f},afade=t=in:d=1,afade=t=out:st={tot-1.5:.2f}:d=1.5[a]"
+    fc+=f"anullsrc=r=44100:cl=stereo,atrim=0:{tot:.2f}[a]"
     subprocess.run(['ffmpeg','-y','-loglevel','error',*args,'-filter_complex',fc,'-map',f'[{cur}]','-map','[a]','-t',f'{tot:.2f}',
         '-c:v','libx264','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart',f'{out}/{sid}.mp4'],check=True)
     th=Image.new('RGB',(1280,720),bg); d=ImageDraw.Draw(th); d.rectangle([0,0,1280,12],fill=ac)
