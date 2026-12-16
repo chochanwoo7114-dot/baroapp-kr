@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.12';
+  if (window.__gipHub) return; window.__gipHub = '1.13';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -233,6 +233,7 @@
     wire(c);
     var at = hid[0] || (function () { var f = q('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
     if (at && at.parentNode) at.parentNode.insertBefore(c, at); else (D.querySelector('main') || D.body).appendChild(c);
+    hid.forEach(function (el) { if (!el.id) return; [].forEach.call(D.querySelectorAll('a[href="#' + el.id + '"]'), function (a) { a.setAttribute('href', '#gip-book5'); }); }); // 2026-12-17: 숨긴 책 코너로 가던 메뉴를 대표 도서 5권으로 바로 연결
     D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var t = D.getElementById(a.getAttribute('href').slice(1)); if (t && t.getAttribute('data-gip-books-off')) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, true);
   }
   window.__gipBooksOff = !/gip-reserve/.test(location.pathname);

@@ -109,6 +109,7 @@ async function menuCheck(browser, u) {
   const out = { total: 0, bad: [] };
   try {
     await pg.goto(u, { waitUntil: 'load', timeout: 60000 }); await pg.waitForTimeout(3000);
+    await pg.addStyleTag({ content: 'html,*{scroll-behavior:auto!important}*{content-visibility:visible!important}' });
     const links = await pg.evaluate(() => {
       const seen = new Set(), L = [];
       const cand = document.querySelectorAll('header a[href], nav a[href], [role=navigation] a[href], .nav a[href], .menu a[href]');
@@ -129,15 +130,21 @@ async function menuCheck(browser, u) {
       if (samePage && t.hash && t.hash.length > 1) {
         const id = decodeURIComponent(t.hash.slice(1));
         const res = await pg.evaluate(async ({ id, raw }) => {
-          const el = document.getElementById(id) || document.querySelector('[name="' + CSS.escape(id) + '"]');
+          let el = document.getElementById(id) || document.querySelector('[name="' + CSS.escape(id) + '"]');
           if (!el) return '대상 없음';
-          const a = [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === raw);
+          if (el.getAttribute('data-gip-books-off')) el = document.getElementById('gip-book5') || el; // 공통 레이어가 책 코너를 대표 도서 5권으로 바꾼 경우
+          scrollTo(0, 0); await new Promise(r => setTimeout(r, 150));
+          const a = [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === raw && x.getBoundingClientRect().width > 0) || [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === raw);
           if (a) { a.click(); } else { el.scrollIntoView(); }
-          await new Promise(r => setTimeout(r, 900));
-          const cs = getComputedStyle(el); if (cs.display === 'none') return '숨김 상태';
-          const txt = (el.innerText || '').trim().length + el.querySelectorAll('img,svg,canvas,iframe,video,input,button').length * 20;
+          await new Promise(r => setTimeout(r, 1300));
+          if (getComputedStyle(el).display === 'none') return '숨김 상태';
+          const r = el.getBoundingClientRect();
+          const atTop = r.top + scrollY < 400; // 맨 위(로고·#top)로 가는 링크
+          if (atTop && scrollY < 400) return '';
+          const box = (r.height < 40 ? el.closest('section,article,main,div[id]') || el : el);
+          const txt = (box.innerText || box.textContent || '').trim().length + box.querySelectorAll('img,svg,canvas,iframe,video,input,button').length * 20;
           if (txt < 20) return '내용 비어 있음';
-          const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return '눌러도 그 자리로 이동 안 함';
+          if (r.bottom < 0 || r.top > innerHeight) return '눌러도 그 자리로 이동 안 함 (top ' + Math.round(r.top) + ')';
           return '';
         }, { id, raw: l.raw });
         if (res) out.bad.push(`${l.text || l.raw} (${l.raw}) — ${res}`);
