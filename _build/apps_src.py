@@ -2334,3 +2334,215 @@ o.innerHTML='<div>월 예상 매출</div><div class="big">'+BARO.won(mon)+'</div
 '<p>남는 돈까지 보려면 <a href="/apps/menucost/">메뉴 원가율 계산기</a>와 <a href="/apps/bep/">손익분기점 계산기</a>로 이어서 확인하세요.</p>';
 window._r='좌석 '+S+'석·회전율 '+T+'회면 월 매출 약 '+BARO.won(mon)+(G>0?' — 목표까지 회전율 '+needT.toFixed(2)+'회 필요':'');}
 ['seat','turn','fill','ppl','days','goal'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="하루 손님 = 좌석 수 × 회전율 × 좌석 채움률, 월 매출 = 손님 × 객단가 × 영업일로 단순하게 계산한 예시입니다. 포장·배달 매출, 요일·계절 차이, 부가세는 반영하지 않았습니다.")
+
+APPS["networth"] = dict(title="순자산 계산기", desc="예금·투자·집·차 같은 자산과 주택담보대출·신용대출·카드값 같은 빚을 넣으면 내 순자산과 부채 비율, 바로 꺼내 쓸 수 있는 돈의 비중을 한눈에 정리합니다. 1년에 한 번 재산 점검표로 써 보세요.", body=r"""
+<div class="field"><label>자산(가진 것)</label></div>
+<div class="row2"><div class="field"><label for="a1">현금·예금·적금(원)</label><input id="a1" inputmode="numeric" value="15,000,000"></div>
+<div class="field"><label for="a2">주식·펀드·연금 등 투자(원)</label><input id="a2" inputmode="numeric" value="20,000,000"></div></div>
+<div class="row2"><div class="field"><label for="a3">집·부동산(시세 또는 보증금, 원)</label><input id="a3" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="a4">자동차·기타 자산(원)</label><input id="a4" inputmode="numeric" value="15,000,000"></div></div>
+<div class="field"><label>부채(갚을 것)</label></div>
+<div class="row2"><div class="field"><label for="d1">주택담보·전세 대출(원)</label><input id="d1" inputmode="numeric" value="150,000,000"></div>
+<div class="field"><label for="d2">신용대출·마이너스통장(원)</label><input id="d2" inputmode="numeric" value="10,000,000"></div></div>
+<div class="row2"><div class="field"><label for="d3">카드값·할부 잔액(원)</label><input id="d3" inputmode="numeric" value="2,000,000"></div>
+<div class="field"><label for="d4">기타 빚(원)</label><input id="d4" inputmode="numeric" value="0"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function eok(v){var s=v<0?'−':'';v=Math.abs(v);var e=Math.floor(v/1e8),m=Math.round(v%1e8/1e4);if(m===10000){e++;m=0;}return s+(e?e+'억 ':'')+(m||!e?m.toLocaleString('ko-KR')+'만 ':'')+'원';}
+function calc(){var A=[n('a1'),n('a2'),n('a3'),n('a4')],D=[n('d1'),n('d2'),n('d3'),n('d4')],TA=A[0]+A[1]+A[2]+A[3],TD=D[0]+D[1]+D[2]+D[3],NW=TA-TD,o=$('out');
+if(TA<=0&&TD<=0){o.innerHTML='자산이나 부채 금액을 넣어 주세요.';window._r='';return;}
+var dr=TA>0?TD/TA*100:0,liq=TA>0?(A[0]+A[1])/TA*100:0,hi=D[1]+D[2]+D[3],t,c;
+if(NW<0){t='🧗 재정비형';c='빚이 자산보다 많아요. 이자가 높은 빚부터 순서를 정해 보세요.';}
+else if(dr>=60){t='🏗️ 레버리지형';c='빚 비중이 높아요. 금리가 오르면 부담이 커질 수 있어요.';}
+else if(liq<10){t='🏠 부동산 쏠림형';c='바로 꺼내 쓸 돈이 적어요. 비상금부터 챙겨 보세요.';}
+else if(dr<30){t='🛡️ 탄탄형';c='빚 비중이 낮고 균형이 좋아요.';}
+else{t='⚖️ 균형형';c='무난한 구조예요. 고금리 빚이 있다면 먼저 줄여 보세요.';}
+var bar=function(l,v,col){var p=TA>0?Math.min(100,v/TA*100):0;return '<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="min-width:84px">'+l+'</span><div style="flex:1;background:#fff;border-radius:999px;height:12px;overflow:hidden"><div style="height:100%;width:'+p.toFixed(1)+'%;background:'+col+'"></div></div><span style="min-width:44px;text-align:right">'+p.toFixed(0)+'%</span></div>'};
+o.innerHTML='<div>내 순자산 (자산 − 부채)</div><div class="big">'+eok(NW)+'</div><div>'+t+' — '+c+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>자산 합계</td><td>'+BARO.won(TA)+'</td></tr><tr><td>부채 합계</td><td>'+BARO.won(TD)+'</td></tr><tr><td>순자산</td><td>'+BARO.won(NW)+'</td></tr><tr><td>부채 비율 (부채÷자산)</td><td>'+dr.toFixed(1)+'%</td></tr><tr><td>바로 쓸 수 있는 돈 비중 (예금+투자)</td><td>'+liq.toFixed(1)+'%</td></tr><tr><td>주택 외 빚 (신용·카드·기타)</td><td>'+BARO.won(hi)+'</td></tr></table>'+
+'<div style="margin-top:10px">'+bar('예금',A[0],'#2E7D5B')+bar('투자',A[1],'#E5B324')+bar('부동산',A[2],'#0F2347')+bar('차·기타',A[3],'#8A94A6')+'</div>'+
+'<p>빚이 여러 개라면 <a href="/apps/debtplan/">빚 갚기 순서 계산기</a>, 비상금은 <a href="/apps/emergency/">비상금 목표 계산기</a>로 이어서 확인하세요.</p>';
+window._r='내 순자산 '+eok(NW)+' · 부채 비율 '+dr.toFixed(1)+'% ('+t+')';}
+['a1','a2','a3','a4','d1','d2','d3','d4'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="입력한 금액을 더하고 빼서 정리한 교육·정보 제공용 점검표이며 투자 권유가 아닙니다. 유형 이름은 이해를 돕기 위한 단순 구분입니다. 자산 시세와 세금은 반영하지 않았습니다.")
+
+APPS["jeonsevs"] = dict(title="전세 vs 월세 비용 비교 계산기", desc="전세 보증금·전세대출과 금리, 월세 보증금·월세, 내 돈을 예금에 넣었을 때 금리를 넣으면 계약 기간 동안 어느 쪽이 실제로 돈이 덜 드는지 비교하고, 월세가 얼마 이하여야 월세가 유리한지 알려 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="jd">전세 보증금(원)</label><input id="jd" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="jl">그중 전세대출(원)</label><input id="jl" inputmode="numeric" value="200,000,000"></div></div>
+<div class="row2"><div class="field"><label for="jr">전세대출 연 금리(%)</label><input id="jr" inputmode="decimal" value="4"></div>
+<div class="field"><label for="dr">내 돈 예금 금리(%)</label><input id="dr" inputmode="decimal" value="3"><small>보증금으로 묶인 내 돈이 못 버는 이자</small></div></div>
+<div class="row2"><div class="field"><label for="wd">월세 보증금(원)</label><input id="wd" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="wm">월세(원)</label><input id="wm" inputmode="numeric" value="1,000,000"></div></div>
+<div class="field"><label for="yr">계약 기간(년)</label><input id="yr" inputmode="decimal" value="2"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var JD=n('jd'),JL=Math.min(n('jl'),JD),JR=n('jr')/100,R=n('dr')/100,WD=n('wd'),WM=n('wm'),Y=n('yr'),o=$('out');
+if(JD<=0||Y<=0){o.innerHTML='전세 보증금과 계약 기간을 넣어 주세요.';window._r='';return;}
+var jInt=JL*JR,jOpp=(JD-JL)*R,jY=jInt+jOpp,wRent=WM*12,wOpp=WD*R,wY=wRent+wOpp,jT=jY*Y,wT=wY*Y,diff=wT-jT,be=Math.max(0,(jY-wOpp)/12),cheap=diff>0?'전세':'월세';
+o.innerHTML='<div>'+Y+'년 동안 '+(Math.abs(diff)<1?'두 방식 비용이 같아요':cheap+'가 덜 들어요')+'</div><div class="big">'+(Math.abs(diff)<1?'차이 없음':cheap+' '+BARO.won(Math.abs(diff))+' 이득')+'</div><div>월세가 '+BARO.won(be)+' 이하이면 월세가 유리해요</div>'+
+'<table><tr><th>1년 비용</th><th>전세</th><th>월세</th></tr><tr><td>대출 이자 / 월세</td><td>'+BARO.won(jInt)+'</td><td>'+BARO.won(wRent)+'</td></tr><tr><td>보증금에 묶인 내 돈의 이자</td><td>'+BARO.won(jOpp)+'</td><td>'+BARO.won(wOpp)+'</td></tr><tr><td>1년 합계</td><td>'+BARO.won(jY)+'</td><td>'+BARO.won(wY)+'</td></tr><tr><td>'+Y+'년 합계</td><td>'+BARO.won(jT)+'</td><td>'+BARO.won(wT)+'</td></tr></table>'+
+'<p>보증금을 월세로 바꾸는 비율은 <a href="/apps/rentconv/">전월세 전환 계산기</a>, 대출 이자는 <a href="/apps/loan/">대출 이자 계산기</a>로 이어서 확인하세요.</p>';
+window._r=Y+'년 기준 '+(Math.abs(diff)<1?'전세·월세 비용이 같아요':cheap+'가 '+BARO.won(Math.abs(diff))+' 덜 들어요')+' (월세 '+BARO.won(be)+' 이하면 월세 유리)';}
+['jd','jl','jr','dr','wd','wm','yr'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="대출 이자는 원금을 갚지 않는 이자만 기준, 내 돈의 기회비용은 단리 예금 이자(세전)로 단순하게 계산한 교육·정보 제공용 예시이며 투자·계약 권유가 아닙니다. 보증금 반환 위험, 중개보수·이사 비용, 관리비, 세액공제, 전세대출 자격과 금리는 반영하지 않았습니다. 전세 사기 예방·보증보험은 주택도시보증공사(HUG) 등 공식 기관 안내로 확인하세요.")
+
+APPS["lumpdca"] = dict(title="한 번에 vs 나눠서 투자 비교 계산기", desc="같은 돈을 지금 한 번에 넣을 때(거치식)와 매달 나눠 넣을 때(적립식) 기간 뒤 금액이 얼마나 다른지, 연 수익률을 바꿔 가며 비교합니다. 수익률이 마이너스일 때 결과가 어떻게 뒤집히는지도 함께 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="tot">투자할 총금액(원)</label><input id="tot" inputmode="numeric" value="12,000,000"></div>
+<div class="field"><label for="yr">기간(년)</label><input id="yr" inputmode="numeric" value="5"><small>적립식은 이 기간 동안 매달 똑같이 나눠 넣음</small></div></div>
+<div class="field"><label for="rt">가정한 연 수익률(%)</label><input id="rt" inputmode="decimal" value="5"><small>마이너스도 넣어 보세요 (예: -3)</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function sim(T,Y,r){var n=Math.round(Y*12),i=Math.pow(1+r,1/12)-1,M=T/n,lump=T*Math.pow(1+r,Y),dca=0;for(var k=0;k<n;k++){dca=(dca+M)*(1+i);}return {lump:lump,dca:dca,M:M,n:n};}
+function calc(){var T=Math.max(0,BARO.num($('tot').value)),Y=Math.min(40,Math.max(1,Math.round(BARO.num($('yr').value)))),r=BARO.num($('rt').value)/100,o=$('out');
+if(T<=0){o.innerHTML='투자할 총금액을 넣어 주세요.';window._r='';return;}if(r<=-1){o.innerHTML='연 수익률은 -100%보다 커야 해요.';window._r='';return;}
+var s=sim(T,Y,r),d=s.lump-s.dca,win=Math.abs(d)<1?'같아요':(d>0?'한 번에(거치식)':'나눠서(적립식)'),rows='';
+[-0.05,0,0.03,0.05,0.08].forEach(function(x){var q=sim(T,Y,x);rows+='<tr><td>연 '+(x*100).toFixed(0)+'%</td><td>'+BARO.won(q.lump)+'</td><td>'+BARO.won(q.dca)+'</td></tr>';});
+o.innerHTML='<div>연 '+(r*100).toFixed(1)+'%가 '+Y+'년 동안 꾸준히 나온다면</div><div class="big">'+(Math.abs(d)<1?'두 방식 결과가 같아요':win+'가 '+BARO.won(Math.abs(d))+' 더 많아요')+'</div>'+
+'<table><tr><th>방식</th><th>'+Y+'년 뒤 금액</th></tr><tr><td>한 번에 '+BARO.won(T)+'</td><td>'+BARO.won(s.lump)+'</td></tr><tr><td>매달 '+BARO.won(s.M)+' × '+s.n+'개월</td><td>'+BARO.won(s.dca)+'</td></tr></table>'+
+'<table><tr><th>수익률 가정</th><th>한 번에</th><th>나눠서</th></tr>'+rows+'</table>'+
+'<div style="margin-top:8px">수익률이 플러스면 일찍 넣은 쪽이, 마이너스면 나눠 넣은 쪽이 유리해져요. 실제 시장은 해마다 오르내리므로 적립식은 \'수익을 키우는 방법\'보다 \'사는 시점을 나누는 방법\'에 가까워요.</div>'+
+'<p>매달 모으는 계획은 <a href="/apps/compound/">복리 계산기</a>, 과거 성과는 <a href="/apps/cagr/">연평균 수익률(CAGR) 계산기</a>로 이어서 보세요.</p>';
+window._r=BARO.won(T)+'을 '+Y+'년, 연 '+(r*100).toFixed(1)+'% 가정: 한 번에 '+BARO.won(s.lump)+' vs 나눠서 '+BARO.won(s.dca);}
+['tot','yr','rt'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="매년 같은 수익률이 나온다고 가정하고(월 복리 환산), 적립식은 매달 초에 같은 금액을 넣는 방식으로 계산한 교육·정보 제공용 예시이며 투자 권유가 아닙니다. 실제 수익률은 매년 다르고 손실이 날 수 있으며, 아직 넣지 않은 돈의 예금 이자·세금·수수료는 반영하지 않았습니다.")
+
+APPS["csvtable"] = dict(title="엑셀 표 → 마크다운·HTML 표 변환기", desc="엑셀이나 구글 시트에서 복사한 표(또는 CSV)를 붙여 넣으면 노션·깃허브·블로그·AI 채팅에 바로 붙일 수 있는 마크다운 표와 HTML 표로 바꿔 줍니다. 구분자는 탭·쉼표·세미콜론을 자동으로 알아봅니다.", body=r"""
+<div class="field"><label for="src">표 붙여 넣기 (엑셀 복사 또는 CSV)</label><textarea id="src" style="min-height:150px;font-family:monospace;font-size:14px">품목,수량,단가,비고
+A4 용지,10,4500,"사무용, 80g"
+볼펜,50,500,검정
+토너,2,65000,</textarea></div>
+<div class="row2"><div class="field"><label for="fmt">바꿀 형식</label><select id="fmt"><option value="md">마크다운 표</option><option value="html">HTML 표</option><option value="tsv">엑셀에 다시 붙일 탭 구분</option></select></div>
+<div class="field"><label for="al">숫자 열 정렬(마크다운)</label><select id="al"><option value="r">오른쪽 정렬</option><option value="n">그대로</option></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function parse(t,d){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+else if(c==='"'&&f===''){q=true;}else if(c===d){row.push(f);f='';}else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}else if(c!=='\r'){f+=c;}}
+row.push(f);rows.push(row);return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})});}
+function calc(){var t=$('src').value.replace(/\s+$/,''),o=$('out');if(!t.trim()){o.innerHTML='표를 붙여 넣어 주세요.';window._r='';return;}
+var first=t.split('\n')[0],d=first.indexOf('\t')>=0?'\t':(first.split(';').length>first.split(',').length?';':','),dn=d==='\t'?'탭':d===','?'쉼표':'세미콜론';
+var R=parse(t,d),C=Math.max.apply(null,R.map(function(r){return r.length}));R=R.map(function(r){while(r.length<C)r.push('');return r.map(function(x){return x.trim()})});
+var isNum=[];for(var j=0;j<C;j++){var body=R.slice(1).map(function(r){return r[j]}).filter(function(x){return x!==''});isNum[j]=body.length>0&&body.every(function(x){return /^-?[\d,]+(\.\d+)?%?$/.test(x)});}
+var F=$('fmt').value,out='';
+if(F==='md'){var e=function(x){return x.replace(/\|/g,'\\|')};out='| '+R[0].map(e).join(' | ')+' |\n|'+R[0].map(function(_,j){return $('al').value==='r'&&isNum[j]?' ---: |':' --- |'}).join('')+'\n'+R.slice(1).map(function(r){return '| '+r.map(e).join(' | ')+' |'}).join('\n');}
+else if(F==='html'){var h=function(x){return BARO.esc(x)};out='<table>\n  <thead><tr>'+R[0].map(function(x){return '<th>'+h(x)+'</th>'}).join('')+'</tr></thead>\n  <tbody>\n'+R.slice(1).map(function(r){return '    <tr>'+r.map(function(x){return '<td>'+h(x)+'</td>'}).join('')+'</tr>'}).join('\n')+'\n  </tbody>\n</table>';}
+else{out=R.map(function(r){return r.join('\t')}).join('\n');}
+var prev='<div style="overflow-x:auto"><table><tr>'+R[0].map(function(x){return '<th>'+BARO.esc(x)+'</th>'}).join('')+'</tr>'+R.slice(1,6).map(function(r){return '<tr>'+r.map(function(x){return '<td>'+BARO.esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+o.innerHTML='<div>'+dn+' 구분 · '+C+'열 × '+(R.length-1)+'행 (+제목 줄)</div><div class="big">'+(F==='md'?'마크다운 표':F==='html'?'HTML 표':'탭 구분 표')+' 완성</div>'+prev+
+'<textarea readonly style="min-height:150px;font-family:monospace;font-size:13px;width:100%;margin-top:10px">'+BARO.esc(out)+'</textarea>'+
+'<p>겹치는 줄 정리는 <a href="/apps/dedupe/">목록 중복 정리기</a>, 데이터 형식 검사는 <a href="/apps/jsonfmt/">JSON 정리·검사기</a>로 이어서 하세요.</p>';
+window._r=out;}
+['src','fmt','al'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="첫 줄을 제목 줄로 봅니다. 따옴표로 감싼 칸 안의 쉼표·줄바꿈도 한 칸으로 처리합니다. 병합된 셀과 서식(색·굵게)은 옮겨지지 않습니다.")
+
+APPS["raise"] = dict(title="연봉 인상률·이직 연봉 계산기", desc="지금 연봉과 제안받은 연봉을 넣으면 인상률과 월급(세전) 차이를 바로 계산하고, 원하는 인상률을 넣으면 협상할 목표 연봉을 거꾸로 알려 줍니다. 연봉 협상·이직 제안 비교에 쓰세요.", body=r"""
+<div class="row2"><div class="field"><label for="cur">지금 연봉(원)</label><input id="cur" inputmode="numeric" value="40,000,000"></div>
+<div class="field"><label for="off">제안받은 연봉(원)</label><input id="off" inputmode="numeric" value="46,000,000"></div></div>
+<div class="field"><label for="tg">원하는 인상률(%)</label><input id="tg" inputmode="decimal" value="10"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var C=Math.max(0,BARO.num($('cur').value)),O=Math.max(0,BARO.num($('off').value)),G=BARO.num($('tg').value)/100,o=$('out');
+if(C<=0){o.innerHTML='지금 연봉을 넣어 주세요.';window._r='';return;}
+var r=O>0?(O/C-1)*100:0,dm=(O-C)/12,tgt=C*(1+G),gap=tgt-O,rows='';
+[3,5,10,15,20,30].forEach(function(p){var v=C*(1+p/100);rows+='<tr><td>'+p+'%</td><td>'+BARO.won(v)+'</td><td>'+BARO.won(v/12)+'</td></tr>';});
+o.innerHTML=(O>0?'<div>제안 연봉 '+BARO.won(O)+'은 지금보다</div><div class="big">'+(r>=0?'+':'')+r.toFixed(1)+'% '+(r>=0?'인상':'감소')+'</div><div>월급(세전) '+(dm>=0?'+':'−')+BARO.won(Math.abs(dm))+' · 1년 '+(O>=C?'+':'−')+BARO.won(Math.abs(O-C))+'</div>':'<div>제안 연봉을 넣으면 인상률을 계산해요.</div>')+
+'<table><tr><th>목표 인상률 '+(G*100).toFixed(1)+'%</th><th>값</th></tr><tr><td>목표 연봉</td><td>'+BARO.won(tgt)+'</td></tr><tr><td>목표 월급(세전, ÷12)</td><td>'+BARO.won(tgt/12)+'</td></tr>'+(O>0?'<tr><td>제안과의 차이</td><td>'+(gap>0?BARO.won(gap)+' 더 필요':BARO.won(-gap)+' 이미 넘음 ✅')+'</td></tr>':'')+'</table>'+
+'<table><tr><th>인상률</th><th>연봉</th><th>월(세전)</th></tr>'+rows+'</table>'+
+'<p>세금 뗀 월 실수령 차이는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 시급 환산은 <a href="/apps/wageconv/">시급·월급·연봉 변환기</a>로 확인하세요.</p>';
+window._r=O>0?'연봉 '+BARO.won(C)+' → '+BARO.won(O)+' = '+(r>=0?'+':'')+r.toFixed(1)+'% (월 세전 '+(dm>=0?'+':'−')+BARO.won(Math.abs(dm))+')':'목표 '+(G*100).toFixed(1)+'% 인상 연봉 '+BARO.won(tgt);}
+['cur','off','tg'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="세전 연봉을 12로 나눈 단순 계산입니다. 퇴직금 포함 여부, 상여·성과급, 복지, 4대보험·소득세는 반영하지 않았으니 제안서의 연봉 구성을 꼭 확인하세요.")
+
+APPS["isbn"] = dict(title="ISBN 검사·변환기", desc="책 ISBN을 넣으면 마지막 체크 숫자가 맞는지 검사하고, ISBN-10과 ISBN-13을 서로 바꿔 줍니다. 앞 12자리만 넣으면 체크 숫자를 계산해 완성된 13자리를 만들어 줍니다. 1인 출판·전자책 준비 중 오타를 잡으세요.", body=r"""
+<div class="field"><label for="ib">ISBN (하이픈·띄어쓰기 있어도 됨)</label><input id="ib" value="978-89-6077-123"><small>12자리면 체크 숫자 계산, 13자리·10자리면 검사·변환</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function c13(d){var s=0;for(var i=0;i<12;i++)s+=(+d[i])*(i%2?3:1);return String((10-s%10)%10);}
+function c10(d){var s=0;for(var i=0;i<9;i++)s+=(+d[i])*(10-i);var c=(11-s%11)%11;return c===10?'X':String(c);}
+function calc(){var raw=$('ib').value.toUpperCase().replace(/[^0-9X]/g,''),o=$('out'),h='',r='';
+if(!raw){o.innerHTML='ISBN을 넣어 주세요.';window._r='';return;}
+if(/^\d{12}$/.test(raw)){var f=raw+c13(raw);h='<div>앞 12자리의 체크 숫자는</div><div class="big">'+c13(raw)+' → '+f+'</div>';r='ISBN 체크 숫자 계산: '+f;
+if(raw.slice(0,3)==='978')h+='<div>ISBN-10으로는 '+raw.slice(3,12)+c10(raw.slice(3,12))+'</div>';}
+else if(/^\d{13}$/.test(raw)){var ok=c13(raw)===raw[12];h='<div>ISBN-13 '+raw+'</div><div class="big">'+(ok?'✅ 올바른 번호':'❌ 체크 숫자 틀림')+'</div>'+(ok?'':'<div>마지막 숫자는 '+c13(raw)+'이어야 해요 → '+raw.slice(0,12)+c13(raw)+'</div>');
+if(raw.slice(0,3)==='978'&&ok)h+='<div>ISBN-10으로는 '+raw.slice(3,12)+c10(raw.slice(3,12))+'</div>';else if(raw.slice(0,3)==='979')h+='<div>979로 시작하는 번호는 ISBN-10이 없어요.</div>';r='ISBN '+raw+(ok?' 올바른 번호':' 체크 숫자 오류');}
+else if(/^\d{9}[\dX]$/.test(raw)){var ok=c10(raw)===raw[9],t='978'+raw.slice(0,9);t+=c13(t);h='<div>ISBN-10 '+raw+'</div><div class="big">'+(ok?'✅ 올바른 번호':'❌ 체크 숫자 틀림')+'</div>'+(ok?'':'<div>마지막은 '+c10(raw)+'이어야 해요</div>')+'<div>ISBN-13으로는 '+t+'</div>';r='ISBN-10 '+raw+(ok?' 올바름 → 13자리 '+t:' 체크 숫자 오류');}
+else{h='<div>숫자 '+raw.length+'자리예요</div><div class="big">10·12·13자리로 넣어 주세요</div>';r='';}
+o.innerHTML=h+'<p>체크 숫자 계산은 번호 오타를 잡는 용도예요. 책 제작비는 <a href="/apps/bookpl/">책 제작 손익 계산기</a>, 책등 두께는 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 이어서 보세요.</p>';window._r=r;}
+$('ib').addEventListener('input',calc);calc();""", note="국제 표준 체크 숫자 계산법으로 번호 형식만 검사합니다. 실제로 발급·등록된 번호인지는 알 수 없습니다. ISBN 발급 신청과 등록 확인은 국립중앙도서관 ISBN·ISSN 서지정보 시스템 등 공식 기관에서 하세요.")
+
+APPS["manuscript"] = dict(title="원고지 매수·원고료 계산기", desc="글을 붙여 넣으면 200자 원고지로 몇 매인지(문단 첫 칸 들여쓰기·줄바꿈 반영)와 글자 수만 나눈 단순 매수를 함께 계산하고, 매당 원고료를 넣으면 받을 원고료까지 알려 줍니다. 공모전·기고·과제 분량 맞출 때 쓰세요.", body=r"""
+<div class="field"><label for="tx">원고 붙여 넣기</label><textarea id="tx" style="min-height:180px">겨울 아침의 공기는 차갑지만 맑다. 창문을 열면 밤새 내려앉은 서리가 햇빛에 반짝이고, 멀리서 첫 버스가 지나가는 소리가 들린다.
+나는 그 소리를 들으며 하루를 시작한다. 따뜻한 차 한 잔을 들고 책상에 앉으면, 어제 쓰다 만 문장이 나를 기다리고 있다.
+글을 쓴다는 것은 결국 매일 같은 자리로 돌아오는 일이다. 대단한 영감보다 꾸준한 습관이 더 많은 문장을 만든다.</textarea></div>
+<div class="row2"><div class="field"><label for="cell">원고지 칸 수</label><select id="cell"><option value="200">200자 (20칸×10줄)</option><option value="400">400자 (20칸×20줄)</option></select></div>
+<div class="field"><label for="fee">매당 원고료(원, 선택)</label><input id="fee" inputmode="numeric" value="0"><small>계약서에 적힌 금액을 넣으세요</small></div></div>
+<div class="field"><label for="goal">목표 분량(매, 선택)</label><input id="goal" inputmode="numeric" value="10"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var t=$('tx').value.replace(/\r/g,''),P=+$('cell').value,RL=P/20,F=Math.max(0,BARO.num($('fee').value)),G=Math.max(0,BARO.num($('goal').value)),o=$('out');
+var body=t.replace(/\s+$/,'');if(!body.trim()){o.innerHTML='원고를 붙여 넣어 주세요.';window._r='';return;}
+var paras=body.split('\n'),lines=0,chars=0,nos=0;paras.forEach(function(p){var s=p.trim();if(!s){lines+=1;return;}var L=Array.from(s).length;chars+=L;nos+=s.replace(/\s/g,'').length;lines+=Math.ceil((L+1)/20);});
+var pages=Math.ceil(lines/RL),simple=Math.ceil(chars/P),pay=pages*F;
+o.innerHTML='<div>'+P+'자 원고지 기준 (문단 들여쓰기·줄바꿈 반영)</div><div class="big">'+pages+'매</div><div>'+lines+'줄 사용 · 마지막 장 '+(lines%RL||RL)+'/'+RL+'줄</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>글자 수 (공백 포함)</td><td>'+chars.toLocaleString('ko-KR')+'자</td></tr><tr><td>글자 수 (공백 제외)</td><td>'+nos.toLocaleString('ko-KR')+'자</td></tr><tr><td>문단 수</td><td>'+paras.filter(function(p){return p.trim()}).length+'개</td></tr><tr><td>단순 환산 (공백 포함 ÷ '+P+')</td><td>'+simple+'매</td></tr>'+
+(F>0?'<tr><td>원고료 ('+pages+'매 × '+BARO.won(F)+')</td><td>'+BARO.won(pay)+'</td></tr>':'')+(G>0?'<tr><td>목표 '+G+'매까지</td><td>'+(pages>=G?'달성 ✅':'약 '+((G-pages)*P).toLocaleString('ko-KR')+'자 더')+'</td></tr>':'')+'</table>'+
+'<p>글자 수만 빠르게 세려면 <a href="/apps/charcount/">글자 수 세기</a>, 책 인세는 <a href="/apps/royalty/">책 인세 계산기</a>로 이어서 보세요.</p>';
+window._r=P+'자 원고지 '+pages+'매 ('+chars.toLocaleString('ko-KR')+'자)'+(F>0?' · 원고료 '+BARO.won(pay):'');}
+['tx','cell','fee','goal'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="한 칸에 한 글자(띄어쓰기도 한 칸), 문단 첫 칸 들여쓰기, 빈 줄 1줄로 단순하게 계산한 예시입니다. 문장부호 위치·숫자·영문을 두 글자씩 쓰는 원고지 규칙과 출판사·공모전 기준에 따라 매수가 달라질 수 있습니다.")
+
+APPS["utm"] = dict(title="UTM 추적 링크 만들기", desc="광고·블로그·인스타·카톡·뉴스레터에 걸 링크에 출처(source)·매체(medium)·캠페인 이름을 붙여, 구글 애널리틱스 등에서 어디서 손님이 왔는지 구분되는 UTM 링크를 만들어 줍니다. 자주 쓰는 채널은 한 번에 고르세요.", body=r"""
+<div class="field"><label for="u">연결할 주소(URL)</label><input id="u" inputmode="url" value="https://baroapp.kr/"></div>
+<div class="field"><label>채널 빠르게 고르기</label><div class="chips" id="pre"></div></div>
+<div class="row2"><div class="field"><label for="s">출처 utm_source (필수)</label><input id="s" value="naver_blog"></div>
+<div class="field"><label for="m">매체 utm_medium (필수)</label><input id="m" value="blog"></div></div>
+<div class="field"><label for="c">캠페인 utm_campaign (필수)</label><input id="c" value="winter_event"><small>영문 소문자·밑줄(_) 추천 — 대소문자가 다르면 다른 캠페인으로 잡혀요</small></div>
+<div class="row2"><div class="field"><label for="t">키워드 utm_term (선택)</label><input id="t" value=""></div>
+<div class="field"><label for="ct">구분 utm_content (선택)</label><input id="ct" value="" placeholder="예: banner_a"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var PRE=[['네이버 블로그','naver_blog','blog'],['인스타그램','instagram','social'],['카카오톡','kakaotalk','message'],['유튜브','youtube','video'],['뉴스레터','newsletter','email'],['네이버 검색광고','naver','cpc'],['보도자료','press','pr']];
+$('pre').innerHTML=PRE.map(function(p,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+p[0]+'</button>'}).join('');
+$('pre').onclick=function(e){var b=e.target.closest('button');if(!b)return;var p=PRE[+b.dataset.i];$('s').value=p[1];$('m').value=p[2];[].forEach.call($('pre').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function calc(){var o=$('out'),raw=$('u').value.trim(),v=function(i){return $(i).value.trim()},url;
+if(raw&&!/^https?:\/\//i.test(raw))raw='https://'+raw;try{url=new URL(raw);}catch(e){o.innerHTML='주소를 확인해 주세요 (예: https://example.com/page).';window._r='';return;}
+var miss=['s','m','c'].filter(function(i){return !v(i)});if(miss.length){o.innerHTML='출처·매체·캠페인 세 칸은 꼭 채워 주세요.';window._r='';return;}
+var warn=[];[['s','출처'],['m','매체'],['c','캠페인']].forEach(function(p){if(/[A-Z]/.test(v(p[0])))warn.push(p[1]+'에 대문자가 있어요');if(/\s/.test(v(p[0])))warn.push(p[1]+'에 띄어쓰기가 있어요(밑줄 추천)');});
+var P={utm_source:v('s'),utm_medium:v('m'),utm_campaign:v('c'),utm_term:v('t'),utm_content:v('ct')};Object.keys(P).forEach(function(k){url.searchParams.delete(k);if(P[k])url.searchParams.set(k,P[k]);});
+var L=url.toString();o.innerHTML='<div>'+BARO.esc(v('s'))+' / '+BARO.esc(v('m'))+' / '+BARO.esc(v('c'))+'</div><div class="big" style="font-size:16px;word-break:break-all">'+BARO.esc(L)+'</div>'+
+(warn.length?'<div>⚠️ '+warn.join(' · ')+'</div>':'')+'<div>'+L.length+'자 — 길면 문자·카톡에서 잘릴 수 있어요. 단축 링크 서비스로 줄여서 쓰세요.</div>'+
+'<p>광고 성과는 <a href="/apps/roas/">광고 ROAS 계산기</a>, 게시물 반응은 <a href="/apps/engage/">SNS 참여율 계산기</a>로 이어서 확인하세요.</p>';
+window._r=L;}
+['u','s','m','c','t','ct'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="링크 뒤에 utm_ 값을 붙이는 도구이며 클릭 수를 직접 세지는 않습니다. 결과 확인은 사이트에 설치한 분석 도구(구글 애널리틱스 등)에서 하세요. 개인정보(이름·전화번호)는 UTM 값에 넣지 마세요.")
+
+APPS["bizno"] = dict(title="사업자등록번호 검사기", desc="거래처 사업자등록번호 10자리를 넣으면 국세청 번호 규칙(검증 숫자)에 맞는지 바로 검사하고, 가운데 두 자리로 개인·법인 구분을 참고로 알려 줍니다. 세금계산서·계약서에 적기 전에 오타부터 잡으세요.", body=r"""
+<div class="field"><label for="bn">사업자등록번호</label><input id="bn" inputmode="numeric" value="123-45-67891"><small>예시 번호예요. 하이픈은 있어도 없어도 돼요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var W=[1,3,7,1,3,7,1,3,5];
+function chk(d){var s=0;for(var i=0;i<9;i++)s+=(+d[i])*W[i];s+=Math.floor((+d[8])*5/10);return (10-s%10)%10;}
+function kind(m){m=+m;if(m>=1&&m<=79)return '개인 과세사업자';if(m>=90&&m<=99)return '개인 면세사업자';if([81,86,87,88].indexOf(m)>=0)return '영리법인 본점';if(m===85)return '영리법인 지점';if(m===82)return '비영리법인';if(m===84)return '외국법인';return '기타(공식 조회로 확인)';}
+function calc(){var d=$('bn').value.replace(/\D/g,''),o=$('out');
+if(!d){o.innerHTML='사업자등록번호 10자리를 넣어 주세요.';window._r='';return;}
+if(d.length!==10){o.innerHTML='<div>숫자 '+d.length+'자리예요</div><div class="big">10자리를 넣어 주세요</div>';window._r='';return;}
+var c=chk(d),ok=c===+d[9],f=d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5);
+o.innerHTML='<div>'+f+'</div><div class="big">'+(ok?'✅ 번호 규칙에 맞아요':'❌ 번호 규칙에 맞지 않아요')+'</div>'+(ok?'':'<div>마지막 숫자가 '+c+'이어야 규칙에 맞아요. 한 자리씩 다시 확인해 보세요.</div>')+
+'<table><tr><th>자리</th><th>뜻(참고)</th></tr><tr><td>'+d.slice(0,3)+'</td><td>처음 등록한 세무서 코드</td></tr><tr><td>'+d.slice(3,5)+'</td><td>'+kind(d.slice(3,5))+'</td></tr><tr><td>'+d.slice(5,9)+'</td><td>일련번호</td></tr><tr><td>'+d[9]+'</td><td>검증 숫자</td></tr></table>'+
+'<div style="margin-top:8px">규칙에 맞아도 실제로 영업 중인지(휴업·폐업)는 국세청 홈택스 \'사업자 상태 조회\'에서 확인하세요.</div>'+
+'<p>거래 문서는 <a href="/apps/quote/">견적서 만들기</a>, 부가세 계산은 <a href="/apps/vat/">부가세 계산기</a>로 이어서 하세요.</p>';
+window._r='사업자등록번호 '+f+(ok?' — 번호 규칙에 맞음':' — 번호 규칙 오류(오타 확인)');}
+$('bn').addEventListener('input',calc);calc();""", note="국세청 사업자등록번호 검증 숫자 규칙으로 형식만 검사하며, 실제 등록·영업 여부나 상호는 알 수 없습니다. 개인·법인 구분은 일반적인 번호 체계를 참고로 보여 준 것이니 휴·폐업과 과세 유형은 국세청 홈택스에서 확인하세요.")
+
+APPS["certemp"] = dict(title="재직증명서 만들기", desc="직원 이름·부서·직위·입사일과 회사 정보, 제출 용도만 넣으면 은행·관공서에 낼 수 있는 재직증명서를 바로 만들고 인쇄합니다. 주민등록번호 없이 생년월일만으로 만들 수 있어요.", body=r"""
+<div class="row2"><div class="field"><label for="nm">직원 성명</label><input id="nm" value="홍길동"></div>
+<div class="field"><label for="bd">생년월일(선택)</label><input type="date" id="bd" value="1990-05-01"></div></div>
+<div class="row2"><div class="field"><label for="dp">부서</label><input id="dp" value="영업팀"></div>
+<div class="field"><label for="ps">직위</label><input id="ps" value="과장"></div></div>
+<div class="field"><label for="st">입사일</label><input type="date" id="st"></div>
+<div class="row2"><div class="field"><label for="co">회사 이름</label><input id="co" value="(주)바로상사"></div>
+<div class="field"><label for="ceo">대표자</label><input id="ceo" value="김대표"></div></div>
+<div class="field"><label for="ad">회사 주소</label><input id="ad" value="서울특별시 ○○구 ○○로 00"></div>
+<div class="field"><label>제출 용도</label><div class="chips" id="use"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">재직증명서 인쇄</button></div>""", js=r"""
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function ko(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일':''}
+var t=new Date();t.setHours(12,0,0,0);var s=new Date(t);s.setFullYear(s.getFullYear()-2);s.setMonth(2,2);$('st').value=iso(s);
+var US=['은행 제출용','관공서 제출용','어린이집·학교 제출용','비자 신청용','기타 제출용'],U=US[0];
+$('use').innerHTML=US.map(function(x){return '<button type="button" class="chip" aria-pressed="'+(x===U)+'">'+x+'</button>'}).join('');
+$('use').onclick=function(e){var b=e.target.closest('button');if(!b)return;U=b.textContent;[].forEach.call($('use').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+var TX='';function calc(){var v=function(i){return $(i).value.trim()},o=$('out'),today=iso(new Date());
+var st=Date.parse(v('st')),td=Date.parse(today),dy=isFinite(st)?Math.round((td-st)/864e5):NaN,yy=isFinite(dy)&&dy>=0?Math.floor(dy/365.25):0,mm=isFinite(dy)&&dy>=0?Math.floor((dy-yy*365.25)/30.44):0;
+TX='재 직 증 명 서\n\n성명: '+v('nm')+(v('bd')?'\n생년월일: '+ko(v('bd')):'')+'\n소속: '+v('dp')+'\n직위: '+v('ps')+'\n재직기간: '+ko(v('st'))+' ~ 현재'+(isFinite(dy)&&dy>=0?' (약 '+(yy?yy+'년 ':'')+mm+'개월)':'')+'\n용도: '+U+'\n\n위 사람은 '+ko(v('st'))+'부터 현재까지 당사에 재직하고 있음을 증명합니다.\n\n'+ko(today)+'\n\n회사명: '+v('co')+'\n주소: '+v('ad')+'\n대표자: '+v('ceo')+' (직인)';
+o.innerHTML='<div>재직증명서 미리보기</div><pre style="white-space:pre-wrap;word-break:keep-all;background:#fff;border-radius:12px;padding:16px;font-family:inherit;line-height:1.7">'+BARO.esc(TX)+'</pre>'+
+(isFinite(dy)&&dy<0?'<div>⚠️ 입사일이 오늘보다 뒤예요.</div>':'')+
+'<p>다른 인사 서류: <a href="/apps/contract/">근로계약서 초안 만들기</a> · <a href="/apps/payslip/">급여명세서 만들기</a> · <a href="/apps/resign/">사직서 만들기</a></p>';
+window._r=v('nm')+' '+v('ps')+' 재직증명서 완성 ('+U+')\n\n'+TX.replace(/\n\n/g,'\n');}
+['nm','bd','dp','ps','st','co','ceo','ad'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>재직증명서</title><body style="font-family:serif;max-width:640px;margin:60px auto;font-size:17px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^재 직 증 명 서/,'<h1 style="text-align:center;letter-spacing:12px">재 직 증 명 서</h1>')+'</body>');w.document.close();w.focus();w.print();};""", note="일반적인 재직증명서 양식 예시입니다. 회사 직인을 찍어야 효력이 있으며, 제출처가 정한 양식(주민등록번호·4대보험 가입 이력 등 요구)이 있으면 그 양식을 따르세요. 주민등록번호는 이 도구에 넣지 않는 것을 권합니다.")

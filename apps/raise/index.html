@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연봉 인상률·이직 연봉 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="지금 연봉과 제안받은 연봉을 넣으면 인상률과 월급(세전) 차이를 바로 계산하고, 원하는 인상률을 넣으면 협상할 목표 연봉을 거꾸로 알려 줍니다. 연봉 협상·이직 제안 비교에 쓰세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/raise/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="연봉 인상률·이직 연봉 계산기 — 설치 없이 바로"><meta property="og:description" content="지금 연봉과 제안받은 연봉을 넣으면 인상률과 월급(세전) 차이를 바로 계산하고, 원하는 인상률을 넣으면 협상할 목표 연봉을 거꾸로 알려 줍니다. 연봉 협상·이직 제안 비교에 쓰세요."><meta property="og:url" content="https://baroapp.kr/apps/raise/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연봉 인상률·이직 연봉 계산기 — 바로앱", "url": "https://baroapp.kr/apps/raise/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="raise">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>연봉 인상률·이직 연봉 계산기</h1><p>지금 연봉과 제안받은 연봉을 넣으면 인상률과 월급(세전) 차이를 바로 계산하고, 원하는 인상률을 넣으면 협상할 목표 연봉을 거꾸로 알려 줍니다. 연봉 협상·이직 제안 비교에 쓰세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="cur">지금 연봉(원)</label><input id="cur" inputmode="numeric" value="40,000,000"></div>
+<div class="field"><label for="off">제안받은 연봉(원)</label><input id="off" inputmode="numeric" value="46,000,000"></div></div>
+<div class="field"><label for="tg">원하는 인상률(%)</label><input id="tg" inputmode="decimal" value="10"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">세전 연봉을 12로 나눈 단순 계산입니다. 퇴직금 포함 여부, 상여·성과급, 복지, 4대보험·소득세는 반영하지 않았으니 제안서의 연봉 구성을 꼭 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var C=Math.max(0,BARO.num($('cur').value)),O=Math.max(0,BARO.num($('off').value)),G=BARO.num($('tg').value)/100,o=$('out');
+if(C<=0){o.innerHTML='지금 연봉을 넣어 주세요.';window._r='';return;}
+var r=O>0?(O/C-1)*100:0,dm=(O-C)/12,tgt=C*(1+G),gap=tgt-O,rows='';
+[3,5,10,15,20,30].forEach(function(p){var v=C*(1+p/100);rows+='<tr><td>'+p+'%</td><td>'+BARO.won(v)+'</td><td>'+BARO.won(v/12)+'</td></tr>';});
+o.innerHTML=(O>0?'<div>제안 연봉 '+BARO.won(O)+'은 지금보다</div><div class="big">'+(r>=0?'+':'')+r.toFixed(1)+'% '+(r>=0?'인상':'감소')+'</div><div>월급(세전) '+(dm>=0?'+':'−')+BARO.won(Math.abs(dm))+' · 1년 '+(O>=C?'+':'−')+BARO.won(Math.abs(O-C))+'</div>':'<div>제안 연봉을 넣으면 인상률을 계산해요.</div>')+
+'<table><tr><th>목표 인상률 '+(G*100).toFixed(1)+'%</th><th>값</th></tr><tr><td>목표 연봉</td><td>'+BARO.won(tgt)+'</td></tr><tr><td>목표 월급(세전, ÷12)</td><td>'+BARO.won(tgt/12)+'</td></tr>'+(O>0?'<tr><td>제안과의 차이</td><td>'+(gap>0?BARO.won(gap)+' 더 필요':BARO.won(-gap)+' 이미 넘음 ✅')+'</td></tr>':'')+'</table>'+
+'<table><tr><th>인상률</th><th>연봉</th><th>월(세전)</th></tr>'+rows+'</table>'+
+'<p>세금 뗀 월 실수령 차이는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 시급 환산은 <a href="/apps/wageconv/">시급·월급·연봉 변환기</a>로 확인하세요.</p>';
+window._r=O>0?'연봉 '+BARO.won(C)+' → '+BARO.won(O)+' = '+(r>=0?'+':'')+r.toFixed(1)+'% (월 세전 '+(dm>=0?'+':'−')+BARO.won(Math.abs(dm))+')':'목표 '+(G*100).toFixed(1)+'% 인상 연봉 '+BARO.won(tgt);}
+['cur','off','tg'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연봉 인상률·이직 연봉 계산기 https://baroapp.kr/apps/raise/');};
+$('shareBtn').onclick=function(){BARO.share('연봉 인상률·이직 연봉 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

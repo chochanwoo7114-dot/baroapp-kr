@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전세 vs 월세 비용 비교 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="전세 보증금·전세대출과 금리, 월세 보증금·월세, 내 돈을 예금에 넣었을 때 금리를 넣으면 계약 기간 동안 어느 쪽이 실제로 돈이 덜 드는지 비교하고, 월세가 얼마 이하여야 월세가 유리한지 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/jeonsevs/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="전세 vs 월세 비용 비교 계산기 — 설치 없이 바로"><meta property="og:description" content="전세 보증금·전세대출과 금리, 월세 보증금·월세, 내 돈을 예금에 넣었을 때 금리를 넣으면 계약 기간 동안 어느 쪽이 실제로 돈이 덜 드는지 비교하고, 월세가 얼마 이하여야 월세가 유리한지 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/jeonsevs/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "전세 vs 월세 비용 비교 계산기 — 바로앱", "url": "https://baroapp.kr/apps/jeonsevs/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="jeonsevs">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>전세 vs 월세 비용 비교 계산기</h1><p>전세 보증금·전세대출과 금리, 월세 보증금·월세, 내 돈을 예금에 넣었을 때 금리를 넣으면 계약 기간 동안 어느 쪽이 실제로 돈이 덜 드는지 비교하고, 월세가 얼마 이하여야 월세가 유리한지 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="jd">전세 보증금(원)</label><input id="jd" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="jl">그중 전세대출(원)</label><input id="jl" inputmode="numeric" value="200,000,000"></div></div>
+<div class="row2"><div class="field"><label for="jr">전세대출 연 금리(%)</label><input id="jr" inputmode="decimal" value="4"></div>
+<div class="field"><label for="dr">내 돈 예금 금리(%)</label><input id="dr" inputmode="decimal" value="3"><small>보증금으로 묶인 내 돈이 못 버는 이자</small></div></div>
+<div class="row2"><div class="field"><label for="wd">월세 보증금(원)</label><input id="wd" inputmode="numeric" value="50,000,000"></div>
+<div class="field"><label for="wm">월세(원)</label><input id="wm" inputmode="numeric" value="1,000,000"></div></div>
+<div class="field"><label for="yr">계약 기간(년)</label><input id="yr" inputmode="decimal" value="2"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">대출 이자는 원금을 갚지 않는 이자만 기준, 내 돈의 기회비용은 단리 예금 이자(세전)로 단순하게 계산한 교육·정보 제공용 예시이며 투자·계약 권유가 아닙니다. 보증금 반환 위험, 중개보수·이사 비용, 관리비, 세액공제, 전세대출 자격과 금리는 반영하지 않았습니다. 전세 사기 예방·보증보험은 주택도시보증공사(HUG) 등 공식 기관 안내로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var JD=n('jd'),JL=Math.min(n('jl'),JD),JR=n('jr')/100,R=n('dr')/100,WD=n('wd'),WM=n('wm'),Y=n('yr'),o=$('out');
+if(JD<=0||Y<=0){o.innerHTML='전세 보증금과 계약 기간을 넣어 주세요.';window._r='';return;}
+var jInt=JL*JR,jOpp=(JD-JL)*R,jY=jInt+jOpp,wRent=WM*12,wOpp=WD*R,wY=wRent+wOpp,jT=jY*Y,wT=wY*Y,diff=wT-jT,be=Math.max(0,(jY-wOpp)/12),cheap=diff>0?'전세':'월세';
+o.innerHTML='<div>'+Y+'년 동안 '+(Math.abs(diff)<1?'두 방식 비용이 같아요':cheap+'가 덜 들어요')+'</div><div class="big">'+(Math.abs(diff)<1?'차이 없음':cheap+' '+BARO.won(Math.abs(diff))+' 이득')+'</div><div>월세가 '+BARO.won(be)+' 이하이면 월세가 유리해요</div>'+
+'<table><tr><th>1년 비용</th><th>전세</th><th>월세</th></tr><tr><td>대출 이자 / 월세</td><td>'+BARO.won(jInt)+'</td><td>'+BARO.won(wRent)+'</td></tr><tr><td>보증금에 묶인 내 돈의 이자</td><td>'+BARO.won(jOpp)+'</td><td>'+BARO.won(wOpp)+'</td></tr><tr><td>1년 합계</td><td>'+BARO.won(jY)+'</td><td>'+BARO.won(wY)+'</td></tr><tr><td>'+Y+'년 합계</td><td>'+BARO.won(jT)+'</td><td>'+BARO.won(wT)+'</td></tr></table>'+
+'<p>보증금을 월세로 바꾸는 비율은 <a href="/apps/rentconv/">전월세 전환 계산기</a>, 대출 이자는 <a href="/apps/loan/">대출 이자 계산기</a>로 이어서 확인하세요.</p>';
+window._r=Y+'년 기준 '+(Math.abs(diff)<1?'전세·월세 비용이 같아요':cheap+'가 '+BARO.won(Math.abs(diff))+' 덜 들어요')+' (월세 '+BARO.won(be)+' 이하면 월세 유리)';}
+['jd','jl','jr','dr','wd','wm','yr'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 전세 vs 월세 비용 비교 계산기 https://baroapp.kr/apps/jeonsevs/');};
+$('shareBtn').onclick=function(){BARO.share('전세 vs 월세 비용 비교 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원고지 매수·원고료 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="글을 붙여 넣으면 200자 원고지로 몇 매인지(문단 첫 칸 들여쓰기·줄바꿈 반영)와 글자 수만 나눈 단순 매수를 함께 계산하고, 매당 원고료를 넣으면 받을 원고료까지 알려 줍니다. 공모전·기고·과제 분량 맞출 때 쓰세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/manuscript/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="원고지 매수·원고료 계산기 — 설치 없이 바로"><meta property="og:description" content="글을 붙여 넣으면 200자 원고지로 몇 매인지(문단 첫 칸 들여쓰기·줄바꿈 반영)와 글자 수만 나눈 단순 매수를 함께 계산하고, 매당 원고료를 넣으면 받을 원고료까지 알려 줍니다. 공모전·기고·과제 분량 맞출 때 쓰세요."><meta property="og:url" content="https://baroapp.kr/apps/manuscript/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "원고지 매수·원고료 계산기 — 바로앱", "url": "https://baroapp.kr/apps/manuscript/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="manuscript">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>원고지 매수·원고료 계산기</h1><p>글을 붙여 넣으면 200자 원고지로 몇 매인지(문단 첫 칸 들여쓰기·줄바꿈 반영)와 글자 수만 나눈 단순 매수를 함께 계산하고, 매당 원고료를 넣으면 받을 원고료까지 알려 줍니다. 공모전·기고·과제 분량 맞출 때 쓰세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">원고 붙여 넣기</label><textarea id="tx" style="min-height:180px">겨울 아침의 공기는 차갑지만 맑다. 창문을 열면 밤새 내려앉은 서리가 햇빛에 반짝이고, 멀리서 첫 버스가 지나가는 소리가 들린다.
+나는 그 소리를 들으며 하루를 시작한다. 따뜻한 차 한 잔을 들고 책상에 앉으면, 어제 쓰다 만 문장이 나를 기다리고 있다.
+글을 쓴다는 것은 결국 매일 같은 자리로 돌아오는 일이다. 대단한 영감보다 꾸준한 습관이 더 많은 문장을 만든다.</textarea></div>
+<div class="row2"><div class="field"><label for="cell">원고지 칸 수</label><select id="cell"><option value="200">200자 (20칸×10줄)</option><option value="400">400자 (20칸×20줄)</option></select></div>
+<div class="field"><label for="fee">매당 원고료(원, 선택)</label><input id="fee" inputmode="numeric" value="0"><small>계약서에 적힌 금액을 넣으세요</small></div></div>
+<div class="field"><label for="goal">목표 분량(매, 선택)</label><input id="goal" inputmode="numeric" value="10"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">한 칸에 한 글자(띄어쓰기도 한 칸), 문단 첫 칸 들여쓰기, 빈 줄 1줄로 단순하게 계산한 예시입니다. 문장부호 위치·숫자·영문을 두 글자씩 쓰는 원고지 규칙과 출판사·공모전 기준에 따라 매수가 달라질 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var t=$('tx').value.replace(/\r/g,''),P=+$('cell').value,RL=P/20,F=Math.max(0,BARO.num($('fee').value)),G=Math.max(0,BARO.num($('goal').value)),o=$('out');
+var body=t.replace(/\s+$/,'');if(!body.trim()){o.innerHTML='원고를 붙여 넣어 주세요.';window._r='';return;}
+var paras=body.split('\n'),lines=0,chars=0,nos=0;paras.forEach(function(p){var s=p.trim();if(!s){lines+=1;return;}var L=Array.from(s).length;chars+=L;nos+=s.replace(/\s/g,'').length;lines+=Math.ceil((L+1)/20);});
+var pages=Math.ceil(lines/RL),simple=Math.ceil(chars/P),pay=pages*F;
+o.innerHTML='<div>'+P+'자 원고지 기준 (문단 들여쓰기·줄바꿈 반영)</div><div class="big">'+pages+'매</div><div>'+lines+'줄 사용 · 마지막 장 '+(lines%RL||RL)+'/'+RL+'줄</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>글자 수 (공백 포함)</td><td>'+chars.toLocaleString('ko-KR')+'자</td></tr><tr><td>글자 수 (공백 제외)</td><td>'+nos.toLocaleString('ko-KR')+'자</td></tr><tr><td>문단 수</td><td>'+paras.filter(function(p){return p.trim()}).length+'개</td></tr><tr><td>단순 환산 (공백 포함 ÷ '+P+')</td><td>'+simple+'매</td></tr>'+
+(F>0?'<tr><td>원고료 ('+pages+'매 × '+BARO.won(F)+')</td><td>'+BARO.won(pay)+'</td></tr>':'')+(G>0?'<tr><td>목표 '+G+'매까지</td><td>'+(pages>=G?'달성 ✅':'약 '+((G-pages)*P).toLocaleString('ko-KR')+'자 더')+'</td></tr>':'')+'</table>'+
+'<p>글자 수만 빠르게 세려면 <a href="/apps/charcount/">글자 수 세기</a>, 책 인세는 <a href="/apps/royalty/">책 인세 계산기</a>로 이어서 보세요.</p>';
+window._r=P+'자 원고지 '+pages+'매 ('+chars.toLocaleString('ko-KR')+'자)'+(F>0?' · 원고료 '+BARO.won(pay):'');}
+['tx','cell','fee','goal'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 원고지 매수·원고료 계산기 https://baroapp.kr/apps/manuscript/');};
+$('shareBtn').onclick=function(){BARO.share('원고지 매수·원고료 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

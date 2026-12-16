@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>순자산 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="예금·투자·집·차 같은 자산과 주택담보대출·신용대출·카드값 같은 빚을 넣으면 내 순자산과 부채 비율, 바로 꺼내 쓸 수 있는 돈의 비중을 한눈에 정리합니다. 1년에 한 번 재산 점검표로 써 보세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/networth/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="순자산 계산기 — 설치 없이 바로"><meta property="og:description" content="예금·투자·집·차 같은 자산과 주택담보대출·신용대출·카드값 같은 빚을 넣으면 내 순자산과 부채 비율, 바로 꺼내 쓸 수 있는 돈의 비중을 한눈에 정리합니다. 1년에 한 번 재산 점검표로 써 보세요."><meta property="og:url" content="https://baroapp.kr/apps/networth/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "순자산 계산기 — 바로앱", "url": "https://baroapp.kr/apps/networth/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="networth">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>순자산 계산기</h1><p>예금·투자·집·차 같은 자산과 주택담보대출·신용대출·카드값 같은 빚을 넣으면 내 순자산과 부채 비율, 바로 꺼내 쓸 수 있는 돈의 비중을 한눈에 정리합니다. 1년에 한 번 재산 점검표로 써 보세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>자산(가진 것)</label></div>
+<div class="row2"><div class="field"><label for="a1">현금·예금·적금(원)</label><input id="a1" inputmode="numeric" value="15,000,000"></div>
+<div class="field"><label for="a2">주식·펀드·연금 등 투자(원)</label><input id="a2" inputmode="numeric" value="20,000,000"></div></div>
+<div class="row2"><div class="field"><label for="a3">집·부동산(시세 또는 보증금, 원)</label><input id="a3" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="a4">자동차·기타 자산(원)</label><input id="a4" inputmode="numeric" value="15,000,000"></div></div>
+<div class="field"><label>부채(갚을 것)</label></div>
+<div class="row2"><div class="field"><label for="d1">주택담보·전세 대출(원)</label><input id="d1" inputmode="numeric" value="150,000,000"></div>
+<div class="field"><label for="d2">신용대출·마이너스통장(원)</label><input id="d2" inputmode="numeric" value="10,000,000"></div></div>
+<div class="row2"><div class="field"><label for="d3">카드값·할부 잔액(원)</label><input id="d3" inputmode="numeric" value="2,000,000"></div>
+<div class="field"><label for="d4">기타 빚(원)</label><input id="d4" inputmode="numeric" value="0"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 금액을 더하고 빼서 정리한 교육·정보 제공용 점검표이며 투자 권유가 아닙니다. 유형 이름은 이해를 돕기 위한 단순 구분입니다. 자산 시세와 세금은 반영하지 않았습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function eok(v){var s=v<0?'−':'';v=Math.abs(v);var e=Math.floor(v/1e8),m=Math.round(v%1e8/1e4);if(m===10000){e++;m=0;}return s+(e?e+'억 ':'')+(m||!e?m.toLocaleString('ko-KR')+'만 ':'')+'원';}
+function calc(){var A=[n('a1'),n('a2'),n('a3'),n('a4')],D=[n('d1'),n('d2'),n('d3'),n('d4')],TA=A[0]+A[1]+A[2]+A[3],TD=D[0]+D[1]+D[2]+D[3],NW=TA-TD,o=$('out');
+if(TA<=0&&TD<=0){o.innerHTML='자산이나 부채 금액을 넣어 주세요.';window._r='';return;}
+var dr=TA>0?TD/TA*100:0,liq=TA>0?(A[0]+A[1])/TA*100:0,hi=D[1]+D[2]+D[3],t,c;
+if(NW<0){t='🧗 재정비형';c='빚이 자산보다 많아요. 이자가 높은 빚부터 순서를 정해 보세요.';}
+else if(dr>=60){t='🏗️ 레버리지형';c='빚 비중이 높아요. 금리가 오르면 부담이 커질 수 있어요.';}
+else if(liq<10){t='🏠 부동산 쏠림형';c='바로 꺼내 쓸 돈이 적어요. 비상금부터 챙겨 보세요.';}
+else if(dr<30){t='🛡️ 탄탄형';c='빚 비중이 낮고 균형이 좋아요.';}
+else{t='⚖️ 균형형';c='무난한 구조예요. 고금리 빚이 있다면 먼저 줄여 보세요.';}
+var bar=function(l,v,col){var p=TA>0?Math.min(100,v/TA*100):0;return '<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="min-width:84px">'+l+'</span><div style="flex:1;background:#fff;border-radius:999px;height:12px;overflow:hidden"><div style="height:100%;width:'+p.toFixed(1)+'%;background:'+col+'"></div></div><span style="min-width:44px;text-align:right">'+p.toFixed(0)+'%</span></div>'};
+o.innerHTML='<div>내 순자산 (자산 − 부채)</div><div class="big">'+eok(NW)+'</div><div>'+t+' — '+c+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>자산 합계</td><td>'+BARO.won(TA)+'</td></tr><tr><td>부채 합계</td><td>'+BARO.won(TD)+'</td></tr><tr><td>순자산</td><td>'+BARO.won(NW)+'</td></tr><tr><td>부채 비율 (부채÷자산)</td><td>'+dr.toFixed(1)+'%</td></tr><tr><td>바로 쓸 수 있는 돈 비중 (예금+투자)</td><td>'+liq.toFixed(1)+'%</td></tr><tr><td>주택 외 빚 (신용·카드·기타)</td><td>'+BARO.won(hi)+'</td></tr></table>'+
+'<div style="margin-top:10px">'+bar('예금',A[0],'#2E7D5B')+bar('투자',A[1],'#E5B324')+bar('부동산',A[2],'#0F2347')+bar('차·기타',A[3],'#8A94A6')+'</div>'+
+'<p>빚이 여러 개라면 <a href="/apps/debtplan/">빚 갚기 순서 계산기</a>, 비상금은 <a href="/apps/emergency/">비상금 목표 계산기</a>로 이어서 확인하세요.</p>';
+window._r='내 순자산 '+eok(NW)+' · 부채 비율 '+dr.toFixed(1)+'% ('+t+')';}
+['a1','a2','a3','a4','d1','d2','d3','d4'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 순자산 계산기 https://baroapp.kr/apps/networth/');};
+$('shareBtn').onclick=function(){BARO.share('순자산 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

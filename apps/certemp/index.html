@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재직증명서 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="직원 이름·부서·직위·입사일과 회사 정보, 제출 용도만 넣으면 은행·관공서에 낼 수 있는 재직증명서를 바로 만들고 인쇄합니다. 주민등록번호 없이 생년월일만으로 만들 수 있어요.">
+<link rel="canonical" href="https://baroapp.kr/apps/certemp/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="재직증명서 만들기 — 설치 없이 바로"><meta property="og:description" content="직원 이름·부서·직위·입사일과 회사 정보, 제출 용도만 넣으면 은행·관공서에 낼 수 있는 재직증명서를 바로 만들고 인쇄합니다. 주민등록번호 없이 생년월일만으로 만들 수 있어요."><meta property="og:url" content="https://baroapp.kr/apps/certemp/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "재직증명서 만들기 — 바로앱", "url": "https://baroapp.kr/apps/certemp/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="certemp">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>재직증명서 만들기</h1><p>직원 이름·부서·직위·입사일과 회사 정보, 제출 용도만 넣으면 은행·관공서에 낼 수 있는 재직증명서를 바로 만들고 인쇄합니다. 주민등록번호 없이 생년월일만으로 만들 수 있어요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">직원 성명</label><input id="nm" value="홍길동"></div>
+<div class="field"><label for="bd">생년월일(선택)</label><input type="date" id="bd" value="1990-05-01"></div></div>
+<div class="row2"><div class="field"><label for="dp">부서</label><input id="dp" value="영업팀"></div>
+<div class="field"><label for="ps">직위</label><input id="ps" value="과장"></div></div>
+<div class="field"><label for="st">입사일</label><input type="date" id="st"></div>
+<div class="row2"><div class="field"><label for="co">회사 이름</label><input id="co" value="(주)바로상사"></div>
+<div class="field"><label for="ceo">대표자</label><input id="ceo" value="김대표"></div></div>
+<div class="field"><label for="ad">회사 주소</label><input id="ad" value="서울특별시 ○○구 ○○로 00"></div>
+<div class="field"><label>제출 용도</label><div class="chips" id="use"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">재직증명서 인쇄</button></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">일반적인 재직증명서 양식 예시입니다. 회사 직인을 찍어야 효력이 있으며, 제출처가 정한 양식(주민등록번호·4대보험 가입 이력 등 요구)이 있으면 그 양식을 따르세요. 주민등록번호는 이 도구에 넣지 않는 것을 권합니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function ko(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일':''}
+var t=new Date();t.setHours(12,0,0,0);var s=new Date(t);s.setFullYear(s.getFullYear()-2);s.setMonth(2,2);$('st').value=iso(s);
+var US=['은행 제출용','관공서 제출용','어린이집·학교 제출용','비자 신청용','기타 제출용'],U=US[0];
+$('use').innerHTML=US.map(function(x){return '<button type="button" class="chip" aria-pressed="'+(x===U)+'">'+x+'</button>'}).join('');
+$('use').onclick=function(e){var b=e.target.closest('button');if(!b)return;U=b.textContent;[].forEach.call($('use').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+var TX='';function calc(){var v=function(i){return $(i).value.trim()},o=$('out'),today=iso(new Date());
+var st=Date.parse(v('st')),td=Date.parse(today),dy=isFinite(st)?Math.round((td-st)/864e5):NaN,yy=isFinite(dy)&&dy>=0?Math.floor(dy/365.25):0,mm=isFinite(dy)&&dy>=0?Math.floor((dy-yy*365.25)/30.44):0;
+TX='재 직 증 명 서\n\n성명: '+v('nm')+(v('bd')?'\n생년월일: '+ko(v('bd')):'')+'\n소속: '+v('dp')+'\n직위: '+v('ps')+'\n재직기간: '+ko(v('st'))+' ~ 현재'+(isFinite(dy)&&dy>=0?' (약 '+(yy?yy+'년 ':'')+mm+'개월)':'')+'\n용도: '+U+'\n\n위 사람은 '+ko(v('st'))+'부터 현재까지 당사에 재직하고 있음을 증명합니다.\n\n'+ko(today)+'\n\n회사명: '+v('co')+'\n주소: '+v('ad')+'\n대표자: '+v('ceo')+' (직인)';
+o.innerHTML='<div>재직증명서 미리보기</div><pre style="white-space:pre-wrap;word-break:keep-all;background:#fff;border-radius:12px;padding:16px;font-family:inherit;line-height:1.7">'+BARO.esc(TX)+'</pre>'+
+(isFinite(dy)&&dy<0?'<div>⚠️ 입사일이 오늘보다 뒤예요.</div>':'')+
+'<p>다른 인사 서류: <a href="/apps/contract/">근로계약서 초안 만들기</a> · <a href="/apps/payslip/">급여명세서 만들기</a> · <a href="/apps/resign/">사직서 만들기</a></p>';
+window._r=v('nm')+' '+v('ps')+' 재직증명서 완성 ('+U+')\n\n'+TX.replace(/\n\n/g,'\n');}
+['nm','bd','dp','ps','st','co','ceo','ad'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>재직증명서</title><body style="font-family:serif;max-width:640px;margin:60px auto;font-size:17px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^재 직 증 명 서/,'<h1 style="text-align:center;letter-spacing:12px">재 직 증 명 서</h1>')+'</body>');w.document.close();w.focus();w.print();};
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 재직증명서 만들기 https://baroapp.kr/apps/certemp/');};
+$('shareBtn').onclick=function(){BARO.share('재직증명서 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

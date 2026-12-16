@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "apps": [
   {
    "id": "compound",
@@ -2066,6 +2066,176 @@
    "path": "/apps/tablerev/",
    "added": "2026-12-15",
    "batch": 13
+  },
+  {
+   "id": "networth",
+   "name": "순자산 계산기",
+   "tagline": "내 재산, 빚 빼면 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "kidsmoney",
+    "fingame"
+   ],
+   "hook": "자산·부채를 넣으면 순자산과 부채 비율을 '탄탄형·레버리지형' 같은 유형으로 보여 줌",
+   "proof": "가계부·자산관리 앱(뱅크샐러드·토스 등)의 순자산 화면이 핵심 기능으로 쓰임",
+   "path": "/apps/networth/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "jeonsevs",
+   "name": "전세 vs 월세 비용 비교 계산기",
+   "tagline": "전세가 나을까, 월세가 나을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "bojo24"
+   ],
+   "hook": "대출 이자+내 돈 기회비용까지 넣어 비교하고 '월세 얼마 이하면 월세 유리' 기준선을 계산",
+   "proof": "부동산 커뮤니티·포털에서 전세·월세 비교 계산을 계약 시즌마다 꾸준히 찾음",
+   "path": "/apps/jeonsevs/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "lumpdca",
+   "name": "한 번에 vs 나눠서 투자 비교 계산기",
+   "tagline": "목돈, 한 번에? 나눠서?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "fingame"
+   ],
+   "hook": "거치식과 적립식을 수익률별 표로 나란히 보여 주고 마이너스일 때 뒤집히는 것까지 설명",
+   "proof": "해외 투자 교육 사이트의 Lump sum vs DCA 계산기가 대표 도구로 쓰임",
+   "path": "/apps/lumpdca/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "csvtable",
+   "name": "엑셀 표 → 마크다운·HTML 표 변환기",
+   "tagline": "엑셀 표를 노션·블로그에 그대로",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "aitx"
+   ],
+   "hook": "탭·쉼표·세미콜론 자동 인식, 따옴표 칸 처리, 숫자 열 오른쪽 정렬까지 한글 안내로",
+   "proof": "Table to Markdown 류 변환 도구가 개발자·기획자 검색 상위에 꾸준히 있음",
+   "path": "/apps/csvtable/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "raise",
+   "name": "연봉 인상률·이직 연봉 계산기",
+   "tagline": "제안받은 연봉, 몇 % 오른 거지?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "matgimai",
+    "bizauto",
+    "solo"
+   ],
+   "hook": "인상률과 월 차이, 원하는 인상률로 목표 연봉을 거꾸로 계산하는 협상용 표",
+   "proof": "연봉 협상·이직 시즌마다 '연봉 인상률 계산기' 검색이 많음",
+   "path": "/apps/raise/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "isbn",
+   "name": "ISBN 검사·변환기",
+   "tagline": "책 번호, 오타 없나 1초 검사",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "newsengine"
+   ],
+   "hook": "12자리만 넣으면 체크 숫자 계산, ISBN-10↔13 변환을 한 화면에",
+   "proof": "1인 출판·독립출판 증가로 ISBN 체크 숫자·변환 도구 수요가 꾸준함",
+   "path": "/apps/isbn/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "manuscript",
+   "name": "원고지 매수·원고료 계산기",
+   "tagline": "이 글, 원고지 몇 매야?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "crew"
+   ],
+   "hook": "문단 들여쓰기·줄바꿈까지 반영한 200자·400자 원고지 매수와 원고료를 함께",
+   "proof": "공모전·기고·과제 분량 기준이 원고지 매수라 '원고지 매수 계산기' 검색이 꾸준함",
+   "path": "/apps/manuscript/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "utm",
+   "name": "UTM 추적 링크 만들기",
+   "tagline": "광고 손님, 어디서 왔는지 알기",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "d2c",
+    "content",
+    "crew"
+   ],
+   "hook": "네이버 블로그·카톡·인스타 등 한국 채널 프리셋과 대소문자·띄어쓰기 경고",
+   "proof": "구글 Campaign URL Builder가 마케터 필수 도구로 널리 쓰임",
+   "path": "/apps/utm/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "bizno",
+   "name": "사업자등록번호 검사기",
+   "tagline": "거래처 사업자번호, 오타 없나?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "solo",
+    "policyfund",
+    "bizauto"
+   ],
+   "hook": "검증 숫자 규칙 검사와 가운데 두 자리로 개인·법인 구분 참고 표시",
+   "proof": "'사업자등록번호 조회·검증'은 세금계산서·계약 때마다 찾는 대표 검색어",
+   "path": "/apps/bizno/",
+   "added": "2026-12-16",
+   "batch": 14
+  },
+  {
+   "id": "certemp",
+   "name": "재직증명서 만들기",
+   "tagline": "재직증명서, 1분 만에 인쇄",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "agentops",
+    "policyfund"
+   ],
+   "hook": "주민등록번호 없이 생년월일만으로, 용도 고르면 바로 인쇄되는 양식",
+   "proof": "소규모 사업장에서 은행·관공서 제출용 재직증명서 양식 검색이 많음",
+   "path": "/apps/certemp/",
+   "added": "2026-12-16",
+   "batch": 14
   }
  ]
 }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>엑셀 표 → 마크다운·HTML 표 변환기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="엑셀이나 구글 시트에서 복사한 표(또는 CSV)를 붙여 넣으면 노션·깃허브·블로그·AI 채팅에 바로 붙일 수 있는 마크다운 표와 HTML 표로 바꿔 줍니다. 구분자는 탭·쉼표·세미콜론을 자동으로 알아봅니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/csvtable/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="엑셀 표 → 마크다운·HTML 표 변환기 — 설치 없이 바로"><meta property="og:description" content="엑셀이나 구글 시트에서 복사한 표(또는 CSV)를 붙여 넣으면 노션·깃허브·블로그·AI 채팅에 바로 붙일 수 있는 마크다운 표와 HTML 표로 바꿔 줍니다. 구분자는 탭·쉼표·세미콜론을 자동으로 알아봅니다."><meta property="og:url" content="https://baroapp.kr/apps/csvtable/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "엑셀 표 → 마크다운·HTML 표 변환기 — 바로앱", "url": "https://baroapp.kr/apps/csvtable/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="csvtable">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>엑셀 표 → 마크다운·HTML 표 변환기</h1><p>엑셀이나 구글 시트에서 복사한 표(또는 CSV)를 붙여 넣으면 노션·깃허브·블로그·AI 채팅에 바로 붙일 수 있는 마크다운 표와 HTML 표로 바꿔 줍니다. 구분자는 탭·쉼표·세미콜론을 자동으로 알아봅니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="src">표 붙여 넣기 (엑셀 복사 또는 CSV)</label><textarea id="src" style="min-height:150px;font-family:monospace;font-size:14px">품목,수량,단가,비고
+A4 용지,10,4500,"사무용, 80g"
+볼펜,50,500,검정
+토너,2,65000,</textarea></div>
+<div class="row2"><div class="field"><label for="fmt">바꿀 형식</label><select id="fmt"><option value="md">마크다운 표</option><option value="html">HTML 표</option><option value="tsv">엑셀에 다시 붙일 탭 구분</option></select></div>
+<div class="field"><label for="al">숫자 열 정렬(마크다운)</label><select id="al"><option value="r">오른쪽 정렬</option><option value="n">그대로</option></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">첫 줄을 제목 줄로 봅니다. 따옴표로 감싼 칸 안의 쉼표·줄바꿈도 한 칸으로 처리합니다. 병합된 셀과 서식(색·굵게)은 옮겨지지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function parse(t,d){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+else if(c==='"'&&f===''){q=true;}else if(c===d){row.push(f);f='';}else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}else if(c!=='\r'){f+=c;}}
+row.push(f);rows.push(row);return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})});}
+function calc(){var t=$('src').value.replace(/\s+$/,''),o=$('out');if(!t.trim()){o.innerHTML='표를 붙여 넣어 주세요.';window._r='';return;}
+var first=t.split('\n')[0],d=first.indexOf('\t')>=0?'\t':(first.split(';').length>first.split(',').length?';':','),dn=d==='\t'?'탭':d===','?'쉼표':'세미콜론';
+var R=parse(t,d),C=Math.max.apply(null,R.map(function(r){return r.length}));R=R.map(function(r){while(r.length<C)r.push('');return r.map(function(x){return x.trim()})});
+var isNum=[];for(var j=0;j<C;j++){var body=R.slice(1).map(function(r){return r[j]}).filter(function(x){return x!==''});isNum[j]=body.length>0&&body.every(function(x){return /^-?[\d,]+(\.\d+)?%?$/.test(x)});}
+var F=$('fmt').value,out='';
+if(F==='md'){var e=function(x){return x.replace(/\|/g,'\\|')};out='| '+R[0].map(e).join(' | ')+' |\n|'+R[0].map(function(_,j){return $('al').value==='r'&&isNum[j]?' ---: |':' --- |'}).join('')+'\n'+R.slice(1).map(function(r){return '| '+r.map(e).join(' | ')+' |'}).join('\n');}
+else if(F==='html'){var h=function(x){return BARO.esc(x)};out='<table>\n  <thead><tr>'+R[0].map(function(x){return '<th>'+h(x)+'</th>'}).join('')+'</tr></thead>\n  <tbody>\n'+R.slice(1).map(function(r){return '    <tr>'+r.map(function(x){return '<td>'+h(x)+'</td>'}).join('')+'</tr>'}).join('\n')+'\n  </tbody>\n</table>';}
+else{out=R.map(function(r){return r.join('\t')}).join('\n');}
+var prev='<div style="overflow-x:auto"><table><tr>'+R[0].map(function(x){return '<th>'+BARO.esc(x)+'</th>'}).join('')+'</tr>'+R.slice(1,6).map(function(r){return '<tr>'+r.map(function(x){return '<td>'+BARO.esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+o.innerHTML='<div>'+dn+' 구분 · '+C+'열 × '+(R.length-1)+'행 (+제목 줄)</div><div class="big">'+(F==='md'?'마크다운 표':F==='html'?'HTML 표':'탭 구분 표')+' 완성</div>'+prev+
+'<textarea readonly style="min-height:150px;font-family:monospace;font-size:13px;width:100%;margin-top:10px">'+BARO.esc(out)+'</textarea>'+
+'<p>겹치는 줄 정리는 <a href="/apps/dedupe/">목록 중복 정리기</a>, 데이터 형식 검사는 <a href="/apps/jsonfmt/">JSON 정리·검사기</a>로 이어서 하세요.</p>';
+window._r=out;}
+['src','fmt','al'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 엑셀 표 → 마크다운·HTML 표 변환기 https://baroapp.kr/apps/csvtable/');};
+$('shareBtn').onclick=function(){BARO.share('엑셀 표 → 마크다운·HTML 표 변환기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

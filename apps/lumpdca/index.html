@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 번에 vs 나눠서 투자 비교 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="같은 돈을 지금 한 번에 넣을 때(거치식)와 매달 나눠 넣을 때(적립식) 기간 뒤 금액이 얼마나 다른지, 연 수익률을 바꿔 가며 비교합니다. 수익률이 마이너스일 때 결과가 어떻게 뒤집히는지도 함께 보여 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/lumpdca/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="한 번에 vs 나눠서 투자 비교 계산기 — 설치 없이 바로"><meta property="og:description" content="같은 돈을 지금 한 번에 넣을 때(거치식)와 매달 나눠 넣을 때(적립식) 기간 뒤 금액이 얼마나 다른지, 연 수익률을 바꿔 가며 비교합니다. 수익률이 마이너스일 때 결과가 어떻게 뒤집히는지도 함께 보여 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/lumpdca/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "한 번에 vs 나눠서 투자 비교 계산기 — 바로앱", "url": "https://baroapp.kr/apps/lumpdca/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="lumpdca">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>한 번에 vs 나눠서 투자 비교 계산기</h1><p>같은 돈을 지금 한 번에 넣을 때(거치식)와 매달 나눠 넣을 때(적립식) 기간 뒤 금액이 얼마나 다른지, 연 수익률을 바꿔 가며 비교합니다. 수익률이 마이너스일 때 결과가 어떻게 뒤집히는지도 함께 보여 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="tot">투자할 총금액(원)</label><input id="tot" inputmode="numeric" value="12,000,000"></div>
+<div class="field"><label for="yr">기간(년)</label><input id="yr" inputmode="numeric" value="5"><small>적립식은 이 기간 동안 매달 똑같이 나눠 넣음</small></div></div>
+<div class="field"><label for="rt">가정한 연 수익률(%)</label><input id="rt" inputmode="decimal" value="5"><small>마이너스도 넣어 보세요 (예: -3)</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">매년 같은 수익률이 나온다고 가정하고(월 복리 환산), 적립식은 매달 초에 같은 금액을 넣는 방식으로 계산한 교육·정보 제공용 예시이며 투자 권유가 아닙니다. 실제 수익률은 매년 다르고 손실이 날 수 있으며, 아직 넣지 않은 돈의 예금 이자·세금·수수료는 반영하지 않았습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function sim(T,Y,r){var n=Math.round(Y*12),i=Math.pow(1+r,1/12)-1,M=T/n,lump=T*Math.pow(1+r,Y),dca=0;for(var k=0;k<n;k++){dca=(dca+M)*(1+i);}return {lump:lump,dca:dca,M:M,n:n};}
+function calc(){var T=Math.max(0,BARO.num($('tot').value)),Y=Math.min(40,Math.max(1,Math.round(BARO.num($('yr').value)))),r=BARO.num($('rt').value)/100,o=$('out');
+if(T<=0){o.innerHTML='투자할 총금액을 넣어 주세요.';window._r='';return;}if(r<=-1){o.innerHTML='연 수익률은 -100%보다 커야 해요.';window._r='';return;}
+var s=sim(T,Y,r),d=s.lump-s.dca,win=Math.abs(d)<1?'같아요':(d>0?'한 번에(거치식)':'나눠서(적립식)'),rows='';
+[-0.05,0,0.03,0.05,0.08].forEach(function(x){var q=sim(T,Y,x);rows+='<tr><td>연 '+(x*100).toFixed(0)+'%</td><td>'+BARO.won(q.lump)+'</td><td>'+BARO.won(q.dca)+'</td></tr>';});
+o.innerHTML='<div>연 '+(r*100).toFixed(1)+'%가 '+Y+'년 동안 꾸준히 나온다면</div><div class="big">'+(Math.abs(d)<1?'두 방식 결과가 같아요':win+'가 '+BARO.won(Math.abs(d))+' 더 많아요')+'</div>'+
+'<table><tr><th>방식</th><th>'+Y+'년 뒤 금액</th></tr><tr><td>한 번에 '+BARO.won(T)+'</td><td>'+BARO.won(s.lump)+'</td></tr><tr><td>매달 '+BARO.won(s.M)+' × '+s.n+'개월</td><td>'+BARO.won(s.dca)+'</td></tr></table>'+
+'<table><tr><th>수익률 가정</th><th>한 번에</th><th>나눠서</th></tr>'+rows+'</table>'+
+'<div style="margin-top:8px">수익률이 플러스면 일찍 넣은 쪽이, 마이너스면 나눠 넣은 쪽이 유리해져요. 실제 시장은 해마다 오르내리므로 적립식은 \'수익을 키우는 방법\'보다 \'사는 시점을 나누는 방법\'에 가까워요.</div>'+
+'<p>매달 모으는 계획은 <a href="/apps/compound/">복리 계산기</a>, 과거 성과는 <a href="/apps/cagr/">연평균 수익률(CAGR) 계산기</a>로 이어서 보세요.</p>';
+window._r=BARO.won(T)+'을 '+Y+'년, 연 '+(r*100).toFixed(1)+'% 가정: 한 번에 '+BARO.won(s.lump)+' vs 나눠서 '+BARO.won(s.dca);}
+['tot','yr','rt'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 한 번에 vs 나눠서 투자 비교 계산기 https://baroapp.kr/apps/lumpdca/');};
+$('shareBtn').onclick=function(){BARO.share('한 번에 vs 나눠서 투자 비교 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
