@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.11';
+  if (window.__gipHub) return; window.__gipHub = '1.12';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -266,7 +266,7 @@
     '#gip-qm>*{box-sizing:border-box;width:100%}#gip-qm ul{list-style:none;margin:0;padding:6px;max-height:min(560px,calc(100vh - 340px));overflow-y:auto;scrollbar-width:thin}#gip-qm li a{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:10px;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;line-height:1.25}' +
     '#gip-qm li a:hover,#gip-qm li a:focus-visible{background:#F1F5F9;outline:none}#gip-qm li a[aria-current]{background:#FFFBEB;box-shadow:inset 3px 0 0 #B45309}#gip-qm li img{width:24px;height:24px;border-radius:7px;flex:0 0 auto;background:#f1f5f9}' +
     '#gip-qm li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gip-qm .qf{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e2e8f0}#gip-qm .qf button{border:0;background:#fff;padding:9px 0;font:700 12.5px "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A;cursor:pointer}#gip-qm .qf button+button{border-left:1px solid #e2e8f0}#gip-qm .qf button:hover{background:#F8FAFC}' +
-    '@media(min-width:761px) and (max-width:1279px){#gip-qm{width:62px}#gip-qm .qh{justify-content:center;padding:8px 4px;font-size:11.5px}#gip-qm .qh small,#gip-qm li span{display:none}#gip-qm li a{justify-content:center;padding:5px}#gip-qm li img{width:28px;height:28px}#gip-qm .qf{grid-template-columns:1fr}#gip-qm .qf button+button{border-left:0;border-top:1px solid #e2e8f0}html.gqm-on body{padding-right:74px!important}}' +
+    '@media(min-width:761px) and (max-width:1279px){#gip-qm{width:92px}#gip-qm .qh{justify-content:center;padding:8px 4px;font-size:11.5px}#gip-qm .qh small{display:none}#gip-qm ul{padding:4px}#gip-qm li a{flex-direction:column;justify-content:center;gap:3px;padding:6px 3px;text-align:center}#gip-qm li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;font-size:10.5px;line-height:1.2;font-weight:700;word-break:keep-all;overflow-wrap:anywhere;color:#0f172a;max-width:100%}#gip-qm li img{width:28px;height:28px}#gip-qm .qf{grid-template-columns:1fr}#gip-qm .qf button+button{border-left:0;border-top:1px solid #e2e8f0}html.gqm-on body{padding-right:104px!important}}' +
     '@media(min-width:1280px){html.gqm-on body{padding-right:200px!important}}' +
     '@media(max-width:760px){#gip-qm{top:auto;bottom:86px;right:10px;transform:none;width:auto;border-radius:999px}#gip-qm ul,#gip-qm .qf{display:none}#gip-qm .qh{cursor:pointer;border-radius:999px;padding:10px 14px}#gip-qm .qh small{display:none}' +
     '#gip-qm.sheet{left:10px;right:10px;bottom:76px;border-radius:18px;display:flex!important;flex-direction:column;z-index:9600}#gip-qm.sheet .qh{border-radius:0;justify-content:space-between}#gip-qm.sheet ul{width:auto;box-sizing:border-box}#gip-qm.sheet .qf{width:100%}#gip-qm.sheet ul{display:grid;grid-template-columns:1fr 1fr;max-height:55vh}#gip-qm.sheet .qf{display:grid}#gip-qm.sheet .qh small{display:inline}}' +
