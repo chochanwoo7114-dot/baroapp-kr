@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.14';
+  if (window.__gipHub) return; window.__gipHub = '1.15';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -385,6 +385,8 @@
     add('4개 매체 공동 주관 — 국회일보·한국행정일보·데일리머니·경제투데이', AW, '어워즈');
     add('20개 대상 추천 접수 중 — 대상마다 매년 단 1명', AW, '어워즈'); add('인물·의정·행정·시정·법률·CEO·기업·벤처·유니콘·AI혁신 대상', AW, '어워즈'); add('개발·건설·금융·유통·컨슈머·K-컬처·작가·교육·봉사·기부 대상', AW, '어워즈');
     add('새 사업 유니콘패스 — 예비 유니콘을 위한 AI 성장 엔진 · 무료 준비도 진단', 'https://www.gipax.kr/unicorn/', '새 사업');
+    add('새 사업 업종별 AI 에이전트 스튜디오 — 병원·학원·사무소 24시간 AI 상담원', 'https://www.gipax.kr/unicorn/agents/', '새 사업');
+    add('새 사업 K-브랜드 해외 직판(D2C) 엔진 — 아마존·자사몰 해외 판매 운영', 'https://www.gipax.kr/unicorn/d2c/', '새 사업');
     add('추천·심사·수상 모두 비용 없음 — 본인 추천·주변 추천 모두 가능', AW, '어워즈');
     var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
     homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
