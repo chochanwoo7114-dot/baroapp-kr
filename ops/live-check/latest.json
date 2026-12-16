@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-17 01:08 KST",
+ "checkedAt": "2026-12-17 01:29 KST",
  "sharedVersion": "1.24",
- "pass": 25,
+ "pass": 6,
  "total": 25,
  "results": [
   {
@@ -43,8 +43,20 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "북스 (#books) — 숨김 상태",
+     "상담 (#consult) — 눌러도 그 자리로 이동 안 함",
+     "GIP-QUANTUM (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "24개국 독자를 위한 영문 전자책 (#gip-enbooks) — 숨김 상태",
+     "INTELCORE 북스토어 (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 5/40 문제: 북스 (#books) — 숨김 상태 / 상담 (#consult) — 눌러도 그 자리로 이동 안 함 / GIP-QUANTUM (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / 24개국 독자를 위한 영문 전자책 (#gip-enbooks) — 숨김 상태 / INTELCORE 북스토어 (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://intelcore.kr/",
@@ -85,8 +97,18 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "북스 (#bookstore) — 숨김 상태",
+     "인텔코어 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "INTELCORE 북스 (#books) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 3/40 문제: 북스 (#bookstore) — 숨김 상태 / 인텔코어 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / INTELCORE 북스 (#books) — 숨김 상태"
+   ]
   },
   {
    "url": "https://intelcore.kr/qlens",
@@ -127,8 +149,20 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "Q-Lens큐렌즈 · 정량 분석 교육 (#top) — 눌러도 그 자리로 이동 안 함",
+     "레이더 (#radar) — 눌러도 그 자리로 이동 안 함",
+     "북스 (#books) — 숨김 상태",
+     "큐렌즈 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "책 판매 코너 (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 5/40 문제: Q-Lens큐렌즈 · 정량 분석 교육 (#top) — 눌러도 그 자리로 이동 안 함 / 레이더 (#radar) — 눌러도 그 자리로 이동 안 함 / 북스 (#books) — 숨김 상태 / 큐렌즈 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / 책 판매 코너 (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
@@ -169,6 +203,10 @@
      "fails": []
     }
    ],
+   "menu": {
+    "total": 1,
+    "bad": []
+   },
    "ok": true,
    "fails": []
   },
@@ -211,8 +249,20 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "NewsEngine 뉴스엔진PRESS · I (#top) — 눌러도 그 자리로 이동 안 함",
+     "서비스 (#products) — 내용 비어 있음",
+     "북스 (#bookstore) — 숨김 상태",
+     "뉴스엔진 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "INTELCORE 북스 (#books) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 5/40 문제: NewsEngine 뉴스엔진PRESS · I (#top) — 눌러도 그 자리로 이동 안 함 / 서비스 (#products) — 내용 비어 있음 / 북스 (#bookstore) — 숨김 상태 / 뉴스엔진 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / INTELCORE 북스 (#books) — 숨김 상태"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -253,6 +303,10 @@
      "fails": []
     }
    ],
+   "menu": {
+    "total": 1,
+    "bad": []
+   },
    "ok": true,
    "fails": []
   },
@@ -295,6 +349,10 @@
      "fails": []
     }
    ],
+   "menu": {
+    "total": 36,
+    "bad": []
+   },
    "ok": true,
    "fails": []
   },
@@ -337,6 +395,10 @@
      "fails": []
     }
    ],
+   "menu": {
+    "total": 33,
+    "bad": []
+   },
    "ok": true,
    "fails": []
   },
@@ -379,8 +441,18 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "북스 (#books) — 숨김 상태",
+     "용돈학교 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "어른이 먼저 읽는 1차 도서 (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 3/40 문제: 북스 (#books) — 숨김 상태 / 용돈학교 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / 어른이 먼저 읽는 1차 도서 (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://bojo24.co.kr/",
@@ -421,6 +493,10 @@
      "fails": []
     }
    ],
+   "menu": {
+    "total": 35,
+    "bad": []
+   },
    "ok": true,
    "fails": []
   },
@@ -463,8 +539,20 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "부처 (#ministry) — 눌러도 그 자리로 이동 안 함",
+     "무료 상담 신청 (#consult) — 눌러도 그 자리로 이동 안 함",
+     "정책자금 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 라인업, 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권 (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 5/40 문제: 부처 (#ministry) — 눌러도 그 자리로 이동 안 함 / 무료 상담 신청 (#consult) — 눌러도 그 자리로 이동 안 함 / 정책자금 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / 1,000권 라인업, 10대 테마 (#books) — 숨김 상태 / INTELCORE 북스 1차 10권 (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://intelcore.kr/solo/",
@@ -505,8 +593,24 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "SOLO AI 나홀로사장1인 창조기업 · 혼 (#top) — 내용 비어 있음",
+     "준비 10 (#prep) — 눌러도 그 자리로 이동 안 함",
+     "업종 프로그램 (#program) — 눌러도 그 자리로 이동 안 함",
+     "정책자금 (#fund) — 눌러도 그 자리로 이동 안 함",
+     "회원 (#membership) — 눌러도 그 자리로 이동 안 함",
+     "무료 상담 신청 (#consult) — 눌러도 그 자리로 이동 안 함",
+     "나홀로사장 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 9/40 문제: SOLO AI 나홀로사장1인 창조기업 · 혼 (#top) — 내용 비어 있음 / 준비 10 (#prep) — 눌러도 그 자리로 이동 안 함 / 업종 프로그램 (#program) — 눌러도 그 자리로 이동 안 함 / 정책자금 (#fund) — 눌러도 그 자리로 이동 안 함 / 회원 (#membership) — 눌러도 그 자리로 이동 안 함 / 무료 상담 신청 (#consult) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://bizauto.co.kr/",
@@ -547,8 +651,26 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "진단 (#diagnosis) — 눌러도 그 자리로 이동 안 함",
+     "도구 (#tools) — 내용 비어 있음",
+     "규칙 (#rules) — 눌러도 그 자리로 이동 안 함",
+     "홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함",
+     "광고 제작 (#admall) — 눌러도 그 자리로 이동 안 함",
+     "리서치 (#research) — 내용 비어 있음",
+     "보안 (#gip-guard) — 눌러도 그 자리로 이동 안 함",
+     "상담 (#consult) — 눌러도 그 자리로 이동 안 함",
+     "비즈오토 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 11/40 문제: 진단 (#diagnosis) — 눌러도 그 자리로 이동 안 함 / 도구 (#tools) — 내용 비어 있음 / 규칙 (#rules) — 눌러도 그 자리로 이동 안 함 / 홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함 / 광고 제작 (#admall) — 눌러도 그 자리로 이동 안 함 / 리서치 (#research) — 내용 비어 있음"
+   ]
   },
   {
    "url": "https://www.gipax.kr/",
@@ -589,8 +711,22 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "업종 선택 (#aitx-sector-selector) — 눌러도 그 자리로 이동 안 함",
+     "비용 (#price) — 눌러도 그 자리로 이동 안 함",
+     "정부 지원 (#grant) — 눌러도 그 자리로 이동 안 함",
+     "문의 (#contact) — 내용 비어 있음",
+     "업종별 에이전트 개발 본부 (#gip-top5) — 눌러도 그 자리로 이동 안 함",
+     "중소기업·스타트업정부 지원금 완전 가이드 (#gov-support-hub) — 눌러도 그 자리로 이동 안 함",
+     "중소기업 사장님을 위한 INTELCORE 북 (#books) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 7/40 문제: 업종 선택 (#aitx-sector-selector) — 눌러도 그 자리로 이동 안 함 / 비용 (#price) — 눌러도 그 자리로 이동 안 함 / 정부 지원 (#grant) — 눌러도 그 자리로 이동 안 함 / 문의 (#contact) — 내용 비어 있음 / 업종별 에이전트 개발 본부 (#gip-top5) — 눌러도 그 자리로 이동 안 함 / 중소기업·스타트업정부 지원금 완전 가이드 (#gov-support-hub) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://www.gipax.kr/agentbuild",
@@ -631,8 +767,19 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 25,
+    "bad": [
+     "AGENT BUILD 밤낮 상담원에이전트빌드 (#top) — 내용 비어 있음",
+     "밤낮상담원 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 4/25 문제: AGENT BUILD 밤낮 상담원에이전트빌드 (#top) — 내용 비어 있음 / 밤낮상담원 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / 1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태 / INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://www.gipax.kr/content",
@@ -673,8 +820,20 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 25,
+    "bad": [
+     "CONTENT FACTORY 콘텐츠방앗간콘텐 (#top) — 내용 비어 있음",
+     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함",
+     "콘텐츠방앗간 (#gip-axhq) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 5/25 문제: CONTENT FACTORY 콘텐츠방앗간콘텐 (#top) — 내용 비어 있음 / 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 / 콘텐츠방앗간 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 / 1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태 / INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://www.gipax.kr/creator",
@@ -715,8 +874,20 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 26,
+    "bad": [
+     "CREATOR SCHOOL 경력 책방크리에이 (#top) — 내용 비어 있음",
+     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함",
+     "크리에이터스쿨, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 5/26 문제: CREATOR SCHOOL 경력 책방크리에이 (#top) — 내용 비어 있음 / 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 / 크리에이터스쿨, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함 / 1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태 / INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+   ]
   },
   {
    "url": "https://www.gipax.kr/meditour",
@@ -757,8 +928,16 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 32,
+    "bad": [
+     "환자의 눈 (#m-eye) — 눌러도 그 자리로 이동 안 함"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 1/32 문제: 환자의 눈 (#m-eye) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://www.gipax.kr/lifesignal/",
@@ -799,8 +978,18 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 16,
+    "bad": [
+     "상품 (#shop) — 눌러도 그 자리로 이동 안 함",
+     "작명 (#naming) — 눌러도 그 자리로 이동 안 함",
+     "말로 상담 (#consult) — 눌러도 그 자리로 이동 안 함"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 3/16 문제: 상품 (#shop) — 눌러도 그 자리로 이동 안 함 / 작명 (#naming) — 눌러도 그 자리로 이동 안 함 / 말로 상담 (#consult) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kbeauty",
@@ -841,8 +1030,16 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 31,
+    "bad": [
+     "GIP 연결 (#gip) — 눌러도 그 자리로 이동 안 함"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 1/31 문제: GIP 연결 (#gip) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://www.gipax.kr/dub",
@@ -883,8 +1080,17 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 33,
+    "bad": [
+     "요금 (#price) — 눌러도 그 자리로 이동 안 함",
+     "즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 2/33 문제: 요금 (#price) — 눌러도 그 자리로 이동 안 함 / 즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://matgimai.com/",
@@ -925,8 +1131,21 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 36,
+    "bad": [
+     "기능 (#features) — 숨김 상태",
+     "새 무기 10 (#new10) — 눌러도 그 자리로 이동 안 함",
+     "중소기업 (#sme) — 눌러도 그 자리로 이동 안 함",
+     "추천 혜택 (#refer) — 눌러도 그 자리로 이동 안 함",
+     "한국형 (#korea) — 눌러도 그 자리로 이동 안 함",
+     "요금 (#plans) — 눌러도 그 자리로 이동 안 함"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 6/36 문제: 기능 (#features) — 숨김 상태 / 새 무기 10 (#new10) — 눌러도 그 자리로 이동 안 함 / 중소기업 (#sme) — 눌러도 그 자리로 이동 안 함 / 추천 혜택 (#refer) — 눌러도 그 자리로 이동 안 함 / 한국형 (#korea) — 눌러도 그 자리로 이동 안 함 / 요금 (#plans) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://gipguard.kr/",
@@ -967,8 +1186,16 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "GIP 보안관GIP GUARD · 해킹 보안 (#gg-top) — 내용 비어 있음"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 1/40 문제: GIP 보안관GIP GUARD · 해킹 보안 (#gg-top) — 내용 비어 있음"
+   ]
   },
   {
    "url": "https://bizauto.co.kr/#webmall",
@@ -1005,8 +1232,24 @@
      "fails": []
     }
    ],
-   "ok": true,
-   "fails": []
+   "menu": {
+    "total": 40,
+    "bad": [
+     "진단 (#diagnosis) — 눌러도 그 자리로 이동 안 함",
+     "도구 (#tools) — 내용 비어 있음",
+     "규칙 (#rules) — 눌러도 그 자리로 이동 안 함",
+     "홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함",
+     "리서치 (#research) — 내용 비어 있음",
+     "상담 (#consult) — 눌러도 그 자리로 이동 안 함",
+     "AI 웹스튜디오 담당 (#gip-s100-web) — 눌러도 그 자리로 이동 안 함",
+     "1,000권 서가를 받치는 10대 테마 (#books) — 숨김 상태",
+     "INTELCORE 북스 1차 10권, 출간  (#bookstore) — 숨김 상태"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "메뉴 9/40 문제: 진단 (#diagnosis) — 눌러도 그 자리로 이동 안 함 / 도구 (#tools) — 내용 비어 있음 / 규칙 (#rules) — 눌러도 그 자리로 이동 안 함 / 홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함 / 리서치 (#research) — 내용 비어 있음 / 상담 (#consult) — 눌러도 그 자리로 이동 안 함"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kwave/",
@@ -1047,6 +1290,10 @@
      "fails": []
     }
    ],
+   "menu": {
+    "total": 9,
+    "bad": []
+   },
    "ok": true,
    "fails": []
   }
