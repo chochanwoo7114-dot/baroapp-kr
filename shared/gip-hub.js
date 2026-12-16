@@ -360,13 +360,14 @@
       if (items.length >= 10) return;
       if (h.closest('[id^="gip-"],.gbw,nav,footer,header,#gip-roll,.notranslate,[aria-hidden="true"]')) return;
       var st = getComputedStyle(h); if (st.display === 'none' || st.visibility === 'hidden') return;
-      var sec = h.closest('section[id],[id]'); add(h.innerText || h.textContent, sec && sec.id ? '#' + sec.id : '#', '이 홈');
+      var sec = h.closest('section[id],[id]'); add(h.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' '), sec && sec.id ? '#' + sec.id : '#', '이 홈');
     });
     var homeItems = items; items = []; seen = {};
     var AW = 'https://globalinvestpartner.com/awards/';
     add('국회일보사 어워즈 — AI 시대 대한민국 혁신 아이콘을 찾습니다', AW, '어워즈');
-    add('80년 역사의 제호를 잇는 국회일보·한국행정일보·데일리머니·경제투데이 4개 매체 공동 주관', AW, '어워즈');
-    add('한국인물대상·한국행정대상·한국CEO대상·K-컬처 혁신·한국 AI혁신·한국 유니콘·한국봉사대상 — 추천을 기다립니다', AW, '어워즈');
+    add('4개 매체 공동 주관 — 국회일보·한국행정일보·데일리머니·경제투데이', AW, '어워즈');
+    add('7개 분야 대상 추천 접수 중 — 인물·행정·CEO·K-컬처·AI혁신·유니콘·봉사', AW, '어워즈');
+    add('추천·심사·수상 모두 비용 없음 — 본인 추천·주변 추천 모두 가능', AW, '어워즈');
     var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
     homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
     items = items.concat(aw);
