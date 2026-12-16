@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-17 01:46 KST",
+ "checkedAt": "2026-12-17 02:02 KST",
  "sharedVersion": "1.24",
- "pass": 19,
+ "pass": 24,
  "total": 25,
  "results": [
   {
@@ -516,8 +516,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "18261b24346b",
-    "live": "18261b24346b"
+    "raw": "37a8801f5b9b",
+    "live": "37a8801f5b9b"
    },
    "views": [
     {
@@ -551,14 +551,10 @@
    ],
    "menu": {
     "total": 40,
-    "bad": [
-     "SOLO AI 나홀로사장1인 창조기업 · 혼 (#top) — 내용 비어 있음"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/40 문제: SOLO AI 나홀로사장1인 창조기업 · 혼 (#top) — 내용 비어 있음"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://bizauto.co.kr/",
@@ -658,8 +654,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "b7541509a743",
-    "live": "b7541509a743"
+    "raw": "2bb8950fd6b8",
+    "live": "2bb8950fd6b8"
    },
    "views": [
     {
@@ -693,14 +689,10 @@
    ],
    "menu": {
     "total": 24,
-    "bad": [
-     "AGENT BUILD 밤낮 상담원에이전트빌드 (#top) — 내용 비어 있음"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/24 문제: AGENT BUILD 밤낮 상담원에이전트빌드 (#top) — 내용 비어 있음"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/content",
@@ -708,8 +700,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "aa6249d6542b",
-    "live": "aa6249d6542b"
+    "raw": "6a540ea05075",
+    "live": "6a540ea05075"
    },
    "views": [
     {
@@ -743,14 +735,10 @@
    ],
    "menu": {
     "total": 24,
-    "bad": [
-     "CONTENT FACTORY 콘텐츠방앗간콘텐 (#top) — 내용 비어 있음"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/24 문제: CONTENT FACTORY 콘텐츠방앗간콘텐 (#top) — 내용 비어 있음"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/creator",
@@ -758,8 +746,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "87192a875a42",
-    "live": "87192a875a42"
+    "raw": "7d56cdd947ca",
+    "live": "7d56cdd947ca"
    },
    "views": [
     {
@@ -793,14 +781,10 @@
    ],
    "menu": {
     "total": 25,
-    "bad": [
-     "CREATOR SCHOOL 경력 책방크리에이 (#top) — 내용 비어 있음"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/25 문제: CREATOR SCHOOL 경력 책방크리에이 (#top) — 내용 비어 있음"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/meditour",
@@ -890,14 +874,13 @@
    "menu": {
     "total": 16,
     "bad": [
-     "사주팔자 앱 (#app) — 눌러도 그 자리로 이동 안 함 (top 1441)",
-     "12띠 운세 (#animals) — 눌러도 그 자리로 이동 안 함 (top 1441)",
-     "도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441)"
+     "도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441)",
+     "무료 위젯 (#widget) — 눌러도 그 자리로 이동 안 함 (top 1441)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 3/16 문제: 사주팔자 앱 (#app) — 눌러도 그 자리로 이동 안 함 (top 1441) / 12띠 운세 (#animals) — 눌러도 그 자리로 이동 안 함 (top 1441) / 도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441)"
+    "메뉴 2/16 문제: 도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441) / 무료 위젯 (#widget) — 눌러도 그 자리로 이동 안 함 (top 1441)"
    ]
   },
   {
@@ -1079,14 +1062,10 @@
    ],
    "menu": {
     "total": 40,
-    "bad": [
-     "GIP 보안관GIP GUARD · 해킹 보안 (#gg-top) — 눌러도 그 자리로 이동 안 함 (top 0)"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/40 문제: GIP 보안관GIP GUARD · 해킹 보안 (#gg-top) — 눌러도 그 자리로 이동 안 함 (top 0)"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://bizauto.co.kr/#webmall",
