@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-16 07:03 KST
+- 점검 시각: 2026-12-16 10:30 KST
 - 공통 레이어: v1.21
-- 통과: **24 / 25**
+- 통과: **25 / 25**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | https://intelcore.kr/ | ✅ | same | - |
 | https://intelcore.kr/qlens | ✅ | same | - |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
-| https://newsengineai.com/ | ❌ | same | 1280px 빈 간격 3cm 초과 1곳 |
+| https://newsengineai.com/ | ✅ | same | - |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ✅ | same | - |
 | https://baroapp.kr/ | ✅ | same | - |
 | https://www.fingame.kr/ | ✅ | same | - |
