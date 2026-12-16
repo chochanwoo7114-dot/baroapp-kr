@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-16 14:21 KST",
- "sharedVersion": "1.21",
+ "checkedAt": "2026-12-16 14:43 KST",
+ "sharedVersion": "1.23",
  "pass": 25,
  "total": 25,
  "results": [
@@ -136,8 +136,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "22deca543a14",
-    "live": "22deca543a14"
+    "raw": "e21b85d0ffa9",
+    "live": "e21b85d0ffa9"
    },
    "views": [
     {
@@ -220,8 +220,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "22deca543a14",
-    "live": "22deca543a14"
+    "raw": "e21b85d0ffa9",
+    "live": "e21b85d0ffa9"
    },
    "views": [
     {
@@ -556,8 +556,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "525a19f89582",
-    "live": "525a19f89582"
+    "raw": "9c152a5b21c0",
+    "live": "9c152a5b21c0"
    },
    "views": [
     {
@@ -598,8 +598,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "b6fe4e88a06c",
-    "live": "b6fe4e88a06c"
+    "raw": "b7541509a743",
+    "live": "b7541509a743"
    },
    "views": [
     {
@@ -640,8 +640,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "8a9d748626c1",
-    "live": "8a9d748626c1"
+    "raw": "aa6249d6542b",
+    "live": "aa6249d6542b"
    },
    "views": [
     {
@@ -682,8 +682,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "8c848c1d9084",
-    "live": "8c848c1d9084"
+    "raw": "87192a875a42",
+    "live": "87192a875a42"
    },
    "views": [
     {
@@ -892,8 +892,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "862665911f70",
-    "live": "862665911f70"
+    "raw": "1f9bca7108f5",
+    "live": "1f9bca7108f5"
    },
    "views": [
     {
