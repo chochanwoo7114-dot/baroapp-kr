@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-17 02:02 KST",
+ "checkedAt": "2026-12-17 03:05 KST",
  "sharedVersion": "1.24",
- "pass": 24,
+ "pass": 25,
  "total": 25,
  "results": [
   {
@@ -838,8 +838,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "db22e12b80c1",
-    "live": "db22e12b80c1"
+    "raw": "ef4f66529713",
+    "live": "ef4f66529713"
    },
    "views": [
     {
@@ -873,15 +873,10 @@
    ],
    "menu": {
     "total": 16,
-    "bad": [
-     "도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441)",
-     "무료 위젯 (#widget) — 눌러도 그 자리로 이동 안 함 (top 1441)"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 2/16 문제: 도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441) / 무료 위젯 (#widget) — 눌러도 그 자리로 이동 안 함 (top 1441)"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/kbeauty",

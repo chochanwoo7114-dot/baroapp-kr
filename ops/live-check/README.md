@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-17 02:02 KST
+- 점검 시각: 2026-12-17 03:05 KST
 - 공통 레이어: v1.24
-- 통과: **24 / 25**
+- 통과: **25 / 25**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | https://www.gipax.kr/content | ✅ | same | - |
 | https://www.gipax.kr/creator | ✅ | same | - |
 | https://www.gipax.kr/meditour | ✅ | same | - |
-| https://www.gipax.kr/lifesignal/ | ❌ | same | 메뉴 2/16 문제: 도사 영상 (#studio) — 눌러도 그 자리로 이동 안 함 (top 1441) / 무료 위젯 (#widget) — 눌러도 그 자리로 이동 안 함 (top 1441) |
+| https://www.gipax.kr/lifesignal/ | ✅ | same | - |
 | https://www.gipax.kr/kbeauty | ✅ | same | - |
 | https://www.gipax.kr/dub | ✅ | same | - |
 | https://matgimai.com/ | ✅ | same | - |
