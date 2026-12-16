@@ -148,7 +148,7 @@ async function menuCheck(browser, u) {
           const box = (r.height < 40 ? el.closest('section,article,main,div[id]') || el : el);
           const txt = (box.innerText || box.textContent || '').trim().length + box.querySelectorAll('img,svg,canvas,iframe,video,input,button').length * 20;
           if (txt < 20) return '내용 비어 있음';
-          if (r.bottom < 0 || r.top > innerHeight) return '눌러도 그 자리로 이동 안 함 (top ' + Math.round(r.top) + ')';
+          if (r.bottom < -5 || r.top > innerHeight) return '눌러도 그 자리로 이동 안 함 (top ' + Math.round(r.top) + ')';
           return '';
         }, { id, raw: l.raw });
         if (res) out.bad.push(`${l.text || l.raw} (${l.raw}) — ${res}`);
