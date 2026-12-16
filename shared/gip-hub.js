@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.13';
+  if (window.__gipHub) return; window.__gipHub = '1.14';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -384,6 +384,7 @@
     add('국회일보사 어워즈 — AI 시대 대한민국 혁신 아이콘을 찾습니다', AW, '어워즈');
     add('4개 매체 공동 주관 — 국회일보·한국행정일보·데일리머니·경제투데이', AW, '어워즈');
     add('20개 대상 추천 접수 중 — 대상마다 매년 단 1명', AW, '어워즈'); add('인물·의정·행정·시정·법률·CEO·기업·벤처·유니콘·AI혁신 대상', AW, '어워즈'); add('개발·건설·금융·유통·컨슈머·K-컬처·작가·교육·봉사·기부 대상', AW, '어워즈');
+    add('새 사업 유니콘패스 — 예비 유니콘을 위한 AI 성장 엔진 · 무료 준비도 진단', 'https://www.gipax.kr/unicorn/', '새 사업');
     add('추천·심사·수상 모두 비용 없음 — 본인 추천·주변 추천 모두 가능', AW, '어워즈');
     var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
     homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
@@ -411,6 +412,30 @@
     b.addEventListener('focusin', function () { hover = true; }); b.addEventListener('focusout', function () { hover = false; });
     btn.addEventListener('click', function () { paused = !paused; btn.textContent = paused ? '▶' : '❚❚'; btn.setAttribute('aria-label', paused ? '다시 재생' : '잠시 멈춤'); });
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; btn.textContent = '▶'; btn.setAttribute('aria-label', '다시 재생'); }
+  }
+  // 「소식 받기」 동의 기반 구독 상자 — 저장처(구글 시트 Apps Script 웹앱) 주소가 들어가야 보임
+  var SUB_EP = '';
+  function subBox() {
+    if (!SUB_EP || D.getElementById('gip-sub')) return;
+    var end = D.getElementById('gip-end') || D.querySelector('footer'); if (!end || !end.parentNode) return;
+    var home = ((D.querySelector('meta[property="og:site_name"]') || {}).content || (D.title || '').split(/[|—–]/)[0]).trim().slice(0, 40);
+    var st = D.createElement('style'); st.textContent = '#gip-sub{background:#0F2A4A;color:#fff;padding:26px 16px;font:15px/1.6 "Noto Sans KR",system-ui,sans-serif}#gip-sub .sw{max-width:980px;margin:0 auto}#gip-sub h2{margin:0 0 4px;font-size:20px}#gip-sub p{margin:0 0 12px;color:#cbd5e1;font-size:14px}#gip-sub form{display:flex;flex-wrap:wrap;gap:8px}#gip-sub input[type=email],#gip-sub input[type=tel]{flex:1 1 220px;min-height:46px;border-radius:10px;border:0;padding:10px 12px;font-size:15px}#gip-sub button{min-height:46px;border:0;border-radius:10px;padding:0 18px;background:#F5C451;color:#1f1500;font-weight:800;cursor:pointer}#gip-sub label{display:flex;gap:8px;align-items:flex-start;width:100%;font-size:13.5px;color:#e2e8f0}#gip-sub details{font-size:12.5px;color:#cbd5e1;width:100%}#gip-sub .hp{position:absolute;left:-9999px}#gip-sub .ms{width:100%;font-weight:700;color:#F5C451;min-height:1em}';
+    D.head.appendChild(st);
+    var s = D.createElement('section'); s.id = 'gip-sub'; s.setAttribute('aria-label', '소식 받기');
+    s.innerHTML = '<div class="sw"><h2>GIP 소식 받기</h2><p>새 기능·무료 자료·행사 소식을 받아 보세요. 원할 때 언제든 끊을 수 있습니다.</p><form novalidate><input type="email" name="email" required placeholder="이메일 주소" autocomplete="email" aria-label="이메일 주소"><input type="tel" name="phone" placeholder="휴대폰(선택, 문자 소식용)" autocomplete="tel" aria-label="휴대폰 번호(선택)"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">소식 받기</button>' +
+      '<label><input type="checkbox" name="pv" required> [필수] 개인정보 수집·이용에 동의합니다.</label><label><input type="checkbox" name="ad" required> [필수] GIP의 광고성 정보(이메일·문자) 수신에 동의합니다.</label>' +
+      '<details><summary>수집 내용 보기</summary>수집 항목: 이메일, 휴대폰(선택), 관심 홈 · 목적: GIP 서비스 소식·광고 안내 · 보관: 수신 거부 또는 동의 철회 때까지(2년마다 동의 재확인) · 동의하지 않을 수 있으며, 이 경우 소식을 받을 수 없습니다. 수신 거부: 받은 메일에 「수신거부」 답장 또는 02-783-3114 · 운영: GIP(국회일보사·지팍스)</details><div class="ms" role="status"></div></form></div>';
+    end.parentNode.insertBefore(s, end);
+    var fm = s.querySelector('form'), ms = s.querySelector('.ms');
+    fm.addEventListener('submit', function (e) {
+      e.preventDefault(); var em = fm.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { ms.textContent = '이메일 주소를 확인해 주세요.'; return; }
+      if (!fm.pv.checked || !fm.ad.checked) { ms.textContent = '필수 동의 두 가지에 체크해 주세요.'; return; }
+      if (fm.website.value) return;
+      var body = new URLSearchParams({ email: em, phone: fm.phone.value.trim().slice(0, 20), home: home, page: location.href.slice(0, 200), pv: 'Y', ad: 'Y', ver: '2026-12-17' });
+      ms.textContent = '보내는 중…';
+      fetch(SUB_EP, { method: 'POST', mode: 'no-cors', body: body }).then(function () { ms.textContent = '신청되었습니다. 고맙습니다!'; fm.reset(); }, function () { ms.textContent = '잠시 뒤 다시 시도해 주세요.'; });
+    });
   }
   function telAI() {
     if (window.__gipTelAI) return; window.__gipTelAI = 1;
@@ -520,6 +545,6 @@
     S.innerHTML = '<h2 id="gip-kbs-t">한류지금 · K-컬처 24개 분야</h2><p>세계 24개국이 지금 보는 한국 — 분야를 누르면 소식·영상·팬 이야기가 열립니다.</p><ul>' + KW.map(function (k) { return '<li><a href="' + kwU(k[0]) + '" style="--kc:' + k[3] + '"><small>' + k[1] + '</small><b>' + k[2] + '</b></a></li>'; }).join('') + '</ul>';
     mid.parentNode.insertBefore(S, mid.nextSibling);
   }
-  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); try { awards(); } catch (e) {} try { ticker(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(endBand, 2500); setTimeout(function () { try { var s0 = D.getElementById('gip-awards-notice'), e0 = D.getElementById('gip-end'); if (s0 && e0 && s0.getAttribute('data-gip-awards') === 'hub' && s0.nextElementSibling !== e0) e0.parentNode.insertBefore(s0, e0); } catch (e) {} }, 2700); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); try { awards(); } catch (e) {} try { ticker(); } catch (e) {} try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(endBand, 2500); setTimeout(function () { try { var s0 = D.getElementById('gip-awards-notice'), e0 = D.getElementById('gip-end'); if (s0 && e0 && s0.getAttribute('data-gip-awards') === 'hub' && s0.nextElementSibling !== e0) e0.parentNode.insertBefore(s0, e0); } catch (e) {} }, 2700); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
