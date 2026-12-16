@@ -94,7 +94,7 @@ async function view(browser, u, w) {
   if (status && status >= 400) fails.push('HTTP ' + status);
   if (errs.length) fails.push('스크립트 오류 ' + errs.length);
   if (r.desk !== 24) fails.push('안내 데스크 배너 ' + r.desk + '/24');
-  if (w >= 1100 && r.deskRows !== 2) fails.push('데스크 줄 수 ' + r.deskRows);
+  if (w >= 1100 && r.deskRows !== 3) fails.push('데스크 줄 수 ' + r.deskRows); // 2026-12-16 데스크 8칸×3줄로 변경(글자 잘림 해결)
   if (r.rail !== 24) fails.push('우측 레일 ' + r.rail + '/24');
   if (!r.saju) fails.push('삶의 신호 빨간 박스 없음');
   if (r.overflow) fails.push('가로 넘침');
