@@ -1,33 +1,33 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-17 00:06 KST
+- 점검 시각: 2026-12-17 01:08 KST
 - 공통 레이어: v1.24
-- 통과: **0 / 25**
+- 통과: **25 / 25**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://intelcore.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://intelcore.kr/qlens | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://newsengineai.com/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://baroapp.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.fingame.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://kidsmoneyai.com/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://bojo24.co.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://policyfund.co.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://intelcore.kr/solo/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://bizauto.co.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/agentbuild | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/content | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/creator | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/meditour | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/lifesignal/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/kbeauty | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/dub | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://matgimai.com/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://gipguard.kr/ | ❌ | same | 1280px 데스크 줄 수 3 |
-| https://bizauto.co.kr/#webmall | ❌ | skip | 1280px 데스크 줄 수 3 |
-| https://www.gipax.kr/kwave/ | ❌ | same | 1280px 데스크 줄 수 3 |
+| https://globalinvestpartner.com/ | ✅ | same | - |
+| https://intelcore.kr/ | ✅ | same | - |
+| https://intelcore.kr/qlens | ✅ | same | - |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
+| https://newsengineai.com/ | ✅ | same | - |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ✅ | same | - |
+| https://baroapp.kr/ | ✅ | same | - |
+| https://www.fingame.kr/ | ✅ | same | - |
+| https://kidsmoneyai.com/ | ✅ | same | - |
+| https://bojo24.co.kr/ | ✅ | same | - |
+| https://policyfund.co.kr/ | ✅ | same | - |
+| https://intelcore.kr/solo/ | ✅ | same | - |
+| https://bizauto.co.kr/ | ✅ | same | - |
+| https://www.gipax.kr/ | ✅ | same | - |
+| https://www.gipax.kr/agentbuild | ✅ | same | - |
+| https://www.gipax.kr/content | ✅ | same | - |
+| https://www.gipax.kr/creator | ✅ | same | - |
+| https://www.gipax.kr/meditour | ✅ | same | - |
+| https://www.gipax.kr/lifesignal/ | ✅ | same | - |
+| https://www.gipax.kr/kbeauty | ✅ | same | - |
+| https://www.gipax.kr/dub | ✅ | same | - |
+| https://matgimai.com/ | ✅ | same | - |
+| https://gipguard.kr/ | ✅ | same | - |
+| https://bizauto.co.kr/#webmall | ✅ | skip | - |
+| https://www.gipax.kr/kwave/ | ✅ | same | - |
