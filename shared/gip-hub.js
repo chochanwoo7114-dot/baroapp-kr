@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.7';
+  if (window.__gipHub) return; window.__gipHub = '1.8';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -345,6 +345,55 @@
     else if (bar && bar.parentNode) { var nt = D.getElementById('gip-note'); bar.parentNode.insertBefore(b, nt && nt.parentNode === bar.parentNode ? nt : bar); }
     else D.body.insertBefore(b, D.body.firstChild);
   }
+
+  /* v1.8 2026-12-16: 롤링 안내 줄 — '24개국 언어로 보기' 위 흰 줄에 이 홈 소개 문구(본문 구역 제목) + 국회일보사 어워즈 공고를 차례로 보여 줍니다. */
+  function ticker() {
+    if (D.getElementById('gip-roll')) return;
+    var anchor = D.getElementById('gip-en-bar') || D.getElementById('gip-flag-slot') || D.getElementById('gip-flags');
+    if (!anchor || !anchor.parentNode) return;
+    var items = [], seen = {};
+    function add(t, href, tag) { t = (t || '').replace(/\s+/g, ' ').trim(); if (t.length < 4 || seen[t]) return; seen[t] = 1; items.push([t.length > 46 ? t.slice(0, 45) + '…' : t, href, tag]); }
+    var home = (D.querySelector('meta[property="og:site_name"]') || {}).content || (D.title || '').split(/[|—–-]/)[0].trim();
+    var desc = (D.querySelector('meta[name="description"]') || {}).content || '';
+    if (desc) add(desc.split(/[.。]/)[0], '#', '홈 안내');
+    [].forEach.call(D.querySelectorAll('main h2, section h2, article h2'), function (h) {
+      if (items.length >= 10) return;
+      if (h.closest('[id^="gip-"],.gbw,nav,footer,header,#gip-roll,.notranslate,[aria-hidden="true"]')) return;
+      var st = getComputedStyle(h); if (st.display === 'none' || st.visibility === 'hidden') return;
+      var sec = h.closest('section[id],[id]'); add(h.innerText || h.textContent, sec && sec.id ? '#' + sec.id : '#', '이 홈');
+    });
+    var homeItems = items; items = []; seen = {};
+    var AW = 'https://globalinvestpartner.com/awards/';
+    add('국회일보사 어워즈 — AI 시대 대한민국 혁신 아이콘을 찾습니다', AW, '어워즈');
+    add('80년 역사의 제호를 잇는 국회일보·한국행정일보·데일리머니·경제투데이 4개 매체 공동 주관', AW, '어워즈');
+    add('한국인물대상·한국행정대상·한국CEO대상·K-컬처 혁신·한국 AI혁신·한국 유니콘·한국봉사대상 — 추천을 기다립니다', AW, '어워즈');
+    var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
+    homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
+    items = items.concat(aw);
+    if (items.length < 2) return;
+    var st = D.createElement('style'); st.id = 'gip-roll-css';
+    st.textContent = '#gip-roll{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;font:600 13.5px/1 "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A}' +
+      '#gip-roll .rw{max-width:1200px;margin:0 auto;padding:0 12px;height:36px;display:flex;align-items:center;gap:10px}' +
+      '#gip-roll .rt{flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;background:#0F2A4A;color:#FDE68A}#gip-roll .rt.aw{background:#8e1b24;color:#fff}' +
+      '#gip-roll .rv{flex:1;min-width:0;height:36px;overflow:hidden;position:relative}#gip-roll ul{list-style:none;margin:0;padding:0;transition:transform .55s ease}' +
+      '#gip-roll li{height:36px;display:flex;align-items:center}#gip-roll li a{color:#0F2A4A;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}#gip-roll li a:hover,#gip-roll li a:focus-visible{text-decoration:underline}' +
+      '#gip-roll .rc{flex:0 0 auto;font-size:12px;color:#64748b;font-weight:600}#gip-roll button{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;width:26px;height:24px;cursor:pointer;color:#0F2A4A;font-size:12px;line-height:1}' +
+      '@media(max-width:600px){#gip-roll{font-size:12.5px}#gip-roll .rc{display:none}}@media (prefers-reduced-motion:reduce){#gip-roll ul{transition:none}}@media print{#gip-roll{display:none}}';
+    D.head.appendChild(st);
+    var b = D.createElement('div'); b.id = 'gip-roll'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', (home || '이 홈') + ' 안내·어워즈 공고');
+    var esc = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    b.innerHTML = '<div class="rw"><span class="rt"></span><div class="rv"><ul>' + items.map(function (it) { return '<li><a href="' + esc(it[1]) + '"' + (/^https?:/.test(it[1]) && it[1].indexOf(location.hostname) < 0 ? ' target="_blank" rel="noopener"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
+      '</ul></div><span class="rc"></span><button type="button" class="rp" aria-label="잠시 멈춤">❚❚</button></div>';
+    anchor.parentNode.insertBefore(b, anchor);
+    var ul = b.querySelector('ul'), tag = b.querySelector('.rt'), cnt = b.querySelector('.rc'), btn = b.querySelector('.rp'), i = 0, paused = false, hover = false;
+    function show() { ul.style.transform = 'translateY(' + (-36 * i) + 'px)'; var t = items[i][2]; tag.textContent = t; tag.className = 'rt' + (t === '어워즈' ? ' aw' : ''); cnt.textContent = (i + 1) + ' / ' + items.length; }
+    show();
+    setInterval(function () { if (paused || hover || D.hidden) return; i = (i + 1) % items.length; show(); }, 3800);
+    b.addEventListener('mouseenter', function () { hover = true; }); b.addEventListener('mouseleave', function () { hover = false; });
+    b.addEventListener('focusin', function () { hover = true; }); b.addEventListener('focusout', function () { hover = false; });
+    btn.addEventListener('click', function () { paused = !paused; btn.textContent = paused ? '▶' : '❚❚'; btn.setAttribute('aria-label', paused ? '다시 재생' : '잠시 멈춤'); });
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; btn.textContent = '▶'; btn.setAttribute('aria-label', '다시 재생'); }
+  }
   function telAI() {
     if (window.__gipTelAI) return; window.__gipTelAI = 1;
     var st = D.createElement('style'); st.id = 'gip-tel-css';
@@ -453,6 +502,6 @@
     S.innerHTML = '<h2 id="gip-kbs-t">한류지금 · K-컬처 24개 분야</h2><p>세계 24개국이 지금 보는 한국 — 분야를 누르면 소식·영상·팬 이야기가 열립니다.</p><ul>' + KW.map(function (k) { return '<li><a href="' + kwU(k[0]) + '" style="--kc:' + k[3] + '"><small>' + k[1] + '</small><b>' + k[2] + '</b></a></li>'; }).join('') + '</ul>';
     mid.parentNode.insertBefore(S, mid.nextSibling);
   }
-  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); telAI(); sweep(); setTimeout(quick, 600); setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { slogan(); } catch (e) {} try { faq30(); } catch (e) {} try { assist(); } catch (e) {} books(); build(); note(); flags(); try { ticker(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(endBand, 2500); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
