@@ -137,7 +137,11 @@ async function menuCheck(browser, u) {
           const a = [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === raw && x.getBoundingClientRect().width > 0) || [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === raw);
           if (a) { a.click(); } else { el.scrollIntoView(); }
           await new Promise(r => setTimeout(r, 1300));
-          if (getComputedStyle(el).display === 'none') return '숨김 상태';
+          if (getComputedStyle(el).display === 'none' || el.offsetParent === null && getComputedStyle(el).position !== 'fixed') {
+            // 공통 레이어가 섹션을 '핵심 5가지 탭(#gip-top5)'이나 '대표 도서 5권(#gip-book5)'으로 옮겨 보여 주는 경우: 그 상자로 이동했으면 정상
+            const alt = ['gip-top5', 'gip-book5'].map(x => document.getElementById(x)).find(x => x && (() => { const q = x.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight; })());
+            return alt ? '' : '숨김 상태';
+          }
           const r = el.getBoundingClientRect();
           const atTop = r.top + scrollY < 400; // 맨 위(로고·#top)로 가는 링크
           if (atTop && scrollY < 400) return '';
