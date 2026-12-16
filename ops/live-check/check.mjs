@@ -1,5 +1,5 @@
 // GIP 패밀리 25곳 라이브 크로스체크 (GitHub Actions에서 매일 + 푸시 때 자동 실행, 무료)
-// 1) 저장소 원본과 라이브 HTML 대조  2) 1280px·390px로 실제 화면 점검  3) 결과를 latest.json·README.md로 저장, 실패 시 이슈로 알림
+// 1) 저장소 원본과 라이브 HTML 대조  2) 1280px·390px로 실제 화면 점검  2-1) 메뉴 링크를 하나씩 눌러 내용 확인  3) 결과를 latest.json·README.md로 저장, 실패 시 이슈로 알림
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import fs from 'node:fs';
@@ -102,6 +102,58 @@ async function view(browser, u, w) {
   return { w, status, ...r, gaps: gp.slice(0, 10), errors: errs.slice(0, 3), fails };
 }
 
+
+// 2026-12-17: 메뉴 클릭 검증 — 머리글·메뉴(nav)의 링크를 하나씩 눌러 내용이 제대로 나오는지 확인 (GIP 공통 레이어 제외)
+async function menuCheck(browser, u) {
+  const pg = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const out = { total: 0, bad: [] };
+  try {
+    await pg.goto(u, { waitUntil: 'load', timeout: 60000 }); await pg.waitForTimeout(3000);
+    const links = await pg.evaluate(() => {
+      const seen = new Set(), L = [];
+      const cand = document.querySelectorAll('header a[href], nav a[href], [role=navigation] a[href], .nav a[href], .menu a[href]');
+      for (const a of cand) {
+        if (a.closest('[id^="gip-"],#gbr,.gbw,footer')) continue;
+        const raw = a.getAttribute('href') || ''; if (!raw || /^(mailto:|tel:|sms:|javascript:)/i.test(raw)) continue;
+        const r = a.getBoundingClientRect(); const vis = r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden';
+        const key = raw; if (seen.has(key)) continue; seen.add(key);
+        L.push({ raw, abs: a.href, text: (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 24), vis });
+      }
+      return L.slice(0, 40);
+    });
+    out.total = links.length;
+    const here = new URL(u);
+    for (const l of links) {
+      const t = new URL(l.abs);
+      const samePage = t.origin === here.origin && t.pathname.replace(/\/$/, '') === here.pathname.replace(/\/$/, '') && t.search === here.search;
+      if (samePage && t.hash && t.hash.length > 1) {
+        const id = decodeURIComponent(t.hash.slice(1));
+        const res = await pg.evaluate(async ({ id, raw }) => {
+          const el = document.getElementById(id) || document.querySelector('[name="' + CSS.escape(id) + '"]');
+          if (!el) return '대상 없음';
+          const a = [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === raw);
+          if (a) { a.click(); } else { el.scrollIntoView(); }
+          await new Promise(r => setTimeout(r, 900));
+          const cs = getComputedStyle(el); if (cs.display === 'none') return '숨김 상태';
+          const txt = (el.innerText || '').trim().length + el.querySelectorAll('img,svg,canvas,iframe,video,input,button').length * 20;
+          if (txt < 20) return '내용 비어 있음';
+          const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return '눌러도 그 자리로 이동 안 함';
+          return '';
+        }, { id, raw: l.raw });
+        if (res) out.bad.push(`${l.text || l.raw} (${l.raw}) — ${res}`);
+      } else if (/^https?:/.test(t.protocol)) {
+        let st = 0;
+        try { const r = await fetch(t.href, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 GIP-live-check' } }); st = r.status; if (r.ok && t.origin === here.origin) { const h = await r.text(); if (h.length < 800) st = -1; } } catch { st = 0; }
+        if (st === 0) out.bad.push(`${l.text || l.raw} (${l.raw}) — 열리지 않음`);
+        else if (st === -1) out.bad.push(`${l.text || l.raw} (${l.raw}) — 페이지 내용 거의 없음`);
+        else if (st >= 400 && st !== 403 && st !== 429) out.bad.push(`${l.text || l.raw} (${l.raw}) — HTTP ${st}`);
+      }
+    }
+  } catch (e) { out.bad.push('메뉴 점검 실패: ' + String(e).slice(0, 80)); }
+  await pg.close();
+  return out;
+}
+
 const browser = await chromium.launch();
 const results = new Array(URLS.length);
 let next = 0;
@@ -111,10 +163,12 @@ async function worker() {
     const cmp = await compare(u);
     const v = [];
     for (const w of [1280, 390]) v.push(await view(browser, u, w));
+    const menu = await menuCheck(browser, u);
     const fails = [...v.flatMap(x => x.fails.map(f => x.w + 'px ' + f))];
+    if (menu.bad.length) fails.push('메뉴 ' + menu.bad.length + '/' + menu.total + ' 문제: ' + menu.bad.slice(0, 6).join(' / '));
     if (cmp.status === 'differs') fails.push('라이브≠원본(배포 지연 또는 다른 작업 덮어쓰기)');
     if (cmp.status === 'unreachable') fails.push('라이브 또는 원본 조회 실패');
-    results[idx] = { url: u, compare: cmp, views: v, ok: fails.length === 0, fails };
+    results[idx] = { url: u, compare: cmp, views: v, menu, ok: fails.length === 0, fails };
     console.log((fails.length ? 'FAIL ' : 'OK   ') + u + (fails.length ? '  — ' + fails.join(' · ') : ''));
   }
 }
