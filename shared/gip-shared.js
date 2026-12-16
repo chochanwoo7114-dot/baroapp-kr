@@ -186,6 +186,7 @@
 })();
 /* GIP 공통 레이어 — 25개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 24곳이 동시에 바뀝니다. (호스팅: https://baroapp.kr/shared/gip-shared.js)
+   v1.24 2026-12-16: 소비자 안내 데스크 배너 글자 잘림 해결(1280px에서 칸 52px·10곳 잘림 → 8칸×3줄, 단어 단위 줄바꿈)
    v1.23 2026-12-16: 24개 홈 하단에 국회일보사 어워즈 추천 공고 상자 노출(gip-hub.js v1.9)
    v1.22 2026-12-16: '24개국 언어로 보기' 위 흰 줄에 롤링 안내(홈 소개 문구 + 국회일보사 어워즈 공고) 추가(gip-hub.js v1.8)
    v1.21 2026-12-14: 국기·언어 번역을 페이지 안 번역으로 교체(translate.goog 지역 차단 해결)
@@ -547,6 +548,8 @@
     '#gip-famtop{max-width:960px;margin:12px auto 18px;padding:0}#gip-famtop .ft-k{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:13px;font-weight:900;color:#0F2A4A}#gip-famtop .ft-k a{font-size:12.5px;color:#1D4ED8}#gip-famtop .gd-grid a{height:76px}' +
     'html body nav.gip-family{display:none!important}' +
     '@media (max-width:1000px){.gd-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}@media (max-width:720px){.gd-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#gip-famtop{margin:10px 12px 16px}}@media (max-width:480px){.gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gd-grid a{height:78px}#gip-desk .gd-here .lg b{font-size:19px}}' +
+    '.gd-grid b{word-break:keep-all!important;overflow-wrap:anywhere}#gip-desk .gd-grid{max-width:100%;grid-template-columns:repeat(8,minmax(0,1fr))}#gip-desk .gd-grid a{height:auto;min-height:59px}#gip-desk .gd-grid b{font-size:11.5px;line-height:1.2}' +
+    '@media (max-width:720px){#gip-desk .gd-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#gip-desk .gd-grid a{min-height:56px}}@media (max-width:480px){#gip-desk .gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}' + /* 2026-12-16 v1.24 데스크 배너 글자 잘림 해결: 12칸×70%(칸 52px) → 8칸×3줄 전체 폭 */
     '@media (prefers-reduced-motion:reduce){.gd-grid a{transition:none}}@media print{#gip-desk,#gip-famtop{display:none}}';
   function gdGrid(list, label) {
     return '<ul class="gd-grid" aria-label="' + esc(label) + '">' + list.map(function (m) {
