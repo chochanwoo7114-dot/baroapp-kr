@@ -55,6 +55,17 @@
       var t = txt(h);
       for (var i = 0; i < REPEAT.length; i++) if (REPEAT[i][0].test(t) && REPEAT[i][1].indexOf(KEY) < 0) { dropUnit(h); return; }
     });
+    navPrune();
+  }
+  // 정리로 대상 섹션이 없어진 메뉴 링크는 메뉴에서 숨김(2026-12-18 정밀 검증 C50: '대상 없음')
+  function navPrune() {
+    [].forEach.call(D.querySelectorAll('header a[href^="#"], nav a[href^="#"], [role=navigation] a[href^="#"], .nav a[href^="#"], .menu a[href^="#"]'), function (a) {
+      if (a.closest('[id^=gip-],#gbr,.gbw,footer')) return;
+      var id = decodeURIComponent((a.getAttribute('href') || '').slice(1)); if (!id || id === 'top') return;
+      if (D.getElementById(id) || D.querySelector('[name="' + id.replace(/"/g, '') + '"]')) return;
+      var li = a.parentElement && a.parentElement.tagName === 'LI' && a.parentElement.children.length === 1 ? a.parentElement : null;
+      rm(li || a);
+    });
   }
 
   // ── 공통 CSS ───────────────────────────
@@ -218,9 +229,12 @@
   function inkEdge(box, top) {
     if (!PG) { PG = getComputedStyle(D.body).backgroundColor; if (!PG || PG.indexOf(', 0)') >= 0) PG = getComputedStyle(D.documentElement).backgroundColor; }
     var R = box.getBoundingClientRect(); if (paints(box, R)) return top ? R.top : R.bottom;
-    var best = top ? Infinity : -Infinity, all = box.getElementsByTagName('*');
+    var best = top ? Infinity : -Infinity, all = box.getElementsByTagName('*'), d3 = [];
+    // 3D 기울임 장식(바닥면 등)은 상자 밖으로 테두리만 길게 잡히고 실제로는 거의 안 보임 — 간격 계산에서 제외(2026-12-18)
+    for (var j = 0; j < all.length && j < 4000; j++) if (/matrix3d/.test(getComputedStyle(all[j]).transform)) d3.push(all[j]);
     for (var i = 0; i < all.length && i < 4000; i++) {
       var n = all[i], r = n.getBoundingClientRect(); if (r.height < 1 || r.width < 1) continue;
+      if (d3.length && d3.some(function (z) { return z.contains(n); })) continue;
       if (top ? r.top >= best : r.bottom <= best) continue;
       if (getComputedStyle(n).position === 'fixed') continue;
       if (paints(n, r)) best = top ? r.top : r.bottom;
@@ -285,6 +299,12 @@
     parent.insertBefore(box, mark); rm(mark);
   }
 
+  // 탭 전환 뒤 위치 이동: 멀면 바로 이동(부드러운 이동이 길어지면 엉뚱한 곳에 멈춤), 자리 잡은 뒤 한 번 더 맞춤
+  function go(t) {
+    var far = Math.abs(t.getBoundingClientRect().top) > 1500 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({ behavior: far ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { var r = t.getBoundingClientRect(); if (r.top < -5 || r.top > innerHeight * 0.5) t.scrollIntoView({ block: 'start' }); }, far ? 250 : 700);
+  }
   function hash() {
     var id = decodeURIComponent((location.hash || '').slice(1)); if (!id) return;
     var t = D.getElementById(id); if (t && reveal(t)) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30);
@@ -292,7 +312,7 @@
   D.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     var t = D.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
-    if (t && reveal(t)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+    if (t && reveal(t)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); setTimeout(function () { go(t); }, 30); }
   }, true);
   W.addEventListener('hashchange', hash);
 

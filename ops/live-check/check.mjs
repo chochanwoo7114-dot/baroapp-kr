@@ -109,6 +109,9 @@ async function menuCheck(browser, u) {
   const out = { total: 0, bad: [] };
   try {
     await pg.goto(u, { waitUntil: 'load', timeout: 60000 }); await pg.waitForTimeout(3000);
+    // 2026-12-18: 공통 리뉴얼 레이어(gip-renew.js)는 로드 약 4.5초 뒤 섹션·메뉴를 정리한다 — 정리가 끝난 뒤의 메뉴로 검사
+    await pg.waitForFunction(() => window.GIP_RENEW || /lifesignal|\/pay(\/|$)/.test(location.pathname), null, { timeout: 15000 }).catch(() => {});
+    await pg.waitForTimeout(2000);
     await pg.addStyleTag({ content: 'html,*{scroll-behavior:auto!important}*{content-visibility:visible!important}' });
     const links = await pg.evaluate(() => {
       const seen = new Set(), L = [];
@@ -130,6 +133,8 @@ async function menuCheck(browser, u) {
       if (samePage && t.hash && t.hash.length > 1) {
         const id = decodeURIComponent(t.hash.slice(1));
         const res = await pg.evaluate(async ({ id, raw }) => {
+          // 검사 도중 공통 레이어가 메뉴에서 뺀 링크는 사용자에게 보이지 않으므로 제외
+          if (![...document.querySelectorAll('a[href]')].some(x => x.getAttribute('href') === raw)) return '';
           let el = document.getElementById(id) || document.querySelector('[name="' + CSS.escape(id) + '"]');
           if (!el) return '대상 없음';
           if (el.getAttribute('data-gip-books-off')) el = document.getElementById('gip-book5') || el; // 공통 레이어가 책 코너를 대표 도서 5권으로 바꾼 경우
