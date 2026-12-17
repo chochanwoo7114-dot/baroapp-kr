@@ -83,6 +83,7 @@
       '.t5-ctl button{color:#fff!important;border-color:rgba(255,255,255,.55)!important}' +
       '.grn-b{background:#fff;border:1px solid #E2E8F0;border-top:0;border-radius:0 0 16px 16px;padding:8px 6px 14px;box-shadow:0 14px 30px -24px rgba(15,23,42,.45)}' +
       '.grn-p[hidden]{display:none!important}' +
+      '#grn-top1{margin:0 0 10px;padding:12px 16px;border-radius:12px;background:#0F2A4A;text-align:center}#grn-top1 a{color:#fff!important;text-decoration:none;font-weight:900;font-size:clamp(16px,1.9vw,20px);line-height:1.4;word-break:keep-all}#grn-top1 b{color:#FCD34D}' +
       'html body .upg-lite-share>p{display:block;margin:0 0 12px;padding:16px 20px;border-radius:12px;background:' + BAR + '!important;color:#fff!important;font-weight:900!important;font-size:clamp(18px,2.2vw,22px)!important;line-height:1.45;text-align:center;word-break:keep-all}' +
       '.grn-p>*{margin-left:auto!important;margin-right:auto!important}' +
       '.grn-p>section,.grn-p>div{margin-top:0!important}' +
@@ -285,7 +286,14 @@
   }, true);
   W.addEventListener('hashchange', hash);
 
-  function run() { try { clean(); } catch (e) {} try { css(); group(); } catch (e) {} try { bottom(); bookLast(); spacing(); } catch (e) {} }
+  // 각 홈 첫 박스 맨 위 한 줄(대표 지시 2026-12-18)
+  function topLine() {
+    if (D.getElementById('grn-top1')) return; var b = D.querySelector('.grn[data-main]'); if (!b) return;
+    var d = D.createElement('div'); d.id = 'grn-top1';
+    d.innerHTML = '<a href="https://globalinvestpartner.com/">국내 최초로 중소기업 <b>TOTAL AI 지원 시스템</b>, 25개 사이트에 모두 모았다</a>';
+    b.insertBefore(d, b.firstChild);
+  }
+  function run() { try { clean(); } catch (e) {} try { css(); group(); topLine(); } catch (e) {} try { bottom(); bookLast(); spacing(); } catch (e) {} }
   run(); setTimeout(hash, 50);
   setTimeout(function () { try { clean(); bottom(); bookLast(); spacing(); } catch (e) {} }, 3500);
   setTimeout(function () { try { clean(); bottom(); bookLast(); spacing(); } catch (e) {} }, 7000);

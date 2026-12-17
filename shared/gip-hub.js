@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.39';
+  if (window.__gipHub) return; window.__gipHub = '1.40';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -395,6 +395,7 @@
     var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
     homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
     items = items.concat(aw);
+    items.unshift(['국내 최초로 중소기업 TOTAL AI 지원 시스템, 25개 사이트에 모두 모았다', 'https://globalinvestpartner.com/', 'GIP']);
     if (items.length < 2) return;
     var st = D.createElement('style'); st.id = 'gip-roll-css';
     st.textContent = '#gip-roll{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;font:700 15.5px/1 "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A}' +
