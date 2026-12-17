@@ -66,7 +66,7 @@
     var BAR = W.GIP_BAR || (REDS.indexOf(KEY) >= 0 ? RED : NAVY);
     var st = D.createElement('style'); st.id = 'grn-css';
     st.textContent =
-      '.grn{max-width:1180px;margin:44px auto;padding:0 16px;box-sizing:border-box;font-family:inherit}' +
+      '.grn{max-width:1180px;margin:94px auto;padding:0 16px;box-sizing:border-box;font-family:inherit}' +
       '.grn *{box-sizing:border-box}' +
       '.grn-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:13px;letter-spacing:.08em;font-weight:800;color:' + A + ';text-transform:uppercase}' +
       '.grn-h b{font-size:22px;letter-spacing:-.01em;text-transform:none;color:#0F172A}' +
@@ -85,7 +85,7 @@
       '.grn-p[hidden]{display:none!important}' +
       '.grn-p>*{margin-left:auto!important;margin-right:auto!important}' +
       '.grn-p>section,.grn-p>div{margin-top:0!important}' +
-      '@media(max-width:700px){.grn-t{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.grn{margin:28px auto;padding:0 8px}.grn-t button{padding:10px 13px;font-size:14px}.grn-b{padding:4px 0 10px}}';
+      '@media(max-width:700px){.grn-t{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.grn{margin:80px auto;padding:0 8px}.grn-t button{padding:10px 13px;font-size:14px}.grn-b{padding:4px 0 10px}}';
     D.head.appendChild(st);
   }
 
@@ -196,6 +196,22 @@
     if (last.nextElementSibling !== bk) last.parentNode.insertBefore(bk, last.nextSibling);
   }
 
+  // 컨테이너 사이 간격 2~3cm(약 94px) 유지 — 대표 지시 2026-12-17
+  function vis(n) { if (!n || n.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(n.tagName)) return false; var r = n.getBoundingClientRect(), cs = getComputedStyle(n); return r.height > 2 && cs.display !== 'none' && cs.position !== 'fixed' && cs.position !== 'absolute'; }
+  function spacing() {
+    var T = 94, MIN = 76, MAX = 113;
+    var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk);
+    els.forEach(function (el) {
+      var p = el.previousElementSibling; while (p && !vis(p)) p = p.previousElementSibling;
+      if (!p) return;
+      var gap = el.getBoundingClientRect().top - p.getBoundingClientRect().bottom;
+      if (gap >= MIN && gap <= MAX) return;
+      if (gap > MAX && parseFloat(getComputedStyle(p).marginBottom) > 0) { p.style.marginBottom = '0px'; gap = el.getBoundingClientRect().top - p.getBoundingClientRect().bottom; if (gap >= MIN && gap <= MAX) return; }
+      var mt = parseFloat(getComputedStyle(el).marginTop) || 0;
+      el.style.setProperty('margin-top', Math.round(mt + (T - gap)) + 'px', 'important');
+    });
+  }
+
   // ── ③ 아래쪽 공통 안내 통합 ────────────
   function bottom() {
     var have = BOTTOM.map(function (x) { return [x[1], D.getElementById(x[0])]; }).filter(function (x) { return x[1] && !x[1].closest('.grn'); });
@@ -222,9 +238,11 @@
   }, true);
   W.addEventListener('hashchange', hash);
 
-  function run() { try { clean(); } catch (e) {} try { css(); group(); } catch (e) {} try { bottom(); bookLast(); } catch (e) {} }
+  function run() { try { clean(); } catch (e) {} try { css(); group(); } catch (e) {} try { bottom(); bookLast(); spacing(); } catch (e) {} }
   run(); setTimeout(hash, 50);
-  setTimeout(function () { try { clean(); bottom(); bookLast(); } catch (e) {} }, 3500);
-  setTimeout(function () { try { clean(); bottom(); bookLast(); } catch (e) {} }, 7000);
+  setTimeout(function () { try { clean(); bottom(); bookLast(); spacing(); } catch (e) {} }, 3500);
+  setTimeout(function () { try { clean(); bottom(); bookLast(); spacing(); } catch (e) {} }, 7000);
+  setTimeout(function () { try { spacing(); } catch (e) {} }, 12000);
+  var rt; W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { try { spacing(); } catch (e) {} }, 500); });
   W.GIP_RENEW = { v: 1, key: KEY, run: run };
 })();
