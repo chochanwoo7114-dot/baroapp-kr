@@ -129,6 +129,7 @@
   function sel(box, i) {
     [].forEach.call(box.querySelectorAll('.grn-t [role=tab]'), function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
     [].forEach.call(box.querySelectorAll('.grn-b > .grn-p'), function (p, j) { p.hidden = j !== i; });
+    setTimeout(function () { try { inner(box.querySelector('.grn-b > .grn-p:not([hidden])')); } catch (e) {} }, 60);
     try { W.dispatchEvent(new Event('resize')); } catch (e) {}
   }
   function reveal(el) { // 숨은 메뉴 안의 대상이면 그 메뉴를 열기
@@ -198,7 +199,47 @@
 
   // 컨테이너 사이 간격 2~3cm(약 94px) 유지 — 대표 지시 2026-12-17
   function vis(n) { if (!n || n.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(n.tagName)) return false; var r = n.getBoundingClientRect(), cs = getComputedStyle(n); return r.height > 2 && cs.display !== 'none' && cs.position !== 'fixed' && cs.position !== 'absolute'; }
-  function spacing() { sp1(); sp1(); }
+  // 눈에 보이는 내용(글자·그림·테두리·색 배경) 기준으로 간격을 잼 — 빈 여백까지 포함해 실제 보이는 공백이 2~3cm
+  var PG = null;
+  function paints(n, r) {
+    if (/^(IMG|SVG|svg|VIDEO|CANVAS|IFRAME|BUTTON|INPUT|SELECT|TEXTAREA|PICTURE)$/.test(n.tagName)) return true;
+    var cs = getComputedStyle(n);
+    if (cs.visibility === 'hidden' || cs.opacity === '0') return false;
+    if ((parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor.indexOf(', 0)') < 0) || (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomColor.indexOf(', 0)') < 0)) return true;
+    if (cs.backgroundImage !== 'none') return true;
+    var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && bg.indexOf(', 0)') < 0 && bg !== PG && bg !== 'rgb(255, 255, 255)') return true;
+    if (cs.boxShadow !== 'none') return true;
+    for (var c = n.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.trim()) return true;
+    return false;
+  }
+  function inkEdge(box, top) {
+    if (!PG) { PG = getComputedStyle(D.body).backgroundColor; if (!PG || PG.indexOf(', 0)') >= 0) PG = getComputedStyle(D.documentElement).backgroundColor; }
+    var R = box.getBoundingClientRect(); if (paints(box, R)) return top ? R.top : R.bottom;
+    var best = top ? Infinity : -Infinity, all = box.getElementsByTagName('*');
+    for (var i = 0; i < all.length && i < 4000; i++) {
+      var n = all[i], r = n.getBoundingClientRect(); if (r.height < 1 || r.width < 1) continue;
+      if (top ? r.top >= best : r.bottom <= best) continue;
+      if (getComputedStyle(n).position === 'fixed') continue;
+      if (paints(n, r)) best = top ? r.top : r.bottom;
+    }
+    return isFinite(best) ? best : (top ? R.top : R.bottom);
+  }
+  function inkTop(n) { return inkEdge(n, true); }
+  function inkBot(n) { return inkEdge(n, false); }
+  // 박스 안 탭 화면에서도 내용 덩어리 사이 보이는 공백을 2~3cm로
+  function inner(pn) {
+    if (!pn || pn.hidden || pn.getAttribute('data-sp')) return;
+    var kids = [].filter.call(pn.children, function (n) { return vis(n) && n.getBoundingClientRect().height > 60; });
+    for (var i = 1; i < kids.length; i++) {
+      var el = kids[i], gap = inkTop(el) - inkBot(kids[i - 1]);
+      if (gap >= 60 && gap <= 113) continue;
+      if (gap < 60 && gap >= 0) continue; // 좁은 곳은 그대로(원래 디자인)
+      var mt = parseFloat(getComputedStyle(el).marginTop) || 0;
+      el.style.setProperty('margin-top', Math.round(mt + (94 - gap)) + 'px', 'important');
+    }
+    pn.setAttribute('data-sp', '1');
+  }
+  function spacing() { sp1(); sp1(); [].forEach.call(D.querySelectorAll('.grn-p:not([hidden])'), function (pn) { pn.removeAttribute('data-sp'); try { inner(pn); } catch (e) {} }); }
   function sp1() {
     var T = 94, MIN = 76, MAX = 113;
     var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk);
@@ -209,9 +250,9 @@
     els.forEach(function (el) {
       var p = el.previousElementSibling; while (p && !vis(p)) p = p.previousElementSibling;
       if (!p) return;
-      var gap = el.getBoundingClientRect().top - p.getBoundingClientRect().bottom;
+      var gap = inkTop(el) - inkBot(p);
       if (gap >= MIN && gap <= MAX) return;
-      if (gap > MAX && parseFloat(getComputedStyle(p).marginBottom) > 0) { p.style.marginBottom = '0px'; gap = el.getBoundingClientRect().top - p.getBoundingClientRect().bottom; if (gap >= MIN && gap <= MAX) return; }
+      if (gap > MAX && parseFloat(getComputedStyle(p).marginBottom) > 0) { p.style.marginBottom = '0px'; gap = inkTop(el) - inkBot(p); if (gap >= MIN && gap <= MAX) return; }
       var mt = parseFloat(getComputedStyle(el).marginTop) || 0;
       el.style.setProperty('margin-top', Math.round(mt + (T - gap)) + 'px', 'important');
     });
