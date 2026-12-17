@@ -698,7 +698,7 @@
 /* GIP 한눈 메뉴 — 공통 상자를 위쪽 메뉴로 통합 (2026-12-13) */
 (function () {
   if (document.getElementById('gip-hub-js')) return;
-  var s = document.createElement('script'); s.id = 'gip-hub-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-hub.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
+  var s = document.createElement('script'); s.id = 'gip-hub-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-hub.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours() + 'm' + Math.floor(t.getMinutes() / 10); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
