@@ -18,7 +18,7 @@
     [/1,000권 서가|INTELCORE 북스 1차|12월 출간 도서/, ['intelcore.kr']],
     [/현장을 40년 지켜본 기자의 직설|데일리머니 · 경제투데이/, ['globalinvestpartner.com', 'intelcore.kr']],
     [/AI를 쓰는 고객이 돈을 버는 구조|개인 AI 에이전트의 강점 12가지/, ['matgimai.com']],
-    [/무엇이 바뀌었나|전수 점검 결과|점검에서 찾은 보완점|시험 실행 결과|표기 기준|내부 개발 현황|개발 로드맵|재개발 결과/, []]
+    [/무엇이 바뀌었나|전수 점검 결과|점검에서 찾은 보완점|시험 실행 결과|표기 기준|내부 개발 현황|개발 로드맵/, []]
   ];
   var DROP_IDS = ['gip-mk', 'gip-saju', 'gip-badge-appx', 'gip-next', 'gip-only30', 'gip-faq30', 'gip-growth', 'gip-prods', 'gip-slogan', 'gip-note', 'gip-end', 'gid5'];
   var BOTTOM = [['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-intake', '상담 접수'], ['gip-desk', '안내 데스크'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
