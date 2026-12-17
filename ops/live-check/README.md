@@ -1,33 +1,33 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-17 15:08 KST
+- 점검 시각: 2026-12-17 16:38 KST
 - 공통 레이어: v1.24
-- 통과: **25 / 25**
+- 통과: **1 / 25**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ✅ | same | - |
-| https://intelcore.kr/ | ✅ | same | - |
-| https://intelcore.kr/qlens | ✅ | same | - |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
-| https://newsengineai.com/ | ✅ | same | - |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ✅ | same | - |
-| https://baroapp.kr/ | ✅ | same | - |
-| https://www.fingame.kr/ | ✅ | same | - |
-| https://kidsmoneyai.com/ | ✅ | same | - |
-| https://bojo24.co.kr/ | ✅ | same | - |
-| https://policyfund.co.kr/ | ✅ | same | - |
-| https://intelcore.kr/solo/ | ✅ | same | - |
-| https://bizauto.co.kr/ | ✅ | same | - |
-| https://www.gipax.kr/ | ✅ | same | - |
-| https://www.gipax.kr/agentbuild | ✅ | same | - |
-| https://www.gipax.kr/content | ✅ | same | - |
-| https://www.gipax.kr/creator | ✅ | same | - |
-| https://www.gipax.kr/meditour | ✅ | same | - |
+| https://globalinvestpartner.com/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 2/40 문제: 북스 (#gip-book5) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://intelcore.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 390px 빈 간격 3cm 초과 1곳 · 메뉴 1/40 문제: CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://intelcore.kr/qlens | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 3/40 문제: Q-Lens큐렌즈 · 정량 분석 교육 (#top) — 숨김 상태 / 북스 (#gip-book5) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://newsengineai.com/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 390px 빈 간격 3cm 초과 2곳 · 메뉴 3/40 문제: NewsEngine 뉴스엔진PRESS · I (#top) — 숨김 상태 / 북스 (#gip-book5) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://baroapp.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://www.fingame.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://kidsmoneyai.com/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 2/40 문제: 북스 (#gip-book5) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://bojo24.co.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://policyfund.co.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 1/40 문제: Policy Fund 정책자금policyfu (#top) — 눌러도 그 자리로 이동 안 함 (top -1919) |
+| https://intelcore.kr/solo/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 4/40 문제: 유튜브로 되는 1인 기업, 여덟 단계 (#youtube) — 눌러도 그 자리로 이동 안 함 (top 1608) / 현장을 40년 지켜본 기자의 직설 (#feed) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 / SOLO AI가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top -3357) |
+| https://bizauto.co.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 2/40 문제: 현장을 40년 지켜본 기자의 직설 (#feed) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://www.gipax.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 5/40 문제: 개인 AI 에이전트의 강점 12가지 (#personal-agent12) — 대상 없음 / 기존 프로그램 103개 재개발 결과 (#aitx-v3-rebuild) — 대상 없음 / 내부 개발 현황 (2026-08-12 기준) (#system-status) — 대상 없음 / 개발 로드맵 (#strategy) — 대상 없음 / 이용약관 (#legal) — 눌러도 그 자리로 이동 안 함 (top -2070) |
+| https://www.gipax.kr/agentbuild | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 4/24 문제: 개인 AI 에이전트의 강점 12가지 (#personal-agent12) — 대상 없음 / 현장을 40년 지켜본 기자의 직설 (#feed) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 / AGENT BUILD가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top -8705) |
+| https://www.gipax.kr/content | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 4/24 문제: 개인 AI 에이전트의 강점 12가지 (#personal-agent12) — 대상 없음 / 현장을 40년 지켜본 기자의 직설 (#feed) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 / CONTENT FACTORY가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top -6554) |
+| https://www.gipax.kr/creator | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 4/25 문제: 몇 시간짜리 강의도 시간표가 붙은 원고로 (#wk-ai-1214) — 눌러도 그 자리로 이동 안 함 (top -648) / 개인 AI 에이전트의 강점 12가지 (#personal-agent12) — 대상 없음 / 현장을 40년 지켜본 기자의 직설 (#feed) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://www.gipax.kr/meditour | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
 | https://www.gipax.kr/lifesignal/ | ✅ | same | - |
-| https://www.gipax.kr/kbeauty | ✅ | same | - |
-| https://www.gipax.kr/dub | ✅ | same | - |
-| https://matgimai.com/ | ✅ | same | - |
-| https://gipguard.kr/ | ✅ | same | - |
-| https://bizauto.co.kr/#webmall | ✅ | skip | - |
-| https://www.gipax.kr/kwave/ | ✅ | same | - |
+| https://www.gipax.kr/kbeauty | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://www.gipax.kr/dub | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 1/33 문제: 선순환 (#cycle) — 대상 없음 |
+| https://matgimai.com/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://gipguard.kr/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
+| https://bizauto.co.kr/#webmall | ❌ | skip | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 · 메뉴 2/40 문제: 현장을 40년 지켜본 기자의 직설 (#feed) — 대상 없음 / CEO를 위한 정부 지원 서포트 (#gov) — 대상 없음 |
+| https://www.gipax.kr/kwave/ | ❌ | same | 1280px 데스크 줄 수 1 · 1280px 삶의 신호 빨간 박스 없음 · 390px 삶의 신호 빨간 박스 없음 |
