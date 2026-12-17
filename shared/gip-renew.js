@@ -259,7 +259,7 @@
   function spacing() { sp1(); sp1(); [].forEach.call(D.querySelectorAll('.grn-p:not([hidden])'), function (pn) { pn.removeAttribute('data-sp'); try { inner(pn); } catch (e) {} }); }
   function sp1() {
     var T = 94, MIN = 76, MAX = 113;
-    var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk);
+    var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk); var dk = D.getElementById('gip-desk'); if (dk) els.push(dk); // 본문 밖 안내 데스크도 2~3cm(2026-12-18)
     // 박스와 같은 줄(형제)에 있는 큰 컨테이너들도 모두 2~3cm
     var g1 = D.querySelector('.grn[data-main]') || els[0];
     if (g1) { var sib = [].filter.call(g1.parentNode.children, function (n) { return vis(n) && n.tagName !== 'FOOTER' && !/footer/i.test(n.className || '') && n.getBoundingClientRect().height > 60; }); sib.slice(1).forEach(function (n) { if (els.indexOf(n) < 0) els.push(n); }); }
