@@ -617,7 +617,7 @@
       try { var d = f.contentDocument; if (!d || !d.body) return; gapFix(d); var h = d.body.scrollHeight + 8; if (h > 200 && f.style.height && Math.abs(parseFloat(f.style.height) - h) > 4) f.style.height = h + 'px'; } catch (e) {}
     });
   }
-  function sajuBox() {
+  function sajuBox() { return; /* 2026-12-17 대표 지시: 「도움이 됐다면 → 사주 보러 가기」 바 25개 홈 삭제 */
     if (document.getElementById('gip-saju') || /\/lifesignal(\/|$)/.test(location.pathname)) return;
     addCss('gip-saju-css', '#gip-saju{max-width:1240px;margin:28px auto 0;padding:0 12px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-saju a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 22px;border-radius:18px;background:#C8102E;color:#fff!important;text-decoration:none!important;box-shadow:0 8px 22px rgba(200,16,46,.28);box-sizing:border-box}#gip-saju b{font-size:20px;font-weight:900;color:#fff}#gip-saju small{display:block;font-size:13px;font-weight:600;color:#fff;opacity:.92;margin-top:2px}#gip-saju .go{background:#fff;color:#C8102E;border-radius:999px;padding:9px 18px;font-weight:900;font-size:16px;white-space:nowrap}#gip-saju a:hover .go,#gip-saju a:focus-visible .go{background:#FFE4E6}#gip-saju a:focus-visible{outline:3px solid #111;outline-offset:3px}');
     var d = document.createElement('div'); d.id = 'gip-saju';
