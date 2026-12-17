@@ -21,7 +21,7 @@
     [/무엇이 바뀌었나|전수 점검 결과|점검에서 찾은 보완점|시험 실행 결과|표기 기준|내부 개발 현황|개발 로드맵/, []]
   ];
   var DROP_IDS = ['gip-mk', 'gip-saju', 'gip-badge-appx', 'gip-next', 'gip-only30', 'gip-faq30', 'gip-growth', 'gip-prods', 'gip-slogan', 'gip-note', 'gip-end', 'gid5'];
-  var BOTTOM = [['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-intake', '상담 접수'], ['gip-desk', '안내 데스크'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
+  var BOTTOM = [['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-intake', '상담 접수'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
   var BOXNAME = ['주요 서비스', '', ''];
 
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
