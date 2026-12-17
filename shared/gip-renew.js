@@ -198,9 +198,14 @@
 
   // 컨테이너 사이 간격 2~3cm(약 94px) 유지 — 대표 지시 2026-12-17
   function vis(n) { if (!n || n.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(n.tagName)) return false; var r = n.getBoundingClientRect(), cs = getComputedStyle(n); return r.height > 2 && cs.display !== 'none' && cs.position !== 'fixed' && cs.position !== 'absolute'; }
-  function spacing() {
+  function spacing() { sp1(); sp1(); }
+  function sp1() {
     var T = 94, MIN = 76, MAX = 113;
     var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk);
+    // 박스와 같은 줄(형제)에 있는 큰 컨테이너들도 모두 2~3cm
+    var g1 = D.querySelector('.grn[data-main]') || els[0];
+    if (g1) { var sib = [].filter.call(g1.parentNode.children, function (n) { return vis(n) && n.tagName !== 'FOOTER' && !/footer/i.test(n.className || '') && n.getBoundingClientRect().height > 60; }); sib.slice(1).forEach(function (n) { if (els.indexOf(n) < 0) els.push(n); }); }
+    els.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
     els.forEach(function (el) {
       var p = el.previousElementSibling; while (p && !vis(p)) p = p.previousElementSibling;
       if (!p) return;
