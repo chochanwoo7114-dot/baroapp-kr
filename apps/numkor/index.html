@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숫자 → 한글 금액 변환기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="계약서·영수증·견적서에 쓰는 금액을 숫자로 넣으면 &#x27;금 일천이백삼십사만오천원정&#x27; 같은 한글 금액, 읽기 쉬운 한글, 한자 갖은자(壹貳參) 표기를 한 번에 만들어 복사할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/numkor/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="숫자 → 한글 금액 변환기 — 설치 없이 바로"><meta property="og:description" content="계약서·영수증·견적서에 쓰는 금액을 숫자로 넣으면 &#x27;금 일천이백삼십사만오천원정&#x27; 같은 한글 금액, 읽기 쉬운 한글, 한자 갖은자(壹貳參) 표기를 한 번에 만들어 복사할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/numkor/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "숫자 → 한글 금액 변환기 — 바로앱", "url": "https://baroapp.kr/apps/numkor/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="numkor">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>숫자 → 한글 금액 변환기</h1><p>계약서·영수증·견적서에 쓰는 금액을 숫자로 넣으면 &#x27;금 일천이백삼십사만오천원정&#x27; 같은 한글 금액, 읽기 쉬운 한글, 한자 갖은자(壹貳參) 표기를 한 번에 만들어 복사할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="n">금액(숫자)</label><input id="n" inputmode="numeric" value="12,345,000"><small>최대 9,999조까지. 쉼표는 있어도 없어도 돼요.</small></div>
+<div class="chips" id="ex" style="margin-bottom:14px"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">한글 금액 표기는 위변조를 막기 위해 &#x27;일백&#x27;, &#x27;일십&#x27;처럼 &#x27;일&#x27;을 붙여 쓰는 관행을 따랐습니다. 제출처가 정한 표기 방식이 있으면 그 방식을 따르세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var EX=['1,000,000','12,345,000','30,000,000','150,000,000','2,500,000,000'];
+$('ex').innerHTML=EX.map(function(x){return '<button type="button" class="chip">'+x+'</button>'}).join('');
+$('ex').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('n').value=b.textContent;calc();};
+var D='영일이삼사오육칠팔구',H=['','壹','貳','參','肆','伍','陸','柒','捌','玖'],SU=['','십','백','천'],SH=['','拾','佰','仟'],BU=['','만','억','조'],BH=['','萬','億','兆'];
+function grp(g,full,han){var s='';for(var i=0;i<4;i++){var d=+g[i];if(!d)continue;var u=3-i;s+=han?H[d]+SH[u]:((d===1&&u>0&&!full)?'':D[d])+SU[u];}return s;}
+function conv(v,full,han,sp){var t=String(v),pad=(4-t.length%4)%4;t='0000'.slice(0,pad)+t;var n=t.length/4,a=[];
+for(var k=0;k<n;k++){var g=t.substr(k*4,4),u=n-1-k;if(+g===0)continue;var w=grp(g,full,han);if(!han&&!full&&u===1&&+g===1)w='';a.push(w+(han?BH[u]:BU[u]));}return a.join(sp?' ':'');}
+var OUT={};function calc(){var raw=String($('n').value).replace(/[^0-9]/g,'').replace(/^0+/,''),o=$('out');
+if(!raw){o.innerHTML='금액을 숫자로 넣어 주세요.';window._r='';return;}if(raw.length>16){o.innerHTML='9,999조 원까지만 바꿀 수 있어요.';window._r='';return;}
+var num=Number(raw).toLocaleString('ko-KR');if(raw.length>15)num=raw.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+OUT={a:'금 '+conv(raw,true,false,false)+'원정 (₩'+num+')',b:conv(raw,false,false,true)+' 원',c:'金 '+conv(raw,true,true,false)+'원整',d:'일금 '+conv(raw,true,false,false)+'원정'};
+var L=[['계약서·영수증용','a'],['읽기 쉬운 한글','b'],['한자 갖은자','c'],['일금 표기','d']];
+o.innerHTML='<div>'+num+'원</div><div class="big" style="word-break:keep-all">'+BARO.esc(OUT.a)+'</div><table><tr><th>쓰임</th><th>표기</th><th></th></tr>'+L.map(function(x){return '<tr><td>'+x[0]+'</td><td style="word-break:break-all">'+BARO.esc(OUT[x[1]])+'</td><td><button type="button" class="btn ghost" data-k="'+x[1]+'" style="padding:6px 10px">복사</button></td></tr>'}).join('')+'</table>'+
+'<p>금액이 들어가는 서류는 <a href="/apps/quote/">견적서 만들기</a> · <a href="/apps/contract/">근로계약서 초안 만들기</a> · <a href="/apps/vat/">부가세 계산기</a>로 이어서 만들어 보세요.</p>';
+window._r=num+'원 = '+OUT.a;}
+$('out').onclick=function(e){var b=e.target.closest('button[data-k]');if(b)BARO.copy(OUT[b.dataset.k]);};
+$('n').addEventListener('input',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 숫자 → 한글 금액 변환기 https://baroapp.kr/apps/numkor/');};
+$('shareBtn').onclick=function(){BARO.share('숫자 → 한글 금액 변환기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

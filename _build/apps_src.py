@@ -2546,3 +2546,227 @@ o.innerHTML='<div>재직증명서 미리보기</div><pre style="white-space:pre-
 window._r=v('nm')+' '+v('ps')+' 재직증명서 완성 ('+U+')\n\n'+TX.replace(/\n\n/g,'\n');}
 ['nm','bd','dp','ps','st','co','ceo','ad'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
 $('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>재직증명서</title><body style="font-family:serif;max-width:640px;margin:60px auto;font-size:17px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^재 직 증 명 서/,'<h1 style="text-align:center;letter-spacing:12px">재 직 증 명 서</h1>')+'</body>');w.document.close();w.focus();w.print();};""", note="일반적인 재직증명서 양식 예시입니다. 회사 직인을 찍어야 효력이 있으며, 제출처가 정한 양식(주민등록번호·4대보험 가입 이력 등 요구)이 있으면 그 양식을 따르세요. 주민등록번호는 이 도구에 넣지 않는 것을 권합니다.")
+
+# ===== batch 15 (2026-12-17) =====
+APPS["rebalance"] = dict(title="포트폴리오 리밸런싱 계산기", desc="자산별 지금 금액과 목표 비중을 넣으면 목표 비중으로 맞추기 위해 얼마를 사고 팔아야 하는지, 팔지 않고 추가 입금만으로 맞추려면 얼마가 더 필요한지 계산합니다.", body=r"""
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">자산</th><th style="text-align:left">지금 금액(원)</th><th style="text-align:left">목표 비중(%)</th></tr></thead><tbody></tbody></table>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 자산 추가</button></div>
+<div class="field" style="margin-top:14px"><label for="nw">이번에 더 넣을 돈(원, 선택)</label><input id="nw" inputmode="numeric" value="0"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var tb=document.querySelector('#tbl tbody');function row(a,b,c){var tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="자산" value="'+a+'"></td><td><input inputmode="numeric" aria-label="지금 금액" value="'+b+'"></td><td><input inputmode="decimal" aria-label="목표 비중" value="'+c+'"></td>';tb.appendChild(tr);tr.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc)});}
+row('국내 주식','4,000,000','30');row('해외 주식','3,500,000','40');row('채권','1,500,000','20');row('현금','1,000,000','10');
+$('add').onclick=function(){if(tb.children.length<10){row('','0','0');calc();}};$('nw').addEventListener('input',calc);
+function calc(){var A=[],cur=0,ws=0,o=$('out');tb.querySelectorAll('tr').forEach(function(tr){var v=tr.querySelectorAll('input'),c=Math.max(0,BARO.num(v[1].value)),w=Math.max(0,BARO.num(v[2].value));if(!v[0].value.trim()&&!c&&!w)return;A.push({n:v[0].value.trim()||'자산',c:c,w:w});cur+=c;ws+=w;});
+var nw=Math.max(0,BARO.num($('nw').value)),T=cur+nw;
+if(!A.length||ws<=0){o.innerHTML='자산과 목표 비중을 넣어 주세요.';window._r='';return;}
+var rows='',big=0,need=0;A.forEach(function(a){var w=a.w/ws,t=T*w,d=t-a.c;a.d=d;if(Math.abs(d)>Math.abs(big))big=d;if(w>0)need=Math.max(need,a.c/w);
+rows+='<tr><td>'+BARO.esc(a.n)+'</td><td>'+(cur?(a.c/cur*100).toFixed(1):'0')+'% → '+(w*100).toFixed(1)+'%</td><td>'+BARO.won(t)+'</td><td>'+(Math.round(d)===0?'그대로':(d>0?'＋'+BARO.won(d)+' 사기':'−'+BARO.won(-d)+' 팔기'))+'</td></tr>';});
+var add=Math.max(0,need-cur),trade=A.reduce(function(s,a){return s+Math.max(0,-a.d)},0);
+o.innerHTML='<div>목표 비중으로 맞추려면 (총 '+BARO.won(T)+')</div><div class="big">사고팔 금액 '+BARO.won(trade)+'</div>'+(Math.abs(ws-100)>0.01?'<div>⚠️ 목표 비중 합이 '+ws+'%라서 100% 기준으로 다시 나눠 계산했어요.</div>':'')+
+'<table><tr><th>자산</th><th>지금 → 목표</th><th>목표 금액</th><th>할 일</th></tr>'+rows+'</table><div>팔지 않고 추가 입금만으로 맞추려면 약 '+BARO.won(add)+'이 더 필요해요.</div>'+
+'<p>오래 모으면 얼마가 되는지는 <a href="/apps/compound/">복리 계산기</a>, 나눠 넣기 효과는 <a href="/apps/lumpdca/">한 번에 vs 나눠서 투자 비교</a>로 이어서 보세요.</p>';
+window._r='내 포트폴리오 리밸런싱: '+A.filter(function(a){return Math.round(a.d)!==0}).map(function(a){return a.n+' '+(a.d>0?'+':'−')+BARO.won(Math.abs(a.d))}).join(', ');}
+calc();""", note="교육용 계산 도구이며 투자 권유가 아닙니다. 사고팔 때 드는 수수료·세금·환율은 넣지 않았고, 어떤 비중이 좋은지는 각자의 목표와 위험 성향에 따라 다릅니다.")
+
+APPS["giftax"] = dict(title="증여세 계산기", desc="누구에게서 얼마를 받는지, 10년 안에 같은 사람에게 이미 받은 돈이 있는지 넣으면 증여재산공제를 뺀 과세표준과 대략의 증여세, 신고세액공제 후 낼 세금을 계산합니다.", body=r"""
+<div class="field"><label>주는 사람과의 관계</label><div class="chips" id="rel"></div><small>공제 한도는 10년 동안 합친 금액 기준이며, 부모는 아버지·어머니를 합쳐서 봅니다.</small></div>
+<div class="row2"><div class="field"><label for="amt">이번에 받는 금액(원)</label><input id="amt" inputmode="numeric" value="100,000,000"></div>
+<div class="field"><label for="pri">10년 안에 같은 쪽에서 이미 받은 금액(원)</label><input id="pri" inputmode="numeric" value="0"></div></div>
+<div class="row2"><div class="field"><label for="ded">증여재산공제(원)</label><input id="ded" inputmode="numeric" value="50,000,000"><small>관계를 고르면 일반적인 한도가 들어가요. 혼인·출산 공제 등은 직접 더해 넣으세요.</small></div>
+<div class="field"><label><input type="checkbox" id="gs" style="width:auto"> 조부모 → 손자녀(세대 건너뛰기, 30% 할증)</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var R=[['배우자',600000000],['부모 → 성인 자녀',50000000],['부모 → 미성년 자녀',20000000],['자녀 → 부모',50000000],['기타 친족',10000000],['남(친족 아님)',0]],RI=1;
+$('rel').innerHTML=R.map(function(x,i){return '<button type="button" class="chip" aria-pressed="'+(i===RI)+'" data-i="'+i+'">'+x[0]+'</button>'}).join('');
+$('rel').onclick=function(e){var b=e.target.closest('button');if(!b)return;RI=+b.dataset.i;[].forEach.call($('rel').children,function(c){c.setAttribute('aria-pressed',c===b)});$('ded').value=R[RI][1].toLocaleString('ko-KR');calc();};
+var B=[[1e8,.1,0],[5e8,.2,1e7],[1e9,.3,6e7],[3e9,.4,1.6e8],[Infinity,.5,4.6e8]];
+function tax(x){if(x<=0)return 0;for(var i=0;i<B.length;i++)if(x<=B[i][0])return x*B[i][1]-B[i][2];}
+function rate(x){for(var i=0;i<B.length;i++)if(x<=B[i][0])return B[i][1]*100;}
+function calc(){var a=Math.max(0,BARO.num($('amt').value)),p=Math.max(0,BARO.num($('pri').value)),d=Math.max(0,BARO.num($('ded').value)),g=$('gs').checked,o=$('out');
+var base=Math.max(0,a+p-d),bp=Math.max(0,p-d),t1=tax(base),t0=tax(bp),m=g?1.3:1,cal=Math.max(0,(t1-t0)*m),cr=Math.round(cal*0.03),pay=Math.max(0,cal-cr);
+o.innerHTML='<div>신고 기한 안에 신고하면 낼 증여세(대략)</div><div class="big">'+BARO.won(pay)+'</div><div>받는 금액 대비 '+(a?(pay/a*100).toFixed(1):'0')+'% · 적용 최고 구간 '+(base>0?rate(base):0)+'%</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>10년 합산 증여액</td><td>'+BARO.won(a+p)+'</td></tr><tr><td>증여재산공제</td><td>−'+BARO.won(Math.min(d,a+p))+'</td></tr><tr><td>과세표준</td><td>'+BARO.won(base)+'</td></tr><tr><td>산출세액'+(p?' (이전 증여분 세액 '+BARO.won(t0*m)+' 뺌)':'')+(g?' · 30% 할증':'')+'</td><td>'+BARO.won(cal)+'</td></tr><tr><td>신고세액공제 3%</td><td>−'+BARO.won(cr)+'</td></tr><tr><td><b>낼 세금</b></td><td><b>'+BARO.won(pay)+'</b></td></tr></table>'+
+(base===0?'<div>✅ 공제 한도 안이라 낼 세금이 없어요. 그래도 신고해 두면 나중에 자금 출처를 설명하기 쉬워요.</div>':'')+
+'<p>집을 살 때 세금은 <a href="/apps/acqtax/">주택 취득세 계산기</a>, 팔 때는 <a href="/apps/cgtax/">부동산 양도소득세 계산기</a>로 이어서 보세요.</p>';
+window._r=R[RI][0]+'에게 '+BARO.won(a)+' 받으면 증여세 약 '+BARO.won(pay);}
+['amt','pri','ded','gs'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 대략 계산이며 세무 상담이나 투자 권유가 아닙니다. 세율표(10~50%, 누진공제)와 공제 한도는 작성 시점 기준 예시로, 법 개정·부담부증여·재산 평가 방법·할증 세부 규정에 따라 달라집니다. 실제 신고 전에 국세청 홈택스나 세무사에게 꼭 확인하세요.")
+
+APPS["numkor"] = dict(title="숫자 → 한글 금액 변환기", desc="계약서·영수증·견적서에 쓰는 금액을 숫자로 넣으면 '금 일천이백삼십사만오천원정' 같은 한글 금액, 읽기 쉬운 한글, 한자 갖은자(壹貳參) 표기를 한 번에 만들어 복사할 수 있습니다.", body=r"""
+<div class="field"><label for="n">금액(숫자)</label><input id="n" inputmode="numeric" value="12,345,000"><small>최대 9,999조까지. 쉼표는 있어도 없어도 돼요.</small></div>
+<div class="chips" id="ex" style="margin-bottom:14px"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var EX=['1,000,000','12,345,000','30,000,000','150,000,000','2,500,000,000'];
+$('ex').innerHTML=EX.map(function(x){return '<button type="button" class="chip">'+x+'</button>'}).join('');
+$('ex').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('n').value=b.textContent;calc();};
+var D='영일이삼사오육칠팔구',H=['','壹','貳','參','肆','伍','陸','柒','捌','玖'],SU=['','십','백','천'],SH=['','拾','佰','仟'],BU=['','만','억','조'],BH=['','萬','億','兆'];
+function grp(g,full,han){var s='';for(var i=0;i<4;i++){var d=+g[i];if(!d)continue;var u=3-i;s+=han?H[d]+SH[u]:((d===1&&u>0&&!full)?'':D[d])+SU[u];}return s;}
+function conv(v,full,han,sp){var t=String(v),pad=(4-t.length%4)%4;t='0000'.slice(0,pad)+t;var n=t.length/4,a=[];
+for(var k=0;k<n;k++){var g=t.substr(k*4,4),u=n-1-k;if(+g===0)continue;var w=grp(g,full,han);if(!han&&!full&&u===1&&+g===1)w='';a.push(w+(han?BH[u]:BU[u]));}return a.join(sp?' ':'');}
+var OUT={};function calc(){var raw=String($('n').value).replace(/[^0-9]/g,'').replace(/^0+/,''),o=$('out');
+if(!raw){o.innerHTML='금액을 숫자로 넣어 주세요.';window._r='';return;}if(raw.length>16){o.innerHTML='9,999조 원까지만 바꿀 수 있어요.';window._r='';return;}
+var num=Number(raw).toLocaleString('ko-KR');if(raw.length>15)num=raw.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+OUT={a:'금 '+conv(raw,true,false,false)+'원정 (₩'+num+')',b:conv(raw,false,false,true)+' 원',c:'金 '+conv(raw,true,true,false)+'원整',d:'일금 '+conv(raw,true,false,false)+'원정'};
+var L=[['계약서·영수증용','a'],['읽기 쉬운 한글','b'],['한자 갖은자','c'],['일금 표기','d']];
+o.innerHTML='<div>'+num+'원</div><div class="big" style="word-break:keep-all">'+BARO.esc(OUT.a)+'</div><table><tr><th>쓰임</th><th>표기</th><th></th></tr>'+L.map(function(x){return '<tr><td>'+x[0]+'</td><td style="word-break:break-all">'+BARO.esc(OUT[x[1]])+'</td><td><button type="button" class="btn ghost" data-k="'+x[1]+'" style="padding:6px 10px">복사</button></td></tr>'}).join('')+'</table>'+
+'<p>금액이 들어가는 서류는 <a href="/apps/quote/">견적서 만들기</a> · <a href="/apps/contract/">근로계약서 초안 만들기</a> · <a href="/apps/vat/">부가세 계산기</a>로 이어서 만들어 보세요.</p>';
+window._r=num+'원 = '+OUT.a;}
+$('out').onclick=function(e){var b=e.target.closest('button[data-k]');if(b)BARO.copy(OUT[b.dataset.k]);};
+$('n').addEventListener('input',calc);calc();""", note="한글 금액 표기는 위변조를 막기 위해 '일백', '일십'처럼 '일'을 붙여 쓰는 관행을 따랐습니다. 제출처가 정한 표기 방식이 있으면 그 방식을 따르세요.")
+
+APPS["unitconv"] = dict(title="단위 변환기(근·돈·자 포함)", desc="길이·무게·부피·온도·속도·데이터 용량을 한 번에 바꿉니다. 고기 1근, 금 1돈, 1자 같은 한국 전통 단위도 g·cm로 바로 바꿔 줍니다.", body=r"""
+<div class="field"><label>종류</label><div class="chips" id="cat"></div></div>
+<div class="row2"><div class="field"><label for="v">값</label><input id="v" inputmode="decimal" value="1"></div>
+<div class="field"><label for="u">단위</label><select id="u"></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var C={'무게':[['g',1],['kg',1000],['mg',0.001],['t(톤)',1e6],['근(고기 600g)',600],['근(채소 375g)',375],['돈(3.75g)',3.75],['냥(37.5g)',37.5],['관(3.75kg)',3750],['lb(파운드)',453.59237],['oz(온스)',28.349523125]],
+'길이':[['m',1],['cm',0.01],['mm',0.001],['km',1000],['자(30.3cm)',0.30303],['치(3.03cm)',0.030303],['리(약 393m)',392.727],['inch(인치)',0.0254],['ft(피트)',0.3048],['yd(야드)',0.9144],['mile(마일)',1609.344]],
+'부피':[['L',1],['mL',0.001],['㎥',1000],['되(1.8L)',1.8039],['말(18L)',18.039],['홉(180mL)',0.18039],['컵(200mL)',0.2],['gal(미국 갤런)',3.785411784],['fl oz(미국)',0.0295735295625]],
+'속도':[['km/h',1],['m/s',3.6],['mph',1.609344],['노트(kn)',1.852]],
+'데이터':[['B',1],['KB',1024],['MB',1048576],['GB',1073741824],['TB',1099511627776],['bit',0.125]],
+'온도':[['℃',0],['℉',0],['K',0]]},K=Object.keys(C),CI='무게';
+$('cat').innerHTML=K.map(function(k){return '<button type="button" class="chip" aria-pressed="'+(k===CI)+'">'+k+'</button>'}).join('');
+function fill(d){$('u').innerHTML=C[CI].map(function(x,i){return '<option value="'+i+'"'+(i===d?' selected':'')+'>'+x[0]+'</option>'}).join('');}
+var DEF={'무게':4,'길이':4,'부피':3,'속도':0,'데이터':3,'온도':0};fill(DEF[CI]);
+$('cat').onclick=function(e){var b=e.target.closest('button');if(!b)return;CI=b.textContent;[].forEach.call($('cat').children,function(c){c.setAttribute('aria-pressed',c===b)});fill(DEF[CI]);calc();};
+function f(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a<0.0001||a>=1e12))return x.toExponential(4);return (+x.toPrecision(8)).toLocaleString('ko-KR',{maximumFractionDigits:6});}
+function calc(){var v=parseFloat(String($('v').value).replace(/,/g,'')),ui=+$('u').value,L=C[CI],o=$('out'),rows='',from=L[ui][0];
+if(!isFinite(v)){o.innerHTML='값을 숫자로 넣어 주세요.';window._r='';return;}
+var res=[];if(CI==='온도'){var c=ui===0?v:ui===1?(v-32)*5/9:v-273.15;res=[c,c*9/5+32,c+273.15];}else{var base=v*L[ui][1];res=L.map(function(x){return base/x[1]});}
+L.forEach(function(x,i){if(i!==ui)rows+='<tr><td>'+x[0]+'</td><td>'+f(res[i])+'</td></tr>';});
+var j=ui===0?1:0;o.innerHTML='<div>'+f(v)+' '+BARO.esc(from)+'</div><div class="big">= '+f(res[j])+' '+L[j][0]+'</div><table><tr><th>단위</th><th>값</th></tr>'+rows+'</table>'+
+'<p>넓이(평·㎡)는 <a href="/apps/pyeong/">평수 ↔ 제곱미터 변환</a>, 화면 크기는 <a href="/apps/aspect/">화면 비율·해상도 계산기</a>에서 바꿔 보세요.</p>';
+window._r=f(v)+' '+from+' = '+f(res[j])+' '+L[j][0];}
+$('v').addEventListener('input',calc);$('u').addEventListener('change',calc);calc();""", note="근·돈·자·되 같은 전통 단위는 흔히 쓰는 환산값(고기 1근 600g, 금 1돈 3.75g, 1자 약 30.3cm, 1되 약 1.8L)을 썼습니다. 지역·품목에 따라 다르게 쓰는 경우가 있고, 거래·계량에는 법정 단위(g·m·L)를 쓰세요. 데이터 용량은 1KB=1,024B 기준입니다.")
+
+APPS["airoi"] = dict(title="AI 업무 자동화 절감 계산기", desc="AI 도구를 쓸 직원 수, 한 사람이 일주일에 아끼는 시간, 시간당 인건비, 도구 월 구독료와 도입 비용을 넣으면 한 달·1년에 아끼는 돈과 본전 회수 기간을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="pp">AI 도구를 쓸 직원 수(명)</label><input id="pp" inputmode="numeric" value="5"></div>
+<div class="field"><label for="hs">한 사람이 일주일에 아끼는 시간(시간)</label><input id="hs" inputmode="decimal" value="3"><small>보고서 초안·메일·회의록·자료 정리 등</small></div></div>
+<div class="row2"><div class="field"><label for="hc">시간당 인건비(원)</label><input id="hc" inputmode="numeric" value="25,000"><small>월급 ÷ 209시간 + 4대보험 등을 더한 값</small></div>
+<div class="field"><label for="ad">실제로 꾸준히 쓰는 비율(%)</label><input id="ad" inputmode="numeric" value="70"></div></div>
+<div class="row2"><div class="field"><label for="sub">1인당 도구 월 구독료(원)</label><input id="sub" inputmode="numeric" value="30,000"><small>쓰려는 도구의 요금표에서 확인해 넣으세요</small></div>
+<div class="field"><label for="set">처음 한 번 드는 비용(원)</label><input id="set" inputmode="numeric" value="1,000,000"><small>교육·설정·외주 등</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var pp=Math.round(n('pp')),hs=n('hs'),hc=n('hc'),ad=Math.min(100,n('ad'))/100,sub=n('sub'),st=n('set'),o=$('out');
+var hm=pp*hs*ad*52/12,val=hm*hc,cost=pp*sub,net=val-cost,yr=net*12-st,pb=net>0?st/net:Infinity;
+if(pp<=0){o.innerHTML='직원 수를 넣어 주세요.';window._r='';return;}
+o.innerHTML='<div>한 달에 아끼는 돈(구독료 뺀 값)</div><div class="big">'+(net<0?'−'+BARO.won(-net):BARO.won(net))+'</div><div>한 달 '+hm.toFixed(1)+'시간 절약 = 약 '+(hm/8).toFixed(1)+'일치 업무</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>아낀 시간의 인건비 가치</td><td>'+BARO.won(val)+'/월</td></tr><tr><td>도구 구독료</td><td>−'+BARO.won(cost)+'/월</td></tr><tr><td>첫해 순이익(도입 비용 뺌)</td><td>'+(yr<0?'−'+BARO.won(-yr):BARO.won(yr))+'</td></tr><tr><td>도입 비용 회수</td><td>'+(isFinite(pb)?'약 '+pb.toFixed(1)+'개월':'회수 안 됨')+'</td></tr><tr><td>본전이 되는 최소 절약 시간</td><td>1인 주 '+(hc>0&&ad>0?(sub/(hc*ad*52/12)).toFixed(2):'-')+'시간</td></tr></table>'+
+(net<=0?'<div>⚠️ 지금 조건으로는 구독료가 더 커요. 쓰는 사람을 줄이거나 반복 업무가 많은 사람부터 시작해 보세요.</div>':'')+
+'<p>시간을 아낄 업무는 <a href="/apps/priority/">할 일 우선순위 정리</a>로 고르고, 회의 시간 비용은 <a href="/apps/meetcost/">회의 비용 계산기</a>로 함께 보세요.</p>';
+window._r='AI 도입하면 한 달 '+hm.toFixed(0)+'시간, '+BARO.won(Math.max(0,net))+' 절약'+(isFinite(pb)?' (본전 약 '+pb.toFixed(1)+'개월)':'');}
+['pp','hs','hc','ad','sub','set'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="아낀 시간을 인건비로 환산한 단순 추정이며, 실제 절감 효과나 수익을 보장하지 않습니다. 한 달은 52주÷12(약 4.33주)로 계산했고, 도구 요금은 업체마다 자주 바뀌니 공식 요금표를 확인해 넣으세요.")
+
+APPS["colorconv"] = dict(title="색상 코드 변환기", desc="HEX(#0F2347)나 RGB 값을 넣으면 RGB·HSL·CMYK 값으로 바꾸고, 같은 색의 밝은 톤·어두운 톤 9단계 팔레트와 보색을 만들어 클릭 한 번에 복사할 수 있습니다.", body=r"""
+<div class="row2"><div class="field"><label for="hx">색상 코드 (HEX 또는 RGB)</label><input id="hx" value="#0F2347"><small>예: #E5B324, 229,179,36, rgb(15,35,71)</small></div>
+<div class="field"><label for="pk">색 고르기</label><input type="color" id="pk" value="#0f2347" style="height:48px;padding:4px"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function parse(s){s=String(s).trim();var m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);if(m){var h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)});}
+var n=s.match(/\d+(\.\d+)?/g);if(n&&n.length===3){n=n.map(Number);if(n.every(function(x){return x>=0&&x<=255}))return n.map(Math.round);}return null;}
+function hex(c){return '#'+c.map(function(x){return ('0'+Math.round(x).toString(16)).slice(-2)}).join('').toUpperCase();}
+function hsl(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360;}return [Math.round(h),Math.round(s*100),Math.round(l*100)];}
+function cmyk(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];return [(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(function(x){return Math.round(x*100)});}
+function mix(c,t,a){return c.map(function(x,i){return x+(t[i]-x)*a});}
+var V={};function calc(){var c=parse($('hx').value),o=$('out');if(!c){o.innerHTML='HEX(#RRGGBB) 또는 R,G,B(0~255) 형식으로 넣어 주세요.';window._r='';return;}
+$('pk').value=hex(c).toLowerCase();var H=hsl(c),K=cmyk(c),cp=c.map(function(x){return 255-x});
+V={hex:hex(c),rgb:'rgb('+c.join(', ')+')',hsl:'hsl('+H[0]+', '+H[1]+'%, '+H[2]+'%)',cmyk:'C'+K[0]+' M'+K[1]+' Y'+K[2]+' K'+K[3],comp:hex(cp)};
+var pal=[.8,.6,.4,.2,0].map(function(a){return mix(c,[255,255,255],a)}).concat([.2,.4,.6,.8].map(function(a){return mix(c,[0,0,0],a)}));
+o.innerHTML='<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="width:72px;height:72px;border-radius:16px;background:'+V.hex+';border:1px solid #cfd6e4"></div><div><div class="big">'+V.hex+'</div><div>'+V.rgb+'</div></div></div>'+
+'<table><tr><th>형식</th><th>값</th></tr>'+[['HEX','hex'],['RGB','rgb'],['HSL','hsl'],['CMYK(인쇄 참고)','cmyk'],['보색','comp']].map(function(x){return '<tr><td>'+x[0]+'</td><td><button type="button" class="btn ghost" data-c="'+V[x[1]]+'" style="padding:6px 10px">'+V[x[1]]+'</button></td></tr>'}).join('')+'</table>'+
+'<div style="margin-top:12px">밝은 톤 → 어두운 톤 (누르면 복사)</div><div style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:6px">'+pal.map(function(p){var h=hex(p),l=hsl(p)[2];return '<button type="button" data-c="'+h+'" title="'+h+'" style="height:44px;border:1px solid #cfd6e4;border-radius:8px;background:'+h+';color:'+(l>55?'#000':'#fff')+';font-size:10px;cursor:pointer;padding:0;overflow:hidden">'+h.slice(1)+'</button>'}).join('')+'</div>'+
+'<p>글자가 잘 읽히는지는 <a href="/apps/contrast/">글자색·배경색 대비 검사기</a>, 인쇄 해상도는 <a href="/apps/printdpi/">인쇄 해상도(DPI) 계산기</a>로 확인하세요.</p>';
+window._r='색상 '+V.hex+' = '+V.rgb+' · '+V.hsl+' · '+V.cmyk;}
+$('out').onclick=function(e){var b=e.target.closest('[data-c]');if(b)BARO.copy(b.dataset.c);};
+$('hx').addEventListener('input',calc);$('pk').addEventListener('input',function(){$('hx').value=this.value.toUpperCase();calc();});calc();""", note="CMYK 값은 화면 색(RGB)을 단순 공식으로 바꾼 참고값입니다. 실제 인쇄 색은 종이·잉크·인쇄소 색상 설정(ICC 프로파일)에 따라 달라지니 중요한 인쇄물은 인쇄소 교정본으로 확인하세요.")
+
+APPS["romanize"] = dict(title="한글 로마자 변환기(여권 영문 이름)", desc="한글 이름을 넣으면 여권·명함에 쓰는 영문 이름(HONG GILDONG)과 많이 쓰는 성씨 표기(이 → LEE)를 보여 주고, 지명·단어는 국어의 로마자 표기법 기본 규칙(신라 → Silla, 종로 → Jongno)으로 바꿉니다.", body=r"""
+<div class="field"><label>무엇을 바꾸나요?</label><div class="chips" id="md"><button type="button" class="chip" aria-pressed="true" data-m="name">사람 이름</button><button type="button" class="chip" aria-pressed="false" data-m="word">지명·단어</button></div></div>
+<div class="field"><label for="tx">한글</label><input id="tx" value="홍길동"><small id="hint">성과 이름을 붙여서 넣으세요. 두 글자 성(남궁·제갈·선우·황보 등)도 알아봐요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'],M=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+var RP=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+var LI={1:['',0],2:['',1],3:['k',9],4:['',2],5:['n',12],6:['',2],7:['',3],8:['',5],9:['l',0],10:['l',6],11:['l',7],12:['l',9],13:['l',16],14:['l',17],15:['',5],16:['',6],17:['',7],18:['p',9],19:['',9],20:['',10],22:['',12],23:['',14],24:['',15],25:['',16],26:['',17],27:['',-1]};
+function dec(ch){var c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return null;return {i:Math.floor(c/588),m:Math.floor(c%588/28),f:c%28};}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function word(w){var S=[],out='';for(var k=0;k<w.length;k++)S.push(dec(w[k])||w[k]);
+var ini=S.map(function(s){return typeof s==='object'?I[s.i]:null}),fin=S.map(function(s){return typeof s==='object'?RP[s.f]:null});
+for(var k=0;k<S.length;k++){var s=S[k];if(typeof s!=='object')continue;if(s.i===5)ini[k]='r';var nx=S[k+1];if(!nx||typeof nx!=='object'||!s.f)continue;var f=s.f,r=RP[f];
+if(nx.i===11&&f!==21){var L=LI[f];fin[k]=L[0];ini[k+1]=L[1]<0?'':(L[1]===5?'r':I[L[1]]);if(nx.m===20&&(f===7||f===25))ini[k+1]=f===7?'j':'ch';S[k+1]=Object.assign({},nx,{i:-1});continue;}
+if(nx.i===2||nx.i===6){if(r==='k')fin[k]='ng';else if(r==='t')fin[k]='n';else if(r==='p')fin[k]='m';else if(r==='l'&&nx.i===2)ini[k+1]='l';}
+else if(nx.i===5){if(r==='l'||r==='n'){fin[k]='l';ini[k+1]='l';S[k+1]=Object.assign({},nx,{i:-2});}else{ini[k+1]='n';S[k+1]=Object.assign({},nx,{i:-2});if(r==='k')fin[k]='ng';else if(r==='p')fin[k]='m';else if(r==='t')fin[k]='n';}}}
+for(var k=0;k<S.length;k++){var s=S[k];out+=typeof s==='object'?ini[k]+M[s.m]+fin[k]:s;}return out;}
+function syl(ch){var s=dec(ch);return s?I[s.i]+M[s.m]+RP[s.f]:ch;}
+var POP={'김':'KIM','이':'LEE','박':'PARK','최':'CHOI','정':'JUNG','강':'KANG','조':'CHO','윤':'YOON','장':'JANG','임':'LIM','한':'HAN','오':'OH','서':'SEO','신':'SHIN','권':'KWON','황':'HWANG','안':'AHN','송':'SONG','류':'RYU','유':'YOO','전':'JEON','홍':'HONG','고':'KO','문':'MOON','양':'YANG','손':'SON','배':'BAE','백':'BAEK','허':'HEO','남':'NAM','심':'SHIM','노':'NOH','하':'HA','곽':'KWAK','성':'SUNG','차':'CHA','주':'JOO','우':'WOO','구':'KOO','민':'MIN','나':'NA','진':'JIN','지':'JI','엄':'EOM','채':'CHAE','원':'WON','천':'CHEON','방':'BANG','공':'KONG','현':'HYUN','변':'BYUN','염':'YEOM','여':'YEO','추':'CHU','도':'DO','소':'SO','석':'SEOK','선':'SUN','설':'SEOL','마':'MA','길':'GIL','연':'YEON','위':'WI','표':'PYO','명':'MYUNG','기':'KI','반':'BAN','라':'RA','왕':'WANG','금':'KEUM','옥':'OK','육':'YOOK','인':'IN','맹':'MAENG','제':'JE','모':'MO','탁':'TAK','국':'KOOK','어':'EO','은':'EUN','편':'PYUN','용':'YONG','예':'YE','경':'KYUNG','봉':'BONG','사':'SA','부':'BOO','가':'KA','복':'BOK','태':'TAE','목':'MOK','형':'HYUNG','피':'PI','두':'DOO','감':'KAM','음':'EUM','빈':'BIN','동':'DONG','온':'ON','호':'HO','범':'BEOM','좌':'JWA','팽':'PAENG','승':'SEUNG','간':'KAN','상':'SANG','갈':'KAL','시':'SI','함':'HAM','설':'SEOL','곡':'KOK','남궁':'NAMGUNG','제갈':'JEGAL','선우':'SUNWOO','황보':'HWANGBO','독고':'DOKGO','사공':'SAGONG','서문':'SEOMUN','동방':'DONGBANG'};
+var TWO=['남궁','제갈','선우','황보','독고','사공','서문','동방'],MD='name';
+$('md').onclick=function(e){var b=e.target.closest('button');if(!b)return;MD=b.dataset.m;[].forEach.call($('md').children,function(c){c.setAttribute('aria-pressed',c===b)});$('tx').value=MD==='name'?'홍길동':'독립문 신라 설날 종로';$('hint').textContent=MD==='name'?'성과 이름을 붙여서 넣으세요. 두 글자 성(남궁·제갈·선우·황보 등)도 알아봐요.':'띄어쓰기 단위로 바꿔요. 받침 이어 읽기·비음화·ㄹ 소리 같은 기본 규칙을 반영해요.';calc();};
+function calc(){var t=$('tx').value.replace(/\s+/g,' ').trim(),o=$('out');if(!/[가-힣]/.test(t)){o.innerHTML='한글을 넣어 주세요.';window._r='';return;}
+if(MD==='name'){var n=t.replace(/\s/g,''),sl=TWO.indexOf(n.slice(0,2))>=0&&n.length>=3?2:1,sn=n.slice(0,sl),gn=n.slice(sl);
+var std=sn.split('').map(syl).join('').toUpperCase(),pop=POP[sn]||std,g=gn.split('').map(syl),G=g.join('').toUpperCase(),Gh=g.length?cap(g[0])+(g.length>1?'-'+g.slice(1).join(''):''):'';
+o.innerHTML='<div>'+BARO.esc(n)+' 여권식 영문 이름</div><div class="big">'+std+' '+G+'</div>'+(pop!==std?'<div>많이 쓰는 성 표기: <b>'+pop+' '+G+'</b></div>':'')+
+'<table><tr><th>쓰임</th><th>표기</th></tr><tr><td>여권(성 이름, 대문자)</td><td>'+std+' '+G+(pop!==std?'<br>'+pop+' '+G:'')+'</td></tr><tr><td>명함·서명(이름 성)</td><td>'+cap(gn.split('').map(syl).join(''))+' '+cap((pop!==std?pop:std).toLowerCase())+'</td></tr><tr><td>붙임표 표기(허용)</td><td>'+cap(std.toLowerCase())+' '+Gh+'</td></tr></table>'+
+'<div>💡 여권 영문 이름은 한 번 정하면 바꾸기 어려워요. 이미 여권이나 카드에 쓴 표기가 있으면 같은 표기를 쓰세요.</div>';
+window._r=n+' 영문 이름: '+(pop!==std?pop:std)+' '+G;}
+else{var R=t.split(' ').map(function(w){return cap(word(w))}).join(' ');
+o.innerHTML='<div>'+BARO.esc(t)+'</div><div class="big">'+BARO.esc(R)+'</div><table><tr><th>한글</th><th>로마자</th></tr>'+t.split(' ').map(function(w){return '<tr><td>'+BARO.esc(w)+'</td><td>'+BARO.esc(cap(word(w)))+'</td></tr>'}).join('')+'</table>';
+window._r=t+' → '+R;}
+o.innerHTML+='<p>영문 자료를 만들 땐 <a href="/apps/citation/">참고문헌 표기 만들기</a>, 보도자료는 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 이어서 보세요.</p>';}
+$('tx').addEventListener('input',calc);calc();""", note="국어의 로마자 표기법의 기본 규칙을 따른 자동 변환이라 거센소리되기·된소리·사이시옷 등 예외는 반영되지 않을 수 있습니다. 여권 영문 성명은 외교부 여권안내 누리집 등 공식 안내를 확인하고, 이미 쓰고 있는 표기가 있으면 그대로 쓰는 것이 안전합니다.")
+
+APPS["runway"] = dict(title="스타트업 현금 소진(런웨이) 계산기", desc="지금 통장 잔고, 한 달 지출, 한 달 매출과 매출 성장률을 넣으면 돈이 몇 개월 버티는지, 언제 흑자로 돌아서는지, 다음 투자·자금 조달을 언제까지 준비해야 하는지 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="cash">지금 현금 잔고(원)</label><input id="cash" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="ex">한 달 지출(원)</label><input id="ex" inputmode="numeric" value="25,000,000"><small>인건비·임대료·서버·마케팅 등 모두</small></div></div>
+<div class="row2"><div class="field"><label for="rv">한 달 매출(원)</label><input id="rv" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="g">매출 월 성장률(%)</label><input id="g" inputmode="decimal" value="5"></div></div>
+<div class="row2"><div class="field"><label for="eg">지출 월 증가율(%)</label><input id="eg" inputmode="decimal" value="0"></div>
+<div class="field"><label for="lead">자금 조달 준비 기간(개월)</label><input id="lead" inputmode="numeric" value="6"><small>투자 유치·대출·정책자금 심사에 걸리는 시간</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return BARO.num($(i).value)}
+function calc(){var c=n('cash'),e=Math.max(0,n('ex')),r=Math.max(0,n('rv')),g=n('g')/100,eg=n('eg')/100,ld=Math.max(0,Math.round(n('lead'))),o=$('out');
+var bal=c,out=0,be=0,low=c,rows='',t;for(t=1;t<=120;t++){var R=r*Math.pow(1+g,t-1),E=e*Math.pow(1+eg,t-1);bal+=R-E;if(!be&&R>=E)be=t;if(bal<low)low=bal;if(t<=24&&(t<=6||t%3===0))rows+='<tr><td>'+t+'개월</td><td>'+BARO.won(R)+'</td><td>'+BARO.won(E)+'</td><td>'+(bal<0?'−'+BARO.won(-bal):BARO.won(bal))+'</td></tr>';if(bal<0&&!out){out=t;break;}if(be&&t>=be&&t>=24)break;}
+var flat=e>r?c/(e-r):Infinity,d=new Date(),hd;function ym(m){var x=new Date(d.getFullYear(),d.getMonth()+m,1);return x.getFullYear()+'년 '+(x.getMonth()+1)+'월';}
+if(out){hd='<div class="big">약 '+(out-1)+'개월 버팀 ('+ym(out)+'쯤 바닥)</div><div>⚠️ 늦어도 '+ym(Math.max(0,out-1-ld))+'에는 자금 조달을 시작해야 해요.</div>';}
+else if(be){hd='<div class="big">'+be+'개월째 흑자 전환</div><div>돈이 가장 적을 때 '+(low<0?'−':'')+BARO.won(Math.abs(low))+' 남아요.</div>';}
+else hd='<div class="big">10년 넘게 버텨요</div>';
+o.innerHTML='<div>지금 추세라면</div>'+hd+'<div>매출이 지금에서 늘지 않으면: '+(isFinite(flat)?'약 '+flat.toFixed(1)+'개월':'적자가 아니에요')+'</div><table><tr><th>시점</th><th>매출</th><th>지출</th><th>잔고</th></tr>'+rows+'</table>'+
+'<p>본전이 되는 판매량은 <a href="/apps/bep/">손익분기점 계산기</a>, 고객 한 명의 가치는 <a href="/apps/ltv/">고객 생애가치(LTV)·CAC 계산기</a>로 이어서 보세요.</p>';
+window._r=out?'우리 회사 런웨이: 약 '+(out-1)+'개월 (조달 시작 '+ym(Math.max(0,out-1-ld))+')':(be?'우리 회사: '+be+'개월째 흑자 전환 예상':'우리 회사: 10년 넘게 버팀');}
+['cash','ex','rv','g','eg','lead'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="매달 같은 비율로 매출·지출이 늘어난다고 가정한 단순 예측이며, 세금·외상·투자금 유입은 넣지 않았습니다. 정책자금·보증 같은 자금 조달 제도의 이름·조건·한도는 중소벤처기업진흥공단, 신용보증기금 등 공식 기관에서 확인하세요.")
+
+APPS["invoice"] = dict(title="거래명세서 만들기", desc="공급자·공급받는 자 정보와 품목·규격·수량·단가를 넣으면 공급가액·세액·합계가 계산된 거래명세서를 만들어 바로 인쇄하거나 PDF로 저장할 수 있습니다.", body=r"""
+<div class="row2"><div class="field"><label for="sp">공급자(상호)</label><input id="sp" value="(주)바로상사"></div>
+<div class="field"><label for="spn">공급자 사업자번호(선택)</label><input id="spn" value="000-00-00000"></div></div>
+<div class="row2"><div class="field"><label for="by">공급받는 자</label><input id="by" value="○○상회"></div>
+<div class="field"><label for="dt">거래일</label><input type="date" id="dt"></div></div>
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">품목</th><th style="text-align:left">규격</th><th style="text-align:left">수량</th><th style="text-align:left">단가(원)</th></tr></thead><tbody></tbody></table>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 품목 추가</button><button type="button" class="btn ghost" id="prt">인쇄·PDF 저장</button></div>
+<div class="field" style="margin-top:14px"><label><input type="checkbox" id="vi" style="width:auto"> 단가에 부가세가 이미 들어 있음</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var d0=new Date();$('dt').value=d0.getFullYear()+'-'+('0'+(d0.getMonth()+1)).slice(-2)+'-'+('0'+d0.getDate()).slice(-2);
+var tb=document.querySelector('#tbl tbody');function row(a,b,c,e){var tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="품목" value="'+a+'"></td><td><input aria-label="규격" value="'+b+'"></td><td><input inputmode="numeric" aria-label="수량" value="'+c+'"></td><td><input inputmode="numeric" aria-label="단가" value="'+e+'"></td>';tb.appendChild(tr);tr.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc)});}
+row('A4 복사용지','80g 2,500매','10','25,000');row('레이저 토너','검정','2','85,000');$('add').onclick=function(){if(tb.children.length<20)row('','','1','');};
+var HT='',SUM=0;function calc(){var sup=0,vat=0,rows='',vi=$('vi').checked,i=0;
+tb.querySelectorAll('tr').forEach(function(tr){var v=tr.querySelectorAll('input'),q=BARO.num(v[2].value),p=BARO.num(v[3].value);if(!v[0].value.trim()&&!p)return;i++;var amt=q*p,s=vi?Math.round(amt/1.1):Math.round(amt),t=vi?Math.round(amt)-s:Math.round(amt*0.1);sup+=s;vat+=t;
+rows+='<tr><td>'+i+'</td><td>'+BARO.esc(v[0].value)+'</td><td>'+BARO.esc(v[1].value)+'</td><td>'+q.toLocaleString('ko-KR')+'</td><td>'+BARO.won(p)+'</td><td>'+BARO.won(s)+'</td><td>'+BARO.won(t)+'</td></tr>';});
+SUM=sup+vat;var dt=$('dt').value.split('-');
+HT='<div style="text-align:center;font-size:24px;font-weight:900;letter-spacing:.3em">거 래 명 세 서</div><div style="margin:8px 0">거래일 '+(dt.length===3?dt[0]+'년 '+(+dt[1])+'월 '+(+dt[2])+'일':'')+'<br>공급받는 자: '+BARO.esc($('by').value)+' 귀하<br>공급자: '+BARO.esc($('sp').value)+($('spn').value.trim()?' ('+BARO.esc($('spn').value)+')':'')+'</div>'+
+'<table><tr><th>No</th><th>품목</th><th>규격</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th></tr>'+rows+'<tr><td colspan="5">합계</td><td>'+BARO.won(sup)+'</td><td>'+BARO.won(vat)+'</td></tr><tr><td colspan="5"><b>합계 금액</b></td><td colspan="2"><b>'+BARO.won(SUM)+'</b></td></tr></table>';
+$('out').innerHTML=HT+'<div style="margin-top:8px">인수자 확인: ____________ (인)</div><p>견적 단계라면 <a href="/apps/quote/">견적서 만들기</a>, 금액 한글 표기는 <a href="/apps/numkor/">숫자 → 한글 금액 변환기</a>, 부가세만 따로 보려면 <a href="/apps/vat/">부가세 계산기</a>를 쓰세요.</p>';
+window._r='거래명세서: '+BARO.esc($('by').value)+' 앞 합계 '+BARO.won(SUM)+' (공급가액 '+BARO.won(sup)+' + 세액 '+BARO.won(vat)+')';}
+['sp','spn','by','dt','vi'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>거래명세서</title><style>body{font-family:sans-serif;max-width:760px;margin:40px auto;font-size:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #333;padding:6px;text-align:left}</style><body>'+HT+'<p style="margin-top:30px">인수자 확인: ____________ (인)</p></body>');w.document.close();w.focus();w.print();};""", note="거래 내역을 주고받기 위한 일반 양식 예시이며 세금계산서가 아닙니다. 세금계산서·현금영수증은 국세청 홈택스 등에서 따로 발급해야 합니다. 세액은 품목별로 10%를 반올림해 계산했습니다.")
+
+APPS["priceup"] = dict(title="가격 인상 손익 계산기", desc="지금 판매가·원가·한 달 판매량과 올릴 가격(%)을 넣으면 손님이 얼마나 줄어도 이익이 그대로인지, 판매량이 5~30% 줄 때 이익이 어떻게 바뀌는지 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="p">지금 판매가(원)</label><input id="p" inputmode="numeric" value="10,000"></div>
+<div class="field"><label for="c">하나당 원가(원)</label><input id="c" inputmode="numeric" value="6,000"><small>재료비·포장·수수료 등 팔 때마다 드는 돈</small></div></div>
+<div class="row2"><div class="field"><label for="q">한 달 판매량(개)</label><input id="q" inputmode="numeric" value="1,000"></div>
+<div class="field"><label for="u">가격 인상률(%)</label><input id="u" inputmode="decimal" value="10"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function sw(x){return x<0?'−'+BARO.won(-x):BARO.won(x)}
+function calc(){var p=n('p'),c=n('c'),q=n('q'),u=BARO.num($('u').value)/100,np=Math.round(p*(1+u)),m0=p-c,m1=np-c,o=$('out');
+if(m1<=0||m0<=0){o.innerHTML='판매가가 원가보다 커야 계산할 수 있어요.';window._r='';return;}if(q<=0){o.innerHTML='한 달 판매량을 넣어 주세요.';window._r='';return;}
+var P0=m0*q,qn=P0/m1,drop=(1-qn/q)*100,rows='';[0,5,10,20,30].forEach(function(dr){var qq=q*(1-dr/100),pr=m1*qq-P0;rows+='<tr><td>'+dr+'% 줄면 ('+Math.round(qq).toLocaleString('ko-KR')+'개)</td><td>'+sw(m1*qq)+'</td><td>'+(pr>=0?'＋':'')+sw(pr)+'</td></tr>';});
+o.innerHTML='<div>'+BARO.won(p)+' → '+BARO.won(np)+'으로 올리면</div><div class="big">'+(u>0?'판매량이 '+drop.toFixed(1)+'% 줄어도 이익 그대로':'판매량이 '+(-drop).toFixed(1)+'% 늘어야 이익 그대로')+'</div><div>지금 월 이익 '+BARO.won(P0)+' · 하나당 남는 돈 '+BARO.won(m0)+' → '+BARO.won(m1)+' · 같은 이익에 필요한 판매량 '+Math.ceil(qn).toLocaleString('ko-KR')+'개</div>'+
+'<table><tr><th>판매량 변화</th><th>월 이익</th><th>지금과 차이</th></tr>'+rows+'</table>'+
+'<p>할인 행사의 손익은 <a href="/apps/promo/">할인 행사 손익 계산기</a>, 메뉴 원가는 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로 이어서 보세요.</p>';
+window._r=(u*100).toFixed(0)+'% 가격 인상: 손님이 '+drop.toFixed(1)+'% 줄어도 이익은 그대로';}
+['p','c','q','u'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="고정비는 그대로라고 보고 판매량에 따라 바뀌는 이익만 비교한 단순 계산입니다. 실제 손님 반응은 업종·경쟁 상황에 따라 달라지며 수익을 보장하지 않습니다.")

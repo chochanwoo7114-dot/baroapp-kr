@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 업무 자동화 절감 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="AI 도구를 쓸 직원 수, 한 사람이 일주일에 아끼는 시간, 시간당 인건비, 도구 월 구독료와 도입 비용을 넣으면 한 달·1년에 아끼는 돈과 본전 회수 기간을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/airoi/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="AI 업무 자동화 절감 계산기 — 설치 없이 바로"><meta property="og:description" content="AI 도구를 쓸 직원 수, 한 사람이 일주일에 아끼는 시간, 시간당 인건비, 도구 월 구독료와 도입 비용을 넣으면 한 달·1년에 아끼는 돈과 본전 회수 기간을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/airoi/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI 업무 자동화 절감 계산기 — 바로앱", "url": "https://baroapp.kr/apps/airoi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="airoi">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>AI 업무 자동화 절감 계산기</h1><p>AI 도구를 쓸 직원 수, 한 사람이 일주일에 아끼는 시간, 시간당 인건비, 도구 월 구독료와 도입 비용을 넣으면 한 달·1년에 아끼는 돈과 본전 회수 기간을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="pp">AI 도구를 쓸 직원 수(명)</label><input id="pp" inputmode="numeric" value="5"></div>
+<div class="field"><label for="hs">한 사람이 일주일에 아끼는 시간(시간)</label><input id="hs" inputmode="decimal" value="3"><small>보고서 초안·메일·회의록·자료 정리 등</small></div></div>
+<div class="row2"><div class="field"><label for="hc">시간당 인건비(원)</label><input id="hc" inputmode="numeric" value="25,000"><small>월급 ÷ 209시간 + 4대보험 등을 더한 값</small></div>
+<div class="field"><label for="ad">실제로 꾸준히 쓰는 비율(%)</label><input id="ad" inputmode="numeric" value="70"></div></div>
+<div class="row2"><div class="field"><label for="sub">1인당 도구 월 구독료(원)</label><input id="sub" inputmode="numeric" value="30,000"><small>쓰려는 도구의 요금표에서 확인해 넣으세요</small></div>
+<div class="field"><label for="set">처음 한 번 드는 비용(원)</label><input id="set" inputmode="numeric" value="1,000,000"><small>교육·설정·외주 등</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">아낀 시간을 인건비로 환산한 단순 추정이며, 실제 절감 효과나 수익을 보장하지 않습니다. 한 달은 52주÷12(약 4.33주)로 계산했고, 도구 요금은 업체마다 자주 바뀌니 공식 요금표를 확인해 넣으세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function n(i){return Math.max(0,BARO.num($(i).value))}
+function calc(){var pp=Math.round(n('pp')),hs=n('hs'),hc=n('hc'),ad=Math.min(100,n('ad'))/100,sub=n('sub'),st=n('set'),o=$('out');
+var hm=pp*hs*ad*52/12,val=hm*hc,cost=pp*sub,net=val-cost,yr=net*12-st,pb=net>0?st/net:Infinity;
+if(pp<=0){o.innerHTML='직원 수를 넣어 주세요.';window._r='';return;}
+o.innerHTML='<div>한 달에 아끼는 돈(구독료 뺀 값)</div><div class="big">'+(net<0?'−'+BARO.won(-net):BARO.won(net))+'</div><div>한 달 '+hm.toFixed(1)+'시간 절약 = 약 '+(hm/8).toFixed(1)+'일치 업무</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>아낀 시간의 인건비 가치</td><td>'+BARO.won(val)+'/월</td></tr><tr><td>도구 구독료</td><td>−'+BARO.won(cost)+'/월</td></tr><tr><td>첫해 순이익(도입 비용 뺌)</td><td>'+(yr<0?'−'+BARO.won(-yr):BARO.won(yr))+'</td></tr><tr><td>도입 비용 회수</td><td>'+(isFinite(pb)?'약 '+pb.toFixed(1)+'개월':'회수 안 됨')+'</td></tr><tr><td>본전이 되는 최소 절약 시간</td><td>1인 주 '+(hc>0&&ad>0?(sub/(hc*ad*52/12)).toFixed(2):'-')+'시간</td></tr></table>'+
+(net<=0?'<div>⚠️ 지금 조건으로는 구독료가 더 커요. 쓰는 사람을 줄이거나 반복 업무가 많은 사람부터 시작해 보세요.</div>':'')+
+'<p>시간을 아낄 업무는 <a href="/apps/priority/">할 일 우선순위 정리</a>로 고르고, 회의 시간 비용은 <a href="/apps/meetcost/">회의 비용 계산기</a>로 함께 보세요.</p>';
+window._r='AI 도입하면 한 달 '+hm.toFixed(0)+'시간, '+BARO.won(Math.max(0,net))+' 절약'+(isFinite(pb)?' (본전 약 '+pb.toFixed(1)+'개월)':'');}
+['pp','hs','hc','ad','sub','set'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 AI 업무 자동화 절감 계산기 https://baroapp.kr/apps/airoi/');};
+$('shareBtn').onclick=function(){BARO.share('AI 업무 자동화 절감 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단위 변환기(근·돈·자 포함) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="길이·무게·부피·온도·속도·데이터 용량을 한 번에 바꿉니다. 고기 1근, 금 1돈, 1자 같은 한국 전통 단위도 g·cm로 바로 바꿔 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/unitconv/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="단위 변환기(근·돈·자 포함) — 설치 없이 바로"><meta property="og:description" content="길이·무게·부피·온도·속도·데이터 용량을 한 번에 바꿉니다. 고기 1근, 금 1돈, 1자 같은 한국 전통 단위도 g·cm로 바로 바꿔 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/unitconv/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "단위 변환기(근·돈·자 포함) — 바로앱", "url": "https://baroapp.kr/apps/unitconv/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="unitconv">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>단위 변환기(근·돈·자 포함)</h1><p>길이·무게·부피·온도·속도·데이터 용량을 한 번에 바꿉니다. 고기 1근, 금 1돈, 1자 같은 한국 전통 단위도 g·cm로 바로 바꿔 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>종류</label><div class="chips" id="cat"></div></div>
+<div class="row2"><div class="field"><label for="v">값</label><input id="v" inputmode="decimal" value="1"></div>
+<div class="field"><label for="u">단위</label><select id="u"></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">근·돈·자·되 같은 전통 단위는 흔히 쓰는 환산값(고기 1근 600g, 금 1돈 3.75g, 1자 약 30.3cm, 1되 약 1.8L)을 썼습니다. 지역·품목에 따라 다르게 쓰는 경우가 있고, 거래·계량에는 법정 단위(g·m·L)를 쓰세요. 데이터 용량은 1KB=1,024B 기준입니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var C={'무게':[['g',1],['kg',1000],['mg',0.001],['t(톤)',1e6],['근(고기 600g)',600],['근(채소 375g)',375],['돈(3.75g)',3.75],['냥(37.5g)',37.5],['관(3.75kg)',3750],['lb(파운드)',453.59237],['oz(온스)',28.349523125]],
+'길이':[['m',1],['cm',0.01],['mm',0.001],['km',1000],['자(30.3cm)',0.30303],['치(3.03cm)',0.030303],['리(약 393m)',392.727],['inch(인치)',0.0254],['ft(피트)',0.3048],['yd(야드)',0.9144],['mile(마일)',1609.344]],
+'부피':[['L',1],['mL',0.001],['㎥',1000],['되(1.8L)',1.8039],['말(18L)',18.039],['홉(180mL)',0.18039],['컵(200mL)',0.2],['gal(미국 갤런)',3.785411784],['fl oz(미국)',0.0295735295625]],
+'속도':[['km/h',1],['m/s',3.6],['mph',1.609344],['노트(kn)',1.852]],
+'데이터':[['B',1],['KB',1024],['MB',1048576],['GB',1073741824],['TB',1099511627776],['bit',0.125]],
+'온도':[['℃',0],['℉',0],['K',0]]},K=Object.keys(C),CI='무게';
+$('cat').innerHTML=K.map(function(k){return '<button type="button" class="chip" aria-pressed="'+(k===CI)+'">'+k+'</button>'}).join('');
+function fill(d){$('u').innerHTML=C[CI].map(function(x,i){return '<option value="'+i+'"'+(i===d?' selected':'')+'>'+x[0]+'</option>'}).join('');}
+var DEF={'무게':4,'길이':4,'부피':3,'속도':0,'데이터':3,'온도':0};fill(DEF[CI]);
+$('cat').onclick=function(e){var b=e.target.closest('button');if(!b)return;CI=b.textContent;[].forEach.call($('cat').children,function(c){c.setAttribute('aria-pressed',c===b)});fill(DEF[CI]);calc();};
+function f(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a<0.0001||a>=1e12))return x.toExponential(4);return (+x.toPrecision(8)).toLocaleString('ko-KR',{maximumFractionDigits:6});}
+function calc(){var v=parseFloat(String($('v').value).replace(/,/g,'')),ui=+$('u').value,L=C[CI],o=$('out'),rows='',from=L[ui][0];
+if(!isFinite(v)){o.innerHTML='값을 숫자로 넣어 주세요.';window._r='';return;}
+var res=[];if(CI==='온도'){var c=ui===0?v:ui===1?(v-32)*5/9:v-273.15;res=[c,c*9/5+32,c+273.15];}else{var base=v*L[ui][1];res=L.map(function(x){return base/x[1]});}
+L.forEach(function(x,i){if(i!==ui)rows+='<tr><td>'+x[0]+'</td><td>'+f(res[i])+'</td></tr>';});
+var j=ui===0?1:0;o.innerHTML='<div>'+f(v)+' '+BARO.esc(from)+'</div><div class="big">= '+f(res[j])+' '+L[j][0]+'</div><table><tr><th>단위</th><th>값</th></tr>'+rows+'</table>'+
+'<p>넓이(평·㎡)는 <a href="/apps/pyeong/">평수 ↔ 제곱미터 변환</a>, 화면 크기는 <a href="/apps/aspect/">화면 비율·해상도 계산기</a>에서 바꿔 보세요.</p>';
+window._r=f(v)+' '+from+' = '+f(res[j])+' '+L[j][0];}
+$('v').addEventListener('input',calc);$('u').addEventListener('change',calc);calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 단위 변환기(근·돈·자 포함) https://baroapp.kr/apps/unitconv/');};
+$('shareBtn').onclick=function(){BARO.share('단위 변환기(근·돈·자 포함) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

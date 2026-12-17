@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>증여세 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="누구에게서 얼마를 받는지, 10년 안에 같은 사람에게 이미 받은 돈이 있는지 넣으면 증여재산공제를 뺀 과세표준과 대략의 증여세, 신고세액공제 후 낼 세금을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/giftax/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="증여세 계산기 — 설치 없이 바로"><meta property="og:description" content="누구에게서 얼마를 받는지, 10년 안에 같은 사람에게 이미 받은 돈이 있는지 넣으면 증여재산공제를 뺀 과세표준과 대략의 증여세, 신고세액공제 후 낼 세금을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/giftax/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "증여세 계산기 — 바로앱", "url": "https://baroapp.kr/apps/giftax/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="giftax">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>증여세 계산기</h1><p>누구에게서 얼마를 받는지, 10년 안에 같은 사람에게 이미 받은 돈이 있는지 넣으면 증여재산공제를 뺀 과세표준과 대략의 증여세, 신고세액공제 후 낼 세금을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>주는 사람과의 관계</label><div class="chips" id="rel"></div><small>공제 한도는 10년 동안 합친 금액 기준이며, 부모는 아버지·어머니를 합쳐서 봅니다.</small></div>
+<div class="row2"><div class="field"><label for="amt">이번에 받는 금액(원)</label><input id="amt" inputmode="numeric" value="100,000,000"></div>
+<div class="field"><label for="pri">10년 안에 같은 쪽에서 이미 받은 금액(원)</label><input id="pri" inputmode="numeric" value="0"></div></div>
+<div class="row2"><div class="field"><label for="ded">증여재산공제(원)</label><input id="ded" inputmode="numeric" value="50,000,000"><small>관계를 고르면 일반적인 한도가 들어가요. 혼인·출산 공제 등은 직접 더해 넣으세요.</small></div>
+<div class="field"><label><input type="checkbox" id="gs" style="width:auto"> 조부모 → 손자녀(세대 건너뛰기, 30% 할증)</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 대략 계산이며 세무 상담이나 투자 권유가 아닙니다. 세율표(10~50%, 누진공제)와 공제 한도는 작성 시점 기준 예시로, 법 개정·부담부증여·재산 평가 방법·할증 세부 규정에 따라 달라집니다. 실제 신고 전에 국세청 홈택스나 세무사에게 꼭 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var R=[['배우자',600000000],['부모 → 성인 자녀',50000000],['부모 → 미성년 자녀',20000000],['자녀 → 부모',50000000],['기타 친족',10000000],['남(친족 아님)',0]],RI=1;
+$('rel').innerHTML=R.map(function(x,i){return '<button type="button" class="chip" aria-pressed="'+(i===RI)+'" data-i="'+i+'">'+x[0]+'</button>'}).join('');
+$('rel').onclick=function(e){var b=e.target.closest('button');if(!b)return;RI=+b.dataset.i;[].forEach.call($('rel').children,function(c){c.setAttribute('aria-pressed',c===b)});$('ded').value=R[RI][1].toLocaleString('ko-KR');calc();};
+var B=[[1e8,.1,0],[5e8,.2,1e7],[1e9,.3,6e7],[3e9,.4,1.6e8],[Infinity,.5,4.6e8]];
+function tax(x){if(x<=0)return 0;for(var i=0;i<B.length;i++)if(x<=B[i][0])return x*B[i][1]-B[i][2];}
+function rate(x){for(var i=0;i<B.length;i++)if(x<=B[i][0])return B[i][1]*100;}
+function calc(){var a=Math.max(0,BARO.num($('amt').value)),p=Math.max(0,BARO.num($('pri').value)),d=Math.max(0,BARO.num($('ded').value)),g=$('gs').checked,o=$('out');
+var base=Math.max(0,a+p-d),bp=Math.max(0,p-d),t1=tax(base),t0=tax(bp),m=g?1.3:1,cal=Math.max(0,(t1-t0)*m),cr=Math.round(cal*0.03),pay=Math.max(0,cal-cr);
+o.innerHTML='<div>신고 기한 안에 신고하면 낼 증여세(대략)</div><div class="big">'+BARO.won(pay)+'</div><div>받는 금액 대비 '+(a?(pay/a*100).toFixed(1):'0')+'% · 적용 최고 구간 '+(base>0?rate(base):0)+'%</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>10년 합산 증여액</td><td>'+BARO.won(a+p)+'</td></tr><tr><td>증여재산공제</td><td>−'+BARO.won(Math.min(d,a+p))+'</td></tr><tr><td>과세표준</td><td>'+BARO.won(base)+'</td></tr><tr><td>산출세액'+(p?' (이전 증여분 세액 '+BARO.won(t0*m)+' 뺌)':'')+(g?' · 30% 할증':'')+'</td><td>'+BARO.won(cal)+'</td></tr><tr><td>신고세액공제 3%</td><td>−'+BARO.won(cr)+'</td></tr><tr><td><b>낼 세금</b></td><td><b>'+BARO.won(pay)+'</b></td></tr></table>'+
+(base===0?'<div>✅ 공제 한도 안이라 낼 세금이 없어요. 그래도 신고해 두면 나중에 자금 출처를 설명하기 쉬워요.</div>':'')+
+'<p>집을 살 때 세금은 <a href="/apps/acqtax/">주택 취득세 계산기</a>, 팔 때는 <a href="/apps/cgtax/">부동산 양도소득세 계산기</a>로 이어서 보세요.</p>';
+window._r=R[RI][0]+'에게 '+BARO.won(a)+' 받으면 증여세 약 '+BARO.won(pay);}
+['amt','pri','ded','gs'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 증여세 계산기 https://baroapp.kr/apps/giftax/');};
+$('shareBtn').onclick=function(){BARO.share('증여세 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

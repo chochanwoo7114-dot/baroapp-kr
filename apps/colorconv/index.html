@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>색상 코드 변환기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="HEX(#0F2347)나 RGB 값을 넣으면 RGB·HSL·CMYK 값으로 바꾸고, 같은 색의 밝은 톤·어두운 톤 9단계 팔레트와 보색을 만들어 클릭 한 번에 복사할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/colorconv/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="색상 코드 변환기 — 설치 없이 바로"><meta property="og:description" content="HEX(#0F2347)나 RGB 값을 넣으면 RGB·HSL·CMYK 값으로 바꾸고, 같은 색의 밝은 톤·어두운 톤 9단계 팔레트와 보색을 만들어 클릭 한 번에 복사할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/colorconv/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "색상 코드 변환기 — 바로앱", "url": "https://baroapp.kr/apps/colorconv/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="colorconv">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>색상 코드 변환기</h1><p>HEX(#0F2347)나 RGB 값을 넣으면 RGB·HSL·CMYK 값으로 바꾸고, 같은 색의 밝은 톤·어두운 톤 9단계 팔레트와 보색을 만들어 클릭 한 번에 복사할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="hx">색상 코드 (HEX 또는 RGB)</label><input id="hx" value="#0F2347"><small>예: #E5B324, 229,179,36, rgb(15,35,71)</small></div>
+<div class="field"><label for="pk">색 고르기</label><input type="color" id="pk" value="#0f2347" style="height:48px;padding:4px"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">CMYK 값은 화면 색(RGB)을 단순 공식으로 바꾼 참고값입니다. 실제 인쇄 색은 종이·잉크·인쇄소 색상 설정(ICC 프로파일)에 따라 달라지니 중요한 인쇄물은 인쇄소 교정본으로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function parse(s){s=String(s).trim();var m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);if(m){var h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)});}
+var n=s.match(/\d+(\.\d+)?/g);if(n&&n.length===3){n=n.map(Number);if(n.every(function(x){return x>=0&&x<=255}))return n.map(Math.round);}return null;}
+function hex(c){return '#'+c.map(function(x){return ('0'+Math.round(x).toString(16)).slice(-2)}).join('').toUpperCase();}
+function hsl(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360;}return [Math.round(h),Math.round(s*100),Math.round(l*100)];}
+function cmyk(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];return [(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(function(x){return Math.round(x*100)});}
+function mix(c,t,a){return c.map(function(x,i){return x+(t[i]-x)*a});}
+var V={};function calc(){var c=parse($('hx').value),o=$('out');if(!c){o.innerHTML='HEX(#RRGGBB) 또는 R,G,B(0~255) 형식으로 넣어 주세요.';window._r='';return;}
+$('pk').value=hex(c).toLowerCase();var H=hsl(c),K=cmyk(c),cp=c.map(function(x){return 255-x});
+V={hex:hex(c),rgb:'rgb('+c.join(', ')+')',hsl:'hsl('+H[0]+', '+H[1]+'%, '+H[2]+'%)',cmyk:'C'+K[0]+' M'+K[1]+' Y'+K[2]+' K'+K[3],comp:hex(cp)};
+var pal=[.8,.6,.4,.2,0].map(function(a){return mix(c,[255,255,255],a)}).concat([.2,.4,.6,.8].map(function(a){return mix(c,[0,0,0],a)}));
+o.innerHTML='<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="width:72px;height:72px;border-radius:16px;background:'+V.hex+';border:1px solid #cfd6e4"></div><div><div class="big">'+V.hex+'</div><div>'+V.rgb+'</div></div></div>'+
+'<table><tr><th>형식</th><th>값</th></tr>'+[['HEX','hex'],['RGB','rgb'],['HSL','hsl'],['CMYK(인쇄 참고)','cmyk'],['보색','comp']].map(function(x){return '<tr><td>'+x[0]+'</td><td><button type="button" class="btn ghost" data-c="'+V[x[1]]+'" style="padding:6px 10px">'+V[x[1]]+'</button></td></tr>'}).join('')+'</table>'+
+'<div style="margin-top:12px">밝은 톤 → 어두운 톤 (누르면 복사)</div><div style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:6px">'+pal.map(function(p){var h=hex(p),l=hsl(p)[2];return '<button type="button" data-c="'+h+'" title="'+h+'" style="height:44px;border:1px solid #cfd6e4;border-radius:8px;background:'+h+';color:'+(l>55?'#000':'#fff')+';font-size:10px;cursor:pointer;padding:0;overflow:hidden">'+h.slice(1)+'</button>'}).join('')+'</div>'+
+'<p>글자가 잘 읽히는지는 <a href="/apps/contrast/">글자색·배경색 대비 검사기</a>, 인쇄 해상도는 <a href="/apps/printdpi/">인쇄 해상도(DPI) 계산기</a>로 확인하세요.</p>';
+window._r='색상 '+V.hex+' = '+V.rgb+' · '+V.hsl+' · '+V.cmyk;}
+$('out').onclick=function(e){var b=e.target.closest('[data-c]');if(b)BARO.copy(b.dataset.c);};
+$('hx').addEventListener('input',calc);$('pk').addEventListener('input',function(){$('hx').value=this.value.toUpperCase();calc();});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 색상 코드 변환기 https://baroapp.kr/apps/colorconv/');};
+$('shareBtn').onclick=function(){BARO.share('색상 코드 변환기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
