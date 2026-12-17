@@ -22,7 +22,7 @@
   ];
   var DROP_IDS = ['gip-mk', 'gip-saju', 'gip-badge-appx', 'gip-next', 'gip-only30', 'gip-faq30', 'gip-growth', 'gip-prods', 'gip-slogan', 'gip-note', 'gip-end', 'gid5'];
   var BOTTOM = [['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-intake', '상담 접수'], ['gip-desk', '안내 데스크'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
-  var BOXNAME = ['주요 서비스', '자세히 알아보기', '더 알아보기'];
+  var BOXNAME = ['주요 서비스', '자세히 알아보기', ''];
 
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
   function injected(e) { return e.closest && e.closest('[id^=gip-],[id^=gph],[id^=gid],[id^=gw-],[id^=grn],.gbw,.gbw-row,dialog,body>header,body>nav,footer'); }
@@ -106,8 +106,8 @@
   }
   function makeBox(title, groups) { // groups: [[label, [nodes]]]
     var id = 'grn' + (++BOXN);
-    var box = D.createElement('section'); box.className = 'grn'; box.id = id; box.setAttribute('aria-label', title);
-    var h = '<div class="grn-h"><b>' + title.replace(/</g, '&lt;') + '</b></div><div class="grn-t" role="tablist">';
+    var box = D.createElement('section'); box.className = 'grn'; box.id = id; box.setAttribute('aria-label', title || '추가 안내');
+    var h = (title ? '<div class="grn-h"><b>' + title.replace(/</g, '&lt;') + '</b></div>' : '') + '<div class="grn-t" role="tablist">';
     groups.forEach(function (g, i) { h += '<button type="button" role="tab" title="' + String(g[2] || g[0]).replace(/"/g, '&quot;').replace(/</g, '&lt;') + '" id="' + id + 't' + i + '" aria-controls="' + id + 'p' + i + '" aria-selected="' + (i ? 'false' : 'true') + '" tabindex="' + (i ? -1 : 0) + '">' + g[0].replace(/</g, '&lt;') + '</button>'; });
     h += '</div><div class="grn-b"></div>';
     box.innerHTML = h;
@@ -178,12 +178,22 @@
         chunk.forEach(function (c) { nodes = nodes.concat(c.nodes); });
         groups.push([short(txt(chunk[0].head)), nodes, txt(chunk[0].head)]);
       }
+      // 홈별로 맨 앞에 둘 탭(대표 지시)
+      var fr = FIRST[KEY]; if (fr) for (var q = 1; q < groups.length; q++) if (fr.test(groups[q][2])) { groups.unshift(groups.splice(q, 1)[0]); break; }
       var anchor = part[0].nodes[0], parent = anchor.parentNode, mark = D.createComment('grn');
       parent.insertBefore(mark, anchor);
       var box = makeBox(BOXNAME[nb === 1 ? 0 : (b === nb - 1 ? 2 : b)], groups);
       box.setAttribute('data-main', '1');
       parent.insertBefore(box, mark); rm(mark);
     }
+  }
+
+  var FIRST = { 'intelcore.kr': /하나의 뉴스를 네 갈래로 읽는/ };
+  // 대표 도서 5권 상자는 박스들 맨 아래로(인텔코어)
+  function bookLast() {
+    var bk = D.getElementById('gip-book5'), all = D.querySelectorAll('.grn');
+    if (!bk || !all.length) return; var last = all[all.length - 1];
+    if (last.nextElementSibling !== bk) last.parentNode.insertBefore(bk, last.nextSibling);
   }
 
   // ── ③ 아래쪽 공통 안내 통합 ────────────
@@ -212,9 +222,9 @@
   }, true);
   W.addEventListener('hashchange', hash);
 
-  function run() { try { clean(); } catch (e) {} try { css(); group(); } catch (e) {} try { bottom(); } catch (e) {} }
+  function run() { try { clean(); } catch (e) {} try { css(); group(); } catch (e) {} try { bottom(); bookLast(); } catch (e) {} }
   run(); setTimeout(hash, 50);
-  setTimeout(function () { try { clean(); bottom(); } catch (e) {} }, 3500);
-  setTimeout(function () { try { clean(); bottom(); } catch (e) {} }, 7000);
+  setTimeout(function () { try { clean(); bottom(); bookLast(); } catch (e) {} }, 3500);
+  setTimeout(function () { try { clean(); bottom(); bookLast(); } catch (e) {} }, 7000);
   W.GIP_RENEW = { v: 1, key: KEY, run: run };
 })();

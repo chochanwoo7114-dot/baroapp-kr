@@ -4,7 +4,7 @@
    - 메뉴를 누르면 해당 상자들이 펼쳐집니다. Esc·바깥 누름·닫기 버튼으로 닫힙니다.
    - 주소 #gip-desk 처럼 메뉴 안 상자를 가리키는 링크를 누르면 그 메뉴가 열리고 그 상자로 이동합니다. */
 (function () {
-  if (window.__gipHub) return; window.__gipHub = '1.30';
+  if (window.__gipHub) return; window.__gipHub = '1.31';
   var D = document;
   var HM = [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개 퀀텀'],
@@ -227,7 +227,7 @@
     if (D.getElementById('gip-book5')) return;
     if (!D.getElementById('gip-book5-css')) { var st = D.createElement('style'); st.id = 'gip-book5-css'; st.textContent = B5CSS; D.head.appendChild(st); }
     var c = D.createElement('section'); c.id = 'gip-book5'; c.setAttribute('aria-labelledby', 'gip-book5-h');
-    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">표지가 완성된 대표 도서 5권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
+    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">집필이 완성된 대표 도서 5권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
       '<div class="g">' + B5.map(bookCard).join('') + '</div>' +
       '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 문의 02-783-3114</p>';
     wire(c);
