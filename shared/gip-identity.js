@@ -100,7 +100,7 @@
     '#gid5 .gp a.go:hover{filter:brightness(1.1)}' +
     '@media(max-width:700px){#gid5 .gt{display:flex!important;overflow-x:auto;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}#gid5 .gt button{flex:0 0 auto}#gid5 .gp{padding:18px 14px}#gid5 .gh b{font-size:20px}}';
   D.head.appendChild(st);
-  D.documentElement.classList.add('gid-on');
+  D.documentElement.classList.add('gid-on'); D.documentElement.style.setProperty('--gid-a', A);
 
   // ---- 핵심 메뉴 5 상자 ----
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -143,6 +143,6 @@
     box.querySelector('.gt').addEventListener('keydown', function (ev) { var b = ev.target.closest('[role=tab]'); if (!b) return; var i = +b.id.slice(4), n = picks.length; if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { i = (i + (ev.key === 'ArrowRight' ? 1 : n - 1)) % n; show(i); D.getElementById('gidt' + i).focus(); ev.preventDefault(); } });
     show(0);
   }
-  if (D.readyState === 'complete') setTimeout(build, 400); else addEventListener('load', function () { setTimeout(build, 400); });
-  window.GIP_IDENTITY = { v: 1, key: key };
+  // v2: 핵심 메뉴 5 상자는 gip-renew.js 의 메뉴 상자로 대체
+  window.GIP_IDENTITY = { v: 2, key: key };
 })();

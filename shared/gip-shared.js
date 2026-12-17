@@ -147,7 +147,7 @@
       var at = tops.filter(function (el) { return !tops.some(function (o) { return o !== el && o.contains(el); }); })[0];
       if (at && at.parentNode) at.parentNode.insertBefore(box, at.nextSibling); else document.body.insertBefore(box, document.body.firstChild);
     }
-    function go() { if (window.GIP_MK) return render(); var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/mk_today.js?d=' + stamp; s.async = true; s.onload = render; document.head.appendChild(s); }
+    function go() { return; if (window.GIP_MK) return render(); var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/mk_today.js?d=' + stamp; s.async = true; s.onload = render; document.head.appendChild(s); }
     if (document.readyState === 'complete') setTimeout(go, 300); else window.addEventListener('load', function () { setTimeout(go, 300); });
   } catch (e) {}
 })();
@@ -637,14 +637,14 @@
       var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
     }
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { moreBanners(); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { sajuBox(); } catch (e) {} try { baroBox(); setTimeout(baroBox, 2000); setTimeout(baroBox, 5000); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
 /* GIP 패밀리 공통 부록: AI 배지 아카데미 링크 (2026-12-10) */
 (function () {
   function add() {
-    if (document.getElementById('gip-badge-appx') || /\/academy\/ai-badges/.test(location.pathname)) return;
+    return; if (document.getElementById('gip-badge-appx') || /\/academy\/ai-badges/.test(location.pathname)) return;
     var st = document.createElement('style'); st.id = 'gip-badge-appx-css';
     st.textContent = '#gip-badge-appx{max-width:1060px;margin:32px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif}#gip-badge-appx a{display:flex;gap:16px;align-items:center;flex-wrap:wrap;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0f2a4a,#7c2d12);border-radius:18px;padding:20px 22px;box-sizing:border-box;max-width:100%}#gip-badge-appx b{font-size:20px;display:block}#gip-badge-appx small{opacity:.88;font-size:14px;display:block;word-break:keep-all}#gip-badge-appx .go{margin-left:auto;background:#fde68a;color:#111;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;white-space:nowrap}';
     document.head.appendChild(st);
@@ -662,7 +662,7 @@
   function k() { return location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, ''); }
   function e(t) { return String(t).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
   function add() {
-    var d = NX[k()]; if (!d || document.getElementById('gip-next')) return;
+    return; var d = NX[k()]; if (!d || document.getElementById('gip-next')) return;
     var st = document.createElement('style'); st.id = 'gip-next-css';
     st.textContent = '#gip-next{max-width:1060px;margin:32px auto 8px;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a}#gip-next .nx{border:1px solid #e2e8f0;border-radius:18px;background:#fff;padding:20px;box-sizing:border-box}#gip-next h3{margin:0 0 12px;font-size:20px}#gip-next ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;list-style:none;margin:0 0 14px;padding:0}#gip-next li{background:#f8fafc;border-radius:12px;padding:12px;word-break:keep-all}#gip-next li b{display:block;font-size:12px;color:#b45309}#gip-next .pt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}#gip-next .pt a{background:#0f2a4a;color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700}#gip-next .pt a.bd{background:#fde68a;color:#111}';
     document.head.appendChild(st);
@@ -676,7 +676,7 @@
 
 /* 비즈오토 PDF→엑셀 정리기 안내 (2026-12-10, 해외 1인 창업 사례 검증 후 적용) */
 (function () {
-  var ON = { 'bizauto.co.kr': 1, 'baroapp.kr': 1, 'intelcore.kr/solo': 1, 'policyfund.co.kr': 1, 'matgimai.com': 1, 'bojo24.co.kr': 1 };
+  var ON = { 'bizauto.co.kr': 1 };
   function k() { return location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, ''); }
   function add() {
     if (!ON[k()] || document.getElementById('gip-pdfx')) return;
@@ -690,7 +690,7 @@
 
 /* 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 홈 1:1 적용 (2026-12-13) */
 (function () {
-  if (document.getElementById('gip-growth-js')) return;
+  return; if (document.getElementById('gip-growth-js')) return;
   var s = document.createElement('script'); s.id = 'gip-growth-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/growth24.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
@@ -704,14 +704,14 @@
 
 /* GIP ONLY 30 — AI 에이전트 비서 시대, GIP만 할 수 있는 서비스 30 (2026-12-15) */
 (function () {
-  if (document.getElementById('gip-only30-js')) return;
+  return; if (document.getElementById('gip-only30-js')) return;
   var s = document.createElement('script'); s.id = 'gip-only30-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-only30.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
 /* GIP SERVICE 100 — 홈별 서비스 띠 + 에이전트 단톡방 룰 (2026-12-15) */
 (function () {
-  if (document.getElementById('gip-svc100-js') || window.GIP100) return;
+  return; if (document.getElementById('gip-svc100-js') || window.GIP100) return;
   var s = document.createElement('script'); s.id = 'gip-svc100-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-svc100.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
