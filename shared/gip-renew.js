@@ -22,7 +22,7 @@
   ];
   var DROP_IDS = ['gip-mk', 'gip-saju', 'gip-badge-appx', 'gip-next', 'gip-only30', 'gip-faq30', 'gip-growth', 'gip-prods', 'gip-slogan', 'gip-note', 'gip-end', 'gid5'];
   var BOTTOM = [['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-intake', '상담 접수'], ['gip-desk', '안내 데스크'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
-  var BOXNAME = ['주요 서비스', '자세히 알아보기', ''];
+  var BOXNAME = ['주요 서비스', '', ''];
 
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
   function injected(e) { return e.closest && e.closest('[id^=gip-],[id^=gph],[id^=gid],[id^=gw-],[id^=grn],.gbw,.gbw-row,dialog,body>header,body>nav,footer'); }
