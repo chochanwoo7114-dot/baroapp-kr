@@ -669,7 +669,7 @@
     var all = doc.body.getElementsByTagName('*');
     for (var i = 0; i < all.length; i++) {
       var e = all[i]; if (/^(SCRIPT|STYLE|LINK|META|BR|svg|path|OPTION)$/i.test(e.tagName)) continue;
-      if (e.closest && e.closest('#gbr,#gip-lang,#gip-lang-panel,.gsn,.aic,dialog')) continue;
+      if (e.closest && e.closest('#gbr,#gip-lang,#gip-lang-panel,.gsn,.aic,dialog,#gip-hub')) continue;
       var cs = W.getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute') continue;
       for (var k = 0; k < 4; k++) { var v = parseFloat(cs[props[k][0]]); if (v > GAPMAX) e.style.setProperty(props[k][1], GAPMAX + 'px', 'important'); }
       if ((cs.display.indexOf('grid') > -1 || cs.display.indexOf('flex') > -1) && parseFloat(cs.rowGap) > GAPMAX) e.style.setProperty('row-gap', GAPMAX + 'px', 'important');
