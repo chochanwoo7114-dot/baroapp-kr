@@ -565,15 +565,25 @@
     if (document.getElementById('gip-desk')) return;
     addCss('gip-desk-css', GD_CSS);
     var cur = famCur(), me = cur || FAM[0];
-    var others = FAM.filter(function (m) { return m !== me; }).slice(0, 26);
+    var others = FAM.filter(function (m) { return m !== me; });
     var st = String(me[1]);
     var sec = document.createElement('section'); sec.id = 'gip-desk'; sec.setAttribute('aria-labelledby', 'gip-desk-h');
-    sec.innerHTML = '<div class="gd-in"><div class="gd-top"><div class="gd-tt"><small>GIP FAMILY CUSTOMER DESK</small><h2 id="gip-desk-h">GIP 패밀리 소비자 안내 데스크</h2><p>24개 홈 어디에서든 같은 창구로 안내해 드립니다. 아래에서 필요한 홈을 바로 고르세요.</p></div>' +
+    sec.innerHTML = '<div class="gd-in"><div class="gd-top"><div class="gd-tt"><small>GIP FAMILY CUSTOMER DESK</small><h2 id="gip-desk-h">GIP 패밀리 소비자 안내 데스크</h2><p>' + FAM.length + '개 홈 어디에서든 같은 창구로 안내해 드립니다. 아래에서 필요한 홈을 바로 고르세요.</p></div>' +
       '<a class="gd-here" href="' + esc(me[0]) + '" style="' + esc(st) + '" aria-label="' + esc((cur ? '지금 보고 계신 곳: ' : '') + me[3] + ' ' + me[2]) + '"><span class="mk"><img src="' + esc(me[5]) + '" alt="" width="48" height="48" decoding="async"></span><span class="lg"><em>' + esc(me[2]) + '</em><b>' + esc(me[3]) + '</b><span>' + esc(me[4]) + '</span></span></a></div>' +
       gdGrid(others, 'GIP 패밀리 ' + others.length + '곳') +
       '<div class="gd-op"><span><b>GIP 운영</b>국회일보사 · 대표 조찬우 · 서울 강남구 강남대로92길 31, 6층 107호 · 대표전화 <a href="tel:027833114">02-783-3114</a> / <a href="tel:027835114">02-783-5114</a></span><span><b>각 홈 상품 판매 대행사</b>지팍스(GIPAX)</span></div><div class="gd-ct" role="region" aria-label="GIP 패밀리 연락처"><b class="gd-ct-h">문의 연락처</b><ul><li><span>대표전화</span><a href="tel:027833114">02-783-3114</a></li><li><span>대표전화</span><a href="tel:027835114">02-783-5114</a></li><li><span>상품개발실</span><a href="tel:027827114">02-782-7114</a></li><li><span>제휴 / 협력 문의</span><a href="tel:027837373">02-783-7373</a></li><li><span>소비자 불만 신고</span><a href="tel:027832999">02-783-2999</a></li><li><span>해외 협력 문의</span><a href="tel:027833353">02-783-3353</a></li><li><span>이메일</span><a href="mailto:news@dailypress.co.kr">news@dailypress.co.kr</a></li></ul></div><div class="gd-sf" id="gip-safe" role="region" aria-label="구독·환불 안심 약속"><b class="gd-sf-h">구독·환불 안심 약속</b><ol><li><b>해지는 언제든, 위약금 없이</b><span>해지하면 다음 결제일부터 청구하지 않습니다.</span></li><li><b>결제 전에 먼저 안내</b><span>가격(부가세 포함 여부)·포함 범위·결제 주기를 결제 전에 알려 드립니다.</span></li><li><b>갱신 7일 전 알림</b><span>정기 결제는 다음 결제 7일 전에 미리 알려 드립니다.</span></li><li><b>7일 안 청약철회</b><span>전자상거래법에 따라 구매 후 7일 안에 철회할 수 있습니다. 디지털 콘텐츠는 내려받거나 이용을 시작한 뒤에는 제한될 수 있으며, 결제 전에 알려 드립니다.</span></li><li><b>불만은 바로 접수</b><span>소비자 불만 신고 <a href="tel:027832999">02-783-2999</a> · <a href="mailto:news@dailypress.co.kr?subject=%5B%EC%86%8C%EB%B9%84%EC%9E%90%20%EB%B6%88%EB%A7%8C%5D">news@dailypress.co.kr</a> — 영업일 1일 안에 1차 답변</span></li><li><b>그래도 해결이 안 되면</b><span>한국소비자원 1372 소비자상담센터에 도움을 요청하실 수 있습니다.</span></li></ol></div></div>';
     var ft = document.querySelector('body > footer') || document.querySelector('footer'), nv = document.querySelector('nav.gip-family');
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else if (nv && nv.parentNode) nv.parentNode.insertBefore(sec, nv.nextSibling); else document.body.appendChild(sec);
+    deskBottom(0);
+  }
+  // 2026-12-18: 소비자 안내 데스크는 모든 홈에서 본문 맨 아래(바닥글 바로 위) — 다른 상자가 늦게 붙어도 다시 맨 아래로
+  function deskBottom(n) {
+    var d = document.getElementById('gip-desk'); if (!d) return;
+    var fts = [].slice.call(document.querySelectorAll('footer')).filter(function (f) { return !d.contains(f) && !f.closest('#gip-desk,#gip-ai100,nav'); });
+    var ft = document.querySelector('body > footer') || fts.pop();
+    if (ft && ft.parentNode) { var p = ft.previousElementSibling; while (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.id === 'gbw-spacer')) p = p.previousElementSibling; if (p !== d) ft.parentNode.insertBefore(d, ft); }
+    else { var last = document.body.lastElementChild; while (last && (last.tagName === 'SCRIPT' || last.tagName === 'STYLE')) last = last.previousElementSibling; if (last !== d) document.body.appendChild(d); }
+    if (n < 30) setTimeout(function () { deskBottom(n + 1); }, 600);
   }
   function hubTop(n) {
     if (location.hostname.replace(/^www\./, '') !== 'globalinvestpartner.com' || !/^\/(index\.html)?$/.test(location.pathname)) return;
@@ -642,7 +652,7 @@
       var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
     }
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=3'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=4'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 

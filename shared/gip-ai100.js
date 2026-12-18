@@ -132,8 +132,10 @@
       '<p class="a-ft">앱 없이 시작: 전화 <a href="tel:027833114">02-783-3114</a> · 문자 <a href="sms:01045996114">010-4599-6114</a>. 이 비서는 안내와 요청문 작성을 돕고, 결제·전송·예약은 대신 실행하지 않습니다. 투자·법률·세무 내용은 일반 정보이며 전문가 판단을 대신하지 않습니다. 설정은 이 기기에만 저장됩니다.</p></div>';
     var ft = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop();
     // 2026-12-18: 26개 홈 모두 본문 맨 아래(바닥글 바로 위)에 배치
-    if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else D.body.appendChild(sec);
-    var keep = 0; (function stay() { var f2 = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop(); if (f2 && f2.previousElementSibling !== sec && f2.parentNode) { var p = f2.previousElementSibling; while (p && /^(gbw-spacer)$/.test(p.id)) p = p.previousElementSibling; if (p !== sec) f2.parentNode.insertBefore(sec, f2); } if (++keep < 12) setTimeout(stay, 700); })();
+    // 2026-12-18: 소비자 안내 데스크가 맨 아래, AI 비서 상자는 그 바로 위
+    function anchor() { return D.getElementById('gip-desk') || D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop(); }
+    var ft0 = anchor(); if (ft0 && ft0.parentNode) ft0.parentNode.insertBefore(sec, ft0); else D.body.appendChild(sec);
+    var keep = 0; (function stay() { var f2 = anchor(); if (f2 && f2.parentNode) { var p = f2.previousElementSibling; while (p && (/^(gbw-spacer)$/.test(p.id) || p.tagName === 'SCRIPT' || p.tagName === 'STYLE')) p = p.previousElementSibling; if (p !== sec) f2.parentNode.insertBefore(sec, f2); } if (++keep < 24) setTimeout(stay, 700); })();
     var more = sec.querySelector('.a-more'), tabs = sec.querySelector('.a-tabs'), grid = sec.querySelector('.a-g'), note = sec.querySelector('.a-n'), q = sec.querySelector('.a-q'), cur = f;
     var order = [f].concat(C.map(function (_, i) { return i; }).filter(function (i) { return i !== f; }));
     tabs.innerHTML = '<button type="button" data-c="all" aria-selected="false">전체 ' + TOTAL + '</button>' + order.map(function (i) { return '<button type="button" role="tab" data-c="' + i + '" aria-selected="' + (i === f) + '">' + esc(C[i][0]) + '</button>'; }).join('');
