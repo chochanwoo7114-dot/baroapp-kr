@@ -1,4 +1,4 @@
-/* GIP 폰 키트 v1 (2026-12-17) — 30개 홈 스마트폰 기반 기능
+/* GIP 폰 키트 v1 (2026-12-17) — 32개 홈 스마트폰 기반 기능
    공통 5: 홈 화면 추가 · 카톡/문자 공유 · 카메라·음성 공용 부품 · 일정 알림(캘린더) · 한 손 하단 메뉴(휴대폰 화면만)
    홈별 대표 도구: 아래 SITE 표. 사진·음성은 휴대폰 브라우저 안에서만 처리하고 서버로 보내지 않습니다.
    알림: 서버 푸시 대신 휴대폰 캘린더 반복 알림(.ics) — 받는 사람이 직접 추가·삭제. */
@@ -10,7 +10,7 @@
   var TEL = '02-783-3114';
   // 홈 키 → [홈 이름, 대표 도구, 도구 제목, 한 줄 설명, (알림 제목), (알림 주기 D/W/M)]
   var SITE = {
-    'globalinvestpartner.com': ['GIP 지주', 'key', '내 폰 GIP 키', '홈 화면에 아이콘 하나로 30개 홈과 최근 본 홈을 모읍니다.'],
+    'globalinvestpartner.com': ['GIP 지주', 'key', '내 폰 GIP 키', '홈 화면에 아이콘 하나로 32개 홈과 최근 본 홈을 모읍니다.'],
     'intelcore.kr': ['인텔코어', 'read', '아침 3분 귀로 듣기', '이 페이지 글을 휴대폰이 읽어 줍니다. 출근길에 이어폰으로 들으세요.', '인텔코어 아침 브리핑 듣기', 'D'],
     'intelcore.kr/qlens': ['큐렌즈', 'remind', '지표 공부 알림', '정한 요일에 지표 공부할 때가 됐다고 휴대폰 캘린더가 알려 줍니다(매매 신호 아님).', '큐렌즈 지표 공부 시간', 'W'],
     'chochanwoo7114-dot.github.io/gip-reserve': ['통합 구독', 'read', '한 손 듣기 모드', '칼럼·책 미리 보기를 휴대폰이 읽어 줍니다.', '조찬우 칼럼 읽는 시간', 'D'],
@@ -97,7 +97,7 @@
 
   // ── 홈별 대표 도구
   var T = {
-    key: function () { var rec = store.get('recent', []); modal('내 폰 GIP 키', '아이콘 하나로 30개 홈을 엽니다. 최근 본 홈은 이 휴대폰에만 기록됩니다.', '<button class="bt y" id="k1">홈 화면에 추가</button><a class="bt g" href="https://globalinvestpartner.com/">30개 홈 관문</a><ul class="ls">' + (rec.length ? rec.map(function (r) { return '<li><a href="' + esc(r[1]) + '">' + esc(r[0]) + '</a><small>' + esc(r[2]) + '</small></li>'; }).join('') : '<li>아직 기록이 없습니다. 다른 GIP 홈을 둘러보면 여기에 쌓입니다.</li>') + '</ul>', function (b) { b.querySelector('#k1').onclick = a2hs; }); },
+    key: function () { var rec = store.get('recent', []); modal('내 폰 GIP 키', '아이콘 하나로 32개 홈을 엽니다. 최근 본 홈은 이 휴대폰에만 기록됩니다.', '<button class="bt y" id="k1">홈 화면에 추가</button><a class="bt g" href="https://globalinvestpartner.com/">32개 홈 관문</a><ul class="ls">' + (rec.length ? rec.map(function (r) { return '<li><a href="' + esc(r[1]) + '">' + esc(r[0]) + '</a><small>' + esc(r[2]) + '</small></li>'; }).join('') : '<li>아직 기록이 없습니다. 다른 GIP 홈을 둘러보면 여기에 쌓입니다.</li>') + '</ul>', function (b) { b.querySelector('#k1').onclick = a2hs; }); },
     read: function () {
       if (!W.speechSynthesis) { toast('이 브라우저는 읽어 주기를 지원하지 않습니다.'); return; }
       modal('귀로 듣기', '휴대폰에 들어 있는 음성으로 이 페이지 글을 읽어 줍니다(데이터 거의 안 씀).', '<button class="bt y" id="r1">▶ 읽기 시작</button><button class="bt g" id="r2">■ 멈춤</button><label>빠르기</label><select id="r3"><option value="0.9">천천히</option><option value="1" selected>보통</option><option value="1.2">빠르게</option></select><button class="bt g" id="r4">⏰ 매일 듣기 알림</button>', function (b) {
@@ -236,7 +236,7 @@
   function sec() {
     if (D.getElementById('gph-sec')) return; var end = D.getElementById('gip-hye') || D.getElementById('gip-sec') || D.getElementById('gip-end') || D.querySelector('footer'); if (!end || !end.parentNode) return;
     var s = D.createElement('section'); s.id = 'gph-sec'; s.setAttribute('aria-label', '폰 도구함');
-    s.innerHTML = '<div class="w"><h2>📱 폰으로 바로 쓰는 ' + esc(S ? S[0] : 'GIP') + '</h2><p>앱 설치 없이 휴대폰 카메라·음성·캘린더로 바로 씁니다. 사진·음성은 휴대폰 안에서만 처리합니다.</p><div class="g"><button class="m" data-a="tool">' + esc(S ? S[2] : '내 폰 GIP 키') + '<small>' + esc(S ? S[3] : '30개 홈을 아이콘 하나로') + '</small></button><button data-a="home">📲 홈 화면 추가<small>앱처럼 아이콘으로</small></button><button data-a="share">💬 카톡 공유<small>링크 바로 보내기</small></button><button data-a="read">🔊 귀로 듣기<small>이 페이지 읽어 주기</small></button></div></div>';
+    s.innerHTML = '<div class="w"><h2>📱 폰으로 바로 쓰는 ' + esc(S ? S[0] : 'GIP') + '</h2><p>앱 설치 없이 휴대폰 카메라·음성·캘린더로 바로 씁니다. 사진·음성은 휴대폰 안에서만 처리합니다.</p><div class="g"><button class="m" data-a="tool">' + esc(S ? S[2] : '내 폰 GIP 키') + '<small>' + esc(S ? S[3] : '32개 홈을 아이콘 하나로') + '</small></button><button data-a="home">📲 홈 화면 추가<small>앱처럼 아이콘으로</small></button><button data-a="share">💬 카톡 공유<small>링크 바로 보내기</small></button><button data-a="read">🔊 귀로 듣기<small>이 페이지 읽어 주기</small></button></div></div>';
     s.addEventListener('click', function (e) { var t = e.target.closest('[data-a]'); if (!t) return; var a = t.dataset.a; if (a === 'home') a2hs(); else if (a === 'share') share(); else if (a === 'read') T.read(); else main(); });
     end.parentNode.insertBefore(s, end);
   }

@@ -1,5 +1,5 @@
 /* GIP 통합 상담 접수 (2026-12-15)
-   30개 홈 어디서 접수해도 한곳(대표 메일함)으로 모으고, 내용으로 담당 홈을 자동 배정한다.
+   32개 홈 어디서 접수해도 한곳(대표 메일함)으로 모으고, 내용으로 담당 홈을 자동 배정한다.
    전송: FormSubmit(무료) → chochanwoo7114@gmail.com, 제목에 [GIP 접수][담당 홈] 표기 */
 (function () {
   'use strict';
@@ -56,7 +56,7 @@
     if (D.getElementById('gip-intake')) return;
     var from = here();
     var sec = D.createElement('section'); sec.id = 'gip-intake'; sec.setAttribute('aria-labelledby', 'gip-intake-h');
-    sec.innerHTML = '<div class="i-in"><div><span class="i-k">GIP 통합 상담 접수 · 30개 홈 한 창구</span><h2 id="gip-intake-h">무엇이 필요하신지 한 번만 적어 주세요</h2><p class="i-ld">30개 홈 어디서 남기셔도 한곳으로 모이고, 내용에 맞는 담당 홈이 자동으로 정해집니다. 담당 에이전트가 정리한 뒤 사람이 확인하고 연락드립니다.</p><ul class="i-st"><li><b>①</b> 적으면 바로 담당 홈이 표시됩니다</li><li><b>②</b> 접수번호가 나오면 접수 완료</li><li><b>③</b> 담당 홈이 영업일 기준으로 연락드립니다</li><li><b>급하시면</b> 02-783-3114</li></ul></div>' +
+    sec.innerHTML = '<div class="i-in"><div><span class="i-k">GIP 통합 상담 접수 · 32개 홈 한 창구</span><h2 id="gip-intake-h">무엇이 필요하신지 한 번만 적어 주세요</h2><p class="i-ld">32개 홈 어디서 남기셔도 한곳으로 모이고, 내용에 맞는 담당 홈이 자동으로 정해집니다. 담당 에이전트가 정리한 뒤 사람이 확인하고 연락드립니다.</p><ul class="i-st"><li><b>①</b> 적으면 바로 담당 홈이 표시됩니다</li><li><b>②</b> 접수번호가 나오면 접수 완료</li><li><b>③</b> 담당 홈이 영업일 기준으로 연락드립니다</li><li><b>급하시면</b> 02-783-3114</li></ul></div>' +
       '<form id="gip-in-form" novalidate><div class="f2"><label for="gip-in-q">필요한 일 (필수)</label><textarea id="gip-in-q" required placeholder="예) 직원 10명 제조업인데 정책자금 받을 수 있는지 알고 싶어요"></textarea></div><div class="i-route" id="gip-in-route" aria-live="polite">내용을 적으시면 담당 홈이 여기에 표시됩니다.</div><div><label for="gip-in-n">이름 (필수)</label><input id="gip-in-n" autocomplete="name" required></div><div><label for="gip-in-c">연락처 — 전화 또는 이메일 (필수)</label><input id="gip-in-c" autocomplete="email" required></div><label class="i-ok"><input type="checkbox" id="gip-in-agree" required><span>[필수] 상담 답변을 위해 이름·연락처·문의 내용을 수집·이용하고, 상담 완료 후 1년 보관 뒤 파기합니다. 접수 내용은 무료 전송 서비스(FormSubmit)를 거쳐 GIP 상담 메일함으로 전달됩니다.</span></label><button type="submit">상담 접수하기</button><p class="i-msg" id="gip-in-msg" role="status"></p></form></div>';
     var s100 = D.getElementById('gip-s100'), o30 = D.getElementById('gip-only30'), fs = D.querySelectorAll('body > footer, footer'), f = fs.length ? fs[fs.length - 1] : null, at = s100 || o30 || f;
     if (at && at.parentNode) at.parentNode.insertBefore(sec, at); else D.body.appendChild(sec);

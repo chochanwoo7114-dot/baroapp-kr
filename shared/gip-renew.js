@@ -1,4 +1,4 @@
-/* GIP 30개 홈 리뉴얼 레이어 v1 — 2026-12-17
+/* GIP 32개 홈 리뉴얼 레이어 v1 — 2026-12-17
    ① 여러 홈에 반복되던 섹션은 '주인 홈'에만 남기고 정리
    ② 남은 본문 섹션을 메뉴 상자(최대 3개, 상자당 메뉴 7개 이하)로 묶어, 메뉴를 누르면 같은 상자 안에서 내용이 바뀜
    ③ 페이지 아래쪽 공통 안내(혜택·폰 도구·상담 접수·안내 데스크·소식 받기)를 「이용 안내」 상자 하나로 통합
@@ -12,7 +12,7 @@
 
   var REPEAT = [
     [/GIP 패밀리 홈페이지 24/, ['globalinvestpartner.com']],
-    [/30개 홈페이지에 모두 담았다|30개 홈페이지, 서로를 키우는|선순환 고리|함께 쓰면 좋은 GIP 상품/, []],
+    [/32개 홈페이지에 모두 담았다|32개 홈페이지, 서로를 키우는|선순환 고리|함께 쓰면 좋은 GIP 상품/, []],
     [/좋았던 상품, 카카오톡으로 소개/, ['matgimai.com']],
     [/CEO를 위한 정부 지원 서포트/, ['policyfund.co.kr']],
     [/1,000권 서가|INTELCORE 북스 1차|12월 출간 도서/, ['intelcore.kr']],
@@ -277,11 +277,11 @@
     var aw = D.getElementById('gip-awards-notice'); if (aw) aw.style.setProperty('margin-bottom', '3cm', 'important');
   }
 
-  // 30개 사이트 공통 운영 원칙 — 1인 유니콘 12조건(대표 지시 2026-12-18)
+  // 32개 사이트 공통 운영 원칙 — 1인 유니콘 12조건(대표 지시 2026-12-18)
   function solo12() {
     if (D.getElementById('gip-solo12') || D.getElementById('solo12') || (!D.getElementById('grn-help') && !D.getElementById('gip-hye'))) return;
     var s = D.createElement('section'); s.id = 'gip-solo12'; s.setAttribute('aria-labelledby', 'gip-solo12-h');
-    s.innerHTML = '<h2 id="gip-solo12-h">창업자 1명 + AI 에이전트 군단 — 마케팅 없이 유니콘으로 키우는 12가지 조건</h2><p class="s12-l">GIP 30개 사이트는 이 12가지 조건을 공통 운영 원칙으로 씁니다. 상품은 결국 <b>신뢰</b>입니다.</p><h3>신뢰를 상품으로</h3><ol class="s12-g" start="1"><li><i>01</i><b>결과를 먼저 보여 주기</b><span>결제 전에 고객이 직접 써 보게 합니다. 무료 체험이 곧 영업사원입니다.</span></li><li><i>02</i><b>숫자는 공개, 모르면 모른다고</b><span>지어낸 숫자 없이 출처와 한계를 함께 밝힙니다.</span></li><li><i>03</i><b>창업자의 이력이 보증서</b><span>확인할 수 있는 경력·성과·저서를 앞에 둡니다.</span></li><li><i>04</i><b>AI가 만들고 사람이 책임</b><span>위험한 일은 안내와 판단을 나누고 최종 확인은 사람이 합니다.</span></li></ol><h3>1명이 군단을 지휘</h3><ol class="s12-g" start="5"><li><i>05</i><b>업무를 에이전트 단위로</b><span>개발·응대·콘텐츠·정산을 전담 에이전트에 맡기고 창업자는 방향·승인·품질만 잡습니다.</span></li><li><i>06</i><b>자동 검증이 사람을 대신</b><span>같은 기준표로 기계가 먼저 걸러 1명이 수백 개 결과물을 감당합니다.</span></li><li><i>07</i><b>두 번 나오면 시스템으로</b><span>반복되는 일은 바로 프로그램·템플릿으로 만듭니다.</span></li><li><i>08</i><b>고정비는 0에 가깝게</b><span>사무실·인건비·유료 도구를 최소화해 손익분기점을 낮춥니다.</span></li></ol><h3>광고 없이 성장</h3><ol class="s12-g" start="9"><li><i>09</i><b>고객이 고객을 데려오게</b><span>결과물 자체가 공유되게 만들고 추천 보상은 투명하게 운영합니다.</span></li><li><i>10</i><b>콘텐츠가 영업을 대신</b><span>매일의 글·분석·영상이 쌓여 검색과 신뢰가 됩니다.</span></li><li><i>11</i><b>좁게 1등, 옆으로 복제</b><span>한 업종의 한 문제를 끝까지 해결한 뒤 이웃 업종으로 옮겨 갑니다.</span></li><li><i>12</i><b>처음부터 세계 시장</b><span>다국어·해외 결제·해외 계약서를 초기에 넣어 둡니다.</span></li></ol><p class="s12-n">유니콘은 기업가치 1조 원 이상의 비상장 기업을 말합니다. 위 조건은 가능성을 높이는 설계도이며 유니콘 달성을 보장하지 않습니다. <a href="https://www.gipax.kr/unicorn/#solo12">유니콘패스에서 자세히 보기 →</a></p>';
+    s.innerHTML = '<h2 id="gip-solo12-h">창업자 1명 + AI 에이전트 군단 — 마케팅 없이 유니콘으로 키우는 12가지 조건</h2><p class="s12-l">GIP 32개 사이트는 이 12가지 조건을 공통 운영 원칙으로 씁니다. 상품은 결국 <b>신뢰</b>입니다.</p><h3>신뢰를 상품으로</h3><ol class="s12-g" start="1"><li><i>01</i><b>결과를 먼저 보여 주기</b><span>결제 전에 고객이 직접 써 보게 합니다. 무료 체험이 곧 영업사원입니다.</span></li><li><i>02</i><b>숫자는 공개, 모르면 모른다고</b><span>지어낸 숫자 없이 출처와 한계를 함께 밝힙니다.</span></li><li><i>03</i><b>창업자의 이력이 보증서</b><span>확인할 수 있는 경력·성과·저서를 앞에 둡니다.</span></li><li><i>04</i><b>AI가 만들고 사람이 책임</b><span>위험한 일은 안내와 판단을 나누고 최종 확인은 사람이 합니다.</span></li></ol><h3>1명이 군단을 지휘</h3><ol class="s12-g" start="5"><li><i>05</i><b>업무를 에이전트 단위로</b><span>개발·응대·콘텐츠·정산을 전담 에이전트에 맡기고 창업자는 방향·승인·품질만 잡습니다.</span></li><li><i>06</i><b>자동 검증이 사람을 대신</b><span>같은 기준표로 기계가 먼저 걸러 1명이 수백 개 결과물을 감당합니다.</span></li><li><i>07</i><b>두 번 나오면 시스템으로</b><span>반복되는 일은 바로 프로그램·템플릿으로 만듭니다.</span></li><li><i>08</i><b>고정비는 0에 가깝게</b><span>사무실·인건비·유료 도구를 최소화해 손익분기점을 낮춥니다.</span></li></ol><h3>광고 없이 성장</h3><ol class="s12-g" start="9"><li><i>09</i><b>고객이 고객을 데려오게</b><span>결과물 자체가 공유되게 만들고 추천 보상은 투명하게 운영합니다.</span></li><li><i>10</i><b>콘텐츠가 영업을 대신</b><span>매일의 글·분석·영상이 쌓여 검색과 신뢰가 됩니다.</span></li><li><i>11</i><b>좁게 1등, 옆으로 복제</b><span>한 업종의 한 문제를 끝까지 해결한 뒤 이웃 업종으로 옮겨 갑니다.</span></li><li><i>12</i><b>처음부터 세계 시장</b><span>다국어·해외 결제·해외 계약서를 초기에 넣어 둡니다.</span></li></ol><p class="s12-n">유니콘은 기업가치 1조 원 이상의 비상장 기업을 말합니다. 위 조건은 가능성을 높이는 설계도이며 유니콘 달성을 보장하지 않습니다. <a href="https://www.gipax.kr/unicorn/#solo12">유니콘패스에서 자세히 보기 →</a></p>';
     var at = D.getElementById('gip-hye') || D.getElementById('grn-help'); at.parentNode.insertBefore(s, at);
   }
 
@@ -322,7 +322,7 @@
   function topLine() {
     if (D.getElementById('grn-top1')) return; var b = D.querySelector('.grn[data-main]'); if (!b) return;
     var d = D.createElement('div'); d.id = 'grn-top1';
-    d.innerHTML = '<a href="https://globalinvestpartner.com/">중소기업 <b>TOTAL AI 지원 시스템</b>, 30개 사이트에 모두 모았다</a>';
+    d.innerHTML = '<a href="https://globalinvestpartner.com/">중소기업 <b>TOTAL AI 지원 시스템</b>, 32개 사이트에 모두 모았다</a>';
     b.insertBefore(d, b.firstChild);
   }
   function run() { try { clean(); } catch (e) {} try { css(); group(); topLine(); } catch (e) {} try { bottom(); bookLast(); spacing(); } catch (e) {} }

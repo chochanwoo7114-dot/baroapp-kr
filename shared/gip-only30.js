@@ -1,5 +1,5 @@
 /* GIP ONLY 30 — AI 에이전트 비서 시대, GIP만 할 수 있는 서비스 30 (2026-12-15)
-   30개 홈 공통: 하단 바로 위에 섹션 삽입, 현재 홈의 서비스는 강조 표시 */
+   32개 홈 공통: 하단 바로 위에 섹션 삽입, 현재 홈의 서비스는 강조 표시 */
 (function () {
   'use strict';
   var D = document;
@@ -43,9 +43,9 @@
     ['믿고 맡기는 이유', 'AI가 하고, 사람이 확인합니다', [
       ['사람 편집자 최종 확인', 'AI 결과물은 편집국 기준으로 사람이 한 번 더 봅니다.', 'GIP 지주', 'https://globalinvestpartner.com'],
       ['돈·제출은 매번 승인', '결제·송금·서류 제출 직전 반드시 본인 확인을 거칩니다.', '맡김 AI', 'https://matgimai.com'],
-      ['전화 한 통으로 30개 홈 상담', '어느 홈이든 02-783-3114 하나로 연결됩니다.', 'GIP 지주', 'tel:0227833114'],
-      ['판매·환불 한 창구', '30개 홈의 판매·결제·환불은 지팍스가 책임집니다.', '지팍스', 'https://globalinvestpartner.com'],
-      ['AI 비서가 읽는 홈', '모든 홈에 AI 안내 파일(llms.txt)을 두어 AI 비서가 우리를 정확히 소개합니다.', '30개 홈 공통', '']
+      ['전화 한 통으로 32개 홈 상담', '어느 홈이든 02-783-3114 하나로 연결됩니다.', 'GIP 지주', 'tel:0227833114'],
+      ['판매·환불 한 창구', '32개 홈의 판매·결제·환불은 지팍스가 책임집니다.', '지팍스', 'https://globalinvestpartner.com'],
+      ['AI 비서가 읽는 홈', '모든 홈에 AI 안내 파일(llms.txt)을 두어 AI 비서가 우리를 정확히 소개합니다.', '32개 홈 공통', '']
     ]]
   ];
   var host = location.hostname.replace(/^www\./, ''), path = location.pathname;
@@ -70,7 +70,7 @@
       return '<div class="o-g"><h3>' + g[0] + '</h3><small>' + g[1] + '</small><ol>' + li + '</ol></div>';
     }).join('');
     var sec = D.createElement('section'); sec.id = 'gip-only30'; sec.setAttribute('aria-labelledby', 'gip-only30-h');
-    sec.innerHTML = '<div class="o-in"><span class="o-k">AI 에이전트 비서 시대 · GIP ONLY 30</span><h2 id="gip-only30-h">AI 비서는 대신 눌러 줍니다. GIP는 <span style="color:#FDE68A">끝까지 책임집니다</span></h2><p class="o-ld">피클·뮤즈·모두의 AI 같은 무료 비서가 예약·쇼핑을 대신하는 시대입니다. GIP 30개 홈은 그 비서들이 할 수 없는 일 — <b>1997년부터 이어 온 매체 편집국, 직접 등록한 출판사, 사장님 회사의 돈과 서류, 세계로 나가는 길</b> — 을 맡습니다. 필요한 서비스를 누르면 해당 홈으로 바로 갑니다.</p><div class="o-gs">' + gs + '</div><p class="o-nt">일부 서비스는 베타·준비 중이며, 가격이 없는 상품은 상담 후 견적(부가세 별도)입니다. 투자 권유·수익 보장을 하지 않습니다. 다른 회사 서비스 이름은 비교를 위한 것으로 제휴 관계가 아닙니다.</p></div>';
+    sec.innerHTML = '<div class="o-in"><span class="o-k">AI 에이전트 비서 시대 · GIP ONLY 30</span><h2 id="gip-only30-h">AI 비서는 대신 눌러 줍니다. GIP는 <span style="color:#FDE68A">끝까지 책임집니다</span></h2><p class="o-ld">피클·뮤즈·모두의 AI 같은 무료 비서가 예약·쇼핑을 대신하는 시대입니다. GIP 32개 홈은 그 비서들이 할 수 없는 일 — <b>1997년부터 이어 온 매체 편집국, 직접 등록한 출판사, 사장님 회사의 돈과 서류, 세계로 나가는 길</b> — 을 맡습니다. 필요한 서비스를 누르면 해당 홈으로 바로 갑니다.</p><div class="o-gs">' + gs + '</div><p class="o-nt">일부 서비스는 베타·준비 중이며, 가격이 없는 상품은 상담 후 견적(부가세 별도)입니다. 투자 권유·수익 보장을 하지 않습니다. 다른 회사 서비스 이름은 비교를 위한 것으로 제휴 관계가 아닙니다.</p></div>';
     var fs = D.querySelectorAll('body > footer, footer'), f = fs.length ? fs[fs.length - 1] : null;
     if (f && f.parentNode) f.parentNode.insertBefore(sec, f); else D.body.appendChild(sec);
   }

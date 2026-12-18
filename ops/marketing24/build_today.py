@@ -18,5 +18,5 @@ for k in REQ:
     if BAN.search(t): err.append(f'{k}: 금지 표현 {BAN.search(t).group()}')
 if err: print('\n'.join(err)); sys.exit(1)
 root=os.path.join(os.path.dirname(__file__),'..','..','shared','mk_today.js')
-open(root,'w',encoding='utf-8').write('/* GIP 30개 홈 마케팅 전용 에이전트 — 오늘의 제안 카드 (매일 아침 회의 결과) */\nwindow.GIP_MK = '+json.dumps(d,ensure_ascii=False)+';\n')
+open(root,'w',encoding='utf-8').write('/* GIP 32개 홈 마케팅 전용 에이전트 — 오늘의 제안 카드 (매일 아침 회의 결과) */\nwindow.GIP_MK = '+json.dumps(d,ensure_ascii=False)+';\n')
 print('OK '+str(len(REQ))+'/'+str(len(REQ))+' →',os.path.normpath(root))
