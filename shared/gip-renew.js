@@ -43,7 +43,7 @@
   }
   function clean() {
     DROP_IDS.forEach(function (id) { rm(D.getElementById(id)); });
-    [].forEach.call(D.querySelectorAll('[id^=gw-],[id^=gip-s100],.gip-s100,section.gbw-row,div.gbw,#baroapp-widget'), function (e) { if (KEY !== 'baroapp.kr' || !/baroapp-widget/.test(e.id)) rm(e); });
+    [].forEach.call(D.querySelectorAll('[id^=gw-],[id^=gip-s100],.gip-s100,section.gbw-row:not(.gbw-sp),div.gbw,#baroapp-widget'), function (e) { if (KEY !== 'baroapp.kr' || !/baroapp-widget/.test(e.id)) rm(e); });
     if (KEY !== 'bizauto.co.kr') rm(D.getElementById('gip-pdfx'));
     if (KEY !== 'gipguard.kr') rm(D.getElementById('gip-sec'));
     if (KEY !== 'matgimai.com') rm(D.getElementById('gip-ax-top'));
