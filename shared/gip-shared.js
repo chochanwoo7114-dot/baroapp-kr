@@ -638,7 +638,7 @@
       var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
     }
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=1'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { if (document.readyState === 'complete') setTimeout(moreBanners, 400); else addEventListener('load', function () { setTimeout(moreBanners, 400); }); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=2'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { if (document.readyState === 'complete') setTimeout(moreBanners, 400); else addEventListener('load', function () { setTimeout(moreBanners, 400); }); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
@@ -722,4 +722,26 @@
   if (document.getElementById('gip-intake-js')) return;
   var s = document.createElement('script'); s.id = 'gip-intake-js'; var t = new Date(); s.src = 'https://baroapp.kr/shared/gip-intake.js?d=' + t.getFullYear() + (t.getMonth() + 1) + t.getDate() + t.getHours(); s.defer = true;
   (document.head || document.documentElement).appendChild(s);
+})();
+
+/* 업그레이드 표시 (2026-12-18): 새로 열었거나 크게 바뀐 홈은 우측 배너·본문 배너·안내 데스크에 NEW/UP 표시. 기간이 지나면 자동으로 사라짐 */
+(function () {
+  var UPG = window.GIP_UPG || [
+    ['gipax.kr/tax', 'NEW', '세무도움 새 단장', '2027-01-08'],
+    ['globalinvestpartner.com', 'UP', 'AI 비서 100가지', '2027-01-08']
+  ];
+  var today = new Date().toISOString().slice(0, 10);
+  function key(u) { return String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, ''); }
+  function mark() {
+    if (!document.getElementById('gip-upg-css')) { var st = document.createElement('style'); st.id = 'gip-upg-css'; st.textContent = '.gip-upg{position:absolute;top:4px;right:4px;z-index:3;background:#DC2626;color:#fff;font:900 10px/1 system-ui,sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}.gip-upg.up{background:#F59E0B;color:#111}'; document.head.appendChild(st); }
+    UPG.forEach(function (u) {
+      if (u[3] && today > u[3]) return;
+      [].forEach.call(document.querySelectorAll('#gip-qm a, #gbr a, section.gbw-sp a, section.gbw-mob a, #gip-desk a, #gip-famtop a'), function (a) {
+        if (a.querySelector('.gip-upg') || key(a.href) !== key('https://' + u[0])) return;
+        if (getComputedStyle(a).position === 'static') a.style.position = 'relative';
+        var b = document.createElement('span'); b.className = 'gip-upg' + (u[1] === 'UP' ? ' up' : ''); b.textContent = u[1]; b.title = u[2]; a.appendChild(b);
+      });
+    });
+  }
+  var n = 0; (function t() { try { mark(); } catch (e) {} if (++n < 12) setTimeout(t, 1000); })();
 })();

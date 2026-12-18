@@ -5,7 +5,7 @@
    - 모두의 AI: 앱·가입 없이 전화·문자로도 시작, 공식 연결만 사용, 어르신·처음 쓰는 분을 위한 쉬운 모드
    기록은 이용자 기기(브라우저)에만 저장하고 서버로 보내지 않습니다. */
 (function () {
-  if (window.__gipAi100) return; window.__gipAi100 = '1.0';
+  if (window.__gipAi100) return; window.__gipAi100 = '1.1';
   var D = document, KS = 'gipAi100', S = {};
   try { S = JSON.parse(localStorage.getItem(KS) || '{}'); } catch (e) {}
   function save() { try { localStorage.setItem(KS, JSON.stringify(S)); } catch (e) {} }
@@ -127,8 +127,10 @@
       '<label><input class="a-bg" type="checkbox"> 큰 글씨 쉬운 모드</label></div>' +
       '<div class="a-tabs" role="tablist"></div><p class="a-n" aria-live="polite"></p><ul class="a-g"></ul>' +
       '<p class="a-ft">앱 없이 시작: 전화 <a href="tel:027833114">02-783-3114</a> · 문자 <a href="sms:01045996114">010-4599-6114</a>. 이 비서는 안내와 요청문 작성을 돕고, 결제·전송·예약은 대신 실행하지 않습니다. 투자·법률·세무 내용은 일반 정보이며 전문가 판단을 대신하지 않습니다. 설정은 이 기기에만 저장됩니다.</p></div>';
-    var desk = D.getElementById('gip-desk'), ft = D.querySelector('body > footer') || D.querySelector('footer');
-    if (desk && desk.parentNode) desk.parentNode.insertBefore(sec, desk); else if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else D.body.appendChild(sec);
+    var ft = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop();
+    // 2026-12-18: 26개 홈 모두 본문 맨 아래(바닥글 바로 위)에 배치
+    if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else D.body.appendChild(sec);
+    var keep = 0; (function stay() { var f2 = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop(); if (f2 && f2.previousElementSibling !== sec && f2.parentNode) { var p = f2.previousElementSibling; while (p && /^(gbw-spacer)$/.test(p.id)) p = p.previousElementSibling; if (p !== sec) f2.parentNode.insertBefore(sec, f2); } if (++keep < 12) setTimeout(stay, 700); })();
     var tabs = sec.querySelector('.a-tabs'), grid = sec.querySelector('.a-g'), note = sec.querySelector('.a-n'), q = sec.querySelector('.a-q'), cur = f;
     var order = [f].concat(C.map(function (_, i) { return i; }).filter(function (i) { return i !== f; }));
     tabs.innerHTML = '<button type="button" data-c="all" aria-selected="false">전체 100</button>' + order.map(function (i) { return '<button type="button" role="tab" data-c="' + i + '" aria-selected="' + (i === f) + '">' + esc(C[i][0]) + '</button>'; }).join('');
