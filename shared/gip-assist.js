@@ -1,4 +1,4 @@
-/* GIP 내 비서 v1.0 (2026-12-14) — 24개 홈 공통
+/* GIP 내 비서 v1.0 (2026-12-14) — 30개 홈 공통
    피클(Pickle) AI 에이전트의 기능을 검증해 웹 홈페이지에 맞게 옮긴 것:
    ① 말 한마디로 찾기(요청 → 맞는 홈·칸으로 안내, 피클의 '요청을 알맞은 처리로 보내기')
    ② 할 일 제안(방문 기록·계절 공고 시즌을 바탕으로 먼저 제안, 피클의 '선제적 제안')
@@ -12,7 +12,7 @@
   if (window.__gipAssist) return; window.__gipAssist = '1.0';
   var D = document, KEY = 'gipMem1', WKEY = 'gipWatch1', OFF = 'gipMemOff';
   var HM = window.GIP_HM || [
-    ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 24곳 관문 경제 칼럼 회사 소개'],['인텔코어','https://intelcore.kr','경제 브리핑 칼럼 투자 공부 뉴스'],['큐렌즈','https://intelcore.kr/qlens','기업 분석 재무제표 숫자 주식 공부'],
+    ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 30곳 관문 경제 칼럼 회사 소개'],['인텔코어','https://intelcore.kr','경제 브리핑 칼럼 투자 공부 뉴스'],['큐렌즈','https://intelcore.kr/qlens','기업 분석 재무제표 숫자 주식 공부'],
     ['ALL-ACCESS 통합 구독','https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS','구독 칼럼 브리핑 책 한 번에'],['뉴스엔진','https://newsengineai.com','보도자료 홍보 IR 언론 기사'],['마이이북스토어','https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어'),'책 전자책 BOOK STORE 서점'],
     ['바로앱','https://baroapp.kr','계산기 웹 앱 도구 무료'],['핀게임','https://www.fingame.kr','금융 게임 복리 퀴즈'],['용돈학교','https://kidsmoneyai.com','어린이 용돈 금융 교육 부모'],['보조24','https://bojo24.co.kr','지원금 정부 혜택 조회 가구'],
     ['정책자금','https://policyfund.co.kr','기업 정책자금 지원금 대출 사업계획서'],['나홀로사장','https://intelcore.kr/solo/','1인 창업 혼자 사업 자격 진단'],['비즈오토','https://bizauto.co.kr','업무 자동화 중소기업 반복 업무 M&A'],['GIP-AITX','https://www.gipax.kr','AI 전환 회사 진단 도입'],
@@ -78,7 +78,7 @@
   function panel() {
     var w = D.getElementById('gip-as'); if (w) return w;
     w = D.createElement('div'); w.id = 'gip-as'; w.hidden = true; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'GIP 내 비서');
-    w.innerHTML = '<div class="pn"><div class="hd"><div><b>🤖 GIP 내 비서</b><small>24개 홈을 한 번에 — 기록은 이 기기에만 저장됩니다</small></div><button type="button" class="x" aria-label="닫기">×</button></div><div class="bd">' +
+    w.innerHTML = '<div class="pn"><div class="hd"><div><b>🤖 GIP 내 비서</b><small>30개 홈을 한 번에 — 기록은 이 기기에만 저장됩니다</small></div><button type="button" class="x" aria-label="닫기">×</button></div><div class="bd">' +
       '<h3>① 말 한마디로 찾기</h3><form class="ask"><input type="search" placeholder="예: 부모님 지원금, 회사 대출, 아이 용돈, 홈페이지 만들기" aria-label="하고 싶은 일"><button type="submit">찾기</button></form><ul class="rs" aria-live="polite"></ul>' +
       '<h3>② 지금 챙길 일 제안</h3><ul class="sg"></ul>' +
       '<h3>③ 마감·기다리는 일 알림</h3><div class="row"><input type="text" class="wt" placeholder="예: 청년 월세 지원 신청 마감" aria-label="알림 제목"><input type="date" class="wd" aria-label="날짜"><button type="button" class="bt wa">추가</button></div><ul class="wl" style="margin-top:8px"></ul><p class="note">추가하면 달력 파일(.ics)을 내려받아 휴대폰 달력에 넣을 수 있고, 7일 전부터 이 비서가 먼저 알려 드립니다.</p>' +

@@ -12,7 +12,7 @@
 
   // [제목 글꼴, 글꼴 굵기, 주색, 보조색, 바탕 질감, 제목 장식, 탭 모양, 상자 이름, 메뉴 5]
   var SITE = {
-    'globalinvestpartner.com': ['Nanum Myeongjo', 800, '#0F2A4A', '#B8892B', 'paper', 'rule', 'folder', 'GIP 지주 핵심 5', [['GIP만 하는 일', /GIP만 하는 일/], ['30초 길찾기', /길찾기/], ['24개 사이트', /각자의 일과 다음 행동/], ['IR·연혁', /IR·연혁/], ['조찬우의 직설', /칼럼 피드/]]],
+    'globalinvestpartner.com': ['Nanum Myeongjo', 800, '#0F2A4A', '#B8892B', 'paper', 'rule', 'folder', 'GIP 지주 핵심 5', [['GIP만 하는 일', /GIP만 하는 일/], ['30초 길찾기', /길찾기/], ['30개 사이트', /각자의 일과 다음 행동/], ['IR·연혁', /IR·연혁/], ['조찬우의 직설', /칼럼 피드/]]],
     'intelcore.kr': ['Hahmlet', 700, '#1E3A8A', '#C2410C', 'lines', 'rule', 'under', '인텔코어 서재 5', [['프리즘 브리핑', /프리즘 브리핑/], ['대가 104인', /대가 104인/], ['주식대학 100강', /주식대학 · 100강/], ['30대 메가섹터', /메가섹터/], ['리서치 데스크', /리서치 데스크/]]],
     'intelcore.kr/qlens': ['IBM Plex Sans KR', 700, '#0E6B58', '#0F172A', 'grid', 'mono', 'seg', '큐렌즈 지표 5', null],
     'intelcore.kr/solo': ['Do Hyeon', 400, '#3730A3', '#F59E0B', 'dots', 'mark', 'pill', '나홀로사장 시작 5', [['1인 기업 5단계', /다섯 단계 흐름/], ['성공 업종 베스트 10', /한국에서 AI로 성공/], ['추천 업종 39', /추천 업종 39/], ['10문항 체크', /10문항/], ['회원 등급', /기본 · 골드/]]],
@@ -105,7 +105,7 @@
   // ---- 핵심 메뉴 5 상자 ----
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
   function injected(e) { return e.closest && e.closest('[id^=gip],[id^=gph],#gid5,.gip-family,dialog,footer,body>header,body>nav'); }
-  var COMMON = /24개 홈페이지|함께 쓰면 좋은|좋았던 상품|패밀리 홈페이지|CEO를 위한 정부|이용약관|자주 묻는|묻고 답하기|완벽 조건|통합 서비스|AI를 쓰는 고객이|1,000권|INTELCORE 북스|조찬우의 직설|칼럼 피드|데일리머니 · 경제투데이|12월 출간|고객 문의 창|개인 AI 에이전트의 강점|^Q&A|CI|마크|심벌|운영 원칙|정직하게/;
+  var COMMON = /30개 홈페이지|함께 쓰면 좋은|좋았던 상품|패밀리 홈페이지|CEO를 위한 정부|이용약관|자주 묻는|묻고 답하기|완벽 조건|통합 서비스|AI를 쓰는 고객이|1,000권|INTELCORE 북스|조찬우의 직설|칼럼 피드|데일리머니 · 경제투데이|12월 출간|고객 문의 창|개인 AI 에이전트의 강점|^Q&A|CI|마크|심벌|운영 원칙|정직하게/;
   function build() {
     if (D.getElementById('gid5')) return;
     var hs = [].filter.call(D.querySelectorAll('h2'), function (h) { return !injected(h) && txt(h).length > 1 && h.offsetParent !== null; });
