@@ -393,7 +393,7 @@
     // 기존에 따로 들어가 있던 배너 줄은 모두 걷어 내고 같은 모양으로 다시 배치
     [].forEach.call(document.querySelectorAll('section.gbw-row'), function (x) { x.parentNode.removeChild(x); });
     var EN = isEn(), here = famHere(), CUR0 = famCur(), OTH = FAM.filter(function (m) { return CUR0 ? m !== CUR0 : famKey(m[0]) !== here; }), N = OTH.length, PER = 5, groups = []; // 2026-12-18: 지금 홈을 뺀 26곳을 5곳씩 본문 중간중간에
-    for (var g = 0; g < N; g += PER) groups.push(OTH.slice(g, g + PER));
+    for (var g = 0; g < N; g += PER) { var gp = OTH.slice(g, g + PER); if (gp.length < PER && N >= PER) gp = gp.concat(OTH.slice(0, PER - gp.length)); groups.push(gp); } // 마지막 묶음도 5칸 채움
     function row(list, gi) {
       var li = list.map(function (m) {
         var cur = famKey(m[0]) === here;
@@ -402,7 +402,7 @@
           (EN ? '<b class="ko">' + esc(m[2]) + '</b><span class="ds">' + esc(EN_DS[m[2]] || '') + '</span></span>' : '<span class="en">' + esc(m[2]) + '</span><b class="ko">' + esc(m[3]) + '</b><span class="ds">' + esc(m[4]) + '</span></span>') +
           '<span class="go">' + (cur ? (EN ? 'You are here' : '지금 보고 계신 곳') : (EN ? 'Visit →' : '바로가기 →')) + '</span>' + (cur ? '<span class="now">HERE</span>' : '') + '</a></li>';
       }).join('');
-      var sec = document.createElement('section'), from = gi * PER + 1, to = gi * PER + list.length;
+      var sec = document.createElement('section'), from = gi * PER + 1, to = Math.min(N, gi * PER + list.length);
       var lab = EN ? 'GIP FAMILY ' + from + '–' + to + ' of ' + N : 'GIP 패밀리 ' + N + '곳 중 ' + from + '–' + to;
       sec.className = 'gbw gbw-row gbw-sp'; sec.id = 'gip-banners-' + (gi + 1); sec.setAttribute('aria-label', lab);
       sec.innerHTML = '<p class="gbw-k">' + (EN ? 'GIP FAMILY' : 'GIP 패밀리') + ' <small>' + from + '–' + to + ' / ' + N + (EN ? '' : '곳') + '</small></p><nav class="gbw-nav" aria-label="' + lab + '"><ul>' + li + '</ul></nav>';
