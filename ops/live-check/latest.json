@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-18 12:45 KST",
+ "checkedAt": "2026-12-18 13:17 KST",
  "sharedVersion": "1.42",
  "pass": 0,
- "total": 27,
+ "total": 30,
  "results": [
   {
    "url": "https://globalinvestpartner.com/",
@@ -579,17 +579,11 @@
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       11459,
-       115
-      ]
-     ],
+     "gaps": [],
      "errors": [],
      "fails": [
       "안내 데스크 배너 26/24",
-      "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 1곳"
+      "삶의 신호 빨간 박스 없음"
      ]
     }
    ],
@@ -604,8 +598,7 @@
     "1280px 삶의 신호 빨간 박스 없음",
     "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 26/24",
-    "390px 삶의 신호 빨간 박스 없음",
-    "390px 빈 간격 3cm 초과 1곳"
+    "390px 삶의 신호 빨간 박스 없음"
    ]
   },
   {
@@ -1323,8 +1316,8 @@
        119
       ],
       [
-       6877,
-       119
+       6851,
+       145
       ],
       [
        19210,
@@ -1629,6 +1622,175 @@
    ],
    "menu": {
     "total": 10,
+    "bad": []
+   },
+   "ok": false,
+   "fails": [
+    "1280px 안내 데스크 배너 26/24",
+    "1280px 데스크 줄 수 4",
+    "1280px 삶의 신호 빨간 박스 없음",
+    "390px 안내 데스크 배너 26/24",
+    "390px 삶의 신호 빨간 박스 없음"
+   ]
+  },
+  {
+   "url": "https://www.gipax.kr/insa/",
+   "compare": {
+    "status": "skip"
+   },
+   "views": [
+    {
+     "w": 1280,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 26,
+     "deskRows": 4,
+     "rail": 24,
+     "saju": false,
+     "overflow": false,
+     "title": "인사도움 — 임금명세서·주휴·연차·퇴직금, 작은 회사 노무 도구 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": [
+      "안내 데스크 배너 26/24",
+      "데스크 줄 수 4",
+      "삶의 신호 빨간 박스 없음"
+     ]
+    },
+    {
+     "w": 390,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 26,
+     "deskRows": 7,
+     "rail": 24,
+     "saju": false,
+     "overflow": true,
+     "title": "인사도움 — 임금명세서·주휴·연차·퇴직금, 작은 회사 노무 도구 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": [
+      "안내 데스크 배너 26/24",
+      "삶의 신호 빨간 박스 없음",
+      "가로 넘침"
+     ]
+    }
+   ],
+   "menu": {
+    "total": 6,
+    "bad": []
+   },
+   "ok": false,
+   "fails": [
+    "1280px 안내 데스크 배너 26/24",
+    "1280px 데스크 줄 수 4",
+    "1280px 삶의 신호 빨간 박스 없음",
+    "390px 안내 데스크 배너 26/24",
+    "390px 삶의 신호 빨간 박스 없음",
+    "390px 가로 넘침"
+   ]
+  },
+  {
+   "url": "https://www.gipax.kr/baddon/",
+   "compare": {
+    "status": "skip"
+   },
+   "views": [
+    {
+     "w": 1280,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 26,
+     "deskRows": 4,
+     "rail": 24,
+     "saju": false,
+     "overflow": false,
+     "title": "받을돈 지킴이 — 외상값 시효 계산·미수금 장부·독촉 문자 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": [
+      "안내 데스크 배너 26/24",
+      "데스크 줄 수 4",
+      "삶의 신호 빨간 박스 없음"
+     ]
+    },
+    {
+     "w": 390,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 26,
+     "deskRows": 7,
+     "rail": 24,
+     "saju": false,
+     "overflow": true,
+     "title": "받을돈 지킴이 — 외상값 시효 계산·미수금 장부·독촉 문자 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": [
+      "안내 데스크 배너 26/24",
+      "삶의 신호 빨간 박스 없음",
+      "가로 넘침"
+     ]
+    }
+   ],
+   "menu": {
+    "total": 6,
+    "bad": []
+   },
+   "ok": false,
+   "fails": [
+    "1280px 안내 데스크 배너 26/24",
+    "1280px 데스크 줄 수 4",
+    "1280px 삶의 신호 빨간 박스 없음",
+    "390px 안내 데스크 배너 26/24",
+    "390px 삶의 신호 빨간 박스 없음",
+    "390px 가로 넘침"
+   ]
+  },
+  {
+   "url": "https://www.gipax.kr/jodal/",
+   "compare": {
+    "status": "skip"
+   },
+   "views": [
+    {
+     "w": 1280,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 26,
+     "deskRows": 4,
+     "rail": 24,
+     "saju": false,
+     "overflow": false,
+     "title": "조달도움 — 중소기업 공공조달·나라장터 입찰 준비 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": [
+      "안내 데스크 배너 26/24",
+      "데스크 줄 수 4",
+      "삶의 신호 빨간 박스 없음"
+     ]
+    },
+    {
+     "w": 390,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 26,
+     "deskRows": 7,
+     "rail": 24,
+     "saju": false,
+     "overflow": false,
+     "title": "조달도움 — 중소기업 공공조달·나라장터 입찰 준비 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": [
+      "안내 데스크 배너 26/24",
+      "삶의 신호 빨간 박스 없음"
+     ]
+    }
+   ],
+   "menu": {
+    "total": 7,
     "bad": []
    },
    "ok": false,
