@@ -412,7 +412,7 @@
     var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
     homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
     items = items.concat(aw);
-    items.unshift(['국내 최초로 중소기업 TOTAL AI 지원 시스템, 30개 사이트에 모두 모았다', 'https://globalinvestpartner.com/', 'GIP']);
+    items.unshift(['중소기업 TOTAL AI 지원 시스템, 30개 사이트에 모두 모았다', 'https://globalinvestpartner.com/', 'GIP']);
     if (items.length < 2) return;
     var st = D.createElement('style'); st.id = 'gip-roll-css';
     st.textContent = '#gip-roll{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;font:700 15.5px/1 "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A}' +

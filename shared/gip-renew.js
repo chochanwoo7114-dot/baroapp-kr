@@ -322,7 +322,7 @@
   function topLine() {
     if (D.getElementById('grn-top1')) return; var b = D.querySelector('.grn[data-main]'); if (!b) return;
     var d = D.createElement('div'); d.id = 'grn-top1';
-    d.innerHTML = '<a href="https://globalinvestpartner.com/">국내 최초로 중소기업 <b>TOTAL AI 지원 시스템</b>, 30개 사이트에 모두 모았다</a>';
+    d.innerHTML = '<a href="https://globalinvestpartner.com/">중소기업 <b>TOTAL AI 지원 시스템</b>, 30개 사이트에 모두 모았다</a>';
     b.insertBefore(d, b.firstChild);
   }
   function run() { try { clean(); } catch (e) {} try { css(); group(); topLine(); } catch (e) {} try { bottom(); bookLast(); spacing(); } catch (e) {} }
