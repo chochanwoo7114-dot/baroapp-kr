@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18 18:17 KST",
+ "checkedAt": "2026-12-18 18:45 KST",
  "sharedVersion": "1.42",
  "pass": 0,
  "total": 30,
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "f1027b04a34b",
-    "live": "f1027b04a34b"
+    "raw": "dc8d3ed96895",
+    "live": "dc8d3ed96895"
    },
    "views": [
     {
@@ -73,8 +73,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "3c33be9982c8",
-    "live": "3c33be9982c8"
+    "raw": "ad14a4e0a9d1",
+    "live": "ad14a4e0a9d1"
    },
    "views": [
     {
@@ -89,7 +89,7 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       5209,
+       5157,
        129
       ],
       [
@@ -158,8 +158,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "d637cca8c57b",
-    "live": "d637cca8c57b"
+    "raw": "b7c0b88a6e9e",
+    "live": "b7c0b88a6e9e"
    },
    "views": [
     {
@@ -284,8 +284,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "6c9758824fea",
-    "live": "6c9758824fea"
+    "raw": "66fd31d6a6e2",
+    "live": "66fd31d6a6e2"
    },
    "views": [
     {
@@ -302,10 +302,6 @@
       [
        5847,
        121
-      ],
-      [
-       7147,
-       124
       ]
      ],
      "errors": [],
@@ -314,7 +310,7 @@
       "데스크 줄 수 4",
       "우측 레일 29/24",
       "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -356,7 +352,7 @@
     "1280px 데스크 줄 수 4",
     "1280px 우측 레일 29/24",
     "1280px 삶의 신호 빨간 박스 없음",
-    "1280px 빈 간격 3cm 초과 2곳",
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 29/24",
     "390px 우측 레일 29/24",
     "390px 삶의 신호 빨간 박스 없음",
@@ -432,8 +428,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "436e16083e60",
-    "live": "436e16083e60"
+    "raw": "2e23e1b71f9e",
+    "live": "2e23e1b71f9e"
    },
    "views": [
     {
@@ -495,8 +491,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "731e47264e6a",
-    "live": "731e47264e6a"
+    "raw": "20e97ea954fc",
+    "live": "20e97ea954fc"
    },
    "views": [
     {
@@ -558,8 +554,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "e26e314a6635",
-    "live": "e26e314a6635"
+    "raw": "bea88a42a6c2",
+    "live": "bea88a42a6c2"
    },
    "views": [
     {
@@ -621,8 +617,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "153b79b7ccb2",
-    "live": "153b79b7ccb2"
+    "raw": "0ab4491e10d4",
+    "live": "0ab4491e10d4"
    },
    "views": [
     {
@@ -698,8 +694,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "d5977e771d47",
-    "live": "d5977e771d47"
+    "raw": "6c3aed6fd0f4",
+    "live": "6c3aed6fd0f4"
    },
    "views": [
     {
@@ -761,8 +757,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "2c4fcbe817f2",
-    "live": "2c4fcbe817f2"
+    "raw": "57bd9e586fb6",
+    "live": "57bd9e586fb6"
    },
    "views": [
     {
@@ -824,8 +820,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "5ad4a622e140",
-    "live": "5ad4a622e140"
+    "raw": "f44fcd61cf98",
+    "live": "f44fcd61cf98"
    },
    "views": [
     {
@@ -887,8 +883,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "27386f73d950",
-    "live": "27386f73d950"
+    "raw": "3994c646e5c7",
+    "live": "3994c646e5c7"
    },
    "views": [
     {
@@ -950,8 +946,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "fb0608880c14",
-    "live": "fb0608880c14"
+    "raw": "e905524f3aa5",
+    "live": "e905524f3aa5"
    },
    "views": [
     {
@@ -1013,8 +1009,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "92747b79b8c0",
-    "live": "92747b79b8c0"
+    "raw": "757a0786ab45",
+    "live": "757a0786ab45"
    },
    "views": [
     {
@@ -1076,8 +1072,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "5998619f3f79",
-    "live": "5998619f3f79"
+    "raw": "f8806ab63660",
+    "live": "f8806ab63660"
    },
    "views": [
     {
@@ -1155,8 +1151,8 @@
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [
       [
-       5365,
-       119
+       7190,
+       118
       ]
      ],
      "errors": [],
@@ -1184,7 +1180,7 @@
        118
       ],
       [
-       10738,
+       9654,
        119
       ]
      ],
@@ -1356,19 +1352,13 @@
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
-     "gaps": [
-      [
-       5168,
-       118
-      ]
-     ],
+     "gaps": [],
      "errors": [],
      "fails": [
       "안내 데스크 배너 29/24",
       "데스크 줄 수 4",
       "우측 레일 29/24",
-      "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 1곳"
+      "삶의 신호 빨간 박스 없음"
      ]
     },
     {
@@ -1387,11 +1377,7 @@
        118
       ],
       [
-       8867,
-       118
-      ],
-      [
-       9952,
+       8821,
        118
       ]
      ],
@@ -1400,7 +1386,7 @@
       "안내 데스크 배너 29/24",
       "우측 레일 29/24",
       "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 3곳"
+      "빈 간격 3cm 초과 2곳"
      ]
     }
    ],
@@ -1414,11 +1400,10 @@
     "1280px 데스크 줄 수 4",
     "1280px 우측 레일 29/24",
     "1280px 삶의 신호 빨간 박스 없음",
-    "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 29/24",
     "390px 우측 레일 29/24",
     "390px 삶의 신호 빨간 박스 없음",
-    "390px 빈 간격 3cm 초과 3곳"
+    "390px 빈 간격 3cm 초과 2곳"
    ]
   },
   {
@@ -1427,8 +1412,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "6658e39f9011",
-    "live": "6658e39f9011"
+    "raw": "d6000671b8fe",
+    "live": "d6000671b8fe"
    },
    "views": [
     {
@@ -1466,7 +1451,7 @@
        135
       ],
       [
-       2105,
+       2059,
        127
       ],
       [
@@ -1474,7 +1459,7 @@
        119
       ],
       [
-       5256,
+       5230,
        124
       ],
       [
@@ -1482,15 +1467,11 @@
        117
       ],
       [
-       16886,
-       123
-      ],
-      [
-       20327,
+       20303,
        143
       ],
       [
-       24977,
+       24953,
        139
       ]
      ],
@@ -1499,7 +1480,7 @@
       "안내 데스크 배너 29/24",
       "우측 레일 29/24",
       "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 8곳"
+      "빈 간격 3cm 초과 7곳"
      ]
     }
    ],
@@ -1516,7 +1497,7 @@
     "390px 안내 데스크 배너 29/24",
     "390px 우측 레일 29/24",
     "390px 삶의 신호 빨간 박스 없음",
-    "390px 빈 간격 3cm 초과 8곳"
+    "390px 빈 간격 3cm 초과 7곳"
    ]
   },
   {
@@ -1525,8 +1506,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "e9c35e19fb89",
-    "live": "e9c35e19fb89"
+    "raw": "54df2de2ccbd",
+    "live": "54df2de2ccbd"
    },
    "views": [
     {
