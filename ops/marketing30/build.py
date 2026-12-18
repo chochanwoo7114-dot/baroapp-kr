@@ -121,8 +121,35 @@ for h in H30:
             d = START + datetime.timedelta(days=a * 10 + b)
             rows.append(dict(day=a * 10 + b + 1, date=d.isoformat(), idea=title, action=st.format(**v)))
     ACT[h[0]] = rows
+# ── 7) 군단 아이디어 교환: 각 홈 담당 에이전트가 짝꿍 홈 3곳에 아이디어 1개씩 제안 → 받는 홈 에이전트가 실행표에 넣어 적용
+XT = [("공동 무료 진단 묶음", "「{af}」({a}) + 「{bf}」({b}) — 한 번에 해 보는 묶음 버튼을 두 홈 결과 화면에 붙인다"),
+      ("결과 화면 다음 단계 카드", "{a} 결과 화면 끝에 '이어서 {b}' 카드 — {r}"),
+      ("공동 쇼츠 '같이 쓰면 이렇게'", "{a} → {b} 순서 30초 시연 쇼츠(썸네일 먼저, 과장 금지)"),
+      ("공동 스레드 주 1회", "매주 한 번 {seg} 고민 하나에 {a}·{b} 두 홈이 나눠 답하는 스레드 연재"),
+      ("묶음 이용권 제안", "「{ap}」 + 「{bp}」 묶음 이용권 구성안(가격은 대표 승인 후 공개)"),
+      ("상호 FAQ 연결", "두 홈({a}·{b}) 자주 묻는 질문에 서로의 답을 한 줄씩 연결"),
+      ("고객 여정 한 장", "{seg} 손님이 {a} → {b} 순서로 가는 길을 한 장 그림으로 두 홈에 게시"),
+      ("공동 체크리스트 PDF", "{a}·{b} 함께 쓰는 '오늘 할 일 체크리스트' 한 장(무료 상품)"),
+      ("본문 추천 카드 교환", "패밀리 배너와 별도로 본문 중간에 서로의 무료 상품 추천 카드 1개씩({a} ↔ {b})"),
+      ("공동 사례 기사", "동의받은 실제 이용 사례 1건을 {a}·{b} 두 홈 이야기로 데일리머니에 소개(광고 표기)")]
+PAIRS = [(h, n, r) for h in H30 for n, r in h[9] if n in K]
+got = {h[0]: sum(1 for _, n, _ in PAIRS if n == h[0]) for h in H30}
+have = {(a[0], n) for a, n, _ in PAIRS}
+for b in H30:  # 받는 아이디어가 3개 미만인 홈은 같은 고객군 홈이 추가로 제안
+    for a in sorted(H30, key=lambda x: -len(set(x[4]) & set(b[4]))):
+        if got[b[0]] >= 3: break
+        if a[0] == b[0] or (a[0], b[0]) in have or not (set(a[4]) & set(b[4])): continue
+        PAIRS.append((a, b[0], '같은 고객군(' + '·'.join(SEG[c] for c in sorted(set(a[4]) & set(b[4]))) + ')을 함께 맞이'))
+        have.add((a[0], b[0])); got[b[0]] += 1
+CROSS = []
+for ci, (h, n, r) in enumerate(PAIRS):
+    b = K[n]; t, d = XT[ci % len(XT)]
+    CROSS.append(dict(no=ci + 1, frm=f'MK-{h[1] + 1:02d} {h[2]}', to=f'MK-{b[1] + 1:02d} {b[2]}', to_key=b[0], idea=t,
+                      detail=d.format(a=h[2], b=b[2], af=h[6], bf=b[6], ap=h[7], bp=b[7], r=r, seg='·'.join(SEG[c] for c in h[4])),
+                      day=ci // 3 + 1, date=(datetime.date(2026, 12, 18) + datetime.timedelta(days=ci // 3)).isoformat()))
 WORKFLOW = [
  ("매일 06:47", "마케팅 아침 회의(MK-01~32)", "32개 홈 담당 에이전트가 오늘 실행표(plan30.json 의 day) 1개씩 카드·스레드·쇼츠 문구로", "ops/marketing24/today_MMDD.json → shared/mk_today.js", "예약 작업(자동)"),
+ ("매일 06:47", "군단 아이디어 교환", "plan30.json 의 cross 중 오늘 일차 3건 — 제안 에이전트가 낸 아이디어를 받는 에이전트가 자기 홈에 적용(홈페이지 작은 수정은 하루 3건 한도, 나머지는 문구·게시물로)", "today_MMDD.json · 드라이브 회의록", "예약 작업(자동)"),
  ("매일 05:03", "32개 홈 체크리스트 100·정밀 검증", "오류·금지 표현·가격 일치 점검 후 보완", "드라이브 보고서", "예약 작업(자동)"),
  ("매일 08:43·20:43", "네 홈 검수 100", "인사도움·받을돈 지킴이·조달도움·안전도움 400항목", "ops/qa3/report.md", "GitHub Actions + 자동 수정"),
  ("매일 18:47", "카드뉴스 송출", "오늘 칼럼 카드 2세트 인스타·스레드 예약", "Metricool", "예약 작업(자동)"),
@@ -132,7 +159,7 @@ WORKFLOW = [
  ("상시", "지킬 것", "지어낸 숫자·후기 금지, 최고·유일·1위·보장·100%·무조건 금지, 투자 권유 아님, 광고 표기, 유료 광고·유료 도구 금지", "—", "전 에이전트"),
 ]
 json.dump(dict(date=START.isoformat(), homes=[dict(key=h[0], name=h[2], mk=h[3], url=URL[h[0]], seg=h[4], role=h[5], free=h[6], prod=h[7], next=[[NAME[n], r] for n, r in h[9]]) for h in H30],
-               ideas=[dict(title=t, desc=d) for t, d, _ in IDEAS], actions=ACT, strategies=PLAN), open(f'{HERE}/plan30.json', 'w', encoding='utf-8'), ensure_ascii=False)
+               ideas=[dict(title=t, desc=d) for t, d, _ in IDEAS], actions=ACT, strategies=PLAN, cross=CROSS), open(f'{HERE}/plan30.json', 'w', encoding='utf-8'), ensure_ascii=False)
 # ── 엑셀
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -174,6 +201,7 @@ sheet('7 워크플로우', ['언제', '무엇', '내용', '결과물', '누가']
 sheet('8 기발한 아이디어 10', ['번호', '아이디어', '설명', '실행 10단계(공통 틀)'],
       [[i + 1, t, d.format(nm='각 홈', seg='손님', p1='짝꿍 홈'), '\n'.join(f'{k + 1}. ' + s.format(nm='이 홈', free='무료 도구', prod='대표 상품', seg='손님', p1='짝꿍 홈', r1='', p2='다음 짝꿍') for k, s in enumerate(st))] for i, (t, d, st) in enumerate(IDEAS)], [6, 22, 46, 70])
 sheet('9 홈별 100일 실행표', ['홈', '날짜', '일차', '아이디어', '오늘 실행'], [[h[2], r['date'], r['day'], r['idea'], r['action']] for h in H30 for r in ACT[h[0]]], [14, 12, 6, 22, 70])
+sheet('10 군단 아이디어 교환', ['번호', '제안 에이전트', '받는 에이전트', '아이디어', '적용 내용', '실행 일차', '날짜'], [[c['no'], c['frm'], c['to'], c['idea'], c['detail'], c['day'], c['date']] for c in CROSS], [6, 20, 20, 22, 80, 8, 12])
 xl = f'{OUT}/GIP_32개홈_평가_시너지_수익성_마케팅100_1218.xlsx'; wb.save(xl)
 # ── 연결 맵 HTML(SVG)
 COL = {'관문': '#0B192C', '무료 상품': '#0E7C66', '전환': '#1F4FD1', '확장': '#B4400A'}
