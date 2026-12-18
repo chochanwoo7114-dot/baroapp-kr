@@ -270,9 +270,11 @@
       var gap = inkTop(el) - inkBot(p);
       if (gap >= MIN && gap <= MAX) return;
       if (gap > MAX && parseFloat(getComputedStyle(p).marginBottom) > 0) { p.style.marginBottom = '0px'; gap = inkTop(el) - inkBot(p); if (gap >= MIN && gap <= MAX) return; }
-      var mt = parseFloat(getComputedStyle(el).marginTop) || 0;
-      el.style.setProperty('margin-top', Math.round(mt + (T - gap)) + 'px', 'important');
+      var mt = parseFloat(getComputedStyle(el).marginTop) || 0, nm = Math.round(mt + (T - gap));
+      if (p.id === 'gip-awards-notice') nm = 0; // 어워즈 박스 아래는 박스 쪽 3cm로 고정(2026-12-18)
+      el.style.setProperty('margin-top', Math.max(0, Math.min(nm, 120)) + 'px', 'important'); // 계산이 어긋나도 3cm 넘게 벌어지지 않게
     });
+    var aw = D.getElementById('gip-awards-notice'); if (aw) aw.style.setProperty('margin-bottom', '3cm', 'important');
   }
 
   // 25개 사이트 공통 운영 원칙 — 1인 유니콘 12조건(대표 지시 2026-12-18)
@@ -327,6 +329,7 @@
   run(); setTimeout(hash, 50);
   setTimeout(function () { try { clean(); bottom(); bookLast(); spacing(); } catch (e) {} }, 3500);
   setTimeout(function () { try { clean(); bottom(); bookLast(); spacing(); } catch (e) {} }, 7000);
+  setTimeout(function () { try { spacing(); } catch (e) {} }, 11000);
   setTimeout(function () { try { spacing(); } catch (e) {} }, 12000);
   var rt; W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { try { spacing(); } catch (e) {} }, 500); });
   W.GIP_RENEW = { v: 1, key: KEY, run: run };
