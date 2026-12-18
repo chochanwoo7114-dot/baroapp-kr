@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 워터마크 넣기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진을 고르고 이름·계정·주소 같은 글자를 적으면 오른쪽 아래·가운데·바둑판 반복 위치에 반투명 워터마크를 넣어 바로 내려받게 해 줍니다. 상품 사진·작품 무단 도용을 줄이는 데 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/watermark/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 워터마크 넣기 — 설치 없이 바로"><meta property="og:description" content="사진을 고르고 이름·계정·주소 같은 글자를 적으면 오른쪽 아래·가운데·바둑판 반복 위치에 반투명 워터마크를 넣어 바로 내려받게 해 줍니다. 상품 사진·작품 무단 도용을 줄이는 데 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/watermark/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 워터마크 넣기 — 바로앱", "url": "https://baroapp.kr/apps/watermark/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="watermark">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 워터마크 넣기</h1><p>사진을 고르고 이름·계정·주소 같은 글자를 적으면 오른쪽 아래·가운데·바둑판 반복 위치에 반투명 워터마크를 넣어 바로 내려받게 해 줍니다. 상품 사진·작품 무단 도용을 줄이는 데 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">사진 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 사진은 서버로 보내지 않아요.</small></div>
+<div class="row2"><div class="field"><label for="tx">워터마크 글자</label><input id="tx" value="© 바로상회 @baro_shop"></div>
+<div class="field"><label for="ps">위치</label><select id="ps"><option value="br">오른쪽 아래</option><option value="c">가운데</option><option value="tile">바둑판 반복(도용 방지용)</option></select></div></div>
+<div class="row2"><div class="field"><label for="op">진하기 <b id="opv">45</b>%</label><input id="op" type="range" min="10" max="90" step="5" value="45" style="padding:0"></div>
+<div class="field"><label for="sz">글자 크기 <b id="szv">4</b>% (사진 가로 대비)</label><input id="sz" type="range" min="2" max="10" step="0.5" value="4" style="padding:0"></div></div>
+<div class="field"><label for="cl">글자색</label><select id="cl"><option value="255,255,255">흰색</option><option value="0,0,0">검은색</option><option value="229,179,36">금색</option></select></div>
+<div class="result" id="out" aria-live="polite">예시 이미지를 준비하는 중…</div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 브라우저 안에서만 처리되고 서버로 올라가지 않습니다. 워터마크는 도용을 어렵게 할 뿐 완전히 막지는 못하며, 저작권 보호 여부는 별개로 판단됩니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var IM=null,NM='예시 이미지',U=null,TM=null;
+function load(blob){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;run()};im.onerror=function(){$('out').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1200;c.height=1200;var x=c.getContext('2d');x.fillStyle='#F4EBDD';x.fillRect(0,0,1200,1200);x.fillStyle='#C8553D';x.beginPath();x.arc(600,560,300,0,7);x.fill();x.fillStyle='#0F2347';x.font='bold 70px sans-serif';x.textAlign='center';x.fillText('상품 사진 예시',600,1020);c.toBlob(function(b){if(!IM)load(b)},'image/png')}
+function run(){if(!IM)return;var W=IM.naturalWidth,H=IM.naturalHeight,t=$('tx').value.trim()||'©',op=+$('op').value/100,fs=Math.max(10,Math.round(W*(+$('sz').value)/100)),ps=$('ps').value,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+x.drawImage(IM,0,0);x.font='bold '+fs+'px sans-serif';x.fillStyle='rgba('+$('cl').value+','+op+')';x.strokeStyle='rgba(0,0,0,'+(op*0.35)+')';x.lineWidth=Math.max(1,fs/18);x.textBaseline='middle';
+var tw=x.measureText(t).width,m=Math.round(fs*0.8);
+function put(px,py){x.strokeText(t,px,py);x.fillText(t,px,py);}
+if(ps==='br'){x.textAlign='right';put(W-m,H-m);}
+else if(ps==='c'){x.textAlign='center';put(W/2,H/2);}
+else{x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/6);x.textAlign='center';var gx=tw+fs*2,gy=fs*4,R=Math.sqrt(W*W+H*H)/2;for(var yy=-R;yy<=R;yy+=gy){for(var xx=-R;xx<=R;xx+=gx){put(xx+((Math.round(yy/gy)%2)?gx/2:0),yy);}}x.restore();}
+c.toBlob(function(b){if(!b)return;if(U)URL.revokeObjectURL(U);U=URL.createObjectURL(b);var fn=NM.replace(/\.[^.]+$/,'')+'_wm.jpg';
+$('out').innerHTML='<div>'+BARO.esc(NM)+' · '+W+'×'+H+'px</div><div class="big">“'+BARO.esc(t)+'” 넣기 완료</div><div>위치 '+$('ps').selectedOptions[0].textContent+' · 진하기 '+Math.round(op*100)+'% · 글자 '+fs+'px</div>'+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U+'" download="'+BARO.esc(fn)+'">⬇ 워터마크 사진 내려받기</a></p><img src="'+U+'" alt="워터마크 넣은 사진 미리보기" style="max-width:100%;max-height:420px;height:auto;border-radius:10px;display:block">'+
+'<p>올릴 비율로 자르려면 <a href="/apps/imgcrop/">사진 비율 맞춰 자르기</a>, 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 맞추세요.</p>';
+window._r='사진에 워터마크 “'+t+'”를 1분 만에 넣었어요, 설치 없이 브라우저에서';},'image/jpeg',0.92)}
+function later(){clearTimeout(TM);TM=setTimeout(run,150)}
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});
+$('op').addEventListener('input',function(){$('opv').textContent=this.value;later()});$('sz').addEventListener('input',function(){$('szv').textContent=this.value;later()});['tx','ps','cl'].forEach(function(i){$(i).addEventListener('input',later)});sample();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 워터마크 넣기 https://baroapp.kr/apps/watermark/');};
+$('shareBtn').onclick=function(){BARO.share('사진 워터마크 넣기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

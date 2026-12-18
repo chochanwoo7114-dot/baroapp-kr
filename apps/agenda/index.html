@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회의 안건지 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="회의 제목·시작 시간과 안건별 시간·담당자를 한 줄씩 적으면, 안건마다 시작·끝 시각이 붙은 회의 안건지(어젠다)를 만들고 총 회의 시간과 끝나는 시각을 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/agenda/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="회의 안건지 만들기 — 설치 없이 바로"><meta property="og:description" content="회의 제목·시작 시간과 안건별 시간·담당자를 한 줄씩 적으면, 안건마다 시작·끝 시각이 붙은 회의 안건지(어젠다)를 만들고 총 회의 시간과 끝나는 시각을 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/agenda/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "회의 안건지 만들기 — 바로앱", "url": "https://baroapp.kr/apps/agenda/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="agenda">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>회의 안건지 만들기</h1><p>회의 제목·시작 시간과 안건별 시간·담당자를 한 줄씩 적으면, 안건마다 시작·끝 시각이 붙은 회의 안건지(어젠다)를 만들고 총 회의 시간과 끝나는 시각을 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="tt">회의 제목</label><input id="tt" value="12월 마케팅 주간 회의"></div>
+<div class="field"><label for="st">시작 시각</label><input id="st" type="time" value="14:00"></div></div>
+<div class="field"><label for="gl">회의 목적 (끝났을 때 정해져 있어야 할 것)</label><input id="gl" value="신제품 홍보 방법과 예산 결정"></div>
+<div class="field"><label for="it">안건 — 한 줄에 하나씩 “안건 | 분 | 담당”</label><textarea id="it" style="min-height:120px">지난주 할 일 점검 | 10 | 김대리
+신제품 홍보 방법 결정 | 25 | 이과장
+예산 확정 | 10 | 박팀장
+다음 할 일·담당 정리 | 5 | 김대리</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 회의 내용은 이 기기 안에서만 쓰이며 저장되지 않습니다. 분 칸을 비우면 5분으로 잡습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function hm(m){m=((m%1440)+1440)%1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function run(){var o=$('out'),t=$('st').value||'14:00',p=t.split(':'),s0=(+p[0])*60+(+p[1]||0),cur=s0,rows='',txt,items=[];
+$('it').value.split('\n').forEach(function(l){if(!l.trim())return;var a=l.split('|').map(function(x){return x.trim()});var m=Math.max(0,Math.round(BARO.num(a[1]||'0')));items.push([a[0],m||5,a[2]||'']);});
+if(!items.length){o.innerHTML='안건을 한 줄 이상 적어 주세요.';window._r='';return;}
+txt='['+$('tt').value.trim()+']\n목적: '+$('gl').value.trim()+'\n';
+items.forEach(function(x,i){var a=cur,b=cur+x[1];cur=b;rows+='<tr><td>'+(i+1)+'</td><td>'+hm(a)+'–'+hm(b)+'</td><td>'+BARO.esc(x[0])+'</td><td>'+x[1]+'분</td><td>'+BARO.esc(x[2])+'</td></tr>';txt+='\n'+(i+1)+'. '+hm(a)+'–'+hm(b)+' '+x[0]+' ('+x[1]+'분'+(x[2]?', '+x[2]:'')+')';});
+var tot=cur-s0;txt+='\n\n총 '+tot+'분 · '+hm(s0)+' 시작, '+hm(cur)+' 종료\n※ 안건 자료는 회의 전날까지 공유해 주세요.';
+o.innerHTML='<div>'+BARO.esc($('tt').value)+' · 안건 '+items.length+'개</div><div class="big">총 '+tot+'분, '+hm(cur)+'에 끝나요</div>'+(tot>60?'<div>⚠ 1시간이 넘어요. 정보 공유 안건은 미리 글로 돌리고 결정할 안건만 남겨 보세요.</div>':'')+
+'<table><tr><th>#</th><th>시간</th><th>안건</th><th>분</th><th>담당</th></tr>'+rows+'</table><pre style="white-space:pre-wrap;font:inherit;background:#fff;border-radius:12px;padding:12px">'+BARO.esc(txt)+'</pre>'+
+'<p>이 회의가 얼마짜리인지는 <a href="/apps/meetcost/">회의 비용 계산기</a>, 끝난 뒤 할 일은 <a href="/apps/minutes/">회의 할 일 뽑기</a>로 정리하세요.</p>';
+window._r=txt;}
+['tt','st','gl','it'].forEach(function(i){$(i).addEventListener('input',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 회의 안건지 만들기 https://baroapp.kr/apps/agenda/');};
+$('shareBtn').onclick=function(){BARO.share('회의 안건지 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

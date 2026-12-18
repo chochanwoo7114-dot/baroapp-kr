@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "apps": [
   {
    "id": "compound",
@@ -2405,6 +2405,176 @@
    "path": "/apps/priceup/",
    "added": "2026-12-17",
    "batch": 15
+  },
+  {
+   "id": "lossrecover",
+   "name": "손실 회복 수익률 계산기",
+   "tagline": "−30%면 +43% 올라야 본전",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "qlens",
+    "stockradar",
+    "intelcore"
+   ],
+   "hook": "손실률별 본전 상승률 표와 기대 수익률 가정 회복 기간",
+   "proof": "증권 앱·투자 커뮤니티에서 '물린 종목 본전 몇 %' 질문이 상시 많고 해외 loss recovery calculator 다수",
+   "path": "/apps/lossrecover/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "possize",
+   "name": "투자 비중(포지션 크기) 계산기",
+   "tagline": "계좌의 1%만 잃게 몇 주 살까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "qlens",
+    "stockradar",
+    "intelcore"
+   ],
+   "hook": "매수가·손절가로 수량 역산, 0.5·1·2% 위험 비교표",
+   "proof": "해외 position size calculator가 트레이딩 도구 상위권, 국내는 원화·주 단위 무료 도구가 드묾",
+   "path": "/apps/possize/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "latte",
+   "name": "라떼 효과 계산기",
+   "tagline": "매일 커피 한 잔, 20년이면 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "kidsmoney",
+    "fingame",
+    "intelcore"
+   ],
+   "hook": "지출 칩 선택 → 쓴 돈 vs 모았을 때 금액을 기간별 표로",
+   "proof": "재테크 입문 콘텐츠의 단골 주제(라떼 효과), 가계부 앱 절약 기능 인기",
+   "path": "/apps/latte/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "lorem",
+   "name": "한글 더미 텍스트 만들기",
+   "tagline": "시안에 넣을 한글 임시 글 1초",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "vibe",
+    "crew",
+    "saas"
+   ],
+   "hook": "한글 문장·제목·HTML·목록 형식, 글자 수 표시",
+   "proof": "디자이너·개발자가 상시 찾는 '한글 로렘입숨' 검색 수요, 영문 lorem ipsum 생성기 다수",
+   "path": "/apps/lorem/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "pdftext",
+   "name": "PDF 복사 글 줄바꿈 정리기",
+   "tagline": "PDF에서 복사하면 줄이 다 끊길 때",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "matgimai"
+   ],
+   "hook": "한글 문장 끝(다·요) 인식해 문단만 남기고 쪽 번호·하이픈 정리",
+   "proof": "'PDF 복사 줄바꿈 제거' 검색 수요 상시, 해외 remove line breaks 도구 인기",
+   "path": "/apps/pdftext/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "agenda",
+   "name": "회의 안건지 만들기",
+   "tagline": "안건마다 몇 분? 끝나는 시각까지",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "matgimai"
+   ],
+   "hook": "'안건|분|담당' 한 줄 입력 → 시각표·총 시간·1시간 초과 경고",
+   "proof": "회의 관리 도구(Notion·Fellow 등) 어젠다 템플릿 인기, 국내 무료 안건지 생성기 드묾",
+   "path": "/apps/agenda/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "imgcrop",
+   "name": "사진 비율 맞춰 자르기",
+   "tagline": "인스타 4:5·쇼츠 9:16으로 한 번에",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "crew",
+    "content"
+   ],
+   "hook": "SNS 비율 칩 + 위/가운데/아래 기준, 권장 크기로 저장",
+   "proof": "사진 편집 앱 상위권이 모두 비율 자르기 제공, 업로드 전 필수 작업",
+   "path": "/apps/imgcrop/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "watermark",
+   "name": "사진 워터마크 넣기",
+   "tagline": "상품 사진 도용, 이름 넣어 막기",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "creator",
+    "d2c"
+   ],
+   "hook": "오른쪽 아래·가운데·바둑판 반복, 진하기·크기 조절",
+   "proof": "스마트스토어 셀러·작가의 사진 도용 고민 많음, 워터마크 앱이 사진 앱 상위권",
+   "path": "/apps/watermark/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "taxcal",
+   "name": "사업자 세금 신고 달력",
+   "tagline": "부가세·종소세·원천세, 다음 마감은?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "bizauto",
+    "solo"
+   ],
+   "hook": "사업자 유형별 12개월 신고 기한 + 주말 이월 표시 + D-day",
+   "proof": "자영업자 커뮤니티에서 신고 기한 질문이 매년 반복, 세무 앱이 기한 알림을 핵심 기능으로 제공",
+   "path": "/apps/taxcal/",
+   "added": "2026-12-18",
+   "batch": 16
+  },
+  {
+   "id": "jobpost",
+   "name": "채용 공고 만들기",
+   "tagline": "알바·직원 구인 글, 빠진 항목 없이",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "agentops"
+   ],
+   "hook": "필수 항목 누락·차별 표현(성별·나이·외모) 자동 점검",
+   "proof": "구인 플랫폼(알바몬·당근 알바) 사용 자영업자 다수, 공고 작성은 매번 반복되는 일",
+   "path": "/apps/jobpost/",
+   "added": "2026-12-18",
+   "batch": 16
   }
  ]
 }

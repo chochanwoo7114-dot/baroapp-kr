@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 비율 맞춰 자르기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진을 고르고 인스타 피드(4:5·1:1), 릴스·쇼츠(9:16), 유튜브 썸네일(16:9) 같은 비율을 누르면 가운데·위·아래 기준으로 잘라 올리기 좋은 크기로 바로 내려받게 해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/imgcrop/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 비율 맞춰 자르기 — 설치 없이 바로"><meta property="og:description" content="사진을 고르고 인스타 피드(4:5·1:1), 릴스·쇼츠(9:16), 유튜브 썸네일(16:9) 같은 비율을 누르면 가운데·위·아래 기준으로 잘라 올리기 좋은 크기로 바로 내려받게 해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/imgcrop/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 비율 맞춰 자르기 — 바로앱", "url": "https://baroapp.kr/apps/imgcrop/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="imgcrop">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 비율 맞춰 자르기</h1><p>사진을 고르고 인스타 피드(4:5·1:1), 릴스·쇼츠(9:16), 유튜브 썸네일(16:9) 같은 비율을 누르면 가운데·위·아래 기준으로 잘라 올리기 좋은 크기로 바로 내려받게 해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">사진 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 사진은 서버로 보내지 않아요.</small></div>
+<div class="field"><label>비율</label><div class="chips" id="rt"></div></div>
+<div class="field"><label for="ps">자를 기준</label><select id="ps"><option value="0.5">가운데</option><option value="0">위쪽(왼쪽)</option><option value="1">아래쪽(오른쪽)</option></select></div>
+<div class="result" id="out" aria-live="polite">예시 이미지를 준비하는 중…</div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 브라우저 안에서만 잘리고 서버로 올라가지 않습니다. 플랫폼별 권장 크기는 바뀔 수 있으니 올리기 전 각 서비스 안내를 확인하세요. 남의 사진은 저작권자의 허락을 받고 쓰세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var RT=[['인스타 피드 4:5',1080,1350],['정사각형 1:1',1080,1080],['릴스·쇼츠 9:16',1080,1920],['유튜브 썸네일 16:9',1280,720],['세로 3:4',1080,1440],['링크 미리보기 1.91:1',1200,628]],K=0,IM=null,NM='예시 이미지',U=null;
+$('rt').innerHTML=RT.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join('');
+$('rt').onclick=function(e){var b=e.target.closest('button');if(!b)return;K=+b.dataset.i;[].forEach.call($('rt').children,function(c){c.setAttribute('aria-pressed',c===b)});run();};
+function load(blob){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;run()};im.onerror=function(){$('out').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1600;c.height=1000;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,1600,0);g.addColorStop(0,'#0F2347');g.addColorStop(1,'#E5B324');x.fillStyle=g;x.fillRect(0,0,1600,1000);x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText('BARO APP',800,470);x.font='48px sans-serif';x.fillText('가운데를 기준으로 잘라요',800,560);c.toBlob(function(b){if(!IM)load(b)},'image/png')}
+function run(){if(!IM)return;var W0=IM.naturalWidth,H0=IM.naturalHeight,r=RT[K],R=r[1]/r[2],pos=+$('ps').value,sx=0,sy=0,cw=W0,ch=H0;
+if(W0/H0>R){cw=Math.round(H0*R);sx=Math.round((W0-cw)*pos);}else{ch=Math.round(W0/R);sy=Math.round((H0-ch)*pos);}
+var c=document.createElement('canvas');c.width=r[1];c.height=r[2];var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,r[1],r[2]);x.imageSmoothingQuality='high';x.drawImage(IM,sx,sy,cw,ch,0,0,r[1],r[2]);
+c.toBlob(function(b){if(!b)return;if(U)URL.revokeObjectURL(U);U=URL.createObjectURL(b);var fn=NM.replace(/\.[^.]+$/,'')+'_'+r[1]+'x'+r[2]+'.jpg',up=cw<r[1];
+$('out').innerHTML='<div>'+BARO.esc(NM)+' '+W0+'×'+H0+'px에서 '+cw+'×'+ch+'px 부분을 잘라</div><div class="big">'+r[0]+' · '+r[1]+'×'+r[2]+'px</div>'+(up?'<div>⚠ 원본이 작아 확대했어요. 화질이 흐릴 수 있어요.</div>':'')+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U+'" download="'+BARO.esc(fn)+'">⬇ 자른 사진 내려받기</a></p><img src="'+U+'" alt="자른 사진 미리보기" style="max-width:100%;max-height:420px;height:auto;border-radius:10px;display:block">'+
+'<p>용량을 더 줄이려면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 내 이름을 넣으려면 <a href="/apps/watermark/">사진 워터마크 넣기</a>로 이어서 쓰세요.</p>';
+window._r='사진을 '+r[0]+'('+r[1]+'×'+r[2]+'px)로 1초 만에 잘랐어요, 설치 없이 브라우저에서';},'image/jpeg',0.9)}
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});$('ps').addEventListener('change',run);sample();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 비율 맞춰 자르기 https://baroapp.kr/apps/imgcrop/');};
+$('shareBtn').onclick=function(){BARO.share('사진 비율 맞춰 자르기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

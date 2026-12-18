@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투자 비중(포지션 크기) 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="계좌 총액과 한 번에 감수할 손실 비율, 매수가·손절가를 넣으면 몇 주까지 사야 손절해도 계좌의 정해 둔 비율만 잃는지 계산합니다. 0.5%·1%·2% 기준 비교표도 함께 보여 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/possize/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="투자 비중(포지션 크기) 계산기 — 설치 없이 바로"><meta property="og:description" content="계좌 총액과 한 번에 감수할 손실 비율, 매수가·손절가를 넣으면 몇 주까지 사야 손절해도 계좌의 정해 둔 비율만 잃는지 계산합니다. 0.5%·1%·2% 기준 비교표도 함께 보여 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/possize/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "투자 비중(포지션 크기) 계산기 — 바로앱", "url": "https://baroapp.kr/apps/possize/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="possize">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>투자 비중(포지션 크기) 계산기</h1><p>계좌 총액과 한 번에 감수할 손실 비율, 매수가·손절가를 넣으면 몇 주까지 사야 손절해도 계좌의 정해 둔 비율만 잃는지 계산합니다. 0.5%·1%·2% 기준 비교표도 함께 보여 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ac">계좌 총액(원)</label><input id="ac" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="rk">한 번에 감수할 손실(계좌의 %)</label><input id="rk" inputmode="decimal" value="1"><small>많은 투자 교재가 1~2% 이하를 예로 들어요</small></div></div>
+<div class="row2"><div class="field"><label for="bp">매수 예정가(원)</label><input id="bp" inputmode="numeric" value="50,000"></div>
+<div class="field"><label for="sp">손절가(원)</label><input id="sp" inputmode="numeric" value="46,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">위험 관리 개념을 익히기 위한 교육용 계산기이며 특정 종목의 매수·매도 권유가 아닙니다. 급락·거래 정지 때는 손절가에 팔리지 않을 수 있고, 수수료·세금은 빠져 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var A=BARO.num($('ac').value),R=BARO.num($('rk').value)/100,B=BARO.num($('bp').value),S=BARO.num($('sp').value),o=$('out');
+if(!(A>0&&B>0)){o.innerHTML='계좌 총액과 매수 예정가를 넣어 주세요.';window._r='';return;}
+if(!(S>0&&S<B)){o.innerHTML='손절가는 매수 예정가보다 낮아야 해요.';window._r='';return;}
+var per=B-S,maxSh=Math.floor(A/B);function sh(rr){return Math.min(maxSh,Math.floor(A*rr/per))}
+var n=sh(R),pos=n*B,loss=n*per,rows='';
+[0.005,0.01,0.02].forEach(function(x){var k=sh(x);rows+='<tr><td>'+(x*100).toFixed(1)+'%</td><td>'+k.toLocaleString('ko-KR')+'주</td><td>'+BARO.won(k*B)+'</td><td>'+BARO.won(k*per)+'</td></tr>';});
+o.innerHTML='<div>계좌의 '+(R*100).toFixed(1)+'%('+BARO.won(A*R)+')만 잃으려면</div><div class="big">최대 '+n.toLocaleString('ko-KR')+'주 ('+BARO.won(pos)+')</div><div>한 주당 손실 '+BARO.won(per)+' ('+(per/B*100).toFixed(1)+'%) · 손절 시 손실 '+BARO.won(loss)+' · 계좌 대비 비중 '+(pos/A*100).toFixed(1)+'%</div>'+
+(n===maxSh&&A*R/per>maxSh?'<div>계좌 총액으로 살 수 있는 최대 수량에 걸렸어요.</div>':'')+(n===0?'<div>손절 폭이 커서 1주도 살 수 없어요. 손실 비율이나 손절가를 다시 보세요.</div>':'')+
+'<table><tr><th>감수할 손실</th><th>수량</th><th>매수 금액</th><th>손절 시 손실</th></tr>'+rows+'</table>'+
+'<p>손절가를 정하는 법은 <a href="/apps/stoploss/">손절·익절가 계산기</a>, 잃었을 때 회복이 얼마나 어려운지는 <a href="/apps/lossrecover/">손실 회복 수익률 계산기</a>에서 보세요.</p>';
+window._r='계좌 '+(R*100).toFixed(1)+'% 위험 기준 최대 '+n+'주, 비중 '+(pos/A*100).toFixed(1)+'%';}
+['ac','rk','bp','sp'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 투자 비중(포지션 크기) 계산기 https://baroapp.kr/apps/possize/');};
+$('shareBtn').onclick=function(){BARO.share('투자 비중(포지션 크기) 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
