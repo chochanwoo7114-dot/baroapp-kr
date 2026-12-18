@@ -48,7 +48,7 @@
     if (KEY !== 'gipguard.kr') rm(D.getElementById('gip-sec'));
     if (KEY !== 'matgimai.com') rm(D.getElementById('gip-ax-top'));
     if (KEY !== 'intelcore.kr') rm(D.getElementById('gip-book5'));
-    if (KEY !== 'globalinvestpartner.com') { rm(D.getElementById('gip-awards-notice')); rm(D.getElementById('gip-roll')); }
+    if (KEY !== 'globalinvestpartner.com') { rm(D.getElementById('gip-roll')); }
     if (!/kwave/.test(KEY)) [].forEach.call(D.querySelectorAll('.gip-kband,[id^=gip-kb]'), function (e) { if (e.tagName !== 'STYLE') rm(e); });
     [].forEach.call(D.querySelectorAll('h2'), function (h) {
       if (!h.isConnected || (injected(h) && !h.closest('.grn-p'))) return;

@@ -285,8 +285,8 @@
     if (!items.length) HM.forEach(function (m) { items.push([m[1], '', m[0], location.href.indexOf(m[1].replace(/\/$/, '')) === 0]); });
     if (!items.length) return;
     var st = D.createElement('style'); st.id = 'gip-qm-css'; st.textContent = QCSS; D.head.appendChild(st);
-    var q = D.createElement('nav'); q.id = 'gip-qm'; q.setAttribute('aria-label', 'GIP 패밀리 ' + items.length + '곳 바로가기');
-    var h = '<div class="qh" role="button" tabindex="0" aria-label="GIP 패밀리 목록 열기·닫기">GIP ' + items.length + ' <small>패밀리 배너</small></div><ul>';
+    var q = D.createElement('nav'); q.id = 'gip-qm'; q.setAttribute('aria-label', 'GIP 패밀리 ' + ((window.GIP_FAM||items).length) + '곳 바로가기');
+    var h = '<div class="qh" role="button" tabindex="0" aria-label="GIP 패밀리 목록 열기·닫기">GIP ' + ((window.GIP_FAM||items).length) + ' <small>패밀리 배너</small></div><ul>';
     items.forEach(function (it) { var bn = !!it[4]; h += '<li><a' + (bn ? ' class="bn" style="' + it[4].replace(/"/g, '&quot;') + '"' : '') + ' href="' + it[0].replace(/"/g, '&quot;') + '" title="' + it[2].replace(/"/g, '&quot;') + (bn && it[5] ? ' — ' + it[5].replace(/"/g, '&quot;') : '') + '"' + (it[3] ? ' aria-current="page"' : '') + '>' + (it[1] ? '<img src="' + it[1].replace(/"/g, '&quot;') + '" alt="" width="24" height="24" loading="lazy" decoding="async">' : '') + '<span>' + (bn ? '<b>' + it[2].replace(/[<>&]/g, '') + '</b><small>' + String(it[5] || '').replace(/[<>&]/g, '') + '</small>' : it[2].replace(/[<>&]/g, '')) + '</span></a></li>'; });
     var ch = '<div class="qc" aria-label="문의 연락처"><b>📞 문의 연락처</b>'; CTS.forEach(function (c) { ch += '<a href="tel:' + c[1].replace(/-/g, '') + '"><span>' + c[0] + '</span><strong>' + c[1] + '</strong></a>'; }); ch += '<a class="qm" href="mailto:' + MAIL + '">' + MAIL + '</a></div><a class="qci" href="#gip-desk" title="문의 연락처" aria-label="문의 연락처 보기">📞</a>';
     q.innerHTML = h + '</ul>' + ch + '<div class="qf"><button type="button" data-f>🔍 찾기</button><button type="button" data-t>▲ TOP</button></div>';
@@ -359,9 +359,14 @@
     if (D.getElementById('gip-awards-notice')) return;
     var w = D.createElement('div'); w.innerHTML = AWH; var sec = w.firstElementChild; if (!sec) return;
     sec.setAttribute('data-gip-awards', 'hub');
-    var end = D.getElementById('gip-end'), f = D.querySelector('body > footer') || D.querySelector('footer');
-    var at = end && end.parentNode ? end : (f && f.parentNode ? f : null);
-    if (at) at.parentNode.insertBefore(sec, at); else D.body.appendChild(sec);
+    if (HK !== 'globalinvestpartner.com') sec.setAttribute('data-gip-awards', 'all');
+    /* 2026-12-18: 모든 홈 하단 — 30곳 배너 바로 위(배너·AI 100·안내 데스크·바닥글 순서), 늦게 붙는 상자가 있어도 다시 제자리로 */
+    var place = function (n) {
+      var at = D.getElementById('gip-fambanner') || D.getElementById('gip-fam30') || D.getElementById('gip-ai100') || D.getElementById('gip-desk') || D.getElementById('gip-end') || D.querySelector('body > footer') || D.querySelector('footer');
+      if (at && at.parentNode && at !== sec && at.previousElementSibling !== sec) at.parentNode.insertBefore(sec, at); else if (!at && !sec.parentNode) D.body.appendChild(sec);
+      if (n < 30) setTimeout(function () { place(n + 1); }, 650);
+    };
+    place(0);
   }
   D.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="#gip-awards-notice"]'); if (!a) return;
@@ -614,6 +619,6 @@
     });
   }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} if (HK === 'intelcore.kr') books(); build(); flags(); if (HK === 'globalinvestpartner.com') { try { awards(); } catch (e) {} try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); setTimeout(function () { try { var s0 = D.getElementById('gip-awards-notice'), e0 = D.getElementById('gip-end'); if (s0 && e0 && s0.getAttribute('data-gip-awards') === 'hub' && s0.nextElementSibling !== e0) e0.parentNode.insertBefore(s0, e0); } catch (e) {} }, 2700); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} if (HK === 'intelcore.kr') books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();

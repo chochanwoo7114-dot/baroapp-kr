@@ -475,7 +475,7 @@
       li.innerHTML = '<a href="' + esc2(m[0]) + '" aria-label="' + esc2(m[2] + ' ' + m[3] + ' — ' + m[4]) + '"><img src="' + esc2(m[5]) + '" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="gfb-t"><span class="gfb-ko">' + esc2(m[3]) + '</span><b class="gfb-en">' + esc2(m[2]) + '</b><span class="gfb-ti">' + esc2(m[4]) + '</span></span></a>';
       g.appendChild(li);
     });
-    var t = document.getElementById('gfb-title'); if (t) t.textContent = t.textContent.replace(/\d+\s*$/, '') .replace(/\s+$/, '') + ' ' + g.children.length;
+    var t = document.getElementById('gfb-title'); if (t) t.textContent = 'GIP 패밀리 ' + FAM.length + '곳 바로가기';
   }
   // 우측 레일: 30곳 배너 모두 노출, 누르면 해당 홈페이지로 이동
   function rightRail() {
@@ -485,7 +485,7 @@
     if (!document.getElementById('gbr-css')) addCss('gbr-css-shared', GBR_CSS);
     addCss('gbr-css-fix', 'html body .gbr.open{max-height:calc(100vh - 24px)!important;padding:5px!important}html body .gbr.open{width:304px!important}html body .gbr.open .gbr-ls{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;overflow-y:auto}html body .gbr.open .gbr-ls>li{min-width:0}html body .gbr.open .gbr-tx{min-width:0}html body .gbr.open .gbr-tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .gbr.open .gbr-mk{width:26px!important;height:26px!important}html body .gbr.open .gbr-mk img{width:20px!important;height:20px!important}html body .gbr.open .gbr-tx small{display:none!important}html body .gbr.open .gbr-tx b{font-size:12px!important;line-height:1.1!important}html body .gbr.open .gbr-tg{padding:4px 0!important}html body .gbr .gbr-sv,html body .gbr .gbr-all{display:none!important}@media(min-width:761px){html body .gbr:not(.open){--gm:clamp(18px,calc((100vh - 210px)/12 - 11px),34px);width:96px!important;max-height:calc(100vh - 100px)!important}html body .gbr:not(.open) .gbr-ls{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;overflow:visible!important}html body .gbr:not(.open) .gbr-ls>li{min-width:0}html body .gbr:not(.open) .gbr-a{padding:3px!important}html body .gbr:not(.open) .gbr-mk{width:var(--gm)!important;height:var(--gm)!important}html body .gbr:not(.open) .gbr-mk img{width:calc(var(--gm) - 7px)!important;height:calc(var(--gm) - 7px)!important}html.gbr-on:not(.gbr-open) body{padding-right:108px!important}html.gbr-on:not(.gbr-open) body .cx-rail{right:110px!important}}@media(max-width:760px){html.gbr-open body #gip-alert{display:none!important}}');
     var EN = isEn(), here = famHere(), el = document.createElement('aside'), CUR = famCur(), LIST = FAM.filter(function (m) { return CUR ? m !== CUR : famKey(m[0]) !== here; });
-    el.className = 'gbr'; el.id = 'gbr'; el.setAttribute('data-shared', '1'); el.setAttribute('aria-label', EN ? 'GIP FAMILY · ' + LIST.length + ' sites' : 'GIP 패밀리 ' + LIST.length + '곳 바로가기');
+    el.className = 'gbr'; el.id = 'gbr'; el.setAttribute('data-shared', '1'); el.setAttribute('aria-label', EN ? 'GIP FAMILY · ' + FAM.length + ' sites' : 'GIP 패밀리 ' + FAM.length + '곳 바로가기');
     var h = '<div class="gbr-hd"><button type="button" class="gbr-tg" aria-controls="gbr-ls"></button></div><ul class="gbr-ls" id="gbr-ls">';
     LIST.forEach(function (m) {
       var bg = (m[1].match(/background\s*:\s*([^;]+)/) || [])[1] || '', c1 = (m[1].match(/--b1\s*:\s*(#[0-9A-Fa-f]{3,8})/) || [])[1] || '#334155';
@@ -499,7 +499,7 @@
     try { op = localStorage.getItem('gbr-open2'); } catch (e) {}
     function set(o, keep) {
       el.classList.toggle('open', o); R.classList.toggle('gbr-open', o); tg.setAttribute('aria-expanded', o ? 'true' : 'false');
-      tg.innerHTML = o ? (EN ? 'GIP ' + LIST.length + ' · Close' : 'GIP ' + LIST.length + '곳 · 접기') : 'GIP<br>' + LIST.length; tg.title = o ? (EN ? 'Close list' : '목록 접기') : (EN ? 'Open GIP FAMILY ' + LIST.length : 'GIP 패밀리 ' + LIST.length + '곳 펼치기');
+      tg.innerHTML = o ? (EN ? 'GIP ' + FAM.length + ' · Close' : 'GIP ' + FAM.length + '곳 · 접기') : 'GIP<br>' + FAM.length; tg.title = o ? (EN ? 'Close list' : '목록 접기') : (EN ? 'Open GIP FAMILY ' + LIST.length : 'GIP 패밀리 ' + LIST.length + '곳 펼치기');
       if (keep) { try { localStorage.setItem('gbr-open2', o ? '1' : '0'); } catch (e) {} }
       setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 30);
     }
@@ -588,7 +588,7 @@
     var sec = document.createElement('section'); sec.id = 'gip-desk'; sec.setAttribute('aria-labelledby', 'gip-desk-h');
     sec.innerHTML = '<div class="gd-in"><div class="gd-top"><div class="gd-tt"><small>GIP FAMILY CUSTOMER DESK</small><h2 id="gip-desk-h">GIP 패밀리 소비자 안내 데스크</h2><p>' + FAM.length + '개 홈 어디에서든 같은 창구로 안내해 드립니다. 아래에서 필요한 홈을 바로 고르세요.</p></div>' +
       '<a class="gd-here" href="' + esc(me[0]) + '" style="' + esc(st) + '" aria-label="' + esc((cur ? '지금 보고 계신 곳: ' : '') + me[3] + ' ' + me[2]) + '"><span class="mk"><img src="' + esc(me[5]) + '" alt="" width="48" height="48" decoding="async"></span><span class="lg"><em>' + esc(me[2]) + '</em><b>' + esc(me[3]) + '</b><span>' + esc(me[4]) + '</span></span></a></div>' +
-      gdGrid(others, 'GIP 패밀리 ' + others.length + '곳') +
+      gdGrid(others, 'GIP 패밀리 ' + FAM.length + '곳') +
       '<div class="gd-op"><span><b>GIP 운영</b>국회일보사 · 대표 조찬우 · 서울 강남구 강남대로92길 31, 6층 107호 · 대표전화 <a href="tel:027833114">02-783-3114</a> / <a href="tel:027835114">02-783-5114</a></span><span><b>각 홈 상품 판매 대행사</b>지팍스(GIPAX)</span></div><div class="gd-ct" role="region" aria-label="GIP 패밀리 연락처"><b class="gd-ct-h">문의 연락처</b><ul><li><span>대표전화</span><a href="tel:027833114">02-783-3114</a></li><li><span>대표전화</span><a href="tel:027835114">02-783-5114</a></li><li><span>상품개발실</span><a href="tel:027827114">02-782-7114</a></li><li><span>제휴 / 협력 문의</span><a href="tel:027837373">02-783-7373</a></li><li><span>소비자 불만 신고</span><a href="tel:027832999">02-783-2999</a></li><li><span>해외 협력 문의</span><a href="tel:027833353">02-783-3353</a></li><li><span>이메일</span><a href="mailto:news@dailypress.co.kr">news@dailypress.co.kr</a></li></ul></div><div class="gd-sf" id="gip-safe" role="region" aria-label="구독·환불 안심 약속"><b class="gd-sf-h">구독·환불 안심 약속</b><ol><li><b>해지는 언제든, 위약금 없이</b><span>해지하면 다음 결제일부터 청구하지 않습니다.</span></li><li><b>결제 전에 먼저 안내</b><span>가격(부가세 포함 여부)·포함 범위·결제 주기를 결제 전에 알려 드립니다.</span></li><li><b>갱신 7일 전 알림</b><span>정기 결제는 다음 결제 7일 전에 미리 알려 드립니다.</span></li><li><b>7일 안 청약철회</b><span>전자상거래법에 따라 구매 후 7일 안에 철회할 수 있습니다. 디지털 콘텐츠는 내려받거나 이용을 시작한 뒤에는 제한될 수 있으며, 결제 전에 알려 드립니다.</span></li><li><b>불만은 바로 접수</b><span>소비자 불만 신고 <a href="tel:027832999">02-783-2999</a> · <a href="mailto:news@dailypress.co.kr?subject=%5B%EC%86%8C%EB%B9%84%EC%9E%90%20%EB%B6%88%EB%A7%8C%5D">news@dailypress.co.kr</a> — 영업일 1일 안에 1차 답변</span></li><li><b>그래도 해결이 안 되면</b><span>한국소비자원 1372 소비자상담센터에 도움을 요청하실 수 있습니다.</span></li></ol></div></div>';
     var ft = document.querySelector('body > footer') || document.querySelector('footer'), nv = document.querySelector('nav.gip-family');
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else if (nv && nv.parentNode) nv.parentNode.insertBefore(sec, nv.nextSibling); else document.body.appendChild(sec);
@@ -603,7 +603,26 @@
     else { var last = document.body.lastElementChild; while (last && (last.tagName === 'SCRIPT' || last.tagName === 'STYLE')) last = last.previousElementSibling; if (last !== d) document.body.appendChild(d); }
     if (n < 30) setTimeout(function () { deskBottom(n + 1); }, 600);
   }
-  function hubTop(n) {
+  // 2026-12-18: 30곳 패밀리 배너는 모든 홈에서 사이트 하단(AI 100 상자·안내 데스크 바로 위)에 — 페이지에 없으면 새로 만듦
+  function famBottom(n) {
+    n = n || 0;
+    var b = document.getElementById('gip-fambanner') || document.getElementById('gip-fam30');
+    if (!b && n >= 6) {
+      addCss('gip-desk-css', GD_CSS);
+      addCss('gip-fam30-css', '#gip-fam30{box-sizing:border-box;max-width:960px;margin:16px auto;padding:0 12px;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0F172A}#gip-fam30 .ft-k{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:15px;font-weight:800}@media print{#gip-fam30{display:none}}');
+      b = document.createElement('section'); b.id = 'gip-fam30'; b.setAttribute('aria-label', 'GIP 패밀리 ' + FAM.length + '곳 바로가기');
+      b.innerHTML = '<p class="ft-k"><span>GIP 패밀리 ' + FAM.length + '곳 바로가기</span></p>' + gdGrid(FAM, 'GIP 패밀리 ' + FAM.length + '곳');
+    }
+    if (b) {
+      var anc = document.getElementById('gip-ai100') || document.getElementById('gip-desk');
+      if (!anc) { var fts = [].slice.call(document.querySelectorAll('footer')).filter(function (f) { return !f.closest('#gip-desk,#gip-ai100,#gip-fambanner,nav'); }); anc = document.querySelector('body > footer') || fts.pop(); }
+      if (anc && anc.parentNode && anc !== b && anc.previousElementSibling !== b) anc.parentNode.insertBefore(b, anc);
+      else if (!anc && !b.parentNode) document.body.appendChild(b);
+      var t = document.getElementById('gfb-title'); if (t && !/바로가기/.test(t.textContent)) t.textContent = 'GIP 패밀리 ' + FAM.length + '곳 바로가기';
+    }
+    if (n < 30) setTimeout(function () { famBottom(n + 1); }, 600);
+  }
+  function hubTop(n) { return; /* 2026-12-18: 30곳 배너는 famBottom 이 모든 홈 하단에 둠 */
     if (location.hostname.replace(/^www\./, '') !== 'globalinvestpartner.com' || !/^\/(index\.html)?$/.test(location.pathname)) return;
     if (document.getElementById('gip-famtop')) return;
     var hero = document.getElementById('gip-hero');
@@ -671,7 +690,7 @@
       var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
     }
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { famBannerSync(0); setTimeout(function () { famBannerSync(0); }, 3000); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=4'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { famBannerSync(0); setTimeout(function () { famBannerSync(0); }, 3000); } catch (e) {} try { famBottom(0); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=5'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
