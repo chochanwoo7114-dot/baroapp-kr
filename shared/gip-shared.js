@@ -463,6 +463,20 @@
       });
     }, 900);
   }
+  // 2026-12-18: 페이지마다 박혀 있는 하단 「GIP 패밀리 홈페이지」 배너 목록에 빠진 홈을 채워 전체가 보이게
+  function famBannerSync(n) {
+    var g = document.getElementById('gfb-grid');
+    if (!g || !g.children.length) { if ((n || 0) < 20) setTimeout(function () { famBannerSync((n || 0) + 1); }, 500); return; }
+    var have = {}; [].forEach.call(g.querySelectorAll('a[href]'), function (a) { have[famKey(a.getAttribute('href'))] = 1; });
+    var esc2 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    FAM.forEach(function (m) {
+      if (have[famKey(m[0])]) return; have[famKey(m[0])] = 1;
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="' + esc2(m[0]) + '" aria-label="' + esc2(m[2] + ' ' + m[3] + ' — ' + m[4]) + '"><img src="' + esc2(m[5]) + '" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="gfb-t"><span class="gfb-ko">' + esc2(m[3]) + '</span><b class="gfb-en">' + esc2(m[2]) + '</b><span class="gfb-ti">' + esc2(m[4]) + '</span></span></a>';
+      g.appendChild(li);
+    });
+    var t = document.getElementById('gfb-title'); if (t) t.textContent = t.textContent.replace(/\d+\s*$/, '') .replace(/\s+$/, '') + ' ' + g.children.length;
+  }
   // 우측 레일: 30곳 배너 모두 노출, 누르면 해당 홈페이지로 이동
   function rightRail() {
     var old = document.getElementById('gbr');
@@ -470,7 +484,7 @@
     if (old) old.parentNode.removeChild(old);
     if (!document.getElementById('gbr-css')) addCss('gbr-css-shared', GBR_CSS);
     addCss('gbr-css-fix', 'html body .gbr.open{max-height:calc(100vh - 24px)!important;padding:5px!important}html body .gbr.open{width:304px!important}html body .gbr.open .gbr-ls{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;overflow-y:auto}html body .gbr.open .gbr-ls>li{min-width:0}html body .gbr.open .gbr-tx{min-width:0}html body .gbr.open .gbr-tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .gbr.open .gbr-mk{width:26px!important;height:26px!important}html body .gbr.open .gbr-mk img{width:20px!important;height:20px!important}html body .gbr.open .gbr-tx small{display:none!important}html body .gbr.open .gbr-tx b{font-size:12px!important;line-height:1.1!important}html body .gbr.open .gbr-tg{padding:4px 0!important}html body .gbr .gbr-sv,html body .gbr .gbr-all{display:none!important}@media(min-width:761px){html body .gbr:not(.open){--gm:clamp(18px,calc((100vh - 210px)/12 - 11px),34px);width:96px!important;max-height:calc(100vh - 100px)!important}html body .gbr:not(.open) .gbr-ls{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;overflow:visible!important}html body .gbr:not(.open) .gbr-ls>li{min-width:0}html body .gbr:not(.open) .gbr-a{padding:3px!important}html body .gbr:not(.open) .gbr-mk{width:var(--gm)!important;height:var(--gm)!important}html body .gbr:not(.open) .gbr-mk img{width:calc(var(--gm) - 7px)!important;height:calc(var(--gm) - 7px)!important}html.gbr-on:not(.gbr-open) body{padding-right:108px!important}html.gbr-on:not(.gbr-open) body .cx-rail{right:110px!important}}@media(max-width:760px){html.gbr-open body #gip-alert{display:none!important}}');
-    var EN = isEn(), here = famHere(), el = document.createElement('aside'), CUR = famCur(), LIST = FAM.filter(function (m) { return CUR ? m !== CUR : famKey(m[0]) !== here; }).slice(0, 24);
+    var EN = isEn(), here = famHere(), el = document.createElement('aside'), CUR = famCur(), LIST = FAM.filter(function (m) { return CUR ? m !== CUR : famKey(m[0]) !== here; });
     el.className = 'gbr'; el.id = 'gbr'; el.setAttribute('data-shared', '1'); el.setAttribute('aria-label', EN ? 'GIP FAMILY · ' + LIST.length + ' sites' : 'GIP 패밀리 ' + LIST.length + '곳 바로가기');
     var h = '<div class="gbr-hd"><button type="button" class="gbr-tg" aria-controls="gbr-ls"></button></div><ul class="gbr-ls" id="gbr-ls">';
     LIST.forEach(function (m) {
@@ -596,7 +610,8 @@
     if (!hero) { if ((n || 0) < 40) setTimeout(function () { hubTop((n || 0) + 1); }, 150); return; }
     addCss('gip-desk-css', GD_CSS);
     var box = document.createElement('section'); box.id = 'gip-famtop'; box.setAttribute('aria-label', 'GIP 패밀리 바로가기');
-    box.innerHTML = '<p class="ft-k"><span>GIP 패밀리 26곳 바로가기</span><a href="#sites">전체 안내 ↓</a></p>' + gdGrid(FAM.filter(function (m) { return famKey(m[0]) !== 'globalinvestpartner.com'; }).slice(0, 26), 'GIP 패밀리');
+    var FT = FAM.filter(function (m) { return famKey(m[0]) !== 'globalinvestpartner.com'; });
+    box.innerHTML = '<p class="ft-k"><span>GIP 패밀리 ' + FT.length + '곳 바로가기</span><a href="#sites">전체 안내 ↓</a></p>' + gdGrid(FT, 'GIP 패밀리');
     hero.parentNode.insertBefore(box, hero.nextSibling);
   }
   window.GIP_FAM = FAM;
@@ -656,7 +671,7 @@
       var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
     }
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=4'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { famBannerSync(0); setTimeout(function () { famBannerSync(0); }, 3000); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=4'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
