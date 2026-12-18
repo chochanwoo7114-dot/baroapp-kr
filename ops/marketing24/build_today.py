@@ -3,7 +3,7 @@
 사용: python3 ops/marketing24/build_today.py ops/marketing24/today_MMDD.json
 검사: 30개 키 모두 있음, head 40자·body 90자 이하, href https 또는 #, 금지 표현 0건."""
 import json,sys,re,os
-REQ=["globalinvestpartner.com","intelcore.kr","intelcore.kr/qlens","gip-reserve?p=ALL-ACCESS","newsengineai.com","gip-reserve?p=마이이북스토어","baroapp.kr","fingame.kr","kidsmoneyai.com","bojo24.co.kr","policyfund.co.kr","intelcore.kr/solo","bizauto.co.kr","gipax.kr","gipax.kr/agentbuild","gipax.kr/content","gipax.kr/creator","gipax.kr/meditour","gipax.kr/lifesignal","gipax.kr/kbeauty","gipax.kr/dub","matgimai.com","gipguard.kr","bizauto.co.kr#webmall","gipax.kr/kwave","gipax.kr/hellawyer","gipax.kr/tax","gipax.kr/insa","gipax.kr/baddon","gipax.kr/jodal"]
+REQ=["globalinvestpartner.com","intelcore.kr","intelcore.kr/qlens","gip-reserve?p=ALL-ACCESS","newsengineai.com","gip-reserve?p=마이이북스토어","baroapp.kr","fingame.kr","kidsmoneyai.com","bojo24.co.kr","policyfund.co.kr","intelcore.kr/solo","bizauto.co.kr","gipax.kr","gipax.kr/agentbuild","gipax.kr/content","gipax.kr/creator","gipax.kr/meditour","gipax.kr/lifesignal","gipax.kr/kbeauty","gipax.kr/dub","matgimai.com","gipguard.kr","bizauto.co.kr#webmall","gipax.kr/kwave","gipax.kr/hellawyer","gipax.kr/tax","gipax.kr/insa","gipax.kr/baddon","gipax.kr/jodal","gipax.kr/academy","gipax.kr/safety"]
 BAN=re.compile(r"최초|최고|유일|1위|보장|100%|마감 임박|공식 파트너|벤치마킹|수익률|무조건")
 d=json.load(open(sys.argv[1],encoding='utf-8')); it=d['items']; err=[]
 for k in REQ:

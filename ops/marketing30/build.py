@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GIP 30개 홈 평가·시너지·연결 맵·수익성 순위·장단점 전환·홈별 마케팅 100 전략·기발한 아이디어 10×10 실행표 생성.
+"""GIP 32개 홈 평가·시너지·연결 맵·수익성 순위·장단점 전환·홈별 마케팅 100 전략·기발한 아이디어 10×10 실행표 생성.
 사용: python3 ops/marketing30/build.py  (GIP_ROOT 기본 /home/claude) → ops/marketing30/plan30.json + out/ 파일"""
 import os, sys, json, re, math, datetime, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -19,7 +19,7 @@ for hk, v in SH.items():
 for nm, (st, wk) in NEW6.items():
     key = next(h[0] for h in H30 if h[2] == nm); h = K[key]
     PROF[key] = dict(agent=f'MK-{h[1]+1:02d} {nm}', strong=st, weak=wk, systems=[], new=h[7], shorts=[f'{h[6]}, 무료로 해 보세요'], thread='')
-fix = lambda t: re.sub(r'(?<!\d)24(곳|개 홈|개 패밀리|개 홈페이지)', r'30\1', str(t))
+fix = lambda t: re.sub(r'(?<!\d)24(곳|개 홈|개 패밀리|개 홈페이지)', r'32\1', str(t))
 # ── 1) 평가
 EVAL = []
 for h in H30:
@@ -48,7 +48,7 @@ def addrev(key, p):
 for p in pns['P']:
     if p[0] in HOMEKEY: addrev(HOMEKEY[p[0]], p)
 PAY = json.loads(subprocess.check_output(['node', '-e', "global.window={};require(process.argv[1]);console.log(JSON.stringify(window.GIPAX_PAY.groups))", f'{ROOT}/gipax-kr/pay/products.js']))
-PAYKEY = {'law': 'law', 'tax': 'tax', 'insa': 'insa', 'baddon': 'baddon', 'jodal': 'jodal'}
+PAYKEY = {'law': 'law', 'tax': 'tax', 'insa': 'insa', 'baddon': 'baddon', 'jodal': 'jodal', 'safety': 'safety'}
 for g in PAY:
     if g['id'] not in PAYKEY: continue
     for it in g['items']:
@@ -100,7 +100,7 @@ for h in H30:
     PLAN[h[0]] = rows
 # ── 6) 기발한 아이디어 10 × 실행 10
 IDEAS = [
- ("GIP 여권 스탬프 투어", "30곳 중 3곳을 써 보면 '나의 GIP 여권' 카드가 완성되는 놀이", ["여권 카드 디자인(홈 마크 30개)", "{nm} 도장 조건 정하기: {free} 완료", "도장 찍는 화면을 {nm} 결과 끝에 붙이기", "다음 도장 추천: {p1}", "완성 카드 이미지 저장·공유 버튼", "스레드에 '여권 첫 도장' 안내", "쇼츠 '3곳 돌면 생기는 일'", "완성자에게 줄 혜택은 결제 개통 후 공지(약속 금지)", "도장 수 기록(기기 안에만 저장)", "주간 회의에서 도장 많은 경로 점검"]),
+ ("GIP 여권 스탬프 투어", "32곳 중 3곳을 써 보면 '나의 GIP 여권' 카드가 완성되는 놀이", ["여권 카드 디자인(홈 마크 32개)", "{nm} 도장 조건 정하기: {free} 완료", "도장 찍는 화면을 {nm} 결과 끝에 붙이기", "다음 도장 추천: {p1}", "완성 카드 이미지 저장·공유 버튼", "스레드에 '여권 첫 도장' 안내", "쇼츠 '3곳 돌면 생기는 일'", "완성자에게 줄 혜택은 결제 개통 후 공지(약속 금지)", "도장 수 기록(기기 안에만 저장)", "주간 회의에서 도장 많은 경로 점검"]),
  ("30초 직설 처방전", "40년 경제 기자 대표가 {seg}의 고민 하나를 30초로 처방", ["{nm} 손님이 자주 묻는 고민 10개 뽑기", "처방 대본 30초×10편(과장·보장 금지)", "썸네일 먼저: 훅 문구 2줄", "대표 사진 인트로 3초", "쇼츠 제작·자막 2줄 이내", "끝 화면에 {nm} {free} 안내", "데일리머니 칼럼 한 단락과 연결", "유튜브·틱톡·인스타 예약 송출", "댓글 질문은 초안만 만들어 대표 승인", "조회·저장 높은 처방을 다음 주 반복"]),
  ("내 돈 새는 곳 찾기 7일 챌린지", "7일 동안 하루 한 곳씩 돈 새는 곳을 막는 챌린지", ["7일 과제표에 {nm} 하루 배정: {free}", "1일차~7일차 홈 순서 정하기({nm}→{p1}→{p2})", "챌린지 시작 카드(카톡 공유용)", "하루 과제 알림 달력 파일", "완료 체크 화면(기기 안 저장)", "참여 안내 스레드 7편", "중간 점검 쇼츠 '3일차 해 보니'", "끝난 사람에게 다음 챌린지 안내", "참여 수는 실제 기록만 공개", "다음 달 주제 바꿔 재가동"]),
  ("사장님 비상 버튼", "일이 터졌을 때 바로 맞는 홈으로 가는 QR 카드", ["{nm}가 해결하는 비상 상황 3가지 정리", "상황별 첫 30분 할 일 카드", "QR 카드 디자인(가게·사무실 부착용)", "QR → {nm} 해당 도구로 바로 연결", "당근 비즈프로필에 카드 게시", "상인회·협회에 무료 배포 제안", "비상 상황 쇼츠 3편", "카드 받은 곳 기록(동의받은 곳만)", "QR 유입 수 주간 확인", "상황 카드 분기마다 갱신"]),
@@ -122,9 +122,9 @@ for h in H30:
             rows.append(dict(day=a * 10 + b + 1, date=d.isoformat(), idea=title, action=st.format(**v)))
     ACT[h[0]] = rows
 WORKFLOW = [
- ("매일 06:47", "마케팅 아침 회의(MK-01~30)", "30개 홈 담당 에이전트가 오늘 실행표(plan30.json 의 day) 1개씩 카드·스레드·쇼츠 문구로", "ops/marketing24/today_MMDD.json → shared/mk_today.js", "예약 작업(자동)"),
- ("매일 05:03", "30개 홈 체크리스트 100·정밀 검증", "오류·금지 표현·가격 일치 점검 후 보완", "드라이브 보고서", "예약 작업(자동)"),
- ("매일 08:43·20:43", "세 홈 검수 100", "인사도움·받을돈 지킴이·조달도움 300항목", "ops/qa3/report.md", "GitHub Actions + 자동 수정"),
+ ("매일 06:47", "마케팅 아침 회의(MK-01~32)", "32개 홈 담당 에이전트가 오늘 실행표(plan30.json 의 day) 1개씩 카드·스레드·쇼츠 문구로", "ops/marketing24/today_MMDD.json → shared/mk_today.js", "예약 작업(자동)"),
+ ("매일 05:03", "32개 홈 체크리스트 100·정밀 검증", "오류·금지 표현·가격 일치 점검 후 보완", "드라이브 보고서", "예약 작업(자동)"),
+ ("매일 08:43·20:43", "네 홈 검수 100", "인사도움·받을돈 지킴이·조달도움·안전도움 400항목", "ops/qa3/report.md", "GitHub Actions + 자동 수정"),
  ("매일 18:47", "카드뉴스 송출", "오늘 칼럼 카드 2세트 인스타·스레드 예약", "Metricool", "예약 작업(자동)"),
  ("매일", "쇼츠", "썸네일 먼저 → 대본 → 영상 → 품질 10 통과 후 송출", "유튜브·틱톡", "대표 확인 후 게시"),
  ("매주 월", "주간 회의", "지난주 실행표 결과(실제 기록만) → 짝꿍 홈 릴레이 교체 → 이번 주 집중 홈 3곳", "드라이브 주간 보고", "Claude"),
@@ -149,7 +149,7 @@ def sheet(title, head, rows, widths, first=False):
     ws.freeze_panes = 'B2'; ws.auto_filter.ref = ws.dimensions
     return ws
 ws = sheet('0 읽는 법', ['항목', '설명'], [
- ['기준일', START.isoformat()], ['대상', 'GIP 패밀리 30개 홈'],
+ ['기준일', START.isoformat()], ['대상', 'GIP 패밀리 32개 홈'],
  ['평가 점수', '8개 기준 각 1~5점(40점 만점) — Claude 평가. 기준은 1 평가 시트 머리글'],
  ['수익성 순위', '각 홈 공개 가격 × 가정 판매량(기존 매출 모델과 같은 가정: 결제 개통 2027-01, 월 구독 해지 8%, 상품 유형별 월 신규 고객 수). 실제 실적이 아님 — 실제 기록이 생기면 교체'],
  ['시너지 점수', '공유 고객군 1개당 2점 + 직접 연결 1방향당 3점 + 역할(관문·무료 상품·전환·확장) 보완 1점, 5점 이상만 표시'],
@@ -174,29 +174,29 @@ sheet('7 워크플로우', ['언제', '무엇', '내용', '결과물', '누가']
 sheet('8 기발한 아이디어 10', ['번호', '아이디어', '설명', '실행 10단계(공통 틀)'],
       [[i + 1, t, d.format(nm='각 홈', seg='손님', p1='짝꿍 홈'), '\n'.join(f'{k + 1}. ' + s.format(nm='이 홈', free='무료 도구', prod='대표 상품', seg='손님', p1='짝꿍 홈', r1='', p2='다음 짝꿍') for k, s in enumerate(st))] for i, (t, d, st) in enumerate(IDEAS)], [6, 22, 46, 70])
 sheet('9 홈별 100일 실행표', ['홈', '날짜', '일차', '아이디어', '오늘 실행'], [[h[2], r['date'], r['day'], r['idea'], r['action']] for h in H30 for r in ACT[h[0]]], [14, 12, 6, 22, 70])
-xl = f'{OUT}/GIP_30개홈_평가_시너지_수익성_마케팅100_1218.xlsx'; wb.save(xl)
+xl = f'{OUT}/GIP_32개홈_평가_시너지_수익성_마케팅100_1218.xlsx'; wb.save(xl)
 # ── 연결 맵 HTML(SVG)
 COL = {'관문': '#0B192C', '무료 상품': '#0E7C66', '전환': '#1F4FD1', '확장': '#B4400A'}
 W, R0 = 1100, 430; cx, cy = W / 2, 520; pos = {}
 for i, h in enumerate(H30):
-    a = -math.pi / 2 + 2 * math.pi * i / 30; pos[h[0]] = (cx + R0 * math.cos(a), cy + R0 * math.sin(a))
+    a = -math.pi / 2 + 2 * math.pi * i / 32; pos[h[0]] = (cx + R0 * math.cos(a), cy + R0 * math.sin(a))
 edges = ''.join(f'<line x1="{pos[a][0]:.0f}" y1="{pos[a][1]:.0f}" x2="{pos[b][0]:.0f}" y2="{pos[b][1]:.0f}" class="e" data-a="{a}" data-b="{b}"/>' for a, b in sorted(links))
 nodes = ''.join(f'<g class="n" data-k="{h[0]}" tabindex="0"><circle cx="{pos[h[0]][0]:.0f}" cy="{pos[h[0]][1]:.0f}" r="{18 + inbound[h[0]] * 2}" fill="{COL[h[5]]}"/><text x="{pos[h[0]][0]:.0f}" y="{pos[h[0]][1] + 34 + inbound[h[0]] * 2:.0f}">{h[2]}</text></g>' for h in H30)
 info = json.dumps({h[0]: dict(n=h[2], role=h[5], free=h[6], prod=h[7], nx=[[NAME[n], r] for n, r in h[9]], inb=inbound[h[0]], rank=[x[0] for x in RANK].index(h[0]) + 1, score=sum(h[8])) for h in H30}, ensure_ascii=False)
-htm = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIP 30개 홈 홈앤드홈 연결 맵</title>
+htm = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIP 32개 홈 홈앤드홈 연결 맵</title>
 <style>body{{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F8F9FA;color:#0B192C}}main{{max-width:1180px;margin:0 auto;padding:24px 16px}}h1{{font-size:26px;margin:0 0 6px}}p.l{{color:#4A5668;margin:0 0 12px}}
 .lg span{{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:14px}}.lg i{{width:12px;height:12px;border-radius:50%;display:inline-block}}
 .wrap{{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}}svg{{width:100%;height:auto;background:#fff;border:1px solid #D5DAE1;border-radius:14px}}
 .e{{stroke:#9AA6B8;stroke-width:1.2;opacity:.45}}.e.on{{stroke:#D4AF37;stroke-width:3;opacity:1}}.n text{{font-size:13px;text-anchor:middle;font-weight:700;fill:#0B192C}}.n{{cursor:pointer}}.n:focus circle,.n:hover circle{{stroke:#D4AF37;stroke-width:4}}
 aside{{background:#fff;border:1px solid #D5DAE1;border-radius:14px;padding:16px}}aside h2{{margin:0 0 6px;font-size:20px}}aside li{{margin:6px 0}}small{{color:#4A5668}}
 @media(max-width:860px){{.wrap{{grid-template-columns:1fr}}}}</style></head><body><main>
-<h1>GIP 30개 홈 홈앤드홈 연결 맵</h1><p class="l">원 크기는 다른 홈에서 받는 연결 수, 선은 '다음 홈' 연결입니다. 홈을 누르면 연결과 다음 단계가 보입니다. (기준일 {START.isoformat()})</p>
+<h1>GIP 32개 홈 홈앤드홈 연결 맵</h1><p class="l">원 크기는 다른 홈에서 받는 연결 수, 선은 '다음 홈' 연결입니다. 홈을 누르면 연결과 다음 단계가 보입니다. (기준일 {START.isoformat()})</p>
 <p class="lg">{''.join(f'<span><i style="background:{c}"></i>{r}</span>' for r, c in COL.items())}</p>
-<div class="wrap"><svg viewBox="0 0 {W} 1040" role="img" aria-label="30개 홈 연결 맵">{edges}{nodes}</svg><aside id="info"><h2>홈을 눌러 보세요</h2><p><small>수익성 순위는 가정 모델 기준입니다.</small></p></aside></div></main>
+<div class="wrap"><svg viewBox="0 0 {W} 1040" role="img" aria-label="32개 홈 연결 맵">{edges}{nodes}</svg><aside id="info"><h2>홈을 눌러 보세요</h2><p><small>수익성 순위는 가정 모델 기준입니다.</small></p></aside></div></main>
 <script>const D={info};const box=document.getElementById('info');function show(k){{const d=D[k];document.querySelectorAll('.e').forEach(e=>e.classList.toggle('on',e.dataset.a===k||e.dataset.b===k));
 box.innerHTML='<h2>'+d.n+'</h2><p><small>'+d.role+' · 받는 연결 '+d.inb+' · 평가 '+d.score+'/40 · 수익성(가정) '+d.rank+'위</small></p><p><b>무료 상품</b><br>'+d.free+'</p><p><b>대표 상품</b><br>'+d.prod+'</p><p><b>다음 홈</b></p><ol>'+d.nx.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join('')+'</ol>';}}
 document.querySelectorAll('.n').forEach(g=>{{g.addEventListener('click',()=>show(g.dataset.k));g.addEventListener('keydown',e=>{{if(e.key==='Enter')show(g.dataset.k)}})}});</script></body></html>'''
-mp = f'{OUT}/GIP_30개홈_홈앤드홈_연결맵_1218.html'; open(mp, 'w', encoding='utf-8').write(htm)
+mp = f'{OUT}/GIP_32개홈_홈앤드홈_연결맵_1218.html'; open(mp, 'w', encoding='utf-8').write(htm)
 print('xlsx', xl); print('map', mp)
 print('top rev', [(h[2], REV[h[0]]['year']) for h in RANK[:10]])
 print('pairs', len(pairs), pairs[:3])
