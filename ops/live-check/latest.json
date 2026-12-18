@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18 20:27 KST",
+ "checkedAt": "2026-12-18 20:56 KST",
  "sharedVersion": "1.42",
  "pass": 0,
  "total": 32,
@@ -7,11 +7,11 @@
   {
    "url": "https://globalinvestpartner.com/",
    "compare": {
-    "status": "same",
+    "status": "differs",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
     "raw": "fdde9e7b8218",
-    "live": "fdde9e7b8218"
+    "live": "6a7a5c4b1257"
    },
    "views": [
     {
@@ -64,7 +64,8 @@
     "1280px 삶의 신호 빨간 박스 없음",
     "390px 안내 데스크 배너 31/24",
     "390px 우측 레일 31/24",
-    "390px 삶의 신호 빨간 박스 없음"
+    "390px 삶의 신호 빨간 박스 없음",
+    "라이브≠원본(배포 지연 또는 다른 작업 덮어쓰기)"
    ]
   },
   {
@@ -73,8 +74,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "caa39da21f4a",
-    "live": "caa39da21f4a"
+    "raw": "bfb8ddf94073",
+    "live": "bfb8ddf94073"
    },
    "views": [
     {
@@ -89,7 +90,7 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       5204,
+       5256,
        134
       ]
      ],
@@ -154,8 +155,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "993779571e3e",
-    "live": "993779571e3e"
+    "raw": "da044cfee047",
+    "live": "da044cfee047"
    },
    "views": [
     {
@@ -280,8 +281,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "a51eda3a4dcd",
-    "live": "a51eda3a4dcd"
+    "raw": "9cfb870c57dc",
+    "live": "9cfb870c57dc"
    },
    "views": [
     {
@@ -298,10 +299,6 @@
       [
        5877,
        125
-      ],
-      [
-       9768,
-       1592
       ]
      ],
      "errors": [],
@@ -310,7 +307,7 @@
       "데스크 줄 수 4",
       "우측 레일 31/24",
       "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -329,8 +326,8 @@
        128
       ],
       [
-       12200,
-       138
+       12152,
+       139
       ]
      ],
      "errors": [],
@@ -352,7 +349,7 @@
     "1280px 데스크 줄 수 4",
     "1280px 우측 레일 31/24",
     "1280px 삶의 신호 빨간 박스 없음",
-    "1280px 빈 간격 3cm 초과 2곳",
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 31/24",
     "390px 우측 레일 31/24",
     "390px 삶의 신호 빨간 박스 없음",
@@ -428,8 +425,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "ad630a79c91d",
-    "live": "ad630a79c91d"
+    "raw": "00b85405858d",
+    "live": "00b85405858d"
    },
    "views": [
     {
@@ -491,8 +488,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "a939272ad6a3",
-    "live": "a939272ad6a3"
+    "raw": "f1e093e4c9b4",
+    "live": "f1e093e4c9b4"
    },
    "views": [
     {
@@ -554,8 +551,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "b92d03c4c93f",
-    "live": "b92d03c4c93f"
+    "raw": "6defb681b7e4",
+    "live": "6defb681b7e4"
    },
    "views": [
     {
@@ -617,8 +614,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "947d4be2a107",
-    "live": "947d4be2a107"
+    "raw": "798722282cb6",
+    "live": "798722282cb6"
    },
    "views": [
     {
@@ -631,19 +628,13 @@
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       6050,
-       115
-      ]
-     ],
+     "gaps": [],
      "errors": [],
      "fails": [
       "안내 데스크 배너 31/24",
       "데스크 줄 수 4",
       "우측 레일 31/24",
-      "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 1곳"
+      "삶의 신호 빨간 박스 없음"
      ]
     },
     {
@@ -681,7 +672,6 @@
     "1280px 데스크 줄 수 4",
     "1280px 우측 레일 31/24",
     "1280px 삶의 신호 빨간 박스 없음",
-    "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 31/24",
     "390px 우측 레일 31/24",
     "390px 삶의 신호 빨간 박스 없음",
@@ -694,8 +684,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "aa0ef42c1a04",
-    "live": "aa0ef42c1a04"
+    "raw": "bf7f311c7c31",
+    "live": "bf7f311c7c31"
    },
    "views": [
     {
@@ -757,8 +747,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "e3d2987b9c24",
-    "live": "e3d2987b9c24"
+    "raw": "db8608c7c645",
+    "live": "db8608c7c645"
    },
    "views": [
     {
@@ -820,8 +810,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "a9a7f4a1ec46",
-    "live": "a9a7f4a1ec46"
+    "raw": "9e3b198a18a4",
+    "live": "9e3b198a18a4"
    },
    "views": [
     {
@@ -883,8 +873,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "e8b9336f2048",
-    "live": "e8b9336f2048"
+    "raw": "8ee7416ed759",
+    "live": "8ee7416ed759"
    },
    "views": [
     {
@@ -946,8 +936,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "a3d6d1fd10be",
-    "live": "a3d6d1fd10be"
+    "raw": "bf926a015968",
+    "live": "bf926a015968"
    },
    "views": [
     {
@@ -1009,8 +999,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "c1116be516c7",
-    "live": "c1116be516c7"
+    "raw": "cc6aaad1be47",
+    "live": "cc6aaad1be47"
    },
    "views": [
     {
@@ -1072,8 +1062,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "29b52713e528",
-    "live": "29b52713e528"
+    "raw": "7d1aad8d979e",
+    "live": "7d1aad8d979e"
    },
    "views": [
     {
@@ -1135,8 +1125,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "a35502027d8f",
-    "live": "a35502027d8f"
+    "raw": "84784c815052",
+    "live": "84784c815052"
    },
    "views": [
     {
@@ -1149,19 +1139,13 @@
      "saju": false,
      "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
-     "gaps": [
-      [
-       7265,
-       119
-      ]
-     ],
+     "gaps": [],
      "errors": [],
      "fails": [
       "안내 데스크 배너 31/24",
       "데스크 줄 수 4",
       "우측 레일 31/24",
-      "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 1곳"
+      "삶의 신호 빨간 박스 없음"
      ]
     },
     {
@@ -1180,7 +1164,7 @@
        118
       ],
       [
-       9730,
+       10814,
        118
       ]
      ],
@@ -1203,7 +1187,6 @@
     "1280px 데스크 줄 수 4",
     "1280px 우측 레일 31/24",
     "1280px 삶의 신호 빨간 박스 없음",
-    "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 31/24",
     "390px 우측 레일 31/24",
     "390px 삶의 신호 빨간 박스 없음",
@@ -1216,8 +1199,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "b6fae222c967",
-    "live": "b6fae222c967"
+    "raw": "09ae8df524dd",
+    "live": "09ae8df524dd"
    },
    "views": [
     {
@@ -1275,8 +1258,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "190d52a868c3",
-    "live": "190d52a868c3"
+    "raw": "a981559bdd51",
+    "live": "a981559bdd51"
    },
    "views": [
     {
@@ -1338,8 +1321,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "3b6f4fc67146",
-    "live": "3b6f4fc67146"
+    "raw": "ff1ba670a6cb",
+    "live": "ff1ba670a6cb"
    },
    "views": [
     {
@@ -1352,13 +1335,19 @@
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       5261,
+       119
+      ]
+     ],
      "errors": [],
      "fails": [
       "안내 데스크 배너 31/24",
       "데스크 줄 수 4",
       "우측 레일 31/24",
-      "삶의 신호 빨간 박스 없음"
+      "삶의 신호 빨간 박스 없음",
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -1373,12 +1362,16 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       994,
+       948,
        118
       ],
       [
-       8896,
+       8938,
        118
+      ],
+      [
+       10023,
+       119
       ]
      ],
      "errors": [],
@@ -1386,7 +1379,7 @@
       "안내 데스크 배너 31/24",
       "우측 레일 31/24",
       "삶의 신호 빨간 박스 없음",
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 3곳"
      ]
     }
    ],
@@ -1400,10 +1393,11 @@
     "1280px 데스크 줄 수 4",
     "1280px 우측 레일 31/24",
     "1280px 삶의 신호 빨간 박스 없음",
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 안내 데스크 배너 31/24",
     "390px 우측 레일 31/24",
     "390px 삶의 신호 빨간 박스 없음",
-    "390px 빈 간격 3cm 초과 2곳"
+    "390px 빈 간격 3cm 초과 3곳"
    ]
   },
   {
@@ -1412,8 +1406,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "b426b06e8194",
-    "live": "b426b06e8194"
+    "raw": "033b00f8dff6",
+    "live": "033b00f8dff6"
    },
    "views": [
     {
@@ -1451,7 +1445,7 @@
        135
       ],
       [
-       2135,
+       2181,
        127
       ],
       [
@@ -1459,7 +1453,7 @@
        119
       ],
       [
-       5305,
+       5331,
        124
       ],
       [
@@ -1467,11 +1461,11 @@
        117
       ],
       [
-       20378,
+       20388,
        144
       ],
       [
-       25320,
+       25330,
        139
       ]
      ],
@@ -1506,8 +1500,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "2ea367702392",
-    "live": "2ea367702392"
+    "raw": "69914d57c6b9",
+    "live": "69914d57c6b9"
    },
    "views": [
     {
