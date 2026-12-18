@@ -153,7 +153,8 @@
     return moved;
   }
 
-  /* v1.7 (2026-12-14): 5권 전자책 정가 확정(19,900~39,900원, 정가 범위 19,900~59,900원 안)
+  /* v1.10 (2026-12-18): 대표 도서 10권(5권 × 2줄) — 「AGI 금융 대전환」 신간 5권 추가
+     v1.7 (2026-12-14): 5권 전자책 정가 확정(19,900~39,900원, 정가 범위 19,900~59,900원 안)
      v1.6 (2026-12-14): 홈 안 책 소개를 대표 도서 5권으로 — 같은 크기 표지 5개, 표지 폭에 맞춘 책 설명·결제 창, 30개 홈 모두
      (v1.1 2026-12-13 『AI 활용해야 살아남는다』 1권 → 5권으로 확장. 나머지 책은 BOOK STORE 링크) */
   var STORE = 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어');
@@ -170,7 +171,18 @@
     ['geo-risk-300.webp', '지정학적 리스크의 가격', '분쟁과 봉쇄 속에서 돈의 흐름을 읽는 법',
       '전쟁과 자본 — 분쟁과 봉쇄가 일어날 때 돈은 어디로 움직이는가. 해상 물류·원자재·방어 자산으로 이어지는 흐름을 읽는 눈을 길러 줍니다(투자 권유가 아닌 교육용).', 39900, '예약 판매'],
     ['gold-digital-300.webp', '금의 귀환과 디지털 자산', '통화 불신 시대, 신뢰를 담보하는 자산들',
-      '불신의 자산 — 통화에 대한 믿음이 흔들릴 때 금과 디지털 자산이 왜 다시 주목받는지, 신뢰를 담보하는 자산의 조건을 짚습니다(투자 권유가 아닌 교육용).', 39900, '예약 판매']
+      '불신의 자산 — 통화에 대한 믿음이 흔들릴 때 금과 디지털 자산이 왜 다시 주목받는지, 신뢰를 담보하는 자산의 조건을 짚습니다(투자 권유가 아닌 교육용).', 39900, '예약 판매'],
+    /* v1.10 (2026-12-18): 「AGI 금융 대전환」 신간 5권 추가 — 표지 새로 제작(제미나이 배경 + 국회일보사 조판), 전자책 정가 24,900원 */
+    ['paycheck-stops-300.webp', '월급이 끊기는 시대', 'AGI가 노동 소득을 대체할 때 살아남는 재테크',
+      'AGI가 월급을 대체하는 날, 소득은 어디서 오는가. 현금흐름을 지키는 핵심 스킬 100가지를 스킬당 1쪽으로 정리했습니다(투자 권유가 아닌 교육용).', 24900, '12/16 출간'],
+    ['insurance-reinvented-300.webp', '보험의 재발명', 'AGI가 위험을 계산할 때 사라지는 것과 남는 것',
+      'AI가 위험을 계산하는 시대, 보험료는 줄이고 보장과 보험금은 지키는 법. 청구·분쟁 대응부터 맞춤 보험까지 100가지 스킬로 짚습니다.', 24900, '12/18 출간'],
+    ['ai-credit-300.webp', 'AI 신용평가 혁명', '점수 대신 데이터로 사람을 읽는 금융',
+      '점수에 휘둘리지 않고 데이터로 신용을 설계해 더 낮은 금리와 더 큰 한도를 얻는 법. 신용점수 회복부터 AI 대출 심사 대응까지 담았습니다.', 24900, '12/21 출간'],
+    ['finance-jobs-300.webp', '금융 일자리 대이동', '은행원·애널리스트·설계사는 어디로 가나',
+      '사라지는 금융 직무에서 살아남는 직무로 옮겨 가 몸값을 지키는 법. 내 직무 수명 진단, AI 협업, 이직·제2막 설계를 100가지 스킬로 정리했습니다.', 24900, '12/22 출간'],
+    ['bigtech-bank-300.webp', '빅테크 vs 은행', '플랫폼이 금융을 삼키는 전쟁',
+      '플랫폼과 은행의 금융 전쟁 한가운데서 내 지갑·내 데이터·내 사업을 지키는 법. 간편결제, 비교 플랫폼, 마이데이터, AI 결제까지 짚습니다.', 24900, '12/23 출간']
   ];
   var B5CSS = '#gip-book5{max-width:1240px;margin:28px auto;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a}' +
     '#gip-book5 *{box-sizing:border-box}#gip-book5 .h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-bottom:14px}' +
@@ -227,7 +239,7 @@
     if (D.getElementById('gip-book5')) return;
     if (!D.getElementById('gip-book5-css')) { var st = D.createElement('style'); st.id = 'gip-book5-css'; st.textContent = B5CSS; D.head.appendChild(st); }
     var c = D.createElement('section'); c.id = 'gip-book5'; c.setAttribute('aria-labelledby', 'gip-book5-h');
-    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">집필이 완성된 대표 도서 5권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
+    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">집필이 완성된 대표 도서 10권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
       '<div class="g">' + B5.map(bookCard).join('') + '</div>' +
       '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 문의 02-783-3114</p>';
     wire(c);
