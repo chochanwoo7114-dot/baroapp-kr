@@ -745,3 +745,11 @@
   }
   var n = 0; (function t() { try { mark(); } catch (e) {} if (++n < 12) setTimeout(t, 1000); })();
 })();
+
+/* 검색 창 강조 (2026-12-18): 26개 홈의 모든 검색 입력창에 붉은 굵은 테두리 */
+(function () {
+  if (document.getElementById('gip-search-red')) return;
+  var st = document.createElement('style'); st.id = 'gip-search-red';
+  st.textContent = 'html body input[type=search],html body input[placeholder*="검색"],html body input[placeholder*="찾기"],html body input[placeholder*="Search" i],html body input[aria-label*="검색"],html body input[aria-label*="찾기"],html body input[name=q],html body input[id*="search" i],html body input[class*="search" i],html body input[id$="-q"],html body #gip-ai100 .a-q,html body [role=search] input,html body form[role=search] input[type=text]{border:3px solid #DC2626!important;border-radius:12px!important;box-shadow:none!important;outline:none}html body input[type=search]:focus,html body input[placeholder*="검색"]:focus,html body input[placeholder*="찾기"]:focus,html body #gip-ai100 .a-q:focus,html body [role=search] input:focus{border-color:#B91C1C!important;box-shadow:0 0 0 4px rgba(220,38,38,.18)!important}';
+  (document.head || document.documentElement).appendChild(st);
+})();
