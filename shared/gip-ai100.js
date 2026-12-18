@@ -1,4 +1,4 @@
-/* GIP AI 비서 · AI 서비스 활용 100가지 v1.0 (2026-12-18) — 26개 홈 공통
+/* GIP AI 비서 · AI 서비스 활용 100가지 v1.0 (2026-12-18) — 30개 홈 공통
    메타 Muse · 피클 · 모두의 AI의 강점을 모아 웹 홈페이지에 맞게 옮긴 비서 체계:
    - 피클: 말 한마디에서 '의도'를 먼저 파악해 알맞은 처리로 보내기, 실행 전 승인, 비밀번호는 AI에 넘기지 않기
    - Muse: 주제별로 나눠 이어 가는 대화(사이드 채팅), 비서 이름·말투 맞춤, 남에게 보내는 글에 'AI 작성' 표시
@@ -65,7 +65,7 @@
       ['문의 답변 초안', '고객 문의에 대한 답변 초안을 씁니다(보내기 전 확인).', 'mg'], ['불만 응대 문장', '화난 고객에게 보낼 차분한 답변을 만듭니다.', 'mg'],
       ['외국인 고객 응대', '외국어 문의를 번역하고 답합니다.', 'md'], ['병원 다국어 상담', '외국인 환자 상담 흐름을 준비합니다.', 'md'],
       ['전화 전 AI 먼저', '전화 대기 없이 AI 자동 응답부터 받습니다.', 'gip'], ['예약 안내 문자 초안', '예약 확인·변경 안내 문자를 만듭니다.', 'ag'],
-      ['상담 내용 요약', '긴 상담 기록을 한눈에 보는 요약으로 바꿉니다.', 'ag'], ['소비자 안내 데스크', '26개 홈 공통 연락처와 상담 창구를 봅니다.', 'gip']]],
+      ['상담 내용 요약', '긴 상담 기록을 한눈에 보는 요약으로 바꿉니다.', 'ag'], ['소비자 안내 데스크', '30개 홈 공통 연락처와 상담 창구를 봅니다.', 'gip']]],
     ['교육·자녀', [
       ['아이 용돈 교육', '나이에 맞는 용돈·저축 습관 교육을 시작합니다.', 'km'], ['금융 게임으로 놀며 배우기', '아이와 함께 하는 금융 게임.', 'fg'],
       ['AI 창업 강의 듣기', '3·6·12개월 온라인 창업 과정을 봅니다.', 'ac'], ['AI 활용 공부 책', 'AI를 일에 쓰는 법을 책으로 배웁니다.', 'bk'],
@@ -121,8 +121,8 @@
     var st = D.createElement('style'); st.id = 'gip-ai100-css'; st.textContent = CSS; D.head.appendChild(st);
     if (S.big) D.documentElement.classList.add('gip-big');
     var f = first(), sec = D.createElement('section'); sec.id = 'gip-ai100'; sec.setAttribute('aria-label', 'GIP AI 비서 — AI 서비스 활용 100가지');
-    sec.innerHTML = '<div class="a-hd"><p class="a-k">GIP AI AGENT · 26개 홈 공통</p><h2>GIP AI 비서 — AI 서비스 활용 100가지</h2>' +
-      '<p class="a-s">메타 Muse · 피클 · 모두의 AI의 강점을 모아, 26개 홈의 도구를 말 한마디로 찾아 쓰도록 엮었습니다. 할 일을 고르면 맞는 홈으로 안내하고, 쓰시는 AI(챗GPT·제미나이·클로드·피클 등)에 그대로 붙여 넣을 요청문을 만들어 드립니다.</p></div>' +
+    sec.innerHTML = '<div class="a-hd"><p class="a-k">GIP AI AGENT · 30개 홈 공통</p><h2>GIP AI 비서 — AI 서비스 활용 100가지</h2>' +
+      '<p class="a-s">메타 Muse · 피클 · 모두의 AI의 강점을 모아, 30개 홈의 도구를 말 한마디로 찾아 쓰도록 엮었습니다. 할 일을 고르면 맞는 홈으로 안내하고, 쓰시는 AI(챗GPT·제미나이·클로드·피클 등)에 그대로 붙여 넣을 요청문을 만들어 드립니다.</p></div>' +
       '<div class="a-bd"><ul class="a-pr">' + PR.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
       '<div class="a-set"><input class="a-q" type="search" placeholder="무엇을 도와드릴까요? 예: 지원금, 세금, 쇼츠, 보안" aria-label="AI 활용 찾기">' +
       '<label>비서 이름 <input class="a-nm" type="text" maxlength="12" placeholder="AI 비서" style="width:110px"></label>' +
@@ -131,7 +131,7 @@
       '<div class="a-tabs" role="tablist"></div><p class="a-n" aria-live="polite"></p><ul class="a-g"></ul><button type="button" class="a-more"></button>' +
       '<p class="a-ft">앱 없이 시작: 전화 <a href="tel:027833114">02-783-3114</a> · 문자 <a href="sms:01045996114">010-4599-6114</a>. 이 비서는 안내와 요청문 작성을 돕고, 결제·전송·예약은 대신 실행하지 않습니다. 투자·법률·세무 내용은 일반 정보이며 전문가 판단을 대신하지 않습니다. 설정은 이 기기에만 저장됩니다.</p></div>';
     var ft = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop();
-    // 2026-12-18: 26개 홈 모두 본문 맨 아래(바닥글 바로 위)에 배치
+    // 2026-12-18: 30개 홈 모두 본문 맨 아래(바닥글 바로 위)에 배치
     // 2026-12-18: 소비자 안내 데스크가 맨 아래, AI 비서 상자는 그 바로 위
     function anchor() { return D.getElementById('gip-desk') || D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop(); }
     var ft0 = anchor(); if (ft0 && ft0.parentNode) ft0.parentNode.insertBefore(sec, ft0); else D.body.appendChild(sec);
