@@ -1,4 +1,4 @@
-    // 전 홈 공통: 첫 화면 '오늘의 한 줄' 훅 + 무료 미끼 → 재방문 → 유료 안내 고리 (2026-12-13, 훅 100 라이브러리)
+    // 전 홈 공통: 첫 화면 '오늘의 한 줄' 훅 + 무료 상품 → 재방문 → 유료 안내 고리 (2026-12-13, 훅 100 라이브러리)
     var HK = __HK__, HC = __HC__, ST = __ST__;
     var kk = K.replace(/\/index$/, ''); if (/^gipax\.kr\/lifesignal/.test(kk)) kk = 'gipax.kr/lifesignal';
     var h = HK[kk]; if (!h || document.getElementById('gw-hook')) return;

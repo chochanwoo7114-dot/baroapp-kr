@@ -21,15 +21,15 @@ for a, b, r in EXTRA: links[(a, b)] = r
 inb = {h[0]: 0 for h in H}
 for a, b in links: inb[b] += 1
 assert len(H) == 32
-# 링 배치: 가운데 지주, 1단 = 관문·미끼(손님을 모으는 홈), 2단 = 전환·확장(매출을 내는 홈)
-inner = [h for h in H if h[0] != 'hub' and h[5] in ('관문', '미끼')]
+# 링 배치: 가운데 지주, 1단 = 관문·무료 상품(손님을 모으는 홈), 2단 = 전환·확장(매출을 내는 홈)
+inner = [h for h in H if h[0] != 'hub' and h[5] in ('관문', '무료 상품')]
 outer = [h for h in H if h[5] in ('전환', '확장')]
 W = Hh = 1200; cx = cy = 600; R1, R2 = 255, 480
 pos = {'hub': (cx, cy, 0)}
 for ring, R in ((inner, R1), (outer, R2)):
     for i, h in enumerate(ring):
         a = -math.pi / 2 + 2 * math.pi * i / len(ring); pos[h[0]] = (cx + R * math.cos(a), cy + R * math.sin(a), a)
-COL = {'관문': '#0B192C', '미끼': '#0E7C66', '전환': '#1F4FD1', '확장': '#B4400A'}
+COL = {'관문': '#0B192C', '무료 상품': '#0E7C66', '전환': '#1F4FD1', '확장': '#B4400A'}
 
 def curve(a, b):
     x1, y1, _ = pos[a]; x2, y2, _ = pos[b]; mx, my = (x1 + x2) / 2, (y1 + y2) / 2
@@ -65,14 +65,14 @@ table{{width:100%;border-collapse:collapse;margin-top:22px;background:#fff;font-
 <p class="lg">{''.join(f'<span><i style="background:{c}"></i>{r}</span>' for r, c in COL.items())}</p>
 <div class="wrap"><svg id="mp" viewBox="0 0 {W} {Hh}" role="img" aria-label="32개 홈 원형 2단 연결 맵"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#9AA6B8"/></marker></defs>{rings}{edges}{nodes}</svg>
 <aside id="info"><h2>홈을 눌러 보세요</h2><p><small>연결 {len(links)}개 · 1단 {len(inner)}곳 · 2단 {len(outer)}곳 · 지주 1곳</small></p></aside></div>
-<table><thead><tr><th>단</th><th>홈</th><th>역할</th><th>받는 연결</th><th>무료 미끼</th><th>대표 상품</th><th>다음 홈</th></tr></thead><tbody>
+<table><thead><tr><th>단</th><th>홈</th><th>역할</th><th>받는 연결</th><th>무료 상품</th><th>대표 상품</th><th>다음 홈</th></tr></thead><tbody>
 {''.join(f'<tr><td>{"중심" if h[0]=="hub" else ("1단" if h in inner else "2단")}</td><td>{h[2]}</td><td>{h[5]}</td><td>{inb[h[0]]}</td><td>{h[6]}</td><td>{h[7]}</td><td>{" · ".join(NAME[b] for (a,b) in sorted(links) if a==h[0])}</td></tr>' for h in [K["hub"]] + inner + outer)}
 </tbody></table></main>
 <script>const D={info};const box=document.getElementById('info'),svg=document.getElementById('mp');function show(k){{const d=D[k];svg.classList.add('dim');
 document.querySelectorAll('.e').forEach(e=>{{e.classList.toggle('on',e.dataset.a===k);e.classList.toggle('in',e.dataset.b===k)}});
 const nb=new Set();document.querySelectorAll('.e').forEach(e=>{{if(e.dataset.a===k)nb.add(e.dataset.b);if(e.dataset.b===k)nb.add(e.dataset.a)}});
 document.querySelectorAll('.n').forEach(g=>{{g.classList.toggle('sel',g.dataset.k===k);g.classList.toggle('nb',nb.has(g.dataset.k))}});
-box.innerHTML='<h2>'+d.n+'</h2><p><small>'+d.role+' · '+d.url+' · 받는 연결 '+d.inb+' · 평가 '+d.score+'/40</small></p><p><b>무료 미끼</b><br>'+d.free+'</p><p><b>대표 상품</b><br>'+d.prod+'</p><p><b>다음 홈 (나가는 연결)</b></p><ol>'+d.nx.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join('')+'</ol><p><b>들어오는 연결</b></p><ul>'+(d.fr.length?d.fr.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join(''):'<li>없음</li>')+'</ul>';}}
+box.innerHTML='<h2>'+d.n+'</h2><p><small>'+d.role+' · '+d.url+' · 받는 연결 '+d.inb+' · 평가 '+d.score+'/40</small></p><p><b>무료 상품</b><br>'+d.free+'</p><p><b>대표 상품</b><br>'+d.prod+'</p><p><b>다음 홈 (나가는 연결)</b></p><ol>'+d.nx.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join('')+'</ol><p><b>들어오는 연결</b></p><ul>'+(d.fr.length?d.fr.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join(''):'<li>없음</li>')+'</ul>';}}
 document.querySelectorAll('.n').forEach(g=>{{g.addEventListener('click',()=>show(g.dataset.k));g.addEventListener('keydown',e=>{{if(e.key==='Enter'||e.key===' '){{e.preventDefault();show(g.dataset.k)}}}})}});</script></body></html>'''
 out = os.path.join(HERE, 'out', 'GIP_32개홈_홈앤드홈_연결맵_원형2단_1218.html'); open(out, 'w', encoding='utf-8').write(htm)
 print(out, len(inner), len(outer), len(links))

@@ -25,7 +25,7 @@ EVAL = []
 for h in H30:
     sc = h[8]; EVAL.append(dict(key=h[0], name=h[2], seg=''.join(h[4]), role=h[5], scores=sc, total=sum(sc)))
 # ── 2) 시너지(고객군 공유·직접 연결·역할 보완)
-ROLE_ORDER = {'관문': 0, '미끼': 1, '전환': 2, '확장': 3}
+ROLE_ORDER = {'관문': 0, '무료 상품': 1, '전환': 2, '확장': 3}
 links = {(a[0], n) for a in H30 for n, _ in a[9]}
 pairs = []
 for i, a in enumerate(H30):
@@ -81,7 +81,7 @@ def apply(h, cat, i, text):
     pn, pr = NAME[nx[i % 3][0]], nx[i % 3][1]; seg = '·'.join(SEG[c] for c in h[4]); ch = CH[i]
     core = fix(text).rstrip('.')
     V = {'A': [f'첫 줄 예: "{free}, 무료로 바로" — {seg} 손님 기준 문장', f'첫 화면 버튼 1개: {free}', f'첫 화면 아래 다음 단계: {prod} 한 줄 소개'],
-         'B': [f'무료 미끼 = {free}, 결과를 저장·공유 카드로', f'무료 결과 끝에 {prod} 안내(권유 아닌 안내)', f'무료 결과 끝에 {pn} 연결 — {pr}'],
+         'B': [f'무료 상품 = {free}, 결과를 저장·공유 카드로', f'무료 결과 끝에 {prod} 안내(권유 아닌 안내)', f'무료 결과 끝에 {pn} 연결 — {pr}'],
          'C': [f'{free} 결과를 달력(.ics)·기기 저장으로 남김', f'{ch} 알림 문구로 다시 부름', f'다음 방문 때 이어 하기 버튼'],
          'D': [f'짝꿍 홈 {pn}: {pr}', f'결과 화면 끝 버튼 → {pn}', f'{pn}와 공동 무료 진단 묶음'],
          'E': ['근거·출처·기준일을 결과 옆에', '대표 40년 기자 편집 기준 한 줄', '동의받은 실제 사례만 사례 카드로'],
@@ -152,7 +152,7 @@ ws = sheet('0 읽는 법', ['항목', '설명'], [
  ['기준일', START.isoformat()], ['대상', 'GIP 패밀리 30개 홈'],
  ['평가 점수', '8개 기준 각 1~5점(40점 만점) — Claude 평가. 기준은 1 평가 시트 머리글'],
  ['수익성 순위', '각 홈 공개 가격 × 가정 판매량(기존 매출 모델과 같은 가정: 결제 개통 2027-01, 월 구독 해지 8%, 상품 유형별 월 신규 고객 수). 실제 실적이 아님 — 실제 기록이 생기면 교체'],
- ['시너지 점수', '공유 고객군 1개당 2점 + 직접 연결 1방향당 3점 + 역할(관문·미끼·전환·확장) 보완 1점, 5점 이상만 표시'],
+ ['시너지 점수', '공유 고객군 1개당 2점 + 직접 연결 1방향당 3점 + 역할(관문·무료 상품·전환·확장) 보완 1점, 5점 이상만 표시'],
  ['100 전략', '공통 전략 100(10분야×10)을 홈마다 적용안·채널·지표·실행 주차로 풀어 씀'],
  ['기발한 아이디어', '10개 아이디어 × 실행 10단계 = 홈마다 100일 실행표(12/18 시작), 매일 06:47 마케팅 회의가 하루 1단계씩 실행'],
  ['지킬 것', '지어낸 숫자·후기 금지 · 최고·유일·1위·보장·100%·무조건 금지 · 투자 권유 아님 · 광고 표기 · 유료 광고·유료 도구 금지']], [18, 110], first=True)
@@ -176,7 +176,7 @@ sheet('8 기발한 아이디어 10', ['번호', '아이디어', '설명', '실�
 sheet('9 홈별 100일 실행표', ['홈', '날짜', '일차', '아이디어', '오늘 실행'], [[h[2], r['date'], r['day'], r['idea'], r['action']] for h in H30 for r in ACT[h[0]]], [14, 12, 6, 22, 70])
 xl = f'{OUT}/GIP_30개홈_평가_시너지_수익성_마케팅100_1218.xlsx'; wb.save(xl)
 # ── 연결 맵 HTML(SVG)
-COL = {'관문': '#0B192C', '미끼': '#0E7C66', '전환': '#1F4FD1', '확장': '#B4400A'}
+COL = {'관문': '#0B192C', '무료 상품': '#0E7C66', '전환': '#1F4FD1', '확장': '#B4400A'}
 W, R0 = 1100, 430; cx, cy = W / 2, 520; pos = {}
 for i, h in enumerate(H30):
     a = -math.pi / 2 + 2 * math.pi * i / 30; pos[h[0]] = (cx + R0 * math.cos(a), cy + R0 * math.sin(a))
@@ -194,7 +194,7 @@ aside{{background:#fff;border:1px solid #D5DAE1;border-radius:14px;padding:16px}
 <p class="lg">{''.join(f'<span><i style="background:{c}"></i>{r}</span>' for r, c in COL.items())}</p>
 <div class="wrap"><svg viewBox="0 0 {W} 1040" role="img" aria-label="30개 홈 연결 맵">{edges}{nodes}</svg><aside id="info"><h2>홈을 눌러 보세요</h2><p><small>수익성 순위는 가정 모델 기준입니다.</small></p></aside></div></main>
 <script>const D={info};const box=document.getElementById('info');function show(k){{const d=D[k];document.querySelectorAll('.e').forEach(e=>e.classList.toggle('on',e.dataset.a===k||e.dataset.b===k));
-box.innerHTML='<h2>'+d.n+'</h2><p><small>'+d.role+' · 받는 연결 '+d.inb+' · 평가 '+d.score+'/40 · 수익성(가정) '+d.rank+'위</small></p><p><b>무료 미끼</b><br>'+d.free+'</p><p><b>대표 상품</b><br>'+d.prod+'</p><p><b>다음 홈</b></p><ol>'+d.nx.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join('')+'</ol>';}}
+box.innerHTML='<h2>'+d.n+'</h2><p><small>'+d.role+' · 받는 연결 '+d.inb+' · 평가 '+d.score+'/40 · 수익성(가정) '+d.rank+'위</small></p><p><b>무료 상품</b><br>'+d.free+'</p><p><b>대표 상품</b><br>'+d.prod+'</p><p><b>다음 홈</b></p><ol>'+d.nx.map(x=>'<li>'+x[0]+' — '+x[1]+'</li>').join('')+'</ol>';}}
 document.querySelectorAll('.n').forEach(g=>{{g.addEventListener('click',()=>show(g.dataset.k));g.addEventListener('keydown',e=>{{if(e.key==='Enter')show(g.dataset.k)}})}});</script></body></html>'''
 mp = f'{OUT}/GIP_30개홈_홈앤드홈_연결맵_1218.html'; open(mp, 'w', encoding='utf-8').write(htm)
 print('xlsx', xl); print('map', mp)

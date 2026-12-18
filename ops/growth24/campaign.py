@@ -6,7 +6,7 @@ R = os.path.abspath(os.path.join(HERE, '..', '..'))
 START = dt.date(2026, 12, 14)
 HOMES = list(H.keys())
 URL = {"GIP 지주": "https://globalinvestpartner.com/", "인텔코어": "https://intelcore.kr/", "큐렌즈": "https://intelcore.kr/qlens", "ALL-ACCESS": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS", "뉴스엔진": "https://newsengineai.com/", "바로앱": "https://baroapp.kr/", "핀게임": "https://www.fingame.kr/", "키즈머니": "https://kidsmoneyai.com/", "보조24": "https://bojo24.co.kr/", "정책자금": "https://policyfund.co.kr/", "나홀로사장": "https://intelcore.kr/solo/", "비즈오토": "https://bizauto.co.kr/", "GIP-AITX": "https://www.gipax.kr/", "에이전트빌드": "https://www.gipax.kr/agentbuild", "콘텐츠팩토리": "https://www.gipax.kr/content", "크리에이터스쿨": "https://www.gipax.kr/creator", "K-메디투어": "https://www.gipax.kr/meditour", "삶의 신호": "https://www.gipax.kr/lifesignal/", "뷰티수출관": "https://www.gipax.kr/kbeauty", "다국어 영상": "https://www.gipax.kr/dub", "맡김AI": "https://matgimai.com/", "GIP 보안관": "https://gipguard.kr/", "AI 웹스튜디오": "https://bizauto.co.kr/#webmall", "마이이북스토어": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어"}
-PHASE = [(1, 30, "1단계 알리기", "32개 홈 각각의 '무료 미끼'를 알린다 — 쇼츠·스레드·블로그로 첫 방문 만들기"),
+PHASE = [(1, 30, "1단계 알리기", "32개 홈 각각의 '무료 상품'를 알린다 — 쇼츠·스레드·블로그로 첫 방문 만들기"),
          (31, 60, "2단계 참여시키기", "무료 진단·계산기 사용 → 사전 예약·문의로 연결, 첫 후기 주인공 모집"),
          (61, 90, "3단계 전환하기", "결제 개통 상품부터 판매 시작(미개통은 예약 우선권), 3/12 창간 30주년 대행사"),
          (91, 100, "4단계 평가·2차 준비", "100일 실적 집계 → 잘 된 홈·채널 2배, 안 된 것 원인 분석 → 2차 100일 설계")]
