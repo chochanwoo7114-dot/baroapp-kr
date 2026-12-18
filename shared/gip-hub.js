@@ -630,7 +630,140 @@
       r.textContent = '체크한 항목: ' + n + ' / 10 — ' + (n >= 8 ? '기본은 잘 갖추셨습니다. 빠진 항목만 채워 보세요.' : n >= 5 ? '절반 이상 갖추셨습니다. 빠진 항목부터 하나씩 보완해 보세요.' : '기본 항목부터 먼저 점검해 보시길 권합니다.');
     });
   }
+  // 독자 시스템 업그레이드(2026-12-19): GIP 지주 홈 추천 3문항·인텔코어 용어 30초 설명·큐렌즈 가중치 연습판 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261219_*.js)
+  function gx1219() { var K = HK;
+    try { (function (K) {
+    // GIP 지주 독자 시스템 2 '목적 3문항 → 맞는 홈 3곳 추천' (2026-12-19) — 답은 이 화면에서만 계산, 어디에도 보내지 않음
+    // 리뉴얼 레이어가 gw-·gip-growth 를 정리하므로 id 는 gx- 로 두고, 성장 상자가 없으면 이용 안내 상자(grn-help) 앞에 붙입니다.
+    if (K !== 'globalinvestpartner.com' || document.getElementById('gx-pick3')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var HM = [
+      ['인텔코어', 'https://intelcore.kr/', '하나의 뉴스를 네 갈래로 읽는 경제 분석', 'p m r'],
+      ['큐렌즈', 'https://intelcore.kr/qlens/', '시장 흐름을 숫자로 읽는 정량 분석(투자 권유 아님)', 'p m t'],
+      ['바로앱', 'https://baroapp.kr/', '설치 없이 바로 쓰는 계산기·도구 모음', 'p f a t'],
+      ['핀게임', 'https://fingame.kr/', '게임으로 배우는 금융', 'k m t'],
+      ['키즈머니', 'https://kidsmoneyai.com/', '아이 나이에 맞춘 경제 교육과 부모 가이드', 'k m r'],
+      ['보조24', 'https://bojo24.co.kr/', '받을 수 있는 지원금 무료 조회 안내', 'p k g t'],
+      ['정책자금', 'https://policyfund.co.kr/', '정책자금 자격 진단과 사업계획서 작성법', 'b g c'],
+      ['나홀로사장', 'https://intelcore.kr/solo/', '1인 사장을 위한 업종별 AI 활용 안내', 'b a r'],
+      ['비즈오토', 'https://bizauto.co.kr/', '반복 업무 자동화와 PDF→엑셀 무료 도구', 'b a t'],
+      ['맡김AI', 'https://matgimai.com/', '말 한마디로 업무를 맡기는 AI 비서', 'b a c'],
+      ['뉴스엔진', 'https://newsengineai.com/', '보도자료·홍보를 기자 눈으로 점검', 'b o c'],
+      ['콘텐츠팩토리', 'https://gipax.kr/content/', '글·영상·이미지 콘텐츠 제작', 'o c'],
+      ['크리에이터스쿨', 'https://gipax.kr/creator/', '지식 크리에이터 실습 과정', 'o r'],
+      ['GIP 보안관', 'https://gipguard.kr/', '중소기업 보안 자가 점검과 상담', 'b a t c']
+    ];
+    var Q = [['누구신가요?', [['p', '개인·직장인'], ['b', '자영업·회사 대표'], ['k', '부모·자녀 교육'], ['o', '창작자·홍보 담당']]],
+      ['지금 가장 필요한 것은?', [['m', '경제 흐름·돈 공부'], ['g', '정부 지원·자금'], ['a', '업무 자동화·AI'], ['o', '홍보·콘텐츠']]],
+      ['어떻게 시작하고 싶으세요?', [['t', '무료 도구 바로 쓰기'], ['r', '읽고 배우기'], ['c', '상담·제작 안내 받기']]]];
+    var d = document.createElement('section'); d.id = 'gx-pick3'; d.setAttribute('aria-labelledby', 'gx-pick3-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-pick3-h" style="font-size:18px;margin:0 0 4px;color:#312e81">3문항으로 나에게 맞는 GIP 홈 3곳 찾기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">세 가지만 고르면 GIP 패밀리 가운데 먼저 들러 볼 곳 3곳을 골라 드립니다. 고른 답은 이 화면에서만 쓰이고 저장·전송되지 않습니다.</p>';
+    Q.forEach(function (q, i) {
+      h += '<fieldset style="border:0;margin:0 0 8px;padding:0;min-width:0"><legend style="font-weight:800;font-size:15px;margin-bottom:4px">' + (i + 1) + '. ' + q[0] + '</legend><div style="display:flex;flex-wrap:wrap;gap:6px">';
+      q[1].forEach(function (o) { h += '<label style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid #a5b4fc;border-radius:999px;background:#fff;font-size:14px;cursor:pointer"><input type="radio" name="gx-p3-' + i + '" value="' + o[0] + '" style="width:18px;height:18px;margin:0">' + o[1] + '</label>'; });
+      h += '</div></fieldset>';
+    });
+    h += '<div data-r role="status" aria-live="polite" style="margin-top:6px;font-size:14px;color:#475569">세 문항에 모두 답하면 추천이 나타납니다.</div></div>';
+    d.innerHTML = h;
+    at.parentNode.insertBefore(d, at);
+    d.addEventListener('change', function () {
+      var a = [], r = d.querySelector('[data-r]');
+      for (var i = 0; i < Q.length; i++) { var c = d.querySelector('input[name="gx-p3-' + i + '"]:checked'); if (!c) { r.textContent = (i + 1) + '번 문항까지 답하면 추천이 나타납니다.'; return; } a.push(c.value); }
+      var top = HM.map(function (x, n) { var t = x[3].split(' '), s = 0; if (t.indexOf(a[0]) >= 0) s += 2; if (t.indexOf(a[1]) >= 0) s += 3; if (t.indexOf(a[2]) >= 0) s += 1; return [s, n, x]; })
+        .sort(function (p, q) { return q[0] - p[0] || p[1] - q[1]; }).slice(0, 3);
+      r.innerHTML = '<b style="display:block;color:#312e81;font-size:15px;margin-bottom:6px">먼저 들러 볼 곳 3곳</b><ol style="margin:0;padding-left:20px;display:grid;gap:6px">' + top.map(function (p) {
+        return '<li style="font-size:14.5px;color:#0f172a"><a href="' + p[2][1] + '" target="_blank" rel="noopener" style="color:#3730a3;font-weight:800;display:inline-block;min-height:24px">' + p[2][0] + ' →</a> ' + p[2][2] + '</li>';
+      }).join('') + '</ol><span style="display:block;margin-top:6px;font-size:12.5px;color:#64748b">고른 답과 각 홈의 주제만 맞춰 본 간단한 안내입니다.</span>';
+    });
+    })(K); } catch (e) {}
+    try { (function (K) {
+    // 인텔코어 독자 시스템 2 '용어 30초 설명' (2026-12-19) — 약점 '처음 온 사람에게 어려운 용어'를 줄이는 용어 단추 사전
+    if (K !== 'intelcore.kr' || document.getElementById('gx-terms')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var T = [
+      ['기준금리', '중앙은행(한국은행)이 정하는 기본 금리입니다. 오르면 대출 이자 부담이 커지고, 내리면 돈을 빌리기 쉬워지는 쪽으로 움직이는 경우가 많습니다.'],
+      ['인플레이션', '물가가 전반적으로 계속 오르는 현상입니다. 같은 돈으로 살 수 있는 물건이 줄어든다는 뜻이기도 합니다.'],
+      ['환율', '우리 돈과 다른 나라 돈을 바꾸는 비율입니다. 원·달러 환율이 오르면(원화 약세) 수입품 값은 비싸지고 수출 기업은 유리해지는 경우가 많습니다.'],
+      ['GDP', '한 나라 안에서 일정 기간 새로 만들어진 상품·서비스의 가치를 모두 더한 값입니다. 경제 규모와 성장 속도를 볼 때 씁니다.'],
+      ['경상수지', '나라 밖과 물건·서비스·소득을 주고받은 결과를 더한 장부입니다. 흑자면 벌어들인 돈이 더 많았다는 뜻입니다.'],
+      ['채권 금리', '나라나 기업이 돈을 빌리며 내는 이자율입니다. 채권 값과 반대로 움직여서, 채권 값이 떨어지면 금리가 오릅니다.'],
+      ['유동성', '시장에 돈이 얼마나 넉넉히 돌고 있는지, 또는 자산을 얼마나 쉽게 현금으로 바꿀 수 있는지를 말합니다.'],
+      ['PER', '주가를 주당순이익으로 나눈 값입니다. 회사가 버는 돈에 비해 주가가 몇 배에 거래되는지 볼 때 씁니다. 업종마다 보통 수준이 다릅니다.'],
+      ['경기 침체', '생산·소비·고용이 한동안 함께 줄어드는 시기입니다. 판단 기준은 나라와 기관마다 조금씩 다릅니다.'],
+      ['양적 긴축', '중앙은행이 그동안 사들였던 채권을 줄여 시장의 돈을 거둬들이는 정책입니다. 반대말은 양적 완화입니다.'],
+      ['공급망', '원료 → 부품 → 완제품 → 판매로 이어지는 생산과 유통의 사슬입니다. 한 곳이 막히면 값과 납기에 영향을 줍니다.'],
+      ['펀더멘털', '기업이나 나라 경제의 기초 체력(매출·이익·부채·성장성 등)을 말합니다.']
+    ];
+    var SK = 'gx_terms_seen';
+    function seen() { try { return JSON.parse(localStorage.getItem(SK) || '[]'); } catch (e) { return []; } }
+    function mark(i) { try { var s = seen(); if (s.indexOf(i) < 0) { s.push(i); localStorage.setItem(SK, JSON.stringify(s)); } } catch (e) {} }
+    var d = document.createElement('section'); d.id = 'gx-terms'; d.setAttribute('aria-labelledby', 'gx-terms-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-terms-h" style="font-size:18px;margin:0 0 4px;color:#075985">경제 용어 30초 설명</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">분석을 읽다 막히는 용어를 누르면 쉬운 말 설명이 열립니다. 찾는 용어를 입력해 걸러 볼 수도 있습니다.</p>' +
+      '<input type="search" data-q placeholder="용어 찾기 (예: 금리)" aria-label="용어 찾기" style="width:100%;max-width:360px;box-sizing:border-box;min-height:40px;border:1px solid #7dd3fc;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;margin-bottom:8px">' +
+      '<div data-b style="display:flex;flex-wrap:wrap;gap:6px">' + T.map(function (t, i) { return '<button type="button" data-i="' + i + '" aria-expanded="false" style="min-height:40px;border:1px solid #7dd3fc;background:#fff;color:#075985;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">' + t[0] + '</button>'; }).join('') + '</div>' +
+      '<div data-r role="status" aria-live="polite" style="margin-top:10px"></div>' +
+      '<p data-c style="font-size:12.5px;color:#64748b;margin:8px 0 0"></p></div>';
+    at.parentNode.insertBefore(d, at);
+    var r = d.querySelector('[data-r]'), c = d.querySelector('[data-c]');
+    function cnt() { c.textContent = '이 기기에서 읽은 용어 ' + seen().length + ' / ' + T.length + ' (이 브라우저에만 저장됩니다)'; }
+    cnt();
+    d.querySelector('[data-b]').addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-i]'); if (!b) return;
+      var i = +b.getAttribute('data-i');
+      [].forEach.call(d.querySelectorAll('button[data-i]'), function (x) { x.setAttribute('aria-expanded', x === b ? 'true' : 'false'); x.style.background = x === b ? '#e0f2fe' : '#fff'; });
+      r.innerHTML = '<div style="padding:10px 12px;background:#fff;border:1px solid #bae6fd;border-radius:10px;font-size:15px"><b style="color:#075985">' + T[i][0] + '</b> — ' + T[i][1] + '</div>';
+      mark(i); cnt();
+    });
+    d.querySelector('[data-q]').addEventListener('input', function () {
+      var q = this.value.replace(/\s+/g, '').toLowerCase();
+      [].forEach.call(d.querySelectorAll('button[data-i]'), function (x) { var t = T[+x.getAttribute('data-i')]; x.style.display = !q || (t[0] + t[1]).replace(/\s+/g, '').toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+    });
+    })(K); } catch (e) {}
+    try { (function (K) {
+    // 큐렌즈 독자 시스템 3 '내가 가중치를 바꿔 보는 연습판' (2026-12-19) — 숫자는 모두 사용자가 넣음, 빈 칸이 있으면 결과를 내지 않음(FAIL-CLOSED)
+    if (K !== 'intelcore.kr/qlens' || document.getElementById('gx-wlab')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var N = 4, ph = ['예: 거시 흐름', '예: 업종 흐름', '예: 수급', '예: 심리'];
+    var d = document.createElement('section'); d.id = 'gx-wlab'; d.setAttribute('aria-labelledby', 'gx-wlab-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #fde68a;background:#fffbeb;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-wlab-h" style="font-size:18px;margin:0 0 4px;color:#92400e">가중치 연습판 — 점수는 이렇게 합쳐집니다</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">항목별 점수(0~100)와 비중(0~10)을 직접 넣어 보세요. 비중을 바꾸면 종합 점수가 어떻게 달라지는지 한 단계씩 보여 줍니다. 빈 칸이 하나라도 있으면 결과를 내지 않습니다.</p>' +
+      '<div style="display:grid;gap:8px">';
+    for (var i = 0; i < N; i++) h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;align-items:end">' +
+      '<label style="font-size:13px;color:#334155;min-width:0">항목 이름<input data-n="' + i + '" type="text" maxlength="20" placeholder="' + ph[i] + '" style="display:block;width:100%;box-sizing:border-box;min-height:40px;border:1px solid #fcd34d;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px"></label>' +
+      '<label style="font-size:13px;color:#334155;min-width:0">점수(0~100)<input data-s="' + i + '" type="number" inputmode="decimal" min="0" max="100" step="any" style="display:block;width:100%;box-sizing:border-box;min-height:40px;border:1px solid #fcd34d;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px"></label>' +
+      '<label style="font-size:13px;color:#334155;min-width:0">비중 <b data-wv="' + i + '">5</b><input data-w="' + i + '" type="range" min="0" max="10" step="1" value="5" style="display:block;width:100%;min-height:32px"></label></div>';
+    h += '</div><div data-r role="status" aria-live="polite" style="margin-top:10px"></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">계산식: 종합 = Σ(점수 × 비중) ÷ Σ비중. 계산 원리를 익히는 연습용이며 실제 큐렌즈 분석 결과와 다릅니다. 투자 권유 아님.</p></div>';
+    d.innerHTML = h;
+    at.parentNode.insertBefore(d, at);
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function calc() {
+      var r = d.querySelector('[data-r]'), sw = 0, sum = 0, rows = [], miss = 0;
+      for (var i = 0; i < N; i++) {
+        var w = +d.querySelector('[data-w="' + i + '"]').value; d.querySelector('[data-wv="' + i + '"]').textContent = w;
+        var sv = d.querySelector('[data-s="' + i + '"]').value, s = parseFloat(sv), nm = d.querySelector('[data-n="' + i + '"]').value.trim() || ('항목 ' + (i + 1));
+        if (sv === '' || isNaN(s) || s < 0 || s > 100) { miss++; continue; }
+        sw += w; sum += s * w; rows.push([nm, s, w]);
+      }
+      if (miss) { r.innerHTML = '<span style="color:#b45309;font-size:14px">점수 칸 ' + miss + '곳이 비었거나 0~100 밖입니다 — 자료가 다 갖춰지기 전에는 결과를 내지 않습니다.</span>'; return; }
+      if (!sw) { r.innerHTML = '<span style="color:#b45309;font-size:14px">비중이 모두 0입니다. 하나 이상 올려 주세요.</span>'; return; }
+      var tot = sum / sw;
+      r.innerHTML = '<div style="padding:10px 12px;background:#fff;border:1px solid #fde68a;border-radius:10px;font-size:14px"><ol style="margin:0 0 6px;padding-left:20px">' + rows.map(function (x) {
+        return '<li>' + esc(x[0]) + ': ' + x[1] + '점 × 비중 ' + x[2] + ' → 종합에서 차지하는 몫 ' + (x[1] * x[2] / sw).toFixed(1) + '점 (' + Math.round(x[2] / sw * 100) + '%)</li>';
+      }).join('') + '</ol><b style="font-size:17px;color:#92400e">종합 점수 ' + tot.toFixed(1) + ' / 100</b></div>';
+    }
+    d.addEventListener('input', calc);
+    })(K); } catch (e) {}
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
