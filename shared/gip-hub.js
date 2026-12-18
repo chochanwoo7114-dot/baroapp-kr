@@ -43,7 +43,7 @@
     { k: 'fam', t: 'GIP 패밀리', s: ['#gip-fambanner', '#gip-eco', '#gip-syn39', '#gip-merged', 'section.gbw-row:not(.gbw-sp)', '#baroapp-widget', '#gip-badge-appx'] },
     { k: 'grow', t: '함께 키우기', s: ['#gip-curator', '#gip-lead', '#gip-growth'] }
   ];
-  var CSS = 'html body #gip-hub{margin-top:2cm!important}#gip-hub{position:sticky;top:0;z-index:9000;background:rgba(255,255,255,.97);border-bottom:1px solid #dbe3ee;box-shadow:0 2px 10px rgba(15,42,74,.06);font-family:"Noto Sans KR",system-ui,sans-serif}' +
+  var CSS = 'html body #gip-hub{margin-top:5mm!important}#gip-hub{position:sticky;top:0;z-index:9000;background:rgba(255,255,255,.97);border-bottom:1px solid #dbe3ee;box-shadow:0 2px 10px rgba(15,42,74,.06);font-family:"Noto Sans KR",system-ui,sans-serif}' +
     '#gip-hub .hb{max-width:1200px;margin:0 auto;padding:6px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#gip-hub .hb::-webkit-scrollbar{display:none}' +
     '#gip-hub .hb button{flex:0 0 auto;border:1px solid #dbe3ee;background:#fff;color:#0F2A4A;border-radius:999px;padding:8px 14px;font:700 14px/1.2 "Noto Sans KR",system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
     '#gip-hub .hb button[aria-expanded=true]{background:#0F2A4A;color:#FDE68A;border-color:#0F2A4A}#gip-hub .hb button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}' +
