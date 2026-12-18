@@ -34,7 +34,7 @@ for keys, home, *_ in G:
         kk = k.split('#')[0] if k.startswith('bizauto') else k
         PD.setdefault(kk, []).append({"home": home, "it": items, "pt": pt, "pu": _URL.get(pt, '')})
 
-js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 홈 1:1 적용 (2026-12-13)
+js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → GIP 홈 1:1 적용 (2026-12-13)
    gip-shared.js 가 읽어 들입니다. 데이터 수정은 이 파일 한 곳. */
 (function () {
   if (window.__gipGrowth) return; window.__gipGrowth = 1;
@@ -115,7 +115,7 @@ js = r'''/* GIP 벤처 성장 엔진 10 — 24개 벤처기업 강점 → 24개 
     for (var j = 0; j < d.it.length; j++) { var dt = st[String(j + 1)]; if (dt) done++;
       li += '<li class="' + (dt ? 'ok' : '') + '"><i class="n">' + (j + 1) + '</i><div><b>' + e(d.it[j][0]) + '</b><span>' + e(d.it[j][1]) + '</span><em>' + (dt ? '적용 완료 ' + e(dt.slice(5).replace('-', '/')) : '적용 예정 · 에이전트 협의 중') + '</em></div></li>'; }
     w.innerHTML = '<div class="gw"><div class="gh"><small>VENTURE GROWTH ENGINE 10</small><h3>' + e(d.co) + '의 성장 동력 10가지 → ' + e(d.home) + '에 이렇게 적용합니다</h3><p>' + e(d.why) + '</p><span class="tag">' + e(d.grp) + '</span>' + '<div class="pg"><span>적용 진행 ' + done + ' / 10</span><i><b style="width:' + (done * 10) + '%"></b></i></div></div>' +
-      '<ol>' + li + '</ol>' + (i ? '' : mo(d)) + '<div class="ft"><button type="button" aria-expanded="false">10가지 모두 보기</button><a href="https://baroapp.kr/growth24/" target="_blank" rel="noopener">24개 벤처기업 × 24개 홈 전체 보기 →</a>' +
+      '<ol>' + li + '</ol>' + (i ? '' : mo(d)) + '<div class="ft"><button type="button" aria-expanded="false">10가지 모두 보기</button><a href="https://baroapp.kr/growth24/" target="_blank" rel="noopener">24개 벤처기업 × 30개 홈 전체 보기 →</a>' +
       '<p>공개된 보도·기업 자료를 바탕으로 GIP가 정리한 벤치마킹입니다. 해당 기업과 제휴·후원 관계가 아니며, 투자 권유가 아닙니다.' + (d.src ? ' <a href="' + e(d.src) + '" target="_blank" rel="noopener nofollow">근거 기사</a>' : '') + '</p></div></div>';
     bindShare(w, d);
     var b = w.querySelector('.ft button');
@@ -173,8 +173,8 @@ for n, (keys, home, co, grp, why, src, items) in enumerate(G, 1):
              '<p class="w">%s</p><ol>%s</ol></article>') % (n, n, html.escape(co), html.escape(home), html.escape(grp), s, done, html.escape(why), lis)
 toc = ''.join('<a href="#g%d"><b>%s</b><span>%s</span></a>' % (n, html.escape(g[2]), html.escape(g[1])) for n, g in enumerate(G, 1))
 page = '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>벤처 성장 엔진 10 · 24개 벤처기업 × GIP 24개 홈 | 바로앱</title>
-<meta name="description" content="벤처기업협회 회장단·대표 유니콘 11곳·아정당 등 24개 벤처기업의 성장 동력 10가지를 GIP 24개 홈에 1:1로 적용한 벤치마킹 정리">
+<title>벤처 성장 엔진 10 · 24개 벤처기업 × GIP 30개 홈 | 바로앱</title>
+<meta name="description" content="벤처기업협회 회장단·대표 유니콘 11곳·아정당 등 24개 벤처기업의 성장 동력 10가지를 GIP 30개 홈 중 30곳에 1:1로 적용한 벤치마킹 정리">
 <link rel="canonical" href="https://baroapp.kr/growth24/">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a;background:#f5f7fb;word-break:keep-all}
@@ -195,20 +195,20 @@ page = '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name=
 @media(max-width:760px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.c ol{grid-template-columns:1fr}.hero h1{font-size:25px}}
 </style></head><body>
 <section class="hero"><div class="in"><small>VENTURE GROWTH ENGINE 10 · 2026-12-13</small>
-<h1>24개 벤처기업의 성장 동력 240가지를<br>GIP 24개 홈에 1:1로 옮겼습니다</h1>
-<p>벤처기업협회 회장단(회장사 컴투스·직전 회장사 인텔리안테크·부회장사 6곳), 신임 이사사 2곳, 한국 대표 유니콘 11곳, 생활서비스 중개 플랫폼 아정당, 벤처천억 성장 기업 콜로세움, 벤처 1세대 휴맥스에서 회사마다 강점 10가지를 뽑아 성격이 가장 닮은 우리 홈에 맞게 다시 가공했습니다. <a href="/growth24/100days/" style="color:#E8C76A;font-weight:800">→ 24개 홈 초격차 전략·100일 마케팅 작전 보기</a></p></div></section>
+<h1>24개 벤처기업의 성장 동력 240가지를<br>GIP 30개 홈 중 30곳에 1:1로 옮겼습니다</h1>
+<p>벤처기업협회 회장단(회장사 컴투스·직전 회장사 인텔리안테크·부회장사 6곳), 신임 이사사 2곳, 한국 대표 유니콘 11곳, 생활서비스 중개 플랫폼 아정당, 벤처천억 성장 기업 콜로세움, 벤처 1세대 휴맥스에서 회사마다 강점 10가지를 뽑아 성격이 가장 닮은 우리 홈에 맞게 다시 가공했습니다. <a href="/growth24/100days/" style="color:#E8C76A;font-weight:800">→ 30개 홈 초격차 전략·100일 마케팅 작전 보기</a></p></div></section>
 <nav class="toc">''' + toc + '''</nav>
 <main class="wrap"><h2 style="margin:18px 0 0;font-size:22px">유니콘 생태계로 가는 GIP 성장 시스템</h2><div class="sys">
-<div><b>① 24개 홈 1:1 성장 엔진</b><p>홈마다 닮은 벤처기업 1곳의 강점 10가지를 우리 방식으로 바꿔 적용합니다. 지금까지 적용 완료 ''' + str(sum(len(v) for k,v in ST.items() if not k.startswith('_') and not k.startswith('독자:'))) + ''' / 240.</p></div>
-<div><b>② 매일 에이전트 협의체</b><p>홈마다 전담 에이전트가 있고, 매일 3개 홈 에이전트가 모여 다음 항목을 정해 실제 기능으로 올립니다. 8일이면 24개 홈이 한 바퀴 돕니다.</p></div>
-<div><b>③ 공통 모멘텀 도구</b><p>24개 홈 모두에 연속 방문 기록·친구에게 소개하기·바라는 점 보내기를 넣었습니다. 좋은 기능은 다른 홈에도 퍼뜨립니다.</p></div></div>''' + rows + '''
+<div><b>① 홈별 1:1 성장 엔진</b><p>홈마다 닮은 벤처기업 1곳의 강점 10가지를 우리 방식으로 바꿔 적용합니다. 지금까지 적용 완료 ''' + str(sum(len(v) for k,v in ST.items() if not k.startswith('_') and not k.startswith('독자:'))) + ''' / 240.</p></div>
+<div><b>② 매일 에이전트 협의체</b><p>홈마다 전담 에이전트가 있고, 매일 3개 홈 에이전트가 모여 다음 항목을 정해 실제 기능으로 올립니다. 8일이면 짝을 이룬 홈 전체가 한 바퀴 돕니다.</p></div>
+<div><b>③ 공통 모멘텀 도구</b><p>30개 홈 모두에 연속 방문 기록·친구에게 소개하기·바라는 점 보내기를 넣었습니다. 좋은 기능은 다른 홈에도 퍼뜨립니다.</p></div></div>''' + rows + '''
 <p class="note">공개된 보도·기업 자료를 바탕으로 GIP가 정리한 벤치마킹이며, 각 기업과 제휴·후원 관계가 아닙니다. 수치는 근거 기사에 나온 것만 적었고, 투자 권유가 아닙니다. 벤처기업협회 부회장사 전체 명단은 협회가 공개한 보도자료로 확인된 곳만 넣었습니다.</p>
 </main><script src="https://baroapp.kr/shared/gip-shared.js?v=26" defer></script></body></html>'''
 import os
 os.makedirs(R + '/growth24', exist_ok=True)
 open(R + '/growth24/index.html', 'w').write(page)
 
-md = ['# 벤처 성장 엔진 10 — 24개 벤처기업 × GIP 24개 홈 (2026-12-13)\n']
+md = ['# 벤처 성장 엔진 10 — 24개 벤처기업 × GIP 30개 홈 (2026-12-13)\n']
 for n, (keys, home, co, grp, why, src, items) in enumerate(G, 1):
     md.append('## %02d. %s → %s\n- 구분: %s\n- 짝을 지은 이유: %s\n- 근거: %s\n' % (n, co, home, grp, why, src or '공개 기업 정보(일반 알려진 사업 모델)'))
     for i, (a, b) in enumerate(items, 1): md.append('%d. **%s** → %s' % (i, a, b))

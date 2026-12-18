@@ -6,7 +6,7 @@ R = os.path.abspath(os.path.join(HERE, '..', '..'))
 START = dt.date(2026, 12, 14)
 HOMES = list(H.keys())
 URL = {"GIP 지주": "https://globalinvestpartner.com/", "인텔코어": "https://intelcore.kr/", "큐렌즈": "https://intelcore.kr/qlens", "ALL-ACCESS": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS", "뉴스엔진": "https://newsengineai.com/", "바로앱": "https://baroapp.kr/", "핀게임": "https://www.fingame.kr/", "키즈머니": "https://kidsmoneyai.com/", "보조24": "https://bojo24.co.kr/", "정책자금": "https://policyfund.co.kr/", "나홀로사장": "https://intelcore.kr/solo/", "비즈오토": "https://bizauto.co.kr/", "GIP-AITX": "https://www.gipax.kr/", "에이전트빌드": "https://www.gipax.kr/agentbuild", "콘텐츠팩토리": "https://www.gipax.kr/content", "크리에이터스쿨": "https://www.gipax.kr/creator", "K-메디투어": "https://www.gipax.kr/meditour", "삶의 신호": "https://www.gipax.kr/lifesignal/", "뷰티수출관": "https://www.gipax.kr/kbeauty", "다국어 영상": "https://www.gipax.kr/dub", "맡김AI": "https://matgimai.com/", "GIP 보안관": "https://gipguard.kr/", "AI 웹스튜디오": "https://bizauto.co.kr/#webmall", "마이이북스토어": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어"}
-PHASE = [(1, 30, "1단계 알리기", "24개 홈 각각의 '무료 미끼'를 알린다 — 쇼츠·스레드·블로그로 첫 방문 만들기"),
+PHASE = [(1, 30, "1단계 알리기", "30개 홈 각각의 '무료 미끼'를 알린다 — 쇼츠·스레드·블로그로 첫 방문 만들기"),
          (31, 60, "2단계 참여시키기", "무료 진단·계산기 사용 → 사전 예약·문의로 연결, 첫 후기 주인공 모집"),
          (61, 90, "3단계 전환하기", "결제 개통 상품부터 판매 시작(미개통은 예약 우선권), 3/12 창간 30주년 대행사"),
          (91, 100, "4단계 평가·2차 준비", "100일 실적 집계 → 잘 된 홈·채널 2배, 안 된 것 원인 분석 → 2차 100일 설계")]
@@ -29,14 +29,14 @@ for r in rows:
         v = H['GIP 지주']; r.update(home='GIP 지주', agent=v[0], shorts='창간 30주년, 살아남는 자가 이긴다', threads=v[6], system=v[3][9], url=URL['GIP 지주'])
 json.dump(rows, open(os.path.join(HERE, 'campaign100.json'), 'w'), ensure_ascii=False, indent=0)
 
-md = ["# GIP 24개 홈 초격차 전략 + 100일 마케팅 작전 1차 (2026-12-14 ~ 2027-03-23)\n", "작성 2026-12-13 · 국회일보사(GIP) · 매일/주간/월간 실행은 예약 작업이 이 파일(ops/growth24/campaign100.json)을 읽어 진행합니다.\n",
-      "## 1. 24개 홈 공통 진단\n### 공통 강점"] + ["- " + x for x in COMMON["강점"]] + ["### 공통 약점"] + ["- " + x for x in COMMON["약점"]] + \
-     ["\n## 2. 약점 → 강점 전환 프로그램 (24곳 공통, '약점 전환 엔진')", "| 약점 | 전환 방법 | 상태 |", "|---|---|---|"] + ["| %s | %s | %s |" % c for c in CONVERT] + \
+md = ["# GIP 30개 홈 초격차 전략 + 100일 마케팅 작전 1차 (2026-12-14 ~ 2027-03-23)\n", "작성 2026-12-13 · 국회일보사(GIP) · 매일/주간/월간 실행은 예약 작업이 이 파일(ops/growth24/campaign100.json)을 읽어 진행합니다.\n",
+      "## 1. 30개 홈 공통 진단\n### 공통 강점"] + ["- " + x for x in COMMON["강점"]] + ["### 공통 약점"] + ["- " + x for x in COMMON["약점"]] + \
+     ["\n## 2. 약점 → 강점 전환 프로그램 (30곳 공통, '약점 전환 엔진')", "| 약점 | 전환 방법 | 상태 |", "|---|---|---|"] + ["| %s | %s | %s |" % c for c in CONVERT] + \
      ["\n## 3. 홈별 진단 · GIP 독자 시스템 10 · 신상품 · 전담 마케팅 에이전트", "독자 시스템은 GIP가 직접 만들 후보이며, 업계에 같은 것이 없는지는 출시 전에 다시 확인합니다. 매일 '벤처 성장 엔진 협의체'가 실제 기능으로 만들어 올립니다.\n"]
 for h, v in H.items():
     md += ["### %s — %s" % (h, v[0]), "- 강점: " + " · ".join(v[1]), "- 약점: " + " · ".join(v[2]), "- 신상품: " + v[4], "- GIP 독자 시스템 10:"] + \
           ["  %d. %s" % (j + 1, x) for j, x in enumerate(v[3])] + ["- 쇼츠 제목 3: " + " / ".join(v[5]), "- 스레드 글: " + v[6], ""]
-md += ["## 4. 24개 홈 강점으로 만든 새 상품 (결제 개통 후 판매, 그 전엔 사전 예약)"] + ["- %s → %s" % (h, v[4]) for h, v in H.items()]
+md += ["## 4. 30개 홈 강점으로 만든 새 상품 (결제 개통 후 판매, 그 전엔 사전 예약)"] + ["- %s → %s" % (h, v[4]) for h, v in H.items()]
 md += ["\n## 5. 100일 작전 구조", ROLE, "", "### 단계"] + ["- %d~%d일차 %s: %s" % p for p in PHASE] + ["\n### 월간 전략"] + ["- %s: %s" % m for m in MONTH] + \
       ["\n### 주간 테마 (14주)"] + ["- %d주차: %s" % (i + 1, w) for i, w in enumerate(WEEK)] + \
       ["\n### 매일 실행 (기존 예약 작업에 연결)", "- 05:37 6시간 송출: 오늘 행의 '집중 홈'으로 06 블로그·12 쇼츠/스레드·18 검색 글·24 제휴 초안", "- 05:38 벤처 성장 엔진 협의체: 독자 시스템·강점을 실제 기능으로 올림", "- 07:13 일일 보고: 오늘 행 실행 여부 체크", "- 매주 월 13:41 판매 매뉴얼 주간 업데이트: 주간 테마 점검 + 매월 첫 월요일 월간 평가",
@@ -53,14 +53,14 @@ trs = ''.join('<tr><td>%d</td><td>%s(%s)</td><td>%s</td><td><a href="%s" target=
 cards = ''.join('<article><h3>%s</h3><p class="ag">%s</p><p><b>강점</b> %s</p><p><b>약점</b> %s</p><p><b>신상품</b> %s</p><ol>%s</ol></article>' % (e(h), e(v[0]), e(' · '.join(v[1])), e(' · '.join(v[2])), e(v[4]), ''.join('<li>%s</li>' % e(x) for x in v[3])) for h, v in H.items())
 conv = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % tuple(e(x) for x in c) for c in CONVERT)
 page = """<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIP 초격차 전략 · 100일 마케팅 작전 | 바로앱</title>
-<meta name="description" content="GIP 24개 홈 장단점 진단, 약점→강점 전환, 홈별 독자 시스템 10, 신상품, 100일 마케팅 작전 일정"><link rel="canonical" href="https://baroapp.kr/growth24/100days/">
+<meta name="description" content="GIP 30개 홈 장단점 진단, 약점→강점 전환, 홈별 독자 시스템 10, 신상품, 100일 마케팅 작전 일정"><link rel="canonical" href="https://baroapp.kr/growth24/100days/">
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0f172a;background:#f5f7fb;word-break:keep-all}.hero{background:#0F2A4A;color:#fff;padding:44px 20px}.in{max-width:1080px;margin:0 auto}.hero small{color:#E8C76A;font-weight:900;letter-spacing:.12em}.hero h1{margin:10px 0;font-size:30px;line-height:1.35}.hero p{color:#d7e1ef;line-height:1.7;margin:0}
 main{max-width:1080px;margin:0 auto;padding:16px}h2{margin:28px 0 10px;font-size:22px}table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}td,th{border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top}th{background:#0F2A4A;color:#fff}.wrap{overflow-x:auto;border-radius:12px}
 .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ph div{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:14px}.ph b{color:#B45309}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}article{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:14px;font-size:14px;line-height:1.6;min-width:0}article h3{margin:0;font-size:17px;color:#0F2A4A}.ag{margin:2px 0 6px;color:#B45309;font-weight:800;font-size:13px}article ol{margin:6px 0 0;padding-left:20px}
 @media(max-width:860px){.ph,.cards{grid-template-columns:1fr}.hero h1{font-size:24px}}</style></head><body>
-<section class="hero"><div class="in"><small>GIP 24 HOMES · 100-DAY CAMPAIGN #1</small><h1>24개 홈 초격차 전략과<br>100일 마케팅 작전 (2026.12.14 ~ 2027.3.23)</h1><p>홈마다 강점·약점을 진단하고, 약점은 강점으로 바꾸는 프로그램을, 홈마다 GIP 독자 시스템 10가지를 정했습니다. 24명의 전담 마케팅 에이전트가 100일 일정표대로 매일 홍보하고, 100일 뒤 실적을 평가해 2차 작전을 시작합니다.</p></div></section>
+<section class="hero"><div class="in"><small>GIP 30 HOMES · 100-DAY CAMPAIGN #1</small><h1>30개 홈 초격차 전략과<br>100일 마케팅 작전 (2026.12.14 ~ 2027.3.23)</h1><p>홈마다 강점·약점을 진단하고, 약점은 강점으로 바꾸는 프로그램을, 홈마다 GIP 독자 시스템 10가지를 정했습니다. 24명의 전담 마케팅 에이전트가 100일 일정표대로 매일 홍보하고, 100일 뒤 실적을 평가해 2차 작전을 시작합니다.</p></div></section>
 <main><h2>4단계 작전</h2><div class="ph">""" + ''.join('<div><b>%d~%d일차</b><h3 style="margin:4px 0">%s</h3><p style="margin:0;font-size:14px;line-height:1.6">%s</p></div>' % (p[0], p[1], e(p[2]), e(p[3])) for p in PHASE) + """</div>
-<h2>약점 → 강점 전환 프로그램 (24곳 공통)</h2><div class="wrap"><table><tr><th>약점</th><th>전환 방법</th><th>상태</th></tr>""" + conv + """</table></div>
+<h2>약점 → 강점 전환 프로그램 (30곳 공통)</h2><div class="wrap"><table><tr><th>약점</th><th>전환 방법</th><th>상태</th></tr>""" + conv + """</table></div>
 <h2>홈별 진단 · GIP 독자 시스템 10 · 신상품</h2><p style="font-size:13.5px;color:#64748b">독자 시스템은 GIP가 직접 만들 후보입니다. 같은 것이 업계에 없는지는 출시 전에 다시 확인하며, 매일 에이전트 협의체가 실제 기능으로 올립니다.</p><div class="cards">""" + cards + """</div>
 <h2>100일 일정표</h2><div class="wrap"><table><tr><th>일차</th><th>날짜</th><th>단계</th><th>집중 홈</th><th>쇼츠 제목</th><th>소개할 독자 시스템</th><th>비고</th></tr>""" + trs + """</table></div>
 <p style="font-size:13px;color:#64748b;margin-top:16px">측정 지표는 지어낸 목표 없이 1~14일차 기준선을 먼저 재고 15일차에 홈별 목표를 정합니다. 투자 관련 콘텐츠는 투자 권유가 아닙니다.</p></main>

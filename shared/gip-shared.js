@@ -463,7 +463,7 @@
       });
     }, 900);
   }
-  // 2026-12-18: 상단 패밀리 띠(nav.gip-family, 페이지에 박힌 24곳)에 빠진 홈을 채워 30곳 모두 보이게
+  // 2026-12-18: 상단 패밀리 띠(nav.gip-family, 페이지에 박힌 30곳)에 빠진 홈을 채워 30곳 모두 보이게
   function famStripSync(n) {
     var nv = document.querySelector('nav.gip-family');
     if (!nv) { if ((n || 0) < 20) setTimeout(function () { famStripSync((n || 0) + 1); }, 500); return; }
