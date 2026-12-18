@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-19 00:20 KST",
- "sharedVersion": "1.42",
+ "checkedAt": "2026-12-19 05:38 KST",
+ "sharedVersion": "1.43",
  "pass": 27,
  "total": 33,
  "results": [
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "b7f6eced198a",
-    "live": "b7f6eced198a"
+    "raw": "f93f7473afe9",
+    "live": "f93f7473afe9"
    },
    "views": [
     {
@@ -72,17 +72,13 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       5164,
-       121
-      ],
-      [
-       8263,
-       114
+       5214,
+       123
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -101,8 +97,8 @@
        128
       ],
       [
-       10972,
-       138
+       10920,
+       120
       ]
      ],
      "errors": [],
@@ -117,7 +113,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 2곳"
    ]
   },
@@ -235,8 +231,8 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       12840,
-       120
+       5836,
+       126
       ]
      ],
      "errors": [],
@@ -260,8 +256,8 @@
        128
       ],
       [
-       12148,
-       139
+       12101,
+       119
       ]
      ],
      "errors": [],
@@ -332,8 +328,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "f3195180dd44",
-    "live": "f3195180dd44"
+    "raw": "42c41dc4572b",
+    "live": "42c41dc4572b"
    },
    "views": [
     {
@@ -488,15 +484,11 @@
       [
        5999,
        114
-      ],
-      [
-       7248,
-       114
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -512,7 +504,7 @@
      "gaps": [
       [
        12169,
-       142
+       123
       ]
      ],
      "errors": [],
@@ -527,7 +519,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -675,8 +667,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "8ee7416ed759",
-    "live": "8ee7416ed759"
+    "raw": "4720cff50947",
+    "live": "4720cff50947"
    },
    "views": [
     {
@@ -721,8 +713,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "bf926a015968",
-    "live": "bf926a015968"
+    "raw": "f7907f8629b4",
+    "live": "f7907f8629b4"
    },
    "views": [
     {
@@ -767,8 +759,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "cc6aaad1be47",
-    "live": "cc6aaad1be47"
+    "raw": "cac676cb42f3",
+    "live": "cac676cb42f3"
    },
    "views": [
     {
@@ -813,8 +805,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "7d1aad8d979e",
-    "live": "7d1aad8d979e"
+    "raw": "1d2a30507167",
+    "live": "1d2a30507167"
    },
    "views": [
     {
@@ -875,8 +867,8 @@
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [
       [
-       7209,
-       118
+       7587,
+       120
       ]
      ],
      "errors": [],
@@ -898,15 +890,11 @@
       [
        1002,
        118
-      ],
-      [
-       9673,
-       119
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     }
    ],
@@ -917,7 +905,7 @@
    "ok": false,
    "fails": [
     "1280px 빈 간격 3cm 초과 1곳",
-    "390px 빈 간격 3cm 초과 2곳"
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -926,8 +914,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "e625a717b7d9",
-    "live": "e625a717b7d9"
+    "raw": "80011501b4ba",
+    "live": "80011501b4ba"
    },
    "views": [
     {
@@ -1034,11 +1022,11 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       5205,
-       118
+       7463,
+       120
       ],
       [
-       7430,
+       9237,
        120
       ]
      ],
@@ -1061,15 +1049,11 @@
       [
        891,
        118
-      ],
-      [
-       8885,
-       119
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     }
    ],
@@ -1080,7 +1064,7 @@
    "ok": false,
    "fails": [
     "1280px 빈 간격 3cm 초과 2곳",
-    "390px 빈 간격 3cm 초과 2곳"
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -1089,8 +1073,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "033b00f8dff6",
-    "live": "033b00f8dff6"
+    "raw": "af563637388c",
+    "live": "af563637388c"
    },
    "views": [
     {
@@ -1140,10 +1124,10 @@
       ],
       [
        20332,
-       143
+       124
       ],
       [
-       25419,
+       25400,
        139
       ]
      ],
@@ -1168,8 +1152,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "69914d57c6b9",
-    "live": "69914d57c6b9"
+    "raw": "acdf43d8d126",
+    "live": "acdf43d8d126"
    },
    "views": [
     {
