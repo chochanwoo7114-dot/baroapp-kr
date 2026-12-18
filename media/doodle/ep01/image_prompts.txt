@@ -1,0 +1,23 @@
+[장면 1] 빈 지갑 위로 나방이 날아가고 깜짝 놀란 막대 인간
+PROMPT: man shock + empty wallet with moths, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 앱 아이콘 다섯 개가 있는 휴대폰에서 동전이 줄줄 새는 장면
+PROMPT: phone with 5 app icons draining coins, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 막대 인간이 휴대폰을 눌러 구독을 지우는 장면
+PROMPT: man tapping phone, X marks, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 달력 칸마다 카드 할부가 쌓이는 장면
+PROMPT: calendar filled with blue card blocks, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 막대 인간이 할부 목록 종이를 들고 고개를 끄덕이는 장면
+PROMPT: man with checklist paper, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 월급 동전이 날아가 버리는 장면, 아쉬워하는 막대 인간
+PROMPT: coins flying away from man, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 저축 병이 먼저 차고 생활비 병이 뒤에 차는 장면
+PROMPT: two jars: savings first then spending, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고
+PROMPT: happy man waving, subscribe sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical

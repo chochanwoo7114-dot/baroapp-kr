@@ -1,0 +1,73 @@
+{
+ "no": 1,
+ "title": "월급 사흘 만에 통장이 텅? 돈 새는 구멍 3가지",
+ "thumb": [
+  "월급 사흘 만에",
+  "통장이 텅?"
+ ],
+ "thumb_sub": "범인은 딱 3개",
+ "who": "월급 관리가 어려운 20~40대 직장인",
+ "why": "\"나도 그래\" 공감 + 3가지만 고치면 된다는 해결 약속",
+ "jar_labels": [
+  "① 저축 먼저",
+  "② 생활비"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "돈 새는 구멍 3",
+   "line": "월급 들어온 지 사흘, 통장이 벌써 텅 비었나요? 범인은 딱 세 가지입니다.",
+   "prompt_en": "man shock + empty wallet with moths",
+   "prompt_ko": "빈 지갑 위로 나방이 날아가고 깜짝 놀란 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "① 잊은 구독료",
+   "line": "첫째, 잊고 있던 구독료. 몇천 원짜리라도 다섯 개가 모이면 매달 꽤 큰돈이 조용히 빠져나갑니다.",
+   "prompt_en": "phone with 5 app icons draining coins",
+   "prompt_ko": "앱 아이콘 다섯 개가 있는 휴대폰에서 동전이 줄줄 새는 장면"
+  },
+  {
+   "kind": "sub2",
+   "label": "① 안 쓰면 바로 해지",
+   "line": "지금 구독 목록을 열어 보고, 한 달 동안 안 쓴 건 바로 해지하세요.",
+   "prompt_en": "man tapping phone, X marks",
+   "prompt_ko": "막대 인간이 휴대폰을 눌러 구독을 지우는 장면"
+  },
+  {
+   "kind": "cal",
+   "label": "② 할부 겹치기",
+   "line": "둘째, 무이자 할부의 함정. 한 번에 내는 돈은 작아 보여도, 여러 개가 겹치면 매달 고정비가 됩니다.",
+   "prompt_en": "calendar filled with blue card blocks",
+   "prompt_ko": "달력 칸마다 카드 할부가 쌓이는 장면"
+  },
+  {
+   "kind": "list",
+   "label": "② 할부 한 장 정리",
+   "line": "남은 할부 개월과 금액을 종이 한 장에 적어 두면, 다음 달 쓸 수 있는 돈이 보입니다.",
+   "prompt_en": "man with checklist paper",
+   "prompt_ko": "막대 인간이 할부 목록 종이를 들고 고개를 끄덕이는 장면"
+  },
+  {
+   "kind": "fly",
+   "label": "③ 쓰고 남은 돈 저축",
+   "line": "셋째, 월급날 쓰고 남은 돈을 모으는 습관. 이렇게 하면 남는 돈이 거의 없습니다.",
+   "prompt_en": "coins flying away from man",
+   "prompt_ko": "월급 동전이 날아가 버리는 장면, 아쉬워하는 막대 인간"
+  },
+  {
+   "kind": "jars",
+   "label": "③ 저축 먼저, 생활비 나중",
+   "line": "월급이 들어오는 날, 저축할 돈부터 먼저 옮기고 남은 돈으로 한 달을 사세요.",
+   "prompt_en": "two jars: savings first then spending",
+   "prompt_ko": "저축 병이 먼저 차고 생활비 병이 뒤에 차는 장면"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 구독 목록 열기",
+   "line": "오늘은 하나만 해 보세요. 구독 목록 열기. 다음 편은 사장님 편, 가게 돈 새는 구멍입니다. 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy man waving, subscribe sign",
+   "prompt_ko": "활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고"
+  }
+ ]
+}
