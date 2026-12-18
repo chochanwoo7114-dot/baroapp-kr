@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-19 06:01 KST",
+ "checkedAt": "2026-12-19 07:07 KST",
  "sharedVersion": "1.43",
  "pass": 26,
  "total": 33,
@@ -56,8 +56,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "bfb8ddf94073",
-    "live": "bfb8ddf94073"
+    "raw": "b01d5b154d66",
+    "live": "b01d5b154d66"
    },
    "views": [
     {
@@ -70,9 +70,16 @@
      "saju": false,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
-     "gaps": [],
+     "gaps": [
+      [
+       7307,
+       116
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -86,7 +93,7 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       7356,
+       10315,
        119
       ]
      ],
@@ -102,6 +109,7 @@
    },
    "ok": false,
    "fails": [
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -111,8 +119,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "da044cfee047",
-    "live": "da044cfee047"
+    "raw": "daae036de71c",
+    "live": "daae036de71c"
    },
    "views": [
     {
@@ -217,9 +225,16 @@
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       5826,
+       124
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -249,6 +264,7 @@
    },
    "ok": false,
    "fails": [
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -332,17 +348,26 @@
      "saju": false,
      "overflow": false,
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       9120,
+       362
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.fingame.kr/",
@@ -458,7 +483,7 @@
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
      "gaps": [
       [
-       5947,
+       5999,
        114
       ]
      ],
@@ -851,15 +876,11 @@
       [
        1002,
        118
-      ],
-      [
-       7144,
-       114
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     }
    ],
@@ -869,7 +890,7 @@
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 2곳"
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -986,7 +1007,7 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       7375,
+       7393,
        120
       ]
      ],
@@ -1007,13 +1028,17 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       891,
+       937,
        118
+      ],
+      [
+       10533,
+       827
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 1곳"
+      "빈 간격 3cm 초과 2곳"
      ]
     }
    ],
@@ -1024,7 +1049,7 @@
    "ok": false,
    "fails": [
     "1280px 빈 간격 3cm 초과 1곳",
-    "390px 빈 간격 3cm 초과 1곳"
+    "390px 빈 간격 3cm 초과 2곳"
    ]
   },
   {
@@ -1075,7 +1100,7 @@
        119
       ],
       [
-       5274,
+       5248,
        124
       ],
       [
@@ -1126,16 +1151,9 @@
      "saju": false,
      "overflow": false,
      "title": "GIP 보안관 — 중소기업 4대 보안 상품 · 무료 공격표면 점검 · 3중 방화벽 · 양자내성암호",
-     "gaps": [
-      [
-       13600,
-       178
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -1156,10 +1174,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://bizauto.co.kr/#webmall",
