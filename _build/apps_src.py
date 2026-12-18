@@ -3019,3 +3019,29 @@ o.innerHTML='<div class="big">'+(ok?'✅ 필수 항목을 모두 갖췄어요':'
 '<p>채용이 정해지면 <a href="/apps/contract/">근로계약서 초안 만들기</a>, 실제 인건비는 <a href="/apps/hirecost/">직원 1명 인건비 계산기</a>로 확인하세요.</p>';
 window._r=T;}
 ['co','jb','ty','nn','wh','pl','pt','pa','dt','pf','ap','dl'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="일반적인 채용 공고 예시와 점검 항목입니다. 최저임금·채용 관련 법령과 고용 지원 제도는 고용노동부·고용24 등 공식 기관 안내로 확인하세요. 표현 점검은 일부 단어만 살피므로 모든 위험을 잡아내지는 못합니다.")
+
+APPS["returns"] = dict(title="반품 사유 분석기", desc="쇼핑몰·스마트스토어 반품·교환 사유를 붙여 넣으면 사이즈·품질·배송·설명과 다름·단순 변심 등으로 자동 분류해 많은 순서대로 보여 주고, 사유별로 상세페이지·포장·안내에서 바로 고칠 점을 알려 줍니다.", body=r"""
+<div class="field"><label for="rt">반품·교환 사유(한 줄에 하나, 엑셀에서 열 하나를 복사해 붙여 넣어도 됩니다)</label>
+<textarea id="rt" rows="9">사이즈가 작아요
+생각보다 색이 달라요
+배송이 너무 늦었어요
+박음질이 터져서 왔어요
+단순 변심
+사진이랑 너무 달라요
+한 치수 크게 주문할걸
+포장이 찢어져서 왔어요</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var C=[['사이즈·핏',/사이즈|치수|작아|커요|크다|작다|핏|길이|품이|발볼|맞지/,'상세페이지에 실측표(cm)와 모델 키·착용 사이즈를 넣고, \"평소보다 한 치수 크게\" 같은 안내를 첫 화면에 둡니다.'],
+['설명·사진과 다름',/사진|색|색상|달라|다름|화면|실물|재질이 다|설명/,'자연광 실물 사진과 색상 차이 안내를 추가하고, 재질·두께를 숫자와 함께 적습니다.'],
+['품질·불량',/불량|터져|찢|하자|고장|파손|깨|얼룩|냄새|올이|박음질|작동/,'출고 전 검수 체크리스트를 만들고, 불량 많은 입고분(로트)을 따로 표시해 거래처와 협의합니다.'],
+['배송',/배송|늦|지연|택배|분실|오배송|다른 상품/,'출고 마감 시간과 예상 도착일을 상품 상단에 적고, 지연 시 먼저 문자로 알립니다.'],
+['포장',/포장|박스|구겨|눌려|뽁뽁이|완충/,'완충재를 늘리고 파손 잦은 상품은 이중 포장으로 바꿉니다.'],
+['단순 변심·가격',/변심|마음|필요 없|가격|더 싸|중복 주문|실수/,'구매 전 비교표·사용 장면 영상을 넣고, 장바구니에서 중복 주문 알림을 켭니다.']];
+function run(){var L=rt.value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean),cnt={},etc=[];C.forEach(function(c){cnt[c[0]]=0});
+L.forEach(function(s){var hit=C.filter(function(c){return c[1].test(s)});if(hit.length)hit.forEach(function(c){cnt[c[0]]++});else etc.push(s)});
+var tot=L.length,rows=C.slice().sort(function(a,b){return cnt[b[0]]-cnt[a[0]]}).filter(function(c){return cnt[c[0]]});
+out.innerHTML=tot?'<div>사유 '+tot+'건 분석</div><div class="big">1위: '+(rows[0]?rows[0][0]+' '+Math.round(cnt[rows[0][0]]/tot*100)+'%':'분류 안 됨')+'</div>'+
+'<table><tr><th>사유</th><th>건수</th><th>바로 고칠 점</th></tr>'+rows.map(function(c){return '<tr><td>'+c[0]+'</td><td>'+cnt[c[0]]+'</td><td>'+c[2]+'</td></tr>'}).join('')+'</table>'+
+(etc.length?'<p>분류 안 된 사유 '+etc.length+'건: '+etc.slice(0,5).map(BARO.esc).join(' / ')+'</p>':'')+'<p>한 사유에 여러 분류가 함께 잡히면 각각 셉니다. 매달 같은 방법으로 세면 개선 효과를 비교할 수 있어요.</p>':'<div>사유를 붙여 넣어 주세요.</div>';
+window._r=rows.map(function(c){return c[0]+' '+cnt[c[0]]+'건'}).join(', ');}
+rt.addEventListener('input',run);run();""", note="키워드로 나누는 간단한 분류입니다. 실제 반품 처리·환불은 전자상거래법과 각 판매처 정책을 따르세요.")

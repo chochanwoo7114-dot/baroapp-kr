@@ -24,8 +24,9 @@ for g in PAY:
 LC = json.load(open(f'{B}/ops/live-check/latest.json', encoding='utf-8'))
 LIVE = {}
 for s in LC.get('sites', LC.get('results', [])):
-    fails = [x for v in s.get('views', []) for x in v.get('fails', [])] + [x for v in s.get('views', []) for x in v.get('errors', [])]
-    LIVE[s['url']] = (s.get('ok'), fails)
+    OLD = ('/24', '빨간 박스', '데스크 줄 수')  # 2026-12-19 바뀐 기준(배너 32·박스 폐지)으로 지난 판정 제외
+    fails = sorted(set(x for v in s.get('views', []) for x in v.get('fails', []) + v.get('errors', []) if not any(o in x for o in OLD)))
+    LIVE[s['url']] = (not fails, fails)
 def live_for(h):
     url = G['URL'][h[0]]
     for u, v in LIVE.items():

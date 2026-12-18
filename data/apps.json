@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "apps": [
   {
    "id": "compound",
@@ -2575,6 +2575,23 @@
    "path": "/apps/jobpost/",
    "added": "2026-12-18",
    "batch": 16
+  },
+  {
+   "id": "returns",
+   "name": "반품 사유 분석기",
+   "tagline": "반품이 왜 많을까? 사유를 붙여 넣으면 1초",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "content",
+    "kbeauty"
+   ],
+   "hook": "사이즈·품질·배송·설명과 다름 자동 분류 + 사유별 고칠 점",
+   "proof": "온라인 판매자는 반품 사유를 매달 반복해서 정리함 — 1인 마이크로 SaaS 검증 주제",
+   "path": "/apps/returns/",
+   "added": "2026-12-19",
+   "batch": 17
   }
  ]
 }
