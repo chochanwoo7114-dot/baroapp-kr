@@ -607,6 +607,18 @@
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else if (nv && nv.parentNode) nv.parentNode.insertBefore(sec, nv.nextSibling); else document.body.appendChild(sec);
     deskBottom(0);
   }
+  // 2026-12-18: 안내 데스크 안 — 감사 물풍선·유니콘 성장 지원 띠(32개 홈 공통)
+  function deskBalloon(n) {
+    n = n || 0;
+    var d = document.getElementById('gip-desk'), inn = d && (d.querySelector('.gd-in') || d);
+    if (!inn) { if (n < 20) setTimeout(function () { deskBalloon(n + 1); }, 600); return; }
+    if (document.getElementById('gip-balloon')) return;
+    addCss('gip-balloon-css', '#gip-balloon{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 0;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#E0F2FE,#F0F9FF);border:1px solid #BAE6FD}#gip-balloon .gb-t{flex:1 1 320px;min-width:0}#gip-balloon b{display:block;font-size:16px;color:#0C4A6E;word-break:keep-all}#gip-balloon span{display:block;font-size:13px;color:#334155;line-height:1.55;word-break:keep-all}#gip-balloon .gb-a{display:flex;flex-wrap:wrap;gap:8px}#gip-balloon a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}#gip-balloon a.w{background:#0284C7;color:#fff}#gip-balloon a.u{background:#0F2A4A;color:#FCD34D}#gip-balloon a:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}');
+    var host = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '');
+    var el = document.createElement('div'); el.id = 'gip-balloon';
+    el.innerHTML = '<div class="gb-t"><b>도움이 되셨나요? 고마운 마음을 물풍선으로</b><span>필요할 때 쓰시고, 도움이 됐다면 물풍선 하나로 응원해 주세요. 물풍선은 이 홈을 더 좋게 만드는 데 씁니다. 기부금이 아닌 응원 결제이며 영수증이 발행됩니다.</span></div><div class="gb-a"><a class="w" href="https://www.gipax.kr/growth/?from=' + encodeURIComponent(host) + '#balloon">💧 물풍선 보내기</a><a class="u" href="https://www.gipax.kr/growth/#invest">유니콘 성장 지원 →</a></div>';
+    var op = inn.querySelector('.gd-op'); if (op) inn.insertBefore(el, op); else inn.appendChild(el);
+  }
   // 2026-12-18: 소비자 안내 데스크는 모든 홈에서 본문 맨 아래(바닥글 바로 위) — 다른 상자가 늦게 붙어도 다시 맨 아래로
   function deskBottom(n) {
     var d = document.getElementById('gip-desk'); if (!d) return;
@@ -703,7 +715,7 @@
       var s = document.createElement('script'); s.src = 'https://baroapp.kr/embed/widget.js'; s.defer = true; s.setAttribute('data-site', BARO_ID[famHere()] || ''); document.body.appendChild(s);
     }
   }
-  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); } catch (e) {} try { famBannerSync(0); setTimeout(function () { famBannerSync(0); }, 3000); } catch (e) {} try { famBottom(0); } catch (e) {} try { famStripSync(0); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=6'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
+  function run() { try { syncStrip(); } catch (e) {} try { langBar(); } catch (e) {} try { var oa = document.getElementById("gip-alert"); if (oa) oa.parentNode.removeChild(oa); } catch (e) {} try { rightRail(); } catch (e) {} try { deskBox(); setTimeout(deskBalloon, 300); } catch (e) {} try { famBannerSync(0); setTimeout(function () { famBannerSync(0); }, 3000); } catch (e) {} try { famBottom(0); } catch (e) {} try { famStripSync(0); } catch (e) {} try { if (!document.getElementById('gip-ai100-js')) { var ai = document.createElement('script'); ai.id = 'gip-ai100-js'; ai.src = 'https://baroapp.kr/shared/gip-ai100.js?v=6'; ai.async = true; document.head.appendChild(ai); } } catch (e) {} try { var mb2 = function () { setTimeout(moreBanners, 400); setTimeout(function () { document.documentElement.removeAttribute('data-gbw-spread'); moreBanners(); }, 8200); /* 리뉴얼이 본문을 다시 묶은 뒤 한 번 더 고르게 배치 */ }; if (document.readyState === 'complete') mb2(); else addEventListener('load', mb2); } catch (e) {} try { placeTop(); } catch (e) {} try { gapAll(); setTimeout(gapAll, 1500); setTimeout(gapAll, 4000); addEventListener('load', function () { setTimeout(gapAll, 300); }); } catch (e) {} try { polish(); setTimeout(polish, 2500); setTimeout(polish, 6000); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
