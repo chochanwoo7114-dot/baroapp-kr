@@ -55,5 +55,5 @@ jobs:
             if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "GIP 라이브 크로스체크 실패" --label live-check --body "$BODY"; fi
             exit 1
           elif [ -n "$N" ]; then
-            gh issue close "$N" --comment "다시 점검한 결과 25곳 모두 통과했습니다."
+            gh issue close "$N" --comment "다시 점검한 결과 32개 홈 모두 통과했습니다."
           fi

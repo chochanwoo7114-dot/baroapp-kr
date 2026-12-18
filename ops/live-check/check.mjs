@@ -93,10 +93,10 @@ async function view(browser, u, w) {
   const fails = [];
   if (status && status >= 400) fails.push('HTTP ' + status);
   if (errs.length) fails.push('스크립트 오류 ' + errs.length);
-  if (r.desk !== 24) fails.push('안내 데스크 배너 ' + r.desk + '/24');
-  if (w >= 1100 && r.deskRows !== 3) fails.push('데스크 줄 수 ' + r.deskRows); // 2026-12-16 데스크 8칸×3줄로 변경(글자 잘림 해결)
-  if (r.rail !== 24) fails.push('우측 레일 ' + r.rail + '/24');
-  if (!r.saju) fails.push('삶의 신호 빨간 박스 없음');
+  // 2026-12-19: 32개 홈 + 맨 앞 GIP 모멘텀 배너 1칸(자기 홈 제외 31 + 1 = 32, 패밀리 밖 페이지는 33). 삶의 신호 빨간 박스는 폐지
+  if (r.desk < 32 || r.desk > 33) fails.push('안내 데스크 배너 ' + r.desk + '/32');
+  if (w >= 1100 && (r.deskRows < 3 || r.deskRows > 5)) fails.push('데스크 줄 수 ' + r.deskRows);
+  if (r.rail < 32 || r.rail > 33) fails.push('우측 레일 ' + r.rail + '/32');
   if (r.overflow) fails.push('가로 넘침');
   if (gp.length) fails.push('빈 간격 3cm 초과 ' + gp.length + '곳');
   return { w, status, ...r, gaps: gp.slice(0, 10), errors: errs.slice(0, 3), fails };
