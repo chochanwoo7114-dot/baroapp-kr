@@ -5,7 +5,7 @@
    - 모두의 AI: 앱·가입 없이 전화·문자로도 시작, 공식 연결만 사용, 어르신·처음 쓰는 분을 위한 쉬운 모드
    기록은 이용자 기기(브라우저)에만 저장하고 서버로 보내지 않습니다. */
 (function () {
-  if (window.__gipAi100) return; window.__gipAi100 = '1.1';
+  if (window.__gipAi100) return; window.__gipAi100 = '1.2';
   var D = document, KS = 'gipAi100', S = {};
   try { S = JSON.parse(localStorage.getItem(KS) || '{}'); } catch (e) {}
   function save() { try { localStorage.setItem(KS, JSON.stringify(S)); } catch (e) {} }
@@ -28,7 +28,8 @@
       ['출장·외근 동선 짜기', '방문지를 넣으면 순서와 준비물을 정리합니다.', 'mg'], ['회의록 요약과 할 일 뽑기', '녹음·메모를 넣으면 결정 사항과 담당을 나눕니다.', 'bz'],
       ['자주 쓰는 계산 바로', '대출 이자·할인·환율 같은 생활 계산을 바로 합니다.', 'ba'], ['장보기·살림 목록', '계절 살림 준비물을 목록으로 만들어 줍니다.', 'mg'],
       ['답장 초안 만들기', '받은 메시지에 맞는 정중한 답장 초안을 씁니다(보내기 전 확인).', 'mg'], ['오늘의 경제 브리핑 3줄', '출근길에 읽을 핵심 경제 뉴스를 짧게 받습니다.', 'ic'],
-      ['운세·띠별 한마디(재미)', '하루를 여는 가벼운 운세 콘텐츠를 봅니다.', 'ls'], ['처음 쓰는 분 쉬운 모드', '큰 글씨·쉬운 말로 비서를 씁니다(아래 설정).', 'gip']]],
+      ['운세·띠별 한마디(재미)', '하루를 여는 가벼운 운세 콘텐츠를 봅니다.', 'ls'], ['처음 쓰는 분 쉬운 모드', '큰 글씨·쉬운 말로 비서를 씁니다(아래 설정).', 'gip'],
+      ['가족 기념일 챙기기', '생일·제사·모임 날짜를 달력에 넣고 미리 알림을 받습니다.', 'mg'], ['관공서 서류 준비 목록', '주민센터·세무서 가기 전 챙길 서류를 목록으로 받습니다.', 'bj']]],
     ['돈·투자 공부', [
       ['기업 숫자 쉽게 읽기', '재무제표 핵심 숫자를 쉬운 말로 풀어 봅니다.', 'ql'], ['오늘 시장 흐름 공부', '지수·업종 흐름을 공부용으로 정리합니다(투자 권유 아님).', 'ic'],
       ['복리·적금 계산', '목표 금액까지 기간과 월 납입액을 계산합니다.', 'fg'], ['경제 용어 풀이', '어려운 경제 용어를 예시와 함께 설명합니다.', 'ic'],
@@ -84,6 +85,7 @@
       ['긴급 상담 연결', '보안 사고가 의심되면 바로 상담을 요청합니다.', 'gd'], ['AI가 한 일 기록 보기', '비서에게 맡긴 일과 결과를 기록으로 확인합니다.', 'mg'],
       ['백업 습관 만들기', '중요 파일 백업 주기를 정해 알림을 받습니다.', 'gd'], ['결제·외부 이동은 승인 뒤', '돈이 오가는 일은 꼭 본인이 확인한 뒤 진행합니다.', 'gip']]]
   ];
+  var TOTAL = C.reduce(function (a, c) { return a + c[1].length; }, 0);
   var FIRST = [['kidsmoneyai', 7], ['fingame', 7], ['bojo24', 2], ['policyfund', 2], ['/solo', 2], ['/unicorn', 3], ['/academy', 7], ['bizauto', 3], ['/agentbuild', 6],
     ['/content', 4], ['/creator', 4], ['newsengine', 4], ['/meditour', 8], ['/kbeauty', 8], ['/dub', 8], ['/kwave', 8], ['gipguard', 9], ['/hellawyer', 5], ['hellolaw', 5],
     ['/tax', 5], ['/qlens', 1], ['intelcore', 1], ['matgimai', 0], ['baroapp', 0], ['/lifesignal', 0], ['gipax.kr', 3]];
@@ -112,6 +114,7 @@
     '#gip-ai100 .a-g .a-b{display:flex;gap:6px;flex-wrap:wrap}#gip-ai100 .a-g a,#gip-ai100 .a-g button{font:700 12.5px "Noto Sans KR",system-ui,sans-serif;border-radius:9px;padding:7px 10px;text-decoration:none;cursor:pointer}' +
     '#gip-ai100 .a-g a{background:#0B1F4D;color:#fff;border:1px solid #0B1F4D}#gip-ai100 .a-g button{background:#fff;color:#0B1F4D;border:1px solid #cbd5e1}' +
     '#gip-ai100 .a-ft{margin:14px 0 0;font-size:13px;color:#64748b;line-height:1.6;word-break:keep-all}#gip-ai100 .a-ft a{color:#1E3A8A}#gip-ai100 .a-n{font-size:13px;color:#64748b;margin:0 0 8px}' +
+    '#gip-ai100 .a-more{display:block;width:100%;margin:14px 0 0;padding:16px 18px;border:0;border-radius:14px;background:#DC2626;color:#fff;font:900 clamp(16px,2vw,19px)/1.35 "Noto Sans KR",system-ui,sans-serif;cursor:pointer;letter-spacing:-.01em;word-break:keep-all;box-shadow:0 6px 16px rgba(220,38,38,.28)}#gip-ai100 .a-more:hover{background:#B91C1C}' +
     'html.gip-big body{font-size:118%}html.gip-big #gip-ai100 .a-g b{font-size:18px}html.gip-big #gip-ai100 .a-g p{font-size:16px}';
   function build() {
     if (D.getElementById('gip-ai100')) return;
@@ -125,19 +128,20 @@
       '<label>비서 이름 <input class="a-nm" type="text" maxlength="12" placeholder="AI 비서" style="width:110px"></label>' +
       '<label>말투 <select class="a-tn"><option>정중하고 쉬운 말</option><option>짧고 핵심만</option><option>친근한 말</option><option>보고서체</option></select></label>' +
       '<label><input class="a-bg" type="checkbox"> 큰 글씨 쉬운 모드</label></div>' +
-      '<div class="a-tabs" role="tablist"></div><p class="a-n" aria-live="polite"></p><ul class="a-g"></ul>' +
+      '<div class="a-tabs" role="tablist"></div><p class="a-n" aria-live="polite"></p><ul class="a-g"></ul><button type="button" class="a-more"></button>' +
       '<p class="a-ft">앱 없이 시작: 전화 <a href="tel:027833114">02-783-3114</a> · 문자 <a href="sms:01045996114">010-4599-6114</a>. 이 비서는 안내와 요청문 작성을 돕고, 결제·전송·예약은 대신 실행하지 않습니다. 투자·법률·세무 내용은 일반 정보이며 전문가 판단을 대신하지 않습니다. 설정은 이 기기에만 저장됩니다.</p></div>';
     var ft = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop();
     // 2026-12-18: 26개 홈 모두 본문 맨 아래(바닥글 바로 위)에 배치
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else D.body.appendChild(sec);
     var keep = 0; (function stay() { var f2 = D.querySelector('body > footer') || [].slice.call(D.querySelectorAll('footer')).pop(); if (f2 && f2.previousElementSibling !== sec && f2.parentNode) { var p = f2.previousElementSibling; while (p && /^(gbw-spacer)$/.test(p.id)) p = p.previousElementSibling; if (p !== sec) f2.parentNode.insertBefore(sec, f2); } if (++keep < 12) setTimeout(stay, 700); })();
-    var tabs = sec.querySelector('.a-tabs'), grid = sec.querySelector('.a-g'), note = sec.querySelector('.a-n'), q = sec.querySelector('.a-q'), cur = f;
+    var more = sec.querySelector('.a-more'), tabs = sec.querySelector('.a-tabs'), grid = sec.querySelector('.a-g'), note = sec.querySelector('.a-n'), q = sec.querySelector('.a-q'), cur = f;
     var order = [f].concat(C.map(function (_, i) { return i; }).filter(function (i) { return i !== f; }));
-    tabs.innerHTML = '<button type="button" data-c="all" aria-selected="false">전체 100</button>' + order.map(function (i) { return '<button type="button" role="tab" data-c="' + i + '" aria-selected="' + (i === f) + '">' + esc(C[i][0]) + '</button>'; }).join('');
+    tabs.innerHTML = '<button type="button" data-c="all" aria-selected="false">전체 ' + TOTAL + '</button>' + order.map(function (i) { return '<button type="button" role="tab" data-c="' + i + '" aria-selected="' + (i === f) + '">' + esc(C[i][0]) + '</button>'; }).join('');
     function draw() {
       var kw = q.value.trim(), rows = [];
-      C.forEach(function (c, ci) { c[1].forEach(function (it, ii) { var n = ci * 10 + ii + 1; if ((cur === 'all' || cur === ci || kw) && (!kw || (c[0] + it[0] + it[1] + U[it[2]][0]).indexOf(kw) >= 0)) rows.push([n, c[0], it]); }); });
-      note.textContent = kw ? '「' + kw + '」 찾은 결과 ' + rows.length + '가지' : (cur === 'all' ? '전체 100가지' : C[cur][0] + ' 10가지');
+      var NN = 0; C.forEach(function (c, ci) { c[1].forEach(function (it, ii) { var n = ++NN; if ((cur === 'all' || cur === ci || kw) && (!kw || (c[0] + it[0] + it[1] + U[it[2]][0]).indexOf(kw) >= 0)) rows.push([n, c[0], it]); }); });
+      note.textContent = kw ? '「' + kw + '」 찾은 결과 ' + rows.length + '가지' : (cur === 'all' ? '전체 ' + TOTAL + '가지' : C[cur][0] + ' ' + C[cur][1].length + '가지');
+      if (more) { if (kw) more.style.display = 'none'; else { more.style.display = ''; more.textContent = cur === 'all' ? '▲ 접고 ' + C[f][0] + '만 보기' : '▼ 나의 생활 비서 나머지 ' + (TOTAL - C[cur][1].length) + '가지 모두 펼쳐보기'; } }
       grid.innerHTML = rows.map(function (r) {
         var it = r[2]; return '<li><i>' + String(r[0]).padStart(3, '0') + ' · ' + esc(r[1]) + '</i><b>' + esc(it[0]) + '</b><p>' + esc(it[1]) + '</p><div class="a-b">' +
           '<a href="' + esc(U[it[2]][1]) + '">' + esc(U[it[2]][0]) + '에서 하기 →</a><button type="button" data-n="' + r[0] + '">AI 요청문 복사</button></div></li>';
@@ -145,8 +149,9 @@
     }
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.c === 'all' ? 'all' : +b.dataset.c; [].forEach.call(tabs.children, function (x) { x.setAttribute('aria-selected', x === b); }); q.value = ''; draw(); });
     q.addEventListener('input', draw);
+    more.addEventListener('click', function () { var to = cur === 'all' ? f : 'all'; var b = tabs.querySelector('button[data-c="' + to + '"]'); if (b) b.click(); if (to === f) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     grid.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-n]'); if (!b) return; var n = +b.dataset.n - 1, ci = Math.floor(n / 10), it = C[ci][1][n % 10], t = prompt(it, C[ci][0]);
+      var b = e.target.closest('button[data-n]'); if (!b) return; var n = +b.dataset.n, ci = 0; while (n > C[ci][1].length) { n -= C[ci][1].length; ci++; } var it = C[ci][1][n - 1], t = prompt(it, C[ci][0]);
       var ok = function () { b.textContent = '복사됨 ✓'; setTimeout(function () { b.textContent = 'AI 요청문 복사'; }, 1600); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { window.prompt('아래 글을 복사해 쓰시는 AI에 붙여 넣으세요', t); });
       else window.prompt('아래 글을 복사해 쓰시는 AI에 붙여 넣으세요', t);
