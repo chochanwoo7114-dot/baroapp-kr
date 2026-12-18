@@ -411,22 +411,26 @@
     // 끼워 넣을 자리: 바깥쪽 섹션(다른 섹션 안이 아닌 것) 중 블록 흐름에 있는 것
     var top0 = function (e) { return e.getBoundingClientRect().top + window.scrollY; };
     var ft = document.querySelector('footer');
-    var cand = [].filter.call(document.querySelectorAll('section'), function (e) {
-      if (e.parentElement && e.parentElement.closest('section')) return false;
-      if (e.closest('header,footer,nav,aside,#gbr,dialog,[role=dialog],form')) return false;
-      if (e.id === 'gip-axhq' || e.id === 'gip-fambanner') return false;
+    // 2026-12-18: 섹션이 모자란 홈에서 마지막 묶음들이 한곳에 몰리지 않도록 후보를 넓히고(본문 큰 블록 포함) 고르게 나눠 배치
+    var cand = [].filter.call(document.querySelectorAll('section, main > div, main > article, body > div, .grn, [id^="grn-"]'), function (e) {
+      if (/^gip-banners|^gbw/.test(e.id || '') || /gbw/.test(e.className || '')) return false;
+      if (e.parentElement && e.parentElement.closest('section, .grn')) return false;
+      if (e.closest('header,footer,nav,aside,#gbr,#gip-qm,#gip-hub,dialog,[role=dialog],form')) return false;
+      if (e.id === 'gip-axhq' || e.id === 'gip-fambanner' || e.id === 'gip-ai100' || e.id === 'gip-awards-notice') return false;
       var r = e.getBoundingClientRect(); if (r.height < 120 || r.width < 300) return false;
       var pd = getComputedStyle(e.parentElement).display; if (pd !== 'block' && pd !== 'flow-root' && pd !== 'contents') return false;
       return !e.closest('[hidden]') && getComputedStyle(e).position !== 'fixed';
     }).sort(function (x, y) { return top0(x) - top0(y); });
+    var ft = document.querySelector('footer');
     var start = cand.length > 2 ? 2 : (cand.length ? 1 : 0); // 첫 화면(상단 박스·히어로) 다음부터
-    var top = cand[start] ? top0(cand[start]) : 0, end = ft ? top0(ft) : document.documentElement.scrollHeight;
-    var used = -1, placed = [];
+    var avail = cand.length - start, placed = [], last = -1;
     groups.forEach(function (list, gi) {
-      var target = top + (end - top) * gi / groups.length, pick = null;
-      for (var i = Math.max(start, used + 1); i < cand.length; i++) { if (top0(cand[i]) >= target - 40) { pick = i; break; } }
-      var sec = row(list, gi);
-      if (pick !== null) { cand[pick].parentNode.insertBefore(sec, cand[pick]); used = pick; }
+      var sec = row(list, gi), pick = null;
+      if (avail > 0) {
+        var want = start + Math.floor(avail * gi / groups.length);
+        pick = Math.max(want, last + 1); if (pick >= cand.length) pick = null;
+      }
+      if (pick !== null) { cand[pick].parentNode.insertBefore(sec, cand[pick]); last = pick; }
       else if (ft) ft.parentNode.insertBefore(sec, ft); else document.body.appendChild(sec);
       placed.push(sec);
     });
