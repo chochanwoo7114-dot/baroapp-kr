@@ -186,6 +186,7 @@
 })();
 /* GIP 공통 레이어 — 32개 홈페이지가 모두 이 파일 하나를 읽습니다.
    여기를 고치면 32곳이 동시에 바뀝니다.
+   v1.43 2026-12-19: 터치 영역 24px 보강 — 보조24·보안관·뷰티수출관·다국어 영상·예약센터의 상품 목록 링크(23px) 최소 높이 24px
    v1.42 2026-12-18: 세무도움(gipax.kr/tax) 패밀리 30번째 추가 — 우측 배너·본문 5개 묶음·하단 목록 자동 반영 (호스팅: https://baroapp.kr/shared/gip-shared.js)
    v1.24 2026-12-16: 소비자 안내 데스크·지주 첫 화면 32곳 배너 글자 잘림 해결(1280px에서 칸 52px·10곳, 73px·2곳 잘림 → 8칸×3줄, 단어 단위 줄바꿈)
    v1.23 2026-12-16: 32개 홈 하단에 국회일보사 어워즈 추천 공고 상자 노출(gip-hub.js v1.9)
@@ -556,6 +557,8 @@
       if (!D.querySelector('meta[name=theme-color]')) { var m = D.createElement('meta'); m.name = 'theme-color'; m.content = '#0F2A4A'; D.head.appendChild(m); }
       // 8) 키보드 포커스 표시 · 9) 움직임 줄이기 설정 존중 · 10) 인쇄 때 배너 숨김
       addCss('gip-polish-css', '#gip-skip{position:absolute;left:8px;top:-60px;z-index:2147483647;background:#0F2A4A;color:#fff;padding:10px 14px;border-radius:10px;font:700 14px/1.2 system-ui,sans-serif;text-decoration:none}#gip-skip:focus{top:8px}:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media print{section.gbw-row,section.gbw-mob,#gbr,#gip-alert,#gip-fambanner,#upg-bar,#upg-top,.gip-strip{display:none!important}}#gip-offline{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483646;background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}');
+      // 10-1) 터치 영역 24px(2026-12-19): 상품 12칸·더빙 24칸·패밀리 묶음 목록의 '신청·상담 →' 링크 높이 23px → 24px (삶의 신호 페이지 제외)
+      if (!/\/lifesignal/.test(location.pathname)) addCss('gip-tap24-css', 'section.g2c-b ol>li>a,section[id$="-biz12"] ol>li>a,#dub-24 ol>li>a,.sy-box details ol>li>a{min-height:24px}');
       // 11) 인터넷 끊김 안내
       if (!R.getAttribute('data-gip-off')) { R.setAttribute('data-gip-off', '1');
         window.addEventListener('offline', function () { if (D.getElementById('gip-offline')) return; var t = D.createElement('div'); t.id = 'gip-offline'; t.setAttribute('role', 'status'); t.textContent = '인터넷 연결이 끊겼어요. 다시 연결되면 자동으로 이어집니다.'; D.body.appendChild(t); });

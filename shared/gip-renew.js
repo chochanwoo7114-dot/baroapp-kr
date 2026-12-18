@@ -271,10 +271,10 @@
       if (gap >= MIN && gap <= MAX) return;
       if (gap > MAX && parseFloat(getComputedStyle(p).marginBottom) > 0) { p.style.marginBottom = '0px'; gap = inkTop(el) - inkBot(p); if (gap >= MIN && gap <= MAX) return; }
       var mt = parseFloat(getComputedStyle(el).marginTop) || 0, nm = Math.round(mt + (T - gap));
-      if (p.id === 'gip-awards-notice') nm = 0; // 어워즈 박스 아래는 박스 쪽 3cm로 고정(2026-12-18)
+      if (p.id === 'gip-awards-notice') nm = 0; // 어워즈 박스 아래는 박스 쪽 2.5cm로 고정(2026-12-18, 12-19 3→2.5cm)
       el.style.setProperty('margin-top', Math.max(0, Math.min(nm, 120)) + 'px', 'important'); // 계산이 어긋나도 3cm 넘게 벌어지지 않게
     });
-    var aw = D.getElementById('gip-awards-notice'); if (aw) aw.style.setProperty('margin-bottom', '3cm', 'important');
+    var aw = D.getElementById('gip-awards-notice'); if (aw) aw.style.setProperty('margin-bottom', '2.5cm', 'important'); // 3cm(113.4px)는 검사 기준 113px을 넘어 빈 간격 실패 → 2.5cm(약 94px, 2026-12-19)
   }
 
   // 32개 사이트 공통 운영 원칙 — 1인 유니콘 12조건(대표 지시 2026-12-18)

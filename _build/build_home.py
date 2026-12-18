@@ -10,6 +10,8 @@ def card(a,new=False):
 last=max(a.get("batch",1) for a in apps)
 today="".join(card(a,True) for a in apps if a.get("batch",1)==last)
 NTODAY=sum(1 for a in apps if a.get("batch",1)==last)
+# 2026-12-19 아이디어(바로앱 · 오늘의 새 앱): 가장 최근 입점 앱 1개를 맨 위 안내 띠에
+NEWEST=[a for a in apps if a.get("batch",1)==last][-1]
 floors=""
 for f,n,d in FL:
     lst=[a for a in apps if a["floor"]==f]
@@ -63,7 +65,7 @@ APPSJSON=json.dumps([{"n":a["name"],"t":a["tagline"],"h":a.get("hook",""),"k":a.
   {"n":"앱 분양","t":"앱 원본을 우리 회사 이름으로","h":"분양 매각 화이트라벨","k":"구매","p":"/license/"}],ensure_ascii=False).replace("</","<\\/")
 NCALC=sum(1 for d,ds,fs in os.walk(os.path.join(SITE,"calc")) if "index.html" in fs)
 tpl=open(os.path.join(os.path.dirname(__file__),"index.tpl.html")).read()
-out=tpl.replace("{{TODAY}}",today).replace("{{FLOORS}}",floors).replace("{{FAMILY}}",fam).replace("{{FAQ}}",faqhtml).replace("{{FAQLD}}",faqld).replace("{{TABBTN}}",tabbtn).replace("{{TABPAN}}",tabpan).replace("{{NTODAY}}",str(NTODAY)).replace("{{NAPPS}}",str(len(apps))).replace("{{NPROD}}",str(len(prods))).replace("{{POTD}}",POTD).replace("{{APPSJSON}}",APPSJSON).replace("{{NCALC}}",str(NCALC))
+out=tpl.replace("{{NEWPATH}}",E(NEWEST["path"])).replace("{{NEWNAME}}",E(NEWEST["name"])).replace("{{TODAY}}",today).replace("{{FLOORS}}",floors).replace("{{FAMILY}}",fam).replace("{{FAQ}}",faqhtml).replace("{{FAQLD}}",faqld).replace("{{TABBTN}}",tabbtn).replace("{{TABPAN}}",tabpan).replace("{{NTODAY}}",str(NTODAY)).replace("{{NAPPS}}",str(len(apps))).replace("{{NPROD}}",str(len(prods))).replace("{{POTD}}",POTD).replace("{{APPSJSON}}",APPSJSON).replace("{{NCALC}}",str(NCALC))
 open(f"{SITE}/index.html","w").write(out)
 ctpl=open(os.path.join(os.path.dirname(__file__),"connect.tpl.html")).read()
 opts="".join(f'<option value="{p["id"]}">{E(p["ko"])} ({E(p["en"])})</option>' for p in prods)
