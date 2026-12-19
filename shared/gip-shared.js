@@ -844,3 +844,14 @@
   st.textContent = 'html body input[type=search],html body input[placeholder*="검색"],html body input[placeholder*="찾기"],html body input[placeholder*="Search" i],html body input[aria-label*="검색"],html body input[aria-label*="찾기"],html body input[name=q],html body input[id*="search" i],html body input[class*="search" i],html body input[id$="-q"],html body #gip-ai100 .a-q,html body [role=search] input,html body form[role=search] input[type=text]{border:3px solid #DC2626!important;border-radius:12px!important;box-shadow:none!important;outline:none}html body input[type=search]:focus,html body input[placeholder*="검색"]:focus,html body input[placeholder*="찾기"]:focus,html body #gip-ai100 .a-q:focus,html body [role=search] input:focus{border-color:#B91C1C!important;box-shadow:0 0 0 4px rgba(220,38,38,.18)!important}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* fix-1219: 마크 가림·이름표 겹침 보정 — 위아래 이동 버튼을 왼쪽 아래로, 머리글 한글 이름표는 이름 아래 줄로 */
+(function(){
+  if (/(^|\.)claude\.ai$|claudeusercontent|anthropic/.test(location.hostname)) return;
+  function add(){ if (document.getElementById('gip-fix-1219')) return;
+    var st=document.createElement('style'); st.id='gip-fix-1219';
+    st.textContent='html body .gsn{top:auto!important;bottom:120px!important;transform:none!important}html body .gcart-fab{top:auto!important;bottom:176px!important;transform:none!important}'+
+      'html body .brand-wrap .brand b .gip-kname{display:table!important;margin:3px 0 0!important}';
+    (document.head||document.documentElement).appendChild(st); }
+  if (document.head) add(); else document.addEventListener('DOMContentLoaded', add);
+})();

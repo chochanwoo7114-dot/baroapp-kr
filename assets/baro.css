@@ -14,7 +14,7 @@ img{max-width:100%;height:auto}
 .brand .en{display:block;font-weight:900;font-size:19px;letter-spacing:.04em;color:var(--navy);line-height:1.1}
 .brand .ko{display:block;font-weight:800;font-size:13px;color:#8a6a00;line-height:1.2}
 .bh nav{display:flex;gap:18px;font-weight:700;font-size:15px}
-.bh nav a{text-decoration:none;color:var(--navy)}
+.bh nav a{text-decoration:none;color:var(--navy)}.bh nav{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:14px}.bh nav::-webkit-scrollbar{display:none}.bh nav a{white-space:nowrap;flex:none}.bh .brand,.bh .call{flex:none;white-space:nowrap}
 .bh nav a:hover{color:#8a6a00}
 .call{font-weight:800;font-size:14px;background:var(--navy);color:#fff!important;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
 /* buttons */
