@@ -14,7 +14,7 @@
   var HM = window.GIP_HM || [
     ['GIP-QUANTUM 지주','https://globalinvestpartner.com','GIP 지주 32곳 관문 경제 칼럼 회사 소개'],['인텔코어','https://intelcore.kr','경제 브리핑 칼럼 투자 공부 뉴스'],['큐렌즈','https://intelcore.kr/qlens','기업 분석 재무제표 숫자 주식 공부'],
     ['ALL-ACCESS 통합 구독','https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS','구독 칼럼 브리핑 책 한 번에'],['뉴스엔진','https://newsengineai.com','보도자료 홍보 IR 언론 기사'],['마이이북스토어','https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어'),'책 전자책 BOOK STORE 서점'],
-    ['바로앱','https://baroapp.kr','계산기 웹 앱 도구 무료'],['핀게임','https://www.fingame.kr','금융 게임 복리 퀴즈'],['용돈학교','https://kidsmoneyai.com','어린이 용돈 금융 교육 부모'],['보조24','https://bojo24.co.kr','지원금 정부 혜택 조회 가구'],
+    ['바로앱','https://baroapp.kr','계산기 웹 앱 도구 무료'],['남는장사','https://www.gipax.kr/margin/','납품단가 연동 원가 고정비 절감'],['용돈학교','https://kidsmoneyai.com','어린이 용돈 금융 교육 부모'],['보조24','https://bojo24.co.kr','지원금 정부 혜택 조회 가구'],
     ['정책자금','https://policyfund.co.kr','기업 정책자금 지원금 대출 사업계획서'],['나홀로사장','https://intelcore.kr/solo/','1인 창업 혼자 사업 자격 진단'],['비즈오토','https://bizauto.co.kr','업무 자동화 중소기업 반복 업무 M&A'],['GIP-AITX','https://www.gipax.kr','AI 전환 회사 진단 도입'],
     ['밤낮상담원','https://www.gipax.kr/agentbuild','AI 상담원 챗봇 24시간 고객 문의'],['콘텐츠방앗간','https://www.gipax.kr/content','블로그 SNS 콘텐츠 글감 영상'],['경력 책방','https://www.gipax.kr/creator','경력 책 쓰기 강의 전자책 출판'],['K-메디투어','https://www.gipax.kr/meditour','병원 외국인 환자 다국어 상담'],
     ['삶의 신호','https://www.gipax.kr/lifesignal/','사주 운세 타로 별자리 일진'],['뷰티수출관','https://www.gipax.kr/kbeauty','화장품 수출 해외 온라인몰'],['다국어 영상','https://www.gipax.kr/dub','더빙 번역 영상 외국어'],['맡김','https://matgimai.com','AI 비서 일정 업무 맡기기'],

@@ -29,7 +29,6 @@
     ['큐렌즈', 'https://intelcore.kr/qlens', '재무제표 기업 분석 공시 종목 분석 숫자'],
     ['나홀로사장', 'https://intelcore.kr/solo/', '1인 창업 1인기업 혼자 부업 프리랜서 창업 준비'],
     ['용돈학교 키즈머니', 'https://kidsmoneyai.com', '아이 자녀 어린이 청소년 용돈 경제교육 학교 교사'],
-    ['핀게임', 'https://www.fingame.kr', '게임 퀴즈 놀이 금융 게임 복리'],
     ['바로앱', 'https://baroapp.kr', '계산기 앱 도구 쿠팡 세일 할인 웹앱'],
     ['마이이북스토어', 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=' + encodeURIComponent('마이이북스토어'), '전자책 구매 서점 책 구입 신간'],
     ['ALL-ACCESS 통합 구독', 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS', '구독 멤버십 정기 결제 회원'],

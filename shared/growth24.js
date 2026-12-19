@@ -1062,7 +1062,7 @@
       ['인텔코어', 'https://intelcore.kr/', '하나의 뉴스를 네 갈래로 읽는 경제 분석', 'p m r'],
       ['큐렌즈', 'https://intelcore.kr/qlens/', '시장 흐름을 숫자로 읽는 정량 분석(투자 권유 아님)', 'p m t'],
       ['바로앱', 'https://baroapp.kr/', '설치 없이 바로 쓰는 계산기·도구 모음', 'p f a t'],
-      ['핀게임', 'https://fingame.kr/', '게임으로 배우는 금융', 'k m t'],
+      ['남는장사', 'https://www.gipax.kr/margin/', '단가 지키기·고정비 절감', 'b m'],
       ['키즈머니', 'https://kidsmoneyai.com/', '아이 나이에 맞춘 경제 교육과 부모 가이드', 'k m r'],
       ['보조24', 'https://bojo24.co.kr/', '받을 수 있는 지원금 무료 조회 안내', 'p k g t'],
       ['정책자금', 'https://policyfund.co.kr/', '정책자금 자격 진단과 사업계획서 작성법', 'b g c'],
