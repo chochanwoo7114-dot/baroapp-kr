@@ -1092,7 +1092,182 @@
     var at = D.getElementById('gip-ai1') || D.getElementById('gip-pricebox') || D.getElementById('gip-fambanner') || (function () { var f = D.querySelectorAll('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
     if (at && at.parentNode) at.parentNode.insertBefore(s, at); else (D.querySelector('main') || D.body).appendChild(s);
   }
+  // 벤처 성장 엔진 1220: ALL-ACCESS 맞춤 구독 설계기·뉴스엔진 사실 확인 8가지·기사 7가지 질문·마이이북스토어 이어 읽기·독서 모임 질문지 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261220_*.js)
+  function gx1220() { var K = HK; if (/gip-reserve/.test(HK)) { var m = /[?&]p=([^&]+)/.exec(location.search); if (m) { try { K += '?' + decodeURIComponent(m[1]); } catch (x) {} } }
+    /* 20261220_allaccess_d01.js */
+    try { (function (K) {
+    // ALL-ACCESS 독자 시스템 1 '내가 쓸 혜택만 골라 담는 맞춤 구독 설계기' + 강점 3 '32곳 혜택을 한 화면에서 확인' (2026-12-20)
+    // 고른 홈은 이 기기(localStorage)에만 저장하고 어디에도 보내지 않습니다. 요금·혜택 구성은 확정 전이므로 금액을 쓰지 않습니다.
+    if (K !== 'chochanwoo7114-dot.github.io/gip-reserve?ALL-ACCESS' || document.getElementById('gx-aa-pick')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var HM = [
+      ['인텔코어', 'https://intelcore.kr/', '하나의 뉴스를 네 갈래로 읽는 경제 분석'],
+      ['큐렌즈', 'https://intelcore.kr/qlens/', '시장 흐름을 숫자로 읽는 정량 분석(투자 권유 아님)'],
+      ['바로앱', 'https://baroapp.kr/', '설치 없이 바로 쓰는 계산기·도구 모음'],
+      ['핀게임', 'https://fingame.kr/', '게임으로 배우는 금융'],
+      ['키즈머니', 'https://kidsmoneyai.com/', '아이 나이에 맞춘 경제 교육과 부모 가이드'],
+      ['보조24', 'https://bojo24.co.kr/', '받을 수 있는 지원금 무료 조회 안내'],
+      ['정책자금', 'https://policyfund.co.kr/', '정책자금 자격 진단과 사업계획서 작성법'],
+      ['비즈오토', 'https://bizauto.co.kr/', '반복 업무 자동화와 PDF→엑셀 무료 도구'],
+      ['맡김AI', 'https://matgimai.com/', '말 한마디로 업무를 맡기는 AI 비서'],
+      ['뉴스엔진', 'https://newsengineai.com/', '보도자료·홍보를 기자 눈으로 점검'],
+      ['콘텐츠팩토리', 'https://gipax.kr/content/', '글·영상·이미지 콘텐츠 제작'],
+      ['GIP 보안관', 'https://gipguard.kr/', '중소기업 보안 자가 점검과 상담']
+    ];
+    var SK = 'gx-aa-pick-v1', sel = {};
+    try { sel = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { sel = {}; }
+    var d = document.createElement('section'); d.id = 'gx-aa-pick'; d.setAttribute('aria-labelledby', 'gx-aa-pick-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-aa-pick-h" style="font-size:18px;margin:0 0 4px;color:#075985">내가 쓸 곳만 골라 담는 ALL-ACCESS 설계기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">GIP 홈들을 한 화면에 모았습니다. 앞으로 자주 쓸 곳에만 체크하면 나만의 구독 목록이 만들어집니다. 고른 목록은 이 기기에만 저장되고 어디에도 보내지 않습니다.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px">';
+    HM.forEach(function (x, i) {
+      h += '<label style="display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #bae6fd;border-radius:10px;background:#fff;cursor:pointer;min-height:44px;box-sizing:border-box"><input type="checkbox" data-i="' + i + '"' + (sel[x[0]] ? ' checked' : '') + ' style="width:20px;height:20px;margin:2px 0 0;flex:none"><span style="min-width:0"><b style="font-size:15px">' + x[0] + '</b><span style="display:block;font-size:13px;color:#475569">' + x[2] + '</span></span></label>';
+    });
+    h += '</div><div data-r role="status" aria-live="polite" style="margin-top:10px;font-size:14px"></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-c style="min-height:44px;border:1px solid #075985;background:#075985;color:#fff;font-weight:800;border-radius:999px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer">내 목록 복사</button>' +
+      '<button type="button" data-x style="min-height:44px;border:1px solid #94a3b8;background:#fff;color:#334155;font-weight:700;border-radius:999px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer">모두 지우기</button></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">ALL-ACCESS는 오픈 준비 중이며 요금과 혜택 구성은 아직 확정되지 않았습니다. 이 목록은 예약·문의 때 참고용으로 쓰실 수 있습니다.</p></div>';
+    d.innerHTML = h;
+    at.parentNode.insertBefore(d, at);
+    var R = d.querySelector('[data-r]');
+    function names() { return HM.filter(function (x) { return sel[x[0]]; }); }
+    function show() {
+      var L = names();
+      R.innerHTML = L.length ? '<b style="color:#075985">담은 곳 ' + L.length + '곳</b> · ' + L.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener" style="color:#0369a1;font-weight:700">' + x[0] + '</a>'; }).join(' · ') : '아직 고른 곳이 없습니다. 자주 쓸 곳에 체크해 보세요.';
+    }
+    d.addEventListener('change', function (e) {
+      var i = e.target.getAttribute && e.target.getAttribute('data-i'); if (i === null) return;
+      if (e.target.checked) sel[HM[i][0]] = 1; else delete sel[HM[i][0]];
+      try { localStorage.setItem(SK, JSON.stringify(sel)); } catch (x) {}
+      show();
+    });
+    d.querySelector('[data-x]').addEventListener('click', function () {
+      sel = {}; try { localStorage.removeItem(SK); } catch (x) {}
+      Array.prototype.forEach.call(d.querySelectorAll('input[data-i]'), function (c) { c.checked = false; }); show();
+    });
+    d.querySelector('[data-c]').addEventListener('click', function () {
+      var L = names(), t = '내 ALL-ACCESS 목록: ' + (L.length ? L.map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') : '(없음)');
+      try { navigator.clipboard.writeText(t).then(function () { R.insertAdjacentHTML('beforeend', '<span style="display:block;color:#15803d">목록을 복사했습니다.</span>'); }); } catch (x) { window.prompt('아래 글을 복사하세요', t); }
+    });
+    show();
+
+    })(K); } catch (x) {}
+    /* 20261220_ebook_02.js */
+    try { (function (K) {
+    // 마이이북스토어 강점 2 '읽기 편한 뷰어 — 이어 읽기' (2026-12-20) — 읽던 위치를 이 기기에만 저장하고 다시 오면 그 자리로 안내
+    if (K !== 'chochanwoo7114-dot.github.io/gip-reserve?마이이북스토어' || document.getElementById('gx-eb-resume')) return;
+    var SK = 'gx-eb-pos-v1', pos = 0;
+    try { pos = parseInt(localStorage.getItem(SK) || '0', 10) || 0; } catch (x) { pos = 0; }
+    var d = document.createElement('div'); d.id = 'gx-eb-resume'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', '이어 읽기');
+    d.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9990;max-width:calc(100vw - 32px);box-sizing:border-box;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:#1e293b;color:#fff;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)';
+    d.innerHTML = '<span>📖 지난번 읽던 곳이 있습니다.</span><button type="button" data-go style="min-height:40px;border:0;background:#facc15;color:#1e293b;font-weight:800;border-radius:999px;padding:0 14px;font:inherit;cursor:pointer">이어 읽기</button><button type="button" data-no aria-label="닫기" style="min-height:40px;min-width:40px;border:1px solid #64748b;background:transparent;color:#fff;border-radius:999px;font:inherit;cursor:pointer">✕</button>';
+    document.body.appendChild(d);
+    function hide() { d.style.display = 'none'; }
+    if (pos > 600 && (window.scrollY || 0) < 200) d.style.display = 'flex';
+    d.querySelector('[data-go]').addEventListener('click', function () { window.scrollTo({ top: pos, behavior: 'smooth' }); hide(); });
+    d.querySelector('[data-no]').addEventListener('click', hide);
+    var tm = 0;
+    window.addEventListener('scroll', function () {
+      clearTimeout(tm); tm = setTimeout(function () { var y = Math.round(window.scrollY || 0); if (y > 400) hide(); try { localStorage.setItem(SK, String(y)); } catch (x) {} }, 500);
+    }, { passive: true });
+
+    })(K); } catch (x) {}
+    /* 20261220_ebook_d08.js */
+    try { (function (K) {
+    // 마이이북스토어 독자 시스템 8 '독서 모임 질문지' (2026-12-20) — 책 종류를 고르면 모임용 질문 5개를 바로 만들어 복사. 저장·전송 없음
+    if (K !== 'chochanwoo7114-dot.github.io/gip-reserve?마이이북스토어' || document.getElementById('gx-eb-club')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var C = ['이 책에서 가장 오래 기억에 남은 문장은 무엇이고, 왜 그런가요?', '저자의 주장 가운데 동의하지 않는 부분이 있다면 어디인가요?', '책을 읽기 전과 뒤에 생각이 달라진 점이 있나요?'];
+    var T = {
+      '경제·돈': ['책에 나온 개념 하나를 내 생활비나 집안 살림에 적용하면 어떻게 달라질까요?', '지금 경제 뉴스 가운데 이 책의 설명으로 읽어 볼 수 있는 소식은 무엇인가요?'],
+      'AI·일하는 법': ['내 업무 가운데 이 책의 방법으로 이번 주에 바꿔 볼 일 하나는 무엇인가요?', 'AI에게 맡기면 안 되는 일은 무엇이라고 생각하나요?'],
+      '자기계발': ['책에서 권한 습관 가운데 다음 모임까지 해 볼 한 가지는 무엇인가요?', '이 방법이 잘 맞지 않을 사람은 누구일까요?'],
+      '아이와 함께': ['아이에게 이 책 내용을 한 문장으로 설명한다면 어떻게 말할까요?', '가족이 함께 해 볼 작은 실천은 무엇인가요?']
+    };
+    var d = document.createElement('section'); d.id = 'gx-eb-club'; d.setAttribute('aria-labelledby', 'gx-eb-club-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #e9d5ff;background:#faf5ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-eb-club-h" style="font-size:18px;margin:0 0 4px;color:#6b21a8">독서 모임 질문지 만들기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">책 종류를 고르면 모임에서 바로 쓸 질문 5개를 만들어 드립니다. 복사해서 단체 대화방에 붙여 넣으세요.</p><div style="display:flex;gap:6px;flex-wrap:wrap">';
+    Object.keys(T).forEach(function (k) { h += '<button type="button" data-k="' + k + '" style="min-height:40px;border:1px solid #c084fc;background:#fff;color:#6b21a8;font-weight:700;border-radius:999px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer">' + k + '</button>'; });
+    h += '</div><ol data-r aria-live="polite" style="margin:10px 0 0;padding-left:22px;font-size:14.5px"></ol>' +
+      '<button type="button" data-c hidden style="margin-top:8px;min-height:40px;border:1px solid #6b21a8;background:#6b21a8;color:#fff;font-weight:800;border-radius:999px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer">질문지 복사</button></div>';
+    d.innerHTML = h;
+    at.parentNode.insertBefore(d, at);
+    var R = d.querySelector('[data-r]'), B = d.querySelector('[data-c]'), cur = [];
+    d.addEventListener('click', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-k');
+      if (k) { cur = C.slice(0, 2).concat(T[k]).concat([C[2]]); R.innerHTML = cur.map(function (q) { return '<li style="margin:4px 0">' + q + '</li>'; }).join(''); B.hidden = false; return; }
+      if (e.target === B) { var t = '독서 모임 질문지\n' + cur.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n'); try { navigator.clipboard.writeText(t).then(function () { B.textContent = '복사했습니다'; }); } catch (x) { window.prompt('아래 글을 복사하세요', t); } }
+    });
+
+    })(K); } catch (x) {}
+    /* 20261220_newsengine_02.js */
+    try { (function (K) {
+    // 뉴스엔진 강점 2 '보도자료 초안마다 사실 확인 체크리스트' (2026-12-20) — 체크 상태는 이 기기에만 저장
+    if (K !== 'newsengineai.com' || document.getElementById('gx-ne-fact')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var I = ['숫자마다 출처와 기준일을 적었다', '사람 이름·직함·소속 표기를 본인 자료와 맞췄다', '날짜와 요일이 서로 맞는다', '기관·회사 이름을 정식 명칭으로 적었다',
+      '인용한 말은 말한 사람에게 확인을 받았다', '최고·최초·유일 같은 표현은 근거가 있거나 뺐다', '문의 담당자 이름과 연락처가 맞다', '사진·그림은 쓸 권리가 있다'];
+    var SK = 'gx-ne-fact-v1', st = {};
+    try { st = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { st = {}; }
+    var d = document.createElement('section'); d.id = 'gx-ne-fact'; d.setAttribute('aria-labelledby', 'gx-ne-fact-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #dbe3ee;background:#f8fafc;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ne-fact-h" style="font-size:18px;margin:0 0 4px;color:#0F2A4A">보내기 전 사실 확인 8가지</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">기자가 가장 먼저 보는 곳은 숫자·이름·날짜입니다. 보도자료를 보내기 전에 하나씩 체크해 보세요. 체크 상태는 이 기기에만 남습니다.</p><ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px">';
+    I.forEach(function (t, i) { h += '<li><label style="display:flex;gap:8px;align-items:flex-start;min-height:40px;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;cursor:pointer;font-size:14.5px"><input type="checkbox" data-i="' + i + '"' + (st[i] ? ' checked' : '') + ' style="width:20px;height:20px;margin:2px 0 0;flex:none"><span>' + t + '</span></label></li>'; });
+    h += '</ul><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><b data-r role="status" aria-live="polite" style="font-size:15px"></b>' +
+      '<button type="button" data-x style="min-height:40px;border:1px solid #94a3b8;background:#fff;color:#334155;font-weight:700;border-radius:999px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer">새 초안으로 다시 시작</button></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">스스로 점검하는 목록이며 기사 채택을 약속하지 않습니다.</p></div>';
+    d.innerHTML = h;
+    at.parentNode.insertBefore(d, at);
+    var R = d.querySelector('[data-r]');
+    function show() { var n = d.querySelectorAll('input[data-i]:checked').length; R.textContent = '확인 ' + n + ' / ' + I.length + (n === I.length ? ' — 보낼 준비가 되었습니다.' : ' — 남은 항목을 확인해 주세요.'); }
+    d.addEventListener('change', function (e) { var i = e.target.getAttribute && e.target.getAttribute('data-i'); if (i === null) return; if (e.target.checked) st[i] = 1; else delete st[i]; try { localStorage.setItem(SK, JSON.stringify(st)); } catch (x) {} show(); });
+    d.querySelector('[data-x]').addEventListener('click', function () { st = {}; try { localStorage.removeItem(SK); } catch (x) {} Array.prototype.forEach.call(d.querySelectorAll('input[data-i]'), function (c) { c.checked = false; }); show(); });
+    show();
+
+    })(K); } catch (x) {}
+    /* 20261220_newsengine_d02.js */
+    try { (function (K) {
+    // 뉴스엔진 독자 시스템 2 '기사가 되기 위한 7가지 질문 점검' (2026-12-20) — 답은 이 화면에서만 쓰고 저장·전송하지 않음. 확률·점수를 지어내지 않습니다.
+    if (K !== 'newsengineai.com' || document.getElementById('gx-ne-q7')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var Q = [
+      ['새로운 소식인가요? (처음 하는 일·새 결과·달라진 점)', '무엇이 처음이고 무엇이 달라졌는지 첫 문장에 적어 보세요.'],
+      ['확인할 수 있는 숫자나 사실이 들어 있나요?', '기간·건수·금액처럼 확인 가능한 사실을 출처와 함께 넣어 보세요.'],
+      ['누구에게 어떤 영향이 있는지 분명한가요?', '이 소식으로 달라지는 사람(고객·지역·업계)을 한 줄로 적어 보세요.'],
+      ['왜 지금 알려야 하나요?', '시기와 연결되는 이유(제도 시행·계절·행사 날짜)를 붙여 보세요.'],
+      ['첫 문장만 읽어도 핵심(누가·무엇을·언제)이 보이나요?', '인사말·회사 소개는 뒤로 보내고 핵심부터 쓰세요.'],
+      ['기사에 그대로 옮길 만한 한마디가 있나요?', '대표나 담당자의 짧고 구체적인 말 한마디를 넣어 보세요.'],
+      ['기자가 바로 연락할 담당자가 적혀 있나요?', '이름·전화·메일을 끝에 적고, 보낸 뒤 연락을 받을 수 있게 해 두세요.']
+    ];
+    var d = document.createElement('section'); d.id = 'gx-ne-q7'; d.setAttribute('aria-labelledby', 'gx-ne-q7-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #fde68a;background:#fffbeb;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ne-q7-h" style="font-size:18px;margin:0 0 4px;color:#92400e">기사가 되는 보도자료 7가지 질문</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">기자가 보도자료를 읽으며 떠올리는 질문입니다. 예·아니오로 답하면 고칠 곳과 고치는 방법을 바로 보여 드립니다.</p>';
+    Q.forEach(function (q, i) {
+      h += '<fieldset style="border:0;margin:0 0 6px;padding:8px 10px;background:#fff;border-radius:10px;min-width:0"><legend style="float:left;width:100%;padding:0;font-weight:700;font-size:14.5px">' + (i + 1) + '. ' + q[0] + '</legend><div style="clear:both;display:flex;gap:6px;flex-wrap:wrap;padding-top:4px">' +
+        ['예', '아니오'].map(function (o, j) { return '<label style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #fcd34d;border-radius:999px;font-size:14px;cursor:pointer"><input type="radio" name="gx-q7-' + i + '" value="' + j + '" style="width:18px;height:18px;margin:0">' + o + '</label>'; }).join('') + '</div></fieldset>';
+    });
+    h += '<div data-r role="status" aria-live="polite" style="margin-top:8px;font-size:14px"></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">스스로 점검하는 질문이며 기사 채택을 약속하지 않습니다. 고친 초안은 아래 상담으로 데스크 검토를 받으실 수 있습니다.</p></div>';
+    d.innerHTML = h;
+    at.parentNode.insertBefore(d, at);
+    var R = d.querySelector('[data-r]');
+    d.addEventListener('change', function () {
+      var a = 0, fix = [];
+      Q.forEach(function (q, i) { var c = d.querySelector('input[name="gx-q7-' + i + '"]:checked'); if (c) { a++; if (c.value === '1') fix.push((i + 1) + '번 — ' + q[1]); } });
+      R.innerHTML = '<b>답한 질문 ' + a + ' / 7</b>' + (fix.length ? '<ul style="margin:6px 0 0;padding-left:18px">' + fix.map(function (t) { return '<li style="margin:3px 0">' + t + '</li>'; }).join('') + '</ul>' : (a === 7 ? '<span style="display:block;color:#15803d">일곱 질문에 모두 예 — 이제 사실 확인 목록으로 마무리해 보세요.</span>' : ''));
+    });
+
+    })(K); } catch (x) {}
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
