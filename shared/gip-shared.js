@@ -492,6 +492,14 @@
       g.appendChild(li);
     });
     if (!g.querySelector('[data-gm]')) { var gl = document.createElement('li'); gl.setAttribute('data-gm', '1'); gl.innerHTML = '<a href="' + esc2(GM[0]) + '" aria-label="' + esc2(GM[3] + ' — ' + GM[4]) + '" style="outline:2px solid #C9A227;outline-offset:-2px"><img src="' + esc2(GM[5]) + '" alt="" width="60" height="60" loading="lazy" decoding="async"><span class="gfb-t"><span class="gfb-ko">' + esc2(GM[3]) + '</span><b class="gfb-en">' + esc2(GM[2]) + '</b><span class="gfb-tid">' + esc2(GM[4]) + '</span></span></a>'; g.insertBefore(gl, g.firstChild); }
+    // 2026-12-19: 패밀리에서 빠진 홈(예: 핀게임) 배너는 지우고, 모든 배너를 패밀리 목록 순서로 다시 정렬 — GIP 모멘텀이 맨 앞
+    try {
+      var fk = function (u) { u = String(u || ''); var q = ''; try { q = decodeURIComponent((u.split('?p=')[1] || '').split('#')[0].split('&')[0]); } catch (x) {} return famKey(u) + '|' + q + '|' + (u.split('#')[1] || ''); };
+      var want = {}; FAM.forEach(function (m, i) { want[fk(m[0])] = i + 1; });
+      var lis = [].slice.call(g.children), order = [];
+      lis.forEach(function (li) { if (li.hasAttribute('data-gm')) { order.push([0, li]); return; } var a2 = li.querySelector('a[href]'); var k = a2 ? want[fk(a2.getAttribute('href'))] : 0; if (!k) { li.parentNode.removeChild(li); return; } order.push([k, li]); });
+      var seen = {}; order.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (o) { if (seen[o[0]] && o[0]) { o[1].parentNode && o[1].parentNode.removeChild(o[1]); return; } seen[o[0]] = 1; g.appendChild(o[1]); });
+    } catch (e) {}
     var t = document.getElementById('gfb-title'); if (t) t.textContent = 'GIP 패밀리 ' + FAM.length + '곳 바로가기';
   }
   // 우측 레일: 39곳 배너 모두 노출, 누르면 해당 홈페이지로 이동
