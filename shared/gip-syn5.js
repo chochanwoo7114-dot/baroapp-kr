@@ -1,0 +1,62 @@
+/* GIP 39개 홈 5단 시너지 연동 박스 (홈 앤 홈) — 2026-12-20
+   gipax.kr/growth 의 「39개 홈 상품 5단 원형 시너지 로드맵」을 모든 홈 하단(소비자 안내 데스크 위)에 넣는다.
+   박스는 화면에 가까워질 때만 로드맵을 불러오고(페이지를 가볍게), 지금 보는 홈의 칸을 먼저 열어 보여 준다. */
+(function () {
+  var D = document;
+  if (window.__gipSyn5 || window.top !== window.self) return; window.__gipSyn5 = 1;
+  if (/gipax\.kr$/.test(location.hostname) && /^\/growth\//.test(location.pathname)) return; // 로드맵 원본 페이지에는 넣지 않음
+  var SRC = 'https://www.gipax.kr/growth/road.html';
+  function css() {
+    if (D.getElementById('gip-syn5-css')) return;
+    var s = D.createElement('style'); s.id = 'gip-syn5-css';
+    s.textContent = '#gip-syn5{max-width:1200px;margin:72px auto 0;padding:0 16px;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;box-sizing:border-box}' +
+      '#gip-syn5 .s5{border:1px solid #e5e7eb;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(11,25,44,.07)}' +
+      '#gip-syn5 .s5h{background:#0B192C;color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}' +
+      '#gip-syn5 .s5h h2{margin:0;font-size:clamp(18px,2.2vw,23px);font-weight:900;letter-spacing:-.02em;color:#fff;border:0;padding:0}' +
+      '#gip-syn5 .s5h p{margin:0;font-size:14px;color:#cbd5e1;flex:1 1 320px}' +
+      '#gip-syn5 .s5h a{flex:0 0 auto;background:#D4AF37;color:#0B192C;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px;text-decoration:none}' +
+      '#gip-syn5 .s5h a:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+      '#gip-syn5 .steps{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;background:#F8F4E7;border-bottom:1px solid #eee3c4;font-size:13.5px;font-weight:700;color:#5b4a12}' +
+      '#gip-syn5 .steps span{background:#fff;border:1px solid #e8dcb5;border-radius:999px;padding:5px 11px}' +
+      '#gip-syn5 iframe{display:block;width:100%;height:820px;border:0;background:#fff}' +
+      '#gip-syn5 .s5w{padding:28px;text-align:center;color:#6b7280;font-size:14px}' +
+      '@media(max-width:600px){#gip-syn5{margin-top:52px;padding:0 10px}#gip-syn5 iframe{height:1100px}}' +
+      '@media print{#gip-syn5{display:none}}';
+    (D.head || D.documentElement).appendChild(s);
+  }
+  function build() {
+    if (D.getElementById('gip-syn5')) return;
+    css();
+    var sec = D.createElement('section'); sec.id = 'gip-syn5'; sec.setAttribute('aria-labelledby', 'gip-syn5-t');
+    var box = D.createElement('div'); box.className = 's5';
+    var h = D.createElement('div'); h.className = 's5h';
+    var t = D.createElement('h2'); t.id = 'gip-syn5-t'; t.textContent = '39개 홈 5단 시너지 로드맵 · 홈 앤 홈 연동';
+    var p = D.createElement('p'); p.textContent = '무료로 시작해 첫 구매 → 반복 이용 → 성장 구축 → 도약까지. 지금 보시는 홈의 칸이 먼저 열리고, 다음 단계에 맞는 다른 홈 상품으로 바로 이어집니다.';
+    var a = D.createElement('a'); a.href = 'https://www.gipax.kr/growth/#road'; a.textContent = '전체 로드맵 크게 보기 →';
+    h.appendChild(t); h.appendChild(p); h.appendChild(a);
+    var st = D.createElement('div'); st.className = 'steps';
+    ['1단 무료로 시작', '2단 첫 구매', '3단 반복 이용', '4단 성장 구축', '5단 도약'].forEach(function (x) { var s = D.createElement('span'); s.textContent = x; st.appendChild(s); });
+    var body = D.createElement('div'); body.className = 's5w'; body.textContent = '로드맵을 불러오는 중…';
+    box.appendChild(h); box.appendChild(st); box.appendChild(body); sec.appendChild(box);
+    // 자리: 소비자 안내 데스크 바로 위 → 없으면 바닥글 위
+    var at = D.getElementById('gip-desk') || D.querySelector('body > footer, footer');
+    if (at && at.parentNode) at.parentNode.insertBefore(sec, at); else D.body.appendChild(sec);
+    function load() {
+      if (sec.querySelector('iframe')) return;
+      var f = D.createElement('iframe');
+      f.src = SRC + '?u=' + encodeURIComponent(location.href.replace(/#.*$/, ''));
+      f.title = '39개 홈 5단 시너지 로드맵'; f.loading = 'lazy';
+      body.replaceWith(f);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+      io.observe(sec);
+    } else load();
+  }
+  addEventListener('message', function (e) {
+    if (!/^https:\/\/(www\.)?gipax\.kr$/.test(e.origin) || !e.data || !e.data.gipRoadH) return;
+    var f = D.querySelector('#gip-syn5 iframe'); if (f) f.style.height = Math.min(Math.max(+e.data.gipRoadH, 400), 2400) + 'px';
+  });
+  function go() { try { build(); } catch (e) {} setTimeout(function () { try { var s = D.getElementById('gip-syn5'), d = D.getElementById('gip-desk'); if (s && d && s.nextElementSibling !== d) d.parentNode.insertBefore(s, d); } catch (e) {} }, 2500); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+})();
