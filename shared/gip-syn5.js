@@ -4,25 +4,26 @@
 (function () {
   var D = document;
   if (window.__gipSyn5 || window.top !== window.self) return; window.__gipSyn5 = 1;
-  if (/gipax\.kr$/.test(location.hostname) && /^\/growth\//.test(location.pathname)) return; // 로드맵 원본 페이지에는 넣지 않음
+  if (/gipax\.kr$/.test(location.hostname) && /^\/(growth|halfday)\//.test(location.pathname)) return; // 반나절임원은 대표 지시(2026-12-20)로 제외 // 로드맵 원본 페이지에는 넣지 않음
   var SRC = 'https://www.gipax.kr/growth/road.html';
   function css() {
     if (D.getElementById('gip-syn5-css')) return;
     var s = D.createElement('style'); s.id = 'gip-syn5-css';
-    s.textContent = '#gip-syn5{max-width:1320px;margin:72px auto 0;padding:0 16px;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;box-sizing:border-box}' +
+    s.textContent = '#gip-syn5{max-width:1320px;margin:56px auto 0;padding:0 16px;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;box-sizing:border-box}' +
       '#gip-syn5 .s5{border:1px solid #e5e7eb;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(11,25,44,.07)}' +
       '#gip-syn5 .s5h{background:#0B192C;color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}' +
-      '#gip-syn5 .s5h h2{margin:0;font-size:clamp(18px,2.2vw,23px);font-weight:900;letter-spacing:-.02em;color:#fff;border:0;padding:0}' +
-      '#gip-syn5 .s5h p{margin:0;font-size:14px;color:#cbd5e1;flex:1 1 320px}' +
-      '#gip-syn5 .s5h a{flex:0 0 auto;background:#D4AF37;color:#0B192C;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px;text-decoration:none}' +
+      '#gip-syn5 .s5h h2{margin:0;font-size:clamp(21px,2.6vw,27px);font-weight:900;letter-spacing:-.02em;color:#fff;border:0;padding:0}' +
+      '#gip-syn5 .s5h p{margin:0;font-size:16.5px;font-weight:600;color:#e2e8f0;flex:1 1 320px}' +
+      '#gip-syn5 .s5h a{flex:0 0 auto;background:#D4AF37;color:#0B192C;font-weight:900;font-size:16px;border-radius:999px;padding:10px 18px;text-decoration:none}' +
       '#gip-syn5 .s5h a:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-      '#gip-syn5 .steps{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;background:#F8F4E7;border-bottom:1px solid #eee3c4;font-size:13.5px;font-weight:700;color:#5b4a12}' +
+      '#gip-syn5 .steps{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;background:#F8F4E7;border-bottom:1px solid #eee3c4;font-size:16px;font-weight:800;color:#3f320a}' +
       '#gip-syn5 .steps span{background:#fff;border:1px solid #e8dcb5;border-radius:999px;padding:5px 11px}' +
       '#gip-syn5 .duo{display:grid;grid-template-columns:1fr 1fr;gap:0}#gip-syn5 .pane{min-width:0;border-right:1px solid #eef0f3}#gip-syn5 .pane:last-child{border-right:0}' +
-      '#gip-syn5 .pt{margin:0;padding:12px 16px 0;font-size:16px;font-weight:900;color:#0B192C}' +
-      '#gip-syn5 .cap{margin:0;padding:10px 16px 16px;font-size:13.5px;line-height:1.55;color:#475569;border-top:1px dashed #e5e7eb;background:#FBFAF6}#gip-syn5 .cap b{color:#0B192C}' +
+      '#gip-syn5 .pt{margin:0;padding:12px 16px 0;font-size:19px;font-weight:900;color:#0B192C}' +
+      '#gip-syn5 .cap{margin:0;padding:10px 16px 14px;font-size:16px;font-weight:600;line-height:1.6;color:#1f2937;border-top:1px dashed #e5e7eb;background:#FBFAF6}#gip-syn5 .cap b{color:#0B192C}' +
       '#gip-syn5 iframe{display:block;width:100%;height:900px;border:0;background:#fff}' +
       '@media(max-width:1100px){#gip-syn5 .duo{grid-template-columns:1fr}#gip-syn5 .pane{border-right:0;border-bottom:1px solid #eef0f3}}' +
+      '#gip-syn5 .cap.top{border-top:0;border-bottom:1px solid #eee3c4;padding:10px 18px 12px}' +
       '#gip-syn5 .s5w{padding:28px;text-align:center;color:#6b7280;font-size:14px}' +
       '@media(max-width:600px){#gip-syn5{margin-top:52px;padding:0 10px}#gip-syn5 iframe{height:1100px}}' +
       '@media print{#gip-syn5{display:none}}';
@@ -53,7 +54,9 @@
       var cp = D.createElement('p'); cp.className = 'cap'; cp.innerHTML = x.cap;
       pn.appendChild(pt); pn.appendChild(w); pn.appendChild(cp); duo.appendChild(pn);
     });
-    box.appendChild(h); box.appendChild(st); box.appendChild(duo); sec.appendChild(box);
+    // 2026-12-20 대표 지시: ① 로드맵의 '연동 표기 안내' 문구는 단계 줄(…5단 도약) 바로 밑에
+    var c1 = duo.querySelector('.pane .cap'); if (c1) c1.classList.add('top');
+    box.appendChild(h); box.appendChild(st); if (c1) box.appendChild(c1); box.appendChild(duo); sec.appendChild(box);
     // 자리: 소비자 안내 데스크 바로 위 → 없으면 바닥글 위
     var at = D.getElementById('gip-desk') || D.querySelector('body > footer, footer');
     if (at && at.parentNode) at.parentNode.insertBefore(sec, at); else D.body.appendChild(sec);

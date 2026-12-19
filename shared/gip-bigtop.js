@@ -11,6 +11,7 @@
   var HOST = location.hostname.replace(/^www\./, '');
   var PER = { 'bizauto.co.kr': { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] } };
   var CFG = PER[HOST] || { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] };   // 2026-12-20 대표 지시: 39개 홈 모두 같게
+  if (HOST === 'gipax.kr' && /^\/stock(\/|$)/.test(location.pathname)) CFG = { under: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] };   // 2026-12-20 대표 지시: 재고현금은 찾기 메뉴 바를 마크 밑에
   if (CFG.top) TOPS = TOPS.concat(CFG.top);
   function vis(e) { var cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && e.offsetHeight > 0; }
   function painted(e) {
@@ -72,11 +73,19 @@
     CFG.spread.forEach(function (id, i) {
       var e = D.getElementById(id); if (!e || e.getAttribute('data-spread')) return;
       var at = secs[Math.min(secs.length - 1, Math.round((i + 1) * secs.length / (CFG.spread.length + 1)))];
-      at.parentNode.insertBefore(e, at.nextSibling); e.setAttribute('data-spread', '1'); e.style.margin = '28px auto';
+      at.parentNode.insertBefore(e, at.nextSibling); e.setAttribute('data-spread', '1'); e.style.margin = '19px auto';   /* 2026-12-20 대표 지시: 띠 간격 5mm */
     });
+  }
+  function under() {                                           // 마크(사이트 머리글) 바로 밑에 둘 띠
+    if (!CFG.under) return;
+    var hd = D.querySelector('body > header, header.site-head, header'); if (!hd) return;
+    while (hd.parentNode !== D.body && hd.parentNode.parentNode && hd.parentNode.offsetHeight < 260) hd = hd.parentNode;
+    CFG.under.forEach(function (id) { var e = D.getElementById(id); if (!e) return; if (hd.nextElementSibling !== e) hd.parentNode.insertBefore(e, hd.nextSibling);
+      e.setAttribute('data-bigtop', 'under'); e.style.setProperty('position', 'relative', 'important'); e.style.setProperty('top', '0', 'important'); e.style.setProperty('margin', '0', 'important'); });
   }
   function run() {
     try { topStrips(); } catch (e) {}
+    try { under(); } catch (e) {}
     try { spread(); } catch (e) {}
     var big = bigBox(); if (!big) return;
     var list = strips(big); if (!list.length) return;
@@ -84,6 +93,7 @@
     list.forEach(function (e) { if (at.parentNode) { at.parentNode.insertBefore(e, at.nextSibling); at = e; e.setAttribute('data-bigtop', 'below'); } });
     D.documentElement.setAttribute('data-bigtop', list.length);
   }
-  function go() { setTimeout(run, 1200); setTimeout(run, 4500); setTimeout(run, 9000); setTimeout(run, 13000); }
+  function go() { if (CFG.under) { var k = 0, iv = setInterval(function () { try { under(); } catch (e) {} if (++k > 30) clearInterval(iv); }, 1000); }
+    setTimeout(run, 1200); setTimeout(run, 4500); setTimeout(run, 9000); setTimeout(run, 13000); }
   if (D.readyState === 'complete') go(); else addEventListener('load', go);
 })();

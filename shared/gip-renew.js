@@ -77,7 +77,7 @@
     var BAR = W.GIP_BAR || (REDS.indexOf(KEY) >= 0 ? RED : NAVY);
     var st = D.createElement('style'); st.id = 'grn-css';
     st.textContent =
-      '.grn{max-width:1180px;margin:94px auto;padding:0 16px;box-sizing:border-box;font-family:inherit}' +
+      '.grn{max-width:1180px;margin:56px auto;padding:0 16px;box-sizing:border-box;font-family:inherit}' +
       '.grn *{box-sizing:border-box}' +
       '.grn-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:13px;letter-spacing:.08em;font-weight:800;color:' + A + ';text-transform:uppercase}' +
       '.grn-h b{font-size:22px;letter-spacing:-.01em;text-transform:none;color:#0F172A}' +
@@ -99,7 +99,7 @@
       'html body .upg-lite-share>p{display:block;margin:0 0 12px;padding:16px 20px;border-radius:12px;background:' + BAR + '!important;color:#fff!important;font-weight:900!important;font-size:clamp(18px,2.2vw,22px)!important;line-height:1.45;text-align:center;word-break:keep-all}' +
       '.grn-p>*{margin-left:auto!important;margin-right:auto!important}' +
       '.grn-p>section,.grn-p>div{margin-top:0!important}' +
-      '@media(max-width:700px){.grn-t{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.grn{margin:80px auto;padding:0 8px}.grn-t button{padding:10px 13px;font-size:14px}.grn-b{padding:4px 0 10px}}';
+      '@media(max-width:700px){.grn-t{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.grn{margin:44px auto;padding:0 8px}.grn-t button{padding:10px 13px;font-size:14px}.grn-b{padding:4px 0 10px}}';
     D.head.appendChild(st);
   }
 
@@ -258,16 +258,17 @@
     var kids = [].filter.call(pn.children, function (n) { return vis(n) && n.getBoundingClientRect().height > 60; });
     for (var i = 1; i < kids.length; i++) {
       var el = kids[i], gap = inkTop(el) - inkBot(kids[i - 1]);
-      if (gap >= 60 && gap <= 113) continue;
-      if (gap < 60 && gap >= 0) continue; // 좁은 곳은 그대로(원래 디자인)
+      if (gap >= 38 && gap <= 75) continue;
+      if (gap < 38 && gap >= 0) continue; // 좁은 곳은 그대로(원래 디자인)
       var mt = parseFloat(getComputedStyle(el).marginTop) || 0;
-      el.style.setProperty('margin-top', Math.round(mt + (85 - gap)) + 'px', 'important');
+      el.style.setProperty('margin-top', Math.round(mt + (56 - gap)) + 'px', 'important');
     }
     pn.setAttribute('data-sp', '1');
   }
   function spacing() { sp1(); sp1(); [].forEach.call(D.querySelectorAll('.grn-p:not([hidden])'), function (pn) { pn.removeAttribute('data-sp'); try { inner(pn); } catch (e) {} }); }
   function sp1() {
-    var T = 85, MIN = 76, MAX = 113; // 2026-12-20: 목표 94→85px(약 2.25cm) — 같은 색 안쪽 여백이 더해져도 3cm(113px)를 넘지 않게 여유
+    var T = 56, MIN = 38, MAX = 75; // 2026-12-20 대표 지시: 넓은 빈 공간은 모두 1~2cm 이하(목표 1.5cm)
+    // 2026-12-20: 목표 94→85px(약 2.25cm) — 같은 색 안쪽 여백이 더해져도 3cm(113px)를 넘지 않게 여유
     var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk); var dk = D.getElementById('gip-desk'); if (dk) els.push(dk); var gw = D.getElementById('gip-watch'); if (gw) els.push(gw); // 본문 밖 관심 상자도 2~3cm(2026-12-20) // 본문 밖 안내 데스크도 2~3cm(2026-12-18)
     // 박스와 같은 줄(형제)에 있는 큰 컨테이너들도 모두 2~3cm
     var g1 = D.querySelector('.grn[data-main]') || els[0];
@@ -277,14 +278,15 @@
       var p = el.previousElementSibling; while (p && !vis(p)) p = p.previousElementSibling;
       if (!p) return;
       var gap = inkTop(el) - inkBot(p);
-      if (gap >= MIN && gap <= MAX) return;
-      if (gap > MAX) { var q = p, z = 0; for (var d = 0; q && d < 4; d++) { if (parseFloat(getComputedStyle(q).marginBottom) > 0) { q.style.setProperty('margin-bottom', '0px', 'important'); z = 1; } var qc = getComputedStyle(q); if (parseFloat(qc.paddingBottom) > 0 || parseFloat(qc.borderBottomWidth) > 0) break; q = q.lastElementChild; while (q && !vis(q)) q = q.previousElementSibling; } // 안쪽 마지막 상자의 아래 여백이 겹쳐(collapse) 벌어지는 경우까지 정리(2026-12-20)
-        if (z) { gap = inkTop(el) - inkBot(p); if (gap >= MIN && gap <= MAX) return; } }
-      var mt = parseFloat(getComputedStyle(el).marginTop) || 0, nm = Math.round(mt + (T - gap));
+      var help = el.id === 'grn-help', mn = help ? 15 : MIN, mx = help ? 24 : MAX, tg = help ? 19 : T; // 이용 안내 · 고객 지원 상자 위는 5mm
+      if (gap >= mn && gap <= mx) return;
+      if (gap > mx) { var q = p, z = 0; for (var d = 0; q && d < 4; d++) { if (parseFloat(getComputedStyle(q).marginBottom) > 0) { q.style.setProperty('margin-bottom', '0px', 'important'); z = 1; } var qc = getComputedStyle(q); if (parseFloat(qc.paddingBottom) > 0 || parseFloat(qc.borderBottomWidth) > 0) break; q = q.lastElementChild; while (q && !vis(q)) q = q.previousElementSibling; } // 안쪽 마지막 상자의 아래 여백이 겹쳐(collapse) 벌어지는 경우까지 정리(2026-12-20)
+        if (z) { gap = inkTop(el) - inkBot(p); if (gap >= mn && gap <= mx) return; } }
+      var mt = parseFloat(getComputedStyle(el).marginTop) || 0, nm = Math.round(mt + (tg - gap));
       if (p.id === 'gip-awards-notice') nm = 0; // 어워즈 박스 아래는 박스 쪽 2cm로 고정(2026-12-18, 12-19 3→2cm)
       el.style.setProperty('margin-top', Math.max(0, Math.min(nm, 120)) + 'px', 'important'); // 계산이 어긋나도 3cm 넘게 벌어지지 않게
     });
-    var aw = D.getElementById('gip-awards-notice'); if (aw) aw.style.setProperty('margin-bottom', '2cm', 'important'); // 3cm(113.4px)는 테두리·안쪽 여백과 합쳐 검사 기준 113px을 넘어 빈 간격 실패 → 2cm(약 76px, 2026-12-19)
+    var aw = D.getElementById('gip-awards-notice'); if (aw) aw.style.setProperty('margin-bottom', '1.5cm', 'important'); // 3cm(113.4px)는 테두리·안쪽 여백과 합쳐 검사 기준 113px을 넘어 빈 간격 실패 → 2cm(약 76px, 2026-12-19)
   }
 
   // 39개 사이트 공통 운영 원칙 — 1인 유니콘 12조건(대표 지시 2026-12-18)

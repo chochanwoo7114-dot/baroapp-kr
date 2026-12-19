@@ -28,8 +28,7 @@
       ['출장·외근 동선 짜기', '방문지를 넣으면 순서와 준비물을 정리합니다.', 'mg'], ['회의록 요약과 할 일 뽑기', '녹음·메모를 넣으면 결정 사항과 담당을 나눕니다.', 'bz'],
       ['자주 쓰는 계산 바로', '대출 이자·할인·환율 같은 생활 계산을 바로 합니다.', 'ba'], ['장보기·살림 목록', '계절 살림 준비물을 목록으로 만들어 줍니다.', 'mg'],
       ['답장 초안 만들기', '받은 메시지에 맞는 정중한 답장 초안을 씁니다(보내기 전 확인).', 'mg'], ['오늘의 경제 브리핑 3줄', '출근길에 읽을 핵심 경제 뉴스를 짧게 받습니다.', 'ic'],
-      ['운세·띠별 한마디(재미)', '하루를 여는 가벼운 운세 콘텐츠를 봅니다.', 'ls'], ['처음 쓰는 분 쉬운 모드', '큰 글씨·쉬운 말로 비서를 씁니다(아래 설정).', 'gip'],
-      ['가족 기념일 챙기기', '생일·제사·모임 날짜를 달력에 넣고 미리 알림을 받습니다.', 'mg'], ['관공서 서류 준비 목록', '주민센터·세무서 가기 전 챙길 서류를 목록으로 받습니다.', 'bj']]],
+      ['운세·띠별 한마디(재미)', '하루를 여는 가벼운 운세 콘텐츠를 봅니다.', 'ls'], ['처음 쓰는 분 쉬운 모드', '큰 글씨·쉬운 말로 비서를 씁니다(아래 설정).', 'gip']]],
     ['돈·투자 공부', [
       ['기업 숫자 쉽게 읽기', '재무제표 핵심 숫자를 쉬운 말로 풀어 봅니다.', 'ql'], ['오늘 시장 흐름 공부', '지수·업종 흐름을 공부용으로 정리합니다(투자 권유 아님).', 'ic'],
       ['복리·적금 계산', '목표 금액까지 기간과 월 납입액을 계산합니다.', 'fg'], ['경제 용어 풀이', '어려운 경제 용어를 예시와 함께 설명합니다.', 'ic'],
@@ -143,8 +142,10 @@
     function draw() {
       var kw = q.value.trim(), rows = [];
       var NN = 0; C.forEach(function (c, ci) { c[1].forEach(function (it, ii) { var n = ++NN; if ((cur === 'all' || cur === ci || kw) && (!kw || (c[0] + it[0] + it[1] + U[it[2]][0]).indexOf(kw) >= 0)) rows.push([n, c[0], it]); }); });
+      // 2026-12-20 대표 지시: 한 분야를 볼 때 12개 노출(모자라면 다음 분야에서 채움)
+      if (!kw && cur !== 'all' && rows.length < 12) { var all = [], N2 = 0; C.forEach(function (c) { c[1].forEach(function (it) { all.push([++N2, c[0], it]); }); }); var lastN = rows.length ? rows[rows.length - 1][0] : 0; for (var k = 0; rows.length < 12 && k < all.length; k++) { var cand = all[(lastN + k) % all.length]; if (!rows.some(function (r) { return r[0] === cand[0]; })) rows.push(cand); } }
       note.textContent = kw ? '「' + kw + '」 찾은 결과 ' + rows.length + '가지' : (cur === 'all' ? '전체 ' + TOTAL + '가지' : C[cur][0] + ' ' + C[cur][1].length + '가지');
-      if (more) { if (kw) more.style.display = 'none'; else { more.style.display = ''; more.textContent = cur === 'all' ? '▲ 접고 ' + C[f][0] + '만 보기' : '▼ 나의 생활 비서 나머지 ' + (TOTAL - C[cur][1].length) + '가지 모두 펼쳐보기'; } }
+      if (more) { if (kw) more.style.display = 'none'; else { more.style.display = ''; more.textContent = cur === 'all' ? '▲ 접고 ' + C[f][0] + '만 보기' : '▼ 나의 생활 비서 나머지 ' + (TOTAL - Math.max(12, C[cur][1].length)) + '가지 모두 펼쳐보기'; } }
       var BAL = '<details class="a-bal"><summary>💧 도움이 됐다면 물풍선 응원 · 🎁 감사 선물 5가지</summary><ol><li><b>1개 1,000원</b> 감사 카드 + 39개 홈 무료 상품 지도</li><li><b>5개 5,000원</b> + 2027 작은 회사 1년 달력</li><li><b>10개 10,000원</b> + 투자 준비 IR 10장 템플릿</li><li><b>30개 30,000원</b> + CEO 4대 점검표 묶음</li><li><b>100개 100,000원</b> + 회사 맞춤 5단 성장 진단 리포트</li></ol><a href="https://www.gipax.kr/growth/#balloon">물풍선 보내기 →</a><small>기부금이 아닌 응원 결제 · 영수증 발행 · 7일 안 전액 환불</small></details>';
       grid.innerHTML = rows.map(function (r) {
         var it = r[2]; return '<li><i>' + String(r[0]).padStart(3, '0') + ' · ' + esc(r[1]) + '</i><b>' + esc(it[0]) + '</b><p>' + esc(it[1]) + '</p><div class="a-b">' +
