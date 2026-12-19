@@ -14,7 +14,7 @@
     ['뉴스엔진','https://newsengineai.com','보도자료 홍보 IR 언론 기사'],
     ['마이이북스토어','https://chochanwoo7114-dot.github.io/gip-reserve/?p='+encodeURIComponent('마이이북스토어'),'책 전자책 BOOK STORE 서점'],
     ['바로앱','https://baroapp.kr','계산기 웹 앱 도구 무료'],
-    ['남는장사','https://www.gipax.kr/margin/','납품단가 연동 원가 고정비 절감 공동 거래'],['단가도움(남는장사)','https://www.gipax.kr/margin/#link','납품단가 연동제 원재료 에너지경비 단가 인상'],['절감도움(남는장사)','https://www.gipax.kr/margin/#save','고정비 절감 전기요금 통신비 카드 수수료 성과 보수'],['서로사줘(남는장사)','https://www.gipax.kr/margin/#trade','중소기업 거래 연결 판로 팝니다 삽니다'],['함께사요','https://www.gipax.kr/together/','공동구매 같이 사기 묶음 견적'],['재고현금','https://www.gipax.kr/stock/','재고 처분 악성재고 창고'],['반나절임원','https://www.gipax.kr/halfday/','임원 재무 마케팅 경영 자문'],['수출길','https://www.gipax.kr/export/','수출 해외 바이어 수출바우처'],['평판도움','https://www.gipax.kr/review/','리뷰 별점 답글 평판'],['이음','https://www.gipax.kr/ieum/','승계 가업승계 매각 후계자'],['사장님 공부방','https://www.gipax.kr/ceoclass/','대표 교육 경영 수업 AI'],
+    ['남는장사','https://www.gipax.kr/margin/','납품단가 연동 원가 고정비 절감 공동 거래'],['단가도움(남는장사)','https://www.gipax.kr/margin/#link','납품단가 연동제 원재료 에너지경비 단가 인상'],['절감도움(남는장사)','https://www.gipax.kr/margin/#save','고정비 절감 전기요금 통신비 카드 수수료 성과 보수'],['서로사줘(남는장사)','https://www.gipax.kr/margin/#trade','중소기업 거래 연결 판로 팝니다 삽니다'],['함께사요','https://www.gipax.kr/together/','공동구매 같이 사기 묶음 견적'],['재고현금','https://www.gipax.kr/stock/','재고 처분 악성재고 창고'],['반나절임원','https://www.gipax.kr/halfday/','임원 재무 마케팅 경영 자문'],['수출길','https://www.gipax.kr/export/','수출 해외 바이어 수출바우처'],['평판도움','https://www.gipax.kr/review/','리뷰 별점 답글 평판'],['승계 이음','https://www.gipax.kr/ieum/','승계 가업승계 매각 후계자'],['사장님 공부방','https://www.gipax.kr/ceoclass/','대표 교육 경영 수업 AI'],
     ['용돈학교','https://kidsmoneyai.com','어린이 용돈 금융 교육 부모'],
     ['보조24','https://bojo24.co.kr','지원금 정부 혜택 조회 가구'],
     ['정책자금','https://policyfund.co.kr','기업 정책자금 지원금 대출 사업계획서'],
@@ -647,7 +647,7 @@
       ['반나절임원', 'https://www.gipax.kr/halfday/', '재무·마케팅 임원 반나절 구독', 'b m'],
       ['수출길', 'https://www.gipax.kr/export/', '첫 해외 바이어까지', 'b m'],
       ['평판도움', 'https://www.gipax.kr/review/', '리뷰 답글·평판 관리', 'b m'],
-      ['이음', 'https://www.gipax.kr/ieum/', '중소기업 기업승계', 'b m'],
+      ['승계 이음', 'https://www.gipax.kr/ieum/', '중소기업 기업승계', 'b m'],
       ['사장님 공부방', 'https://www.gipax.kr/ceoclass/', '대표 전용 AI 경영 학교', 'b m'],
       ['키즈머니', 'https://kidsmoneyai.com/', '아이 나이에 맞춘 경제 교육과 부모 가이드', 'k m r'],
       ['보조24', 'https://bojo24.co.kr/', '받을 수 있는 지원금 무료 조회 안내', 'p k g t'],
@@ -927,7 +927,7 @@
     ['people', '사람을 못 구한다·인건비가 오른다', '2026년 가장 우려하는 애로 \u2018인력난 확대\u2019 30.4%', '중기중앙회 2025.12 인식조사', [['반나절임원', 'https://www.gipax.kr/halfday/'], ['일손덜기 업무 자동화', 'https://bizauto.co.kr/'], ['맡김 AI 비서', 'https://matgimai.com/'], ['인사도움', 'https://www.gipax.kr/insa/']]],
     ['money', '자금이 돌지 않는다', '추석 자금 사정 \u2018곤란\u2019 40.0%', '중기중앙회 2026.9 · 1,000개사', [['정책자금', 'https://policyfund.co.kr/'], ['남는장사 고정비 절감', 'https://www.gipax.kr/margin/#save'], ['재고현금', 'https://www.gipax.kr/stock/'], ['보조24', 'https://bojo24.co.kr/'], ['받을돈 지킴이', 'https://www.gipax.kr/baddon/']]],
     ['tax', '세금이 부담된다', '가장 필요한 정책 \u2018세금 부담 완화\u2019 19.9%', '중기중앙회 2026.7 · 500개사', [['세무도움', 'https://www.gipax.kr/tax/']]],
-    ['risk', '법·안전·보안 사고가 두렵다', '하반기 최우선 전략 \u2018경영 리스크 관리\u2019 28.2%', '중기중앙회 2026.7 · 500개사', [['이음 기업승계', 'https://www.gipax.kr/ieum/'], ['헬로법', 'https://www.gipax.kr/hellawyer/'], ['안전도움', 'https://www.gipax.kr/safety/'], ['GIP 보안관', 'https://gipguard.kr/']]],
+    ['risk', '법·안전·보안 사고가 두렵다', '하반기 최우선 전략 \u2018경영 리스크 관리\u2019 28.2%', '중기중앙회 2026.7 · 500개사', [['승계 이음', 'https://www.gipax.kr/ieum/'], ['헬로법', 'https://www.gipax.kr/hellawyer/'], ['안전도움', 'https://www.gipax.kr/safety/'], ['GIP 보안관', 'https://gipguard.kr/']]],
     ['market', '새 판로·수출길을 찾고 싶다', '수출 중소기업 68.6% \u201c내년 수출 증가\u201d 전망', '중기중앙회 2025.12 · 1,300개사', [['수출길', 'https://www.gipax.kr/export/'], ['조달도움', 'https://www.gipax.kr/jodal/'], ['뷰티수출관', 'https://www.gipax.kr/kbeauty'], ['다국어 영상', 'https://www.gipax.kr/dub'], ['K-메디투어', 'https://www.gipax.kr/meditour']]]
   ];
   function ceoMap() {

@@ -1068,7 +1068,7 @@
       ['반나절임원', 'https://www.gipax.kr/halfday/', '재무·마케팅 임원 반나절 구독', 'b m'],
       ['수출길', 'https://www.gipax.kr/export/', '첫 해외 바이어까지', 'b m'],
       ['평판도움', 'https://www.gipax.kr/review/', '리뷰 답글·평판 관리', 'b m'],
-      ['이음', 'https://www.gipax.kr/ieum/', '중소기업 기업승계', 'b m'],
+      ['승계 이음', 'https://www.gipax.kr/ieum/', '중소기업 기업승계', 'b m'],
       ['사장님 공부방', 'https://www.gipax.kr/ceoclass/', '대표 전용 AI 경영 학교', 'b m'],
       ['키즈머니', 'https://kidsmoneyai.com/', '아이 나이에 맞춘 경제 교육과 부모 가이드', 'k m r'],
       ['보조24', 'https://bojo24.co.kr/', '받을 수 있는 지원금 무료 조회 안내', 'p k g t'],
