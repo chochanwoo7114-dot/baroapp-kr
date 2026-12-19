@@ -223,16 +223,19 @@
     if (cs.backgroundImage !== 'none') return true;
     var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && bg.indexOf(', 0)') < 0 && bg !== PG && bg !== 'rgb(255, 255, 255)' && !nearPG(bg)) return true;
     // 옅은 그림자는 화면에서 공백으로 보임 — 간격 계산에서 제외(2026-12-20)
-    for (var c = n.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.trim()) return true;
+    for (var c = n.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.trim()) return 2;
     return false;
   }
+  // 글자만 있는 상자는 상자 테두리가 아니라 실제 글자 줄 위치로(빈 줄·줄 간격 때문에 생기는 숨은 공백 반영, 2026-12-20)
+  function textRect(n, r) { try { var g = D.createRange(), t = null, b = null; for (var c = n.firstChild; c; c = c.nextSibling) { if (c.nodeType === 3 && !c.textContent.trim()) continue; if (c.nodeType !== 3 && c.nodeType !== 1) continue; if (!t) t = c; b = c; } if (!t) return r; g.setStartBefore(t); g.setEndAfter(b); var q = g.getBoundingClientRect(); return q.height > 0 ? q : r; } catch (e) { return r; } }
   // 2026-12-20: 바탕색과 거의 같은 옅은 배경(밝기 차 6 이하)은 눈에 안 보이는 공백 — 라이브 검사(화면 픽셀)와 같은 기준으로 맞춤(빈 간격 113px 초과 오탐·실제 공백 정리)
   function lum(c) { var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c || ''); return m ? (m[1] * 299 + m[2] * 587 + m[3] * 114) / 1000 : -99; }
   function nearPG(bg) { var a = lum(bg), b = lum(PG && PG.indexOf(', 0)') < 0 ? PG : 'rgb(255, 255, 255)'); return a >= 0 && b >= 0 && Math.abs(a - b) <= 6; }
   function inkEdge(box, top) {
     if (!PG) { PG = getComputedStyle(D.body).backgroundColor; if (!PG || PG.indexOf(', 0)') >= 0) PG = getComputedStyle(D.documentElement).backgroundColor; }
-    var R = box.getBoundingClientRect(); if (paints(box, R)) return top ? R.top : R.bottom;
+    var R = box.getBoundingClientRect(), p0 = paints(box, R); if (p0 && p0 !== 2) return top ? R.top : R.bottom;
     var best = top ? Infinity : -Infinity, all = box.getElementsByTagName('*'), d3 = [];
+    if (p0 === 2) { var tr = textRect(box, R); best = top ? tr.top : tr.bottom; }
     // 3D 기울임 장식(바닥면 등)은 상자 밖으로 테두리만 길게 잡히고 실제로는 거의 안 보임 — 간격 계산에서 제외(2026-12-18)
     for (var j = 0; j < all.length && j < 4000; j++) if (/matrix3d/.test(getComputedStyle(all[j]).transform)) d3.push(all[j]);
     for (var i = 0; i < all.length && i < 4000; i++) {
@@ -240,7 +243,10 @@
       if (d3.length && d3.some(function (z) { return z.contains(n); })) continue;
       if (top ? r.top >= best : r.bottom <= best) continue;
       if (getComputedStyle(n).position === 'fixed') continue;
-      if (paints(n, r)) best = top ? r.top : r.bottom;
+      if (n.closest && n.closest('details:not([open])') && !n.closest('summary')) { var dt = n.closest('details:not([open])'); if (dt !== n) continue; } // 접힌 details 속 내용은 화면에 안 보임(2026-12-20)
+      var pp = paints(n, r); if (pp === 2) r = textRect(n, r);
+      if (pp) { var t0 = r.top, b0 = r.bottom; for (var a = n.parentElement; a && a !== box.parentElement; a = a.parentElement) { var ac = getComputedStyle(a); if (ac.overflow !== 'visible' || ac.overflowY !== 'visible') { var ar = a.getBoundingClientRect(); t0 = Math.max(t0, ar.top); b0 = Math.min(b0, ar.bottom); } } // 잘려 안 보이는 부분(overflow 숨김)은 제외(2026-12-20)
+        if (b0 > t0) best = top ? Math.min(best, t0) : Math.max(best, b0); }
     }
     return isFinite(best) ? best : (top ? R.top : R.bottom);
   }
