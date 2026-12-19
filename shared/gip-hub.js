@@ -784,6 +784,7 @@
       '.gip-rl button.pl{flex:none;font:800 12.5px "Noto Sans KR",system-ui,sans-serif;color:#0b1f3a;background:#f3d98b;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}' +
       '.gip-rl button.pl:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
       '#gip-hook39.gip-rl .hk{padding:0 16px;flex-wrap:nowrap}#gip-hub .gip-rl{border-bottom:0}#gip-hub .gip-rl .rw,#gip-hub .gip-rl .hk{height:38px}#gip-hub .gip-rl b{font-size:13.5px}' +
+      '#gip-hubband .rw,#gip-hubband .hk{height:38px}#gip-hubband b{font-size:13.5px}#gip-hubband{border-bottom:0}' +
       '#gip-hubtop{background:#fff;border-bottom:1px solid #dbe3ee;font-family:"Noto Sans KR",system-ui,sans-serif}' +
       '#gip-hubtop .mq{max-width:1200px;margin:0 auto;overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}' +
       '#gip-hubtop .tr{display:flex;gap:6px;width:max-content;animation:gipmq 38s linear infinite}#gip-hubtop .mq:hover .tr,#gip-hubtop .mq:focus-within .tr{animation-play-state:paused}' +
@@ -826,7 +827,7 @@
     if (D.getElementById('gip-ai1')) items.splice(1, 0, ['상위 1%처럼 쓰는 AI 활용법 — 따라 하는 질문 3개', 'AI 활용법 보기 →', function () { var t = D.getElementById('gip-ai1'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }]);
     if (!items.length) return;
     /* 1) 중간 메뉴 바 컨테이너 안 안내 문구(롤링) */
-    bar.insertBefore(roller(items, 0, 'GIP 한눈 메뉴 안내'), bar.firstChild);
+    var hbnd = roller(items, 0, 'GIP 한눈 메뉴 안내'); hbnd.id = 'gip-hubband'; bar.insertBefore(hbnd, bar.firstChild);
     /* 2) 중간 메뉴 바 컨테이너를 상단 컨테이너 위에 복제(안내 롤링 + 메뉴 흐름 롤링) */
     var top = D.createElement('div'); top.id = 'gip-hubtop';
     top.appendChild(roller(items, 3, 'GIP 한눈 메뉴 안내(상단)'));

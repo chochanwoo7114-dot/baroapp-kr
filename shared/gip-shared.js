@@ -646,10 +646,26 @@
     if (n < 30) setTimeout(function () { deskBottom(n + 1); }, 600);
   }
   // 2026-12-18: 39곳 패밀리 배너는 모든 홈에서 사이트 하단(AI 100 상자·안내 데스크 바로 위)에 — 페이지에 없으면 새로 만듦
+  // 2026-12-19 대표 지시: 마크(로고) 위 군청색 띠 2개(#gip-hubtop·#gip-hook39)와 24개국 언어 줄 밑 띠(#gip-hubband)를 첫 큰 상자(상단 박스) 바로 밑으로 옮김 — 무료 진단 줄(#gip-hero)이 붙어 있으면 그 밑
+  function bandsBelowTop() {
+    var big = null, S = ['#gip-top5', '#gip-axhq', '.hero-masthead', '.h3-hero', '.gg-hero', 'main .hero', 'section.hero', '.hero', 'main > section'];
+    for (var i = 0; i < S.length && !big; i++) { var c = document.querySelector(S[i]); if (c && c.offsetHeight > 200 && !c.closest('#gip-hub,#gip-hubtop,header,nav,footer')) big = c; }
+    if (!big || !big.parentNode) return;
+    var at = big, nx = big.nextElementSibling;
+    while (nx && /^(STYLE|SCRIPT|LINK)$/.test(nx.tagName)) nx = nx.nextElementSibling;
+    if (nx && nx.id === 'gip-hero') at = nx;
+    ['gip-hubtop', 'gip-hook39', 'gip-hubband'].forEach(function (id) {
+      var e = document.getElementById(id); if (!e || e === big || e.contains(big)) return;
+      if (at.nextElementSibling !== e) at.parentNode.insertBefore(e, at.nextSibling);
+      var st = document.getElementById('gip-hook39-style'); if (id === 'gip-hook39' && st && st.nextElementSibling !== e && st.parentNode === e.parentNode) {}
+      at = e;
+    });
+  }
   function famBottom(n) {
     n = n || 0;
     // 2026-12-19: 대표 지시로 하단 'GIP 패밀리 39곳 바로가기' 상자 삭제(모든 홈) — 오른쪽 세로 배너는 유지
     addCss('gip-fam-off-css', '#gip-fambanner,#gip-fam30{display:none!important}');
+    try { bandsBelowTop(); } catch (e) {}
     ['gip-fambanner','gip-fam30'].forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode) e.parentNode.removeChild(e); });
     if (n < 30) setTimeout(function () { famBottom(n + 1); }, 600);
     return;
