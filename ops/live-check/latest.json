@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20 06:07 KST",
+ "checkedAt": "2026-12-20 06:46 KST",
  "sharedVersion": "1.43",
  "pass": 36,
  "total": 40,
@@ -87,7 +87,7 @@
      "gaps": [
       [
        10417,
-       138
+       119
       ]
      ],
      "errors": [],
@@ -824,16 +824,9 @@
      "saju": false,
      "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
-     "gaps": [
-      [
-       14082,
-       120
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -854,10 +847,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/lifesignal/",
@@ -1529,9 +1520,16 @@
      "saju": false,
      "overflow": false,
      "title": "재고현금 — 창고에 잠든 재고를 현금으로 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       13205,
+       395
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -1552,8 +1550,10 @@
     "total": 5,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/halfday/",

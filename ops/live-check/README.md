@@ -1,6 +1,6 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-20 06:07 KST
+- 점검 시각: 2026-12-20 06:46 KST
 - 공통 레이어: v1.43
 - 통과: **36 / 40**
 
@@ -23,7 +23,7 @@
 | https://www.gipax.kr/agentbuild | ✅ | same | - |
 | https://www.gipax.kr/content | ✅ | same | - |
 | https://www.gipax.kr/creator | ✅ | same | - |
-| https://www.gipax.kr/meditour | ❌ | same | 1280px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/meditour | ✅ | same | - |
 | https://www.gipax.kr/lifesignal/ | ✅ | same | - |
 | https://www.gipax.kr/kbeauty | ✅ | same | - |
 | https://www.gipax.kr/dub | ✅ | same | - |
@@ -39,7 +39,7 @@
 | https://www.gipax.kr/academy/ | ✅ | skip | - |
 | https://www.gipax.kr/safety/ | ✅ | skip | - |
 | https://www.gipax.kr/together/ | ✅ | skip | - |
-| https://www.gipax.kr/stock/ | ✅ | skip | - |
+| https://www.gipax.kr/stock/ | ❌ | skip | 1280px 빈 간격 3cm 초과 1곳 |
 | https://www.gipax.kr/halfday/ | ✅ | skip | - |
 | https://www.gipax.kr/export/ | ✅ | skip | - |
 | https://www.gipax.kr/review/ | ✅ | skip | - |
