@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-19 10:12 KST",
+ "checkedAt": "2026-12-19 11:18 KST",
  "sharedVersion": "1.43",
  "pass": 26,
  "total": 33,
@@ -70,9 +70,16 @@
      "saju": false,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
-     "gaps": [],
+     "gaps": [
+      [
+       7599,
+       114
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -86,13 +93,17 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       10315,
+       3372,
+       129
+      ],
+      [
+       10472,
        119
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 1곳"
+      "빈 간격 3cm 초과 2곳"
      ]
     }
    ],
@@ -102,7 +113,8 @@
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
+    "1280px 빈 간격 3cm 초과 1곳",
+    "390px 빈 간격 3cm 초과 2곳"
    ]
   },
   {
@@ -217,20 +229,9 @@
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [
-      [
-       5826,
-       124
-      ],
-      [
-       12803,
-       120
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 2곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -244,8 +245,8 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       8532,
-       128
+       8660,
+       119
       ]
      ],
      "errors": [],
@@ -260,7 +261,6 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -361,13 +361,9 @@
    ]
   },
   {
-   "url": "https://www.fingame.kr/",
+   "url": "https://www.gipax.kr/margin/",
    "compare": {
-    "status": "same",
-    "repo": "fingame-kr",
-    "path": "index.html",
-    "raw": "f1e093e4c9b4",
-    "live": "f1e093e4c9b4"
+    "status": "skip"
    },
    "views": [
     {
@@ -379,7 +375,7 @@
      "rail": 32,
      "saju": false,
      "overflow": false,
-     "title": "FINGAME 핀게임 — 게임으로 배우는 무료 금융 교육 (GIP)",
+     "title": "남는장사 — 오른 원가는 단가에, 새는 고정비는 막고, 회원사끼리 서로 사 주기 | GIP",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -393,14 +389,14 @@
      "rail": 32,
      "saju": false,
      "overflow": false,
-     "title": "FINGAME 핀게임 — 게임으로 배우는 무료 금융 교육 (GIP)",
+     "title": "남는장사 — 오른 원가는 단가에, 새는 고정비는 막고, 회원사끼리 서로 사 주기 | GIP",
      "gaps": [],
      "errors": [],
      "fails": []
     }
    ],
    "menu": {
-    "total": 40,
+    "total": 6,
     "bad": []
    },
    "ok": true,
@@ -472,16 +468,9 @@
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       5999,
-       114
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -502,10 +491,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://policyfund.co.kr/",
@@ -851,7 +838,7 @@
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [
       [
-       7568,
+       11498,
        120
       ]
      ],
@@ -872,7 +859,7 @@
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [
       [
-       1002,
+       1134,
        118
       ]
      ],
@@ -1004,16 +991,9 @@
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
-     "gaps": [
-      [
-       7393,
-       120
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -1027,7 +1007,7 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       937,
+       1069,
        118
       ]
      ],
@@ -1043,7 +1023,6 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -1083,29 +1062,37 @@
      "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다",
      "gaps": [
       [
-       247,
+       111,
+       120
+      ],
+      [
+       435,
        135
       ],
       [
-       3137,
+       3438,
        119
       ],
       [
-       5248,
+       5481,
        124
       ],
       [
-       16543,
+       16750,
        117
       ],
       [
-       25381,
+       17111,
+       116
+      ],
+      [
+       28508,
        139
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 5곳"
+      "빈 간격 3cm 초과 7곳"
      ]
     }
    ],
@@ -1115,7 +1102,7 @@
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 5곳"
+    "390px 빈 간격 3cm 초과 7곳"
    ]
   },
   {
@@ -1366,17 +1353,26 @@
      "saju": false,
      "overflow": false,
      "title": "인사도움 — 임금명세서·주휴·연차·퇴직금, 작은 회사 노무 도구 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       13139,
+       461
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 10,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/baddon/",
