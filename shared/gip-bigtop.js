@@ -4,7 +4,9 @@
 (function () {
   var D = document;
   if (window.__gipBigTop || window.top !== window.self) return; window.__gipBigTop = 1;
-  var KEEP = /^(gip-qroll|gip-skip|rn-top)$/;            // 맨 위에 남길 것: 관문 띠, 본문 바로가기, 리뉴얼 메뉴 바
+  var KEEP = /^(gip-qroll|gip-skip|rn-top|gip-en-bar|gip-flags|gip-roll)$/;   // 큰 상자 아래로 옮기지 않을 것
+  // 2026-12-20 대표 지시: 「39개 사이트의 관문」 띠(지주) → 24개국 언어 띠 → GIP 중소기업 TOTAL AI 롤링 띠를 마크(머리글) 위 맨 꼭대기에
+  var TOPS = ['gip-qroll', 'gip-roll', 'gip-en-bar', 'gip-flags'];
   function vis(e) { var cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && e.offsetHeight > 0; }
   function painted(e) {
     var cs = getComputedStyle(e), bg = cs.backgroundColor;
@@ -34,7 +36,7 @@
     var by = big.getBoundingClientRect().top + scrollY, out = [];
     [].slice.call(D.querySelectorAll('body > *, main > *, body > div > *, header ~ *')).forEach(function (e) {
       if (e === big || e.contains(big) || big.contains(e) || !vis(e)) return;
-      if (KEEP.test(e.id) || (e.closest && e.closest('#gip-qroll,#rn-top,#gip-skip')) || (e.tagName === 'A' && /바로가기|skip/i.test(e.textContent + e.className)) || /^(SCRIPT|STYLE|LINK|HEADER|MAIN|FOOTER)$/.test(e.tagName) || e.matches('header,[role=banner]')) return;
+      if (KEEP.test(e.id) || e.getAttribute('data-bigtop') === 'top' || (e.closest && e.closest('#gip-qroll,#rn-top,#gip-skip,#gip-en-bar,#gip-flags,[data-bigtop=top]')) || (e.tagName === 'A' && /바로가기|skip/i.test(e.textContent + e.className)) || /^(SCRIPT|STYLE|LINK|HEADER|MAIN|FOOTER)$/.test(e.tagName) || e.matches('header,[role=banner]')) return;
       var r = e.getBoundingClientRect(), y = r.top + scrollY;
       if (y + r.height > by + 2 || r.height > 220) return;    // 큰 상자보다 위에 있는 얇은 띠만
       if (getComputedStyle(e).position === 'sticky' && e.tagName === 'NAV' && !/gip-/.test(e.id)) return;
@@ -43,13 +45,28 @@
     });
     return out.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
   }
+  function topStrips() {
+    var list = [];
+    TOPS.forEach(function (id) {
+      var e = D.getElementById(id); if (!e || e.offsetHeight > 130) return;   // 띠(얇은 줄)만 — 큰 상자는 옮기지 않음
+      if (list.some(function (o) { return o.contains(e); })) return;           // 다른 띠 안에 든 것은 바깥 띠와 함께
+      list.push(e);
+    });
+    var anchor = null;
+    [].some.call(D.body.children, function (c) {
+      if (list.indexOf(c) > -1 || c.id === 'gip-skip' || /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(c.tagName) || (c.tagName === 'A' && /바로가기|skip/i.test(c.textContent + c.className))) return false;
+      anchor = c; return true;
+    });
+    list.forEach(function (e) { if (e.nextElementSibling !== anchor || e.parentNode !== D.body) D.body.insertBefore(e, anchor); e.setAttribute('data-bigtop', 'top'); });
+  }
   function run() {
+    try { topStrips(); } catch (e) {}
     var big = bigBox(); if (!big) return;
     var list = strips(big); if (!list.length) return;
     var at = big;
     list.forEach(function (e) { if (at.parentNode) { at.parentNode.insertBefore(e, at.nextSibling); at = e; e.setAttribute('data-bigtop', 'below'); } });
     D.documentElement.setAttribute('data-bigtop', list.length);
   }
-  function go() { setTimeout(run, 1200); setTimeout(run, 4500); setTimeout(run, 9000); }
+  function go() { setTimeout(run, 1200); setTimeout(run, 4500); setTimeout(run, 9000); setTimeout(run, 13000); }
   if (D.readyState === 'complete') go(); else addEventListener('load', go);
 })();
