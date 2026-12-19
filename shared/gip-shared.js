@@ -648,6 +648,11 @@
   // 2026-12-18: 39곳 패밀리 배너는 모든 홈에서 사이트 하단(AI 100 상자·안내 데스크 바로 위)에 — 페이지에 없으면 새로 만듦
   function famBottom(n) {
     n = n || 0;
+    // 2026-12-19: 대표 지시로 하단 'GIP 패밀리 39곳 바로가기' 상자 삭제(모든 홈) — 오른쪽 세로 배너는 유지
+    addCss('gip-fam-off-css', '#gip-fambanner,#gip-fam30{display:none!important}');
+    ['gip-fambanner','gip-fam30'].forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode) e.parentNode.removeChild(e); });
+    if (n < 30) setTimeout(function () { famBottom(n + 1); }, 600);
+    return;
     var b = document.getElementById('gip-fambanner') || document.getElementById('gip-fam30');
     if (!b && n >= 6) {
       addCss('gip-desk-css', GD_CSS);
