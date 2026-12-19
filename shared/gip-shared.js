@@ -908,3 +908,20 @@
   function go(){ if (FREE || window.GIPAX_PAY) return render(); var s=document.createElement('script'); s.src=PAY+'products.js?v=1219'; s.onload=render; document.head.appendChild(s); }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(go,300); }); else setTimeout(go,300);
 })();
+
+/* GA4 방문 분석 (GIP 32개 홈 공통, 2026-12-19) */
+(function(){
+  var ID='G-CY7PNZ2CKK';
+  try{
+    var h=location.hostname;
+    if(!h||/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(h)) return;
+    if(window.__gipGA) return; window.__gipGA=1;
+    if(document.querySelector('script[src*="googletagmanager.com/gtag/js?id='+ID+'"]')) return;
+    window.dataLayer=window.dataLayer||[];
+    if(typeof window.gtag!=='function'){ window.gtag=function(){ window.dataLayer.push(arguments); }; }
+    window.gtag('js', new Date());
+    window.gtag('config', ID, { anonymize_ip:true });
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+    (document.head||document.documentElement).appendChild(s);
+  }catch(e){}
+})();
