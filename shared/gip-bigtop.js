@@ -10,7 +10,7 @@
   // 홈별 추가 설정 (2026-12-20 대표 지시) — 비즈오토: 찾기 띠(한눈 메뉴)도 마크 위로, 1줄 띠 2개는 본문 중간중간에
   var HOST = location.hostname.replace(/^www\./, '');
   var PER = { 'bizauto.co.kr': { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] } };
-  var CFG = PER[HOST] || {};
+  var CFG = PER[HOST] || { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] };   // 2026-12-20 대표 지시: 39개 홈 모두 같게
   if (CFG.top) TOPS = TOPS.concat(CFG.top);
   function vis(e) { var cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && e.offsetHeight > 0; }
   function painted(e) {
