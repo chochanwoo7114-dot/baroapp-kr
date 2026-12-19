@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-20 06:46 KST
+- 점검 시각: 2026-12-20 07:12 KST
 - 공통 레이어: v1.43
-- 통과: **36 / 40**
+- 통과: **38 / 40**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | https://intelcore.kr/ | ❌ | same | 390px 빈 간격 3cm 초과 1곳 |
 | https://intelcore.kr/qlens | ✅ | same | - |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
-| https://newsengineai.com/ | ❌ | same | 390px 빈 간격 3cm 초과 1곳 |
+| https://newsengineai.com/ | ✅ | same | - |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ✅ | same | - |
 | https://baroapp.kr/ | ❌ | same | 390px 가로 넘침 |
 | https://www.gipax.kr/margin/ | ✅ | skip | - |
@@ -39,7 +39,7 @@
 | https://www.gipax.kr/academy/ | ✅ | skip | - |
 | https://www.gipax.kr/safety/ | ✅ | skip | - |
 | https://www.gipax.kr/together/ | ✅ | skip | - |
-| https://www.gipax.kr/stock/ | ❌ | skip | 1280px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/stock/ | ✅ | skip | - |
 | https://www.gipax.kr/halfday/ | ✅ | skip | - |
 | https://www.gipax.kr/export/ | ✅ | skip | - |
 | https://www.gipax.kr/review/ | ✅ | skip | - |

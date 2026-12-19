@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-20 06:46 KST",
+ "checkedAt": "2026-12-20 07:12 KST",
  "sharedVersion": "1.43",
- "pass": 36,
+ "pass": 38,
  "total": 40,
  "results": [
   {
@@ -56,8 +56,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "1143b974475c",
-    "live": "1143b974475c"
+    "raw": "da953f2f9c26",
+    "live": "da953f2f9c26"
    },
    "views": [
     {
@@ -86,7 +86,7 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       10417,
+       6163,
        119
       ]
      ],
@@ -111,8 +111,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "bb4dfcaace6b",
-    "live": "bb4dfcaace6b"
+    "raw": "c0676abd75c3",
+    "live": "c0676abd75c3"
    },
    "views": [
     {
@@ -231,26 +231,17 @@
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [
-      [
-       8713,
-       119
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -304,8 +295,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "c10940f37e33",
-    "live": "c10940f37e33"
+    "raw": "5a4053dbc8b9",
+    "live": "5a4053dbc8b9"
    },
    "views": [
     {
@@ -1520,16 +1511,9 @@
      "saju": false,
      "overflow": false,
      "title": "재고현금 — 창고에 잠든 재고를 현금으로 | GIP",
-     "gaps": [
-      [
-       13205,
-       395
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -1550,10 +1534,8 @@
     "total": 5,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/halfday/",
