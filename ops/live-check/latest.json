@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-19 08:49 KST",
+ "checkedAt": "2026-12-19 10:12 KST",
  "sharedVersion": "1.43",
- "pass": 27,
+ "pass": 26,
  "total": 33,
  "results": [
   {
@@ -70,16 +70,9 @@
      "saju": false,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
-     "gaps": [
-      [
-       7308,
-       116
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -109,7 +102,6 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -165,8 +157,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "ac4a4c5143e3",
-    "live": "ac4a4c5143e3"
+    "raw": "ae04ccc569da",
+    "live": "ae04ccc569da"
    },
    "views": [
     {
@@ -227,8 +219,8 @@
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
      "gaps": [
       [
-       5883,
-       119
+       5826,
+       124
       ],
       [
        12803,
@@ -278,8 +270,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "ac4a4c5143e3",
-    "live": "ac4a4c5143e3"
+    "raw": "ae04ccc569da",
+    "live": "ae04ccc569da"
    },
    "views": [
     {
@@ -324,8 +316,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "fad68c9e35b0",
-    "live": "fad68c9e35b0"
+    "raw": "3c18d103c889",
+    "live": "3c18d103c889"
    },
    "views": [
     {
@@ -350,19 +342,23 @@
      "deskRows": 8,
      "rail": 32,
      "saju": false,
-     "overflow": false,
+     "overflow": true,
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": []
+     "fails": [
+      "가로 넘침"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 가로 넘침"
+   ]
   },
   {
    "url": "https://www.fingame.kr/",
@@ -478,7 +474,7 @@
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
      "gaps": [
       [
-       5947,
+       5999,
        114
       ]
      ],
@@ -497,16 +493,9 @@
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       13600,
-       2240
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -515,8 +504,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 1곳",
-    "390px 빈 간격 3cm 초과 1곳"
+    "1280px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -617,8 +605,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "9e3b198a18a4",
-    "live": "9e3b198a18a4"
+    "raw": "a593d59b9e3e",
+    "live": "a593d59b9e3e"
    },
    "views": [
     {
@@ -663,8 +651,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "4720cff50947",
-    "live": "4720cff50947"
+    "raw": "4b8ad4aeb399",
+    "live": "4b8ad4aeb399"
    },
    "views": [
     {
@@ -709,8 +697,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "f7907f8629b4",
-    "live": "f7907f8629b4"
+    "raw": "21a5ddea40f2",
+    "live": "21a5ddea40f2"
    },
    "views": [
     {
@@ -755,8 +743,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "cac676cb42f3",
-    "live": "cac676cb42f3"
+    "raw": "62284b4400e4",
+    "live": "62284b4400e4"
    },
    "views": [
     {
@@ -801,8 +789,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "1d2a30507167",
-    "live": "1d2a30507167"
+    "raw": "2861ede5bd1b",
+    "live": "2861ede5bd1b"
    },
    "views": [
     {
@@ -884,17 +872,13 @@
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [
       [
-       956,
+       1002,
        118
-      ],
-      [
-       7098,
-       114
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     }
    ],
@@ -905,7 +889,7 @@
    "ok": false,
    "fails": [
     "1280px 빈 간격 3cm 초과 1곳",
-    "390px 빈 간격 3cm 초과 2곳"
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -1022,17 +1006,13 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       7375,
-       120
-      ],
-      [
-       9200,
+       7393,
        120
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -1047,7 +1027,7 @@
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       891,
+       937,
        118
       ]
      ],
@@ -1063,7 +1043,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
+    "1280px 빈 간격 3cm 초과 1곳",
     "390px 빈 간격 3cm 초과 1곳"
    ]
   },
@@ -1111,7 +1091,7 @@
        119
       ],
       [
-       5274,
+       5248,
        124
       ],
       [
