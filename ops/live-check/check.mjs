@@ -29,6 +29,7 @@ const SRC = [
   [/^https:\/\/chochanwoo7114-dot\.github\.io\/gip-reserve\//, 'gip-reserve', 'index.html'],
 ];
 const GAP = 113; // 3cm
+const FAMN = URLS.filter(u => !/gipax\.kr\/growth\//.test(u)).length; // 패밀리 홈 수(모멘텀 안내 칸 제외)
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 12);
 
 async function getText(u) { try { const r = await fetch(u, { headers: { 'cache-control': 'no-cache' } }); return r.ok ? await r.text() : null; } catch { return null; } }
@@ -48,11 +49,12 @@ function flatRows(png, w) {
   for (let y = 0; y < img.height; y++) {
     let mn = 255, mx = 0;
     for (let x = 8; x < w - 8; x += 2) { const i = (y * img.width + x) * 4, g = (img.data[i] * 299 + img.data[i + 1] * 587 + img.data[i + 2] * 114) / 1000; if (g < mn) mn = g; if (g > mx) mx = g; }
-    rows.push(mx - mn <= 6);
+    rows.push(mx - mn <= 6 ? Math.round((mn + mx) / 2) : false); // 빈 줄이면 그 줄의 밝기, 아니면 false
   }
   return rows;
 }
-function gapsOf(flat) { const out = []; let s = null; flat.forEach((f, y) => { if (f && s === null) s = y; if (!f && s !== null) { if (y - s > GAP) out.push([s, y - s]); s = null; } }); return out; }
+// 2026-12-20: 색이 바뀌는 곳(예: 남색 띠 아래쪽 안쪽 여백 → 흰 바탕)은 화면에서 경계로 보이므로 '빈 간격'을 거기서 끊음 — 같은 색으로 이어지는 공백만 잼(오탐 정리)
+function gapsOf(flat) { const out = []; let s = null, c = null; flat.forEach((f, y) => { const isF = f !== false && f !== undefined; if (isF && s !== null && Math.abs(f - c) > 6) { if (y - s > GAP) out.push([s, y - s]); s = null; } if (isF && s === null) { s = y; c = f; } if (!isF && s !== null) { if (y - s > GAP) out.push([s, y - s]); s = null; } }); return out; }
 // 긴 페이지는 전체 캡처가 깨지므로(브라우저 한계 약 16,000px) 화면 높이씩 나눠 찍어 이어 붙인다
 async function pageGaps(pg, w) {
   // 고정 머리띠(sticky)가 가리는 위쪽 160px은 버리고 겹쳐 찍는다
@@ -94,9 +96,10 @@ async function view(browser, u, w) {
   if (status && status >= 400) fails.push('HTTP ' + status);
   if (errs.length) fails.push('스크립트 오류 ' + errs.length);
   // 2026-12-19: 32개 홈 + 맨 앞 GIP 모멘텀 배너 1칸(자기 홈 제외 31 + 1 = 32, 패밀리 밖 페이지는 33). 삶의 신호 빨간 박스는 폐지
-  if (r.desk < 32 || r.desk > 33) fails.push('안내 데스크 배너 ' + r.desk + '/32');
+  // 2026-12-20: 패밀리 수가 늘어도(32→39) 오탐이 안 나도록 공용 FAM 목록 길이로 판정(자기 홈 제외 N-1 + 모멘텀 1 = N, 패밀리 밖 페이지 N+1)
+  if (r.desk < FAMN || r.desk > FAMN + 1) fails.push('안내 데스크 배너 ' + r.desk + '/' + FAMN);
   if (w >= 1100 && (r.deskRows < 3 || r.deskRows > 5)) fails.push('데스크 줄 수 ' + r.deskRows);
-  if (r.rail < 32 || r.rail > 33) fails.push('우측 레일 ' + r.rail + '/32');
+  if (r.rail < FAMN || r.rail > FAMN + 1) fails.push('우측 레일 ' + r.rail + '/' + FAMN);
   if (r.overflow) fails.push('가로 넘침');
   if (gp.length) fails.push('빈 간격 3cm 초과 ' + gp.length + '곳');
   return { w, status, ...r, gaps: gp.slice(0, 10), errors: errs.slice(0, 3), fails };

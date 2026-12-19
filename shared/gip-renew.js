@@ -219,13 +219,16 @@
     if (/^(IMG|SVG|svg|VIDEO|CANVAS|IFRAME|BUTTON|INPUT|SELECT|TEXTAREA|PICTURE)$/.test(n.tagName)) return true;
     var cs = getComputedStyle(n);
     if (cs.visibility === 'hidden' || cs.opacity === '0') return false;
-    if ((parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor.indexOf(', 0)') < 0) || (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomColor.indexOf(', 0)') < 0)) return true;
+    if ((parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor.indexOf(', 0)') < 0 && !nearPG(cs.borderTopColor)) || (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomColor.indexOf(', 0)') < 0 && !nearPG(cs.borderBottomColor))) return true;
     if (cs.backgroundImage !== 'none') return true;
-    var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && bg.indexOf(', 0)') < 0 && bg !== PG && bg !== 'rgb(255, 255, 255)') return true;
-    if (cs.boxShadow !== 'none') return true;
+    var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && bg.indexOf(', 0)') < 0 && bg !== PG && bg !== 'rgb(255, 255, 255)' && !nearPG(bg)) return true;
+    // 옅은 그림자는 화면에서 공백으로 보임 — 간격 계산에서 제외(2026-12-20)
     for (var c = n.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.trim()) return true;
     return false;
   }
+  // 2026-12-20: 바탕색과 거의 같은 옅은 배경(밝기 차 6 이하)은 눈에 안 보이는 공백 — 라이브 검사(화면 픽셀)와 같은 기준으로 맞춤(빈 간격 113px 초과 오탐·실제 공백 정리)
+  function lum(c) { var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c || ''); return m ? (m[1] * 299 + m[2] * 587 + m[3] * 114) / 1000 : -99; }
+  function nearPG(bg) { var a = lum(bg), b = lum(PG && PG.indexOf(', 0)') < 0 ? PG : 'rgb(255, 255, 255)'); return a >= 0 && b >= 0 && Math.abs(a - b) <= 6; }
   function inkEdge(box, top) {
     if (!PG) { PG = getComputedStyle(D.body).backgroundColor; if (!PG || PG.indexOf(', 0)') >= 0) PG = getComputedStyle(D.documentElement).backgroundColor; }
     var R = box.getBoundingClientRect(); if (paints(box, R)) return top ? R.top : R.bottom;
@@ -252,14 +255,14 @@
       if (gap >= 60 && gap <= 113) continue;
       if (gap < 60 && gap >= 0) continue; // 좁은 곳은 그대로(원래 디자인)
       var mt = parseFloat(getComputedStyle(el).marginTop) || 0;
-      el.style.setProperty('margin-top', Math.round(mt + (94 - gap)) + 'px', 'important');
+      el.style.setProperty('margin-top', Math.round(mt + (85 - gap)) + 'px', 'important');
     }
     pn.setAttribute('data-sp', '1');
   }
   function spacing() { sp1(); sp1(); [].forEach.call(D.querySelectorAll('.grn-p:not([hidden])'), function (pn) { pn.removeAttribute('data-sp'); try { inner(pn); } catch (e) {} }); }
   function sp1() {
-    var T = 94, MIN = 76, MAX = 113;
-    var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk); var dk = D.getElementById('gip-desk'); if (dk) els.push(dk); // 본문 밖 안내 데스크도 2~3cm(2026-12-18)
+    var T = 85, MIN = 76, MAX = 113; // 2026-12-20: 목표 94→85px(약 2.25cm) — 같은 색 안쪽 여백이 더해져도 3cm(113px)를 넘지 않게 여유
+    var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk); var dk = D.getElementById('gip-desk'); if (dk) els.push(dk); var gw = D.getElementById('gip-watch'); if (gw) els.push(gw); // 본문 밖 관심 상자도 2~3cm(2026-12-20) // 본문 밖 안내 데스크도 2~3cm(2026-12-18)
     // 박스와 같은 줄(형제)에 있는 큰 컨테이너들도 모두 2~3cm
     var g1 = D.querySelector('.grn[data-main]') || els[0];
     if (g1) { var sib = [].filter.call(g1.parentNode.children, function (n) { return vis(n) && n.tagName !== 'FOOTER' && !/footer/i.test(n.className || '') && n.getBoundingClientRect().height > 60; }); sib.slice(1).forEach(function (n) { if (els.indexOf(n) < 0) els.push(n); }); }
@@ -269,7 +272,8 @@
       if (!p) return;
       var gap = inkTop(el) - inkBot(p);
       if (gap >= MIN && gap <= MAX) return;
-      if (gap > MAX && parseFloat(getComputedStyle(p).marginBottom) > 0) { p.style.marginBottom = '0px'; gap = inkTop(el) - inkBot(p); if (gap >= MIN && gap <= MAX) return; }
+      if (gap > MAX) { var q = p, z = 0; for (var d = 0; q && d < 4; d++) { if (parseFloat(getComputedStyle(q).marginBottom) > 0) { q.style.setProperty('margin-bottom', '0px', 'important'); z = 1; } var qc = getComputedStyle(q); if (parseFloat(qc.paddingBottom) > 0 || parseFloat(qc.borderBottomWidth) > 0) break; q = q.lastElementChild; while (q && !vis(q)) q = q.previousElementSibling; } // 안쪽 마지막 상자의 아래 여백이 겹쳐(collapse) 벌어지는 경우까지 정리(2026-12-20)
+        if (z) { gap = inkTop(el) - inkBot(p); if (gap >= MIN && gap <= MAX) return; } }
       var mt = parseFloat(getComputedStyle(el).marginTop) || 0, nm = Math.round(mt + (T - gap));
       if (p.id === 'gip-awards-notice') nm = 0; // 어워즈 박스 아래는 박스 쪽 2cm로 고정(2026-12-18, 12-19 3→2cm)
       el.style.setProperty('margin-top', Math.max(0, Math.min(nm, 120)) + 'px', 'important'); // 계산이 어긋나도 3cm 넘게 벌어지지 않게
