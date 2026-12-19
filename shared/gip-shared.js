@@ -870,11 +870,11 @@
   else if (H==='gipax.kr') {
     if (at('/agentbuild')) K='agentbuild'; else if (at('/content')) K='content'; else if (at('/dub')) K='dub';
     else if (at('/kbeauty')) K='kbeauty'; else if (at('/meditour')) K='meditour'; else if (at('/creator')) K='creator';
-    else if (P==='/'||P==='/index.html') K='aitx';
+    else if (P==='/'||P==='/index.html') PICK=['AITX-DIAG','CEO-CHECK','CEO-DESK','CEO-SALES90'];
     else if (at('/kwave')) PICK=['DUB-1','KB-START'];
     else if (at('/lifesignal')||at('/academy')) FREE=true;
   }
-  else if (H==='globalinvestpartner.com') PICK=['ALL-CEO6','AA-MONTH','GRD-10F'];
+  else if (H==='globalinvestpartner.com') PICK=['CEO-DESK','CEO-SALES90','ALL-CEO6','AA-MONTH','GRD-10F'];
   else if (H==='baroapp.kr' && (P==='/'||P==='/index.html')) PICK=['WEB-LAND','BIZ-AUTO1'];
   else if (H==='bojo24.co.kr') PICK=['PF-KIT','TAX-SEASON-VAT'];
   else if (H==='fingame.kr'||H==='kidsmoneyai.com') FREE=true;
@@ -905,7 +905,7 @@
     sec.querySelector('.gpr-n').textContent=note||'각 상품의 자세한 안내와 환불 기준은 결제 센터에서 확인하실 수 있습니다.';
     place(sec);
   }
-  function go(){ if (FREE || window.GIPAX_PAY) return render(); var s=document.createElement('script'); s.src=PAY+'products.js?v=1219'; s.onload=render; document.head.appendChild(s); }
+  function go(){ if (FREE || window.GIPAX_PAY) return render(); var s=document.createElement('script'); s.src=PAY+'products.js?v=1219c'; s.onload=render; document.head.appendChild(s); }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(go,300); }); else setTimeout(go,300);
 })();
 

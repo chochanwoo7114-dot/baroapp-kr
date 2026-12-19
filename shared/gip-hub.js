@@ -814,6 +814,7 @@
     var btns = [].filter.call(bar.querySelectorAll('.hb > button'), function (b) { return !b.hidden && b.offsetParent !== null || !b.hidden; });
     var items = [];
     btns.forEach(function (b) { var k = b.dataset.k || ''; var m = RM[k] || [(b.textContent || '').replace(/\d+$/, '').trim() + ' 메뉴로 바로 이동합니다', '열기 →']; items.push([m[0], m[1], function () { hit(k); }]); });
+    if (D.getElementById('gip-ceo')) items.splice(0, 0, ['대표님, 지금 가장 불편한 것은? CEO 8대 고민 해결 지도', '1분 진단 →', function () { var t = D.getElementById('gip-ceo'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }]);
     if (D.getElementById('gip-ai1')) items.splice(1, 0, ['상위 1%처럼 쓰는 AI 활용법 — 따라 하는 질문 3개', 'AI 활용법 보기 →', function () { var t = D.getElementById('gip-ai1'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }]);
     if (!items.length) return;
     /* 1) 중간 메뉴 바 컨테이너 안 안내 문구(롤링) */
@@ -901,7 +902,56 @@
     var at = D.getElementById('gip-pricebox') || D.getElementById('gip-fambanner') || (function () { var f = D.querySelectorAll('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
     if (at && at.parentNode) at.parentNode.insertBefore(s, at); else (D.querySelector('main') || D.body).appendChild(s);
   }
+
+  /* 2026-12-19: 중소기업 CEO 8대 고민 해결 지도 — 32개 홈 공통 (출처 있는 조사 수치만 사용) */
+  var CEOP = [
+    ['sales', '매출이 줄었다', '경영난의 가장 큰 요인 \u2018매출 부진\u2019 78.0%', '중기중앙회 2026.12 · 1,000개사', [['콘텐츠방앗간', 'https://www.gipax.kr/content'], ['AI 웹스튜디오', 'https://bizauto.co.kr/#webmall'], ['뉴스엔진', 'https://newsengineai.com/'], ['밤낮상담원', 'https://www.gipax.kr/agentbuild']]],
+    ['comp', '경쟁이 너무 세졌다', '업체 간 경쟁 심화 34.8%', '중기중앙회 2026.12 · 1,000개사', [['일터새단장 AI 전환', 'https://www.gipax.kr/'], ['맡김 AI 비서', 'https://matgimai.com/'], ['AI 창업스쿨', 'https://www.gipax.kr/academy/']]],
+    ['cost', '원자재값·환율이 불안하다', '원자재 가격 상승 32.6% (제조업 50.0%)', '중기중앙회 2026.12 · 1,000개사', [['인텔코어 경제 브리핑', 'https://intelcore.kr/'], ['통합 구독', 'https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS']]],
+    ['people', '사람을 못 구한다·인건비가 오른다', '2026년 가장 우려하는 애로 \u2018인력난 확대\u2019 30.4%', '중기중앙회 2025.12 인식조사', [['일손덜기 업무 자동화', 'https://bizauto.co.kr/'], ['맡김 AI 비서', 'https://matgimai.com/'], ['인사도움', 'https://www.gipax.kr/insa/']]],
+    ['money', '자금이 돌지 않는다', '추석 자금 사정 \u2018곤란\u2019 40.0%', '중기중앙회 2026.9 · 1,000개사', [['정책자금', 'https://policyfund.co.kr/'], ['보조24', 'https://bojo24.co.kr/'], ['받을돈 지킴이', 'https://www.gipax.kr/baddon/']]],
+    ['tax', '세금이 부담된다', '가장 필요한 정책 \u2018세금 부담 완화\u2019 19.9%', '중기중앙회 2026.7 · 500개사', [['세무도움', 'https://www.gipax.kr/tax/']]],
+    ['risk', '법·안전·보안 사고가 두렵다', '하반기 최우선 전략 \u2018경영 리스크 관리\u2019 28.2%', '중기중앙회 2026.7 · 500개사', [['헬로법', 'https://www.gipax.kr/hellawyer/'], ['안전도움', 'https://www.gipax.kr/safety/'], ['GIP 보안관', 'https://gipguard.kr/']]],
+    ['market', '새 판로·수출길을 찾고 싶다', '수출 중소기업 68.6% \u201c내년 수출 증가\u201d 전망', '중기중앙회 2025.12 · 1,300개사', [['조달도움', 'https://www.gipax.kr/jodal/'], ['뷰티수출관', 'https://www.gipax.kr/kbeauty'], ['다국어 영상', 'https://www.gipax.kr/dub'], ['K-메디투어', 'https://www.gipax.kr/meditour']]]
+  ];
+  function ceoMap() {
+    if (D.getElementById('gip-ceo')) return;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var st = D.createElement('style'); st.id = 'gip-ceo-css';
+    st.textContent = '#gip-ceo{max-width:1120px;margin:32px auto;padding:0 16px;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0F2A4A}#gip-ceo .in{background:#fff;border:1px solid #dbe3ee;border-radius:20px;overflow:hidden}' +
+      '#gip-ceo .hd{background:#0b1f3a;color:#fff;padding:18px 20px;border-bottom:2px solid #f3d98b}#gip-ceo .hd small{display:block;color:#f3d98b;font-weight:800;font-size:12px;letter-spacing:.08em}#gip-ceo h2{margin:4px 0 4px;font-size:22px;line-height:1.35;color:#fff;border:0;padding:0}#gip-ceo .hd p{margin:0;color:#cbd5e1;font-size:14px}' +
+      '#gip-ceo .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;padding:16px 20px}#gip-ceo label{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;background:#f8fafc;border-radius:14px;padding:12px;cursor:pointer;min-height:44px}' +
+      '#gip-ceo label:has(input:checked){border-color:#0b1f3a;background:#fef9e7}#gip-ceo input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#0b1f3a}#gip-ceo label b{display:block;font-size:15px}#gip-ceo label span{display:block;font-size:12.5px;color:#475569;line-height:1.45;margin-top:2px}#gip-ceo label em{font-style:normal;color:#94a3b8;font-size:11.5px}' +
+      '#gip-ceo .rs{margin:0 20px 18px;padding:14px 16px;border-radius:14px;background:#f1f5f9;font-size:14.5px;line-height:1.6}#gip-ceo .rs h3{margin:0 0 8px;font-size:16px;color:#0F2A4A;border:0;padding:0}#gip-ceo .rs ul{margin:0 0 10px;padding-left:18px}#gip-ceo .rs a.h{color:#1D4ED8;font-weight:700}' +
+      '#gip-ceo .pd{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px}#gip-ceo .pd a{display:block;background:#fff;border:1px solid #f3d98b;border-radius:12px;padding:10px 12px;color:#0F2A4A;text-decoration:none}#gip-ceo .pd a b{display:block;font-size:14.5px}#gip-ceo .pd a span{font-size:13px;color:#92400e;font-weight:800}#gip-ceo .pd a:hover{border-color:#0b1f3a}' +
+      '#gip-ceo .nt{margin:0 20px 18px;font-size:12px;color:#64748b}@media(max-width:600px){#gip-ceo h2{font-size:19px}}';
+    D.head.appendChild(st);
+    var h = '<div class="in"><div class="hd"><small>중소기업 대표 전용 · 1분 자가 진단</small><h2>CEO 8대 고민 해결 지도</h2><p>지금 가장 불편한 것을 고르면, 32개 홈 중 바로 쓸 곳과 맞는 상품을 알려 드립니다.</p></div><div class="gr">';
+    CEOP.forEach(function (p) { h += '<label><input type="checkbox" value="' + p[0] + '"><div><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span><em>' + esc(p[3]) + '</em></div></label>'; });
+    h += '</div><div class="rs" role="status" aria-live="polite">고민을 하나 이상 골라 주세요. 고른 순서대로 해결할 곳을 정리해 드립니다.</div>' +
+      '<p class="nt">수치는 중소기업중앙회 조사 발표 기준입니다. GIP 서비스는 매출·자금 확보 결과를 약속하지 않으며, 세무·법률·노무 판단은 해당 전문가가 합니다.</p></div>';
+    var s = D.createElement('section'); s.id = 'gip-ceo'; s.setAttribute('aria-label', 'CEO 8대 고민 해결 지도'); s.innerHTML = h;
+    var rs = s.querySelector('.rs');
+    function price(id) { var P = window.GIPAX_PAY; if (!P) return ''; for (var i = 0; i < P.groups.length; i++) for (var j = 0; j < P.groups[i].items.length; j++) { var it = P.groups[i].items[j]; if (it.id === id) return it.price.toLocaleString('ko-KR') + '원'; } return ''; }
+    function card(id, nm) { var p = price(id); return '<a href="https://www.gipax.kr/pay/#' + id + '"><b>' + esc(nm) + '</b><span>' + (p ? p + ' (부가세 포함)' : '가격 보기') + ' →</span></a>'; }
+    function upd() {
+      var on = [].filter.call(s.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      if (!on.length) { rs.innerHTML = '고민을 하나 이상 골라 주세요. 고른 순서대로 해결할 곳을 정리해 드립니다.'; return; }
+      var o = '<h3>이렇게 풀어 보세요</h3><ul>';
+      CEOP.forEach(function (p) { if (on.indexOf(p[0]) < 0) return; o += '<li><b>' + esc(p[1]) + '</b> → ' + p[4].map(function (x) { return '<a class="h" href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join(' · ') + '</li>'; });
+      o += '</ul><b>맞는 상품</b><div class="pd">';
+      if (on.indexOf('sales') >= 0) o += card('CEO-SALES90', '90일 매출 회복 프로그램');
+      if (on.length >= 2) o += card('CEO-CHECK', 'CEO 8대 고민 정밀 진단 리포트');
+      o += card('CEO-DESK', 'CEO 경영 비서 월 구독');
+      if (on.indexOf('tax') >= 0 || on.indexOf('risk') >= 0 || on.indexOf('people') >= 0) o += card('ALL-CEO6', '올인원 5종(인사·세무·법률·받을돈·안전) 1년');
+      o += '</div>';
+      rs.innerHTML = o;
+    }
+    s.addEventListener('change', upd);
+    var at = D.getElementById('gip-ai1') || D.getElementById('gip-pricebox') || D.getElementById('gip-fambanner') || (function () { var f = D.querySelectorAll('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
+    if (at && at.parentNode) at.parentNode.insertBefore(s, at); else (D.querySelector('main') || D.body).appendChild(s);
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
