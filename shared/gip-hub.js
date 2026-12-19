@@ -763,7 +763,81 @@
     d.addEventListener('input', calc);
     })(K); } catch (e) {}
   }
+
+  /* 2026-12-19: 중간 메뉴 바 안내 문구(상단 컨테이너와 같은 형식) + 상단 위 복제 + 전부 롤링 */
+  var RM = { 'assist': ['궁금한 것은 AI 비서에게 바로 물어보세요', '내 비서 열기 →'], 'find': ['32개 서비스 중 필요한 곳을 한 번에 찾아 드립니다', '서비스 찾기 →'], 'start': ['처음 오셨다면 나에게 맞는 시작부터 골라 보세요', '시작 고르기 →'], 'page': ['이 페이지 내용을 목차로 한눈에 봅니다', '목차 보기 →'], 'prods': ['상품과 가격을 한곳에서 비교하고 바로 결제합니다', '상품·가격 보기 →'], 'fam': ['GIP 패밀리 32곳 서비스를 한눈에 둘러보세요', '패밀리 보기 →'], 'grow': ['추천·제휴로 GIP와 함께 키워 가세요', '함께 키우기 →'], 'desk': ['문의는 02-783-3114 — 고객 안내 데스크로 연결됩니다', '연락처 보기 →'] };
+  function rollCss() {
+    if (D.getElementById('gip-rl-css')) return;
+    var c = D.createElement('style'); c.id = 'gip-rl-css';
+    c.textContent = '.gip-rl{position:relative;z-index:5;background:#0b1f3a;color:#fff;font-family:"Noto Sans KR",system-ui,sans-serif;border-bottom:2px solid #f3d98b;overflow:hidden}' +
+      '.gip-rl .rw{max-width:1120px;margin:0 auto;height:44px;overflow:hidden;position:relative}' +
+      '.gip-rl .hk{height:44px;padding:0 16px;display:flex;align-items:center;gap:8px 14px;justify-content:center;box-sizing:border-box;transition:transform .45s ease,opacity .45s ease}' +
+      '.gip-rl .hk.out{transform:translateY(-100%);opacity:0}.gip-rl .hk.pre{transform:translateY(100%);opacity:0;transition:none}' +
+      '.gip-rl b{font-size:14px;font-weight:800;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}' +
+      '.gip-rl button.pl{flex:none;font:800 12.5px "Noto Sans KR",system-ui,sans-serif;color:#0b1f3a;background:#f3d98b;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}' +
+      '.gip-rl button.pl:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+      '#gip-hook39.gip-rl .hk{padding:0 16px;flex-wrap:nowrap}#gip-hub .gip-rl{border-bottom:0}#gip-hub .gip-rl .rw,#gip-hub .gip-rl .hk{height:38px}#gip-hub .gip-rl b{font-size:13.5px}' +
+      '#gip-hubtop{background:#fff;border-bottom:1px solid #dbe3ee;font-family:"Noto Sans KR",system-ui,sans-serif}' +
+      '#gip-hubtop .mq{max-width:1200px;margin:0 auto;overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}' +
+      '#gip-hubtop .tr{display:flex;gap:6px;width:max-content;animation:gipmq 38s linear infinite}#gip-hubtop .mq:hover .tr,#gip-hubtop .mq:focus-within .tr{animation-play-state:paused}' +
+      '#gip-hubtop .tr button{flex:0 0 auto;border:1px solid #dbe3ee;background:#fff;color:#0F2A4A;border-radius:999px;padding:8px 14px;font:700 14px/1.2 "Noto Sans KR",system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
+      '#gip-hubtop .tr button b{display:inline-block;margin-left:4px;font-size:11.5px;color:#B45309}#gip-hubtop .tr button:hover{border-color:#0F2A4A}#gip-hubtop .tr button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}' +
+      '@keyframes gipmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}' +
+      '@media(max-width:600px){.gip-rl .hk,#gip-hook39.gip-rl .hk{justify-content:flex-start;padding:0 64px 0 12px}.gip-rl b{font-size:13px}#gip-hub .gip-rl .hk{padding:0 12px}}' +
+      '@media(prefers-reduced-motion:reduce){.gip-rl .hk{transition:none}#gip-hubtop .tr{animation:none}#gip-hubtop .mq{overflow-x:auto}}' +
+      '@media print{.gip-rl,#gip-hubtop{display:none!important}}';
+    D.head.appendChild(c);
+  }
+  function hit(k) { var b = B[k] || (bar && bar.querySelector('.hb button[data-k="' + k + '"]')); if (!b) return; try { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} setTimeout(function () { if (b.getAttribute('aria-expanded') !== 'true') b.click(); }, 350); }
+  function roller(items, start, label) {
+    var w = D.createElement('div'); w.className = 'gip-rl'; w.setAttribute('role', 'region'); w.setAttribute('aria-label', label);
+    var rw = D.createElement('div'); rw.className = 'rw'; w.appendChild(rw);
+    var i = start % items.length, cur = null;
+    function mk(it) { var h = D.createElement('div'); h.className = 'hk'; var b = D.createElement('b'); b.textContent = it[0]; h.appendChild(b);
+      if (it[1]) { var p = D.createElement('button'); p.type = 'button'; p.className = 'pl'; p.textContent = it[1]; p.addEventListener('click', it[2]); h.appendChild(p); } return h; }
+    cur = mk(items[i]); rw.appendChild(cur);
+    if (items.length > 1) {
+      var stop = false; w.addEventListener('mouseenter', function () { stop = true; }); w.addEventListener('mouseleave', function () { stop = false; });
+      w.addEventListener('focusin', function () { stop = true; }); w.addEventListener('focusout', function () { stop = false; });
+      setInterval(function () {
+        if (stop || D.hidden || !w.isConnected) return;
+        i = (i + 1) % items.length; var nx = mk(items[i]); nx.classList.add('pre'); nx.style.position = 'absolute'; nx.style.left = 0; nx.style.right = 0; nx.style.top = 0; rw.appendChild(nx);
+        void nx.offsetWidth; nx.classList.remove('pre'); var old = cur; old.classList.add('out'); cur = nx;
+        setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); nx.style.position = ''; }, 480);
+      }, 4500);
+    }
+    return w;
+  }
+  function rollAll() {
+    if (!bar || D.getElementById('gip-hubtop')) return;
+    rollCss();
+    var btns = [].filter.call(bar.querySelectorAll('.hb > button'), function (b) { return !b.hidden && b.offsetParent !== null || !b.hidden; });
+    var items = [];
+    btns.forEach(function (b) { var k = b.dataset.k || ''; var m = RM[k] || [(b.textContent || '').replace(/\d+$/, '').trim() + ' 메뉴로 바로 이동합니다', '열기 →']; items.push([m[0], m[1], function () { hit(k); }]); });
+    if (!items.length) return;
+    /* 1) 중간 메뉴 바 컨테이너 안 안내 문구(롤링) */
+    bar.insertBefore(roller(items, 0, 'GIP 한눈 메뉴 안내'), bar.firstChild);
+    /* 2) 중간 메뉴 바 컨테이너를 상단 컨테이너 위에 복제(안내 롤링 + 메뉴 흐름 롤링) */
+    var top = D.createElement('div'); top.id = 'gip-hubtop';
+    top.appendChild(roller(items, 3, 'GIP 한눈 메뉴 안내(상단)'));
+    var mq = D.createElement('div'); mq.className = 'mq'; var tr = D.createElement('div'); tr.className = 'tr'; mq.appendChild(tr); top.appendChild(mq);
+    for (var r = 0; r < 2; r++) btns.forEach(function (b) { var c = D.createElement('button'); c.type = 'button'; c.innerHTML = b.innerHTML; if (r) { c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); } var k = b.dataset.k || ''; c.addEventListener('click', function () { hit(k); }); tr.appendChild(c); });
+    var anchor = D.getElementById('gip-merge-note') || D.getElementById('gip-hook39') || hdr();
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(top, anchor); else D.body.insertBefore(top, D.body.firstChild);
+    /* 3) 상단 컨테이너(gip-hook39)도 롤링: 원래 문구 + 메뉴 안내 */
+    var hk = D.getElementById('gip-hook39');
+    if (hk && !hk.getAttribute('data-rl')) {
+      var hb0 = hk.querySelector('.hk b'), ha = hk.querySelector('.hk a');
+      if (hb0) {
+        var hrf = ha ? ha.getAttribute('href') || '' : '', htg = ha ? ha.getAttribute('target') : null;
+        var own = [hb0.textContent, ha ? ha.textContent : '', function () { if (!hrf) return; if (hrf.charAt(0) === '#') { var t = D.getElementById(hrf.slice(1)); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } } if (htg === '_blank') window.open(hrf, '_blank', 'noopener'); else location.href = hrf; }];
+        var pick = ['desk', 'start'].map(function (k) { var m = RM[k]; return [m[0], m[1], function () { hit(k); }]; });
+        var nr = roller([own].concat(pick), 0, '상단 안내'); nr.id = 'gip-hook39'; nr.setAttribute('data-rl', '1'); [].forEach.call(hk.classList, function (c) { nr.classList.add(c); });
+        hk.parentNode.replaceChild(nr, hk);
+      }
+    }
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
