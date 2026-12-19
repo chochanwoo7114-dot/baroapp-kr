@@ -8,6 +8,13 @@
   var INBOX = 'https://formsubmit.co/ajax/chochanwoo7114@gmail.com';
   // [담당 홈, 주소, 키워드]
   var K = [
+    ['함께사요', 'https://www.gipax.kr/together/', '공동구매 같이 사기 묶음 견적 소모품 포장재 박스'],
+    ['재고현금', 'https://www.gipax.kr/stock/', '재고 처분 악성재고 남은 재고 창고 떨이'],
+    ['반나절임원', 'https://www.gipax.kr/halfday/', '임원 CFO CMO 재무 담당 마케팅 담당 경영 자문 컨설팅'],
+    ['수출길', 'https://www.gipax.kr/export/', '수출 해외 바이어 수출바우처 KOTRA 영문 소개서 무역'],
+    ['평판도움', 'https://www.gipax.kr/review/', '리뷰 별점 악플 답글 평판 후기 배달앱'],
+    ['이음', 'https://www.gipax.kr/ieum/', '승계 가업승계 후계자 매각 은퇴 물려주기 인수'],
+    ['사장님 공부방', 'https://www.gipax.kr/ceoclass/', '대표 교육 공부 강의 경영 수업 CEO 과정'],
     ['남는장사', 'https://www.gipax.kr/margin/', '납품단가 단가 인상 연동제 연동 원자재 원가 에너지경비 전기료 가스비 고정비 절감 통신비 카드수수료 서로사줘 공동구매 판로 거래처'],
     ['공공 쇼츠 광고 대행', 'https://www.gipax.kr/adshorts/', '자치단체 지자체 군청 시청 구청 도청 공공기관 공기업 기관 홍보영상 광고영상 쇼츠광고 15초 30초 1분 릴스 틱톡광고'],
     ['정책자금', 'https://policyfund.co.kr', '정책자금 정책 자금 대출 융자 사업계획서 창업지원 벤처 중기부 소상공인 보증 지원사업'],
