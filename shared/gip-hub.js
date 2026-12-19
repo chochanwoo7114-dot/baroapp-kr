@@ -815,6 +815,7 @@
     var items = [];
     btns.forEach(function (b) { var k = b.dataset.k || ''; var m = RM[k] || [(b.textContent || '').replace(/\d+$/, '').trim() + ' 메뉴로 바로 이동합니다', '열기 →']; items.push([m[0], m[1], function () { hit(k); }]); });
     if (D.getElementById('gip-ceo')) items.splice(0, 0, ['대표님, 지금 가장 불편한 것은? CEO 8대 고민 해결 지도', '1분 진단 →', function () { var t = D.getElementById('gip-ceo'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }]);
+    if (D.getElementById('gip-bdy')) items.splice(1, 0, ['관심 소식 자동 브리핑·3분 리포트·나만의 AI 버디 — GIP AI 비서실', 'AI 비서실 →', function () { var t = D.getElementById('gip-bdy'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }]);
     if (D.getElementById('gip-ai1')) items.splice(1, 0, ['상위 1%처럼 쓰는 AI 활용법 — 따라 하는 질문 3개', 'AI 활용법 보기 →', function () { var t = D.getElementById('gip-ai1'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }]);
     if (!items.length) return;
     /* 1) 중간 메뉴 바 컨테이너 안 안내 문구(롤링) */
@@ -951,7 +952,117 @@
     var at = D.getElementById('gip-ai1') || D.getElementById('gip-pricebox') || D.getElementById('gip-fambanner') || (function () { var f = D.querySelectorAll('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
     if (at && at.parentNode) at.parentNode.insertBefore(s, at); else (D.querySelector('main') || D.body).appendChild(s);
   }
+
+  /* 2026-12-19: GIP AI 비서실 — 구버(Goover) 강점 5가지(출처·브리핑 자동 수집·3분 리포트·버디 만들기·듣기)를 무료 도구로 32개 홈에 적용 */
+  var BDY = [
+    ['intelcore.kr/qlens', '정량 증권 분석', '코스피 실적 공시 외국인 순매수', [['DART 전자공시', 'https://dart.fss.or.kr/'], ['한국은행 경제통계', 'https://ecos.bok.or.kr/'], ['KRX 정보데이터', 'https://data.krx.co.kr/']], '정량 분석 교육 조교'],
+    ['intelcore.kr/solo', '1인 창조기업', '1인 창조기업 지원사업', [['K-스타트업', 'https://www.k-startup.go.kr/'], ['기업마당', 'https://www.bizinfo.go.kr/'], ['소상공인마당', 'https://www.sbiz.or.kr/']], '1인 사장 업무 비서'],
+    ['intelcore.kr', '경제 인텔리전스', '중소기업 경제 동향 환율 금리', [['한국은행 경제통계', 'https://ecos.bok.or.kr/'], ['KDI 경제정보센터', 'https://eiec.kdi.re.kr/'], ['데일리머니', 'https://thedailymoney.com/']], '경제 뉴스 해설 비서'],
+    ['gip-reserve/?p=ALL-ACCESS', '경제 칼럼·브리핑', '조찬우의 직설', [['데일리머니', 'https://thedailymoney.com/'], ['경제투데이', 'https://e-today.kr/']], '칼럼 정리 비서'],
+    ['gip-reserve', '전자책·독서', 'AI 활용 신간 경제경영', [['데일리머니', 'https://thedailymoney.com/']], '독서 계획 비서'],
+    ['newsengineai.com', '언론 홍보·IR', '중소기업 보도자료 IR', [['DART 전자공시', 'https://dart.fss.or.kr/'], ['데일리머니', 'https://thedailymoney.com/'], ['경제투데이', 'https://e-today.kr/']], '보도자료 기획 비서'],
+    ['baroapp.kr', '웹 앱·업무 도구', '무료 업무 앱 웹 도구', [['기업마당', 'https://www.bizinfo.go.kr/']], '업무 도구 추천 비서'],
+    ['fingame.kr', '어린이 금융 교육', '어린이 금융교육', [['금융감독원 금융교육센터', 'https://edu.fss.or.kr/']], '금융 놀이 선생님'],
+    ['kidsmoneyai.com', '어린이 용돈 교육', '어린이 용돈 금융교육', [['금융감독원 금융교육센터', 'https://edu.fss.or.kr/']], '용돈 코치'],
+    ['bojo24.co.kr', '정부 지원금', '정부 지원금 신청 공고', [['정부24 보조금24', 'https://www.gov.kr/'], ['복지로', 'https://www.bokjiro.go.kr/'], ['기업마당', 'https://www.bizinfo.go.kr/']], '지원금 찾기 비서'],
+    ['policyfund.co.kr', '정책자금', '중소기업 정책자금 공고', [['중소벤처기업진흥공단', 'https://www.kosmes.or.kr/'], ['기업마당', 'https://www.bizinfo.go.kr/'], ['중소벤처기업부', 'https://www.mss.go.kr/']], '정책자금 공고 비서'],
+    ['bizauto.co.kr/#webmall', '홈페이지·광고', '소상공인 홈페이지 온라인 광고', [['기업마당', 'https://www.bizinfo.go.kr/'], ['소상공인마당', 'https://www.sbiz.or.kr/']], '홈페이지 기획 비서'],
+    ['bizauto.co.kr', '업무 자동화', '중소기업 업무 자동화 스마트공장 지원', [['기업마당', 'https://www.bizinfo.go.kr/'], ['중소벤처기업부', 'https://www.mss.go.kr/']], '업무 자동화 설계 비서'],
+    ['gipax.kr/agentbuild', 'AI 상담원', 'AI 고객 상담 챗봇 중소기업', [['기업마당', 'https://www.bizinfo.go.kr/']], '상담 대본 작성 비서'],
+    ['gipax.kr/content', '콘텐츠 마케팅', '소상공인 SNS 마케팅 블로그', [['소상공인마당', 'https://www.sbiz.or.kr/']], '콘텐츠 기획 비서'],
+    ['gipax.kr/creator', '경력·출판', '전자책 출판 강의 제작', [['국립중앙도서관 ISBN', 'https://www.nl.go.kr/seoji/']], '원고 기획 비서'],
+    ['gipax.kr/meditour', '외국인 환자 유치', '외국인 환자 유치 의료관광', [['한국보건산업진흥원', 'https://www.khidi.or.kr/'], ['메디컬코리아', 'https://www.medicalkorea.or.kr/']], '병원 다국어 안내 비서'],
+    ['gipax.kr/lifesignal', '운세·마음 정리', '새해 계획 목표 관리', [], '하루 계획 비서'],
+    ['gipax.kr/kbeauty', 'K-뷰티 수출', 'K뷰티 화장품 수출 아마존', [['KOTRA', 'https://www.kotra.or.kr/'], ['식품의약품안전처', 'https://www.mfds.go.kr/'], ['트레이드코리아', 'https://www.tradekorea.com/']], '수출 상세페이지 비서'],
+    ['gipax.kr/dub', '다국어 영상', '유튜브 다국어 자막 더빙', [['한국콘텐츠진흥원', 'https://www.kocca.kr/']], '영상 현지화 비서'],
+    ['gipax.kr/kwave', 'K-컬처', 'K-컬처 한류 해외 반응', [['한국콘텐츠진흥원', 'https://www.kocca.kr/'], ['한국국제문화교류진흥원', 'https://kofice.or.kr/']], 'K-컬처 안내 비서'],
+    ['gipax.kr/hellawyer', '생활 법률', '생활법률 계약서 분쟁', [['찾기쉬운 생활법령정보', 'https://www.easylaw.go.kr/'], ['국가법령정보센터', 'https://www.law.go.kr/'], ['대한법률구조공단', 'https://www.klac.or.kr/']], '계약서 점검 비서'],
+    ['gipax.kr/tax', '세무', '개인사업자 부가세 종합소득세 신고', [['국세청', 'https://www.nts.go.kr/'], ['홈택스', 'https://www.hometax.go.kr/']], '세무 일정 비서'],
+    ['gipax.kr/insa', '인사·노무', '최저임금 주휴수당 근로계약', [['고용노동부', 'https://www.moel.go.kr/'], ['최저임금위원회', 'https://www.minimumwage.go.kr/']], '인사 서류 비서'],
+    ['gipax.kr/baddon', '미수금 관리', '미수금 회수 소멸시효 지급명령', [['대한법률구조공단', 'https://www.klac.or.kr/'], ['전자소송', 'https://ecfs.scourt.go.kr/']], '미수금 장부 비서'],
+    ['gipax.kr/jodal', '공공 조달', '나라장터 입찰 공고 중소기업', [['나라장터', 'https://www.g2b.go.kr/'], ['조달청', 'https://www.pps.go.kr/']], '입찰 서류 비서'],
+    ['gipax.kr/academy', '창업', '예비창업패키지 창업 지원사업', [['K-스타트업', 'https://www.k-startup.go.kr/'], ['창업진흥원', 'https://www.kised.or.kr/']], '창업 검증 비서'],
+    ['gipax.kr/safety', '산업안전', '중대재해처벌법 위험성평가 소규모', [['안전보건공단', 'https://www.kosha.or.kr/'], ['고용노동부', 'https://www.moel.go.kr/']], '위험성평가 비서'],
+    ['matgimai.com', 'AI 비서', 'AI 비서 업무 자동화', [], '일정·메일 비서'],
+    ['gipguard.kr', '중소기업 보안', '중소기업 해킹 랜섬웨어 피싱', [['보호나라(KISA)', 'https://www.boho.or.kr/'], ['한국인터넷진흥원', 'https://www.kisa.or.kr/']], '보안 점검 비서'],
+    ['gipax.kr', '중소기업 AI 전환', '중소기업 AI 도입 지원사업', [['중소벤처기업부', 'https://www.mss.go.kr/'], ['기업마당', 'https://www.bizinfo.go.kr/'], ['납품대금 연동제', 'https://xn--jj0bw3cmvc3yat57dm5c403a.kr/']], 'AI 전환 설계 비서'],
+    ['globalinvestpartner.com', '중소기업 경영', '중소기업 경영 지원사업 경기전망', [['중소벤처기업부', 'https://www.mss.go.kr/'], ['기업마당', 'https://www.bizinfo.go.kr/'], ['중소기업중앙회', 'https://www.kbiz.or.kr/']], 'CEO 경영 비서']
+  ];
+  function rowOf(list) {
+    var here = (location.hostname.replace(/^www\./, '') + location.pathname + location.search + location.hash).replace(/index\.html/, '');
+    for (var i = 0; i < list.length; i++) { var k = list[i][0];
+      if (here.indexOf(k) === 0) return list[i];
+      if (k.indexOf('gip-reserve') === 0 && /gip-reserve/.test(here) && (k === 'gip-reserve' || here.indexOf(k.split('?')[1]) >= 0)) return list[i]; }
+    return null;
+  }
+  function buddy() {
+    if (D.getElementById('gip-bdy')) return;
+    var r = rowOf(BDY); if (!r) return;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var st = D.createElement('style'); st.id = 'gip-bdy-css';
+    st.textContent = '#gip-bdy{max-width:1120px;margin:32px auto;padding:0 16px;font-family:"Noto Sans KR",system-ui,sans-serif;color:#0F2A4A}#gip-bdy .in{background:#fff;border:1px solid #dbe3ee;border-radius:20px;overflow:hidden}' +
+      '#gip-bdy .hd{background:#0b1f3a;color:#fff;padding:18px 20px;border-bottom:2px solid #f3d98b}#gip-bdy .hd small{display:block;color:#f3d98b;font-weight:800;font-size:12px;letter-spacing:.08em}#gip-bdy h2{margin:4px 0 4px;font-size:22px;color:#fff;border:0;padding:0}#gip-bdy .hd p{margin:0;color:#cbd5e1;font-size:14px}' +
+      '#gip-bdy .tb{display:flex;gap:6px;overflow-x:auto;padding:12px 20px 0;scrollbar-width:none}#gip-bdy .tb button{flex:none;border:1px solid #dbe3ee;background:#fff;color:#0F2A4A;border-radius:999px;padding:8px 14px;font:700 14px "Noto Sans KR",system-ui,sans-serif;cursor:pointer;min-height:40px}#gip-bdy .tb button[aria-selected=true]{background:#0b1f3a;color:#f3d98b;border-color:#0b1f3a}' +
+      '#gip-bdy .pn{padding:14px 20px 20px;font-size:14.5px;line-height:1.6}#gip-bdy .pn[hidden]{display:none}#gip-bdy .pn h3{margin:0 0 6px;font-size:16px;color:#0F2A4A;border:0;padding:0}#gip-bdy .pn p{margin:0 0 10px;color:#334155}' +
+      '#gip-bdy .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#gip-bdy .bt{display:inline-flex;align-items:center;min-height:40px;border:0;background:#f3d98b;color:#0b1f3a;border-radius:999px;padding:0 16px;font:800 14px "Noto Sans KR",system-ui,sans-serif;text-decoration:none;cursor:pointer}#gip-bdy .bt.o{background:#fff;border:1px solid #0b1f3a}' +
+      '#gip-bdy input,#gip-bdy textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font:500 15px "Noto Sans KR",system-ui,sans-serif;margin:4px 0 8px}#gip-bdy label{font-weight:700;font-size:13.5px}' +
+      '#gip-bdy pre{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font:500 13.5px/1.6 "Noto Sans KR",system-ui,sans-serif;max-height:320px;overflow:auto;margin:8px 0}#gip-bdy ul{margin:4px 0 10px;padding-left:18px}#gip-bdy a.s{color:#1D4ED8;font-weight:700}#gip-bdy .nt{font-size:12px;color:#64748b}';
+    D.head.appendChild(st);
+    var Q = encodeURIComponent(r[2]);
+    var src = r[3].length ? '<ul>' + r[3].map(function (x) { return '<li><a class="s" href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ul>' : '<p>이 주제는 정해진 공식 출처가 없어, AI 답변의 근거를 직접 확인해 주세요.</p>';
+    var T = [['brief', '📡 자동 브리핑'], ['report', '📝 3분 리포트'], ['make', '🤖 내 버디 만들기'], ['listen', '🎧 이 페이지 듣기'], ['src', '🔗 공식 출처']];
+    var h = '<div class="in"><div class="hd"><small>GIP AI 비서실 · 무료</small><h2>' + esc(r[1]) + ' AI 비서실</h2><p>찾아서 모으고, 정리해 보고하고, 대신 일할 AI까지 — 공식 출처를 붙여 드립니다.</p></div><div class="tb" role="tablist">';
+    T.forEach(function (t, i) { h += '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="' + (i ? 'false' : 'true') + '">' + t[1] + '</button>'; });
+    h += '</div>' +
+      '<div class="pn" data-p="brief"><h3>관심 주제를 매일 자동으로 받아 보세요</h3><p>한 번 등록하면 다시 검색하지 않아도 새 소식이 메일로 옵니다(구글 알리미, 무료·본인 계정).</p>' +
+      '<label for="gip-bdy-q">받아 볼 주제</label><input id="gip-bdy-q" value="' + esc(r[2]) + '">' +
+      '<div class="row"><a class="bt" data-al href="https://www.google.com/alerts?q=' + Q + '&hl=ko" target="_blank" rel="noopener">구글 알리미로 매일 받기 →</a><a class="bt o" data-nw href="https://news.google.com/search?q=' + Q + '&hl=ko&gl=KR&ceid=KR:ko" target="_blank" rel="noopener">지금 소식 보기</a></div>' +
+      '<p class="nt">GIP가 고른 오늘의 해설은 「조찬우의 직설」(데일리머니)에서 매일 확인하실 수 있습니다.</p></div>' +
+      '<div class="pn" data-p="report" hidden><h3>3분 맞춤 리포트 — 질문서를 만들어 드립니다</h3><p>세 칸만 채우면 출처·수치·실행표까지 갖춘 리포트를 AI가 쓰도록 질문서를 만들어 드립니다.</p>' +
+      '<label for="gip-bdy-r1">우리 회사·나의 상황</label><input id="gip-bdy-r1" placeholder="예: 경기도 금형 제조 12명">' +
+      '<label for="gip-bdy-r2">알고 싶은 것</label><input id="gip-bdy-r2" placeholder="예: ' + esc(r[1]) + ' 관련 올해 바뀐 점과 우리에게 미치는 영향">' +
+      '<label for="gip-bdy-r3">기간</label><input id="gip-bdy-r3" value="최근 6개월">' +
+      '<div class="row"><button type="button" class="bt" data-mk>리포트 질문서 만들기</button></div><pre data-out hidden></pre><div class="row" data-ai hidden><button type="button" class="bt o" data-cp>복사</button><a class="bt o" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a><a class="bt o" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a class="bt o" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a></div></div>' +
+      '<div class="pn" data-p="make" hidden><h3>코딩 없이 나만의 AI 버디 만들기</h3><p>맡길 일을 한 줄로 쓰면 단계·자료·지켜야 할 규칙을 갖춘 설정문을 만들어 드립니다. Claude 프로젝트·ChatGPT 맞춤 GPT·Gemini 젬의 지침 칸에 붙여 넣으면 됩니다.</p>' +
+      '<label for="gip-bdy-m">맡길 일</label><input id="gip-bdy-m" placeholder="예: 매주 월요일 ' + esc(r[2]) + ' 소식 정리해서 직원 공유용 요약 쓰기">' +
+      '<div class="row"><button type="button" class="bt" data-mb>버디 설정문 만들기</button><button type="button" class="bt o" data-ex>GIP 추천 버디: ' + esc(r[4]) + '</button></div><pre data-out2 hidden></pre><div class="row" data-ai2 hidden><button type="button" class="bt o" data-cp2>복사</button></div></div>' +
+      '<div class="pn" data-p="listen" hidden><h3>이 페이지를 소리로 들어 보세요</h3><p>운전·이동 중에도 이 홈의 핵심을 들을 수 있습니다(기기에 내장된 음성 사용, 무료).</p><div class="row"><button type="button" class="bt" data-sp>▶ 듣기</button><button type="button" class="bt o" data-st>■ 멈춤</button></div><p class="nt" data-sn></p></div>' +
+      '<div class="pn" data-p="src" hidden><h3>이 주제의 공식 출처</h3><p>AI 답변은 아래 공식 사이트에서 한 번 더 확인하세요.</p>' + src + '</div>' +
+      '<p class="nt" style="margin:0 20px 16px">AI가 만든 답은 초안입니다. 돈·계약·세금·건강 관련 결정은 공식 출처와 전문가 확인 후 하세요.</p></div>';
+    var s = D.createElement('section'); s.id = 'gip-bdy'; s.setAttribute('aria-label', 'GIP AI 비서실'); s.innerHTML = h;
+    var $ = function (x) { return s.querySelector(x); };
+    [].forEach.call(s.querySelectorAll('[role=tab]'), function (b) { b.addEventListener('click', function () {
+      [].forEach.call(s.querySelectorAll('[role=tab]'), function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      [].forEach.call(s.querySelectorAll('.pn'), function (p) { p.hidden = p.getAttribute('data-p') !== b.getAttribute('data-t'); }); }); });
+    $('#gip-bdy-q').addEventListener('input', function () { var q = encodeURIComponent(this.value.trim() || r[2]); $('[data-al]').href = 'https://www.google.com/alerts?q=' + q + '&hl=ko'; $('[data-nw]').href = 'https://news.google.com/search?q=' + q + '&hl=ko&gl=KR&ceid=KR:ko'; });
+    var srcTxt = r[3].length ? r[3].map(function (x) { return '- ' + x[0] + ' ' + x[1]; }).join('\n') : '- 공신력 있는 공공기관·언론 자료';
+    function cp(t, b) { var ok = function () { var o = b.textContent; b.textContent = '복사됨 ✓'; setTimeout(function () { b.textContent = o; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {}); else { var ta = D.createElement('textarea'); ta.value = t; D.body.appendChild(ta); ta.select(); try { D.execCommand('copy'); ok(); } catch (x) {} D.body.removeChild(ta); } }
+    $('[data-mk]').addEventListener('click', function () {
+      var a = $('#gip-bdy-r1').value.trim() || '[나의 상황]', b = $('#gip-bdy-r2').value.trim() || ('[' + r[1] + ' 관련 알고 싶은 것]'), c = $('#gip-bdy-r3').value.trim() || '최근 6개월';
+      var t = '너는 ' + r[1] + ' 분야 조사 분석가야. 아래 조건으로 3분 안에 읽을 리포트를 써 줘.\n\n[상황] ' + a + '\n[알고 싶은 것] ' + b + '\n[기간] ' + c + '\n\n[형식]\n1. 한 줄 결론\n2. 핵심 요약 5줄\n3. 현황과 바뀐 점 — 수치마다 출처(기관명·날짜·링크)를 붙이고, 출처가 없는 수치는 쓰지 마\n4. 나에게 미치는 영향: 좋은 점 / 나쁜 점 / 지켜볼 점\n5. 이번 주 할 일 체크리스트 5개\n6. 확인이 더 필요한 것과 물어볼 전문가\n\n[우선 확인할 공식 출처]\n' + srcTxt + '\n\n모르는 것은 모른다고 쓰고, 추측은 "추정"이라고 표시해 줘.';
+      var o = $('[data-out]'); o.textContent = t; o.hidden = false; $('[data-ai]').hidden = false; });
+    $('[data-cp]').addEventListener('click', function () { cp($('[data-out]').textContent, this); });
+    function mkBuddy(task) {
+      return '# 역할\n너는 "' + r[4] + '"야. ' + r[1] + ' 분야에서 아래 일을 맡는다.\n\n# 맡은 일\n' + task + '\n\n# 일하는 순서\n1. 수집: 아래 출처와 내가 준 자료에서 관련 내용만 모은다\n2. 정리: 사실과 의견을 나누고, 날짜·숫자·출처를 붙인다\n3. 초안: 결과물을 쉬운 말로 짧게 쓴다(첫 줄에 결론)\n4. 점검: 숫자·날짜·이름을 한 번 더 확인하고, 불확실한 부분을 표시한다\n5. 보고: 마지막에 "내가 확인할 것 3가지"를 붙인다\n\n# 참고할 출처\n' + srcTxt + '\n\n# 지킬 규칙\n- 출처 없는 숫자를 만들지 않는다\n- 돈·계약·세금·법률·건강 결정은 대신 하지 않고, 확인할 전문가를 알려 준다\n- 돈을 보내거나 외부로 메시지를 보내는 일은 내 승인 없이 하지 않는다\n- 개인정보는 꼭 필요한 만큼만 다룬다\n\n# 말투\n존댓말, 짧은 문장, 표와 목록 위주';
+    }
+    $('[data-mb]').addEventListener('click', function () { var o = $('[data-out2]'); o.textContent = mkBuddy($('#gip-bdy-m').value.trim() || ('매주 ' + r[2] + ' 소식을 모아 요약하고 우리 회사에 필요한 할 일을 정리한다')); o.hidden = false; $('[data-ai2]').hidden = false; });
+    $('[data-ex]').addEventListener('click', function () { $('#gip-bdy-m').value = '매주 ' + r[2] + ' 관련 새 소식을 모아 우리 회사에 미치는 영향과 할 일을 정리한다'; $('[data-mb]').click(); });
+    $('[data-cp2]').addEventListener('click', function () { cp($('[data-out2]').textContent, this); });
+    var sn = $('[data-sn]');
+    $('[data-sp]').addEventListener('click', function () {
+      if (!('speechSynthesis' in window)) { sn.textContent = '이 브라우저는 소리 읽기를 지원하지 않습니다.'; return; }
+      var parts = []; var md = D.querySelector('meta[name=description]'); var h1 = D.querySelector('h1');
+      if (h1) parts.push(h1.textContent.trim()); if (md) parts.push(md.getAttribute('content'));
+      [].forEach.call(D.querySelectorAll('main h2, main h3, section > h2'), function (x, i) { if (i < 12 && !x.closest('#gip-bdy,#gip-hub,nav,footer')) parts.push(x.textContent.trim()); });
+      var txt = parts.join('. ').replace(/\s+/g, ' ').slice(0, 1800); speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt); u.lang = 'ko-KR'; u.rate = 1; var v = speechSynthesis.getVoices().filter(function (x) { return /ko/i.test(x.lang); })[0]; if (v) u.voice = v;
+      u.onend = function () { sn.textContent = '다 읽었습니다.'; }; speechSynthesis.speak(u); sn.textContent = '읽는 중… (이 페이지 제목과 소제목 위주)'; });
+    $('[data-st]').addEventListener('click', function () { if ('speechSynthesis' in window) speechSynthesis.cancel(); sn.textContent = '멈췄습니다.'; });
+    var at = D.getElementById('gip-ai1') || D.getElementById('gip-pricebox') || D.getElementById('gip-fambanner') || (function () { var f = D.querySelectorAll('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
+    if (at && at.parentNode) at.parentNode.insertBefore(s, at); else (D.querySelector('main') || D.body).appendChild(s);
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
