@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-20 07:12 KST",
+ "checkedAt": "2026-12-20 08:09 KST",
  "sharedVersion": "1.43",
- "pass": 38,
+ "pass": 35,
  "total": 40,
  "results": [
   {
@@ -86,7 +86,7 @@
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
      "gaps": [
       [
-       6163,
+       6190,
        119
       ]
      ],
@@ -231,17 +231,26 @@
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       4359,
+       114
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -790,10 +799,14 @@
    ],
    "menu": {
     "total": 20,
-    "bad": []
+    "bad": [
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -2868)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/20 문제: 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -2868)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/meditour",
@@ -1108,10 +1121,14 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6313)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/40 문제: 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6313)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kwave/",
@@ -1119,8 +1136,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "d1ffdba412bf",
-    "live": "d1ffdba412bf"
+    "raw": "afc18bb4cb26",
+    "live": "afc18bb4cb26"
    },
    "views": [
     {
