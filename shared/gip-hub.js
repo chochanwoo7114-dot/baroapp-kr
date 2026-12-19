@@ -14,7 +14,7 @@
     ['뉴스엔진','https://newsengineai.com','보도자료 홍보 IR 언론 기사'],
     ['마이이북스토어','https://chochanwoo7114-dot.github.io/gip-reserve/?p='+encodeURIComponent('마이이북스토어'),'책 전자책 BOOK STORE 서점'],
     ['바로앱','https://baroapp.kr','계산기 웹 앱 도구 무료'],
-    ['남는장사','https://www.gipax.kr/margin/','납품단가 연동 원가 고정비 절감 공동 거래'],['함께사요','https://www.gipax.kr/together/','공동구매 같이 사기 묶음 견적'],['재고현금','https://www.gipax.kr/stock/','재고 처분 악성재고 창고'],['반나절임원','https://www.gipax.kr/halfday/','임원 재무 마케팅 경영 자문'],['수출길','https://www.gipax.kr/export/','수출 해외 바이어 수출바우처'],['평판도움','https://www.gipax.kr/review/','리뷰 별점 답글 평판'],['이음','https://www.gipax.kr/ieum/','승계 가업승계 매각 후계자'],['사장님 공부방','https://www.gipax.kr/ceoclass/','대표 교육 경영 수업 AI'],
+    ['남는장사','https://www.gipax.kr/margin/','납품단가 연동 원가 고정비 절감 공동 거래'],['단가도움(남는장사)','https://www.gipax.kr/margin/#link','납품단가 연동제 원재료 에너지경비 단가 인상'],['절감도움(남는장사)','https://www.gipax.kr/margin/#save','고정비 절감 전기요금 통신비 카드 수수료 성과 보수'],['서로사줘(남는장사)','https://www.gipax.kr/margin/#trade','중소기업 거래 연결 판로 팝니다 삽니다'],['함께사요','https://www.gipax.kr/together/','공동구매 같이 사기 묶음 견적'],['재고현금','https://www.gipax.kr/stock/','재고 처분 악성재고 창고'],['반나절임원','https://www.gipax.kr/halfday/','임원 재무 마케팅 경영 자문'],['수출길','https://www.gipax.kr/export/','수출 해외 바이어 수출바우처'],['평판도움','https://www.gipax.kr/review/','리뷰 별점 답글 평판'],['이음','https://www.gipax.kr/ieum/','승계 가업승계 매각 후계자'],['사장님 공부방','https://www.gipax.kr/ceoclass/','대표 교육 경영 수업 AI'],
     ['용돈학교','https://kidsmoneyai.com','어린이 용돈 금융 교육 부모'],
     ['보조24','https://bojo24.co.kr','지원금 정부 혜택 조회 가구'],
     ['정책자금','https://policyfund.co.kr','기업 정책자금 지원금 대출 사업계획서'],
