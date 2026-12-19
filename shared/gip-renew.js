@@ -280,6 +280,7 @@
   // 39개 사이트 공통 운영 원칙 — 1인 유니콘 12조건(대표 지시 2026-12-18)
   function solo12() {
     if (/^\/safety(\/|$)/.test(location.pathname)) return; // 안전도움에는 넣지 않음(대표 지시 2026-12-18)
+    if (/^\/(together|stock|halfday|export|review|ieum|ceoclass)(\/|$)/.test(location.pathname)) return; // 추가 7개 홈은 상담 지원만(2026-12-19)
     if (D.getElementById('gip-solo12') || D.getElementById('solo12') || (!D.getElementById('grn-help') && !D.getElementById('gip-hye'))) return;
     var s = D.createElement('section'); s.id = 'gip-solo12'; s.setAttribute('aria-labelledby', 'gip-solo12-h');
     s.innerHTML = '<h2 id="gip-solo12-h">창업자 1명 + AI 에이전트 군단 — 마케팅 없이 유니콘으로 키우는 12가지 조건</h2><p class="s12-l">GIP 39개 사이트는 이 12가지 조건을 공통 운영 원칙으로 씁니다. 상품은 결국 <b>신뢰</b>입니다.</p><h3>신뢰를 상품으로</h3><ol class="s12-g" start="1"><li><i>01</i><b>결과를 먼저 보여 주기</b><span>결제 전에 고객이 직접 써 보게 합니다. 무료 체험이 곧 영업사원입니다.</span></li><li><i>02</i><b>숫자는 공개, 모르면 모른다고</b><span>지어낸 숫자 없이 출처와 한계를 함께 밝힙니다.</span></li><li><i>03</i><b>창업자의 이력이 보증서</b><span>확인할 수 있는 경력·성과·저서를 앞에 둡니다.</span></li><li><i>04</i><b>AI가 만들고 사람이 책임</b><span>위험한 일은 안내와 판단을 나누고 최종 확인은 사람이 합니다.</span></li></ol><h3>1명이 군단을 지휘</h3><ol class="s12-g" start="5"><li><i>05</i><b>업무를 에이전트 단위로</b><span>개발·응대·콘텐츠·정산을 전담 에이전트에 맡기고 창업자는 방향·승인·품질만 잡습니다.</span></li><li><i>06</i><b>자동 검증이 사람을 대신</b><span>같은 기준표로 기계가 먼저 걸러 1명이 수백 개 결과물을 감당합니다.</span></li><li><i>07</i><b>두 번 나오면 시스템으로</b><span>반복되는 일은 바로 프로그램·템플릿으로 만듭니다.</span></li><li><i>08</i><b>고정비는 0에 가깝게</b><span>사무실·인건비·유료 도구를 최소화해 손익분기점을 낮춥니다.</span></li></ol><h3>광고 없이 성장</h3><ol class="s12-g" start="9"><li><i>09</i><b>고객이 고객을 데려오게</b><span>결과물 자체가 공유되게 만들고 추천 보상은 투명하게 운영합니다.</span></li><li><i>10</i><b>콘텐츠가 영업을 대신</b><span>매일의 글·분석·영상이 쌓여 검색과 신뢰가 됩니다.</span></li><li><i>11</i><b>좁게 1등, 옆으로 복제</b><span>한 업종의 한 문제를 끝까지 해결한 뒤 이웃 업종으로 옮겨 갑니다.</span></li><li><i>12</i><b>처음부터 세계 시장</b><span>다국어·해외 결제·해외 계약서를 초기에 넣어 둡니다.</span></li></ol><p class="s12-n">유니콘은 기업가치 1조 원 이상의 비상장 기업을 말합니다. 위 조건은 가능성을 높이는 설계도이며 유니콘 달성을 보장하지 않습니다. <a href="https://www.gipax.kr/unicorn/#solo12">유니콘패스에서 자세히 보기 →</a></p>';
@@ -290,6 +291,18 @@
   function bottom() {
     try { solo12(); } catch (e) {}
     var have = BOTTOM.map(function (x) { return [x[1], D.getElementById(x[0])]; }).filter(function (x) { return x[1] && !x[1].closest('.grn'); });
+    // 2026-12-19 대표 지시: 추가 7개 홈은 '이용 안내 · 고객 지원' 메뉴에 '상담 지원'만 노출
+    var ONLY = /^\/(together|stock|halfday|export|review|ieum|ceoclass)(\/|$)/.test(location.pathname) && location.hostname.replace(/^www\./, '') === 'gipax.kr';
+    if (ONLY) {
+      if (!D.getElementById('grn-only-css')) { var oc = D.createElement('style'); oc.id = 'grn-only-css'; oc.textContent = '#gip-solo12,#gip-hye,#gph-sec,#gip-sub,#gip-sec{display:none!important}'; D.head.appendChild(oc); }
+      BOTTOM.forEach(function (x) { if (x[0] !== 'gip-intake') { var e = D.getElementById(x[0]); if (e && !e.closest('#grn-help')) rm(e); } });
+      var old1 = D.getElementById('grn-help');
+      if (old1) { [].forEach.call(old1.querySelectorAll('.grn-p > *'), function (n) { if (n.id === 'gip-intake') old1.parentNode.insertBefore(n, old1); }); rm(old1); }
+      var ik = D.getElementById('gip-intake'); if (!ik) return;
+      var mk1 = D.createComment('grn'); ik.parentNode.insertBefore(mk1, ik);
+      var b1 = makeBox('이용 안내 · 고객 지원', [['상담 지원', [ik], '상담 지원']]); b1.id = 'grn-help';
+      mk1.parentNode.insertBefore(b1, mk1); rm(mk1); return;
+    }
     if (have.length < 2) return;
     var first = have[0][1], parent = first.parentNode, mark = D.createComment('grn');
     parent.insertBefore(mark, first);
