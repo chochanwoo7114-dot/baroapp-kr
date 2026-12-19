@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR 코드 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="홈페이지 주소·와이파이·전화번호·글을 넣으면 휴대폰 카메라로 찍으면 바로 열리는 QR 코드를 만들어 PNG로 내려받게 해 줍니다. 가게 메뉴판·명함·전단지에 넣기 좋습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/qr/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="QR 코드 만들기 — 설치 없이 바로"><meta property="og:description" content="홈페이지 주소·와이파이·전화번호·글을 넣으면 휴대폰 카메라로 찍으면 바로 열리는 QR 코드를 만들어 PNG로 내려받게 해 줍니다. 가게 메뉴판·명함·전단지에 넣기 좋습니다."><meta property="og:url" content="https://baroapp.kr/apps/qr/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR 코드 만들기 — 바로앱", "url": "https://baroapp.kr/apps/qr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="qr">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>QR 코드 만들기</h1><p>홈페이지 주소·와이파이·전화번호·글을 넣으면 휴대폰 카메라로 찍으면 바로 열리는 QR 코드를 만들어 PNG로 내려받게 해 줍니다. 가게 메뉴판·명함·전단지에 넣기 좋습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ty">무엇을 담을까요?</label><select id="ty"><option value="url">홈페이지·링크 주소</option><option value="wifi">와이파이 접속</option><option value="tel">전화 걸기</option><option value="text">그냥 글</option></select></div>
+<div class="field" id="fu"><label for="u" id="ul">주소</label><input id="u" value="https://baroapp.kr/"></div></div>
+<div class="row2" id="fw" hidden><div class="field"><label for="ws">와이파이 이름</label><input id="ws" value="BARO_WIFI"></div>
+<div class="field"><label for="wp">비밀번호</label><input id="wp" value="" placeholder="비밀번호(없으면 비워 두세요)"></div></div>
+<div class="row2"><div class="field"><label for="ec">손상 복원력</label><select id="ec"><option value="0">낮음(L) — 가장 단순</option><option value="1" selected>보통(M)</option><option value="2">높음(Q)</option><option value="3">매우 높음(H) — 인쇄물 추천</option></select></div>
+<div class="field"><label for="px">이미지 크기</label><select id="px"><option>256</option><option selected>512</option><option>1024</option></select></div></div>
+<div class="row2"><div class="field"><label for="fg">QR 색</label><input id="fg" type="color" value="#0F2347" style="height:46px;padding:4px"></div>
+<div class="field"><label for="bg">바탕 색</label><input id="bg" type="color" value="#FFFFFF" style="height:46px;padding:4px"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">QR 코드는 이 브라우저 안에서 표준(ISO/IEC 18004) 방식으로 만들어지며 담은 내용은 서버로 보내지 않습니다. 인쇄·배포 전에 여러 휴대폰으로 찍어 제대로 열리는지 확인하세요. 와이파이 비밀번호를 담은 QR은 아무나 볼 수 있는 곳에 붙이지 마세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var QR=(function(){
+var EC=[[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],[-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+var NB=[[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],[-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],[-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+var FB=[1,0,3,2];
+function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z&255;}
+function dvs(d){var r=[],i,j;for(i=0;i<d-1;i++)r.push(0);r.push(1);var rt=1;for(i=0;i<d;i++){for(j=0;j<r.length;j++){r[j]=mul(r[j],rt);if(j+1<r.length)r[j]^=r[j+1];}rt=mul(rt,2);}return r;}
+function rem(data,dv){var r=dv.map(function(){return 0});data.forEach(function(b){var f=b^r.shift();r.push(0);dv.forEach(function(c,i){r[i]^=mul(c,f)})});return r;}
+function raw(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+function ndc(v,e){return Math.floor(raw(v)/8)-EC[e][v]*NB[e][v];}
+return function(bytes,e){var v,cc,i,j;for(v=1;v<=40;v++){cc=v<10?8:16;if(4+cc+bytes.length*8<=ndc(v,e)*8)break;}if(v>40)return null;
+var bits=[];function ap(val,len){for(var q=len-1;q>=0;q--)bits.push((val>>>q)&1);}
+ap(4,4);ap(bytes.length,cc);for(i=0;i<bytes.length;i++)ap(bytes[i],8);var cap=ndc(v,e)*8;ap(0,Math.min(4,cap-bits.length));ap(0,(8-bits.length%8)%8);for(var p=0xEC;bits.length<cap;p^=0xEC^0x11)ap(p,8);
+var data=[];for(i=0;i<bits.length;i+=8){var b=0;for(j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+var nb=NB[e][v],el=EC[e][v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),dv=dvs(el),blocks=[],k=0;
+for(i=0;i<nb;i++){var d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;var ec=rem(d,dv);if(i<ns)d.push(0);blocks.push(d.concat(ec));}
+var all=[];for(i=0;i<blocks[0].length;i++)for(j=0;j<nb;j++)if(i!=sl-el||j>=ns)all.push(blocks[j][i]);
+var N=v*4+17,M=[],F=[];for(i=0;i<N;i++){M.push([]);F.push([]);for(j=0;j<N;j++){M[i].push(false);F[i].push(false);}}
+function set(x,y,dk){M[y][x]=dk;F[y][x]=true;}
+for(i=0;i<N;i++){set(6,i,i%2==0);set(i,6,i%2==0);}
+function finder(x,y){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var ds=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<N&&yy>=0&&yy<N)set(xx,yy,ds!=2&&ds!=4);}}
+finder(3,3);finder(N-4,3);finder(3,N-4);
+var al=[];if(v>1){var na=Math.floor(v/7)+2,st=v==32?26:Math.ceil((v*4+4)/(na*2-2))*2;al=[6];for(var pos=N-7;al.length<na;pos-=st)al.splice(1,0,pos);}
+for(i=0;i<al.length;i++)for(j=0;j<al.length;j++){if((i==0&&j==0)||(i==0&&j==al.length-1)||(i==al.length-1&&j==0))continue;for(var ay=-2;ay<=2;ay++)for(var ax=-2;ax<=2;ax++)set(al[i]+ax,al[j]+ay,Math.max(Math.abs(ax),Math.abs(ay))!=1);}
+function fmt(mk){var d=FB[e]<<3|mk,r=d,q;for(q=0;q<10;q++)r=(r<<1)^((r>>>9)*0x537);var bb=(d<<10|r)^0x5412;function g(q){return((bb>>>q)&1)!=0}
+for(q=0;q<=5;q++)set(8,q,g(q));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(q=9;q<15;q++)set(14-q,8,g(q));
+for(q=0;q<8;q++)set(N-1-q,8,g(q));for(q=8;q<15;q++)set(8,N-15+q,g(q));set(8,N-8,true);}
+fmt(0);
+if(v>=7){var vr=v;for(i=0;i<12;i++)vr=(vr<<1)^((vr>>>11)*0x1F25);var vb=v<<12|vr;for(i=0;i<18;i++){var bt=((vb>>>i)&1)!=0,a=N-11+i%3,c=Math.floor(i/3);set(a,c,bt);set(c,a,bt);}}
+var idx=0;for(var rt=N-1;rt>=1;rt-=2){if(rt==6)rt=5;for(var vt=0;vt<N;vt++)for(j=0;j<2;j++){var x=rt-j,up=((rt+1)&2)==0,y=up?N-1-vt:vt;if(!F[y][x]&&idx<all.length*8){M[y][x]=((all[idx>>>3]>>>(7-(idx&7)))&1)!=0;idx++;}}}
+function mask(m){for(var y=0;y<N;y++)for(var x=0;x<N;x++){if(F[y][x])continue;var iv;switch(m){case 0:iv=(x+y)%2==0;break;case 1:iv=y%2==0;break;case 2:iv=x%3==0;break;case 3:iv=(x+y)%3==0;break;case 4:iv=(Math.floor(x/3)+Math.floor(y/2))%2==0;break;case 5:iv=x*y%2+x*y%3==0;break;case 6:iv=(x*y%2+x*y%3)%2==0;break;default:iv=((x+y)%2+x*y%3)%2==0;}if(iv)M[y][x]=!M[y][x];}}
+function pen(){var p=0,x,y,run,dk=0;for(y=0;y<N;y++){run=1;for(x=1;x<N;x++){if(M[y][x]==M[y][x-1]){run++;if(run==5)p+=3;else if(run>5)p++;}else run=1;}}
+for(x=0;x<N;x++){run=1;for(y=1;y<N;y++){if(M[y][x]==M[y-1][x]){run++;if(run==5)p+=3;else if(run>5)p++;}else run=1;}}
+for(y=0;y<N-1;y++)for(x=0;x<N-1;x++){var c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])p+=3;}
+for(y=0;y<N;y++)for(x=0;x<N;x++)if(M[y][x])dk++;var t=N*N;p+=Math.max(0,Math.ceil(Math.abs(dk*20-t*10)/t)-1)*10;return p;}
+var best=0,bp=1e9;for(var m=0;m<8;m++){mask(m);fmt(m);var pp=pen();if(pp<bp){bp=pp;best=m;}mask(m);}
+mask(best);fmt(best);return {size:N,mod:M,ver:v};};})();
+window.QR=QR;
+var LB={url:['주소','https://baroapp.kr/'],tel:['전화번호','010-0000-0000'],text:['담을 글','바로앱에서 만든 QR 코드예요']},U=null;
+function wesc(s){return s.replace(/([\\;,:"])/g,'\\$1')}
+function payload(){var t=$('ty').value;if(t==='wifi'){var s=$('ws').value.trim(),p=$('wp').value;return s?'WIFI:T:'+(p?'WPA':'nopass')+';S:'+wesc(s)+';'+(p?'P:'+wesc(p)+';':'')+';':'';}var u=$('u').value.trim();if(t==='tel')return u?'tel:'+u.replace(/[^0-9+]/g,''):'';return u;}
+$('ty').addEventListener('change',function(){var t=this.value;$('fw').hidden=t!=='wifi';$('fu').hidden=t==='wifi';if(LB[t]){$('ul').textContent=LB[t][0];$('u').value=LB[t][1];}run();});
+function run(){var s=payload(),o=$('out');if(!s){o.innerHTML='담을 내용을 넣어 주세요.';window._r='';return;}
+var by=new TextEncoder().encode(s);if(by.length>1200){o.innerHTML='글이 너무 길어요(1,200바이트 이하). 긴 글은 주소로 바꿔 담으세요.';window._r='';return;}
+var q=QR(Array.prototype.slice.call(by),+$('ec').value);if(!q){o.innerHTML='이 복원력으로는 담을 수 없는 길이예요. 복원력을 낮추거나 글을 줄여 주세요.';window._r='';return;}
+var px=+$('px').value,n=q.size+8,sc=Math.max(1,Math.ceil(px/n)),c=document.createElement('canvas');c.width=c.height=n*sc;var x=c.getContext('2d');x.fillStyle=$('bg').value;x.fillRect(0,0,c.width,c.height);x.fillStyle=$('fg').value;
+for(var yy=0;yy<q.size;yy++)for(var xx=0;xx<q.size;xx++)if(q.mod[yy][xx])x.fillRect((xx+4)*sc,(yy+4)*sc,sc,sc);
+function lum(h){var v=parseInt(h.slice(1),16);return ((v>>16)&255)*0.299+((v>>8)&255)*0.587+(v&255)*0.114}var warn=lum($('fg').value)>lum($('bg').value)-90;
+c.toBlob(function(b){if(!b)return;if(U)URL.revokeObjectURL(U);U=URL.createObjectURL(b);
+o.innerHTML='<div>'+BARO.esc(s.length>60?s.slice(0,60)+'…':s)+'</div><div class="big">QR 코드 완성 · '+c.width+'px</div><div>버전 '+q.ver+' ('+q.size+'×'+q.size+'칸) · '+by.length+'바이트</div>'+(warn?'<div>⚠ QR 색이 바탕보다 충분히 진하지 않아 안 찍힐 수 있어요. 진한 색 QR + 밝은 바탕을 쓰세요.</div>':'')+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U+'" download="qr_'+c.width+'.png">⬇ QR 이미지 내려받기</a></p><img src="'+U+'" alt="만든 QR 코드" style="width:220px;max-width:100%;height:auto;image-rendering:pixelated;display:block;border-radius:8px">'+
+'<p>인쇄하기 전에 휴대폰 카메라로 꼭 한 번 찍어 보세요. 링크에 유입 꼬리표를 달려면 <a href="/apps/utm/">UTM 추적 링크 만들기</a>, 명함용 연락처 파일은 <a href="/apps/vcard/">연락처 파일 만들기</a>를 쓰세요.</p>';
+window._r='QR 코드를 1초 만에 만들었어요 — 카메라로 찍으면 '+(s.length>40?s.slice(0,40)+'…':s);},'image/png');}
+['u','ws','wp','ec','px','fg','bg'].forEach(function(i){$(i).addEventListener('input',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 QR 코드 만들기 https://baroapp.kr/apps/qr/');};
+$('shareBtn').onclick=function(){BARO.share('QR 코드 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

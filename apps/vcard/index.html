@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연락처 파일(vCard) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="이름·회사·직함·전화·이메일·주소를 채우면 휴대폰 연락처에 한 번에 저장되는 연락처 파일(.vcf)을 만들어 내려받게 해 줍니다. 문자·메일로 보내거나 QR 코드에 담아 명함 대신 쓸 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/vcard/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="연락처 파일(vCard) 만들기 — 설치 없이 바로"><meta property="og:description" content="이름·회사·직함·전화·이메일·주소를 채우면 휴대폰 연락처에 한 번에 저장되는 연락처 파일(.vcf)을 만들어 내려받게 해 줍니다. 문자·메일로 보내거나 QR 코드에 담아 명함 대신 쓸 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/vcard/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연락처 파일(vCard) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/vcard/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="vcard">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>연락처 파일(vCard) 만들기</h1><p>이름·회사·직함·전화·이메일·주소를 채우면 휴대폰 연락처에 한 번에 저장되는 연락처 파일(.vcf)을 만들어 내려받게 해 줍니다. 문자·메일로 보내거나 QR 코드에 담아 명함 대신 쓸 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ln">성</label><input id="ln" value="김"></div>
+<div class="field"><label for="fn">이름</label><input id="fn" value="바로"></div></div>
+<div class="row2"><div class="field"><label for="og">회사·가게</label><input id="og" value="바로상회"></div>
+<div class="field"><label for="ti">직함</label><input id="ti" value="대표"></div></div>
+<div class="row2"><div class="field"><label for="mo">휴대폰</label><input id="mo" inputmode="tel" value="010-0000-0000"></div>
+<div class="field"><label for="tw">회사 전화(선택)</label><input id="tw" inputmode="tel" value=""></div></div>
+<div class="row2"><div class="field"><label for="em">이메일</label><input id="em" inputmode="email" value="hello@example.com"></div>
+<div class="field"><label for="ur">홈페이지(선택)</label><input id="ur" value="https://baroapp.kr"></div></div>
+<div class="field"><label for="ad">주소(선택)</label><input id="ad" value=""></div>
+<div class="field"><label for="nt">메모(선택)</label><input id="nt" value="" placeholder="예: 12월 박람회에서 만남"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">연락처 파일은 이 브라우저 안에서만 만들어지고 서버로 보내지 않습니다. 대부분의 아이폰·안드로이드·아웃룩·지메일이 vCard 3.0 형식을 읽지만, 기기에 따라 일부 항목이 다르게 보일 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var U=null;function e(s){return String(s).trim().replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1')}
+function v(i){return $(i).value.trim()}
+function run(){var o=$('out'),ln=v('ln'),fn=v('fn'),full=ln+fn;if(/[A-Za-z]/.test(ln+fn)&&ln&&fn)full=fn+' '+ln;
+if(!full){o.innerHTML='이름을 넣어 주세요.';window._r='';return;}
+if(!v('mo')&&!v('tw')&&!v('em')){o.innerHTML='전화번호나 이메일을 하나 이상 넣어 주세요.';window._r='';return;}
+var L=['BEGIN:VCARD','VERSION:3.0','N:'+e(ln)+';'+e(fn)+';;;','FN:'+e(full)],n=0;
+if(v('og')){L.push('ORG:'+e(v('og')));n++}if(v('ti')){L.push('TITLE:'+e(v('ti')));n++}if(v('mo')){L.push('TEL;TYPE=CELL:'+v('mo').replace(/[^0-9+\-]/g,''));n++}if(v('tw')){L.push('TEL;TYPE=WORK:'+v('tw').replace(/[^0-9+\-]/g,''));n++}
+if(v('em')){L.push('EMAIL;TYPE=INTERNET:'+e(v('em')));n++}if(v('ur')){L.push('URL:'+v('ur'));n++}if(v('ad')){L.push('ADR;TYPE=WORK:;;'+e(v('ad'))+';;;;');n++}if(v('nt')){L.push('NOTE:'+e(v('nt')));n++}
+L.push('END:VCARD');var txt=L.join('\r\n')+'\r\n',warn=v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))?'<div>⚠ 이메일 형식을 다시 확인해 주세요.</div>':'';
+if(U)URL.revokeObjectURL(U);U=URL.createObjectURL(new Blob([txt],{type:'text/vcard;charset=utf-8'}));var fnm=(full.replace(/\s+/g,'_')||'contact')+'.vcf',who=full+(v('og')?' · '+v('og'):'')+(v('ti')?' '+v('ti'):'');
+o.innerHTML='<div>'+BARO.esc(who)+'</div><div class="big">연락처 파일 완성 · 항목 '+(n+1)+'개</div>'+warn+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U+'" download="'+BARO.esc(fnm)+'">⬇ '+BARO.esc(fnm)+' 내려받기</a></p>'+
+'<pre style="white-space:pre-wrap;word-break:break-all;background:#fff;border-radius:10px;padding:12px;font-size:13px;margin:0">'+BARO.esc(txt)+'</pre>'+
+'<p>받는 사람이 파일을 누르면 연락처에 바로 저장돼요. 위 글을 복사해 <a href="/apps/qr/">QR 코드 만들기</a>의 ‘그냥 글’에 넣으면 찍기만 해도 저장되는 QR 명함이 되고, 메일 끝에는 <a href="/apps/signature/">이메일 서명</a>을 붙여 보세요.</p>';
+window._r=who+' 연락처 파일(vCard)을 1분 만에 만들었어요\n\n'+txt;}
+['ln','fn','og','ti','mo','tw','em','ur','ad','nt'].forEach(function(i){$(i).addEventListener('input',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연락처 파일(vCard) 만들기 https://baroapp.kr/apps/vcard/');};
+$('shareBtn').onclick=function(){BARO.share('연락처 파일(vCard) 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

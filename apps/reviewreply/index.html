@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리뷰 답글 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="가게 이름·업종·별점과 손님 리뷰를 붙여 넣으면 칭찬한 점과 아쉬운 점을 골라 짚은 사장님 답글을 정중한·따뜻한·짧은 세 가지 말투로 만들어 줍니다. 배달앱·네이버 플레이스·쇼핑몰 리뷰에 바로 붙여 넣으세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/reviewreply/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="리뷰 답글 만들기 — 설치 없이 바로"><meta property="og:description" content="가게 이름·업종·별점과 손님 리뷰를 붙여 넣으면 칭찬한 점과 아쉬운 점을 골라 짚은 사장님 답글을 정중한·따뜻한·짧은 세 가지 말투로 만들어 줍니다. 배달앱·네이버 플레이스·쇼핑몰 리뷰에 바로 붙여 넣으세요."><meta property="og:url" content="https://baroapp.kr/apps/reviewreply/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "리뷰 답글 만들기 — 바로앱", "url": "https://baroapp.kr/apps/reviewreply/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="reviewreply">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>리뷰 답글 만들기</h1><p>가게 이름·업종·별점과 손님 리뷰를 붙여 넣으면 칭찬한 점과 아쉬운 점을 골라 짚은 사장님 답글을 정중한·따뜻한·짧은 세 가지 말투로 만들어 줍니다. 배달앱·네이버 플레이스·쇼핑몰 리뷰에 바로 붙여 넣으세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로식당"></div>
+<div class="field"><label for="ty">업종</label><select id="ty"><option value="food">음식점·배달</option><option value="cafe">카페·디저트</option><option value="shop">온라인 쇼핑몰</option><option value="beauty">미용·뷰티</option><option value="stay">숙박·펜션</option><option value="edu">학원·교육</option></select></div></div>
+<div class="field"><label>손님 별점</label><div class="chips" id="st"></div></div>
+<div class="field"><label for="rv">손님 리뷰 붙여 넣기</label><textarea id="rv" style="min-height:90px">음식은 정말 맛있었는데 배달이 좀 늦었어요. 양은 많아서 좋았어요!</textarea></div>
+<div class="field"><label for="sg">끝인사·서명</label><input id="sg" value="바로식당 사장 드림"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">리뷰 속 표현을 찾아 문장을 조합하는 간이 도구이며 리뷰 내용은 서버로 보내지 않습니다. 보상·환불을 약속하는 문장은 넣지 않았으니 필요하면 가게 방침에 맞게 직접 덧붙이세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var S=4;$('st').innerHTML=[5,4,3,2,1].map(function(n){return '<button type="button" class="chip" data-n="'+n+'" aria-pressed="'+(n===S)+'">'+'★'.repeat(n)+'</button>'}).join('');
+$('st').onclick=function(e){var b=e.target.closest('button');if(!b)return;S=+b.dataset.n;[].forEach.call($('st').children,function(c){c.setAttribute('aria-pressed',c===b)});run();};
+var PR=[[/맛있|맛나|존맛|맛집/,'맛있게 드셨다니'],[/친절|상냥/,'친절하다고 느껴 주셔서'],[/깨끗|청결|깔끔/,'깔끔하다고 말씀해 주셔서'],[/양.{0,4}(많|넉넉|푸짐)|푸짐|넉넉/,'넉넉하다고 해 주셔서'],[/빠르|빨리|금방/,'빨랐다고 해 주셔서'],[/예쁘|이쁘|예뻐|이뻐/,'예쁘다고 해 주셔서'],[/가성비|저렴|합리/,'가격까지 좋게 봐 주셔서'],[/분위기|인테리어|뷰|전망/,'분위기를 좋게 봐 주셔서'],[/재방문|또 (올|갈|시킬|주문|살)|단골|재주문|재구매/,'또 찾아 주신다니']];
+var CP=[[/늦|지연|오래 걸|한참/,'늦어진 점','준비·전달 시간을 다시 점검해 더 빨리 전해 드리겠습니다'],[/식었|식어|차갑|미지근/,'식어서 도착한 점','포장과 전달 방식을 바꿔 따뜻하게 드실 수 있게 하겠습니다'],[/너무 짜|짜요|짰|짜서|싱거|맛없|별로|비려|느끼/,'맛이 기대에 못 미친 점','맛과 간을 다시 꼼꼼히 점검하겠습니다'],[/불친절|태도|무뚝뚝|퉁명/,'응대가 불편하셨던 점','모든 직원이 다시 한번 응대를 점검하겠습니다'],[/양.{0,4}(적|작)|부실/,'양이 아쉬우셨던 점','양과 구성을 다시 살펴보겠습니다'],[/비싸|비쌈/,'가격이 부담되셨던 점','가격에 맞는 만족을 드리도록 구성을 고민하겠습니다'],[/더럽|위생|머리카락|이물|벌레/,'위생 문제로 불쾌하셨던 점','위생 관리를 즉시 다시 점검하겠습니다'],[/누락|빠졌|빠져|안 왔|안왔|오배송|잘못 (왔|와)/,'빠지거나 잘못 간 점','보내기 전 확인 단계를 하나 더 두겠습니다'],[/파손|깨져|깨짐|터져|찌그러/,'파손되어 도착한 점','포장을 더 튼튼하게 바꾸겠습니다'],[/사이즈|치수|안 맞|작아요|커요/,'사이즈가 맞지 않았던 점','상세 안내의 사이즈 정보를 더 자세히 적겠습니다'],[/시끄|소음|좁/,'머무시는 동안 불편하셨던 점','공간과 환경을 다시 살펴보겠습니다']];
+var VN={food:'음식',cafe:'메뉴',shop:'상품',beauty:'시술',stay:'숙소',edu:'수업'};
+function run(){var nm=$('nm').value.trim()||'저희 가게',rv=$('rv').value,ty=$('ty').value,sg=$('sg').value.trim(),o=$('out');
+var p=PR.filter(function(x){return x[0].test(rv)}).map(function(x){return x[1]}),c=CP.filter(function(x){return x[0].test(rv)});
+var t1,t2,t3,thx=p.length?p.slice(0,2).join(', ')+' 정말 감사합니다.':'소중한 리뷰 남겨 주셔서 감사합니다.';
+var sorry=c.length?c.map(function(x){return x[1]}).slice(0,2).join('과 ')+' 진심으로 죄송합니다. '+c.slice(0,2).map(function(x){return x[2]}).join(' 또한 ')+'.':'';
+if(S>=4){t1='안녕하세요, '+nm+'입니다. '+thx+(sorry?' 다만 '+sorry:'')+' 다음에도 만족하실 수 있도록 늘 같은 마음으로 준비하겠습니다.';
+t2='고객님, 리뷰 읽고 힘이 났어요 😊 '+thx+(sorry?' '+c[0][1]+'은 정말 죄송해요. 꼭 고칠게요!':'')+' 또 뵐 날 기다릴게요!';
+t3=(p.length?p[0]+' 감사합니다!':'감사합니다!')+(c.length?' '+c[0][1]+'은 바로 고치겠습니다.':'')+' 또 찾아 주세요 🙏';}
+else if(S===3){t1='안녕하세요, '+nm+'입니다. 솔직한 리뷰 감사합니다. '+(p.length?p[0]+' 기쁩니다. ':'')+(sorry||'기대만큼 만족을 드리지 못한 부분이 있었던 것 같아 아쉽습니다. 어떤 점이 아쉬우셨는지 알려 주시면 꼭 반영하겠습니다.')+' 다음에는 별 다섯 개를 받을 수 있도록 노력하겠습니다.';
+t2='고객님, 소중한 의견 고맙습니다. '+(c.length?c[0][1]+' 마음에 걸려요. '+c[0][2]+'.':'더 만족스러운 '+VN[ty]+'(으)로 보답하고 싶어요.')+' 다음엔 더 좋은 모습 보여 드릴게요!';
+t3='의견 감사합니다. '+(c.length?c[0][2]+'.':'더 나아지겠습니다.')+' 다시 기회 주세요!';}
+else{t1='안녕하세요, '+nm+'입니다. 먼저 불편을 드려 정말 죄송합니다. '+(sorry||'기대하신 만큼의 '+VN[ty]+'을(를) 드리지 못한 점 깊이 사과드립니다. 같은 일이 반복되지 않도록 바로 점검하겠습니다.')+' 자세한 상황을 매장(또는 고객센터)으로 알려 주시면 책임지고 해결해 드리겠습니다.';
+t2='고객님, 실망을 드려 마음이 무겁습니다. '+(c.length?c[0][1]+' 정말 죄송합니다. '+c[0][2]+'.':'어떤 점이 불편하셨는지 꼭 듣고 고치겠습니다.')+' 한 번만 더 기회를 주시면 달라진 모습 보여 드리겠습니다.';
+t3='불편을 드려 죄송합니다. '+(c.length?c[0][2]+'.':'바로 점검하겠습니다.')+' 연락 주시면 해결해 드리겠습니다.';}
+var A=[['정중한 말투',t1+(sg?'\n— '+sg:'')],['따뜻한 말투',t2+(sg?'\n— '+sg:'')],['짧은 말투',t3]];
+o.innerHTML='<div>'+'★'.repeat(S)+' · 칭찬 '+p.length+'개 · 아쉬운 점 '+c.length+'개 찾음</div><div class="big">답글 3가지 완성</div>'+
+A.map(function(a,i){return '<div style="background:#fff;border-radius:12px;padding:14px;margin-top:10px"><b>'+a[0]+'</b><p style="white-space:pre-wrap;margin:6px 0">'+BARO.esc(a[1])+'</p><button type="button" class="btn ghost" data-k="'+i+'">이 답글 복사</button></div>'}).join('')+
+'<p><b>올리기 전 확인</b><br>· 손님 탓으로 들리는 말(“원래 그래요”)은 빼세요.<br>· 같은 답글을 모든 리뷰에 복사해 쓰면 성의 없어 보여요. 한두 단어는 직접 바꿔 주세요.<br>· 손님 이름·주소·전화번호는 답글에 적지 마세요.</p>'+
+'<p>반품·불만이 쌓인다면 <a href="/apps/returns/">반품 사유 분석기</a>로 원인을 모아 보고, 공지는 <a href="/apps/shopnotice/">휴무·영업시간 공지 만들기</a>로 만드세요.</p>';
+o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){BARO.copy(A[+b.dataset.k][1])}});
+window._r='★'+S+' 리뷰에 사장님 답글 3가지를 1초 만에 만들었어요\n\n'+A[0][1];}
+['nm','ty','rv','sg'].forEach(function(i){$(i).addEventListener('input',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 리뷰 답글 만들기 https://baroapp.kr/apps/reviewreply/');};
+$('shareBtn').onclick=function(){BARO.share('리뷰 답글 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

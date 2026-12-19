@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보험료 적정 비율 점검기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="가구 월 소득과 내고 있는 보험을 하나씩 적으면 보험료가 소득의 몇 %인지, 남은 기간 동안 모두 얼마를 내는지, 가장 비중이 큰 보험이 무엇인지 보여 주고 점검할 거리를 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/insure/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="보험료 적정 비율 점검기 — 설치 없이 바로"><meta property="og:description" content="가구 월 소득과 내고 있는 보험을 하나씩 적으면 보험료가 소득의 몇 %인지, 남은 기간 동안 모두 얼마를 내는지, 가장 비중이 큰 보험이 무엇인지 보여 주고 점검할 거리를 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/insure/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "보험료 적정 비율 점검기 — 바로앱", "url": "https://baroapp.kr/apps/insure/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="insure">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>보험료 적정 비율 점검기</h1><p>가구 월 소득과 내고 있는 보험을 하나씩 적으면 보험료가 소득의 몇 %인지, 남은 기간 동안 모두 얼마를 내는지, 가장 비중이 큰 보험이 무엇인지 보여 주고 점검할 거리를 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="inc">가구 월 소득(세후, 원)</label><input id="inc" inputmode="numeric" value="4,000,000"></div>
+<div class="field"><label for="yr">앞으로 더 낼 기간(년, 평균)</label><input id="yr" inputmode="numeric" value="20"></div></div>
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">보험 이름</th><th style="text-align:left">월 보험료(원)</th><th style="text-align:left">종류</th></tr></thead><tbody></tbody></table>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 보험 추가</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·참고용 점검 도구이며 특정 보험의 가입·해지 권유가 아닙니다. 5~10%는 재무 상담에서 흔히 쓰는 참고 기준일 뿐 공식 기준이 아니고, 필요한 보장은 가족 상황마다 다릅니다. 해지·변경 전에는 보험사나 전문가에게 보장 내용과 환급금을 꼭 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var tb=document.querySelector('#tbl tbody');
+function row(n,p,t){if(tb.children.length>=12)return;var tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="보험 이름" value="'+BARO.esc(n)+'"></td><td><input inputmode="numeric" aria-label="월 보험료" value="'+p+'"></td><td><select aria-label="종류"><option'+(t==='보장성'?' selected':'')+'>보장성</option><option'+(t==='저축성'?' selected':'')+'>저축성</option></select></td>';tb.appendChild(tr);tr.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});}
+row('실손 의료비','30,000','보장성');row('종신 보험','150,000','보장성');row('암 보험','50,000','보장성');row('연금 보험','100,000','저축성');
+$('add').onclick=function(){row('','','보장성');};
+function calc(){var I=BARO.num($('inc').value),Y=Math.min(50,Math.max(1,Math.round(BARO.num($('yr').value)))),tot=0,pro=0,sv=0,big=['',0],n=0,o=$('out');
+tb.querySelectorAll('tr').forEach(function(tr){var v=tr.querySelectorAll('input,select'),p=Math.max(0,BARO.num(v[1].value));if(!p)return;n++;tot+=p;if(v[2].value==='저축성')sv+=p;else pro+=p;if(p>big[1])big=[v[0].value.trim()||'이름 없는 보험',p];});
+if(!(I>0)){o.innerHTML='가구 월 소득을 넣어 주세요.';window._r='';return;}
+if(!tot){o.innerHTML='보험료를 하나 이상 넣어 주세요.';window._r='';return;}
+var pr=pro/I*100,tr_=tot/I*100,lv=pr<5?['🪶 가벼운 편','참고 범위(5~10%)보다 낮아요. 꼭 필요한 보장이 비어 있지 않은지 확인해 보세요.']:pr<=10?['✅ 참고 범위 안','흔히 쓰는 참고 범위(5~10%) 안이에요. 겹치는 보장만 점검해 보세요.']:['⚠ 점검 권장','참고 범위(5~10%)보다 높아요. 해지하기 전에 보장 내용부터 하나씩 확인해 보세요.'];
+o.innerHTML='<div>보험 '+n+'개 · 매달 '+BARO.won(tot)+' (소득의 '+tr_.toFixed(1)+'%)</div><div class="big">보장성 '+pr.toFixed(1)+'% · '+lv[0]+'</div><div>'+lv[1]+'</div>'+
+'<table><tr><th>구분</th><th>매달</th><th>1년</th><th>'+Y+'년</th></tr><tr><td>보장성</td><td>'+BARO.won(pro)+'</td><td>'+BARO.won(pro*12)+'</td><td>'+BARO.won(pro*12*Y)+'</td></tr><tr><td>저축성</td><td>'+BARO.won(sv)+'</td><td>'+BARO.won(sv*12)+'</td><td>'+BARO.won(sv*12*Y)+'</td></tr><tr><td><b>합계</b></td><td><b>'+BARO.won(tot)+'</b></td><td><b>'+BARO.won(tot*12)+'</b></td><td><b>'+BARO.won(tot*12*Y)+'</b></td></tr></table>'+
+'<div style="margin-top:8px">가장 비중이 큰 보험: <b>'+BARO.esc(big[0])+'</b> ('+BARO.won(big[1])+', 전체의 '+(big[1]/tot*100).toFixed(1)+'%)</div>'+
+'<p><b>점검할 거리</b><br>· 실손 보험을 두 개 이상 들었다면 중복으로 더 받지 않고 나눠서 받아요(비례 보상).<br>· 갱신형은 나이가 들수록 보험료가 오를 수 있어요.<br>· 해지하면 환급금이 낸 돈보다 적을 수 있고, 다시 가입이 어려울 수 있어요.</p>'+
+'<p>줄인 보험료를 어디에 둘지는 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 매달 새는 돈 전체는 <a href="/apps/subs/">구독료 정리 계산기</a>로 함께 보세요.</p>';
+window._r='우리 집 보장성 보험료는 소득의 '+pr.toFixed(1)+'% — '+lv[0].replace(/^\S+\s/,'')+' (참고 범위 5~10%)';}
+['inc','yr'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 보험료 적정 비율 점검기 https://baroapp.kr/apps/insure/');};
+$('shareBtn').onclick=function(){BARO.share('보험료 적정 비율 점검기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

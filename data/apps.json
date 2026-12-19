@@ -2592,6 +2592,176 @@
    "path": "/apps/returns/",
    "added": "2026-12-19",
    "batch": 17
+  },
+  {
+   "id": "windmill",
+   "name": "예금 풍차돌리기 계산기",
+   "tagline": "매달 예금 하나씩, 1년 뒤부터 매달 만기",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "kidsmoney",
+    "fingame"
+   ],
+   "hook": "만기 달력·세후 이자·같은 돈 적금 비교를 한 화면에",
+   "proof": "‘예금 풍차돌리기’는 재테크 커뮤니티·블로그의 스테디 검색어, 은행 앱 예적금 계산기는 금융 앱 상위권 필수 기능",
+   "path": "/apps/windmill/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "gold",
+   "name": "금 한 돈 값 계산기",
+   "tagline": "돌반지 한 돈, 지금 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "hub"
+   ],
+   "hook": "돈·g·냥·온스 환산과 24K·18K·14K 값을 한 번에, 시세는 직접 넣어 실시간 데이터 없이",
+   "proof": "‘금 한돈 가격’은 돌잔치·금테크 시즌마다 포털 상위 검색어, 해외 금 계산기 앱도 금융 카테고리 단골",
+   "path": "/apps/gold/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "insure",
+   "name": "보험료 적정 비율 점검기",
+   "tagline": "우리 집 보험료, 소득의 몇 %?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "bojo24",
+    "hub"
+   ],
+   "hook": "보장성·저축성을 나눠 소득 대비 %·남은 기간 총액·가장 큰 보험까지",
+   "proof": "‘보험 리모델링·보험 다이어트’는 재무 상담 단골 주제, 보험 분석 앱(보닥·시그널플래너 등)이 금융 앱 상위권",
+   "path": "/apps/insure/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "qr",
+   "name": "QR 코드 만들기",
+   "tagline": "링크·와이파이·전화를 QR로 1초",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "crew",
+    "d2c"
+   ],
+   "hook": "와이파이 QR·색상·인쇄용 복원력까지, 가입·워터마크·만료 없이 무료",
+   "proof": "QR 코드 생성기는 전 세계 유틸리티 검색 최상위권, 유료 QR 서비스(QR Code Generator Pro 등)가 구독 매출을 냄",
+   "path": "/apps/qr/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "vcard",
+   "name": "연락처 파일(vCard) 만들기",
+   "tagline": "명함 대신 보내는 연락처 파일",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "matgimai",
+    "crew"
+   ],
+   "hook": "한국식 성·이름 순서, 내려받기 한 번으로 휴대폰 연락처에 저장, QR 명함으로 연결",
+   "proof": "디지털 명함 앱(리멤버·HiHello·Popl)은 비즈니스 앱 상위권, vCard 생성기는 해외 무료 도구 검색 상위 유형",
+   "path": "/apps/vcard/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "travelexp",
+   "name": "출장비 정산 계산기",
+   "tagline": "교통·숙박·일비·식비, 가지급금까지 한 번에",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "matgimai"
+   ],
+   "hook": "가지급금 차감으로 더 받을 돈·돌려줄 돈과 제출용 정산서 글을 바로",
+   "proof": "경비 정산 앱(Expensify·자비스·스펜딧 등)은 업무 앱 상위권 유료 시장, 출장 후 매번 반복되는 사무 작업",
+   "path": "/apps/travelexp/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "imggrid",
+   "name": "사진 바둑판 분할(인스타 그리드)",
+   "tagline": "사진 한 장을 9조각 인스타 피드로",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "content",
+    "crew"
+   ],
+   "hook": "올리는 순서 번호를 조각마다 붙여 줌 — 거꾸로 올려 망치는 일 없음",
+   "proof": "Grid Maker for Instagram류 앱은 사진·비디오 카테고리 상위권, 브랜드 피드 꾸미기에 꾸준히 쓰임",
+   "path": "/apps/imggrid/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "mosaic",
+   "name": "사진 모자이크·가리기",
+   "tagline": "번호판·얼굴·주소, 끌어서 가리기",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "content",
+    "newsengine"
+   ],
+   "hook": "글자는 검은 박스 권장 + 다시 저장 시 사진 위치정보(EXIF)까지 빠짐",
+   "proof": "모자이크·블러 앱은 국내 사진 앱 상위권 단골, 중고거래·블로그 후기 올리기 전 필수 작업",
+   "path": "/apps/mosaic/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "reviewreply",
+   "name": "리뷰 답글 만들기",
+   "tagline": "별점·리뷰 붙여 넣으면 사장님 답글 3가지",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "matgimai",
+    "d2c"
+   ],
+   "hook": "리뷰 속 칭찬·불만을 짚어 업종별 정중·따뜻·짧은 말투로, 보상 약속은 빼고",
+   "proof": "배달앱·플레이스 사장님은 리뷰 답글을 매일 씀, 해외 AI 리뷰 답변 도구(Birdeye·ReviewTrackers 등)는 유료 SaaS",
+   "path": "/apps/reviewreply/",
+   "added": "2026-12-19",
+   "batch": 18
+  },
+  {
+   "id": "shopnotice",
+   "name": "휴무·영업시간 공지 만들기",
+   "tagline": "임시 휴무 안내문, 요일까지 1분",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "crew",
+    "solo"
+   ],
+   "hook": "문 앞 안내문·플레이스 소식·단골 문자 3가지를 재개일·요일까지 자동으로",
+   "proof": "‘임시휴무 안내문 양식’은 명절·연말마다 자영업자 검색 급증, 미리캔버스·캔바 안내문 템플릿이 인기 유형",
+   "path": "/apps/shopnotice/",
+   "added": "2026-12-19",
+   "batch": 18
   }
  ]
 }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예금 풍차돌리기 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="매달 같은 금액으로 새 예금을 하나씩 들면(풍차돌리기) 언제부터 매달 만기가 돌아오는지, 이자는 모두 얼마인지 계산하고 같은 돈을 적금에 넣었을 때와 비교합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/windmill/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="예금 풍차돌리기 계산기 — 설치 없이 바로"><meta property="og:description" content="매달 같은 금액으로 새 예금을 하나씩 들면(풍차돌리기) 언제부터 매달 만기가 돌아오는지, 이자는 모두 얼마인지 계산하고 같은 돈을 적금에 넣었을 때와 비교합니다."><meta property="og:url" content="https://baroapp.kr/apps/windmill/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "예금 풍차돌리기 계산기 — 바로앱", "url": "https://baroapp.kr/apps/windmill/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="windmill">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>예금 풍차돌리기 계산기</h1><p>매달 같은 금액으로 새 예금을 하나씩 들면(풍차돌리기) 언제부터 매달 만기가 돌아오는지, 이자는 모두 얼마인지 계산하고 같은 돈을 적금에 넣었을 때와 비교합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="m">매달 새로 넣을 예금(원)</label><input id="m" inputmode="numeric" value="1,000,000"></div>
+<div class="field"><label for="n">몇 달 동안 새 예금을 들까(개월)</label><input id="n" inputmode="numeric" value="12"></div></div>
+<div class="row2"><div class="field"><label for="t">예금 하나의 기간</label><select id="t"><option value="6">6개월</option><option value="12" selected>12개월</option><option value="24">24개월</option></select></div>
+<div class="field"><label for="r">연 금리(%)</label><input id="r" inputmode="decimal" value="3.5"><small>예시 가정값 — 가입할 상품의 금리로 바꿔 넣으세요</small></div></div>
+<div class="field"><label><input type="checkbox" id="tax" style="width:auto" checked> 이자소득세 15.4% 빼고 보기</label></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 계산기이며 특정 금융상품 가입 권유가 아닙니다. 예금마다 만기에 이자를 한 번에 주는 단리 방식을 가정했고, 실제 금리·이자 계산 방식·중도해지 이율·세금우대 여부는 상품마다 다르니 가입 전 금융사 안내를 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var M=Math.max(0,BARO.num($('m').value)),N=Math.min(60,Math.max(1,Math.round(BARO.num($('n').value)))),T=+$('t').value,r=BARO.num($('r').value)/100,tx=$('tax').checked,k=tx?(1-0.154):1,o=$('out');
+if(!(M>0)){o.innerHTML='매달 넣을 금액을 넣어 주세요.';window._r='';return;}
+var each=M*r*T/12*k,I=each*N,P=M*N,rows='';
+for(var i=1;i<=N;i++){rows+='<tr><td>'+i+'개월째</td><td>'+(i+T)+'개월째</td><td>'+BARO.won(M+each)+'</td></tr>';}
+var sav=M*r/12*N*(N+1)/2*k;
+o.innerHTML='<div>매달 '+BARO.won(M)+'씩 '+N+'개월 동안 '+T+'개월짜리 예금을 하나씩</div><div class="big">이자 '+BARO.won(I)+(tx?' (세후)':' (세전)')+'</div>'+
+'<div>넣은 돈 '+BARO.won(P)+' · 예금 하나당 이자 '+BARO.won(each)+'</div><div><b>'+(T+1)+'개월째부터 '+(N+T)+'개월째까지</b> 매달 '+BARO.won(M+each)+'씩 만기가 돌아와요.</div>'+
+'<div style="margin-top:6px">같은 돈을 '+N+'개월 적금(매달 '+BARO.won(M)+')에 넣었다면 이자 약 '+BARO.won(sav)+' — 풍차돌리기는 돈이 더 오래 묶이는 대신 이자가 '+BARO.won(I-sav)+' 더 많아요.</div>'+
+'<table><tr><th>가입</th><th>만기</th><th>만기에 받는 돈</th></tr>'+rows+'</table>'+
+'<p>매달 넣을 돈부터 정하려면 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 예금·적금 이자만 따로 보려면 <a href="/apps/savings/">적금 vs 예금 비교</a>를 쓰세요.</p>';
+window._r='매달 '+BARO.won(M)+'씩 '+N+'개월 예금 풍차돌리기 → 이자 '+BARO.won(I)+(tx?'(세후)':'(세전)')+', '+(T+1)+'개월째부터 매달 만기';}
+['m','n','t','r','tax'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 예금 풍차돌리기 계산기 https://baroapp.kr/apps/windmill/');};
+$('shareBtn').onclick=function(){BARO.share('예금 풍차돌리기 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 바둑판 분할(인스타 그리드) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진 한 장을 3×1·3×2·3×3·2×2 조각으로 나눠 인스타그램 프로필에 이어지는 큰 그림처럼 올릴 수 있게 해 줍니다. 조각마다 올리는 순서 번호를 붙여 바로 내려받게 합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/imggrid/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 바둑판 분할(인스타 그리드) — 설치 없이 바로"><meta property="og:description" content="사진 한 장을 3×1·3×2·3×3·2×2 조각으로 나눠 인스타그램 프로필에 이어지는 큰 그림처럼 올릴 수 있게 해 줍니다. 조각마다 올리는 순서 번호를 붙여 바로 내려받게 합니다."><meta property="og:url" content="https://baroapp.kr/apps/imggrid/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 바둑판 분할(인스타 그리드) — 바로앱", "url": "https://baroapp.kr/apps/imggrid/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="imggrid">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 바둑판 분할(인스타 그리드)</h1><p>사진 한 장을 3×1·3×2·3×3·2×2 조각으로 나눠 인스타그램 프로필에 이어지는 큰 그림처럼 올릴 수 있게 해 줍니다. 조각마다 올리는 순서 번호를 붙여 바로 내려받게 합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">사진 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 사진은 서버로 보내지 않아요.</small></div>
+<div class="field"><label>나눌 칸</label><div class="chips" id="gd"></div></div>
+<div class="field"><label for="rt">조각 하나의 비율</label><select id="rt"><option value="1080,1080">1:1 정사각형</option><option value="1080,1440">3:4 세로(요즘 프로필 격자)</option><option value="1080,1350">4:5 세로</option></select></div>
+<div class="result" id="out" aria-live="polite">예시 이미지를 준비하는 중…</div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 브라우저 안에서만 잘리고 서버로 올라가지 않습니다. 인스타그램 프로필 격자의 보이는 비율은 앱 버전에 따라 바뀔 수 있으니 올리기 전 내 화면에서 확인하세요. 휴대폰 브라우저는 ‘모두 내려받기’ 때 여러 파일 저장을 허용해 달라고 물을 수 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var GD=[['3×1 가로 띠',3,1],['3×2',3,2],['3×3',3,3],['2×2',2,2]],K=2,IM=null,NM='예시 이미지',US=[],SEQ=0;
+$('gd').innerHTML=GD.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===K)+'">'+x[0]+'</button>'}).join('');
+$('gd').onclick=function(e){var b=e.target.closest('button');if(!b)return;K=+b.dataset.i;[].forEach.call($('gd').children,function(c){c.setAttribute('aria-pressed',c===b)});run();};
+function load(blob){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;run()};im.onerror=function(){$('out').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1800;c.height=1800;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,1800,1800);g.addColorStop(0,'#0F2347');g.addColorStop(1,'#E5B324');x.fillStyle=g;x.fillRect(0,0,1800,1800);x.fillStyle='#fff';x.font='bold 200px sans-serif';x.textAlign='center';x.fillText('BARO',900,860);x.font='bold 120px sans-serif';x.fillText('GRID',900,1060);c.toBlob(function(b){if(!IM)load(b)},'image/png')}
+function run(){if(!IM)return;var g=GD[K],C=g[1],R=g[2],tw=+$('rt').value.split(',')[0],th=+$('rt').value.split(',')[1],TW=C*tw,TH=R*th,W0=IM.naturalWidth,H0=IM.naturalHeight,sx=0,sy=0,cw=W0,ch=H0,ar=TW/TH;
+if(W0/H0>ar){cw=H0*ar;sx=(W0-cw)/2;}else{ch=W0/ar;sy=(H0-ch)/2;}
+var sc=cw/TW,tot=C*R,done=0,out=new Array(tot),my=++SEQ;US.forEach(function(u){URL.revokeObjectURL(u)});US=[];$('out').innerHTML='<div>'+BARO.esc(NM)+'</div><div class="big">'+C+'×'+R+' 조각으로 나누는 중…</div>';
+for(var r=0;r<R;r++)for(var c=0;c<C;c++)(function(r,c){var cv=document.createElement('canvas');cv.width=tw;cv.height=th;var x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(IM,sx+c*tw*sc,sy+r*th*sc,tw*sc,th*sc,0,0,tw,th);
+cv.toBlob(function(b){if(my!==SEQ)return;var u=URL.createObjectURL(b);US.push(u);out[r*C+c]=u;if(++done===tot)show(C,R,tw,th,out,cw,ch);},'image/jpeg',0.92);})(r,c);}
+function show(C,R,tw,th,u,cw,ch){var tot=C*R,h='<div style="display:grid;grid-template-columns:repeat('+C+',1fr);gap:3px;max-width:420px;margin:10px 0">';
+for(var i=0;i<tot;i++){var od=tot-i,fn='grid_'+(od<10?'0':'')+od+'.jpg';h+='<a href="'+u[i]+'" download="'+fn+'" style="position:relative;display:block" title="'+od+'번째로 올리기"><img src="'+u[i]+'" alt="'+od+'번째로 올릴 조각" style="width:100%;height:auto;display:block"><span style="position:absolute;left:4px;top:4px;background:#0F2347;color:#fff;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:700">'+od+'</span></a>';}
+h+='</div>';var up=cw<C*tw&&NM!=='예시 이미지';
+$('out').innerHTML='<div>'+BARO.esc(NM)+' → '+C+'×'+R+' 조각 · 한 조각 '+tw+'×'+th+'px</div><div class="big">'+tot+'조각으로 나눴어요</div>'+(up?'<div>⚠ 원본이 작아 확대했어요. 화질이 흐릴 수 있어요.</div>':'')+
+'<div>번호 <b>1번부터 순서대로</b> 올리세요. 인스타는 새 글이 왼쪽 위에 오므로 오른쪽 아래 조각(1번)을 가장 먼저 올려야 그림이 맞춰져요.</div>'+h+
+'<p style="margin:12px 0"><button type="button" class="btn navy" id="all">⬇ 조각 모두 내려받기</button></p><p>조각을 하나씩 누르면 따로 내려받을 수 있어요. 한 장을 원하는 비율로만 자르려면 <a href="/apps/imgcrop/">사진 비율 맞춰 자르기</a>, 내 이름을 넣으려면 <a href="/apps/watermark/">사진 워터마크 넣기</a>를 쓰세요.</p>';
+$('all').onclick=function(){var as=$('out').querySelectorAll('a[download]'),list=[].slice.call(as).sort(function(a,b){return a.download<b.download?-1:1});list.forEach(function(a,i){setTimeout(function(){a.click()},i*350)});};
+window._r='사진 한 장을 '+C+'×'+R+' = '+tot+'조각 인스타 그리드로 나눴어요, 설치 없이 브라우저에서';}
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});$('rt').addEventListener('change',run);sample();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 바둑판 분할(인스타 그리드) https://baroapp.kr/apps/imggrid/');};
+$('shareBtn').onclick=function(){BARO.share('사진 바둑판 분할(인스타 그리드) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 모자이크·가리기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진을 고르고 얼굴·차량 번호판·주소·전화번호처럼 가릴 곳을 손가락이나 마우스로 끌어 표시하면 모자이크나 검은 박스로 가려 바로 내려받게 해 줍니다. 블로그·중고거래·후기 사진의 개인정보를 지킬 때 씁니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/mosaic/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 모자이크·가리기 — 설치 없이 바로"><meta property="og:description" content="사진을 고르고 얼굴·차량 번호판·주소·전화번호처럼 가릴 곳을 손가락이나 마우스로 끌어 표시하면 모자이크나 검은 박스로 가려 바로 내려받게 해 줍니다. 블로그·중고거래·후기 사진의 개인정보를 지킬 때 씁니다."><meta property="og:url" content="https://baroapp.kr/apps/mosaic/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 모자이크·가리기 — 바로앱", "url": "https://baroapp.kr/apps/mosaic/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="mosaic">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 모자이크·가리기</h1><p>사진을 고르고 얼굴·차량 번호판·주소·전화번호처럼 가릴 곳을 손가락이나 마우스로 끌어 표시하면 모자이크나 검은 박스로 가려 바로 내려받게 해 줍니다. 블로그·중고거래·후기 사진의 개인정보를 지킬 때 씁니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">사진 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 사진은 서버로 보내지 않아요.</small></div>
+<div class="row2"><div class="field"><label for="md">가리는 방식</label><select id="md"><option value="m">모자이크</option><option value="b">검은 박스(글자는 이쪽이 안전)</option></select></div>
+<div class="field"><label for="bs">모자이크 굵기 <b id="bsv">4</b>% (사진 가로 대비)</label><input id="bs" type="range" min="1.5" max="10" step="0.5" value="4" style="padding:0"></div></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="undo">↶ 하나 되돌리기</button><button type="button" class="btn ghost" id="clr">모두 지우기</button><button type="button" class="btn navy" id="dl">⬇ 가린 사진 내려받기</button></div>
+<div class="result" id="out" aria-live="polite"><div id="info">예시 이미지를 준비하는 중…</div><canvas id="cv" style="max-width:100%;height:auto;display:block;margin-top:10px;touch-action:none;cursor:crosshair;border-radius:8px"></canvas></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 브라우저 안에서만 처리되고 서버로 올라가지 않습니다. 약한 모자이크는 글자를 알아볼 수 있으니 번호판·전화번호·주소는 검은 박스로 가리고, 올리기 전에 크게 확대해 다시 확인하세요. 다시 저장한 사진에는 촬영 위치 같은 사진 정보(EXIF)가 담기지 않습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var IM=null,NM='예시 이미지',RS=[],DR=null,cv=$('cv'),cx=cv.getContext('2d');
+function load(blob,pre){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;cv.width=im.naturalWidth;cv.height=im.naturalHeight;RS=pre||[];draw()};im.onerror=function(){$('info').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1200;c.height=800;var x=c.getContext('2d');x.fillStyle='#DDE6F2';x.fillRect(0,0,1200,800);x.fillStyle='#F2C9A0';x.beginPath();x.arc(330,300,150,0,7);x.fill();x.fillStyle='#0F2347';x.beginPath();x.arc(280,270,16,0,7);x.arc(380,270,16,0,7);x.fill();
+x.fillStyle='#fff';x.fillRect(650,470,420,140);x.strokeStyle='#0F2347';x.lineWidth=6;x.strokeRect(650,470,420,140);x.fillStyle='#0F2347';x.font='bold 84px sans-serif';x.textAlign='center';x.fillText('12가 3456',860,570);x.font='bold 40px sans-serif';x.fillText('예시: 얼굴·번호판 가리기',600,740);
+c.toBlob(function(b){if(!IM)load(b,[[640,460,440,160]])},'image/png')}
+function px(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function apply(q,mode){var x=Math.max(0,Math.round(Math.min(q[0],q[0]+q[2]))),y=Math.max(0,Math.round(Math.min(q[1],q[1]+q[3]))),w=Math.min(cv.width-x,Math.round(Math.abs(q[2]))),h=Math.min(cv.height-y,Math.round(Math.abs(q[3])));if(w<2||h<2)return;
+if(mode==='b'){cx.fillStyle='#111';cx.fillRect(x,y,w,h);return;}
+var b=Math.max(4,Math.round(cv.width*(+$('bs').value)/100)),t=document.createElement('canvas');t.width=Math.max(1,Math.ceil(w/b));t.height=Math.max(1,Math.ceil(h/b));var tx=t.getContext('2d');tx.drawImage(IM,x,y,w,h,0,0,t.width,t.height);cx.imageSmoothingEnabled=false;cx.drawImage(t,0,0,t.width,t.height,x,y,w,h);cx.imageSmoothingEnabled=true;}
+function draw(){if(!IM)return;cx.drawImage(IM,0,0);var md=$('md').value;RS.forEach(function(q){apply(q,md)});
+if(DR){cx.save();cx.strokeStyle='#E5B324';cx.lineWidth=Math.max(2,cv.width/300);cx.setLineDash([12,8]);cx.strokeRect(DR[0],DR[1],DR[2],DR[3]);cx.restore();}
+var n=RS.length;$('info').innerHTML='<div>'+BARO.esc(NM)+' · '+cv.width+'×'+cv.height+'px</div><div class="big">'+(n?n+'군데 가렸어요':'가릴 곳을 끌어서 표시하세요')+'</div><div>사진 위를 손가락·마우스로 끌면 네모 영역이 '+(md==='b'?'검은 박스':'모자이크')+'로 가려져요. 글자·번호는 검은 박스가 더 안전해요.</div>'+
+'<p style="margin:8px 0 0">가린 사진의 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 도용 방지 표시는 <a href="/apps/watermark/">사진 워터마크 넣기</a>로 이어서 하세요.</p>';
+window._r=n?'사진 속 개인정보 '+n+'군데를 '+(md==='b'?'검은 박스':'모자이크')+'로 가렸어요, 서버 업로드 없이':'';}
+cv.addEventListener('pointerdown',function(e){if(!IM)return;var p=px(e);DR=[p[0],p[1],0,0];cv.setPointerCapture(e.pointerId);e.preventDefault();});
+cv.addEventListener('pointermove',function(e){if(!DR)return;var p=px(e);DR[2]=p[0]-DR[0];DR[3]=p[1]-DR[1];draw();});
+function end(){if(!DR)return;var q=DR;DR=null;if(Math.abs(q[2])>4&&Math.abs(q[3])>4)RS.push(q);draw();}
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('undo').onclick=function(){RS.pop();draw()};$('clr').onclick=function(){RS=[];draw()};
+$('dl').onclick=function(){if(!IM)return;cv.toBlob(function(b){var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=NM.replace(/\.[^.]+$/,'')+'_가림.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);},'image/jpeg',0.92)};
+$('md').addEventListener('change',draw);$('bs').addEventListener('input',function(){$('bsv').textContent=this.value;draw()});
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('info').innerHTML='이미지를 여는 중…';load(fl)});sample();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 모자이크·가리기 https://baroapp.kr/apps/mosaic/');};
+$('shareBtn').onclick=function(){BARO.share('사진 모자이크·가리기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

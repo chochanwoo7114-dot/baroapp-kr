@@ -3045,3 +3045,311 @@ out.innerHTML=tot?'<div>사유 '+tot+'건 분석</div><div class="big">1위: '+(
 (etc.length?'<p>분류 안 된 사유 '+etc.length+'건: '+etc.slice(0,5).map(BARO.esc).join(' / ')+'</p>':'')+'<p>한 사유에 여러 분류가 함께 잡히면 각각 셉니다. 매달 같은 방법으로 세면 개선 효과를 비교할 수 있어요.</p>':'<div>사유를 붙여 넣어 주세요.</div>';
 window._r=rows.map(function(c){return c[0]+' '+cnt[c[0]]+'건'}).join(', ');}
 rt.addEventListener('input',run);run();""", note="키워드로 나누는 간단한 분류입니다. 실제 반품 처리·환불은 전자상거래법과 각 판매처 정책을 따르세요.")
+
+APPS["windmill"] = dict(title="예금 풍차돌리기 계산기", desc="매달 같은 금액으로 새 예금을 하나씩 들면(풍차돌리기) 언제부터 매달 만기가 돌아오는지, 이자는 모두 얼마인지 계산하고 같은 돈을 적금에 넣었을 때와 비교합니다.", body=r"""
+<div class="row2"><div class="field"><label for="m">매달 새로 넣을 예금(원)</label><input id="m" inputmode="numeric" value="1,000,000"></div>
+<div class="field"><label for="n">몇 달 동안 새 예금을 들까(개월)</label><input id="n" inputmode="numeric" value="12"></div></div>
+<div class="row2"><div class="field"><label for="t">예금 하나의 기간</label><select id="t"><option value="6">6개월</option><option value="12" selected>12개월</option><option value="24">24개월</option></select></div>
+<div class="field"><label for="r">연 금리(%)</label><input id="r" inputmode="decimal" value="3.5"><small>예시 가정값 — 가입할 상품의 금리로 바꿔 넣으세요</small></div></div>
+<div class="field"><label><input type="checkbox" id="tax" style="width:auto" checked> 이자소득세 15.4% 빼고 보기</label></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var M=Math.max(0,BARO.num($('m').value)),N=Math.min(60,Math.max(1,Math.round(BARO.num($('n').value)))),T=+$('t').value,r=BARO.num($('r').value)/100,tx=$('tax').checked,k=tx?(1-0.154):1,o=$('out');
+if(!(M>0)){o.innerHTML='매달 넣을 금액을 넣어 주세요.';window._r='';return;}
+var each=M*r*T/12*k,I=each*N,P=M*N,rows='';
+for(var i=1;i<=N;i++){rows+='<tr><td>'+i+'개월째</td><td>'+(i+T)+'개월째</td><td>'+BARO.won(M+each)+'</td></tr>';}
+var sav=M*r/12*N*(N+1)/2*k;
+o.innerHTML='<div>매달 '+BARO.won(M)+'씩 '+N+'개월 동안 '+T+'개월짜리 예금을 하나씩</div><div class="big">이자 '+BARO.won(I)+(tx?' (세후)':' (세전)')+'</div>'+
+'<div>넣은 돈 '+BARO.won(P)+' · 예금 하나당 이자 '+BARO.won(each)+'</div><div><b>'+(T+1)+'개월째부터 '+(N+T)+'개월째까지</b> 매달 '+BARO.won(M+each)+'씩 만기가 돌아와요.</div>'+
+'<div style="margin-top:6px">같은 돈을 '+N+'개월 적금(매달 '+BARO.won(M)+')에 넣었다면 이자 약 '+BARO.won(sav)+' — 풍차돌리기는 돈이 더 오래 묶이는 대신 이자가 '+BARO.won(I-sav)+' 더 많아요.</div>'+
+'<table><tr><th>가입</th><th>만기</th><th>만기에 받는 돈</th></tr>'+rows+'</table>'+
+'<p>매달 넣을 돈부터 정하려면 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 예금·적금 이자만 따로 보려면 <a href="/apps/savings/">적금 vs 예금 비교</a>를 쓰세요.</p>';
+window._r='매달 '+BARO.won(M)+'씩 '+N+'개월 예금 풍차돌리기 → 이자 '+BARO.won(I)+(tx?'(세후)':'(세전)')+', '+(T+1)+'개월째부터 매달 만기';}
+['m','n','t','r','tax'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 특정 금융상품 가입 권유가 아닙니다. 예금마다 만기에 이자를 한 번에 주는 단리 방식을 가정했고, 실제 금리·이자 계산 방식·중도해지 이율·세금우대 여부는 상품마다 다르니 가입 전 금융사 안내를 확인하세요.")
+
+APPS["gold"] = dict(title="금 한 돈 값 계산기", desc="오늘 금 시세(1돈 또는 1g 가격)를 넣고 무게와 순도(24K·18K·14K)를 고르면 돌반지·골드바·금목걸이가 얼마인지 계산하고 돈·g·냥·온스 단위를 서로 바꿔 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="pr">순금(24K) 기준 시세(원)</label><input id="pr" inputmode="numeric" value="500,000"><small>예시 값이에요 — 오늘 금거래소·금은방 고시 시세로 바꿔 넣으세요</small></div>
+<div class="field"><label for="pu">시세 단위</label><select id="pu"><option value="3.75">1돈(3.75g)당</option><option value="1">1g당</option></select></div></div>
+<div class="field"><label>자주 찾는 무게</label><div class="chips" id="ch"></div></div>
+<div class="row2"><div class="field"><label for="w">무게</label><input id="w" inputmode="decimal" value="1"></div>
+<div class="field"><label for="wu">무게 단위</label><select id="wu"><option value="3.75">돈</option><option value="1">g</option><option value="37.5">냥(10돈)</option><option value="31.1035">트로이온스(oz)</option></select></div></div>
+<div class="row2"><div class="field"><label for="k">순도</label><select id="k"><option value="1">24K 순금</option><option value="0.75">18K (75%)</option><option value="0.585">14K (58.5%)</option></select></div>
+<div class="field"><label for="dc">팔 때 빠지는 비율(%, 선택)</label><input id="dc" inputmode="decimal" value="0"><small>가게마다 달라요. 모르면 0으로 두세요</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var CH=[['돌반지 1돈',1,'3.75'],['반 돈',0.5,'3.75'],['한 냥(10돈)',1,'37.5'],['골드바 10g',10,'1'],['골드바 100g',100,'1'],['1온스',1,'31.1035']];
+$('ch').innerHTML=CH.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+x[0]+'</button>'}).join('');
+$('ch').onclick=function(e){var b=e.target.closest('button');if(!b)return;var x=CH[+b.dataset.i];$('w').value=x[1];$('wu').value=x[2];[].forEach.call($('ch').children,function(c){c.setAttribute('aria-pressed',c===b)});calc();};
+function f(n,d){return (+n.toFixed(d)).toLocaleString('ko-KR')}
+function calc(){var P=BARO.num($('pr').value),pu=+$('pu').value,W=Math.max(0,BARO.num($('w').value)),wu=+$('wu').value,K=+$('k').value,dc=Math.min(100,Math.max(0,BARO.num($('dc').value)))/100,o=$('out');
+if(!(P>0&&W>0)){o.innerHTML='시세와 무게를 넣어 주세요.';window._r='';return;}
+var g=W*wu,ppg=P/pu,v=g*ppg*K,s=v*(1-dc),kn=$('k').selectedOptions[0].textContent,rows='';
+[['24K 순금',1],['18K',0.75],['14K',0.585]].forEach(function(x){rows+='<tr'+(x[1]===K?' style="background:#FFF4CC;font-weight:700"':'')+'><td>'+x[0]+'</td><td>'+BARO.won(g*ppg*x[1])+'</td></tr>';});
+o.innerHTML='<div>'+f(g,2)+'g = '+f(g/3.75,3)+'돈 = '+f(g/37.5,4)+'냥 = '+f(g/31.1035,4)+'oz · '+BARO.esc(kn)+'</div><div class="big">약 '+BARO.won(v)+'</div>'+
+'<div>순금 1g당 '+BARO.won(ppg)+' · 1돈당 '+BARO.won(ppg*3.75)+' 기준'+(dc>0?' · 팔 때 '+(dc*100).toFixed(1)+'% 빠지면 약 <b>'+BARO.won(s)+'</b>':'')+'</div>'+
+'<table><tr><th>같은 무게의 순도별 값</th><th>금액</th></tr>'+rows+'</table>'+
+'<p>금값이 몇 년 동안 얼마나 올랐는지 연평균으로 보려면 <a href="/apps/cagr/">연평균 수익률(CAGR) 계산기</a>, 돈의 가치 변화는 <a href="/apps/inflation/">돈의 가치 계산기</a>로 이어서 보세요.</p>';
+window._r='금 '+f(g/3.75,3)+'돈('+f(g,2)+'g) '+kn+' = 약 '+BARO.won(v)+' (순금 1돈 '+BARO.won(ppg*3.75)+' 기준)';}
+['pr','pu','w','wu','k','dc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="단위 환산(1돈=3.75g, 1냥=37.5g, 1트로이온스=31.1035g)과 순도 비율로 계산한 참고용 도구이며 투자 권유가 아닙니다. 실제로 살 때·팔 때 가격은 공임·부가가치세·수수료·가게별 매입 기준에 따라 달라지니 거래 전 해당 업체에 확인하세요.")
+
+APPS["insure"] = dict(title="보험료 적정 비율 점검기", desc="가구 월 소득과 내고 있는 보험을 하나씩 적으면 보험료가 소득의 몇 %인지, 남은 기간 동안 모두 얼마를 내는지, 가장 비중이 큰 보험이 무엇인지 보여 주고 점검할 거리를 알려 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="inc">가구 월 소득(세후, 원)</label><input id="inc" inputmode="numeric" value="4,000,000"></div>
+<div class="field"><label for="yr">앞으로 더 낼 기간(년, 평균)</label><input id="yr" inputmode="numeric" value="20"></div></div>
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">보험 이름</th><th style="text-align:left">월 보험료(원)</th><th style="text-align:left">종류</th></tr></thead><tbody></tbody></table>
+<div class="tools-row"><button type="button" class="btn ghost" id="add">+ 보험 추가</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var tb=document.querySelector('#tbl tbody');
+function row(n,p,t){if(tb.children.length>=12)return;var tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="보험 이름" value="'+BARO.esc(n)+'"></td><td><input inputmode="numeric" aria-label="월 보험료" value="'+p+'"></td><td><select aria-label="종류"><option'+(t==='보장성'?' selected':'')+'>보장성</option><option'+(t==='저축성'?' selected':'')+'>저축성</option></select></td>';tb.appendChild(tr);tr.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});}
+row('실손 의료비','30,000','보장성');row('종신 보험','150,000','보장성');row('암 보험','50,000','보장성');row('연금 보험','100,000','저축성');
+$('add').onclick=function(){row('','','보장성');};
+function calc(){var I=BARO.num($('inc').value),Y=Math.min(50,Math.max(1,Math.round(BARO.num($('yr').value)))),tot=0,pro=0,sv=0,big=['',0],n=0,o=$('out');
+tb.querySelectorAll('tr').forEach(function(tr){var v=tr.querySelectorAll('input,select'),p=Math.max(0,BARO.num(v[1].value));if(!p)return;n++;tot+=p;if(v[2].value==='저축성')sv+=p;else pro+=p;if(p>big[1])big=[v[0].value.trim()||'이름 없는 보험',p];});
+if(!(I>0)){o.innerHTML='가구 월 소득을 넣어 주세요.';window._r='';return;}
+if(!tot){o.innerHTML='보험료를 하나 이상 넣어 주세요.';window._r='';return;}
+var pr=pro/I*100,tr_=tot/I*100,lv=pr<5?['🪶 가벼운 편','참고 범위(5~10%)보다 낮아요. 꼭 필요한 보장이 비어 있지 않은지 확인해 보세요.']:pr<=10?['✅ 참고 범위 안','흔히 쓰는 참고 범위(5~10%) 안이에요. 겹치는 보장만 점검해 보세요.']:['⚠ 점검 권장','참고 범위(5~10%)보다 높아요. 해지하기 전에 보장 내용부터 하나씩 확인해 보세요.'];
+o.innerHTML='<div>보험 '+n+'개 · 매달 '+BARO.won(tot)+' (소득의 '+tr_.toFixed(1)+'%)</div><div class="big">보장성 '+pr.toFixed(1)+'% · '+lv[0]+'</div><div>'+lv[1]+'</div>'+
+'<table><tr><th>구분</th><th>매달</th><th>1년</th><th>'+Y+'년</th></tr><tr><td>보장성</td><td>'+BARO.won(pro)+'</td><td>'+BARO.won(pro*12)+'</td><td>'+BARO.won(pro*12*Y)+'</td></tr><tr><td>저축성</td><td>'+BARO.won(sv)+'</td><td>'+BARO.won(sv*12)+'</td><td>'+BARO.won(sv*12*Y)+'</td></tr><tr><td><b>합계</b></td><td><b>'+BARO.won(tot)+'</b></td><td><b>'+BARO.won(tot*12)+'</b></td><td><b>'+BARO.won(tot*12*Y)+'</b></td></tr></table>'+
+'<div style="margin-top:8px">가장 비중이 큰 보험: <b>'+BARO.esc(big[0])+'</b> ('+BARO.won(big[1])+', 전체의 '+(big[1]/tot*100).toFixed(1)+'%)</div>'+
+'<p><b>점검할 거리</b><br>· 실손 보험을 두 개 이상 들었다면 중복으로 더 받지 않고 나눠서 받아요(비례 보상).<br>· 갱신형은 나이가 들수록 보험료가 오를 수 있어요.<br>· 해지하면 환급금이 낸 돈보다 적을 수 있고, 다시 가입이 어려울 수 있어요.</p>'+
+'<p>줄인 보험료를 어디에 둘지는 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 매달 새는 돈 전체는 <a href="/apps/subs/">구독료 정리 계산기</a>로 함께 보세요.</p>';
+window._r='우리 집 보장성 보험료는 소득의 '+pr.toFixed(1)+'% — '+lv[0].replace(/^\S+\s/,'')+' (참고 범위 5~10%)';}
+['inc','yr'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·참고용 점검 도구이며 특정 보험의 가입·해지 권유가 아닙니다. 5~10%는 재무 상담에서 흔히 쓰는 참고 기준일 뿐 공식 기준이 아니고, 필요한 보장은 가족 상황마다 다릅니다. 해지·변경 전에는 보험사나 전문가에게 보장 내용과 환급금을 꼭 확인하세요.")
+
+APPS["qr"] = dict(title="QR 코드 만들기", desc="홈페이지 주소·와이파이·전화번호·글을 넣으면 휴대폰 카메라로 찍으면 바로 열리는 QR 코드를 만들어 PNG로 내려받게 해 줍니다. 가게 메뉴판·명함·전단지에 넣기 좋습니다.", body=r"""
+<div class="row2"><div class="field"><label for="ty">무엇을 담을까요?</label><select id="ty"><option value="url">홈페이지·링크 주소</option><option value="wifi">와이파이 접속</option><option value="tel">전화 걸기</option><option value="text">그냥 글</option></select></div>
+<div class="field" id="fu"><label for="u" id="ul">주소</label><input id="u" value="https://baroapp.kr/"></div></div>
+<div class="row2" id="fw" hidden><div class="field"><label for="ws">와이파이 이름</label><input id="ws" value="BARO_WIFI"></div>
+<div class="field"><label for="wp">비밀번호</label><input id="wp" value="" placeholder="비밀번호(없으면 비워 두세요)"></div></div>
+<div class="row2"><div class="field"><label for="ec">손상 복원력</label><select id="ec"><option value="0">낮음(L) — 가장 단순</option><option value="1" selected>보통(M)</option><option value="2">높음(Q)</option><option value="3">매우 높음(H) — 인쇄물 추천</option></select></div>
+<div class="field"><label for="px">이미지 크기</label><select id="px"><option>256</option><option selected>512</option><option>1024</option></select></div></div>
+<div class="row2"><div class="field"><label for="fg">QR 색</label><input id="fg" type="color" value="#0F2347" style="height:46px;padding:4px"></div>
+<div class="field"><label for="bg">바탕 색</label><input id="bg" type="color" value="#FFFFFF" style="height:46px;padding:4px"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var QR=(function(){
+var EC=[[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],[-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+var NB=[[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],[-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],[-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+var FB=[1,0,3,2];
+function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z&255;}
+function dvs(d){var r=[],i,j;for(i=0;i<d-1;i++)r.push(0);r.push(1);var rt=1;for(i=0;i<d;i++){for(j=0;j<r.length;j++){r[j]=mul(r[j],rt);if(j+1<r.length)r[j]^=r[j+1];}rt=mul(rt,2);}return r;}
+function rem(data,dv){var r=dv.map(function(){return 0});data.forEach(function(b){var f=b^r.shift();r.push(0);dv.forEach(function(c,i){r[i]^=mul(c,f)})});return r;}
+function raw(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+function ndc(v,e){return Math.floor(raw(v)/8)-EC[e][v]*NB[e][v];}
+return function(bytes,e){var v,cc,i,j;for(v=1;v<=40;v++){cc=v<10?8:16;if(4+cc+bytes.length*8<=ndc(v,e)*8)break;}if(v>40)return null;
+var bits=[];function ap(val,len){for(var q=len-1;q>=0;q--)bits.push((val>>>q)&1);}
+ap(4,4);ap(bytes.length,cc);for(i=0;i<bytes.length;i++)ap(bytes[i],8);var cap=ndc(v,e)*8;ap(0,Math.min(4,cap-bits.length));ap(0,(8-bits.length%8)%8);for(var p=0xEC;bits.length<cap;p^=0xEC^0x11)ap(p,8);
+var data=[];for(i=0;i<bits.length;i+=8){var b=0;for(j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+var nb=NB[e][v],el=EC[e][v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),dv=dvs(el),blocks=[],k=0;
+for(i=0;i<nb;i++){var d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;var ec=rem(d,dv);if(i<ns)d.push(0);blocks.push(d.concat(ec));}
+var all=[];for(i=0;i<blocks[0].length;i++)for(j=0;j<nb;j++)if(i!=sl-el||j>=ns)all.push(blocks[j][i]);
+var N=v*4+17,M=[],F=[];for(i=0;i<N;i++){M.push([]);F.push([]);for(j=0;j<N;j++){M[i].push(false);F[i].push(false);}}
+function set(x,y,dk){M[y][x]=dk;F[y][x]=true;}
+for(i=0;i<N;i++){set(6,i,i%2==0);set(i,6,i%2==0);}
+function finder(x,y){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var ds=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<N&&yy>=0&&yy<N)set(xx,yy,ds!=2&&ds!=4);}}
+finder(3,3);finder(N-4,3);finder(3,N-4);
+var al=[];if(v>1){var na=Math.floor(v/7)+2,st=v==32?26:Math.ceil((v*4+4)/(na*2-2))*2;al=[6];for(var pos=N-7;al.length<na;pos-=st)al.splice(1,0,pos);}
+for(i=0;i<al.length;i++)for(j=0;j<al.length;j++){if((i==0&&j==0)||(i==0&&j==al.length-1)||(i==al.length-1&&j==0))continue;for(var ay=-2;ay<=2;ay++)for(var ax=-2;ax<=2;ax++)set(al[i]+ax,al[j]+ay,Math.max(Math.abs(ax),Math.abs(ay))!=1);}
+function fmt(mk){var d=FB[e]<<3|mk,r=d,q;for(q=0;q<10;q++)r=(r<<1)^((r>>>9)*0x537);var bb=(d<<10|r)^0x5412;function g(q){return((bb>>>q)&1)!=0}
+for(q=0;q<=5;q++)set(8,q,g(q));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(q=9;q<15;q++)set(14-q,8,g(q));
+for(q=0;q<8;q++)set(N-1-q,8,g(q));for(q=8;q<15;q++)set(8,N-15+q,g(q));set(8,N-8,true);}
+fmt(0);
+if(v>=7){var vr=v;for(i=0;i<12;i++)vr=(vr<<1)^((vr>>>11)*0x1F25);var vb=v<<12|vr;for(i=0;i<18;i++){var bt=((vb>>>i)&1)!=0,a=N-11+i%3,c=Math.floor(i/3);set(a,c,bt);set(c,a,bt);}}
+var idx=0;for(var rt=N-1;rt>=1;rt-=2){if(rt==6)rt=5;for(var vt=0;vt<N;vt++)for(j=0;j<2;j++){var x=rt-j,up=((rt+1)&2)==0,y=up?N-1-vt:vt;if(!F[y][x]&&idx<all.length*8){M[y][x]=((all[idx>>>3]>>>(7-(idx&7)))&1)!=0;idx++;}}}
+function mask(m){for(var y=0;y<N;y++)for(var x=0;x<N;x++){if(F[y][x])continue;var iv;switch(m){case 0:iv=(x+y)%2==0;break;case 1:iv=y%2==0;break;case 2:iv=x%3==0;break;case 3:iv=(x+y)%3==0;break;case 4:iv=(Math.floor(x/3)+Math.floor(y/2))%2==0;break;case 5:iv=x*y%2+x*y%3==0;break;case 6:iv=(x*y%2+x*y%3)%2==0;break;default:iv=((x+y)%2+x*y%3)%2==0;}if(iv)M[y][x]=!M[y][x];}}
+function pen(){var p=0,x,y,run,dk=0;for(y=0;y<N;y++){run=1;for(x=1;x<N;x++){if(M[y][x]==M[y][x-1]){run++;if(run==5)p+=3;else if(run>5)p++;}else run=1;}}
+for(x=0;x<N;x++){run=1;for(y=1;y<N;y++){if(M[y][x]==M[y-1][x]){run++;if(run==5)p+=3;else if(run>5)p++;}else run=1;}}
+for(y=0;y<N-1;y++)for(x=0;x<N-1;x++){var c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])p+=3;}
+for(y=0;y<N;y++)for(x=0;x<N;x++)if(M[y][x])dk++;var t=N*N;p+=Math.max(0,Math.ceil(Math.abs(dk*20-t*10)/t)-1)*10;return p;}
+var best=0,bp=1e9;for(var m=0;m<8;m++){mask(m);fmt(m);var pp=pen();if(pp<bp){bp=pp;best=m;}mask(m);}
+mask(best);fmt(best);return {size:N,mod:M,ver:v};};})();
+window.QR=QR;
+var LB={url:['주소','https://baroapp.kr/'],tel:['전화번호','010-0000-0000'],text:['담을 글','바로앱에서 만든 QR 코드예요']},U=null;
+function wesc(s){return s.replace(/([\\;,:"])/g,'\\$1')}
+function payload(){var t=$('ty').value;if(t==='wifi'){var s=$('ws').value.trim(),p=$('wp').value;return s?'WIFI:T:'+(p?'WPA':'nopass')+';S:'+wesc(s)+';'+(p?'P:'+wesc(p)+';':'')+';':'';}var u=$('u').value.trim();if(t==='tel')return u?'tel:'+u.replace(/[^0-9+]/g,''):'';return u;}
+$('ty').addEventListener('change',function(){var t=this.value;$('fw').hidden=t!=='wifi';$('fu').hidden=t==='wifi';if(LB[t]){$('ul').textContent=LB[t][0];$('u').value=LB[t][1];}run();});
+function run(){var s=payload(),o=$('out');if(!s){o.innerHTML='담을 내용을 넣어 주세요.';window._r='';return;}
+var by=new TextEncoder().encode(s);if(by.length>1200){o.innerHTML='글이 너무 길어요(1,200바이트 이하). 긴 글은 주소로 바꿔 담으세요.';window._r='';return;}
+var q=QR(Array.prototype.slice.call(by),+$('ec').value);if(!q){o.innerHTML='이 복원력으로는 담을 수 없는 길이예요. 복원력을 낮추거나 글을 줄여 주세요.';window._r='';return;}
+var px=+$('px').value,n=q.size+8,sc=Math.max(1,Math.ceil(px/n)),c=document.createElement('canvas');c.width=c.height=n*sc;var x=c.getContext('2d');x.fillStyle=$('bg').value;x.fillRect(0,0,c.width,c.height);x.fillStyle=$('fg').value;
+for(var yy=0;yy<q.size;yy++)for(var xx=0;xx<q.size;xx++)if(q.mod[yy][xx])x.fillRect((xx+4)*sc,(yy+4)*sc,sc,sc);
+function lum(h){var v=parseInt(h.slice(1),16);return ((v>>16)&255)*0.299+((v>>8)&255)*0.587+(v&255)*0.114}var warn=lum($('fg').value)>lum($('bg').value)-90;
+c.toBlob(function(b){if(!b)return;if(U)URL.revokeObjectURL(U);U=URL.createObjectURL(b);
+o.innerHTML='<div>'+BARO.esc(s.length>60?s.slice(0,60)+'…':s)+'</div><div class="big">QR 코드 완성 · '+c.width+'px</div><div>버전 '+q.ver+' ('+q.size+'×'+q.size+'칸) · '+by.length+'바이트</div>'+(warn?'<div>⚠ QR 색이 바탕보다 충분히 진하지 않아 안 찍힐 수 있어요. 진한 색 QR + 밝은 바탕을 쓰세요.</div>':'')+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U+'" download="qr_'+c.width+'.png">⬇ QR 이미지 내려받기</a></p><img src="'+U+'" alt="만든 QR 코드" style="width:220px;max-width:100%;height:auto;image-rendering:pixelated;display:block;border-radius:8px">'+
+'<p>인쇄하기 전에 휴대폰 카메라로 꼭 한 번 찍어 보세요. 링크에 유입 꼬리표를 달려면 <a href="/apps/utm/">UTM 추적 링크 만들기</a>, 명함용 연락처 파일은 <a href="/apps/vcard/">연락처 파일 만들기</a>를 쓰세요.</p>';
+window._r='QR 코드를 1초 만에 만들었어요 — 카메라로 찍으면 '+(s.length>40?s.slice(0,40)+'…':s);},'image/png');}
+['u','ws','wp','ec','px','fg','bg'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="QR 코드는 이 브라우저 안에서 표준(ISO/IEC 18004) 방식으로 만들어지며 담은 내용은 서버로 보내지 않습니다. 인쇄·배포 전에 여러 휴대폰으로 찍어 제대로 열리는지 확인하세요. 와이파이 비밀번호를 담은 QR은 아무나 볼 수 있는 곳에 붙이지 마세요.")
+
+APPS["vcard"] = dict(title="연락처 파일(vCard) 만들기", desc="이름·회사·직함·전화·이메일·주소를 채우면 휴대폰 연락처에 한 번에 저장되는 연락처 파일(.vcf)을 만들어 내려받게 해 줍니다. 문자·메일로 보내거나 QR 코드에 담아 명함 대신 쓸 수 있습니다.", body=r"""
+<div class="row2"><div class="field"><label for="ln">성</label><input id="ln" value="김"></div>
+<div class="field"><label for="fn">이름</label><input id="fn" value="바로"></div></div>
+<div class="row2"><div class="field"><label for="og">회사·가게</label><input id="og" value="바로상회"></div>
+<div class="field"><label for="ti">직함</label><input id="ti" value="대표"></div></div>
+<div class="row2"><div class="field"><label for="mo">휴대폰</label><input id="mo" inputmode="tel" value="010-0000-0000"></div>
+<div class="field"><label for="tw">회사 전화(선택)</label><input id="tw" inputmode="tel" value=""></div></div>
+<div class="row2"><div class="field"><label for="em">이메일</label><input id="em" inputmode="email" value="hello@example.com"></div>
+<div class="field"><label for="ur">홈페이지(선택)</label><input id="ur" value="https://baroapp.kr"></div></div>
+<div class="field"><label for="ad">주소(선택)</label><input id="ad" value=""></div>
+<div class="field"><label for="nt">메모(선택)</label><input id="nt" value="" placeholder="예: 12월 박람회에서 만남"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var U=null;function e(s){return String(s).trim().replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1')}
+function v(i){return $(i).value.trim()}
+function run(){var o=$('out'),ln=v('ln'),fn=v('fn'),full=ln+fn;if(/[A-Za-z]/.test(ln+fn)&&ln&&fn)full=fn+' '+ln;
+if(!full){o.innerHTML='이름을 넣어 주세요.';window._r='';return;}
+if(!v('mo')&&!v('tw')&&!v('em')){o.innerHTML='전화번호나 이메일을 하나 이상 넣어 주세요.';window._r='';return;}
+var L=['BEGIN:VCARD','VERSION:3.0','N:'+e(ln)+';'+e(fn)+';;;','FN:'+e(full)],n=0;
+if(v('og')){L.push('ORG:'+e(v('og')));n++}if(v('ti')){L.push('TITLE:'+e(v('ti')));n++}if(v('mo')){L.push('TEL;TYPE=CELL:'+v('mo').replace(/[^0-9+\-]/g,''));n++}if(v('tw')){L.push('TEL;TYPE=WORK:'+v('tw').replace(/[^0-9+\-]/g,''));n++}
+if(v('em')){L.push('EMAIL;TYPE=INTERNET:'+e(v('em')));n++}if(v('ur')){L.push('URL:'+v('ur'));n++}if(v('ad')){L.push('ADR;TYPE=WORK:;;'+e(v('ad'))+';;;;');n++}if(v('nt')){L.push('NOTE:'+e(v('nt')));n++}
+L.push('END:VCARD');var txt=L.join('\r\n')+'\r\n',warn=v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))?'<div>⚠ 이메일 형식을 다시 확인해 주세요.</div>':'';
+if(U)URL.revokeObjectURL(U);U=URL.createObjectURL(new Blob([txt],{type:'text/vcard;charset=utf-8'}));var fnm=(full.replace(/\s+/g,'_')||'contact')+'.vcf',who=full+(v('og')?' · '+v('og'):'')+(v('ti')?' '+v('ti'):'');
+o.innerHTML='<div>'+BARO.esc(who)+'</div><div class="big">연락처 파일 완성 · 항목 '+(n+1)+'개</div>'+warn+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U+'" download="'+BARO.esc(fnm)+'">⬇ '+BARO.esc(fnm)+' 내려받기</a></p>'+
+'<pre style="white-space:pre-wrap;word-break:break-all;background:#fff;border-radius:10px;padding:12px;font-size:13px;margin:0">'+BARO.esc(txt)+'</pre>'+
+'<p>받는 사람이 파일을 누르면 연락처에 바로 저장돼요. 위 글을 복사해 <a href="/apps/qr/">QR 코드 만들기</a>의 ‘그냥 글’에 넣으면 찍기만 해도 저장되는 QR 명함이 되고, 메일 끝에는 <a href="/apps/signature/">이메일 서명</a>을 붙여 보세요.</p>';
+window._r=who+' 연락처 파일(vCard)을 1분 만에 만들었어요\n\n'+txt;}
+['ln','fn','og','ti','mo','tw','em','ur','ad','nt'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="연락처 파일은 이 브라우저 안에서만 만들어지고 서버로 보내지 않습니다. 대부분의 아이폰·안드로이드·아웃룩·지메일이 vCard 3.0 형식을 읽지만, 기기에 따라 일부 항목이 다르게 보일 수 있습니다.")
+
+APPS["travelexp"] = dict(title="출장비 정산 계산기", desc="출장 일수·숙박·인원과 교통비·숙박비·일비·식비, 미리 받은 돈(가지급금)을 넣으면 총 출장비와 더 받을 돈 또는 돌려줄 돈을 계산하고 바로 제출할 수 있는 정산서 글을 만들어 줍니다.", body=r"""
+<div class="field"><label for="wh">출장자 · 목적</label><input id="wh" value="김바로 / 부산 거래처 미팅"></div>
+<div class="row2"><div class="field"><label for="dy">출장 일수(일)</label><input id="dy" inputmode="numeric" value="2"></div>
+<div class="field"><label for="nt">숙박(박)</label><input id="nt" inputmode="numeric" value="1"></div></div>
+<div class="row2"><div class="field"><label for="pp">인원(명)</label><input id="pp" inputmode="numeric" value="1"></div>
+<div class="field"><label for="tr">교통비(1인 왕복, 원)</label><input id="tr" inputmode="numeric" value="120,000"></div></div>
+<div class="row2"><div class="field"><label for="lg">숙박비(1인 1박, 원)</label><input id="lg" inputmode="numeric" value="100,000"></div>
+<div class="field"><label for="pd">일비(1인 1일, 원)</label><input id="pd" inputmode="numeric" value="25,000"><small>예시 값 — 회사 여비 규정 금액을 넣으세요</small></div></div>
+<div class="row2"><div class="field"><label for="ml">식비(1인 1일, 원)</label><input id="ml" inputmode="numeric" value="30,000"></div>
+<div class="field"><label for="et">기타(주차·통행료 등, 전체, 원)</label><input id="et" inputmode="numeric" value="20,000"></div></div>
+<div class="field"><label for="ad">미리 받은 돈(가지급금, 원)</label><input id="ad" inputmode="numeric" value="300,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var n=function(i){return Math.max(0,BARO.num($(i).value))},D=Math.round(n('dy')),Nt=Math.round(n('nt')),P=Math.max(1,Math.round(n('pp'))),o=$('out');
+if(!(D>0)){o.innerHTML='출장 일수를 넣어 주세요.';window._r='';return;}
+var it=[['교통비',n('tr')*P,BARO.won(n('tr'))+' × '+P+'명'],['숙박비',n('lg')*Nt*P,BARO.won(n('lg'))+' × '+Nt+'박 × '+P+'명'],['일비',n('pd')*D*P,BARO.won(n('pd'))+' × '+D+'일 × '+P+'명'],['식비',n('ml')*D*P,BARO.won(n('ml'))+' × '+D+'일 × '+P+'명'],['기타',n('et'),'영수증 합계']];
+var tot=it.reduce(function(s,x){return s+x[1]},0),adv=n('ad'),df=tot-adv,rows='',txt='[출장비 정산서]\n출장자·목적: '+$('wh').value.trim()+'\n기간: '+D+'일('+Nt+'박) · 인원 '+P+'명\n';
+it.forEach(function(x){rows+='<tr><td>'+x[0]+'</td><td>'+BARO.esc(x[2])+'</td><td>'+BARO.won(x[1])+'</td></tr>';txt+='- '+x[0]+': '+BARO.won(x[1])+' ('+x[2]+')\n';});
+var st=df>0?'회사가 '+BARO.won(df)+' 더 지급':df<0?'출장자가 '+BARO.won(-df)+' 반납':'더 주고받을 돈 없음';
+txt+='합계: '+BARO.won(tot)+'\n가지급금: '+BARO.won(adv)+'\n정산: '+st+'\n첨부: 교통·숙박·기타 영수증';
+o.innerHTML='<div>총 출장비 '+BARO.won(tot)+' − 가지급금 '+BARO.won(adv)+'</div><div class="big">'+st+'</div>'+(Nt>D?'<div>⚠ 숙박이 출장 일수보다 많아요. 다시 확인해 주세요.</div>':'')+
+'<table><tr><th>항목</th><th>계산</th><th>금액</th></tr>'+rows+'<tr><td><b>합계</b></td><td></td><td><b>'+BARO.won(tot)+'</b></td></tr></table>'+
+'<pre style="white-space:pre-wrap;background:#fff;border-radius:10px;padding:12px;font:inherit;font-size:14px;margin:12px 0 0">'+BARO.esc(txt)+'</pre>'+
+'<p>‘결과 복사’를 누르면 위 정산서 글이 복사돼요. 근무 일수 계산은 <a href="/apps/workdays/">영업일 계산기</a>, 거래처에 보낼 청구서는 <a href="/apps/invoice/">거래명세서 만들기</a>로 이어서 하세요.</p>';
+window._r='출장비 정산: 총 '+BARO.won(tot)+' · '+st+'\n\n'+txt;}
+['wh','dy','nt','pp','tr','lg','pd','ml','et','ad'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="일비·식비·숙박비 한도와 증빙 기준은 회사 여비 규정을 따르세요. 일비 등의 비과세 여부와 처리 방법은 회사 세무 담당자나 세무사에게 확인하시기 바랍니다.")
+
+APPS["imggrid"] = dict(title="사진 바둑판 분할(인스타 그리드)", desc="사진 한 장을 3×1·3×2·3×3·2×2 조각으로 나눠 인스타그램 프로필에 이어지는 큰 그림처럼 올릴 수 있게 해 줍니다. 조각마다 올리는 순서 번호를 붙여 바로 내려받게 합니다.", body=r"""
+<div class="field"><label for="f">사진 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 사진은 서버로 보내지 않아요.</small></div>
+<div class="field"><label>나눌 칸</label><div class="chips" id="gd"></div></div>
+<div class="field"><label for="rt">조각 하나의 비율</label><select id="rt"><option value="1080,1080">1:1 정사각형</option><option value="1080,1440">3:4 세로(요즘 프로필 격자)</option><option value="1080,1350">4:5 세로</option></select></div>
+<div class="result" id="out" aria-live="polite">예시 이미지를 준비하는 중…</div>""", js=r"""
+var GD=[['3×1 가로 띠',3,1],['3×2',3,2],['3×3',3,3],['2×2',2,2]],K=2,IM=null,NM='예시 이미지',US=[],SEQ=0;
+$('gd').innerHTML=GD.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===K)+'">'+x[0]+'</button>'}).join('');
+$('gd').onclick=function(e){var b=e.target.closest('button');if(!b)return;K=+b.dataset.i;[].forEach.call($('gd').children,function(c){c.setAttribute('aria-pressed',c===b)});run();};
+function load(blob){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;run()};im.onerror=function(){$('out').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1800;c.height=1800;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,1800,1800);g.addColorStop(0,'#0F2347');g.addColorStop(1,'#E5B324');x.fillStyle=g;x.fillRect(0,0,1800,1800);x.fillStyle='#fff';x.font='bold 200px sans-serif';x.textAlign='center';x.fillText('BARO',900,860);x.font='bold 120px sans-serif';x.fillText('GRID',900,1060);c.toBlob(function(b){if(!IM)load(b)},'image/png')}
+function run(){if(!IM)return;var g=GD[K],C=g[1],R=g[2],tw=+$('rt').value.split(',')[0],th=+$('rt').value.split(',')[1],TW=C*tw,TH=R*th,W0=IM.naturalWidth,H0=IM.naturalHeight,sx=0,sy=0,cw=W0,ch=H0,ar=TW/TH;
+if(W0/H0>ar){cw=H0*ar;sx=(W0-cw)/2;}else{ch=W0/ar;sy=(H0-ch)/2;}
+var sc=cw/TW,tot=C*R,done=0,out=new Array(tot),my=++SEQ;US.forEach(function(u){URL.revokeObjectURL(u)});US=[];$('out').innerHTML='<div>'+BARO.esc(NM)+'</div><div class="big">'+C+'×'+R+' 조각으로 나누는 중…</div>';
+for(var r=0;r<R;r++)for(var c=0;c<C;c++)(function(r,c){var cv=document.createElement('canvas');cv.width=tw;cv.height=th;var x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(IM,sx+c*tw*sc,sy+r*th*sc,tw*sc,th*sc,0,0,tw,th);
+cv.toBlob(function(b){if(my!==SEQ)return;var u=URL.createObjectURL(b);US.push(u);out[r*C+c]=u;if(++done===tot)show(C,R,tw,th,out,cw,ch);},'image/jpeg',0.92);})(r,c);}
+function show(C,R,tw,th,u,cw,ch){var tot=C*R,h='<div style="display:grid;grid-template-columns:repeat('+C+',1fr);gap:3px;max-width:420px;margin:10px 0">';
+for(var i=0;i<tot;i++){var od=tot-i,fn='grid_'+(od<10?'0':'')+od+'.jpg';h+='<a href="'+u[i]+'" download="'+fn+'" style="position:relative;display:block" title="'+od+'번째로 올리기"><img src="'+u[i]+'" alt="'+od+'번째로 올릴 조각" style="width:100%;height:auto;display:block"><span style="position:absolute;left:4px;top:4px;background:#0F2347;color:#fff;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:700">'+od+'</span></a>';}
+h+='</div>';var up=cw<C*tw&&NM!=='예시 이미지';
+$('out').innerHTML='<div>'+BARO.esc(NM)+' → '+C+'×'+R+' 조각 · 한 조각 '+tw+'×'+th+'px</div><div class="big">'+tot+'조각으로 나눴어요</div>'+(up?'<div>⚠ 원본이 작아 확대했어요. 화질이 흐릴 수 있어요.</div>':'')+
+'<div>번호 <b>1번부터 순서대로</b> 올리세요. 인스타는 새 글이 왼쪽 위에 오므로 오른쪽 아래 조각(1번)을 가장 먼저 올려야 그림이 맞춰져요.</div>'+h+
+'<p style="margin:12px 0"><button type="button" class="btn navy" id="all">⬇ 조각 모두 내려받기</button></p><p>조각을 하나씩 누르면 따로 내려받을 수 있어요. 한 장을 원하는 비율로만 자르려면 <a href="/apps/imgcrop/">사진 비율 맞춰 자르기</a>, 내 이름을 넣으려면 <a href="/apps/watermark/">사진 워터마크 넣기</a>를 쓰세요.</p>';
+$('all').onclick=function(){var as=$('out').querySelectorAll('a[download]'),list=[].slice.call(as).sort(function(a,b){return a.download<b.download?-1:1});list.forEach(function(a,i){setTimeout(function(){a.click()},i*350)});};
+window._r='사진 한 장을 '+C+'×'+R+' = '+tot+'조각 인스타 그리드로 나눴어요, 설치 없이 브라우저에서';}
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});$('rt').addEventListener('change',run);sample();""", note="사진은 브라우저 안에서만 잘리고 서버로 올라가지 않습니다. 인스타그램 프로필 격자의 보이는 비율은 앱 버전에 따라 바뀔 수 있으니 올리기 전 내 화면에서 확인하세요. 휴대폰 브라우저는 ‘모두 내려받기’ 때 여러 파일 저장을 허용해 달라고 물을 수 있습니다.")
+
+APPS["mosaic"] = dict(title="사진 모자이크·가리기", desc="사진을 고르고 얼굴·차량 번호판·주소·전화번호처럼 가릴 곳을 손가락이나 마우스로 끌어 표시하면 모자이크나 검은 박스로 가려 바로 내려받게 해 줍니다. 블로그·중고거래·후기 사진의 개인정보를 지킬 때 씁니다.", body=r"""
+<div class="field"><label for="f">사진 파일</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 이미지로 보여 드려요. 사진은 서버로 보내지 않아요.</small></div>
+<div class="row2"><div class="field"><label for="md">가리는 방식</label><select id="md"><option value="m">모자이크</option><option value="b">검은 박스(글자는 이쪽이 안전)</option></select></div>
+<div class="field"><label for="bs">모자이크 굵기 <b id="bsv">4</b>% (사진 가로 대비)</label><input id="bs" type="range" min="1.5" max="10" step="0.5" value="4" style="padding:0"></div></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="undo">↶ 하나 되돌리기</button><button type="button" class="btn ghost" id="clr">모두 지우기</button><button type="button" class="btn navy" id="dl">⬇ 가린 사진 내려받기</button></div>
+<div class="result" id="out" aria-live="polite"><div id="info">예시 이미지를 준비하는 중…</div><canvas id="cv" style="max-width:100%;height:auto;display:block;margin-top:10px;touch-action:none;cursor:crosshair;border-radius:8px"></canvas></div>""", js=r"""
+var IM=null,NM='예시 이미지',RS=[],DR=null,cv=$('cv'),cx=cv.getContext('2d');
+function load(blob,pre){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){IM=im;cv.width=im.naturalWidth;cv.height=im.naturalHeight;RS=pre||[];draw()};im.onerror=function(){$('info').innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG·WebP 파일을 골라 주세요.';window._r=''};im.src=u}
+function sample(){var c=document.createElement('canvas');c.width=1200;c.height=800;var x=c.getContext('2d');x.fillStyle='#DDE6F2';x.fillRect(0,0,1200,800);x.fillStyle='#F2C9A0';x.beginPath();x.arc(330,300,150,0,7);x.fill();x.fillStyle='#0F2347';x.beginPath();x.arc(280,270,16,0,7);x.arc(380,270,16,0,7);x.fill();
+x.fillStyle='#fff';x.fillRect(650,470,420,140);x.strokeStyle='#0F2347';x.lineWidth=6;x.strokeRect(650,470,420,140);x.fillStyle='#0F2347';x.font='bold 84px sans-serif';x.textAlign='center';x.fillText('12가 3456',860,570);x.font='bold 40px sans-serif';x.fillText('예시: 얼굴·번호판 가리기',600,740);
+c.toBlob(function(b){if(!IM)load(b,[[640,460,440,160]])},'image/png')}
+function px(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function apply(q,mode){var x=Math.max(0,Math.round(Math.min(q[0],q[0]+q[2]))),y=Math.max(0,Math.round(Math.min(q[1],q[1]+q[3]))),w=Math.min(cv.width-x,Math.round(Math.abs(q[2]))),h=Math.min(cv.height-y,Math.round(Math.abs(q[3])));if(w<2||h<2)return;
+if(mode==='b'){cx.fillStyle='#111';cx.fillRect(x,y,w,h);return;}
+var b=Math.max(4,Math.round(cv.width*(+$('bs').value)/100)),t=document.createElement('canvas');t.width=Math.max(1,Math.ceil(w/b));t.height=Math.max(1,Math.ceil(h/b));var tx=t.getContext('2d');tx.drawImage(IM,x,y,w,h,0,0,t.width,t.height);cx.imageSmoothingEnabled=false;cx.drawImage(t,0,0,t.width,t.height,x,y,w,h);cx.imageSmoothingEnabled=true;}
+function draw(){if(!IM)return;cx.drawImage(IM,0,0);var md=$('md').value;RS.forEach(function(q){apply(q,md)});
+if(DR){cx.save();cx.strokeStyle='#E5B324';cx.lineWidth=Math.max(2,cv.width/300);cx.setLineDash([12,8]);cx.strokeRect(DR[0],DR[1],DR[2],DR[3]);cx.restore();}
+var n=RS.length;$('info').innerHTML='<div>'+BARO.esc(NM)+' · '+cv.width+'×'+cv.height+'px</div><div class="big">'+(n?n+'군데 가렸어요':'가릴 곳을 끌어서 표시하세요')+'</div><div>사진 위를 손가락·마우스로 끌면 네모 영역이 '+(md==='b'?'검은 박스':'모자이크')+'로 가려져요. 글자·번호는 검은 박스가 더 안전해요.</div>'+
+'<p style="margin:8px 0 0">가린 사진의 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 도용 방지 표시는 <a href="/apps/watermark/">사진 워터마크 넣기</a>로 이어서 하세요.</p>';
+window._r=n?'사진 속 개인정보 '+n+'군데를 '+(md==='b'?'검은 박스':'모자이크')+'로 가렸어요, 서버 업로드 없이':'';}
+cv.addEventListener('pointerdown',function(e){if(!IM)return;var p=px(e);DR=[p[0],p[1],0,0];cv.setPointerCapture(e.pointerId);e.preventDefault();});
+cv.addEventListener('pointermove',function(e){if(!DR)return;var p=px(e);DR[2]=p[0]-DR[0];DR[3]=p[1]-DR[1];draw();});
+function end(){if(!DR)return;var q=DR;DR=null;if(Math.abs(q[2])>4&&Math.abs(q[3])>4)RS.push(q);draw();}
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('undo').onclick=function(){RS.pop();draw()};$('clr').onclick=function(){RS=[];draw()};
+$('dl').onclick=function(){if(!IM)return;cv.toBlob(function(b){var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=NM.replace(/\.[^.]+$/,'')+'_가림.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);},'image/jpeg',0.92)};
+$('md').addEventListener('change',draw);$('bs').addEventListener('input',function(){$('bsv').textContent=this.value;draw()});
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('info').innerHTML='이미지를 여는 중…';load(fl)});sample();""", note="사진은 브라우저 안에서만 처리되고 서버로 올라가지 않습니다. 약한 모자이크는 글자를 알아볼 수 있으니 번호판·전화번호·주소는 검은 박스로 가리고, 올리기 전에 크게 확대해 다시 확인하세요. 다시 저장한 사진에는 촬영 위치 같은 사진 정보(EXIF)가 담기지 않습니다.")
+
+APPS["reviewreply"] = dict(title="리뷰 답글 만들기", desc="가게 이름·업종·별점과 손님 리뷰를 붙여 넣으면 칭찬한 점과 아쉬운 점을 골라 짚은 사장님 답글을 정중한·따뜻한·짧은 세 가지 말투로 만들어 줍니다. 배달앱·네이버 플레이스·쇼핑몰 리뷰에 바로 붙여 넣으세요.", body=r"""
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로식당"></div>
+<div class="field"><label for="ty">업종</label><select id="ty"><option value="food">음식점·배달</option><option value="cafe">카페·디저트</option><option value="shop">온라인 쇼핑몰</option><option value="beauty">미용·뷰티</option><option value="stay">숙박·펜션</option><option value="edu">학원·교육</option></select></div></div>
+<div class="field"><label>손님 별점</label><div class="chips" id="st"></div></div>
+<div class="field"><label for="rv">손님 리뷰 붙여 넣기</label><textarea id="rv" style="min-height:90px">음식은 정말 맛있었는데 배달이 좀 늦었어요. 양은 많아서 좋았어요!</textarea></div>
+<div class="field"><label for="sg">끝인사·서명</label><input id="sg" value="바로식당 사장 드림"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var S=4;$('st').innerHTML=[5,4,3,2,1].map(function(n){return '<button type="button" class="chip" data-n="'+n+'" aria-pressed="'+(n===S)+'">'+'★'.repeat(n)+'</button>'}).join('');
+$('st').onclick=function(e){var b=e.target.closest('button');if(!b)return;S=+b.dataset.n;[].forEach.call($('st').children,function(c){c.setAttribute('aria-pressed',c===b)});run();};
+var PR=[[/맛있|맛나|존맛|맛집/,'맛있게 드셨다니'],[/친절|상냥/,'친절하다고 느껴 주셔서'],[/깨끗|청결|깔끔/,'깔끔하다고 말씀해 주셔서'],[/양.{0,4}(많|넉넉|푸짐)|푸짐|넉넉/,'넉넉하다고 해 주셔서'],[/빠르|빨리|금방/,'빨랐다고 해 주셔서'],[/예쁘|이쁘|예뻐|이뻐/,'예쁘다고 해 주셔서'],[/가성비|저렴|합리/,'가격까지 좋게 봐 주셔서'],[/분위기|인테리어|뷰|전망/,'분위기를 좋게 봐 주셔서'],[/재방문|또 (올|갈|시킬|주문|살)|단골|재주문|재구매/,'또 찾아 주신다니']];
+var CP=[[/늦|지연|오래 걸|한참/,'늦어진 점','준비·전달 시간을 다시 점검해 더 빨리 전해 드리겠습니다'],[/식었|식어|차갑|미지근/,'식어서 도착한 점','포장과 전달 방식을 바꿔 따뜻하게 드실 수 있게 하겠습니다'],[/너무 짜|짜요|짰|짜서|싱거|맛없|별로|비려|느끼/,'맛이 기대에 못 미친 점','맛과 간을 다시 꼼꼼히 점검하겠습니다'],[/불친절|태도|무뚝뚝|퉁명/,'응대가 불편하셨던 점','모든 직원이 다시 한번 응대를 점검하겠습니다'],[/양.{0,4}(적|작)|부실/,'양이 아쉬우셨던 점','양과 구성을 다시 살펴보겠습니다'],[/비싸|비쌈/,'가격이 부담되셨던 점','가격에 맞는 만족을 드리도록 구성을 고민하겠습니다'],[/더럽|위생|머리카락|이물|벌레/,'위생 문제로 불쾌하셨던 점','위생 관리를 즉시 다시 점검하겠습니다'],[/누락|빠졌|빠져|안 왔|안왔|오배송|잘못 (왔|와)/,'빠지거나 잘못 간 점','보내기 전 확인 단계를 하나 더 두겠습니다'],[/파손|깨져|깨짐|터져|찌그러/,'파손되어 도착한 점','포장을 더 튼튼하게 바꾸겠습니다'],[/사이즈|치수|안 맞|작아요|커요/,'사이즈가 맞지 않았던 점','상세 안내의 사이즈 정보를 더 자세히 적겠습니다'],[/시끄|소음|좁/,'머무시는 동안 불편하셨던 점','공간과 환경을 다시 살펴보겠습니다']];
+var VN={food:'음식',cafe:'메뉴',shop:'상품',beauty:'시술',stay:'숙소',edu:'수업'};
+function run(){var nm=$('nm').value.trim()||'저희 가게',rv=$('rv').value,ty=$('ty').value,sg=$('sg').value.trim(),o=$('out');
+var p=PR.filter(function(x){return x[0].test(rv)}).map(function(x){return x[1]}),c=CP.filter(function(x){return x[0].test(rv)});
+var t1,t2,t3,thx=p.length?p.slice(0,2).join(', ')+' 정말 감사합니다.':'소중한 리뷰 남겨 주셔서 감사합니다.';
+var sorry=c.length?c.map(function(x){return x[1]}).slice(0,2).join('과 ')+' 진심으로 죄송합니다. '+c.slice(0,2).map(function(x){return x[2]}).join(' 또한 ')+'.':'';
+if(S>=4){t1='안녕하세요, '+nm+'입니다. '+thx+(sorry?' 다만 '+sorry:'')+' 다음에도 만족하실 수 있도록 늘 같은 마음으로 준비하겠습니다.';
+t2='고객님, 리뷰 읽고 힘이 났어요 😊 '+thx+(sorry?' '+c[0][1]+'은 정말 죄송해요. 꼭 고칠게요!':'')+' 또 뵐 날 기다릴게요!';
+t3=(p.length?p[0]+' 감사합니다!':'감사합니다!')+(c.length?' '+c[0][1]+'은 바로 고치겠습니다.':'')+' 또 찾아 주세요 🙏';}
+else if(S===3){t1='안녕하세요, '+nm+'입니다. 솔직한 리뷰 감사합니다. '+(p.length?p[0]+' 기쁩니다. ':'')+(sorry||'기대만큼 만족을 드리지 못한 부분이 있었던 것 같아 아쉽습니다. 어떤 점이 아쉬우셨는지 알려 주시면 꼭 반영하겠습니다.')+' 다음에는 별 다섯 개를 받을 수 있도록 노력하겠습니다.';
+t2='고객님, 소중한 의견 고맙습니다. '+(c.length?c[0][1]+' 마음에 걸려요. '+c[0][2]+'.':'더 만족스러운 '+VN[ty]+'(으)로 보답하고 싶어요.')+' 다음엔 더 좋은 모습 보여 드릴게요!';
+t3='의견 감사합니다. '+(c.length?c[0][2]+'.':'더 나아지겠습니다.')+' 다시 기회 주세요!';}
+else{t1='안녕하세요, '+nm+'입니다. 먼저 불편을 드려 정말 죄송합니다. '+(sorry||'기대하신 만큼의 '+VN[ty]+'을(를) 드리지 못한 점 깊이 사과드립니다. 같은 일이 반복되지 않도록 바로 점검하겠습니다.')+' 자세한 상황을 매장(또는 고객센터)으로 알려 주시면 책임지고 해결해 드리겠습니다.';
+t2='고객님, 실망을 드려 마음이 무겁습니다. '+(c.length?c[0][1]+' 정말 죄송합니다. '+c[0][2]+'.':'어떤 점이 불편하셨는지 꼭 듣고 고치겠습니다.')+' 한 번만 더 기회를 주시면 달라진 모습 보여 드리겠습니다.';
+t3='불편을 드려 죄송합니다. '+(c.length?c[0][2]+'.':'바로 점검하겠습니다.')+' 연락 주시면 해결해 드리겠습니다.';}
+var A=[['정중한 말투',t1+(sg?'\n— '+sg:'')],['따뜻한 말투',t2+(sg?'\n— '+sg:'')],['짧은 말투',t3]];
+o.innerHTML='<div>'+'★'.repeat(S)+' · 칭찬 '+p.length+'개 · 아쉬운 점 '+c.length+'개 찾음</div><div class="big">답글 3가지 완성</div>'+
+A.map(function(a,i){return '<div style="background:#fff;border-radius:12px;padding:14px;margin-top:10px"><b>'+a[0]+'</b><p style="white-space:pre-wrap;margin:6px 0">'+BARO.esc(a[1])+'</p><button type="button" class="btn ghost" data-k="'+i+'">이 답글 복사</button></div>'}).join('')+
+'<p><b>올리기 전 확인</b><br>· 손님 탓으로 들리는 말(“원래 그래요”)은 빼세요.<br>· 같은 답글을 모든 리뷰에 복사해 쓰면 성의 없어 보여요. 한두 단어는 직접 바꿔 주세요.<br>· 손님 이름·주소·전화번호는 답글에 적지 마세요.</p>'+
+'<p>반품·불만이 쌓인다면 <a href="/apps/returns/">반품 사유 분석기</a>로 원인을 모아 보고, 공지는 <a href="/apps/shopnotice/">휴무·영업시간 공지 만들기</a>로 만드세요.</p>';
+o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){BARO.copy(A[+b.dataset.k][1])}});
+window._r='★'+S+' 리뷰에 사장님 답글 3가지를 1초 만에 만들었어요\n\n'+A[0][1];}
+['nm','ty','rv','sg'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="리뷰 속 표현을 찾아 문장을 조합하는 간이 도구이며 리뷰 내용은 서버로 보내지 않습니다. 보상·환불을 약속하는 문장은 넣지 않았으니 필요하면 가게 방침에 맞게 직접 덧붙이세요.")
+
+APPS["shopnotice"] = dict(title="휴무·영업시간 공지 만들기", desc="가게 이름과 임시 휴무·명절 휴무·휴가·공사·영업시간 변경 중 하나를 고르고 날짜를 넣으면 문 앞 안내문, 네이버 플레이스·인스타 소식 글, 단골 문자 세 가지를 요일까지 맞춰 바로 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로식당"></div>
+<div class="field"><label for="kd">공지 종류</label><select id="kd"><option>임시 휴무</option><option>명절 휴무</option><option>여름휴가</option><option>내부 공사</option><option>영업시간 변경</option></select></div></div>
+<div class="row2"><div class="field"><label for="sd">시작일</label><input id="sd" type="date"></div>
+<div class="field"><label for="ed" id="edl">끝나는 날</label><input id="ed" type="date"></div></div>
+<div class="row2"><div class="field"><label for="hr">새 영업시간(영업시간 변경일 때)</label><input id="hr" value="11:00~21:00"></div>
+<div class="field"><label for="ph">문의 연락처(선택)</label><input id="ph" value="" placeholder="예: 02-000-0000"></div></div>
+<div class="field"><label for="rs">사유·한마디(선택)</label><input id="rs" value="재료 준비와 가게 정비"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var WD='일월화수목금토';function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var t0=new Date();t0.setHours(0,0,0,0);var a=new Date(t0);a.setDate(a.getDate()+7);var b=new Date(a);b.setDate(b.getDate()+1);$('sd').value=iso(a);$('ed').value=iso(b);
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function f(d){return (d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+')'}
+function run(){var nm=$('nm').value.trim()||'저희 가게',kd=$('kd').value,S=pd($('sd').value),E=pd($('ed').value),rs=$('rs').value.trim(),ph=$('ph').value.trim(),hr=$('hr').value.trim(),o=$('out'),ch=kd==='영업시간 변경';
+$('edl').textContent=ch?'끝나는 날(영업시간 변경은 비워도 돼요)':'끝나는 날';
+if(!S){o.innerHTML='시작일을 넣어 주세요.';window._r='';return;}
+var door,sns,sms,head;
+if(ch){if(!hr){o.innerHTML='새 영업시간을 넣어 주세요.';window._r='';return;}head=f(S)+'부터 영업시간이 '+hr+'(으)로 바뀌어요';
+door='[영업시간 변경 안내]\n\n'+f(S)+'부터\n영업시간이 '+hr+'(으)로 바뀝니다.\n'+(rs?'\n'+rs+'\n':'')+'\n늘 찾아 주셔서 감사합니다.\n'+nm+(ph?'\n문의 '+ph:'');
+sns='📢 '+nm+' 영업시간 변경 안내\n\n'+f(S)+'부터 '+hr+'로 영업합니다.'+(rs?'\n'+rs:'')+'\n방문 전 참고 부탁드려요 🙏\n\n#'+nm.replace(/\s/g,'')+' #영업시간변경';
+sms='[' +nm+'] '+f(S)+'부터 영업시간이 '+hr+'로 바뀝니다. 늘 감사합니다!';}
+else{if(!E){o.innerHTML='끝나는 날을 넣어 주세요.';window._r='';return;}if(E<S){o.innerHTML='끝나는 날이 시작일보다 빨라요. 날짜를 다시 확인해 주세요.';window._r='';return;}
+var n=Math.round((E-S)/864e5)+1,R=new Date(E);R.setDate(R.getDate()+1);var span=n===1?f(S)+' 하루':f(S)+' ~ '+f(E)+' ('+n+'일)';head=span+' '+kd+', '+f(R)+'부터 정상 영업';
+door='['+kd+' 안내]\n\n'+span+'\n'+kd+'합니다.\n'+(rs?'('+rs+')\n':'')+'\n'+f(R)+'부터 정상 영업합니다.\n이용에 불편을 드려 죄송합니다.\n\n'+nm+(ph?'\n문의 '+ph:'');
+sns='📢 '+nm+' '+kd+' 안내\n\n🗓 '+span+'\n'+(rs?rs+'(으)로 '+kd+'합니다.\n':'')+'✅ '+f(R)+'부터 정상 영업해요!\n헛걸음하시지 않도록 미리 알려 드려요 🙏\n\n#'+nm.replace(/\s/g,'')+' #'+kd.replace(/\s/g,'');
+sms='['+nm+'] '+span+' '+kd+'입니다. '+f(R)+'부터 정상 영업해요. 늘 감사합니다!';}
+var T=[['가게 문 앞 안내문',door],['네이버 플레이스·인스타 소식',sns],['단골 문자·카톡',sms]];
+o.innerHTML='<div>'+BARO.esc(nm)+' · '+kd+'</div><div class="big">'+BARO.esc(head)+'</div>'+
+T.map(function(x,i){return '<div style="background:#fff;border-radius:12px;padding:14px;margin-top:10px"><b>'+x[0]+'</b>'+(i===2?' <small>('+x[1].length+'자)</small>':'')+'<pre style="white-space:pre-wrap;font:inherit;margin:6px 0'+(i===0?';font-size:18px;font-weight:700;text-align:center':'')+'">'+BARO.esc(x[1])+'</pre><button type="button" class="btn ghost" data-k="'+i+'">이 글 복사</button></div>'}).join('')+
+'<p>배달앱·네이버 스마트플레이스·지도 앱의 휴무 설정은 각 앱에서 따로 바꿔야 손님이 헛걸음하지 않아요. 남은 날짜는 <a href="/apps/dday/">D-day 계산기</a>, 손님 리뷰 답글은 <a href="/apps/reviewreply/">리뷰 답글 만들기</a>로 이어서 챙기세요.</p>';
+o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){BARO.copy(T[+b.dataset.k][1])}});
+window._r=nm+' '+head+'\n\n'+sns;}
+['nm','kd','sd','ed','hr','ph','rs'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="입력한 날짜로 요일과 영업 재개일을 계산해 글을 만드는 도구이며 내용은 서버로 보내지 않습니다. 공휴일·대체공휴일 여부는 따로 확인하고, 각 플랫폼의 휴무 설정도 함께 바꿔 주세요.")
