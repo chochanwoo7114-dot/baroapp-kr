@@ -9,7 +9,7 @@
   var host = L.hostname.replace(/^www\./, ''), path = L.pathname, q = L.search;
   function on() {
     if (host === 'globalinvestpartner.com' && path === '/') return 1;
-    if (host === 'intelcore.kr' && (path === '/' || /^\/qlens\/?$/.test(path))) return 1;
+    if (host === 'intelcore.kr' && /^\/qlens\/?$/.test(path)) return 1; /* 2026-12-19 대표 지시: 인텔코어 첫 화면은 예전 상단 상자로 되돌림 */
     if (host === 'newsengineai.com' && path === '/') return 1;
     if (host === 'baroapp.kr' && path === '/') return 1;
     if (host === 'gipax.kr' && /^\/margin\/?$/.test(path)) return 1;
