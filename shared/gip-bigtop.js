@@ -4,9 +4,14 @@
 (function () {
   var D = document;
   if (window.__gipBigTop || window.top !== window.self) return; window.__gipBigTop = 1;
-  var KEEP = /^(gip-qroll|gip-skip|rn-top|gip-en-bar|gip-flags|gip-roll)$/;   // 큰 상자 아래로 옮기지 않을 것
+  var KEEP = /^(gip-qroll|gip-skip|rn-top|gip-en-bar|gip-flags|gip-roll|gip-hook39|gip-hubband)$/;   // 큰 상자 아래로 옮기지 않을 것
   // 2026-12-20 대표 지시: 「39개 사이트의 관문」 띠(지주) → 24개국 언어 띠 → GIP 중소기업 TOTAL AI 롤링 띠를 마크(머리글) 위 맨 꼭대기에
   var TOPS = ['gip-qroll', 'gip-roll', 'gip-en-bar', 'gip-flags'];
+  // 홈별 추가 설정 (2026-12-20 대표 지시) — 비즈오토: 찾기 띠(한눈 메뉴)도 마크 위로, 1줄 띠 2개는 본문 중간중간에
+  var HOST = location.hostname.replace(/^www\./, '');
+  var PER = { 'bizauto.co.kr': { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] } };
+  var CFG = PER[HOST] || {};
+  if (CFG.top) TOPS = TOPS.concat(CFG.top);
   function vis(e) { var cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && e.offsetHeight > 0; }
   function painted(e) {
     var cs = getComputedStyle(e), bg = cs.backgroundColor;
@@ -57,10 +62,22 @@
       if (list.indexOf(c) > -1 || c.id === 'gip-skip' || /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(c.tagName) || (c.tagName === 'A' && /바로가기|skip/i.test(c.textContent + c.className))) return false;
       anchor = c; return true;
     });
-    list.forEach(function (e) { if (e.nextElementSibling !== anchor || e.parentNode !== D.body) D.body.insertBefore(e, anchor); e.setAttribute('data-bigtop', 'top'); });
+    list.forEach(function (e) { if (e.nextElementSibling !== anchor || e.parentNode !== D.body) D.body.insertBefore(e, anchor); e.setAttribute('data-bigtop', 'top'); if (e.id === 'gip-hub') { e.style.setProperty('position', 'relative', 'important'); e.style.setProperty('top', '0', 'important'); e.style.setProperty('margin-top', '0', 'important'); e.style.setProperty('margin-bottom', '0', 'important'); } });
+  }
+  function spread() {                                           // 1줄 띠를 본문 큰 구역 사이사이에 고르게
+    if (!CFG.spread) return;
+    var main = D.querySelector('main') || D.body;
+    var secs = [].filter.call(main.children, function (c) { return c.offsetHeight > 300 && !/^gip-/.test(c.id) && !/SCRIPT|STYLE/.test(c.tagName); });
+    if (secs.length < 3) return;
+    CFG.spread.forEach(function (id, i) {
+      var e = D.getElementById(id); if (!e || e.getAttribute('data-spread')) return;
+      var at = secs[Math.min(secs.length - 1, Math.round((i + 1) * secs.length / (CFG.spread.length + 1)))];
+      at.parentNode.insertBefore(e, at.nextSibling); e.setAttribute('data-spread', '1'); e.style.margin = '28px auto';
+    });
   }
   function run() {
     try { topStrips(); } catch (e) {}
+    try { spread(); } catch (e) {}
     var big = bigBox(); if (!big) return;
     var list = strips(big); if (!list.length) return;
     var at = big;
