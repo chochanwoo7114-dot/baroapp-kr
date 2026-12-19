@@ -876,7 +876,7 @@
   else if (H==='intelcore.kr') { if (at('/solo')) K='solo'; else if (at('/qlens')) K='qlens'; else PICK=['AA-MONTH','QL-MONTH']; }
   else if (H==='chochanwoo7114-dot.github.io' && at('/gip-reserve') && /p=ALL-ACCESS/.test(S)) K='allaccess';
   else if (H==='gipax.kr') {
-    if (at('/agentbuild')) K='agentbuild'; else if (at('/margin')) K='margin'; else if (at('/halfday')) K='halfday'; else if (at('/export')) K='export'; else if (at('/review')) K='review'; else if (at('/ieum')) K='ieum'; else if (at('/ceoclass')) K='ceoclass'; else if (at('/together')||at('/stock')) FREE=true; else if (at('/content')) K='content'; else if (at('/dub')) K='dub';
+    if (at('/agentbuild')) K='agentbuild'; else if (at('/margin')) K='margin'; else if (at('/halfday')) K='halfday'; else if (at('/export')) K='export'; else if (at('/review')) K='review'; else if (at('/ieum')) K='ieum'; else if (at('/ceoclass')) K='ceoclass'; else if (at('/together')) K='together'; else if (at('/stock')) K='stock'; else if (at('/content')) K='content'; else if (at('/dub')) K='dub';
     else if (at('/kbeauty')) K='kbeauty'; else if (at('/meditour')) K='meditour'; else if (at('/creator')) K='creator';
     else if (P==='/'||P==='/index.html') PICK=['AITX-DIAG','CEO-CHECK','CEO-DESK','CEO-SALES90'];
     else if (at('/kwave')) PICK=['DUB-1','KB-START'];
@@ -889,7 +889,7 @@
   if (!K && !PICK && !FREE) return;
   var PAY='https://www.gipax.kr/pay/';
   function css(){ if (document.getElementById('gpr-css')) return; var s=document.createElement('style'); s.id='gpr-css';
-    s.textContent='#gip-pricebox{max-width:1120px;margin:28px auto;padding:22px 18px;border:1px solid #dfe5ee;border-radius:16px;background:#fff;color:#13233f;font-family:inherit;box-sizing:border-box}#gip-pricebox h2{margin:0 0 4px;font-size:22px;color:#0b192c}#gip-pricebox .gpr-s{margin:0 0 14px;font-size:14px;color:#4a5b73}#gip-pricebox .gpr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}#gip-pricebox .gpr-c{display:flex;flex-direction:column;border:1px solid #e3e8f0;border-radius:12px;padding:14px;background:#f8fafc}#gip-pricebox .gpr-c b{font-size:16px}#gip-pricebox .gpr-p{font-size:20px;font-weight:800;color:#0b192c;margin:6px 0 2px}#gip-pricebox .gpr-v{font-size:12px;color:#4a5b73}#gip-pricebox .gpr-d{font-size:13px;color:#4a5b73;margin:6px 0 10px;flex:1;line-height:1.5}#gip-pricebox .gpr-b{display:inline-block;text-align:center;padding:10px 12px;border-radius:10px;background:#0b192c;color:#fff!important;font-weight:700;text-decoration:none}#gip-pricebox .gpr-n{margin:12px 0 0;font-size:12px;color:#4a5b73;line-height:1.6}@media(max-width:600px){#gip-pricebox{margin:20px 10px;padding:16px 12px}}';
+    s.textContent='#gip-pricebox{max-width:1120px;margin:28px auto;padding:22px 18px;border:1px solid #dfe5ee;border-radius:16px;background:#fff;color:#13233f;font-family:inherit;box-sizing:border-box}#gip-pricebox h2{margin:0 0 4px;font-size:22px;color:#0b192c}#gip-pricebox .gpr-s{margin:0 0 14px;font-size:14px;color:#4a5b73}#gip-pricebox .gpr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}#gip-pricebox .gpr-c{display:flex;flex-direction:column;border:1px solid #e3e8f0;border-radius:12px;padding:14px;background:#f8fafc}#gip-pricebox .gpr-c b{font-size:16px}#gip-pricebox .gpr-p{font-size:20px;font-weight:800;color:#0b192c;margin:6px 0 2px}#gip-pricebox .gpr-v{font-size:12px;color:#4a5b73}#gip-pricebox .gpr-d{font-size:13px;color:#4a5b73;margin:6px 0 10px;flex:1;line-height:1.5}#gip-pricebox .gpr-b{display:inline-block;text-align:center;padding:10px 12px;border-radius:10px;background:#0b192c;color:#fff!important;font-weight:700;text-decoration:none}#gip-pricebox .gpr-c.gpr-f{background:#f1faf5;border-color:#bfe3cf}#gip-pricebox .gpr-c.gpr-f .gpr-p{color:#0f7a43}#gip-pricebox .gpr-c.gpr-f .gpr-b{background:#0f7a43}#gip-pricebox .gpr-n{margin:12px 0 0;font-size:12px;color:#4a5b73;line-height:1.6}@media(max-width:600px){#gip-pricebox{margin:20px 10px;padding:16px 12px}}';
     document.head.appendChild(s); }
   function won(n){ return n.toLocaleString('ko-KR')+'원'; }
   function place(sec){ var f=document.getElementById('gip-fambanner')||document.querySelector('footer'); if (f&&f.parentNode) f.parentNode.insertBefore(sec,f); else document.body.appendChild(sec); }
@@ -903,17 +903,22 @@
     var sec=document.createElement('section'); sec.id='gip-pricebox'; sec.setAttribute('aria-label','가격표');
     if (FREE){ sec.innerHTML='<h2>가격 안내</h2><p class="gpr-s">이 홈의 기본 기능은 모두 무료입니다. 유료 상품이 생기면 이곳에 가격을 먼저 알려 드립니다.</p>'; place(sec); return; }
     var G=(window.GIPAX_PAY&&window.GIPAX_PAY.groups)||[], items=[], note='';
-    if (K){ var g=G.filter(function(x){return x.id===K;})[0]; if(!g) return; items=g.items; note=g.note+' '+g.deliver; }
+    var frees=[];
+    if (K){ var g=G.filter(function(x){return x.id===K;})[0]; if(!g) return; items=g.items; frees=g.free||[]; note=g.note+' '+g.deliver; }
     else { G.forEach(function(g){ g.items.forEach(function(i){ if (PICK.indexOf(i.id)>-1) items.push(i); }); }); items.sort(function(a,b){return PICK.indexOf(a.id)-PICK.indexOf(b.id);}); }
     if (!items.length) return;
     sec.innerHTML='<h2></h2><p class="gpr-s"></p><div class="gpr-g"></div><p class="gpr-n"></p>';
-    sec.querySelector('h2').textContent= K ? '가격표' : '기본 이용은 무료 · 함께 쓰면 좋은 유료 상품';
+    sec.querySelector('h2').textContent= K ? (frees.length?'상품과 가격 · 무료 '+frees.length+'종 · 유료 '+items.length+'종':'가격표') : '기본 이용은 무료 · 함께 쓰면 좋은 유료 상품';
     sec.querySelector('.gpr-s').textContent='결제는 판매 대행사 지팍스(GIPAX)의 결제 센터에서 진행합니다. 결제 창구가 열리기 전에는 결제 센터에서 "결제 준비 중"으로 보입니다.';
-    var gr=sec.querySelector('.gpr-g'); items.forEach(function(i){ gr.appendChild(card(i)); });
+    var gr=sec.querySelector('.gpr-g');
+    frees.forEach(function(f){ var c=document.createElement('div'); c.className='gpr-c gpr-f';
+      c.innerHTML='<b></b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d"></div><a class="gpr-b">무료로 쓰기</a>';
+      c.querySelector('b').textContent=f.name; c.querySelector('.gpr-d').textContent=f.desc; var a=c.querySelector('a'); var h=f.link||'#'; a.href=(h.indexOf(location.origin+location.pathname)===0)?h.slice((location.origin+location.pathname).length):h; gr.appendChild(c); });
+    items.forEach(function(i){ gr.appendChild(card(i)); });
     sec.querySelector('.gpr-n').textContent=note||'각 상품의 자세한 안내와 환불 기준은 결제 센터에서 확인하실 수 있습니다.';
     place(sec);
   }
-  function go(){ if (FREE || window.GIPAX_PAY) return render(); var s=document.createElement('script'); s.src=PAY+'products.js?v=1219e'; s.onload=render; document.head.appendChild(s); }
+  function go(){ if (FREE || window.GIPAX_PAY) return render(); var s=document.createElement('script'); s.src=PAY+'products.js?v=1219f'; s.onload=render; document.head.appendChild(s); }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(go,300); }); else setTimeout(go,300);
 })();
 
