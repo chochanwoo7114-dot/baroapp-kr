@@ -3,9 +3,16 @@
   {
    "name": "GIP 지주",
    "url": "https://globalinvestpartner.com/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 66,
+     "name": "같은 페이지 안 #링크 대상 있음",
+     "ok": false,
+     "info": "['#gip-book5', '#gip-book5', '#gip-book5']"
+    }
+   ]
   },
   {
    "name": "인텔코어",
@@ -171,16 +178,9 @@
   {
    "name": "한류지금",
    "url": "https://www.gipax.kr/kwave/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 58,
-     "name": "24개국 언어 버튼",
-     "ok": false,
-     "info": ""
-    }
-   ]
+   "fails": []
   },
   {
    "name": "헬로법",
@@ -286,12 +286,26 @@
    "pass": 100,
    "total": 100,
    "fails": []
+  },
+  {
+   "name": "중소기업 지원 포털",
+   "url": "https://ceo100portal.kr/",
+   "pass": 99,
+   "total": 100,
+   "fails": [
+    {
+     "n": 49,
+     "name": "휴대폰 화면 밖으로 나간 요소 없음",
+     "ok": false,
+     "info": "['BUTTON.rp']"
+    }
+   ]
   }
  ],
- "at": "2026-12-20 15:14 KST",
- "mode": "local",
- "pass": 3999,
- "total": 4000,
- "fail": 1,
+ "at": "2026-12-20 20:38 KST",
+ "mode": "live",
+ "pass": 4098,
+ "total": 4100,
+ "fail": 2,
  "missing": []
 }

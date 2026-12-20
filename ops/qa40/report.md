@@ -1,10 +1,10 @@
-# GIP 40개 홈 검증 100 — 2026-12-20 15:14 KST (local)
+# GIP 41개 홈 검증 100 — 2026-12-20 20:38 KST (live)
 
-통과 3999/4000 · 실패 1
+통과 4098/4100 · 실패 2
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
-| [GIP 지주](https://globalinvestpartner.com/) | 100/100 | - |
+| [GIP 지주](https://globalinvestpartner.com/) | 99/100 | 66. 같은 페이지 안 #링크 대상 있음 (['#gip-book5', '#gip-book5', '#gip-book5']) |
 | [인텔코어](https://intelcore.kr/) | 100/100 | - |
 | [큐렌즈](https://intelcore.kr/qlens) | 100/100 | - |
 | [통합 구독](https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS) | 100/100 | - |
@@ -28,7 +28,7 @@
 | [맡김](https://matgimai.com/) | 100/100 | - |
 | [GIP 보안관](https://gipguard.kr/) | 100/100 | - |
 | [AI 웹스튜디오](https://bizauto.co.kr/#webmall) | 100/100 | - |
-| [한류지금](https://www.gipax.kr/kwave/) | 99/100 | 58. 24개국 언어 버튼 |
+| [한류지금](https://www.gipax.kr/kwave/) | 100/100 | - |
 | [헬로법](https://www.gipax.kr/hellawyer/) | 100/100 | - |
 | [세무도움](https://www.gipax.kr/tax/) | 100/100 | - |
 | [인사도움](https://www.gipax.kr/insa/) | 100/100 | - |
@@ -44,3 +44,4 @@
 | [승계 이음](https://www.gipax.kr/ieum/) | 100/100 | - |
 | [사장님 공부방](https://www.gipax.kr/ceoclass/) | 100/100 | - |
 | [GIP 콜데스크](https://www.gipax.kr/calldesk/) | 100/100 | - |
+| [중소기업 지원 포털](https://ceo100portal.kr/) | 99/100 | 49. 휴대폰 화면 밖으로 나간 요소 없음 (['BUTTON.rp']) |
