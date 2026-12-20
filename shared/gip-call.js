@@ -59,7 +59,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load(cb) {
     if (KB) return cb();
-    fetch('https://baroapp.kr/shared/call-kb.json?v=2').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
+    fetch('https://baroapp.kr/shared/call-kb.json?v=3').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
   }
   function homeHere() {
     if (!KB) return null; var best = null, bl = 0;
@@ -67,6 +67,31 @@
       if (u && hh.indexOf(u) === 0 && u.length > bl) { best = h; bl = u.length; } });
     return best;
   }
+
+  /* 2026-12-20 대표 지시: 1월 그랜드 오픈 사전 마케팅 띠(40개 홈) — 이 홈 무료 상품 먼저 써 보기 + 다른 홈 다음 단계 */
+  function grandOpen() {
+    if (D.getElementById('gip-go')) return true;
+    var bt = D.getElementById('gcd-bottom') || D.getElementById('gip-syn5'); if (!bt || !KB) return false;
+    var h = homeHere(); var fr = h && h.ps.filter(function (p) { return p.s === 1; })[0];
+    var nx = h && h.ps.filter(function (p) { return p.s >= 2; })[0];
+    var st = D.createElement('style'); st.textContent =
+      '#gip-go{box-sizing:border-box;max-width:1180px;margin:56px auto 0;padding:0 max(16px,3vw);font-family:"Noto Sans KR",system-ui,sans-serif}' +
+      '#gip-go .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:18px 22px;border-radius:18px;background:#FFF7ED;border:2px solid #FF6B35}' +
+      '#gip-go .t{flex:1 1 300px}#gip-go .k{display:inline-block;background:#FF6B35;color:#fff;font:900 12.5px/1 sans-serif;padding:5px 10px;border-radius:999px;margin-bottom:6px}' +
+      '#gip-go b{display:block;font-size:clamp(18px,2.1vw,23px);font-weight:900;color:#1B365D;line-height:1.35;word-break:keep-all}#gip-go p{margin:4px 0 0;font-size:15.5px;color:#475569;font-weight:600;word-break:keep-all}' +
+      '#gip-go .a{display:flex;gap:8px;flex-wrap:wrap}#gip-go .a a{white-space:nowrap;text-decoration:none;font:800 15.5px "Noto Sans KR",sans-serif;padding:12px 16px;border-radius:12px;background:#1B365D;color:#fff}#gip-go .a a.s{background:#fff;color:#1B365D;border:2px solid #1B365D}' +
+      '@media(max-width:700px){#gip-go{margin-top:44px}#gip-go .a,#gip-go .a a{width:100%;text-align:center;box-sizing:border-box}}@media print{#gip-go{display:none}}';
+    D.head.appendChild(st);
+    var box = D.createElement('section'); box.id = 'gip-go'; box.setAttribute('aria-label', '1월 그랜드 오픈 안내');
+    var nm = h ? h.n : 'GIP';
+    box.innerHTML = '<div class="w"><div class="t"><span class="k">2027년 1월 그랜드 오픈</span><b>' + esc(nm) + ' — 무료 상품부터 먼저 써 보세요</b><p>GIP 40개 홈이 1월에 결제를 열고 정식 오픈합니다. 지금은 가입 없이 무료 상품을 먼저 써 보고, 다음 단계는 다른 홈 상품으로 이어 갈 수 있습니다.</p></div><div class="a">' +
+      (fr ? '<a href="' + esc(fr.u) + '">' + esc(fr.n) + ' (무료) →</a>' : '') +
+      '<a class="s" href="https://www.gipax.kr/growth/#road">40개 홈 무료 상품 모두 보기</a>' +
+      (nx ? '<a class="s" href="' + esc(nx.u) + '">다음 단계: ' + esc(nx.n) + '</a>' : '') + '</div></div>';
+    bt.parentNode.insertBefore(box, bt);
+    return true;
+  }
+  (function goLoop() { var n = 0, t = setInterval(function () { n++; if (n > 40) return clearInterval(t); if (!KB) { load(function () {}); return; } if (grandOpen()) clearInterval(t); }, 800); })();
   // ── 말 → 홈 찾기 ──
   function norm(t) { return (t || '').toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function score(h, q) {
