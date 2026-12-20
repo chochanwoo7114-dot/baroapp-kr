@@ -1,16 +1,16 @@
-/* GIP 39개 홈 — 큰 컨테이너 박스(바탕색 있는 첫 화면 큰 상자)를 맨 위에 (2026-12-20 대표 지시)
-   사이트 머리글(로고·메뉴)과 GIP 지주의 「39개 사이트의 관문」 띠만 그 위에 두고,
+/* GIP 40개 홈 — 큰 컨테이너 박스(바탕색 있는 첫 화면 큰 상자)를 맨 위에 (2026-12-20 대표 지시)
+   사이트 머리글(로고·메뉴)과 GIP 지주의 「40개 사이트의 관문」 띠만 그 위에 두고,
    큰 상자 위에 끼어 있던 띠·줄(24개국 언어 줄, 한눈 메뉴 줄, 안내 띠 등)은 큰 상자 바로 아래로 옮긴다. 내용은 지우지 않는다. */
 (function () {
   var D = document;
   if (window.__gipBigTop || window.top !== window.self) return; window.__gipBigTop = 1;
   var KEEP = /^(gip-qroll|gip-skip|rn-top|gip-en-bar|gip-flags|gip-roll|gip-hook39|gip-hubband)$/;   // 큰 상자 아래로 옮기지 않을 것
-  // 2026-12-20 대표 지시: 「39개 사이트의 관문」 띠(지주) → 24개국 언어 띠 → GIP 중소기업 TOTAL AI 롤링 띠를 마크(머리글) 위 맨 꼭대기에
+  // 2026-12-20 대표 지시: 「40개 사이트의 관문」 띠(지주) → 24개국 언어 띠 → GIP 중소기업 TOTAL AI 롤링 띠를 마크(머리글) 위 맨 꼭대기에
   var TOPS = ['gip-qroll', 'gip-roll', 'gip-en-bar', 'gip-flags'];
   // 홈별 추가 설정 (2026-12-20 대표 지시) — 비즈오토: 찾기 띠(한눈 메뉴)도 마크 위로, 1줄 띠 2개는 본문 중간중간에
   var HOST = location.hostname.replace(/^www\./, '');
   var PER = { 'bizauto.co.kr': { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] } };
-  var CFG = PER[HOST] || { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] };   // 2026-12-20 대표 지시: 39개 홈 모두 같게
+  var CFG = PER[HOST] || { top: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] };   // 2026-12-20 대표 지시: 40개 홈 모두 같게
   if (HOST === 'gipax.kr' && /^\/stock(\/|$)/.test(location.pathname)) CFG = { under: ['gip-hub'], spread: ['gip-hook39', 'gip-hubband'] };   // 2026-12-20 대표 지시: 재고현금은 찾기 메뉴 바를 마크 밑에
   if (CFG.top) TOPS = TOPS.concat(CFG.top);
   function vis(e) { var cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed' && e.offsetHeight > 0; }

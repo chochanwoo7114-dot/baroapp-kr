@@ -1,5 +1,5 @@
 /*
- * 바로앱 → GIP 39개 홈페이지 연동 위젯
+ * 바로앱 → GIP 40개 홈페이지 연동 위젯
  * 각 홈페이지 </body> 바로 위에 한 줄만 넣으면, 그 사이트와 연결된 바로앱 무료 앱이 자동으로 나타납니다.
  *   <div id="baroapp-widget"></div>
  *   <script src="https://baroapp.kr/embed/widget.js" data-site="intelcore" defer></script>

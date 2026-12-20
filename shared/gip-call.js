@@ -1,6 +1,6 @@
-/* GIP AI 전화 상담원 v1 (2026-12-20) — 39개 홈 공통
+/* GIP AI 전화 상담원 v1 (2026-12-20) — 40개 홈 공통
    '전화 상담·무료 상담' 버튼을 누르면 먼저 AI 상담원이 말로 응대합니다(피클 방식의 음성 대화를 홈페이지 안에서).
-   - 39개 홈·상품 181개(call-kb.json)를 익혀, 손님 말에서 맞는 홈과 상품·가격을 찾아 목소리로 안내
+   - 40개 홈·상품 181개(call-kb.json)를 익혀, 손님 말에서 맞는 홈과 상품·가격을 찾아 목소리로 안내
    - 말하기(마이크)는 휴대폰·크롬 브라우저 안 음성 인식을 쓰고, 녹음이나 대화 내용을 서버로 보내지 않음
    - 언제든 '사람 상담원과 통화'(02-783-3114)·문자·원래 신청서로 넘어갈 수 있음 */
 (function () {
@@ -93,7 +93,7 @@
   function build() {
     if (P) return; css();
     P = D.createElement('section'); P.id = 'gip-call'; P.hidden = true; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'GIP AI 전화 상담원');
-    P.innerHTML = '<div class="ch"><div class="av" aria-hidden="true">📞</div><div class="sp"><b>GIP AI 전화 상담원</b><small>39개 홈·상품을 익힌 자동 응답 상담원입니다</small></div><button type="button" class="mu" aria-label="목소리 끄기">🔊</button><button type="button" class="x" aria-label="닫기">✕</button></div>' +
+    P.innerHTML = '<div class="ch"><div class="av" aria-hidden="true">📞</div><div class="sp"><b>GIP AI 전화 상담원</b><small>40개 홈·상품을 익힌 자동 응답 상담원입니다</small></div><button type="button" class="mu" aria-label="목소리 끄기">🔊</button><button type="button" class="x" aria-label="닫기">✕</button></div>' +
       '<div class="cl" aria-live="polite"></div>' +
       '<div class="chips"><button type="button">무료로 시작할 수 있는 것</button><button type="button">가격이 궁금해요</button><button type="button">지원금 받고 싶어요</button><button type="button">세금 신고</button><button type="button">사람 상담원 연결</button></div>' +
       '<form><input type="text" placeholder="말하거나 적어 주세요 (예: 홈페이지 만들고 싶어요)" aria-label="상담 내용"><button type="button" class="mic" aria-label="말로 하기">🎤</button><button type="submit">보내기</button></form>' +
@@ -122,7 +122,7 @@
     orig = fromEl || null; build(); P.hidden = false;
     load(function () {
       if (!LOG.children.length) {
-        var h = homeHere(), g = '안녕하세요, GIP AI 전화 상담원입니다. ' + (h ? '지금 ' + h.n + ' 홈을 보고 계시네요. ' : '') + '39개 홈의 상품을 모두 안내해 드릴 수 있어요. 무엇이 필요한지 말씀해 주세요.';
+        var h = homeHere(), g = '안녕하세요, GIP AI 전화 상담원입니다. ' + (h ? '지금 ' + h.n + ' 홈을 보고 계시네요. ' : '') + '40개 홈의 상품을 모두 안내해 드릴 수 있어요. 무엇이 필요한지 말씀해 주세요.';
         if (!KB) g = '안녕하세요, GIP AI 전화 상담원입니다. 지금 상담 자료를 불러오지 못했어요. 아래 사람 상담원 버튼으로 연결해 드릴게요.';
         add('a', esc(g)); speak(g);
       }

@@ -1,4 +1,4 @@
-/* GIP 「혼자서도 팀처럼 — AI 1인 기업 5원칙」 v1.0 (2026-12-19) — 39개 홈 공통
+/* GIP 「혼자서도 팀처럼 — AI 1인 기업 5원칙」 v1.0 (2026-12-19) — 40개 홈 공통
    근거: 마크 큐번 인터뷰 보도(Fortune·Entrepreneur 2025~2026), Carta 솔로 창업자 보고서 2025,
    중소벤처기업부 2025년 1인 창조기업 실태조사(2023년 기준). 숫자는 모두 출처가 있는 것만 씁니다. */
 (function () {
@@ -66,7 +66,7 @@
       '<div class="s-num"><div><b>23.7% → 36.3%</b>미국 신규 스타트업 중 창업자가 1명인 비율 (2019년 → 2025년 상반기, Carta)</div>' +
       '<div><b>116만 개</b>국내 1인 창조기업 수, 1년 새 15.4% 증가 (2023년 기준, 중소벤처기업부 실태조사)</div></div></div><div class="s-bd">' +
       '<ol class="s-p">' + P.map(function (p) { return '<li><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</li>'; }).join('') + '</ol>' +
-      '<h3>GIP 39개 홈으로 꾸리는 AI 가상 팀</h3><p class="s-t">역할마다 맡길 곳을 골라 쓰세요. 이름을 누르면 해당 홈으로 갑니다.</p><div class="s-tm">';
+      '<h3>GIP 40개 홈으로 꾸리는 AI 가상 팀</h3><p class="s-t">역할마다 맡길 곳을 골라 쓰세요. 이름을 누르면 해당 홈으로 갑니다.</p><div class="s-tm">';
     T.forEach(function (t) {
       var on = t[2].indexOf(me) > -1;
       h += '<div class="s-r' + (on ? ' on' : '') + '"><strong>' + esc(t[0]) + '</strong><span class="s-rd">' + esc(t[1]) + '</span><ul>';
