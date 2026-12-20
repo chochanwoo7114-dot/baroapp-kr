@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-20 08:09 KST",
+ "checkedAt": "2026-12-20 09:44 KST",
  "sharedVersion": "1.43",
- "pass": 35,
+ "pass": 14,
  "total": 40,
  "results": [
   {
@@ -45,10 +45,16 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "GIP-QUANTUM (#gip-axhq) — 눌러도 그 자리로 이동 안 함 (top -1386)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -4954)",
+     "배우고, 실행하고, 알리는 일을스물네 개의  (#top) — 눌러도 그 자리로 이동 안 함 (top 5231)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 3/40 문제: GIP-QUANTUM (#gip-axhq) — 눌러도 그 자리로 이동 안 함 (top -1386) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -4954) / 배우고, 실행하고, 알리는 일을스물네 개의  (#top) — 눌러도 그 자리로 이동 안 함 (top 5231)"
+   ]
   },
   {
    "url": "https://intelcore.kr/",
@@ -56,8 +62,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "da953f2f9c26",
-    "live": "da953f2f9c26"
+    "raw": "7471aac28c11",
+    "live": "7471aac28c11"
    },
    "views": [
     {
@@ -84,25 +90,22 @@
      "saju": false,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
-     "gaps": [
-      [
-       6190,
-       119
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "주식대학 (#university) — 눌러도 그 자리로 이동 안 함 (top 3971)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8198)",
+     "상품 안내 (#products) — 눌러도 그 자리로 이동 안 함 (top 4535)"
+    ]
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
+    "메뉴 3/40 문제: 주식대학 (#university) — 눌러도 그 자리로 이동 안 함 (top 3971) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8198) / 상품 안내 (#products) — 눌러도 그 자리로 이동 안 함 (top 4535)"
    ]
   },
   {
@@ -111,8 +114,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "c0676abd75c3",
-    "live": "c0676abd75c3"
+    "raw": "62d9e1c372ac",
+    "live": "62d9e1c372ac"
    },
    "views": [
     {
@@ -146,10 +149,18 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "10대 통로 (#lens) — 눌러도 그 자리로 이동 안 함 (top 2100)",
+     "요금 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 5848)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8066)",
+     "10대 통로에서 복기까지, 다섯 걸음 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2122)",
+     "매일 아침, 섹터 10 (#research) — 눌러도 그 자리로 이동 안 함 (top 2909)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 5/40 문제: 10대 통로 (#lens) — 눌러도 그 자리로 이동 안 함 (top 2100) / 요금 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 5848) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8066) / 10대 통로에서 복기까지, 다섯 걸음 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2122) / 매일 아침, 섹터 10 (#research) — 눌러도 그 자리로 이동 안 함 (top 2909)"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
@@ -203,8 +214,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "e20f4656a05c",
-    "live": "e20f4656a05c"
+    "raw": "3ac8ee33bd1f",
+    "live": "3ac8ee33bd1f"
    },
    "views": [
     {
@@ -231,25 +242,21 @@
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [
-      [
-       4359,
-       114
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 3136)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9606)"
+    ]
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
+    "메뉴 2/40 문제: 서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 3136) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9606)"
    ]
   },
   {
@@ -341,11 +348,14 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "층별 안내 (/#floors) — 눌러도 그 자리로 이동 안 함 (top 2023)"
+    ]
    },
    "ok": false,
    "fails": [
-    "390px 가로 넘침"
+    "390px 가로 넘침",
+    "메뉴 1/40 문제: 층별 안내 (/#floors) — 눌러도 그 자리로 이동 안 함 (top 2023)"
    ]
   },
   {
@@ -396,8 +406,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "77e05454e031",
-    "live": "77e05454e031"
+    "raw": "479657fd22b0",
+    "live": "479657fd22b0"
    },
    "views": [
     {
@@ -431,10 +441,17 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "보호자 안내 (#guardian) — 눌러도 그 자리로 이동 안 함 (top 3327)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -3480)",
+     "같은 개념을 나이마다 다시 만나요 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2169)",
+     "KidsMoney가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top 3095)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 4/40 문제: 보호자 안내 (#guardian) — 눌러도 그 자리로 이동 안 함 (top 3327) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -3480) / 같은 개념을 나이마다 다시 만나요 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2169) / KidsMoney가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top 3095)"
+   ]
   },
   {
    "url": "https://bojo24.co.kr/",
@@ -442,8 +459,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "af20b5233836",
-    "live": "af20b5233836"
+    "raw": "52eabc2ffca1",
+    "live": "52eabc2ffca1"
    },
    "views": [
     {
@@ -456,9 +473,20 @@
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [],
+     "gaps": [
+      [
+       184,
+       2216
+      ],
+      [
+       8276,
+       120
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 2곳"
+     ]
     },
     {
      "w": 390,
@@ -470,17 +498,36 @@
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [],
+     "gaps": [
+      [
+       9845,
+       121
+      ],
+      [
+       23198,
+       121
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 2곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "생애주기 (#life) — 눌러도 그 자리로 이동 안 함 (top 1912)",
+     "자치단체별 (#local) — 눌러도 그 자리로 이동 안 함 (top 2801)",
+     "복지로 보완 (#vs) — 눌러도 그 자리로 이동 안 함 (top 2801)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 2곳",
+    "390px 빈 간격 3cm 초과 2곳",
+    "메뉴 3/40 문제: 생애주기 (#life) — 눌러도 그 자리로 이동 안 함 (top 1912) / 자치단체별 (#local) — 눌러도 그 자리로 이동 안 함 (top 2801) / 복지로 보완 (#vs) — 눌러도 그 자리로 이동 안 함 (top 2801)"
+   ]
   },
   {
    "url": "https://policyfund.co.kr/",
@@ -488,8 +535,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "74b240ef0a42",
-    "live": "74b240ef0a42"
+    "raw": "41e72184802b",
+    "live": "41e72184802b"
    },
    "views": [
     {
@@ -523,10 +570,17 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "자격 진단 (#compass) — 눌러도 그 자리로 이동 안 함 (top 2165)",
+     "일정 (#calendar) — 눌러도 그 자리로 이동 안 함 (top 3349)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -5776)",
+     "관심 자금과 지역을 담아 두세요 (#watch) — 눌러도 그 자리로 이동 안 함 (top 3709)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 4/40 문제: 자격 진단 (#compass) — 눌러도 그 자리로 이동 안 함 (top 2165) / 일정 (#calendar) — 눌러도 그 자리로 이동 안 함 (top 3349) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -5776) / 관심 자금과 지역을 담아 두세요 (#watch) — 눌러도 그 자리로 이동 안 함 (top 3709)"
+   ]
   },
   {
    "url": "https://intelcore.kr/solo/",
@@ -534,8 +588,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "6059cbd3db82",
-    "live": "6059cbd3db82"
+    "raw": "6ec9ccf5250b",
+    "live": "6ec9ccf5250b"
    },
    "views": [
     {
@@ -569,10 +623,17 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "1인 기업 (#trend) — 눌러도 그 자리로 이동 안 함 (top 1940)",
+     "정책자금 (#fund) — 눌러도 그 자리로 이동 안 함 (top 3969)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6849)",
+     "사진 한 장으로 시작하는 인스타 수익화 (#insta) — 눌러도 그 자리로 이동 안 함 (top 4223)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 4/40 문제: 1인 기업 (#trend) — 눌러도 그 자리로 이동 안 함 (top 1940) / 정책자금 (#fund) — 눌러도 그 자리로 이동 안 함 (top 3969) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6849) / 사진 한 장으로 시작하는 인스타 수익화 (#insta) — 눌러도 그 자리로 이동 안 함 (top 4223)"
+   ]
   },
   {
    "url": "https://bizauto.co.kr/",
@@ -615,10 +676,17 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함 (top 4601)",
+     "상담 (#consult) — 눌러도 그 자리로 이동 안 함 (top 7056)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -16859)",
+     "이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 2830)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 4/40 문제: 홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함 (top 4601) / 상담 (#consult) — 눌러도 그 자리로 이동 안 함 (top 7056) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -16859) / 이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 2830)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/",
@@ -654,17 +722,26 @@
      "saju": false,
      "overflow": false,
      "title": "GIP-AITX | 중소기업 AI 전환 — 업종별 프로그램 개발 본부",
-     "gaps": [],
+     "gaps": [
+      [
+       47381,
+       138
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/agentbuild",
@@ -707,10 +784,14 @@
    ],
    "menu": {
     "total": 19,
-    "bad": []
+    "bad": [
+     "미국 사례 (#usa) — 눌러도 그 자리로 이동 안 함 (top 1683)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/19 문제: 미국 사례 (#usa) — 눌러도 그 자리로 이동 안 함 (top 1683)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/content",
@@ -753,10 +834,16 @@
    ],
    "menu": {
     "total": 19,
-    "bad": []
+    "bad": [
+     "서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 1918)",
+     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 4070)",
+     "콘텐츠팩토리, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함 (top 1968)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 3/19 문제: 서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 1918) / 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 4070) / 콘텐츠팩토리, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함 (top 1968)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/creator",
@@ -800,12 +887,15 @@
    "menu": {
     "total": 20,
     "bad": [
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -2868)"
+     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 3955)",
+     "자서전부터 전자책 출간까지, 우리가 만들어  (#cr-why12) — 눌러도 그 자리로 이동 안 함 (top 2245)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8725)",
+     "글쓰기를 시작하기 전에 볼 GIP 리서치 (#research) — 눌러도 그 자리로 이동 안 함 (top 4681)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 1/20 문제: 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -2868)"
+    "메뉴 4/20 문제: 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 3955) / 자서전부터 전자책 출간까지, 우리가 만들어  (#cr-why12) — 눌러도 그 자리로 이동 안 함 (top 2245) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8725) / 글쓰기를 시작하기 전에 볼 GIP 리서치 (#research) — 눌러도 그 자리로 이동 안 함 (top 4681)"
    ]
   },
   {
@@ -828,9 +918,24 @@
      "saju": false,
      "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       145,
+       1175
+      ],
+      [
+       3642,
+       133
+      ],
+      [
+       12312,
+       133
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 3곳"
+     ]
     },
     {
      "w": 390,
@@ -842,17 +947,42 @@
      "saju": false,
      "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       145,
+       5972
+      ],
+      [
+       13084,
+       133
+      ],
+      [
+       19904,
+       133
+      ],
+      [
+       33300,
+       133
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 4곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "로드맵 (#m-road) — 눌러도 그 자리로 이동 안 함 (top 1840)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 3곳",
+    "390px 빈 간격 3cm 초과 4곳",
+    "메뉴 1/40 문제: 로드맵 (#m-road) — 눌러도 그 자리로 이동 안 함 (top 1840)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/lifesignal/",
@@ -874,9 +1004,16 @@
      "saju": true,
      "overflow": false,
      "title": "삶의 신호 · AI 사주·운세·타로",
-     "gaps": [],
+     "gaps": [
+      [
+       255,
+       993
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -888,17 +1025,31 @@
      "saju": true,
      "overflow": false,
      "title": "삶의 신호 · AI 사주·운세·타로",
-     "gaps": [],
+     "gaps": [
+      [
+       323,
+       8797
+      ],
+      [
+       61821,
+       117
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 2곳"
+     ]
     }
    ],
    "menu": {
     "total": 16,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳",
+    "390px 빈 간격 3cm 초과 2곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kbeauty",
@@ -966,9 +1117,24 @@
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       146,
+       2254
+      ],
+      [
+       3431,
+       130
+      ],
+      [
+       10096,
+       130
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 3곳"
+     ]
     },
     {
      "w": 390,
@@ -980,17 +1146,42 @@
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       146,
+       6734
+      ],
+      [
+       12175,
+       130
+      ],
+      [
+       23566,
+       130
+      ],
+      [
+       39245,
+       130
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 4곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함 (top 1587)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 3곳",
+    "390px 빈 간격 3cm 초과 4곳",
+    "메뉴 1/40 문제: 즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함 (top 1587)"
+   ]
   },
   {
    "url": "https://matgimai.com/",
@@ -998,8 +1189,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "21ea12d810da",
-    "live": "21ea12d810da"
+    "raw": "72abdc9f855a",
+    "live": "72abdc9f855a"
    },
    "views": [
     {
@@ -1044,8 +1235,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "acdf43d8d126",
-    "live": "acdf43d8d126"
+    "raw": "fcd78b243f9e",
+    "live": "fcd78b243f9e"
    },
    "views": [
     {
@@ -1122,12 +1313,13 @@
    "menu": {
     "total": 40,
     "bad": [
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6313)"
+     "파이프라인 (#pipeline) — 눌러도 그 자리로 이동 안 함 (top 7767)",
+     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6040)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 1/40 문제: 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6313)"
+    "메뉴 2/40 문제: 파이프라인 (#pipeline) — 눌러도 그 자리로 이동 안 함 (top 7767) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6040)"
    ]
   },
   {
@@ -1171,10 +1363,15 @@
    ],
    "menu": {
     "total": 9,
-    "bad": []
+    "bad": [
+     "영상 (#videos) — 눌러도 그 자리로 이동 안 함 (top 7296)",
+     "비즈니스 (#biz) — 눌러도 그 자리로 이동 안 함 (top 11324)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 2/9 문제: 영상 (#videos) — 눌러도 그 자리로 이동 안 함 (top 7296) / 비즈니스 (#biz) — 눌러도 그 자리로 이동 안 함 (top 11324)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/hellawyer/",
@@ -1206,17 +1403,29 @@
      "saju": false,
      "overflow": false,
      "title": "Hello Law 헬로법 — 무료 생활법률 정보와 표준 서식 자동작성",
-     "gaps": [],
+     "gaps": [
+      [
+       18080,
+       2240
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 7,
-    "bad": []
+    "bad": [
+     "전문 서비스 (#road) — 눌러도 그 자리로 이동 안 함 (top 2126)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳",
+    "메뉴 1/7 문제: 전문 서비스 (#road) — 눌러도 그 자리로 이동 안 함 (top 2126)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/tax/",
@@ -1297,10 +1506,15 @@
    ],
    "menu": {
     "total": 10,
-    "bad": []
+    "bad": [
+     "채용 후 할 일 (#flow) — 눌러도 그 자리로 이동 안 함 (top 1881)",
+     "무료 상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 2884)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 2/10 문제: 채용 후 할 일 (#flow) — 눌러도 그 자리로 이동 안 함 (top 1881) / 무료 상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 2884)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/baddon/",
@@ -1339,10 +1553,15 @@
    ],
    "menu": {
     "total": 10,
-    "bad": []
+    "bad": [
+     "받는 순서 (#steps) — 눌러도 그 자리로 이동 안 함 (top 1309)",
+     "무료 상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 1974)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 2/10 문제: 받는 순서 (#steps) — 눌러도 그 자리로 이동 안 함 (top 1309) / 무료 상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 1974)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/jodal/",
@@ -1381,10 +1600,15 @@
    ],
    "menu": {
     "total": 11,
-    "bad": []
+    "bad": [
+     "예가 연습 (#sim) — 눌러도 그 자리로 이동 안 함 (top 1211)",
+     "상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2125)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 2/11 문제: 예가 연습 (#sim) — 눌러도 그 자리로 이동 안 함 (top 1211) / 상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2125)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/academy/",
@@ -1423,10 +1647,14 @@
    ],
    "menu": {
     "total": 8,
-    "bad": []
+    "bad": [
+     "3·6·12개월 과정 (#courses) — 눌러도 그 자리로 이동 안 함 (top 1905)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/8 문제: 3·6·12개월 과정 (#courses) — 눌러도 그 자리로 이동 안 함 (top 1905)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/safety/",
@@ -1465,10 +1693,16 @@
    ],
    "menu": {
     "total": 11,
-    "bad": []
+    "bad": [
+     "위험성평가 (#risk) — 눌러도 그 자리로 이동 안 함 (top 1587)",
+     "사고 대응 (#accident) — 눌러도 그 자리로 이동 안 함 (top 1587)",
+     "상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2245)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 3/11 문제: 위험성평가 (#risk) — 눌러도 그 자리로 이동 안 함 (top 1587) / 사고 대응 (#accident) — 눌러도 그 자리로 이동 안 함 (top 1587) / 상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2245)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/together/",
@@ -1591,10 +1825,14 @@
    ],
    "menu": {
     "total": 5,
-    "bad": []
+    "bad": [
+     "상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 2917)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/5 문제: 상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 2917)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/export/",
