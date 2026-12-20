@@ -98,7 +98,7 @@
       '<div class="chips"><button type="button">무료로 시작할 수 있는 것</button><button type="button">가격이 궁금해요</button><button type="button">지원금 받고 싶어요</button><button type="button">세금 신고</button><button type="button">사람 상담원 연결</button></div>' +
       '<form><input type="text" placeholder="말하거나 적어 주세요 (예: 홈페이지 만들고 싶어요)" aria-label="상담 내용"><button type="button" class="mic" aria-label="말로 하기">🎤</button><button type="submit">보내기</button></form>' +
       '<div class="cf"><a class="tel" href="tel:' + TEL.replace(/-/g, '') + '">📞 사람 상담원</a><a href="sms:' + SMS.replace(/-/g, '') + '">💬 문자 상담</a><button type="button" class="og">✉ 신청서로</button></div>' +
-      '<p class="nt">AI가 자동으로 답하는 상담이라 틀릴 수 있어요. 결제·계약은 각 홈의 안내와 사람 상담원 확인 뒤 진행됩니다. 말한 내용은 이 기기 밖으로 보내지 않습니다.</p>';
+      '<p class="nt">AI가 자동으로 답하는 상담이라 틀릴 수 있어요. 결제·계약은 각 홈의 안내와 사람 상담원 확인 뒤 진행됩니다. 말한 내용은 이 기기 밖으로 보내지 않습니다. <a href="https://www.gipax.kr/calldesk/" style="color:#047857;font-weight:800">우리 회사에도 AI 전화상담원 달기 →</a></p>';
     D.body.appendChild(P);
     LOG = P.querySelector('.cl'); IN = P.querySelector('input'); MIC = P.querySelector('.mic');
     P.querySelector('.x').onclick = close;
