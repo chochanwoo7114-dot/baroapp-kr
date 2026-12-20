@@ -21,7 +21,8 @@
     [/무엇이 바뀌었나|전수 점검 결과|점검에서 찾은 보완점|시험 실행 결과|표기 기준|내부 개발 현황|개발 로드맵/, []]
   ];
   var DROP_IDS = ['gip-mk', 'gip-saju', 'gip-badge-appx', 'gip-next', 'gip-only30', 'gip-faq30', 'gip-growth', 'gip-prods', 'gip-slogan', 'gip-note', 'gip-end', 'gid5'];
-  var BOTTOM = [['gip-solo12', '1인 유니콘 12조건'], ['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-intake', '상담 접수'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
+  // 2026-12-21 대표 지시: [상담 접수]는 모든 홈에서 항상 노출, 이용 안내 · 고객 지원 메뉴 바 첫 번째
+  var BOTTOM = [['gip-intake', '상담 접수'], ['gip-solo12', '1인 유니콘 12조건'], ['gip-hye', '받는 혜택'], ['gph-sec', '휴대폰 도구'], ['gip-sub', '소식 받기'], ['gip-sec', '보안 도구']];
   var BOXNAME = ['주요 서비스', '', ''];
 
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -312,10 +313,10 @@
       if (old1) { [].forEach.call(old1.querySelectorAll('.grn-p > *'), function (n) { if (n.id === 'gip-intake') old1.parentNode.insertBefore(n, old1); }); rm(old1); }
       var ik = D.getElementById('gip-intake'); if (!ik) return;
       var mk1 = D.createComment('grn'); ik.parentNode.insertBefore(mk1, ik);
-      var b1 = makeBox('이용 안내 · 고객 지원', [['상담 지원', [ik], '상담 지원']]); b1.id = 'grn-help';
+      var b1 = makeBox('이용 안내 · 고객 지원', [['상담 접수', [ik], '상담 접수']]); b1.id = 'grn-help';
       mk1.parentNode.insertBefore(b1, mk1); rm(mk1); return;
     }
-    if (have.length < 2) return;
+    if (!have.length) return;
     var first = have[0][1], parent = first.parentNode, mark = D.createComment('grn');
     parent.insertBefore(mark, first);
     var old = D.getElementById('grn-help'); if (old) { // 이미 있으면 새 항목만 추가하지 않고 다시 구성
