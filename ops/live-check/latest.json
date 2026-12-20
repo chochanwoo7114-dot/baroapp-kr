@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-20 10:35 KST",
+ "checkedAt": "2026-12-20 11:53 KST",
  "sharedVersion": "1.43",
- "pass": 15,
- "total": 40,
+ "pass": 14,
+ "total": 41,
  "results": [
   {
    "url": "https://globalinvestpartner.com/",
@@ -10,20 +10,20 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "35d3bcb9d679",
-    "live": "35d3bcb9d679"
+    "raw": "fa3613e04545",
+    "live": "fa3613e04545"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
-     "title": "GIP-QUANTUM 지주 · Global Invest Partner — 39개 패밀리 사이트의 관문",
+     "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -32,12 +32,12 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
-     "title": "GIP-QUANTUM 지주 · Global Invest Partner — 39개 패밀리 사이트의 관문",
+     "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -46,12 +46,14 @@
    "menu": {
     "total": 40,
     "bad": [
-     "배우고, 실행하고, 알리는 일을스물네 개의  (#top) — 눌러도 그 자리로 이동 안 함 (top 5212)"
+     "GIP-QUANTUM (#gip-axhq) — 눌러도 그 자리로 이동 안 함 (top -1038)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -5300)",
+     "배우고, 실행하고, 알리는 일을스물네 개의  (#top) — 눌러도 그 자리로 이동 안 함 (top 5231)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 1/40 문제: 배우고, 실행하고, 알리는 일을스물네 개의  (#top) — 눌러도 그 자리로 이동 안 함 (top 5212)"
+    "메뉴 3/40 문제: GIP-QUANTUM (#gip-axhq) — 눌러도 그 자리로 이동 안 함 (top -1038) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -5300) / 배우고, 실행하고, 알리는 일을스물네 개의  (#top) — 눌러도 그 자리로 이동 안 함 (top 5231)"
    ]
   },
   {
@@ -60,17 +62,17 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "7471aac28c11",
-    "live": "7471aac28c11"
+    "raw": "59ce93c08863",
+    "live": "59ce93c08863"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
@@ -82,35 +84,28 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "INTELCORE 인텔코어 | 하나의 뉴스를 네 갈래로 읽는 경제 인텔리전스",
-     "gaps": [
-      [
-       24800,
-       2240
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
     "bad": [
-     "브리핑 (#briefing) — 눌러도 그 자리로 이동 안 함 (top 2517)",
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6731)"
+     "주식대학 (#university) — 눌러도 그 자리로 이동 안 함 (top 3971)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8202)",
+     "상품 안내 (#products) — 눌러도 그 자리로 이동 안 함 (top 4535)"
     ]
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 1곳",
-    "메뉴 2/40 문제: 브리핑 (#briefing) — 눌러도 그 자리로 이동 안 함 (top 2517) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6731)"
+    "메뉴 3/40 문제: 주식대학 (#university) — 눌러도 그 자리로 이동 안 함 (top 3971) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8202) / 상품 안내 (#products) — 눌러도 그 자리로 이동 안 함 (top 4535)"
    ]
   },
   {
@@ -119,17 +114,17 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "62d9e1c372ac",
-    "live": "62d9e1c372ac"
+    "raw": "995b05bbc5be",
+    "live": "995b05bbc5be"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "Q-Lens 큐렌즈 | 숫자로 읽는 시장 — 10대 통로 정량 증권 분석 교육",
@@ -141,9 +136,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "Q-Lens 큐렌즈 | 숫자로 읽는 시장 — 10대 통로 정량 증권 분석 교육",
@@ -156,14 +151,14 @@
     "total": 40,
     "bad": [
      "요금 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 5866)",
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9172)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9179)",
      "10대 통로에서 복기까지, 다섯 걸음 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2122)",
      "매일 아침, 섹터 10 (#research) — 눌러도 그 자리로 이동 안 함 (top 3011)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 4/40 문제: 요금 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 5866) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9172) / 10대 통로에서 복기까지, 다섯 걸음 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2122) / 매일 아침, 섹터 10 (#research) — 눌러도 그 자리로 이동 안 함 (top 3011)"
+    "메뉴 4/40 문제: 요금 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 5866) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9179) / 10대 통로에서 복기까지, 다섯 걸음 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2122) / 매일 아침, 섹터 10 (#research) — 눌러도 그 자리로 이동 안 함 (top 3011)"
    ]
   },
   {
@@ -180,9 +175,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
@@ -194,9 +189,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
@@ -218,38 +213,31 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "3ac8ee33bd1f",
-    "live": "3ac8ee33bd1f"
+    "raw": "bd0b8bb65a67",
+    "live": "bd0b8bb65a67"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
-     "gaps": [
-      [
-       13600,
-       2240
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "NewsEngine 뉴스엔진 | 매체 운영·보도자료 송출·IR 스튜디오 — GIP",
@@ -261,13 +249,15 @@
    "menu": {
     "total": 40,
     "bad": [
-     "서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 3136)"
+     "진단 (#diagnosis) — 눌러도 그 자리로 이동 안 함 (top 6139)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8993)",
+     "한눈에 보는 구조 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2481)",
+     "뉴스엔진 CI (#ci) — 눌러도 그 자리로 이동 안 함 (top 3329)"
     ]
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 1곳",
-    "메뉴 1/40 문제: 서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 3136)"
+    "메뉴 4/40 문제: 진단 (#diagnosis) — 눌러도 그 자리로 이동 안 함 (top 6139) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8993) / 한눈에 보는 구조 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2481) / 뉴스엔진 CI (#ci) — 눌러도 그 자리로 이동 안 함 (top 3329)"
    ]
   },
   {
@@ -284,9 +274,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
@@ -298,9 +288,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
@@ -322,17 +312,17 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "5a4053dbc8b9",
-    "live": "5a4053dbc8b9"
+    "raw": "357f83e4fa1a",
+    "live": "357f83e4fa1a"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
@@ -344,9 +334,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": true,
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
@@ -376,9 +366,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "남는장사 — 오른 원가는 단가에, 새는 고정비는 막고, 회원사끼리 서로 사 주기 | GIP",
@@ -390,9 +380,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "남는장사 — 오른 원가는 단가에, 새는 고정비는 막고, 회원사끼리 서로 사 주기 | GIP",
@@ -414,17 +404,17 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "479657fd22b0",
-    "live": "479657fd22b0"
+    "raw": "2f70f15943bf",
+    "live": "2f70f15943bf"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "KidsMoney 키즈머니 | 어린이·청소년 금융 아카데미 · 4~18세 · 부모·교사 함께",
@@ -436,9 +426,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "KidsMoney 키즈머니 | 어린이·청소년 금융 아카데미 · 4~18세 · 부모·교사 함께",
@@ -450,12 +440,15 @@
    "menu": {
     "total": 40,
     "bad": [
-     "보호자 안내 (#guardian) — 눌러도 그 자리로 이동 안 함 (top 3271)"
+     "보호자 안내 (#guardian) — 눌러도 그 자리로 이동 안 함 (top 3379)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -5647)",
+     "같은 개념을 나이마다 다시 만나요 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2169)",
+     "KidsMoney가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top 3095)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 1/40 문제: 보호자 안내 (#guardian) — 눌러도 그 자리로 이동 안 함 (top 3271)"
+    "메뉴 4/40 문제: 보호자 안내 (#guardian) — 눌러도 그 자리로 이동 안 함 (top 3379) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -5647) / 같은 개념을 나이마다 다시 만나요 (#h3-map) — 눌러도 그 자리로 이동 안 함 (top 2169) / KidsMoney가 다른 이유 (#edge10) — 눌러도 그 자리로 이동 안 함 (top 3095)"
    ]
   },
   {
@@ -464,24 +457,24 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "52eabc2ffca1",
-    "live": "52eabc2ffca1"
+    "raw": "76093e992177",
+    "live": "76093e992177"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
      "gaps": [
       [
        184,
-       4456
+       6696
       ],
       [
        10516,
@@ -497,9 +490,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
@@ -507,70 +500,6 @@
       [
        9780,
        120
-      ],
-      [
-       27667,
-       120
-      ]
-     ],
-     "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 2곳"
-     ]
-    }
-   ],
-   "menu": {
-    "total": 40,
-    "bad": [
-     "자치단체별 (#local) — 눌러도 그 자리로 이동 안 함 (top 2801)",
-     "복지로 보완 (#vs) — 눌러도 그 자리로 이동 안 함 (top 2801)"
-    ]
-   },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
-    "390px 빈 간격 3cm 초과 2곳",
-    "메뉴 2/40 문제: 자치단체별 (#local) — 눌러도 그 자리로 이동 안 함 (top 2801) / 복지로 보완 (#vs) — 눌러도 그 자리로 이동 안 함 (top 2801)"
-   ]
-  },
-  {
-   "url": "https://policyfund.co.kr/",
-   "compare": {
-    "status": "same",
-    "repo": "policyfund-co-kr",
-    "path": "index.html",
-    "raw": "41e72184802b",
-    "live": "41e72184802b"
-   },
-   "views": [
-    {
-     "w": 1280,
-     "status": 200,
-     "shared": "v1.19",
-     "desk": 39,
-     "deskRows": 5,
-     "rail": 39,
-     "saju": false,
-     "overflow": false,
-     "title": "Policy Fund 정책자금 | 자격 진단·자금 찾기·부처·지자체 정책자금 길잡이",
-     "gaps": [],
-     "errors": [],
-     "fails": []
-    },
-    {
-     "w": 390,
-     "status": 200,
-     "shared": "v1.19",
-     "desk": 39,
-     "deskRows": 10,
-     "rail": 39,
-     "saju": false,
-     "overflow": false,
-     "title": "Policy Fund 정책자금 | 자격 진단·자금 찾기·부처·지자체 정책자금 길잡이",
-     "gaps": [
-      [
-       22560,
-       2240
       ]
      ],
      "errors": [],
@@ -582,15 +511,68 @@
    "menu": {
     "total": 40,
     "bad": [
+     "생애주기 (#life) — 눌러도 그 자리로 이동 안 함 (top 1912)",
+     "자치단체별 (#local) — 눌러도 그 자리로 이동 안 함 (top 2801)",
+     "복지로 보완 (#vs) — 눌러도 그 자리로 이동 안 함 (top 2801)"
+    ]
+   },
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 2곳",
+    "390px 빈 간격 3cm 초과 1곳",
+    "메뉴 3/40 문제: 생애주기 (#life) — 눌러도 그 자리로 이동 안 함 (top 1912) / 자치단체별 (#local) — 눌러도 그 자리로 이동 안 함 (top 2801) / 복지로 보완 (#vs) — 눌러도 그 자리로 이동 안 함 (top 2801)"
+   ]
+  },
+  {
+   "url": "https://policyfund.co.kr/",
+   "compare": {
+    "status": "same",
+    "repo": "policyfund-co-kr",
+    "path": "index.html",
+    "raw": "cd9f3e5744e3",
+    "live": "cd9f3e5744e3"
+   },
+   "views": [
+    {
+     "w": 1280,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 40,
+     "deskRows": 5,
+     "rail": 40,
+     "saju": false,
+     "overflow": false,
+     "title": "Policy Fund 정책자금 | 자격 진단·자금 찾기·부처·지자체 정책자금 길잡이",
+     "gaps": [],
+     "errors": [],
+     "fails": []
+    },
+    {
+     "w": 390,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 40,
+     "deskRows": 10,
+     "rail": 40,
+     "saju": false,
+     "overflow": false,
+     "title": "Policy Fund 정책자금 | 자격 진단·자금 찾기·부처·지자체 정책자금 길잡이",
+     "gaps": [],
+     "errors": [],
+     "fails": []
+    }
+   ],
+   "menu": {
+    "total": 40,
+    "bad": [
      "일정 (#calendar) — 눌러도 그 자리로 이동 안 함 (top 3405)",
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6986)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -7060)",
      "관심 자금과 지역을 담아 두세요 (#watch) — 눌러도 그 자리로 이동 안 함 (top 3709)"
     ]
    },
    "ok": false,
    "fails": [
-    "390px 빈 간격 3cm 초과 1곳",
-    "메뉴 3/40 문제: 일정 (#calendar) — 눌러도 그 자리로 이동 안 함 (top 3405) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -6986) / 관심 자금과 지역을 담아 두세요 (#watch) — 눌러도 그 자리로 이동 안 함 (top 3709)"
+    "메뉴 3/40 문제: 일정 (#calendar) — 눌러도 그 자리로 이동 안 함 (top 3405) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -7060) / 관심 자금과 지역을 담아 두세요 (#watch) — 눌러도 그 자리로 이동 안 함 (top 3709)"
    ]
   },
   {
@@ -599,17 +581,17 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "6ec9ccf5250b",
-    "live": "6ec9ccf5250b"
+    "raw": "d6c804385f9d",
+    "live": "d6c804385f9d"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "SOLO AI 1인 창조기업 홈페이지 (GIP · 유튜브·업종 39·홈페이지 전략)",
@@ -621,9 +603,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "SOLO AI 1인 창조기업 홈페이지 (GIP · 유튜브·업종 39·홈페이지 전략)",
@@ -635,12 +617,14 @@
    "menu": {
     "total": 40,
     "bad": [
-     "1인 기업 (#trend) — 눌러도 그 자리로 이동 안 함 (top 1940)"
+     "자격 진단 (#check) — 눌러도 그 자리로 이동 안 함 (top 4071)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -7067)",
+     "뉴스 복붙으로 월 1천만 원? (#newscopy) — 눌러도 그 자리로 이동 안 함 (top 1963)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 1/40 문제: 1인 기업 (#trend) — 눌러도 그 자리로 이동 안 함 (top 1940)"
+    "메뉴 3/40 문제: 자격 진단 (#check) — 눌러도 그 자리로 이동 안 함 (top 4071) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -7067) / 뉴스 복붙으로 월 1천만 원? (#newscopy) — 눌러도 그 자리로 이동 안 함 (top 1963)"
    ]
   },
   {
@@ -649,17 +633,17 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "8157e12e590c",
-    "live": "8157e12e590c"
+    "raw": "9ecaff407fe3",
+    "live": "9ecaff407fe3"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "BIZAUTO 비즈오토 | 반복 업무는 AI 엔진에 — 중소기업 업무 자동화 실행 엔진",
@@ -671,9 +655,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "BIZAUTO 비즈오토 | 반복 업무는 AI 엔진에 — 중소기업 업무 자동화 실행 엔진",
@@ -685,16 +669,15 @@
    "menu": {
     "total": 40,
     "bad": [
-     "파이프라인 (#pipeline) — 눌러도 그 자리로 이동 안 함 (top 3089)",
-     "규칙 (#rules) — 눌러도 그 자리로 이동 안 함 (top 2275)",
-     "보안 (#gip-guard) — 눌러도 그 자리로 이동 안 함 (top 6008)",
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -11509)",
-     "업종을 고르면 먼저 당길 레버가 보입니다 (#lever) — 눌러도 그 자리로 이동 안 함 (top 2275)"
+     "홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함 (top 4601)",
+     "상담 (#consult) — 눌러도 그 자리로 이동 안 함 (top 6962)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -16758)",
+     "이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 2830)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 5/40 문제: 파이프라인 (#pipeline) — 눌러도 그 자리로 이동 안 함 (top 3089) / 규칙 (#rules) — 눌러도 그 자리로 이동 안 함 (top 2275) / 보안 (#gip-guard) — 눌러도 그 자리로 이동 안 함 (top 6008) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -11509) / 업종을 고르면 먼저 당길 레버가 보입니다 (#lever) — 눌러도 그 자리로 이동 안 함 (top 2275)"
+    "메뉴 4/40 문제: 홈페이지 제작 (#webmall) — 눌러도 그 자리로 이동 안 함 (top 4601) / 상담 (#consult) — 눌러도 그 자리로 이동 안 함 (top 6962) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -16758) / 이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 2830)"
    ]
   },
   {
@@ -703,17 +686,17 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "a17c30d4a885",
-    "live": "a17c30d4a885"
+    "raw": "15b7012f7aaf",
+    "live": "15b7012f7aaf"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP-AITX | 중소기업 AI 전환 — 업종별 프로그램 개발 본부",
@@ -725,15 +708,15 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP-AITX | 중소기업 AI 전환 — 업종별 프로그램 개발 본부",
      "gaps": [
       [
-       47408,
+       47389,
        138
       ]
      ],
@@ -758,17 +741,17 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "1c5b850d7053",
-    "live": "1c5b850d7053"
+    "raw": "a760d2dde8d1",
+    "live": "a760d2dde8d1"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "AGENT BUILD 에이전트빌드 — 업종별 AI 에이전트 구축 (GIP)",
@@ -780,28 +763,37 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "AGENT BUILD 에이전트빌드 — 업종별 AI 에이전트 구축 (GIP)",
-     "gaps": [],
+     "gaps": [
+      [
+       33760,
+       2240
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 19,
     "bad": [
-     "미국 사례 (#usa) — 눌러도 그 자리로 이동 안 함 (top 1683)",
+     "서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 1039)",
+     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 2713)",
      "에이전트빌드, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함 (top 1634)",
-     "자주 묻는 질문 (#faq) — 눌러도 그 자리로 이동 안 함 (top 3549)"
+     "자주 묻는 질문 (#faq) — 눌러도 그 자리로 이동 안 함 (top 3605)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 3/19 문제: 미국 사례 (#usa) — 눌러도 그 자리로 이동 안 함 (top 1683) / 에이전트빌드, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함 (top 1634) / 자주 묻는 질문 (#faq) — 눌러도 그 자리로 이동 안 함 (top 3549)"
+    "390px 빈 간격 3cm 초과 1곳",
+    "메뉴 4/19 문제: 서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 1039) / 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 2713) / 에이전트빌드, 다섯 단계로 움직입니다 (#gip-top5) — 눌러도 그 자리로 이동 안 함 (top 1634) / 자주 묻는 질문 (#faq) — 눌러도 그 자리로 이동 안 함 (top 3605)"
    ]
   },
   {
@@ -810,17 +802,17 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "6d51f75d6975",
-    "live": "6d51f75d6975"
+    "raw": "c64731c4c2fa",
+    "live": "c64731c4c2fa"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "CONTENT FACTORY 콘텐츠팩토리 — AI 콘텐츠 에이전시 (GIP)",
@@ -832,9 +824,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "CONTENT FACTORY 콘텐츠팩토리 — AI 콘텐츠 에이전시 (GIP)",
@@ -862,17 +854,17 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "185da4412e38",
-    "live": "185da4412e38"
+    "raw": "d14515d67275",
+    "live": "d14515d67275"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
@@ -884,9 +876,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
@@ -898,16 +890,15 @@
    "menu": {
     "total": 20,
     "bad": [
-     "서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 981)",
-     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 3923)",
+     "요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 3955)",
      "자서전부터 전자책 출간까지, 우리가 만들어  (#cr-why12) — 눌러도 그 자리로 이동 안 함 (top 2277)",
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9699)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8876)",
      "글쓰기를 시작하기 전에 볼 GIP 리서치 (#research) — 눌러도 그 자리로 이동 안 함 (top 4681)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 5/20 문제: 서비스 (#products) — 눌러도 그 자리로 이동 안 함 (top 981) / 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 3923) / 자서전부터 전자책 출간까지, 우리가 만들어  (#cr-why12) — 눌러도 그 자리로 이동 안 함 (top 2277) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -9699) / 글쓰기를 시작하기 전에 볼 GIP 리서치 (#research) — 눌러도 그 자리로 이동 안 함 (top 4681)"
+    "메뉴 4/20 문제: 요금제 (#pricing) — 눌러도 그 자리로 이동 안 함 (top 3955) / 자서전부터 전자책 출간까지, 우리가 만들어  (#cr-why12) — 눌러도 그 자리로 이동 안 함 (top 2277) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -8876) / 글쓰기를 시작하기 전에 볼 GIP 리서치 (#research) — 눌러도 그 자리로 이동 안 함 (top 4681)"
    ]
   },
   {
@@ -924,51 +915,48 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
      "gaps": [
       [
-       145,
-       416
+       197,
+       665
       ],
       [
-       5723,
+       4316,
        133
       ],
       [
-       12482,
+       5799,
+       133
+      ],
+      [
+       14939,
        133
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 3곳"
+      "빈 간격 3cm 초과 4곳"
      ]
     },
     {
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "K-메디투어 — 외국인 환자를 맞이하는 병원 파트너 | GIP",
-     "gaps": [
-      [
-       191,
-       493
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -979,8 +967,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 3곳",
-    "390px 빈 간격 3cm 초과 1곳",
+    "1280px 빈 간격 3cm 초과 4곳",
     "메뉴 1/40 문제: 로드맵 (#m-road) — 눌러도 그 자리로 이동 안 함 (top 1840)"
    ]
   },
@@ -990,52 +977,41 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "ef7300117475",
-    "live": "ef7300117475"
+    "raw": "5b694605d27c",
+    "live": "5b694605d27c"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": true,
      "overflow": false,
      "title": "삶의 신호 · AI 사주·운세·타로",
-     "gaps": [
-      [
-       255,
-       6625
-      ],
-      [
-       40799,
-       117
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 2곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": true,
      "overflow": false,
      "title": "삶의 신호 · AI 사주·운세·타로",
      "gaps": [
       [
        323,
-       6557
+       8797
       ],
       [
-       59525,
+       66259,
        117
       ]
      ],
@@ -1051,7 +1027,6 @@
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
     "390px 빈 간격 3cm 초과 2곳"
    ]
   },
@@ -1061,17 +1036,17 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "2d15ed083330",
-    "live": "2d15ed083330"
+    "raw": "2ffe523f6aa2",
+    "live": "2ffe523f6aa2"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "뷰티수출관 — K-뷰티 아마존·월마트 수출 대행 | GIP",
@@ -1083,9 +1058,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "뷰티수출관 — K-뷰티 아마존·월마트 수출 대행 | GIP",
@@ -1096,10 +1071,14 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "직접 해 보기 (#tools) — 눌러도 그 자리로 이동 안 함 (top 1379)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/40 문제: 직접 해 보기 (#tools) — 눌러도 그 자리로 이동 안 함 (top 1379)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/dub",
@@ -1115,52 +1094,56 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
-       3431,
+       198,
+       267
+      ],
+      [
+       4678,
        130
       ],
       [
-       10096,
+       14241,
        130
       ]
      ],
      "errors": [],
      "fails": [
-      "빈 간격 3cm 초과 2곳"
+      "빈 간격 3cm 초과 3곳"
      ]
     },
     {
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "다국어 영상 — AI 더빙·영상 현지화 스튜디오 | GIP",
      "gaps": [
       [
        146,
-       6734
+       8974
       ],
       [
        12314,
        130
       ],
       [
-       23570,
+       25512,
        130
       ],
       [
-       39222,
+       43639,
        130
       ]
      ],
@@ -1173,14 +1156,15 @@
    "menu": {
     "total": 40,
     "bad": [
+     "작업실 (#d-tools) — 눌러도 그 자리로 이동 안 함 (top 1445)",
      "즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함 (top 1587)"
     ]
    },
    "ok": false,
    "fails": [
-    "1280px 빈 간격 3cm 초과 2곳",
+    "1280px 빈 간격 3cm 초과 3곳",
     "390px 빈 간격 3cm 초과 4곳",
-    "메뉴 1/40 문제: 즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함 (top 1587)"
+    "메뉴 2/40 문제: 작업실 (#d-tools) — 눌러도 그 자리로 이동 안 함 (top 1445) / 즉시 견적 (#d-est) — 눌러도 그 자리로 이동 안 함 (top 1587)"
    ]
   },
   {
@@ -1189,17 +1173,17 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "72abdc9f855a",
-    "live": "72abdc9f855a"
+    "raw": "7ec3441e931b",
+    "live": "7ec3441e931b"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다",
@@ -1211,9 +1195,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "맡김 AI (Matgim AI) — 격무에 시달리는 CEO, 말 한마디면 모든 일이 끝나 있습니다",
@@ -1235,17 +1219,17 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "fcd78b243f9e",
-    "live": "fcd78b243f9e"
+    "raw": "aa86d6f71a69",
+    "live": "aa86d6f71a69"
    },
    "views": [
     {
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP 보안관 — 중소기업 4대 보안 상품 · 무료 공격표면 점검 · 3중 방화벽 · 양자내성암호",
@@ -1257,9 +1241,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "GIP 보안관 — 중소기업 4대 보안 상품 · 무료 공격표면 점검 · 3중 방화벽 · 양자내성암호",
@@ -1285,9 +1269,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "AI 웹스튜디오 | 홈페이지·광고 제작 — GIP-QUANTUM",
@@ -1299,9 +1283,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "AI 웹스튜디오 | 홈페이지·광고 제작 — GIP-QUANTUM",
@@ -1313,16 +1297,14 @@
    "menu": {
     "total": 40,
     "bad": [
-     "파이프라인 (#pipeline) — 눌러도 그 자리로 이동 안 함 (top 7767)",
      "광고 제작 (#admall) — 눌러도 그 자리로 이동 안 함 (top 8647)",
-     "비즈오토 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 (top -1583)",
-     "39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -20412)",
+     "40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -29609)",
      "이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 8569)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 5/40 문제: 파이프라인 (#pipeline) — 눌러도 그 자리로 이동 안 함 (top 7767) / 광고 제작 (#admall) — 눌러도 그 자리로 이동 안 함 (top 8647) / 비즈오토 (#gip-axhq) — 눌러도 그 자리로 이동 안 함 (top -1583) / 39개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -20412) / 이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 8569)"
+    "메뉴 3/40 문제: 광고 제작 (#admall) — 눌러도 그 자리로 이동 안 함 (top 8647) / 40개 홈페이지에 모두 담았다 —1인 기업  (#gip-eco) — 눌러도 그 자리로 이동 안 함 (top -29609) / 이미 쓰는 화면에서 그대로 일하는 AI, 강 (#browser8) — 눌러도 그 자리로 이동 안 함 (top 8569)"
    ]
   },
   {
@@ -1339,9 +1321,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "한류지금 HALLYU NOW · The Korean Wave — 전 세계 팬이 보는 한국, 소식·영상·팬 이",
@@ -1353,9 +1335,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "한류지금 HALLYU NOW · The Korean Wave — 전 세계 팬이 보는 한국, 소식·영상·팬 이",
@@ -1386,9 +1368,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "Hello Law 헬로법 — 무료 생활법률 정보와 표준 서식 자동작성",
@@ -1400,9 +1382,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "Hello Law 헬로법 — 무료 생활법률 정보와 표준 서식 자동작성",
@@ -1432,9 +1414,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "세무도움 TAXAUTO — 1인 기업·중소기업 세무 자동화 | GIP",
@@ -1446,9 +1428,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "세무도움 TAXAUTO — 1인 기업·중소기업 세무 자동화 | GIP",
@@ -1474,9 +1456,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "인사도움 — 임금명세서·주휴·연차·퇴직금, 작은 회사 노무 도구 | GIP",
@@ -1488,9 +1470,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "인사도움 — 임금명세서·주휴·연차·퇴직금, 작은 회사 노무 도구 | GIP",
@@ -1521,9 +1503,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "받을돈 지킴이 — 외상값 시효 계산·미수금 장부·독촉 문자 | GIP",
@@ -1535,9 +1517,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "받을돈 지킴이 — 외상값 시효 계산·미수금 장부·독촉 문자 | GIP",
@@ -1568,9 +1550,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "조달도움 — 중소기업 공공조달·나라장터 입찰 준비 | GIP",
@@ -1582,9 +1564,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "조달도움 — 중소기업 공공조달·나라장터 입찰 준비 | GIP",
@@ -1615,9 +1597,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "AI 창업스쿨 — 준비부터 아이템 선정·정부 지원까지 원스톱 창업 교육 | GIP",
@@ -1629,9 +1611,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "AI 창업스쿨 — 준비부터 아이템 선정·정부 지원까지 원스톱 창업 교육 | GIP",
@@ -1661,9 +1643,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "안전도움 — 중대재해처벌법·위험성평가, 작은 회사 안전 도구 | GIP",
@@ -1675,9 +1657,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "안전도움 — 중대재해처벌법·위험성평가, 작은 회사 안전 도구 | GIP",
@@ -1689,14 +1671,13 @@
    "menu": {
     "total": 11,
     "bad": [
-     "위험성평가 (#risk) — 눌러도 그 자리로 이동 안 함 (top 1587)",
      "사고 대응 (#accident) — 눌러도 그 자리로 이동 안 함 (top 1587)",
      "상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2245)"
     ]
    },
    "ok": false,
    "fails": [
-    "메뉴 3/11 문제: 위험성평가 (#risk) — 눌러도 그 자리로 이동 안 함 (top 1587) / 사고 대응 (#accident) — 눌러도 그 자리로 이동 안 함 (top 1587) / 상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2245)"
+    "메뉴 2/11 문제: 사고 대응 (#accident) — 눌러도 그 자리로 이동 안 함 (top 1587) / 상품 (#shop) — 눌러도 그 자리로 이동 안 함 (top 2245)"
    ]
   },
   {
@@ -1709,9 +1690,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "함께사요 — 작은 회사 여럿이 모여 큰 회사 가격으로 | GIP",
@@ -1723,9 +1704,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "함께사요 — 작은 회사 여럿이 모여 큰 회사 가격으로 | GIP",
@@ -1751,9 +1732,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "재고현금 — 창고에 잠든 재고를 현금으로 | GIP",
@@ -1765,9 +1746,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "재고현금 — 창고에 잠든 재고를 현금으로 | GIP",
@@ -1793,9 +1774,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "반나절임원 — 재무·마케팅·인사 임원을 반나절씩 | GIP",
@@ -1807,9 +1788,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "반나절임원 — 재무·마케팅·인사 임원을 반나절씩 | GIP",
@@ -1820,10 +1801,14 @@
    ],
    "menu": {
     "total": 5,
-    "bad": []
+    "bad": [
+     "상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 2917)"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/5 문제: 상담 (#ask) — 눌러도 그 자리로 이동 안 함 (top 2917)"
+   ]
   },
   {
    "url": "https://www.gipax.kr/export/",
@@ -1835,9 +1820,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "수출길 — 업종 상관없이 첫 해외 바이어까지 | GIP",
@@ -1849,9 +1834,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "수출길 — 업종 상관없이 첫 해외 바이어까지 | GIP",
@@ -1877,9 +1862,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "평판도움 — 리뷰 하나에도 정성껏, 사장님 대신 답글 | GIP",
@@ -1891,9 +1876,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "평판도움 — 리뷰 하나에도 정성껏, 사장님 대신 답글 | GIP",
@@ -1919,9 +1904,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "승계 이음 — 평생 일군 회사, 다음 사람에게 잇습니다 | GIP",
@@ -1933,9 +1918,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "승계 이음 — 평생 일군 회사, 다음 사람에게 잇습니다 | GIP",
@@ -1961,9 +1946,9 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "사장님 공부방 — 대표 전용 AI 경영 학교 | GIP",
@@ -1975,9 +1960,9 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 39,
+     "rail": 40,
      "saju": false,
      "overflow": false,
      "title": "사장님 공부방 — 대표 전용 AI 경영 학교 | GIP",
@@ -1994,6 +1979,48 @@
    "fails": []
   },
   {
+   "url": "https://www.gipax.kr/calldesk/",
+   "compare": {
+    "status": "skip"
+   },
+   "views": [
+    {
+     "w": 1280,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 40,
+     "deskRows": 5,
+     "rail": 40,
+     "saju": false,
+     "overflow": false,
+     "title": "AI 전화상담원 GIP CALLDESK — 전화 받는 AI가 우리 상품을 모두 익혀 24시간 상담 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": []
+    },
+    {
+     "w": 390,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 40,
+     "deskRows": 10,
+     "rail": 40,
+     "saju": false,
+     "overflow": false,
+     "title": "AI 전화상담원 GIP CALLDESK — 전화 받는 AI가 우리 상품을 모두 익혀 24시간 상담 | GIP",
+     "gaps": [],
+     "errors": [],
+     "fails": []
+    }
+   ],
+   "menu": {
+    "total": 5,
+    "bad": []
+   },
+   "ok": true,
+   "fails": []
+  },
+  {
    "url": "https://www.gipax.kr/growth/",
    "compare": {
     "status": "skip"
@@ -2003,12 +2030,12 @@
      "w": 1280,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 5,
-     "rail": 40,
+     "rail": 41,
      "saju": false,
      "overflow": false,
-     "title": "GIP 모멘텀 — 중소기업 지원 백화점, 39개 홈으로 CEO와 함께 크는 유니콘 성장 지원 | GIP",
+     "title": "GIP 모멘텀 — 중소기업 지원 백화점, 40개 홈으로 CEO와 함께 크는 유니콘 성장 지원 | GIP",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -2017,12 +2044,12 @@
      "w": 390,
      "status": 200,
      "shared": "v1.19",
-     "desk": 39,
+     "desk": 40,
      "deskRows": 10,
-     "rail": 40,
+     "rail": 41,
      "saju": false,
      "overflow": false,
-     "title": "GIP 모멘텀 — 중소기업 지원 백화점, 39개 홈으로 CEO와 함께 크는 유니콘 성장 지원 | GIP",
+     "title": "GIP 모멘텀 — 중소기업 지원 백화점, 40개 홈으로 CEO와 함께 크는 유니콘 성장 지원 | GIP",
      "gaps": [],
      "errors": [],
      "fails": []
