@@ -7,10 +7,10 @@
    "total": 100,
    "fails": [
     {
-     "n": 66,
-     "name": "같은 페이지 안 #링크 대상 있음",
+     "n": 68,
+     "name": "GIP 다른 홈 링크 열림(최대 40개)",
      "ok": false,
-     "info": "['#gip-book5', '#gip-book5', '#gip-book5']"
+     "info": "['https://www.gipax.kr/insa/']"
     }
    ]
   },
@@ -24,9 +24,16 @@
   {
    "name": "큐렌즈",
    "url": "https://intelcore.kr/qlens",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 68,
+     "name": "GIP 다른 홈 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "통합 구독",
@@ -108,9 +115,16 @@
   {
    "name": "밤낮상담원",
    "url": "https://www.gipax.kr/agentbuild",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "콘텐츠방앗간",
@@ -122,9 +136,16 @@
   {
    "name": "경력 책방",
    "url": "https://www.gipax.kr/creator",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "K-메디투어",
@@ -136,9 +157,16 @@
   {
    "name": "삶의 신호",
    "url": "https://www.gipax.kr/lifesignal/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "뷰티수출관",
@@ -150,9 +178,16 @@
   {
    "name": "다국어 영상",
    "url": "https://www.gipax.kr/dub",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "맡김",
@@ -164,9 +199,16 @@
   {
    "name": "GIP 보안관",
    "url": "https://gipguard.kr/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 68,
+     "name": "GIP 다른 홈 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "AI 웹스튜디오",
@@ -178,9 +220,16 @@
   {
    "name": "한류지금",
    "url": "https://www.gipax.kr/kwave/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "헬로법",
@@ -192,9 +241,16 @@
   {
    "name": "세무도움",
    "url": "https://www.gipax.kr/tax/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "인사도움",
@@ -206,9 +262,16 @@
   {
    "name": "받을돈 지킴이",
    "url": "https://www.gipax.kr/baddon/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "조달도움",
@@ -220,9 +283,16 @@
   {
    "name": "AI 창업스쿨",
    "url": "https://www.gipax.kr/academy/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "안전도움",
@@ -234,9 +304,16 @@
   {
    "name": "함께사요",
    "url": "https://www.gipax.kr/together/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "재고현금",
@@ -248,9 +325,16 @@
   {
    "name": "반나절임원",
    "url": "https://www.gipax.kr/halfday/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "수출길",
@@ -262,9 +346,16 @@
   {
    "name": "평판도움",
    "url": "https://www.gipax.kr/review/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "승계 이음",
@@ -276,9 +367,16 @@
   {
    "name": "사장님 공부방",
    "url": "https://www.gipax.kr/ceoclass/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://www.gipax.kr/insa/']"
+    }
+   ]
   },
   {
    "name": "GIP 콜데스크",
@@ -294,18 +392,18 @@
    "total": 100,
    "fails": [
     {
-     "n": 49,
-     "name": "휴대폰 화면 밖으로 나간 요소 없음",
+     "n": 68,
+     "name": "GIP 다른 홈 링크 열림(최대 40개)",
      "ok": false,
-     "info": "['BUTTON.rp']"
+     "info": "['https://www.gipax.kr/insa/']"
     }
    ]
   }
  ],
- "at": "2026-12-20 20:38 KST",
+ "at": "2026-12-20 20:51 KST",
  "mode": "live",
- "pass": 4098,
+ "pass": 4084,
  "total": 4100,
- "fail": 2,
+ "fail": 16,
  "missing": []
 }
