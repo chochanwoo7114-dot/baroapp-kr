@@ -291,7 +291,7 @@
       '#gip-lang-panel a{display:flex;gap:8px;align-items:center;min-height:40px;padding:0 10px;border:1px solid #e5e7eb;border-radius:10px;color:#111827;text-decoration:none}' +
       '#gip-lang-panel a:hover{border-color:#0A1E37;background:#f8fafc}#gip-lang-panel a[aria-current]{border-color:#B8902F;background:#fffaf0}' +
       '#gip-lang.in-nav{position:relative;top:auto;right:auto;display:inline-flex;margin-left:8px}#gip-lang.in-nav>button{min-height:28px;padding:0 10px;font-size:12px;background:#B8902F;color:#0A1E37;border:0;box-shadow:none;font-weight:800}' +
-      '@media(max-width:600px){#gip-lang:not(.in-nav){top:auto;bottom:84px;right:10px}#gip-lang-panel{top:60px}}' +
+      '@media(max-width:600px){#gip-lang:not(.in-nav){top:auto;bottom:84px;right:auto;left:10px}#gip-lang-panel{top:60px}}' +
       '@media print{#gip-lang{display:none}}';
     document.head.appendChild(st);
   }

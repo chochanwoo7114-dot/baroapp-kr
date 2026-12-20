@@ -22,5 +22,5 @@ header h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,40px)}header p{margin:0 auto
 fetch('index.json?'+Date.now()).then(r=>r.json()).then(d=>{const g=document.getElementById('g');if(!d.items||!d.items.length){g.innerHTML='<p class="empty">첫 쇼츠를 만들고 있습니다. 내일 다시 와 주세요!</p>';return;}
 g.innerHTML=d.items.map(i=>`<article class="c"><video src="${i.file}" controls playsinline preload="metadata" muted loop></video><div><b>${i.hook}</b>${i.at}<small>영상: <a href="${i.src.page}" target="_blank" rel="noopener">${i.src.artist}</a> · ${i.src.license}</small></div></article>`).join('');}).catch(()=>{document.getElementById('g').innerHTML='<p class="empty">잠시 후 다시 시도해 주세요.</p>';});
 </script>
-<script src="https://baroapp.kr/shared/gip-shared.js?v=27" defer></script>
+<script src="https://baroapp.kr/shared/gip-shared.js?v=28" defer></script>
 </body></html>
