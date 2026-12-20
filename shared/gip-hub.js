@@ -421,6 +421,7 @@
     items = items.concat(aw);
     items.unshift(['중소기업 TOTAL AI 지원 시스템, 40개 사이트에 모두 모았다', 'https://globalinvestpartner.com/', 'GIP']);
     if (items.length < 2) return;
+    var old = D.getElementById('gip-roll-css'); if (old) old.remove();
     var st = D.createElement('style'); st.id = 'gip-roll-css';
     st.textContent = '#gip-roll{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;font:700 15.5px/1 "Noto Sans KR",system-ui,sans-serif;color:#0F2A4A}' +
       '#gip-roll .rw{max-width:1320px;margin:0 auto;padding:0 14px;height:50px;display:flex;align-items:center;gap:10px}' +

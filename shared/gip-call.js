@@ -91,6 +91,21 @@
     bt.parentNode.insertBefore(box, bt);
     return true;
   }
+
+  // 법적 고지 링크 — 페이지에 개인정보처리방침·이용약관 링크가 없으면 맨 아래에 한 줄 추가
+  (function legal() {
+    function run() {
+      if (D.getElementById('gip-legal')) return;
+      var has = function (re) { return [].some.call(D.querySelectorAll('a[href]'), function (a) { return re.test(a.textContent + ' ' + a.getAttribute('href')); }); };
+      var p = has(/개인정보|privacy/i), t = has(/약관|terms/i);
+      if (p && t) return;
+      var d = D.createElement('div'); d.id = 'gip-legal';
+      d.style.cssText = 'text-align:center;font:500 13px/1.6 "Noto Sans KR",system-ui,sans-serif;color:#475569;padding:14px 12px 18px';
+      d.innerHTML = '<a href="https://www.gipax.kr/#privacy" style="color:inherit">개인정보처리방침</a> · <a href="https://www.gipax.kr/#terms" style="color:inherit">이용약관</a> · 운영 국회일보사 · 판매 대행 지팍스(GIPAX) · 02-783-3114';
+      var f = D.querySelector('footer'); (f || D.body).appendChild(d);
+    }
+    if (D.readyState === 'complete') setTimeout(run, 1500); else W.addEventListener('load', function () { setTimeout(run, 1500); });
+  })();
   (function goLoop() { var n = 0, t = setInterval(function () { n++; if (n > 40) return clearInterval(t); if (!KB) { load(function () {}); return; } if (grandOpen()) clearInterval(t); }, 800); })();
   // ── 말 → 홈 찾기 ──
   function norm(t) { return (t || '').toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
