@@ -185,16 +185,9 @@
   {
    "name": "세무도움",
    "url": "https://www.gipax.kr/tax/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 37,
-     "name": "깨진 이미지 없음(휴대폰)",
-     "ok": false,
-     "info": "['https://baroapp.kr/brand/flags/sa.svg']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "인사도움",
@@ -400,10 +393,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-21 08:38 KST",
+ "at": "2026-12-21 08:48 KST",
  "mode": "live",
- "pass": 5599,
+ "pass": 5600,
  "total": 5600,
- "fail": 1,
+ "fail": 0,
  "missing": []
 }
