@@ -429,6 +429,7 @@
       '#gip-roll .rv{flex:1;min-width:0;height:50px;overflow:hidden;position:relative}#gip-roll ul{list-style:none;margin:0;padding:0;transition:transform .55s ease}' +
       '#gip-roll li{height:50px;display:flex;align-items:center}#gip-roll li a{color:#0F2A4A;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}#gip-roll li a:hover,#gip-roll li a:focus-visible{text-decoration:underline}' +
       '#gip-roll .rc{flex:0 0 auto;font-size:12px;color:#64748b;font-weight:600}#gip-roll button{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;width:32px;height:30px;cursor:pointer;color:#0F2A4A;font-size:13px;line-height:1}' +
+      '#gip-roll,#gip-roll *{box-sizing:border-box}#gip-roll .rw{width:100%;min-width:0}#gip-roll .rt{max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gip-roll button.rp{width:32px!important;min-width:0!important;max-width:32px!important;padding:0!important;margin:0!important}' + // 2026-12-20: 홈 자체 button·box-sizing 규칙 때문에 휴대폰에서 멈춤 버튼이 화면 밖으로 밀리던 문제 방지
       '@media(max-width:600px){#gip-roll{font-size:14px}#gip-roll .rw,#gip-roll .rv,#gip-roll li{height:44px}#gip-roll .rc{display:none}}@media (prefers-reduced-motion:reduce){#gip-roll ul{transition:none}}@media print{#gip-roll{display:none}}';
     D.head.appendChild(st);
     var b = D.createElement('div'); b.id = 'gip-roll'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', (home || '이 홈') + ' 안내·어워즈 공고');
