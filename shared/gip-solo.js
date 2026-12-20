@@ -8,14 +8,16 @@
 
   var P = [
     ['문제를 먼저 정합니다', 'AI는 책으로는 똑똑하지만 현장은 모릅니다. 업종 경험으로 “무엇을 풀지”를 사람이 정해야 AI가 제 몫을 합니다.'],
-    ['AI를 도구가 아니라 팀으로 씁니다', '운영·영업·분석·법무·감시를 역할별로 나눠 맡기면, 직원 없이도 작은 팀처럼 일할 수 있습니다.'],
+    ['AI를 도구가 아니라 팀으로 씁니다', '운영·마케팅·고객 응대·해외·분석·법무·감시·배움을 역할별로 나눠 맡기면, 직원 없이도 작은 팀처럼 일할 수 있습니다.'],
     ['지켜보는 일은 에이전트에게', '가격 변동, 입찰 공고, 계약·리뷰 변화처럼 매일 봐야 하는 일은 에이전트가 대신 살피고 알려 주게 합니다.'],
     ['마지막 확인은 사람이 합니다', 'AI는 실수하고 책임지지 않습니다. 근거를 보여 달라고 묻고, 쓸모없는 결과는 걸러 내는 기준을 정해 둡니다.'],
     ['느린 큰 회사보다 먼저 움직입니다', '많은 회사가 아직 AI를 늦게 받아들이고 있습니다. 지금 먼저 쓰는 작은 회사에게 그 빈틈이 기회입니다.']
   ];
   var T = [
     ['운영 담당', '반복 업무·사람·세금·안전', ['일손덜기', '맡김', '일터새단장', '바로앱', '인사도움', '세무도움', '안전도움']],
-    ['영업·마케팅 담당', '손님을 찾고 응대하기', ['밤낮상담원', '콘텐츠방앗간', '뉴스엔진', 'AI 웹스튜디오', '다국어 영상', '평판도움', '수출길', '뷰티수출관', 'K-메디투어', '한류지금']],
+    ['마케팅 담당', '알리고 평판 쌓기', ['콘텐츠방앗간', '뉴스엔진', 'AI 웹스튜디오', '평판도움']],
+    ['고객 응대 담당', '전화·문의에 밤낮없이 답하기', ['GIP 콜데스크', '밤낮상담원', '다국어 영상']],
+    ['해외 진출 담당', '바다 건너 손님 찾기', ['수출길', '뷰티수출관', 'K-메디투어', '한류지금']],
     ['분석 담당', '숫자로 판단하기', ['남는장사', '재고현금', '반나절임원', '인텔코어', '큐렌즈', '통합 구독']],
     ['법무·관리 담당', '돈과 권리 지키기', ['헬로법', '받을돈 지킴이', '승계 이음', 'GIP 보안관']],
     ['감시·기회 담당', '놓치면 손해인 것 알림', ['조달도움', '보조24', '정책자금', '함께사요']],
@@ -45,7 +47,7 @@
     '#gip-solo ol.s-p li{counter-increment:sp;border:1px solid #e2e8f0;border-radius:14px;padding:14px;font-size:14px;line-height:1.6;color:#334155;word-break:keep-all}' +
     '#gip-solo ol.s-p li b{display:block;margin:0 0 4px;font-size:15.5px;color:#0f172a}#gip-solo ol.s-p li b:before{content:counter(sp) ". ";color:#1E3A8A}' +
     '#gip-solo h3{margin:4px 0 4px;font-size:18px}#gip-solo .s-t{margin:0 0 12px;font-size:14px;color:#475569}' +
-    '#gip-solo .s-tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}' +
+    '#gip-solo .s-tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}@media(min-width:1100px){#gip-solo .s-tm{grid-template-columns:repeat(4,1fr)}}' +
     '#gip-solo .s-r{border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px}#gip-solo .s-r strong{font-size:15px}#gip-solo .s-r span.s-rd{display:block;font-size:12.5px;color:#64748b;margin:2px 0 8px}' +
     '#gip-solo .s-r ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}' +
     '#gip-solo .s-r a{display:inline-flex;align-items:center;gap:5px;padding:5px 9px 5px 5px;border-radius:999px;background:#F1F5F9;color:#0f172a;text-decoration:none;font-size:13px;font-weight:600;border:1px solid transparent}' +
