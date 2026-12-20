@@ -185,9 +185,16 @@
   {
    "name": "세무도움",
    "url": "https://www.gipax.kr/tax/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 37,
+     "name": "깨진 이미지 없음(휴대폰)",
+     "ok": false,
+     "info": "['https://baroapp.kr/brand/flags/sa.svg']"
+    }
+   ]
   },
   {
    "name": "인사도움",
@@ -372,6 +379,20 @@
    "fails": []
   },
   {
+   "name": "돌봄센터 도우미",
+   "url": "https://www.gipax.kr/carecenter/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "기준지킴",
+   "url": "https://www.gipax.kr/rulekeep/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
    "name": "중소기업 지원 포털",
    "url": "https://ceo100portal.kr/",
    "pass": 100,
@@ -379,10 +400,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-21 00:52 KST",
+ "at": "2026-12-21 08:38 KST",
  "mode": "live",
- "pass": 5400,
- "total": 5400,
- "fail": 0,
+ "pass": 5599,
+ "total": 5600,
+ "fail": 1,
  "missing": []
 }

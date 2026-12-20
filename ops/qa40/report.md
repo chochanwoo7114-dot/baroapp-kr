@@ -1,6 +1,6 @@
-# GIP 54개 홈 검증 100 — 2026-12-21 00:52 KST (live)
+# GIP 56개 홈 검증 100 — 2026-12-21 08:38 KST (live)
 
-통과 5400/5400 · 실패 0
+통과 5599/5600 · 실패 1
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -30,7 +30,7 @@
 | [AI 웹스튜디오](https://bizauto.co.kr/#webmall) | 100/100 | - |
 | [한류지금](https://www.gipax.kr/kwave/) | 100/100 | - |
 | [헬로법](https://www.gipax.kr/hellawyer/) | 100/100 | - |
-| [세무도움](https://www.gipax.kr/tax/) | 100/100 | - |
+| [세무도움](https://www.gipax.kr/tax/) | 99/100 | 37. 깨진 이미지 없음(휴대폰) (['https://baroapp.kr/brand/flags/sa.svg']) |
 | [인사도움](https://www.gipax.kr/insa/) | 100/100 | - |
 | [받을돈 지킴이](https://www.gipax.kr/baddon/) | 100/100 | - |
 | [조달도움](https://www.gipax.kr/jodal/) | 100/100 | - |
@@ -57,4 +57,6 @@
 | [돌봄 가족 안부](https://www.gipax.kr/carer/) | 100/100 | - |
 | [일하며 돌봄](https://www.gipax.kr/workcare/) | 100/100 | - |
 | [치매 가족 지원 찾기](https://www.gipax.kr/dfamily/) | 100/100 | - |
+| [돌봄센터 도우미](https://www.gipax.kr/carecenter/) | 100/100 | - |
+| [기준지킴](https://www.gipax.kr/rulekeep/) | 100/100 | - |
 | [중소기업 지원 포털](https://ceo100portal.kr/) | 100/100 | - |
