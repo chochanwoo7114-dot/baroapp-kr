@@ -961,6 +961,24 @@
   }catch(e){}
 })();
 
+
+/* GA4 이벤트 — 홈별 무료 사용·결제 클릭 기록 (2026-12-20). 입력한 내용은 보내지 않고 '사용했다'는 사실만 보냄 */
+(function(){
+  try{
+    if(window.__gipEv) return; window.__gipEv=1;
+    var home=location.hostname.replace(/^www\./,'')+location.pathname.replace(/index\.html$/,'').replace(/^(\/[^\/]+\/).*$/,'$1');
+    var ev=function(n,p){ try{ if(typeof window.gtag==='function'){ p=p||{}; p.gip_home=home; window.gtag('event',n,p); } }catch(e){} };
+    var used=false;
+    var mark=function(e){ if(used) return; var t=e.target; if(!t||!t.closest) return;
+      if(t.closest('#gip-qm,#gip-hub,#gip-lang,#gip-lang-panel,#gph-bar,#gip-call-box,#gcd-bottom,#gip-go,#gip-portal-bottom')) return;
+      if(t.matches('input,select,textarea')){ used=true; ev('gip_free_use'); } };
+    document.addEventListener('input',mark,true); document.addEventListener('change',mark,true);
+    document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+      var h=a.getAttribute('href')||''; var m=h.match(/gipax\.kr\/pay\/?(?:[#?](?:id=)?([A-Za-z0-9-]+))?/);
+      if(m) ev('gip_pay_click',{item_id:m[1]||''});
+      else if(/gipax\.kr\/portal\//.test(h)) ev('gip_portal_link'); },true);
+  }catch(e){}
+})();
 /* 2026-12-19: 핀게임 — 수익성 점검 결과 40개 홈에서 빠지고 용돈학교로 통합(게임은 계속 무료 이용) */
 (function(){
   try{

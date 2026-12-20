@@ -206,7 +206,7 @@ def check_home(br, name, url, pnames, PIDS, R40):
     r.run('휴대폰 화면 밖으로 나간 요소 없음', lambda: (not M['wide'], M['wide']))
     r.run('세로 스크롤 가능', lambda: (P['sh'] > P['ih'] and 'hidden' not in P['ovf'].split('/')[0], P['ovf']))
     r.run('공용 스크립트(gip-shared) 연결', lambda: (any('gip-shared.js' in s for s in P['scripts']), ''))
-    r.run('공용 스크립트 최신판(v=28)', lambda: (any('gip-shared.js?v=28' in s for s in P['scripts']) or not any('gip-shared.js' in s for s in P['scripts']), [s.split('/')[-1] for s in P['scripts'] if 'gip-shared' in s][:1]))
+    r.run('공용 스크립트 최신판(v=28)', lambda: (any('gip-shared.js?v=29' in s for s in P['scripts']) or not any('gip-shared.js' in s for s in P['scripts']), [s.split('/')[-1] for s in P['scripts'] if 'gip-shared' in s][:1]))
     r.run('우측 홈 배너(PC) 표시', lambda: P['qmEl'])
     r.run(f'우측 홈 배너 {N_HOMES}개', lambda: (P['qm'] >= N_HOMES, P['qm']))
     r.run('AI 전화상담원 하단 배너', lambda: (is_cd or P['gcdB'], ''))
