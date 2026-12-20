@@ -109,14 +109,14 @@
 
   // 중소기업 지원 포털 바로가기 — 상단 한눈 메뉴 맨 앞 + 하단 띠
   (function portalLinks() {
-    if (/\/portal\//.test(location.pathname)) return;
-    var PU = 'https://www.gipax.kr/portal/', n = 0;
+    if (/\/portal\//.test(location.pathname) || /ceo100portal/.test(location.hostname)) return;
+    var PU = 'https://ceo100portal.kr/?src=' + encodeURIComponent(location.hostname.replace(/^www\./, '')), MK = 'https://ceo100portal.kr/icon-192.png', n = 0;
     var t = setInterval(function () {
       n++; if (n > 40) return clearInterval(t);
       var hb = D.querySelector('#gip-hub .hb');
       if (hb && !D.getElementById('gip-portal-top')) {
-        var a = D.createElement('a'); a.id = 'gip-portal-top'; a.href = PU; a.textContent = '중소기업 지원 포털';
-        a.style.cssText = 'display:inline-flex;align-items:center;flex:0 0 auto;background:#FCD34D;color:#3B2A00;font-weight:800;border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap;font-size:14px;margin-right:6px';
+        var a = D.createElement('a'); a.id = 'gip-portal-top'; a.href = PU; a.innerHTML = '<img src="' + MK + '" alt="" width="18" height="18" style="border-radius:50%;background:#fff;margin-right:6px">중소기업 지원 포털';
+        a.style.cssText = 'display:inline-flex;align-items:center;flex:0 0 auto;background:#D99B26;color:#0F2B5B;font-weight:800;border-radius:999px;padding:5px 14px 5px 6px;text-decoration:none;white-space:nowrap;font-size:14px;margin-right:6px';
         hb.insertBefore(a, hb.firstChild);
       }
       if (!D.getElementById('gip-portal-bottom')) {
@@ -124,9 +124,11 @@
         if (anchor) {
           var d = D.createElement('div'); d.id = 'gip-portal-bottom';
           d.style.cssText = 'max-width:1180px;margin:19px auto;padding:0 14px;box-sizing:border-box';
-          d.innerHTML = '<a href="' + PU + '" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0F2A4A;color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none;font:500 15px/1.5 \'Noto Sans KR\',system-ui,sans-serif">' +
-            '<b style="font-size:18px;color:#FCD34D">중소기업 지원 포털</b><span style="flex:1;min-width:200px">돈·원가·사람·매출·위기·규제 — 사장님 고민 하나로 100개 지원 분야를 한 곳에서 찾습니다</span>' +
-            '<span style="background:#FCD34D;color:#3B2A00;font-weight:800;border-radius:10px;padding:8px 14px">바로 가기 →</span></a>';
+          d.innerHTML = '<a href="' + PU + '" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0F2B5B;color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none;border-bottom:4px solid #D99B26;font:500 15px/1.5 \'Noto Sans KR\',system-ui,sans-serif">' +
+            '<img src="' + MK + '" alt="ceo100portal.kr 심볼" width="52" height="52" style="background:#fff;border-radius:12px;padding:3px">' +
+            '<span style="display:flex;flex-direction:column"><b style="font-size:19px;color:#fff;letter-spacing:-.01em">ceo100portal<span style="color:#D99B26">.kr</span></b><small style="color:#E2E8F0;font-size:13px">중소기업 지원 전문 포털</small></span>' +
+            '<span style="flex:1;min-width:200px">돈·원가·사람·매출·위기·규제 — 사장님 고민 하나로 100개 지원 분야를 한 곳에서 찾습니다</span>' +
+            '<span style="background:#D99B26;color:#0F2B5B;font-weight:800;border-radius:10px;padding:8px 14px">바로 가기 →</span></a>';
           anchor.parentNode.insertBefore(d, anchor);
         }
       }
