@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "apps": [
   {
    "id": "compound",
@@ -2762,6 +2762,176 @@
    "path": "/apps/shopnotice/",
    "added": "2026-12-19",
    "batch": 18
+  },
+  {
+   "id": "isa",
+   "name": "ISA 절세 효과 계산기",
+   "tagline": "일반 계좌 vs ISA 세금, 1분 비교",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "hub"
+   ],
+   "hook": "손실을 빼고 과세하는 ISA 구조(손익통산)와 일반형·서민형 한도를 한국 세율로 바로 비교",
+   "proof": "‘ISA 절세 계산기’는 증권사·은행 앱마다 제공하는 인기 도구이고 ISA 가입·비과세 한도 검색이 해마다 꾸준함",
+   "path": "/apps/isa/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "jeonsesafe",
+   "name": "깡통전세 위험 점검기",
+   "tagline": "내 보증금, 경매 땐 얼마나 돌려받나",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "bojo24",
+    "hub"
+   ],
+   "hook": "등기부 채권최고액·선순위 보증금·낙찰가율까지 넣어 ‘못 받을 수 있는 돈’을 원 단위로",
+   "proof": "전세사기 이후 ‘깡통전세 확인’·‘전세가율 계산’ 검색 급증, 부동산 앱들이 전세 안전 점검 기능을 앞다퉈 추가",
+   "path": "/apps/jeonsesafe/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "depositsplit",
+   "name": "예금자보호 한도 나누기 계산기",
+   "tagline": "만기 이자까지 한도 안에, 몇 곳에 얼마씩",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "kidsmoney",
+    "fingame"
+   ],
+   "hook": "원금이 아니라 ‘만기 원리금’ 기준으로 한 곳당 넣을 원금을 10만 원 단위로 잘라 줌",
+   "proof": "예금자보호 한도 상향 이후 ‘예금자보호 분산’·‘한도 계산’ 검색과 금융 유튜브 해설이 많음",
+   "path": "/apps/depositsplit/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "regex",
+   "name": "정규식 테스트기",
+   "tagline": "맞는 곳 색칠·개수·바꾸기까지",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "vibe",
+    "agentops"
+   ],
+   "hook": "한국 전화번호·이메일·날짜 식을 한 번에 고르고 한글 설명으로 결과를 보여 줌",
+   "proof": "regex101·RegExr 등 정규식 테스트 사이트는 개발자 도구 중 방문 상위권, 업무 자동화·엑셀 사용자도 자주 찾음",
+   "path": "/apps/regex/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "handover",
+   "name": "업무 인수인계서 만들기",
+   "tagline": "퇴사·휴직 전 인수인계서 10분 완성",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "aitx",
+    "matgimai"
+   ],
+   "hook": "‘업무 | 주기 | 메모’로 적으면 표처럼 정리하고 비밀번호가 적히면 경고",
+   "proof": "‘인수인계서 양식’은 퇴사 시즌마다 검색이 몰리는 대표 서식이며 서식 사이트 유료 다운로드 상위 품목",
+   "path": "/apps/handover/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "imgprompt",
+   "name": "AI 이미지 프롬프트 만들기",
+   "tagline": "장면만 적으면 한·영 프롬프트 2개",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "lens",
+    "content",
+    "crew"
+   ],
+   "hook": "용도별 비율(인스타·썸네일·쇼츠)과 빼야 할 것까지 한국어·영어 두 벌로",
+   "proof": "프롬프트 생성기·프롬프트 마켓(PromptBase 등)이 유료로 팔릴 만큼 수요가 검증된 유형",
+   "path": "/apps/imgprompt/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "chapters",
+   "name": "유튜브 챕터(타임스탬프) 만들기",
+   "tagline": "설명란 챕터 목록 + 규칙 점검",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "creator",
+    "content",
+    "newsengine"
+   ],
+   "hook": "0:00 시작·3개 이상·10초 이상 규칙을 자동 점검하고 빠진 0:00은 채워 줌",
+   "proof": "유튜브 챕터 생성기는 크리에이터 도구 사이트의 단골 기능이며 ‘유튜브 타임스탬프 넣는 법’ 검색이 꾸준함",
+   "path": "/apps/chapters/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "quotecard",
+   "name": "문장 카드 이미지 만들기",
+   "tagline": "한 줄 문장을 인스타 카드로, PNG 바로",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "crew",
+    "content",
+    "creator"
+   ],
+   "hook": "한글 줄바꿈과 글자 크기를 자동으로 맞추고 정사각·세로·스토리 크기 지원",
+   "proof": "명언 카드·글귀 이미지 앱이 앱스토어 그래픽 분야 상위권에 여럿 있고 캔바 인용구 템플릿이 인기 유형",
+   "path": "/apps/quotecard/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "delivery",
+   "name": "배달 주문 1건 남는 돈 계산기",
+   "tagline": "배달앱 한 건, 진짜 남는 돈은?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "solo",
+    "d2c",
+    "bizauto"
+   ],
+   "hook": "중개·결제 수수료와 사장님 부담 배달비·쿠폰까지 빼고, 목표 비율을 맞출 주문 금액을 역산",
+   "proof": "배달앱 수수료 논란 이후 ‘배달 수수료 계산기’·‘배달 마진 계산’ 검색과 자영업자 커뮤니티 공유가 많음",
+   "path": "/apps/delivery/",
+   "added": "2026-12-20",
+   "batch": 19
+  },
+  {
+   "id": "govdocs",
+   "name": "정부지원사업 서류 준비 체크리스트",
+   "tagline": "신청 서류, 어디서 떼는지까지 체크",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "solo",
+    "bizauto"
+   ],
+   "hook": "사업 종류·개인/법인별로 흔한 서류와 발급처(홈택스·정부24 등)를 묶고 마감일까지 남은 날 표시",
+   "proof": "정부지원사업 신청 시즌마다 ‘제출 서류 목록’ 검색 급증, 컨설팅 업체들이 체크리스트를 유료 자료로 제공",
+   "path": "/apps/govdocs/",
+   "added": "2026-12-20",
+   "batch": 19
   }
  ]
 }

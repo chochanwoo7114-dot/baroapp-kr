@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유튜브 챕터(타임스탬프) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="영상 구간의 시작 시간과 제목을 적으면 유튜브 설명란에 그대로 붙여 넣을 챕터 목록을 정리해 주고, 0:00 시작·3개 이상·구간당 10초 이상 같은 챕터 규칙을 지켰는지 점검합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/chapters/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="유튜브 챕터(타임스탬프) 만들기 — 설치 없이 바로"><meta property="og:description" content="영상 구간의 시작 시간과 제목을 적으면 유튜브 설명란에 그대로 붙여 넣을 챕터 목록을 정리해 주고, 0:00 시작·3개 이상·구간당 10초 이상 같은 챕터 규칙을 지켰는지 점검합니다."><meta property="og:url" content="https://baroapp.kr/apps/chapters/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "유튜브 챕터(타임스탬프) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/chapters/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="chapters">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>유튜브 챕터(타임스탬프) 만들기</h1><p>영상 구간의 시작 시간과 제목을 적으면 유튜브 설명란에 그대로 붙여 넣을 챕터 목록을 정리해 주고, 0:00 시작·3개 이상·구간당 10초 이상 같은 챕터 규칙을 지켰는지 점검합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">구간 목록 (한 줄에 하나: 시작 시간 제목)</label><textarea id="tx" spellcheck="false">0:00 인트로
+1:25 오늘 다룰 3가지
+4:10 첫 번째 - 통장 쪼개기
+9:45 두 번째 - 자동이체 설정
+15:30 마무리와 다음 영상 예고</textarea><small>1:25, 01:25, 1:02:30 모두 돼요. 순서가 섞여도 시간순으로 정리해요</small></div>
+<div class="row2"><div class="field"><label for="ln">영상 전체 길이(선택)</label><input id="ln" value="17:02" placeholder="예: 17:02"></div>
+<div class="field"><label for="pf">앞에 붙일 말(선택)</label><input id="pf" value="⏱ 목차"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">유튜브 챕터 규칙(첫 시간 0:00, 3개 이상, 구간당 10초 이상)을 기준으로 점검합니다. 규칙이나 표시 방식은 유튜브 정책에 따라 바뀔 수 있으니 올린 뒤 영상 진행 막대에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function ps(t){var m=String(t).trim().match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);if(!m)return -1;return m[3]!==undefined?(+m[1])*3600+(+m[2])*60+(+m[3]):(+m[1])*60+(+m[2]);}
+function fm(s,h){var hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return h?hh+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'):mm+':'+String(ss).padStart(2,'0');}
+function run(){var L=$('tx').value.split('\n'),cs=[],bad=[],o=$('out');
+L.forEach(function(x,i){x=x.trim();if(!x)return;var m=x.match(/^\(?\[?(\d{1,2}:\d{1,2}(?::\d{1,2})?)\]?\)?\s*[-–—.:]?\s*(.*)$/);if(!m||ps(m[1])<0){bad.push(i+1);return;}cs.push({s:ps(m[1]),t:m[2].trim()||'제목 없음'});});
+cs.sort(function(a,b){return a.s-b.s});var w=[],ln=ps($('ln').value),fixed=false;
+if(!cs.length){o.innerHTML='시간과 제목을 한 줄에 하나씩 적어 주세요. 예: 0:00 인트로';window._r='';return;}
+if(cs[0].s!==0){cs.unshift({s:0,t:'인트로'});fixed=true;w.push('첫 챕터가 0:00이 아니라서 ‘0:00 인트로’를 넣었어요.');}
+for(var i=1;i<cs.length;i++){if(cs[i].s===cs[i-1].s)w.push(fm(cs[i].s,false)+' 시간이 두 번 있어요.');else if(cs[i].s-cs[i-1].s<10)w.push('‘'+cs[i-1].t+'’ 구간이 10초보다 짧아요.');}
+if(ln>0){var lt=cs[cs.length-1];if(lt.s>=ln)w.push('마지막 챕터가 영상 길이보다 늦어요.');else if(ln-lt.s<10)w.push('마지막 구간이 10초보다 짧아요.');}
+if(cs.length<3)w.push('챕터는 3개 이상이어야 유튜브에 표시돼요.');if(bad.length)w.push(bad.join(', ')+'번째 줄은 시간 형식을 못 읽었어요.');
+var h=cs[cs.length-1].s>=3600||ln>=3600,txt=($('pf').value.trim()?$('pf').value.trim()+'\n':'')+cs.map(function(c){return fm(c.s,h)+' '+c.t}).join('\n');
+var rows=cs.map(function(c,i){var e=i<cs.length-1?cs[i+1].s:(ln>0?ln:-1);return '<tr><td>'+fm(c.s,h)+'</td><td>'+BARO.esc(c.t)+'</td><td>'+(e>=0?fm(e-c.s,false):'-')+'</td></tr>'}).join('');
+o.innerHTML='<div>챕터 '+cs.length+'개'+(ln>0?' · 영상 '+fm(ln,ln>=3600):'')+'</div><div class="big">'+(w.length?'⚠ 확인할 점 '+w.length+'개':'✅ 챕터 규칙 통과')+'</div>'+(w.length?'<div>'+w.map(BARO.esc).join('<br>')+'</div>':'')+
+'<pre style="white-space:pre-wrap;font:inherit;background:#fff;border-radius:10px;padding:12px;margin-top:10px">'+BARO.esc(txt)+'</pre><table><tr><th>시작</th><th>제목</th><th>길이</th></tr>'+rows+'</table>'+
+'<p>설명란 전체를 만들려면 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>, 대본 길이는 <a href="/apps/script/">대본 읽는 시간 계산기</a>로 확인하세요.</p>';
+window._r=txt;}
+['tx','ln','pf'].forEach(function(i){$(i).addEventListener('input',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 유튜브 챕터(타임스탬프) 만들기 https://baroapp.kr/apps/chapters/');};
+$('shareBtn').onclick=function(){BARO.share('유튜브 챕터(타임스탬프) 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

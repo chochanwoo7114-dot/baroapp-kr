@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정규식 테스트기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="정규식(정규 표현식)과 시험할 글을 넣으면 맞는 부분을 색으로 표시하고 개수·위치·그룹을 보여 주며, 바꿀 글을 넣으면 한꺼번에 바꾼 결과도 만들어 줍니다. 전화번호·이메일·날짜 같은 자주 쓰는 식도 바로 고를 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/regex/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="정규식 테스트기 — 설치 없이 바로"><meta property="og:description" content="정규식(정규 표현식)과 시험할 글을 넣으면 맞는 부분을 색으로 표시하고 개수·위치·그룹을 보여 주며, 바꿀 글을 넣으면 한꺼번에 바꾼 결과도 만들어 줍니다. 전화번호·이메일·날짜 같은 자주 쓰는 식도 바로 고를 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/regex/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "정규식 테스트기 — 바로앱", "url": "https://baroapp.kr/apps/regex/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="regex">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>정규식 테스트기</h1><p>정규식(정규 표현식)과 시험할 글을 넣으면 맞는 부분을 색으로 표시하고 개수·위치·그룹을 보여 주며, 바꿀 글을 넣으면 한꺼번에 바꾼 결과도 만들어 줍니다. 전화번호·이메일·날짜 같은 자주 쓰는 식도 바로 고를 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label>자주 쓰는 식</label><div class="chips" id="ps"></div></div>
+<div class="field"><label for="re">정규식</label><input id="re" spellcheck="false" autocomplete="off" value="\d{2,3}-\d{3,4}-\d{4}" style="font-family:monospace"></div>
+<div class="field"><label><input type="checkbox" id="fg" style="width:auto" checked> 모두 찾기(g)</label> <label><input type="checkbox" id="fi" style="width:auto"> 대소문자 무시(i)</label> <label><input type="checkbox" id="fm" style="width:auto"> 여러 줄(m)</label></div>
+<div class="field"><label for="tx">시험할 글</label><textarea id="tx" spellcheck="false">담당: 김바로 010-1234-5678 / 사무실 02-345-6789
+문의 메일 help@baroapp.kr, 팩스 031-987-6543
+주문번호 2026-12-20-001</textarea></div>
+<div class="field"><label for="rp">바꿀 글(선택)</label><input id="rp" spellcheck="false" placeholder="예: ***-****-****  또는  $1" value=""><small>$1, $2 로 괄호 그룹을 넣을 수 있어요</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">자바스크립트(브라우저) 정규식 문법으로 동작합니다. 파이썬·엑셀·자바 등 다른 프로그램은 문법이 조금 다를 수 있으니 실제로 쓸 곳에서 한 번 더 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var PS=[['전화번호','\\d{2,3}-\\d{3,4}-\\d{4}'],['이메일','[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+'],['인터넷 주소','https?:\\/\\/[^\\s]+'],['날짜 YYYY-MM-DD','\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])'],['한글만','[가-힣]+'],['숫자만','\\d+'],['빈 줄','^\\s*$']];
+$('ps').innerHTML=PS.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+x[0]+'</button>'}).join('');
+$('ps').onclick=function(e){var b=e.target.closest('button');if(!b)return;var x=PS[+b.dataset.i];$('re').value=x[1].replace(/\\\\/g,'\\');if(x[0]==='빈 줄')$('fm').checked=true;run();};
+function run(){var o=$('out'),src=$('re').value,fl=($('fg').checked?'g':'')+($('fi').checked?'i':'')+($('fm').checked?'m':''),tx=$('tx').value,re;
+if(!src){o.innerHTML='정규식을 넣어 주세요.';window._r='';return;}
+try{re=new RegExp(src,fl.indexOf('g')<0?fl+'g':fl);}catch(err){o.innerHTML='<div class="big">⚠ 식에 오류가 있어요</div><div>'+BARO.esc(err.message)+'</div>';window._r='';return;}
+var ms=[],m,last=0,h='';while((m=re.exec(tx))!==null){ms.push(m);if(m[0]===''){re.lastIndex++;}if(ms.length>=500||!$('fg').checked)break;}
+ms.forEach(function(x){if(x[0]==='')return;h+=BARO.esc(tx.slice(last,x.index))+'<mark style="background:#FFE08A;border-radius:4px">'+BARO.esc(x[0])+'</mark>';last=x.index+x[0].length;});h+=BARO.esc(tx.slice(last));
+var rows=ms.slice(0,50).map(function(x,i){return '<tr><td>'+(i+1)+'</td><td style="word-break:break-all"><code>'+BARO.esc(x[0])+'</code></td><td>'+x.index+'</td><td style="word-break:break-all">'+(x.length>1?x.slice(1).map(function(g,j){return '$'+(j+1)+'='+BARO.esc(g===undefined?'':g)}).join(' '):'-')+'</td></tr>'}).join('');
+var rp=$('rp').value,rep='';if(rp){try{rep=tx.replace(new RegExp(src,fl),rp);}catch(e2){rep='';}}
+o.innerHTML='<div>/'+BARO.esc(src)+'/'+fl+'</div><div class="big">'+ms.length+'곳 일치'+(ms.length>=500?'(500개까지만)':'')+'</div>'+
+'<div style="white-space:pre-wrap;word-break:break-all;background:#fff;border-radius:10px;padding:12px;margin:8px 0;font-family:monospace;font-size:14px">'+h+'</div>'+
+(ms.length?'<table><tr><th style="width:40px">#</th><th>찾은 글</th><th style="width:60px">위치</th><th>그룹</th></tr>'+rows+'</table>':'<div>맞는 부분이 없어요. 띄어쓰기·대소문자·여러 줄(m) 설정을 확인해 보세요.</div>')+
+(rp?'<p><b>바꾼 결과</b></p><div style="white-space:pre-wrap;word-break:break-all;background:#fff;border-radius:10px;padding:12px;font-family:monospace;font-size:14px">'+BARO.esc(rep)+'</div>':'')+
+'<p>찾은 목록에서 겹치는 줄을 지우려면 <a href="/apps/dedupe/">목록 중복 정리기</a>, 전화번호·이메일을 가리려면 <a href="/apps/mask/">개인정보 가리기</a>를 쓰세요.</p>';
+window._r=rp?rep:'정규식 /'+src+'/'+fl+' → '+ms.length+'곳 일치'+(ms.length?': '+ms.slice(0,5).map(function(x){return x[0]}).join(', '):'');}
+['re','fg','fi','fm','tx','rp'].forEach(function(i){$(i).addEventListener('input',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 정규식 테스트기 https://baroapp.kr/apps/regex/');};
+$('shareBtn').onclick=function(){BARO.share('정규식 테스트기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
