@@ -15,24 +15,24 @@
   /* 2026-12-20 대표 지시: 40번째 홈 GIP CALL DESK 배너 — 홈 하단 가로 배너 + 우측 세로 배너(모든 홈) */
   (function banners() {
     if (/gipax\.kr\/calldesk/.test(location.href)) return;
-    var CD = 'https://www.gipax.kr/calldesk/', MK = CD + 'mark.svg';
+    var CD = 'https://www.gipax.kr/calldesk/', MK = CD + 'mark-192.png';
     if (!D.getElementById('gcd-bn-css')) {
       var st = D.createElement('style'); st.id = 'gcd-bn-css';
       st.textContent =
         '#gcd-bottom{box-sizing:border-box;max-width:1180px;margin:56px auto 40px;padding:0 max(16px,3vw);font-family:"Noto Sans KR",system-ui,sans-serif}' +
-        '#gcd-bottom a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:22px 26px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#064E3B 0%,#047857 55%,#0F766E 100%);box-shadow:0 12px 32px rgba(4,120,87,.28)}' +
-        '#gcd-bottom img{width:64px;height:64px;border-radius:16px;background:#fff;padding:6px;box-sizing:border-box}' +
-        '#gcd-bottom .k{display:inline-block;background:#FDE68A;color:#064E3B;font:900 12px/1 "Noto Sans KR",sans-serif;padding:5px 9px;border-radius:999px;margin-bottom:7px}' +
+        '#gcd-bottom a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:22px 26px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#1B365D 0%,#1E4A7A 55%,#00B4D8 130%);box-shadow:0 12px 32px rgba(27,54,93,.3)}' +
+        '#gcd-bottom img{width:64px;height:64px;border-radius:16px;background:#fff;padding:4px;box-sizing:border-box}' +
+        '#gcd-bottom .k{display:inline-block;background:#FF6B35;color:#fff;font:900 12px/1 "Noto Sans KR",sans-serif;padding:5px 9px;border-radius:999px;margin-bottom:7px}' +
         '#gcd-bottom b{display:block;font-size:clamp(19px,2.3vw,26px);font-weight:900;line-height:1.3;word-break:keep-all}' +
-        '#gcd-bottom p{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#D1FAE5;font-weight:600;word-break:keep-all}' +
-        '#gcd-bottom .go{white-space:nowrap;background:#fff;color:#065F46;font:900 15.5px "Noto Sans KR",sans-serif;padding:13px 20px;border-radius:12px}' +
-        '#gcd-bottom a:hover .go{background:#FDE68A}' +
+        '#gcd-bottom p{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#DCEFF7;font-weight:600;word-break:keep-all}' +
+        '#gcd-bottom .go{white-space:nowrap;background:#fff;color:#1B365D;font:900 15.5px "Noto Sans KR",sans-serif;padding:13px 20px;border-radius:12px}' +
+        '#gcd-bottom a:hover .go{background:#CFF4FC}' +
         '@media(max-width:700px){#gcd-bottom{margin:44px auto 32px}#gcd-bottom a{grid-template-columns:auto 1fr;padding:18px;gap:12px}#gcd-bottom img{width:48px;height:48px}#gcd-bottom .go{grid-column:1/-1;text-align:center}#gcd-bottom p{font-size:14.5px}}' +
-        '#gcd-side{display:block;margin:4px 4px 6px;padding:9px 8px;border-radius:12px;text-decoration:none;color:#fff;text-align:center;background:linear-gradient(160deg,#064E3B,#059669);font-family:"Noto Sans KR",system-ui,sans-serif;box-shadow:0 4px 12px rgba(5,150,105,.3)}' +
+        '#gcd-side{display:block;margin:4px 4px 6px;padding:9px 8px;border-radius:12px;text-decoration:none;color:#fff;text-align:center;background:linear-gradient(160deg,#1B365D,#0E6F8A);font-family:"Noto Sans KR",system-ui,sans-serif;box-shadow:0 4px 12px rgba(27,54,93,.3)}' +
         '#gcd-side img{width:34px;height:34px;border-radius:10px;background:#fff;padding:3px;box-sizing:border-box;display:block;margin:0 auto 5px}' +
-        '#gcd-side i{display:inline-block;font:900 10px/1 sans-serif;font-style:normal;background:#FDE68A;color:#064E3B;padding:3px 6px;border-radius:999px;margin-bottom:4px}' +
+        '#gcd-side i{display:inline-block;font:900 10px/1 sans-serif;font-style:normal;background:#FF6B35;color:#fff;padding:3px 6px;border-radius:999px;margin-bottom:4px}' +
         '#gcd-side b{display:block;font-size:13.5px;font-weight:900;line-height:1.3;word-break:keep-all}' +
-        '#gcd-side small{display:block;font-size:11.5px;font-weight:700;line-height:1.4;color:#D1FAE5;margin-top:3px;word-break:keep-all}' +
+        '#gcd-side small{display:block;font-size:11.5px;font-weight:700;line-height:1.4;color:#DCEFF7;margin-top:3px;word-break:keep-all}' +
         '#gcd-side:hover{filter:brightness(1.1)}@media(min-width:761px){#gip-qm #gcd-side~ul{max-height:calc(100vh - 190px)!important}}' +
         '@media(max-width:760px){#gip-qm:not(.sheet) #gcd-side{display:none}}@media print{#gcd-bottom,#gcd-side{display:none}}';
       D.head.appendChild(st);
