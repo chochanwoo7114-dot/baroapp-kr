@@ -73,7 +73,7 @@
     CFG.spread.forEach(function (id, i) {
       var e = D.getElementById(id); if (!e || e.getAttribute('data-spread')) return;
       var at = secs[Math.min(secs.length - 1, Math.round((i + 1) * secs.length / (CFG.spread.length + 1)))];
-      at.parentNode.insertBefore(e, at.nextSibling); e.setAttribute('data-spread', '1'); e.style.margin = '19px auto';   /* 2026-12-20 대표 지시: 띠 간격 5mm */
+      at.parentNode.insertBefore(e, at.nextSibling); e.setAttribute('data-spread', '1'); e.style.margin = '56px auto';   /* 2026-12-20 대표 지시: 띠·상자 간격 1.5cm */
     });
   }
   function under() {                                           // 마크(사이트 머리글) 바로 밑에 둘 띠
@@ -83,6 +83,45 @@
     CFG.under.forEach(function (id) { var e = D.getElementById(id); if (!e) return; if (hd.nextElementSibling !== e) hd.parentNode.insertBefore(e, hd.nextSibling);
       e.setAttribute('data-bigtop', 'under'); e.style.setProperty('position', 'relative', 'important'); e.style.setProperty('top', '0', 'important'); e.style.setProperty('margin', '0', 'important'); });
   }
+  // 2026-12-20 대표 지시: 각 컨테이너 상자와 띠 줄 사이 간격을 모두 1.5cm(56px)로
+  var G15 = 56, TOPBAR = /^(gip-skip|gip-qroll|gip-roll|gip-en-bar|gip-flags|gip-hub|rn-top|gip-hubtop)$/;
+  function vis(e) { var r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.height > 30 && r.width > 280 && c.display !== 'none' && c.visibility !== 'hidden' && c.position !== 'fixed' && c.position !== 'absolute' && c.position !== 'sticky'; }
+  function isTop(e) { return TOPBAR.test(e.id || '') || e.tagName === 'HEADER' || /site-head|gnb|navbar/.test(e.className || ''); }
+  function g15(parent, depth) {
+    var kids = [].filter.call(parent.children, function (c) { return !/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(c.tagName) && vis(c); });
+    var big = kids.filter(function (c) { return c.getBoundingClientRect().height > 120; }).length;
+    if (parent !== D.body && (kids.length < 3 || big < 2)) return;
+    for (var i = 1; i < kids.length; i++) {
+      var a = kids[i - 1], b = kids[i];
+      if (isTop(a) || isTop(b) || a.contains(D.activeElement) && 0) continue;
+      if (b.getBoundingClientRect().height < 30 || b.id === 'grn-help') continue;   // 이용 안내 · 고객 지원 상자 위는 5mm(대표 지시)
+      var g = b.getBoundingClientRect().top - a.getBoundingClientRect().bottom;
+      if (Math.abs(g - G15) <= 2 || g < -2) continue;
+      var mb = parseFloat(getComputedStyle(a).marginBottom) || 0;
+      if (mb) { a.style.setProperty('margin-bottom', '0px', 'important'); a.setAttribute('data-g15', '1'); g = b.getBoundingClientRect().top - a.getBoundingClientRect().bottom; }
+      var mt = parseFloat(getComputedStyle(b).marginTop) || 0, nm = Math.round(mt + (G15 - g));
+      if (nm < -40) continue;
+      b.style.setProperty('margin-top', nm + 'px', 'important'); b.setAttribute('data-g15', '1');
+    }
+    if (depth < 3) kids.forEach(function (c) { if (c.getBoundingClientRect().height > 1500 && !/^(gip-hub|gip-qm|gip-call)$/.test(c.id)) g15(c, depth + 1); });
+  }
+  // 2026-12-20 대표 지시: 맨 위 띠들은 서로 붙이고, 상단 메뉴 바(머리글) 밑 첫 상자까지는 5mm(19px)만
+  function topGap() {
+    if (D.getElementById('rn-top')) return;   // 리뉴얼판은 renew.js 가 맞춤
+    ['gip-qroll', 'gip-roll', 'gip-en-bar', 'gip-flags', 'gip-hub'].forEach(function (id) { var e = D.getElementById(id); if (e && e.parentNode === D.body) { e.style.setProperty('margin-top', '0px', 'important'); e.style.setProperty('margin-bottom', '0px', 'important'); e.setAttribute('data-g15', '1'); } });
+    var hd = [].filter.call(D.querySelectorAll('body > header, body > div > header, header.site-head'), function (h) { return h.offsetHeight > 30 && getComputedStyle(h).position !== 'fixed'; })[0];
+    if (!hd) return;
+    hd.style.setProperty('margin-top', '0px', 'important'); hd.style.setProperty('margin-bottom', '0px', 'important'); hd.setAttribute('data-g15', '1');
+    var hb = hd.getBoundingClientRect().bottom;
+    // 머리글 다음에 보이는 첫 상자
+    var n = hd; while (n && n !== D.body) { var sb = n.nextElementSibling; while (sb && (!vis(sb) || /^(SCRIPT|STYLE)$/.test(sb.tagName))) sb = sb.nextElementSibling; if (sb) { n = sb; break; } n = n.parentElement; }
+    if (!n || n === D.body) return;
+    function painted(e) { var c = getComputedStyle(e); return c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'; }
+    var pt = n; for (var d = 0; d < 6 && !painted(pt); d++) { var fc = [].filter.call(pt.children, vis)[0]; if (!fc) break; pt = fc; }
+    var g = pt.getBoundingClientRect().top - hb, mt = parseFloat(getComputedStyle(n).marginTop) || 0;
+    if (Math.abs(g - 19) > 2) { n.style.setProperty('margin-top', Math.round(mt + 19 - g) + 'px', 'important'); n.setAttribute('data-g15', '1'); }
+  }
+  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {} try { topGap(); } catch (e) {} }
   function run() {
     try { topStrips(); } catch (e) {}
     try { under(); } catch (e) {}
@@ -94,6 +133,7 @@
     D.documentElement.setAttribute('data-bigtop', list.length);
   }
   function go() { if (CFG.under) { var k = 0, iv = setInterval(function () { try { under(); } catch (e) {} if (++k > 30) clearInterval(iv); }, 1000); }
+    [2500, 5000, 10000, 15000, 21000, 30000].forEach(function (t) { setTimeout(gaps, t); });
     setTimeout(run, 1200); setTimeout(run, 4500); setTimeout(run, 9000); setTimeout(run, 13000); }
   if (D.readyState === 'complete') go(); else addEventListener('load', go);
 })();

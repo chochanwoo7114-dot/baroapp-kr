@@ -267,7 +267,7 @@
   }
   function spacing() { sp1(); sp1(); [].forEach.call(D.querySelectorAll('.grn-p:not([hidden])'), function (pn) { pn.removeAttribute('data-sp'); try { inner(pn); } catch (e) {} }); }
   function sp1() {
-    var T = 56, MIN = 38, MAX = 75; // 2026-12-20 대표 지시: 넓은 빈 공간은 모두 1~2cm 이하(목표 1.5cm)
+    var T = 56, MIN = 54, MAX = 58; // 2026-12-20 대표 지시: 넓은 빈 공간은 모두 1~2cm 이하(목표 1.5cm)
     // 2026-12-20: 목표 94→85px(약 2.25cm) — 같은 색 안쪽 여백이 더해져도 3cm(113px)를 넘지 않게 여유
     var els = [].slice.call(D.querySelectorAll('.grn')); var bk = D.getElementById('gip-book5'); if (bk) els.push(bk); var dk = D.getElementById('gip-desk'); if (dk) els.push(dk); var gw = D.getElementById('gip-watch'); if (gw) els.push(gw); // 본문 밖 관심 상자도 2~3cm(2026-12-20) // 본문 밖 안내 데스크도 2~3cm(2026-12-18)
     // 박스와 같은 줄(형제)에 있는 큰 컨테이너들도 모두 2~3cm
