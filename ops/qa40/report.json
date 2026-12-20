@@ -1,281 +1,52 @@
 {
+ "at": "2026-12-20 23:19 KST",
+ "mode": "local",
  "homes": [
   {
-   "name": "GIP 지주",
-   "url": "https://globalinvestpartner.com/",
+   "name": "부모님 안심",
+   "url": "https://www.gipax.kr/ansim/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "인텔코어",
-   "url": "https://intelcore.kr/",
+   "name": "마무리 준비 창구",
+   "url": "https://www.gipax.kr/ending/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "큐렌즈",
-   "url": "https://intelcore.kr/qlens",
+   "name": "어르신 폰 도우미",
+   "url": "https://www.gipax.kr/phonehelp/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "통합 구독",
-   "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
+   "name": "재혼 준비",
+   "url": "https://www.gipax.kr/remarry/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "뉴스엔진",
-   "url": "https://newsengineai.com/",
+   "name": "시니어 이음",
+   "url": "https://www.gipax.kr/senior/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "마이이북스토어",
-   "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
+   "name": "다시 봄",
+   "url": "https://www.gipax.kr/dasibom/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "바로앱",
-   "url": "https://baroapp.kr/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "남는장사",
-   "url": "https://www.gipax.kr/margin/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "용돈학교",
-   "url": "https://kidsmoneyai.com/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "보조24",
-   "url": "https://bojo24.co.kr/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "정책자금",
-   "url": "https://policyfund.co.kr/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "나홀로사장",
-   "url": "https://intelcore.kr/solo/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "일손덜기",
-   "url": "https://bizauto.co.kr/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "일터새단장",
-   "url": "https://www.gipax.kr/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "밤낮상담원",
-   "url": "https://www.gipax.kr/agentbuild",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "콘텐츠방앗간",
-   "url": "https://www.gipax.kr/content",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "경력 책방",
-   "url": "https://www.gipax.kr/creator",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "K-메디투어",
-   "url": "https://www.gipax.kr/meditour",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "삶의 신호",
-   "url": "https://www.gipax.kr/lifesignal/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "뷰티수출관",
-   "url": "https://www.gipax.kr/kbeauty",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "다국어 영상",
-   "url": "https://www.gipax.kr/dub",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "맡김",
-   "url": "https://matgimai.com/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "GIP 보안관",
-   "url": "https://gipguard.kr/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "AI 웹스튜디오",
-   "url": "https://bizauto.co.kr/#webmall",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "한류지금",
-   "url": "https://www.gipax.kr/kwave/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "헬로법",
-   "url": "https://www.gipax.kr/hellawyer/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "세무도움",
-   "url": "https://www.gipax.kr/tax/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "인사도움",
-   "url": "https://www.gipax.kr/insa/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "받을돈 지킴이",
-   "url": "https://www.gipax.kr/baddon/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "조달도움",
-   "url": "https://www.gipax.kr/jodal/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "AI 창업스쿨",
-   "url": "https://www.gipax.kr/academy/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "안전도움",
-   "url": "https://www.gipax.kr/safety/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "함께사요",
-   "url": "https://www.gipax.kr/together/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "재고현금",
-   "url": "https://www.gipax.kr/stock/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "반나절임원",
-   "url": "https://www.gipax.kr/halfday/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "수출길",
-   "url": "https://www.gipax.kr/export/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "평판도움",
-   "url": "https://www.gipax.kr/review/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "승계 이음",
-   "url": "https://www.gipax.kr/ieum/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "사장님 공부방",
-   "url": "https://www.gipax.kr/ceoclass/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "GIP 콜데스크",
-   "url": "https://www.gipax.kr/calldesk/",
+   "name": "경력 이음",
+   "url": "https://www.gipax.kr/seniorpro/",
    "pass": 100,
    "total": 100,
    "fails": []
@@ -288,10 +59,7 @@
    "fails": []
   }
  ],
- "at": "2026-12-20 20:57 KST",
- "mode": "live",
- "pass": 4100,
- "total": 4100,
- "fail": 0,
- "missing": []
+ "pass": 800,
+ "total": 800,
+ "fail": 0
 }

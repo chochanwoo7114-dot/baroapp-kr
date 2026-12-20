@@ -15,7 +15,7 @@ LOCAL = opt('--local'); OUT = opt('--out', 'ops/qa40/report'); ONLY = opt('--onl
 HERE = Path(__file__).resolve().parent
 KB = json.load(open(HERE.parent.parent / 'shared' / 'call-kb.json', encoding='utf-8'))
 HOMES = [(h['n'], h['u'], [p.get('n', '') for p in h.get('ps', [])]) for h in KB['homes']]
-N_FAM = len(HOMES)
+N_FAM = len([h for h in KB['homes'] if h.get('fam', 1)])  # 생활 지원 홈(fam=0)은 패밀리 배너 수에서 뺌
 # 최신 공용 스크립트 번호 = 바로앱 첫 화면이 부르는 번호(올릴 때 이 파일을 고칠 필요 없음)
 try:
     SHARED_V = re.search(r'gip-shared\.js\?v=(\d+)', (HERE.parent.parent / 'index.html').read_text(encoding='utf-8')).group(1)
