@@ -1,0 +1,146 @@
+/* GIP AI 전화 상담원 v1 (2026-12-20) — 39개 홈 공통
+   '전화 상담·무료 상담' 버튼을 누르면 먼저 AI 상담원이 말로 응대합니다(피클 방식의 음성 대화를 홈페이지 안에서).
+   - 39개 홈·상품 181개(call-kb.json)를 익혀, 손님 말에서 맞는 홈과 상품·가격을 찾아 목소리로 안내
+   - 말하기(마이크)는 휴대폰·크롬 브라우저 안 음성 인식을 쓰고, 녹음이나 대화 내용을 서버로 보내지 않음
+   - 언제든 '사람 상담원과 통화'(02-783-3114)·문자·원래 신청서로 넘어갈 수 있음 */
+(function () {
+  'use strict';
+  var D = document, W = window;
+  if (W.__gipCall || W.top !== W.self) return; W.__gipCall = 1;
+  var KB = null, TEL = '02-783-3114', SMS = '010-4599-6114';
+  var HERE = location.href.replace(/[?#].*$/, '');
+  var RX = /(무료\s?상담|전화\s?상담|상담\s?신청|상담하기|상담\s?받기|1\s?:\s?1\s?상담|상담\s?예약|전화\s?문의)/;
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function load(cb) {
+    if (KB) return cb();
+    fetch('https://baroapp.kr/shared/call-kb.json?v=1').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
+  }
+  function homeHere() {
+    if (!KB) return null; var best = null, bl = 0;
+    KB.homes.forEach(function (h) { var u = h.u.replace(/[?#].*$/, '').replace(/\/$/, ''); var hh = HERE.replace(/\/$/, '').replace('://gipax.kr', '://www.gipax.kr');
+      if (u && hh.indexOf(u) === 0 && u.length > bl) { best = h; bl = u.length; } });
+    return best;
+  }
+  // ── 말 → 홈 찾기 ──
+  function norm(t) { return (t || '').toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function score(h, q) {
+    var sc = 0, words = q.split(' ').filter(function (w) { return w.length > 1; });
+    var name = norm(h.n), kw = norm(h.kw + ' ' + h.d + ' ' + h.en), pn = norm(h.ps.map(function (p) { return p.n; }).join(' '));
+    if (q.indexOf(name.replace(/\s/g, '')) > -1 || q.indexOf(name) > -1) sc += 10;
+    words.forEach(function (w) {
+      if (kw.split(' ').some(function (k) { return k.length > 1 && (k === w || (w.length >= 2 && k.indexOf(w) === 0) || (k.length >= 2 && w.indexOf(k) === 0)); })) sc += 3;
+      if (pn.indexOf(w) > -1) sc += 1;
+    });
+    return sc;
+  }
+  function wonOf(p) { var t = String(p.p).replace(/,/g, ''), m = t.match(/(\d+(?:\.\d+)?)\s*(만)?/); return m ? +m[1] * (m[2] ? 10000 : 1) : 0; }
+  function answer(text) {
+    var q = norm(text); if (!q) return null;
+    var here = homeHere();
+    if (/사람|상담원|직원|연결|통화/.test(q) && !/ai/.test(q)) return { say: '사람 상담원에게 연결해 드릴게요. 아래 전화 버튼을 누르시면 ' + TEL + ' 번호로 바로 걸립니다.', human: 1 };
+    var ranked = KB.homes.map(function (h) { return [score(h, q), h]; }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; });
+    var h = ranked.length ? ranked[0][1] : here;
+    if (!h) return { say: '말씀을 잘 알아듣지 못했어요. 예를 들어 "세금 신고", "지원금 받고 싶어요", "홈페이지 만들고 싶어요"처럼 하고 싶은 일을 말씀해 주세요.', none: 1 };
+    var free = h.ps.filter(function (p) { return /무료/.test(p.p); }), paid = h.ps.filter(function (p) { return !/무료/.test(p.p); });
+    var wantPrice = /가격|얼마|비용|요금|금액|유료/.test(q), wantFree = /무료|공짜|처음|시작/.test(q);
+    var pick = wantPrice ? paid.concat(free) : free.concat(paid);
+    // 말에 상품 이름이 들어 있으면 그 상품을 맨 앞으로
+    pick.sort(function (a, b) { return (norm(b.n).split(' ').filter(function (w) { return w.length > 1 && q.indexOf(w) > -1; }).length) - (norm(a.n).split(' ').filter(function (w) { return w.length > 1 && q.indexOf(w) > -1; }).length); });
+    var say = (ranked.length ? '말씀하신 일은 ' : '지금 보고 계신 ') + h.n + '에서 도와드립니다. ' + h.d + ' 홈이에요. ';
+    if (free.length && !wantPrice) say += '먼저 무료로 ' + free[0].n + '부터 해 보세요. ';
+    if (paid.length) { var lo = paid.slice().sort(function (a, b) { return wonOf(a) - wonOf(b); })[0]; say += (wantPrice ? '가격은 ' : '유료 상품은 ') + lo.n + ' ' + lo.p + (paid.length > 1 ? ' 등 ' + paid.length + '가지가 있습니다. ' : '입니다. '); }
+    say += '아래 버튼으로 바로 가실 수 있어요. 더 궁금한 점을 말씀해 주세요.';
+    var alt = ranked.slice(1, 3).map(function (x) { return x[1]; });
+    return { say: say, h: h, ps: pick.slice(0, 3), alt: alt };
+  }
+  // ── 목소리 ──
+  var VO = null;
+  function voice() { if (VO || !W.speechSynthesis) return VO; var v = speechSynthesis.getVoices().filter(function (x) { return /^ko/i.test(x.lang); }); VO = v.filter(function (x) { return /female|여|Yuna|Sun|Google/i.test(x.name); })[0] || v[0] || null; return VO; }
+  function speak(t) { try { if (!W.speechSynthesis || !P || P.hidden || mute) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 1.05; var v = voice(); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
+  function stopTalk() { try { W.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+
+  // ── 화면 ──
+  var P = null, LOG = null, IN = null, MIC = null, mute = false, orig = null, rec = null;
+  function css() {
+    if (D.getElementById('gip-call-css')) return;
+    var s = D.createElement('style'); s.id = 'gip-call-css';
+    s.textContent = '#gip-call{position:fixed;z-index:2147483000;right:18px;bottom:18px;width:min(420px,calc(100vw - 24px));max-height:min(680px,calc(100vh - 36px));display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(11,25,44,.35);border:1px solid #dbe3ee;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;color:#0F172A;overflow:hidden}' +
+      '#gip-call[hidden]{display:none}#gip-call .ch{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0F2A4A;color:#fff}#gip-call .ch b{font-size:17px;font-weight:900}#gip-call .ch small{display:block;font-size:12.5px;color:#cbd5e1;font-weight:600}' +
+      '#gip-call .ch .av{width:40px;height:40px;border-radius:50%;background:#FDE68A;color:#0F2A4A;display:grid;place-items:center;font-size:21px;flex:0 0 auto}#gip-call .ch .sp{flex:1}#gip-call .ch button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:6px;border-radius:8px}#gip-call .ch button:focus-visible{outline:2px solid #FDE68A}' +
+      '#gip-call .cl{flex:1;overflow-y:auto;padding:14px;background:#F6F8FB;display:flex;flex-direction:column;gap:10px}#gip-call .m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.6;word-break:keep-all}#gip-call .m.a{background:#fff;border:1px solid #e2e8f0;align-self:flex-start;border-top-left-radius:4px}#gip-call .m.u{background:#1D4ED8;color:#fff;align-self:flex-end;border-top-right-radius:4px}' +
+      '#gip-call .cards{display:grid;gap:6px;margin-top:8px}#gip-call .cards a{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;background:#F8FAFC;border:1px solid #e2e8f0;color:#0F172A;text-decoration:none;font-weight:700;font-size:14.5px}#gip-call .cards a span{color:#B45309;white-space:nowrap;font-weight:800}#gip-call .cards a.go{background:#0F2A4A;color:#fff;border-color:#0F2A4A;justify-content:center}' +
+      '#gip-call .chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}#gip-call .chips button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 11px;font:700 13.5px inherit;font-family:inherit;color:#0F172A;cursor:pointer}' +
+      '#gip-call form{display:flex;gap:6px;padding:10px 12px}#gip-call input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;font:600 15.5px inherit;font-family:inherit}#gip-call form button{border:0;border-radius:12px;padding:0 14px;font:800 15px inherit;font-family:inherit;cursor:pointer;background:#0F2A4A;color:#fff}#gip-call form button.mic{background:#FDE68A;color:#0F2A4A;font-size:19px}#gip-call form button.mic.on{background:#DC2626;color:#fff;animation:gcpulse 1s infinite}' +
+      '@keyframes gcpulse{50%{opacity:.6}}#gip-call .cf{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e2e8f0}#gip-call .cf a,#gip-call .cf button{display:block;text-align:center;padding:11px 4px;font:800 13.5px inherit;font-family:inherit;color:#0F2A4A;text-decoration:none;background:#fff;border:0;border-right:1px solid #e2e8f0;cursor:pointer}#gip-call .cf>*:last-child{border-right:0}#gip-call .cf a.tel{background:#FFFBEB;color:#B45309}' +
+      '#gip-call .nt{margin:0;padding:6px 14px 10px;font-size:12px;color:#64748B;line-height:1.5}' +
+      '@media(max-width:760px){#gip-call{right:10px;left:10px;bottom:74px;width:auto;max-height:calc(100vh - 90px)}}@media print{#gip-call{display:none}}';
+    (D.head || D.documentElement).appendChild(s);
+  }
+  function add(who, html) { var d = D.createElement('div'); d.className = 'm ' + who; d.innerHTML = html; LOG.appendChild(d); LOG.scrollTop = LOG.scrollHeight; return d; }
+  function reply(text) {
+    add('u', esc(text));
+    var r = answer(text); if (!r) return;
+    var html = esc(r.say);
+    if (r.h) {
+      html += '<div class="cards">' + r.ps.map(function (p) { return '<a href="' + esc(p.u) + '">' + esc(p.n) + '<span>' + esc(p.p) + '</span></a>'; }).join('') +
+        '<a class="go" href="' + esc(r.h.u) + '">' + esc(r.h.n) + ' 홈으로 가기 →</a></div>';
+      if (r.alt && r.alt.length) html += '<div style="margin-top:6px;font-size:13.5px;color:#475569">이런 곳도 맞을 수 있어요: ' + r.alt.map(function (a) { return '<a href="' + esc(a.u) + '" style="color:#1D4ED8;font-weight:700">' + esc(a.n) + '</a>'; }).join(' · ') + '</div>';
+    }
+    if (r.human) html += '<div class="cards"><a class="go" href="tel:' + TEL.replace(/-/g, '') + '">📞 ' + TEL + ' 사람 상담원과 통화</a></div>';
+    add('a', html); speak(r.say);
+  }
+  function build() {
+    if (P) return; css();
+    P = D.createElement('section'); P.id = 'gip-call'; P.hidden = true; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'GIP AI 전화 상담원');
+    P.innerHTML = '<div class="ch"><div class="av" aria-hidden="true">📞</div><div class="sp"><b>GIP AI 전화 상담원</b><small>39개 홈·상품을 익힌 자동 응답 상담원입니다</small></div><button type="button" class="mu" aria-label="목소리 끄기">🔊</button><button type="button" class="x" aria-label="닫기">✕</button></div>' +
+      '<div class="cl" aria-live="polite"></div>' +
+      '<div class="chips"><button type="button">무료로 시작할 수 있는 것</button><button type="button">가격이 궁금해요</button><button type="button">지원금 받고 싶어요</button><button type="button">세금 신고</button><button type="button">사람 상담원 연결</button></div>' +
+      '<form><input type="text" placeholder="말하거나 적어 주세요 (예: 홈페이지 만들고 싶어요)" aria-label="상담 내용"><button type="button" class="mic" aria-label="말로 하기">🎤</button><button type="submit">보내기</button></form>' +
+      '<div class="cf"><a class="tel" href="tel:' + TEL.replace(/-/g, '') + '">📞 사람 상담원</a><a href="sms:' + SMS.replace(/-/g, '') + '">💬 문자 상담</a><button type="button" class="og">✉ 신청서로</button></div>' +
+      '<p class="nt">AI가 자동으로 답하는 상담이라 틀릴 수 있어요. 결제·계약은 각 홈의 안내와 사람 상담원 확인 뒤 진행됩니다. 말한 내용은 이 기기 밖으로 보내지 않습니다.</p>';
+    D.body.appendChild(P);
+    LOG = P.querySelector('.cl'); IN = P.querySelector('input'); MIC = P.querySelector('.mic');
+    P.querySelector('.x').onclick = close;
+    P.querySelector('.mu').onclick = function () { mute = !mute; this.textContent = mute ? '🔇' : '🔊'; this.setAttribute('aria-label', mute ? '목소리 켜기' : '목소리 끄기'); if (mute) stopTalk(); };
+    P.querySelector('form').onsubmit = function (e) { e.preventDefault(); var t = IN.value.trim(); if (!t) return; IN.value = ''; reply(t); };
+    [].forEach.call(P.querySelectorAll('.chips button'), function (b) { b.onclick = function () { reply(b.textContent); }; });
+    P.querySelector('.og').onclick = function () { var o = orig; close(); if (o) { if (o.href) location.href = o.href; else { o.__gcPass = 1; o.click(); } } else { var ik = D.getElementById('gip-intake'); if (ik) ik.scrollIntoView({ behavior: 'smooth' }); } };
+    var SR = W.SpeechRecognition || W.webkitSpeechRecognition;
+    if (!SR) MIC.hidden = true;
+    else MIC.onclick = function () {
+      if (rec) { try { rec.stop(); } catch (e) {} return; }
+      stopTalk(); rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function (e) { var t = e.results[0][0].transcript; if (t) reply(t); };
+      rec.onend = function () { rec = null; MIC.classList.remove('on'); };
+      rec.onerror = function () { rec = null; MIC.classList.remove('on'); };
+      MIC.classList.add('on'); try { rec.start(); } catch (e) { rec = null; MIC.classList.remove('on'); }
+    };
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && P && !P.hidden) close(); });
+  }
+  function open(fromEl) {
+    orig = fromEl || null; build(); P.hidden = false;
+    load(function () {
+      if (!LOG.children.length) {
+        var h = homeHere(), g = '안녕하세요, GIP AI 전화 상담원입니다. ' + (h ? '지금 ' + h.n + ' 홈을 보고 계시네요. ' : '') + '39개 홈의 상품을 모두 안내해 드릴 수 있어요. 무엇이 필요한지 말씀해 주세요.';
+        if (!KB) g = '안녕하세요, GIP AI 전화 상담원입니다. 지금 상담 자료를 불러오지 못했어요. 아래 사람 상담원 버튼으로 연결해 드릴게요.';
+        add('a', esc(g)); speak(g);
+      }
+      setTimeout(function () { try { IN.focus(); } catch (e) {} }, 50);
+    });
+  }
+  function close() { stopTalk(); if (rec) try { rec.stop(); } catch (e) {} if (P) P.hidden = true; var o = orig; orig = null; if (o && o.focus) try { o.focus(); } catch (e) {} }
+  W.gipCallOpen = function () { open(null); };
+
+  // ── '전화·무료 상담' 버튼을 AI 상담원으로 ──
+  D.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var el = e.target.closest && e.target.closest('a,button'); if (!el || el.__gcPass) { if (el) el.__gcPass = 0; return; }
+    if (el.closest('#gip-call,#gip-desk,footer,#gip-qm,[data-gc-skip]')) return;
+    var href = el.getAttribute('href') || '', txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    var isTel = /^tel:/i.test(href), isAsk = txt.length <= 40 && RX.test(txt);
+    if (!isTel && !isAsk) return;
+    if (isTel && /사람|직원/.test(txt)) return;
+    e.preventDefault(); e.stopPropagation(); open(el);
+  }, true);
+})();
