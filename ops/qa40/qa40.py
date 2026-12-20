@@ -15,6 +15,8 @@ LOCAL = opt('--local'); OUT = opt('--out', 'ops/qa40/report'); ONLY = opt('--onl
 HERE = Path(__file__).resolve().parent
 KB = json.load(open(HERE.parent.parent / 'shared' / 'call-kb.json', encoding='utf-8'))
 HOMES = [(h['n'], h['u'], [p.get('n', '') for p in h.get('ps', [])]) for h in KB['homes']]
+N_FAM = len(HOMES)
+HOMES.append(('중소기업 지원 포털', 'https://ceo100portal.kr/', []))  # 2026-12-20 포털 포함(우측 배너 수는 패밀리 홈 수 기준)
 N_HOMES = len(HOMES)
 VERIFIED = set(json.load(open(HERE / 'verified.json')))
 BANNED = ['국내 최초', '세계 최초', '업계 1위', '1위 보장', '보장합니다', '100% 보장', '무조건 ', '벤치마킹', '무료 미끼', '마감 임박!']
@@ -208,7 +210,7 @@ def check_home(br, name, url, pnames, PIDS, R40):
     r.run('공용 스크립트(gip-shared) 연결', lambda: (any('gip-shared.js' in s for s in P['scripts']), ''))
     r.run('공용 스크립트 최신판(v=28)', lambda: (any('gip-shared.js?v=29' in s for s in P['scripts']) or not any('gip-shared.js' in s for s in P['scripts']), [s.split('/')[-1] for s in P['scripts'] if 'gip-shared' in s][:1]))
     r.run('우측 홈 배너(PC) 표시', lambda: P['qmEl'])
-    r.run(f'우측 홈 배너 {N_HOMES}개', lambda: (P['qm'] >= N_HOMES, P['qm']))
+    r.run(f'우측 홈 배너 {N_FAM}개', lambda: (P['qm'] >= N_FAM, P['qm']))
     r.run('AI 전화상담원 하단 배너', lambda: (is_cd or P['gcdB'], ''))
     r.run('AI 전화상담원 세로 배너(PC)', lambda: (is_cd or P['gcdS'], ''))
     r.run('그랜드 오픈 띠', lambda: (P['go'] or M['go'], ''))
