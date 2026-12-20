@@ -119,7 +119,9 @@
     function painted(e) { var c = getComputedStyle(e); return c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'; }
     var pt = n; for (var d = 0; d < 6 && !painted(pt); d++) { var fc = [].filter.call(pt.children, vis)[0]; if (!fc) break; pt = fc; }
     var g = pt.getBoundingClientRect().top - hb, mt = parseFloat(getComputedStyle(n).marginTop) || 0;
-    if (Math.abs(g - 19) > 2) { n.style.setProperty('margin-top', Math.round(mt + 19 - g) + 'px', 'important'); n.setAttribute('data-g15', '1'); }
+    var TG = /globalinvestpartner\.com$/.test(HOST) ? 56 : 19;   // 2026-12-20 대표 지시: GIP 퀀텀은 마크 밑 큰 상자까지 1.5cm
+    if (Math.abs(g - TG) > 2) { n.style.setProperty('margin-top', Math.round(mt + TG - g) + 'px', 'important'); n.setAttribute('data-g15', '1'); }
+    if (/globalinvestpartner\.com$/.test(HOST)) { var eb = D.getElementById('gip-en-bar'); if (eb && eb.parentNode === D.body) eb.style.setProperty('margin-top', '19px', 'important'); }   // 24개국 언어 띠 위 문구와 5mm
   }
   function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {} try { topGap(); } catch (e) {} }
   function run() {
