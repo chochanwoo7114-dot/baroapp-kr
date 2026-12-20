@@ -52,7 +52,7 @@
     '#gip-jobs ol{list-style:none;margin:0;padding:0;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}' +
     '#gip-jobs li{display:grid;grid-template-columns:30px 1fr auto;gap:2px 8px;align-items:center;padding:9px 12px;border-top:1px solid #eef2f7;font-size:14.5px}#gip-jobs li:first-child{border-top:0}' +
     '#gip-jobs li .n{font-weight:800;color:#64748b;font-variant-numeric:tabular-nums}#gip-jobs li .p{font-weight:800;font-variant-numeric:tabular-nums}#gip-jobs .up+ol .p{color:#047857}#gip-jobs .dn+ol .p{color:#B91C1C}' +
-    '#gip-jobs li .h{grid-column:2/4;font-size:12.5px;color:#475569;line-height:1.5}#gip-jobs li .h a{color:#1E3A8A;font-weight:700;text-decoration:none}#gip-jobs li .h a:hover{text-decoration:underline}' +
+    '#gip-jobs li .h{grid-column:2/4;font-size:12.5px;color:#475569;line-height:1.5}#gip-jobs li .h a,#gip-jobs li .h b{font-family:\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'맑은 고딕\',sans-serif;font-size:16.5px;font-weight:900;letter-spacing:-.01em;line-height:1.45}#gip-jobs li .h a{color:#1E3A8A;text-decoration:none}#gip-jobs li .h b{color:#7C2D12}#gip-jobs li .h a:hover{text-decoration:underline}' +
     '#gip-jobs li.me{background:#FFF8E1;box-shadow:inset 4px 0 0 #D97706}#gip-jobs li.me .h{color:#7C2D12;font-weight:600}' +
     '#gip-jobs .j-src{margin:14px 0 0;font-size:12px;line-height:1.6;color:#64748b;word-break:keep-all}' +
     '@media(max-width:760px){#gip-jobs .j-g{grid-template-columns:1fr}#gip-jobs .j-in{padding:18px 14px}}';
