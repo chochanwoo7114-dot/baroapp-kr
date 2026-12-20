@@ -95,7 +95,7 @@ links:qa('a[href]').map(a=>({h:a.href,raw:a.getAttribute('href'),t:a.target,rel:
 scripts:qa('script[src]').map(s=>s.src),iframes:qa('iframe[src]').map(f=>f.src),forms:qa('form[action]').map(f=>f.action),
 mixed:qa('img[src^="http:"],script[src^="http:"],link[href^="http:"][rel=stylesheet],iframe[src^="http:"]').length,
 ld:qa('script[type="application/ld+json"]').length,qm:qa('#gip-qm li a').length,qmEl:!!q('#gip-qm'),gcdB:!!q('#gcd-bottom'),gcdS:!!q('#gcd-side'),go:!!q('#gip-go'),
-lng:!!q('#gip-lang'),gph:!!q('#gph-bar'),sw:d.documentElement.scrollWidth,iw:innerWidth,sh:d.documentElement.scrollHeight,ih:innerHeight,
+lng:!!(q('#gip-lang')||q('#kwFlags')),gph:!!q('#gph-bar'),sw:d.documentElement.scrollWidth,iw:innerWidth,sh:d.documentElement.scrollHeight,ih:innerHeight,
 ovf:getComputedStyle(d.documentElement).overflowY+'/'+getComputedStyle(d.body).overflowY,
 wide:qa('body *').filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&r.right>innerWidth+4&&getComputedStyle(e).position!='fixed'&&!(()=>{for(let p=e.parentElement;p&&p!==d.body;p=p.parentElement){const o=getComputedStyle(p).overflowX;if(o!=='visible')return true}return false})()}).slice(0,3).map(e=>e.tagName+'.'+(e.className+'').slice(0,30)),
 tiny:qa('p,li,a,span,button,td,small,label').filter(e=>vis(e)&&e.childElementCount===0&&e.innerText&&e.innerText.trim().length>3&&parseFloat(getComputedStyle(e).fontSize)<11).length,
