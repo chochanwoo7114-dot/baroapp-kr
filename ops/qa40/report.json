@@ -1,52 +1,24 @@
 {
- "at": "2026-12-20 23:19 KST",
+ "at": "2026-12-20 23:37 KST",
  "mode": "local",
  "homes": [
   {
-   "name": "부모님 안심",
-   "url": "https://www.gipax.kr/ansim/",
+   "name": "시니어 배움터",
+   "url": "https://www.gipax.kr/baeum/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "마무리 준비 창구",
-   "url": "https://www.gipax.kr/ending/",
+   "name": "병원 동행",
+   "url": "https://www.gipax.kr/donghaeng/",
    "pass": 100,
    "total": 100,
    "fails": []
   },
   {
-   "name": "어르신 폰 도우미",
-   "url": "https://www.gipax.kr/phonehelp/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "재혼 준비",
-   "url": "https://www.gipax.kr/remarry/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "시니어 이음",
-   "url": "https://www.gipax.kr/senior/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "다시 봄",
-   "url": "https://www.gipax.kr/dasibom/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "경력 이음",
-   "url": "https://www.gipax.kr/seniorpro/",
+   "name": "집 고쳐 살기",
+   "url": "https://www.gipax.kr/safehome/",
    "pass": 100,
    "total": 100,
    "fails": []
@@ -59,7 +31,7 @@
    "fails": []
   }
  ],
- "pass": 800,
- "total": 800,
+ "pass": 400,
+ "total": 400,
  "fail": 0
 }
