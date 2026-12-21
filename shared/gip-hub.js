@@ -1315,7 +1315,136 @@
 
     })(K); } catch (x) {}
   }
+  // 벤처 성장 엔진 1222: 보조24 서류 체크리스트(+정책자금 서류 순서)·정책자금 심사 예상 질문·나홀로사장 첫 고객 10명 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261222_*.js)
+  function gx1222() { var K = HK;
+    try { (function (K) {
+    // 보조24 독자 3 '신청 서류 준비물 체크리스트(출력)' + 정책자금으로 퍼뜨림: 독자 6 '필요 서류 준비 순서' (2026-12-22)
+    // 체크 표시는 이 기기(브라우저)에만 저장하고 어디에도 보내지 않습니다. 사업·자금마다 서류가 다르므로 '공고문 확인'을 먼저 안내합니다.
+    var CFG = {
+      'bojo24.co.kr': { id: 'gx-bj-docs', key: 'gx-bj-docs', color: '#0f766e', bg: '#f0fdfa', bd: '#99f6e4',
+        t: '📋 지원금 신청 서류 준비물 체크리스트',
+        s: '많은 지원 사업에서 자주 요구하는 서류를 모았습니다. 사업마다 제출 서류가 다르니, 신청 전 공고문의 \'제출 서류\' 칸과 꼭 맞춰 보세요.',
+        L: [['신분증', '본인 확인용 · 주민등록증·운전면허증 등'], ['주민등록등본', '가구원 확인용 · 정부24 또는 주민센터 발급'], ['가족관계증명서', '가족 구성 확인이 필요한 사업 · 전자가족관계등록시스템·주민센터'], ['본인 명의 통장 사본', '지원금을 받을 계좌'], ['소득·재산 확인 서류', '공고에서 요구할 때만 · 예: 건강보험료 납부확인서, 소득금액증명'], ['해당 사업 신청서', '공고문에 붙은 양식 그대로'], ['대리 신청 시 위임장·대리인 신분증', '가족이 대신 신청할 때'], ['특정 대상 확인서', '해당자만 · 예: 장애인증명서, 한부모가족증명서, 재직·퇴직 확인서']] },
+      'policyfund.co.kr': { id: 'gx-pf-docs', key: 'gx-pf-docs', color: '#1d4ed8', bg: '#eff6ff', bd: '#bfdbfe',
+        t: '📋 정책자금 필요 서류 준비 순서',
+        s: '발급처가 같은 서류를 묶어 한 번에 떼도록 순서를 정했습니다. 자금·기관마다 요구 서류가 다르니 공고문과 접수 기관 안내를 먼저 확인하세요.',
+        L: [['① 공고문의 제출 서류 목록 확인', '자금 이름·접수 기관·마감일을 메모'], ['② 홈택스: 사업자등록증명', '업력·업종 확인'], ['② 홈택스: 표준재무제표증명·부가가치세 과세표준증명', '매출·재무 확인(해당 시)'], ['② 홈택스: 국세 납세증명서', '체납 여부 확인'], ['③ 위택스·주민센터: 지방세 납세증명서', '체납 여부 확인'], ['④ 4대 보험: 가입자 명부', '고용 인원 확인이 필요한 자금일 때'], ['⑤ 기관 양식: 신청서·사업계획서', '공고에 붙은 양식으로 작성'], ['⑥ 대표자 신분증·기타 증빙', '인증서·특허·수출 실적 등 가점 서류는 해당 시']] }
+    };
+    var C = CFG[K]; if (!C || document.getElementById(C.id)) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var S = {}; try { S = JSON.parse(localStorage.getItem(C.key) || '{}') || {}; } catch (x) { S = {}; }
+    function save() { try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (x) {} }
+    var d = document.createElement('section'); d.id = C.id; d.setAttribute('aria-labelledby', C.id + '-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    function draw() {
+      var n = 0; for (var i = 0; i < C.L.length; i++) if (S[i]) n++;
+      var h = '<div style="border:1px solid ' + C.bd + ';background:' + C.bg + ';border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="' + C.id + '-h" style="font-size:18px;margin:0 0 4px;color:' + C.color + '">' + C.t + '</h2>' +
+        '<p style="font-size:14px;color:#334155;margin:0 0 8px">' + C.s + '</p>' +
+        '<div style="font-size:14px;font-weight:700;margin-bottom:6px">준비 완료 ' + n + ' / ' + C.L.length + '</div><ul style="list-style:none;margin:0;padding:0">';
+      for (var j = 0; j < C.L.length; j++) h += '<li style="margin:0 0 4px"><label style="display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid ' + C.bd + ';border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;box-sizing:border-box"><input type="checkbox" data-i="' + j + '"' + (S[j] ? ' checked' : '') + ' style="width:20px;height:20px;margin:2px 0 0;flex:none"><span><b style="font-size:14.5px' + (S[j] ? ';text-decoration:line-through;color:#64748b' : '') + '">' + C.L[j][0] + '</b><span style="display:block;font-size:13px;color:#475569">' + C.L[j][1] + '</span></span></label></li>';
+      h += '</ul><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-act="print" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:' + C.color + ';color:#fff;font:inherit;font-weight:700;cursor:pointer">목록 출력하기</button><button type="button" data-act="reset" style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:inherit;cursor:pointer">체크 지우기</button></div>' +
+        '<div style="margin-top:6px;font-size:12.5px;color:#64748b">체크 표시는 이 기기의 브라우저에만 저장되며 서버로 보내지 않습니다. 서류 발급 방법은 각 발급 기관 안내를 따르세요.</div></div>';
+      d.innerHTML = h;
+    }
+    draw();
+    d.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'); if (t.checked) S[i] = 1; else delete S[i]; save(); draw(); });
+    d.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-act') : null; if (!a) return;
+      if (a === 'reset') { S = {}; save(); draw(); return; }
+      var w = window.open('', '_blank'); if (!w) return;
+      var body = '<h1 style="font-size:20px">' + C.t.replace(/^\S+\s/, '') + '</h1><p>' + C.s + '</p><ol>' + C.L.map(function (r, i) { return '<li style="margin:6px 0">' + (S[i] ? '☑ ' : '☐ ') + '<b>' + r[0] + '</b> — ' + r[1] + '</li>'; }).join('') + '</ol><p style="color:#555">출처: ' + location.hostname + ' · 출력일 ' + new Date().toLocaleDateString('ko-KR') + '</p>';
+      w.document.write('<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>준비물 체크리스트</title><body style="font-family:sans-serif;line-height:1.6;padding:24px">' + body + '<script>setTimeout(function(){print()},300)<\/script></body></html>'); w.document.close();
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 정책자금 독자 3 '심사위원 질문 예상 10개' 연습판 (2026-12-22)
+    // 답은 이 기기(브라우저)에만 저장하고 어디에도 보내지 않습니다. 실제 심사 질문은 기관·자금마다 다릅니다(예상 질문 예시).
+    if (K !== 'policyfund.co.kr' || document.getElementById('gx-pf-qa')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var Q = [
+      ['우리 사업을 한 문장으로 설명해 주세요.', '누구에게 · 무엇을 · 어떻게 파는지 한 문장으로'],
+      ['주된 고객은 누구이고, 왜 우리 것을 사나요?', '고객 한 명을 구체적으로 떠올려 보세요'],
+      ['왜 지금 이 자금이 필요한가요?', '지금 하지 않으면 생기는 문제'],
+      ['자금을 어디에 얼마씩 쓰실 계획인가요?', '항목별 사용 계획 — 사업계획서 숫자와 같게'],
+      ['상환(갚는) 계획은 어떻게 되나요?', '융자라면 매출에서 갚아 나갈 순서'],
+      ['지금까지의 매출·계약은 어떤 근거로 확인되나요?', '세금계산서·계약서 등 서류로 보여 줄 수 있는 것'],
+      ['비슷한 회사와 무엇이 다른가요?', '가격·품질·속도 중 우리만의 이유 하나'],
+      ['대표님의 경력은 이 사업과 어떻게 이어지나요?', '이 일을 해낼 수 있다는 근거'],
+      ['자금을 받으면 무엇이 달라지나요?', '고용·매출·생산 등 계획 — 지키지 못할 약속은 피하기'],
+      ['가장 큰 위험 요인과 대응 방법은 무엇인가요?', '위험을 숨기기보다 대비책을 함께']
+    ];
+    var KEY = 'gx-pf-qa', A = {};
+    try { A = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (x) { A = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (x) {} }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function cnt() { var n = 0; for (var i = 0; i < Q.length; i++) if (A[i] && String(A[i]).trim()) n++; return n; }
+    var d = document.createElement('section'); d.id = 'gx-pf-qa'; d.setAttribute('aria-labelledby', 'gx-pf-qa-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #e2e8f0;background:#fff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-pf-qa-h" style="font-size:18px;margin:0 0 4px;color:#1e3a8a">🎤 심사 예상 질문 10개 — 미리 답해 보기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">평가·면담에서 자주 다뤄지는 주제를 질문으로 정리한 연습판입니다(예시). 실제 질문은 기관·자금마다 다릅니다. 짧게 소리 내어 답할 수 있으면 충분합니다.</p>' +
+      '<div id="gx-pf-qa-n" style="font-size:14px;font-weight:700;margin-bottom:6px"></div>';
+    for (var i = 0; i < Q.length; i++) h += '<details style="border:1px solid #e2e8f0;border-radius:10px;margin:0 0 6px;padding:0 12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14.5px">Q' + (i + 1) + '. ' + Q[i][0] + '</summary><div style="padding:0 0 10px"><div style="font-size:13px;color:#64748b;margin-bottom:4px">도움말: ' + Q[i][1] + '</div><textarea data-i="' + i + '" rows="3" maxlength="600" aria-label="Q' + (i + 1) + ' 답 메모" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit;font-size:14px">' + esc(A[i] || '') + '</textarea></div></details>';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-act="copy" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#1d4ed8;color:#fff;font:inherit;font-weight:700;cursor:pointer">내 답 모아 복사</button><button type="button" data-act="reset" style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:inherit;cursor:pointer">답 지우기</button><span id="gx-pf-qa-msg" role="status" style="align-self:center;font-size:13px;color:#0f766e"></span></div>' +
+      '<div style="margin-top:6px;font-size:12.5px;color:#64748b">답은 이 기기의 브라우저에만 저장되며 서버로 보내지 않습니다. 개인정보·주민번호는 적지 마세요.</div></div>';
+    d.innerHTML = h;
+    function upd() { var e = d.querySelector('#gx-pf-qa-n'); if (e) e.textContent = '답해 본 질문 ' + cnt() + ' / ' + Q.length; }
+    upd();
+    d.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; A[+t.getAttribute('data-i')] = t.value; save(); upd(); });
+    d.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-act') : null; if (!a) return;
+      var m = d.querySelector('#gx-pf-qa-msg');
+      if (a === 'reset') { A = {}; save(); [].forEach.call(d.querySelectorAll('textarea'), function (t) { t.value = ''; }); upd(); if (m) m.textContent = '지웠습니다.'; return; }
+      var txt = Q.map(function (q, i) { return 'Q' + (i + 1) + '. ' + q[0] + '\n' + ((A[i] || '').trim() || '(아직 답 없음)'); }).join('\n\n');
+      try { navigator.clipboard.writeText(txt).then(function () { if (m) m.textContent = '복사했습니다. 사업계획서 옆에 붙여 두고 다듬어 보세요.'; }, function () { if (m) m.textContent = '복사가 막혀 있습니다. 답을 직접 선택해 복사해 주세요.'; }); } catch (x) { if (m) m.textContent = '복사가 막혀 있습니다.'; }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 나홀로사장 독자 4 '첫 고객 10명 만들기 체크' (2026-12-22)
+    // 체크와 고객 수는 이 기기(브라우저)에만 저장하고 어디에도 보내지 않습니다. 고객 이름·연락처는 받지 않습니다.
+    if (K !== 'intelcore.kr/solo' || document.getElementById('gx-solo-first10')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var L = [
+      ['내 가게·일을 한 문장으로 소개하기', '"누구의 어떤 문제를 어떻게 풀어 드립니다"'],
+      ['도움이 될 만한 아는 사람 30명 적어 보기', '이름 대신 머릿속 목록이어도 괜찮습니다'],
+      ['첫 고객 조건 정하기', '첫 이용 안내·체험 범위를 미리 정해 두기'],
+      ['지도·검색에 가게(사업) 정보 등록', '영업시간·연락 방법·위치를 정확하게'],
+      ['SNS·블로그에 첫 글 3개 올리기', '하는 일·만드는 과정·자주 받는 질문'],
+      ['아는 사람 10명에게 직접 알리기', '부탁보다 "필요한 분이 있으면 소개해 주세요"'],
+      ['문의 답장 견본 만들어 두기', '가격·일정·진행 순서를 같은 말로 안내'],
+      ['첫 고객에게 솔직한 의견 듣기', '좋았던 점·아쉬웠던 점 한 가지씩'],
+      ['의견을 받은 고객에게 공개 동의 받기', '동의한 의견만 후기로 소개'],
+      ['매주 같은 요일에 고객 수 기록하기', '아래 숫자를 눌러 기록']
+    ];
+    var KEY = 'gx-solo-first10', S = { c: {}, n: 0 };
+    try { S = JSON.parse(localStorage.getItem(KEY) || 'null') || S; if (!S.c) S.c = {}; S.n = +S.n || 0; } catch (x) { S = { c: {}, n: 0 }; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {} }
+    var d = document.createElement('section'); d.id = 'gx-solo-first10'; d.setAttribute('aria-labelledby', 'gx-solo-first10-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    function draw() {
+      var done = 0; for (var i = 0; i < L.length; i++) if (S.c[i]) done++;
+      var dots = ''; for (var k = 0; k < 10; k++) dots += '<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;margin:0 3px 3px 0;background:' + (k < S.n ? '#ea580c' : '#fff') + ';border:2px solid #fdba74"></span>';
+      var h = '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="gx-solo-first10-h" style="font-size:18px;margin:0 0 4px;color:#9a3412">🎯 첫 고객 10명 만들기 체크</h2>' +
+        '<p style="font-size:14px;color:#475569;margin:0 0 8px">혼자 시작한 사장님이 첫 고객을 만나기까지 해 볼 일 10가지입니다(일반 안내 · 업종에 따라 순서는 바꿔도 됩니다).</p>' +
+        '<div style="background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;margin-bottom:8px"><b style="font-size:15px">내 고객 ' + S.n + ' / 10명</b><div style="margin-top:4px">' + dots + '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:4px"><button type="button" data-act="plus" style="min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:0;background:#ea580c;color:#fff;font:inherit;font-weight:700;cursor:pointer">+1 고객</button><button type="button" data-act="minus" aria-label="고객 수 1 빼기" style="min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid #fdba74;background:#fff;color:#9a3412;font:inherit;cursor:pointer">−1</button></div>' +
+        (S.n >= 10 ? '<div role="status" style="margin-top:6px;font-weight:700;color:#166534">첫 고객 10명! 다음 목표는 다시 찾아오는 고객입니다.</div>' : '') + '</div>' +
+        '<div style="font-size:14px;font-weight:700;margin-bottom:6px">해 본 일 ' + done + ' / ' + L.length + '</div><ol style="list-style:none;margin:0;padding:0">';
+      for (var j = 0; j < L.length; j++) h += '<li style="margin:0 0 4px"><label style="display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;box-sizing:border-box"><input type="checkbox" data-i="' + j + '"' + (S.c[j] ? ' checked' : '') + ' style="width:20px;height:20px;margin:2px 0 0;flex:none"><span><b style="font-size:14.5px">' + (j + 1) + '. ' + L[j][0] + '</b><span style="display:block;font-size:13px;color:#475569">' + L[j][1] + '</span></span></label></li>';
+      h += '</ol><div style="margin-top:6px;font-size:12.5px;color:#64748b">체크와 고객 수는 이 기기의 브라우저에만 저장되며 서버로 보내지 않습니다. 고객 개인정보는 적지 않습니다.</div></div>';
+      d.innerHTML = h;
+    }
+    draw();
+    d.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'); if (t.checked) S.c[i] = 1; else delete S.c[i]; save(); draw(); });
+    d.addEventListener('click', function (ev) { var a = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-act') : null; if (!a) return; S.n = Math.max(0, Math.min(99, S.n + (a === 'plus' ? 1 : -1))); save(); draw(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
