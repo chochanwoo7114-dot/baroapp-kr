@@ -1,6 +1,17 @@
 import json, sys, os, html
 sys.path.insert(0, os.path.dirname(__file__))
 from apps_src import APPS
+from guides import GUIDES
+def guide_html(g):
+    if not g: return ''
+    e=html.escape
+    use=''.join(f'<li>{e(x)}</li>' for x in g.get('use',[]))
+    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in g.get('faq',[]))
+    return ('<section class="guide" style="max-width:760px;margin:28px auto 0;line-height:1.75;font-size:16px">'
+      '<h2 style="font-size:20px">이렇게 계산합니다</h2>'+f'<p>{e(g["how"])}</p>'+
+      '<h2 style="font-size:20px">계산 예시</h2>'+f'<p>{e(g["ex"])}</p>'+
+      ('<h2 style="font-size:20px">활용 팁</h2><ul>'+use+'</ul>' if use else '')+
+      ('<h2 style="font-size:20px">자주 묻는 질문</h2>'+faq if faq else '')+'</section>')
 SITE = sys.argv[1]
 data = json.load(open(f"{SITE}/data/apps.json"))
 FLOOR = {"1F":"1층 금융·투자","2F":"2층 AI·업무 자동화","3F":"3층 미디어·출판","4F":"4층 정책자금·비즈니스"}
@@ -29,6 +40,7 @@ for a in data["apps"]:
 <div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
 <p class="notice">{html.escape(s['note'])} 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
 </div>
+{guide_html(GUIDES.get(a['id']))}
 <div data-baro-ad></div>
 <section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
 <p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>

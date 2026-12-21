@@ -21,6 +21,7 @@ def slug_amt(n):
     eok, man = divmod(n // 10000, 10000)
     return (f"{eok}eok" if eok else "") + (f"{man}man" if man else "")
 
+NOIDX='<meta name="robots" content="noindex,follow">'
 def page(path, title, desc, h1, lead, body, app, app_name, crumb):
     url = f"{BASE}{path}"
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": h1, "acceptedAnswer": {"@type": "Answer", "text": lead}}]}
@@ -29,7 +30,7 @@ def page(path, title, desc, h1, lead, body, app, app_name, crumb):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | 바로앱</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}"><meta name="theme-color" content="#0F2347">
+<link rel="canonical" href="{url}">{NOIDX if path.count("/")>3 else ""}<meta name="theme-color" content="#0F2347">
 <meta property="og:type" content="article"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/og-image.png">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/baro.css">
 <style>table.t{{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;table-layout:fixed}}table.t th,table.t td{{border-bottom:1px solid var(--line);padding:10px;text-align:right;font-size:15px;overflow-wrap:anywhere}}table.t th{{background:var(--navy);color:#fff}}table.t td:first-child,table.t th:first-child{{text-align:left}}.ans{{background:#FFF8E1;border-left:6px solid var(--gold);border-radius:12px;padding:16px;font-size:18px}}.rel a{{display:inline-block;margin:4px 8px 4px 0;color:#1D4ED8}}</style>
@@ -155,7 +156,7 @@ idx("/calc/area/", "면적 변환표 — 평 ↔ 제곱미터", "자주 찾는 �
 
 # 4) sitemap.xml + robots.txt
 apps = json.load(open(os.path.join(SITE, "data/apps.json"), encoding="utf-8"))["apps"]
-all_urls = ["/", "/music/", "/music/studio/", "/music/ideas/", "/music/register/", "/music/video/", "/music/channel/", "/music/hit-song/", "/music/religious/", "/music/youtube-pro/", "/drama/", "/saas-playbook/", "/booktube/", "/connect/", "/brand/", "/license/", "/pro/", "/privacy/", "/en/"] + [a["path"] for a in apps] + urls
+all_urls = ["/", "/music/", "/music/studio/", "/music/ideas/", "/music/register/", "/music/video/", "/music/channel/", "/music/hit-song/", "/music/religious/", "/music/youtube-pro/", "/drama/", "/saas-playbook/", "/booktube/", "/connect/", "/brand/", "/license/", "/pro/", "/privacy/", "/en/"] + [a["path"] for a in apps] + [u for u in urls if u.count("/")<=3] + ["/about/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in all_urls) + "</urlset>\n"
 open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(sm)
