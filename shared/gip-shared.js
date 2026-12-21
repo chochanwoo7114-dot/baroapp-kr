@@ -1,3 +1,14 @@
+/* 2026-12-21 대표 지시: 결제사(토스) 심사 기간 동안 삶의 신호(사주) 바로가기 숨김 — 다시 보이려면 HIDE_LS=false */
+(function(){
+  var HIDE_LS = true;
+  if (!HIDE_LS || /\/lifesignal(\/|$)/.test(location.pathname)) return;
+  var css = 'a[href*="/lifesignal"],li:has(> a[href*="/lifesignal"]),#gip-saju{display:none!important}';
+  function addCss(){ if (document.getElementById('gip-hide-ls')) return; var st=document.createElement('style'); st.id='gip-hide-ls'; st.textContent=css; (document.head||document.documentElement).appendChild(st); }
+  function sweep(){ addCss(); var as=document.querySelectorAll('a[href*="/lifesignal"]'); for (var i=0;i<as.length;i++){ var a=as[i], li=a.closest('li'); (li && li.querySelectorAll('a').length===1 ? li : a).style.setProperty('display','none','important'); } }
+  addCss();
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', sweep); else sweep();
+  try { new MutationObserver(function(){ sweep(); }).observe(document.documentElement,{childList:true,subtree:true}); } catch(e){}
+})();
 /* gip-bubble: 홈별 지원금 안내 말풍선 + 협찬 문의 (본문 삽입형, 2026-12-15) */
 (function(){
   if (/(^|\.)claude\.ai$|claudeusercontent|anthropic/.test(location.hostname)) return;
@@ -200,7 +211,7 @@
    v1.11 2026-12-13: 소비자 안내 데스크에 연락처 7개(대표전화 2·상품개발실·제휴·소비자 불만·해외 협력·이메일) 추가
    v1.10 2026-12-13: 소비자 안내 데스크 안 배너 30% 축소(높이 84→59px, 마크 36→25px, 줄 폭 70%)
    v1.9 2026-12-13: 큰 박스 맨 위(무료 진단 줄은 그 밑), 상하 빈 간격 3cm 이하, 하단 빨간 「삶의 신호 가서 내 사주 보기」, 바로앱 상자 데스크 위로
-   v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」(마크+로고·작은 배너 12×2·국회일보사 운영·판매 대행 지팍스), 우측 흰 레일 접힘 상태도 40곳 모두 노출, GIP 지주 무료 도구 상자 밑 배너 12×2
+   v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」(마크+로고·작은 배너 12×2·국회일보사 운영·판매자 지팍스), 우측 흰 레일 접힘 상태도 40곳 모두 노출, GIP 지주 무료 도구 상자 밑 배너 12×2
    v1.7 2026-12-12: 25번째 패밀리 「한류지금 HALLYU NOW · KOREA ON.art」(gipax.kr/kwave) 추가 — 도메인 후보 koreaon.art(.net 등록 불가) — 띠·하단 안내 박스·우측 레일 모두
    v1 2026-12-08: 24개국 언어 선택(번역 연결) + 상단 패밀리 띠 40곳 동기화
    v1.1 2026-12-08: 우측 '긴급 보안 경보' 카드
@@ -576,7 +587,7 @@
     } catch (e) {}
   }
 
-  // v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」 — 지금 홈 마크+로고, 작은 배너 40곳(12개×2줄), 운영·판매 대행 표기
+  // v1.8 2026-12-13: 공통 하단 「GIP 패밀리 소비자 안내 데스크」 — 지금 홈 마크+로고, 작은 배너 40곳(12개×2줄), 운영·판매자 표기
   //                   GIP 지주 첫 화면: 무료 도구 22가지 상자 바로 밑에 작은 배너 40곳(12개×2줄)
   function famCur() {
     var full = (location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '') + location.search).replace(/\/$/, '');
@@ -617,7 +628,7 @@
     sec.innerHTML = '<div class="gd-in"><div class="gd-top"><div class="gd-tt"><small>GIP FAMILY CUSTOMER DESK</small><h2 id="gip-desk-h">GIP 패밀리 소비자 안내 데스크</h2><p>' + FAM.length + '개 홈 어디에서든 같은 창구로 안내해 드립니다. 아래에서 필요한 홈을 바로 고르세요.</p></div>' +
       '<a class="gd-here" href="' + esc(me[0]) + '" style="' + esc(st) + '" aria-label="' + esc((cur ? '지금 보고 계신 곳: ' : '') + me[3] + ' ' + me[2]) + '"><span class="mk"><img src="' + esc(me[5]) + '" alt="" width="48" height="48" decoding="async"></span><span class="lg"><em>' + esc(me[2]) + '</em><b>' + esc(me[3]) + '</b><span>' + esc(me[4]) + '</span></span></a></div>' +
       gdGrid(others, 'GIP 패밀리 ' + FAM.length + '곳') +
-      '<div class="gd-op"><span><b>GIP 운영</b>국회일보사 · 대표 조찬우 · 서울 강남구 강남대로92길 31, 6층 107호 · 대표전화 <a href="tel:027833114">02-783-3114</a> / <a href="tel:027835114">02-783-5114</a></span><span><b>각 홈 상품 판매 대행사</b>지팍스(GIPAX)</span></div><div class="gd-ct" role="region" aria-label="GIP 패밀리 연락처"><b class="gd-ct-h">문의 연락처</b><ul><li><span>대표전화</span><a href="tel:027833114">02-783-3114</a></li><li><span>대표전화</span><a href="tel:027835114">02-783-5114</a></li><li><span>상품개발실</span><a href="tel:027827114">02-782-7114</a></li><li><span>제휴 / 협력 문의</span><a href="tel:027837373">02-783-7373</a></li><li><span>소비자 불만 신고</span><a href="tel:027832999">02-783-2999</a></li><li><span>해외 협력 문의</span><a href="tel:027833353">02-783-3353</a></li><li><span>이메일</span><a href="mailto:news@dailypress.co.kr">news@dailypress.co.kr</a></li></ul></div><div class="gd-sf" id="gip-safe" role="region" aria-label="구독·환불 안심 약속"><b class="gd-sf-h">구독·환불 안심 약속</b><ol><li><b>해지는 언제든, 위약금 없이</b><span>해지하면 다음 결제일부터 청구하지 않습니다.</span></li><li><b>결제 전에 먼저 안내</b><span>가격(부가세 포함 여부)·포함 범위·결제 주기를 결제 전에 알려 드립니다.</span></li><li><b>갱신 7일 전 알림</b><span>정기 결제는 다음 결제 7일 전에 미리 알려 드립니다.</span></li><li><b>7일 안 청약철회</b><span>전자상거래법에 따라 구매 후 7일 안에 철회할 수 있습니다. 디지털 콘텐츠는 내려받거나 이용을 시작한 뒤에는 제한될 수 있으며, 결제 전에 알려 드립니다.</span></li><li><b>불만은 바로 접수</b><span>소비자 불만 신고 <a href="tel:027832999">02-783-2999</a> · <a href="mailto:news@dailypress.co.kr?subject=%5B%EC%86%8C%EB%B9%84%EC%9E%90%20%EB%B6%88%EB%A7%8C%5D">news@dailypress.co.kr</a> — 영업일 1일 안에 1차 답변</span></li><li><b>그래도 해결이 안 되면</b><span>한국소비자원 1372 소비자상담센터에 도움을 요청하실 수 있습니다.</span></li></ol></div></div>';
+      '<div class="gd-op"><span><b>GIP 운영</b>국회일보사 · 대표 조찬우 · 서울 강남구 강남대로92길 31, 6층 107호 · 대표전화 <a href="tel:027833114">02-783-3114</a> / <a href="tel:027835114">02-783-5114</a></span><span><b>각 홈 상품 판매자</b>지팍스(GIPAX)</span></div><div class="gd-ct" role="region" aria-label="GIP 패밀리 연락처"><b class="gd-ct-h">문의 연락처</b><ul><li><span>대표전화</span><a href="tel:027833114">02-783-3114</a></li><li><span>대표전화</span><a href="tel:027835114">02-783-5114</a></li><li><span>상품개발실</span><a href="tel:027827114">02-782-7114</a></li><li><span>제휴 / 협력 문의</span><a href="tel:027837373">02-783-7373</a></li><li><span>소비자 불만 신고</span><a href="tel:027832999">02-783-2999</a></li><li><span>해외 협력 문의</span><a href="tel:027833353">02-783-3353</a></li><li><span>이메일</span><a href="mailto:news@dailypress.co.kr">news@dailypress.co.kr</a></li></ul></div><div class="gd-sf" id="gip-safe" role="region" aria-label="구독·환불 안심 약속"><b class="gd-sf-h">구독·환불 안심 약속</b><ol><li><b>해지는 언제든, 위약금 없이</b><span>해지하면 다음 결제일부터 청구하지 않습니다.</span></li><li><b>결제 전에 먼저 안내</b><span>가격(부가세 포함 여부)·포함 범위·결제 주기를 결제 전에 알려 드립니다.</span></li><li><b>갱신 7일 전 알림</b><span>정기 결제는 다음 결제 7일 전에 미리 알려 드립니다.</span></li><li><b>7일 안 청약철회</b><span>전자상거래법에 따라 구매 후 7일 안에 철회할 수 있습니다. 디지털 콘텐츠는 내려받거나 이용을 시작한 뒤에는 제한될 수 있으며, 결제 전에 알려 드립니다.</span></li><li><b>불만은 바로 접수</b><span>소비자 불만 신고 <a href="tel:027832999">02-783-2999</a> · <a href="mailto:news@dailypress.co.kr?subject=%5B%EC%86%8C%EB%B9%84%EC%9E%90%20%EB%B6%88%EB%A7%8C%5D">news@dailypress.co.kr</a> — 영업일 1일 안에 1차 답변</span></li><li><b>그래도 해결이 안 되면</b><span>한국소비자원 1372 소비자상담센터에 도움을 요청하실 수 있습니다.</span></li></ol></div></div>';
     var ft = document.querySelector('body > footer') || document.querySelector('footer'), nv = document.querySelector('nav.gip-family');
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else if (nv && nv.parentNode) nv.parentNode.insertBefore(sec, nv.nextSibling); else document.body.appendChild(sec);
     deskBottom(0);
@@ -931,7 +942,7 @@
     if (!items.length) return;
     sec.innerHTML='<h2></h2><p class="gpr-s"></p><div class="gpr-g"></div><p class="gpr-n"></p>';
     sec.querySelector('h2').textContent= K ? (frees.length?'상품과 가격 · 무료 '+frees.length+'종 · 유료 '+items.length+'종':'가격표') : '기본 이용은 무료 · 함께 쓰면 좋은 유료 상품';
-    sec.querySelector('.gpr-s').textContent='결제는 판매 대행사 지팍스(GIPAX)의 결제 센터에서 진행합니다. 결제 창구가 열리기 전에는 결제 센터에서 "결제 준비 중"으로 보입니다.';
+    sec.querySelector('.gpr-s').textContent='결제는 판매자 지팍스(GIPAX)의 결제 센터에서 진행합니다. 결제 창구가 열리기 전에는 결제 센터에서 "결제 준비 중"으로 보입니다.';
     var gr=sec.querySelector('.gpr-g');
     frees.forEach(function(f){ var c=document.createElement('div'); c.className='gpr-c gpr-f';
       c.innerHTML='<b></b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d"></div><a class="gpr-b">무료로 쓰기</a>';
