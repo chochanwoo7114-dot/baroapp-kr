@@ -119,11 +119,49 @@
     function painted(e) { var c = getComputedStyle(e); return c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'; }
     var pt = n; for (var d = 0; d < 6 && !painted(pt); d++) { var fc = [].filter.call(pt.children, vis)[0]; if (!fc) break; pt = fc; }
     var g = pt.getBoundingClientRect().top - hb, mt = parseFloat(getComputedStyle(n).marginTop) || 0;
-    var TG = /globalinvestpartner\.com$/.test(HOST) ? 56 : 19;   // 2026-12-20 대표 지시: GIP 퀀텀은 마크 밑 큰 상자까지 1.5cm
+    var TG = /globalinvestpartner\.com$/.test(HOST) ? 38 : 19;   // 2026-12-22 대표 지시: 마크 띠 밑 큰 상자까지 1cm 이하(퀀텀 1cm, 나머지 5mm)
     if (Math.abs(g - TG) > 2) { n.style.setProperty('margin-top', Math.round(mt + TG - g) + 'px', 'important'); n.setAttribute('data-g15', '1'); }
     if (/globalinvestpartner\.com$/.test(HOST)) { var eb = D.getElementById('gip-en-bar'); if (eb && eb.parentNode === D.body) eb.style.setProperty('margin-top', '19px', 'important'); }   // 24개국 언어 띠 위 문구와 5mm
   }
-  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {} try { topGap(); } catch (e) {} }
+
+  // 2026-12-22 대표 지시: GIP 마크 띠와 밑 큰 상자 사이 간격은 모든 홈에서 1cm(38px) 이하
+  var CAP = 38, CAPT = 19;
+  function vtop(e, depth) {   // 눈에 보이는 첫 내용(바탕·테두리·글자·그림)의 위치
+    var c = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none' || /^(IMG|SVG|VIDEO|CANVAS|INPUT|BUTTON|SELECT|TEXTAREA)$/i.test(e.tagName)) return r.top;
+    var t = Infinity;
+    for (var i = 0; i < e.childNodes.length; i++) { var n = e.childNodes[i];
+      if (n.nodeType === 3 && n.textContent.trim()) { var rg = D.createRange(); rg.selectNodeContents(n); var rr = rg.getBoundingClientRect(); if (rr.height) t = Math.min(t, rr.top); }
+      else if (n.nodeType === 1 && depth < 8) { var cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed' || cs.position === 'absolute') continue; t = Math.min(t, vtop(n, depth + 1)); }
+      if (t < r.top + 2) break; }
+    return t;
+  }
+  function shrink(e, need, depth) {   // 빈 여백(바깥 여백 → 안쪽 여백 → 첫 자식)에서 need 만큼 줄임
+    if (need <= 0 || !e || depth > 5) return need;
+    var c = getComputedStyle(e), mt = parseFloat(c.marginTop) || 0;
+    if (mt > 0) { var k = Math.min(mt, need); e.style.setProperty('margin-top', (mt - k) + 'px', 'important'); e.setAttribute('data-cap1cm', '1'); need -= k; }
+    var painted = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0;
+    if (need > 0 && !painted) { var pt = parseFloat(c.paddingTop) || 0; if (pt > 0) { var k2 = Math.min(pt, need); e.style.setProperty('padding-top', (pt - k2) + 'px', 'important'); e.setAttribute('data-cap1cm', '1'); need -= k2; }
+      if (need > 0) { var fc = [].filter.call(e.children, function (x) { var s = getComputedStyle(x); return s.display !== 'none' && s.position !== 'absolute' && s.position !== 'fixed' && x.offsetHeight > 0; })[0]; need = shrink(fc, need, depth + 1); } }
+    return need;
+  }
+  function nextBlock(a) { var n = a; while (n && n !== D.body) { var sb = n.nextElementSibling; while (sb && (/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(sb.tagName) || !sb.offsetHeight || getComputedStyle(sb).position === 'fixed' || getComputedStyle(sb).position === 'absolute')) sb = sb.nextElementSibling; if (sb) return sb; n = n.parentElement; } return null; }
+  function prevBlock(b) { var n = b; while (n && n !== D.body) { var sb = n.previousElementSibling; while (sb && (/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(sb.tagName) || !sb.offsetHeight || getComputedStyle(sb).position === 'fixed' || getComputedStyle(sb).position === 'absolute' || sb.id === 'gip-skip')) sb = sb.previousElementSibling; if (sb) return sb; n = n.parentElement; } return null; }
+  function capPair(a, b) {
+    if (!a || !b || a.contains(b) || b.contains(a)) return;
+    var g = vtop(b, 0) - a.getBoundingClientRect().bottom;
+    if (!isFinite(g) || g <= CAP) return;
+    var mb = parseFloat(getComputedStyle(a).marginBottom) || 0, need = g - CAPT;
+    if (mb > 0) { var k = Math.min(mb, need); a.style.setProperty('margin-bottom', (mb - k) + 'px', 'important'); need -= k; }
+    shrink(b, need, 0);
+  }
+  function cap1cm() {
+    if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return;
+    var hd = [].filter.call(D.querySelectorAll('body > header, body > div > header, header.site-head, header'), function (h) { var p = getComputedStyle(h).position; return h.offsetHeight > 30 && p !== 'fixed' && p !== 'absolute' && h.getBoundingClientRect().top + scrollY < 900 && !h.closest('section,article'); })[0];
+    if (hd) capPair(hd, nextBlock(hd));
+    var big = bigBox(); if (big && big.getBoundingClientRect().top + scrollY < 1000) { var pb = prevBlock(big); if (pb) capPair(pb, big); }
+  }
+  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {} try { topGap(); } catch (e) {} try { cap1cm(); } catch (e) {} }
   function run() {
     try { topStrips(); } catch (e) {}
     try { under(); } catch (e) {}
