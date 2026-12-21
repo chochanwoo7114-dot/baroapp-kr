@@ -3,964 +3,477 @@
   {
    "name": "GIP 지주",
    "url": "https://globalinvestpartner.com/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "GIP 슈퍼앱",
    "url": "https://www.gipax.kr/app/",
-   "pass": 98,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    },
-    {
-     "n": 66,
-     "name": "같은 페이지 안 #링크 대상 있음",
-     "ok": false,
-     "info": "['#rec', '#rec', '#rev', '#join', '#join']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "인텔코어",
    "url": "https://intelcore.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "큐렌즈",
    "url": "https://intelcore.kr/qlens",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "통합 구독",
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "뉴스엔진",
    "url": "https://newsengineai.com/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "마이이북스토어",
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "바로앱",
    "url": "https://baroapp.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "남는장사",
    "url": "https://www.gipax.kr/margin/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "용돈학교",
    "url": "https://kidsmoneyai.com/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "보조24",
    "url": "https://bojo24.co.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "정책자금",
    "url": "https://policyfund.co.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "나홀로사장",
    "url": "https://intelcore.kr/solo/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "일손덜기",
    "url": "https://bizauto.co.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "일터새단장",
    "url": "https://www.gipax.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "밤낮상담원",
    "url": "https://www.gipax.kr/agentbuild",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "콘텐츠방앗간",
    "url": "https://www.gipax.kr/content",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "경력 책방",
    "url": "https://www.gipax.kr/creator",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "K-메디투어",
    "url": "https://www.gipax.kr/meditour",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "삶의 신호",
    "url": "https://www.gipax.kr/lifesignal/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "뷰티수출관",
    "url": "https://www.gipax.kr/kbeauty",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "다국어 영상",
    "url": "https://www.gipax.kr/dub",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "맡김",
    "url": "https://matgimai.com/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "GIP 보안관",
    "url": "https://gipguard.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "AI 웹스튜디오",
    "url": "https://bizauto.co.kr/#webmall",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "한류지금",
    "url": "https://www.gipax.kr/kwave/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "헬로법",
    "url": "https://www.gipax.kr/hellawyer/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "세무도움",
    "url": "https://www.gipax.kr/tax/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "인사도움",
    "url": "https://www.gipax.kr/insa/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "받을돈 지킴이",
    "url": "https://www.gipax.kr/baddon/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "조달도움",
    "url": "https://www.gipax.kr/jodal/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "AI 창업스쿨",
    "url": "https://www.gipax.kr/academy/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "창업 도전실",
    "url": "https://www.gipax.kr/challenge/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "100년 브랜드 공방",
    "url": "https://www.gipax.kr/brand100/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "잠든 땅 연금",
    "url": "https://www.gipax.kr/landpension/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "부실채권 바로 알기",
    "url": "https://www.gipax.kr/npl/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "경공매 최저가 내비",
    "url": "https://www.gipax.kr/auction/",
-   "pass": 98,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 26,
-     "name": "금지 표현 없음",
-     "ok": false,
-     "info": "['무조건 ']"
-    },
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "땅 개발 소식 확인소",
    "url": "https://www.gipax.kr/landplan/",
-   "pass": 98,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 27,
-     "name": "'무료 미끼' 표기 없음",
-     "ok": false,
-     "info": ""
-    },
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "안전도움",
    "url": "https://www.gipax.kr/safety/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "함께사요",
    "url": "https://www.gipax.kr/together/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "재고현금",
    "url": "https://www.gipax.kr/stock/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "반나절임원",
    "url": "https://www.gipax.kr/halfday/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "수출길",
    "url": "https://www.gipax.kr/export/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "평판도움",
    "url": "https://www.gipax.kr/review/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "승계 이음",
    "url": "https://www.gipax.kr/ieum/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "사장님 공부방",
    "url": "https://www.gipax.kr/ceoclass/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "GIP 콜데스크",
    "url": "https://www.gipax.kr/calldesk/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "부모님 안심",
    "url": "https://www.gipax.kr/ansim/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "마무리 준비 창구",
    "url": "https://www.gipax.kr/ending/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "시니어 이음",
    "url": "https://www.gipax.kr/senior/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "시니어 친구 찾기",
    "url": "https://www.gipax.kr/friends/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "경력 이음",
    "url": "https://www.gipax.kr/seniorpro/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "시니어 배움터",
    "url": "https://www.gipax.kr/baeum/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "집 고쳐 살기",
    "url": "https://www.gipax.kr/safehome/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "돌봄 가족 지원",
    "url": "https://www.gipax.kr/carer/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "일하며 돌봄",
    "url": "https://www.gipax.kr/workcare/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "돌봄센터 도우미",
    "url": "https://www.gipax.kr/carecenter/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "기준지킴",
    "url": "https://www.gipax.kr/rulekeep/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "공공 AI 이음",
    "url": "https://www.gipax.kr/govai/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "빈집 이음",
    "url": "https://www.gipax.kr/binjip/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "입주 점검 도우미",
    "url": "https://www.gipax.kr/precheck/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "상가 공실 해소",
    "url": "https://www.gipax.kr/vacancy/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "임대인 장부",
    "url": "https://www.gipax.kr/landlord/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "전세 안심 점검",
    "url": "https://www.gipax.kr/jeonse/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "빚 길잡이",
    "url": "https://bojo24.co.kr/debt/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "다시 일터",
    "url": "https://www.gipax.kr/rejob/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "중소기업 지원 포털",
    "url": "https://ceo100portal.kr/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 54,
-     "name": "우측 홈 배너 47개",
-     "ok": false,
-     "info": "40"
-    }
-   ]
+   "fails": []
   }
  ],
- "at": "2026-12-21 20:39 KST",
+ "at": "2026-12-21 20:55 KST",
  "mode": "live",
- "pass": 6630,
+ "pass": 6700,
  "total": 6700,
- "fail": 70,
+ "fail": 0,
  "missing": []
 }
