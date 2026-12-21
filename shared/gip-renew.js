@@ -63,7 +63,8 @@
     [].forEach.call(D.querySelectorAll('header a[href^="#"], nav a[href^="#"], [role=navigation] a[href^="#"], .nav a[href^="#"], .menu a[href^="#"]'), function (a) {
       if (a.closest('[id^=gip-],#gbr,.gbw,footer')) return;
       var id = decodeURIComponent((a.getAttribute('href') || '').slice(1)); if (!id || id === 'top') return;
-      if (D.getElementById(id) || D.querySelector('[name="' + id.replace(/"/g, '') + '"]')) return;
+      var tg = D.getElementById(id) || D.querySelector('[name="' + id.replace(/"/g, '') + '"]');
+      if (tg && !(tg.closest && tg.closest('#gip-hub-pn'))) return; // 2026-12-22: 상단 허브 펼침 메뉴 안으로 옮겨진 대상은 본문에서 이동할 수 없으므로 메뉴에서 숨김
       var li = a.parentElement && a.parentElement.tagName === 'LI' && a.parentElement.children.length === 1 ? a.parentElement : null;
       rm(li || a);
     });
@@ -344,6 +345,28 @@
     if (t && reveal(t)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); setTimeout(function () { go(t); }, 30); }
   }, true);
   W.addEventListener('hashchange', hash);
+  // 2026-12-22 정밀 검증 C50: 메뉴를 누른 직후 공통 레이어가 간격·섹션을 늦게 정리하면 대상이 화면 밖으로 밀림 → 3초 동안 위치를 지켜 다시 맞춤
+  var watchT = null, watchUntil = 0, watchAt = 0, userMoved = false;
+  function keep(me) {
+    if (!watchT || watchT !== me) return;
+    if (userMoved || Date.now() > watchUntil) { watchT = null; return; }
+    if (watchT.isConnected && watchT.offsetParent !== null) { var r = watchT.getBoundingClientRect(); if (r.top < -5 || r.top > innerHeight * 0.5) watchT.scrollIntoView({ block: 'start' }); }
+    setTimeout(function () { keep(me); }, 150);
+  }
+  function nudge() { // 다른 스크립트가 도착 직후 화면을 옮기거나 위쪽 내용이 늘어나면 바로 다시 맞춤
+    var me = watchT; if (!me || userMoved || Date.now() > watchUntil || Date.now() - watchAt < 900) return;
+    if (me.isConnected && me.offsetParent !== null) { var r = me.getBoundingClientRect(); if (r.top < -5 || r.top > innerHeight * 0.5) me.scrollIntoView({ block: 'start' }); }
+  }
+  var rafK = 0; W.addEventListener('scroll', function () { if (!watchT || rafK) return; rafK = requestAnimationFrame(function () { rafK = 0; nudge(); }); }, { passive: true });
+  try { new ResizeObserver(function () { if (watchT) nudge(); }).observe(D.body || D.documentElement); } catch (x) {}
+  W.addEventListener('click', function () { watchT = null; }, true); // 다른 곳을 누르면 이전 대상 지키기 중단(상담 창 등 다른 동작과 겹치지 않게)
+  ['wheel', 'touchmove'].forEach(function (ev) { W.addEventListener(ev, function () { userMoved = true; }, { passive: true }); });
+  W.addEventListener('keydown', function (e) { if (/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key)) userMoved = true; });
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    var t; try { t = D.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); } catch (x) { return; } if (!t) return;
+    watchT = t; watchAt = Date.now(); watchUntil = watchAt + 3000; userMoved = false; var me = t; setTimeout(function () { keep(me); }, 300);
+  }, true);
 
   // 각 홈 첫 박스 맨 위 한 줄(대표 지시 2026-12-18)
   function topLine() {

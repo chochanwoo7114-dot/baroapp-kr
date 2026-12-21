@@ -7,7 +7,9 @@ import crypto from 'node:crypto';
 
 const SHARED = fs.readFileSync(new URL('../../shared/gip-shared.js', import.meta.url), 'utf8');
 const VER = (SHARED.match(/^\s*v(\d+\.\d+) /m) || [])[1] || '?';
-const URLS = [...SHARED.matchAll(/\["(https:\/\/[^"]+)", "--b1/g)].map(m => m[1]).filter((u, i, a) => a.indexOf(u) === i);
+// 2026-12-22: 패밀리 목록에서 빠졌지만 정밀 검증 100(sites24.json)의 24개 홈에 남아 있는 홈(핀게임)도 라이브 점검 — '라이브 결과 없음' 확인 필요 10건 해소
+const EXTRA = ['https://www.fingame.kr/'];
+const URLS = [...SHARED.matchAll(/\["(https:\/\/[^"]+)", "--b1/g)].map(m => m[1]).concat(EXTRA).filter((u, i, a) => a.indexOf(u) === i);
 // 라이브 주소 → 원본 저장소 파일 (대조용)
 const SRC = [
   [/^https:\/\/globalinvestpartner\.com\/$/, 'globalinvestpartner-com', 'index.html'],
