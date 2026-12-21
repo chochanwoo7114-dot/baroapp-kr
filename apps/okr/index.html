@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKR(목표·핵심결과) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="이번 분기 목표 한 문장과 숫자로 잴 핵심결과를 칸에 채우면 팀에 공유할 OKR 문서를 정리하고, 핵심결과가 숫자로 되어 있는지·개수가 적당한지·지금 몇 % 왔는지 점검해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/okr/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="OKR(목표·핵심결과) 만들기 — 설치 없이 바로"><meta property="og:description" content="이번 분기 목표 한 문장과 숫자로 잴 핵심결과를 칸에 채우면 팀에 공유할 OKR 문서를 정리하고, 핵심결과가 숫자로 되어 있는지·개수가 적당한지·지금 몇 % 왔는지 점검해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/okr/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OKR(목표·핵심결과) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/okr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="okr">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>OKR(목표·핵심결과) 만들기</h1><p>이번 분기 목표 한 문장과 숫자로 잴 핵심결과를 칸에 채우면 팀에 공유할 OKR 문서를 정리하고, 핵심결과가 숫자로 되어 있는지·개수가 적당한지·지금 몇 % 왔는지 점검해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="tm">팀·사람</label><input id="tm" value="마케팅팀"></div>
+<div class="field"><label for="pd">기간</label><input id="pd" value="2027년 1분기"></div></div>
+<div class="field"><label for="ob">목표(Objective) — 가슴 뛰는 한 문장</label><input id="ob" value="우리 브랜드를 동네 1등 단골 가게로 만든다"></div>
+<div class="field"><label for="kr">핵심결과(Key Results) — 한 줄에 하나: 지표 | 지금 값 | 목표 값 | 단위</label><textarea id="kr" style="min-height:110px">재방문 고객 수 | 120 | 200 | 명
+네이버 리뷰 평균 별점 | 4.3 | 4.7 | 점
+카카오 채널 친구 수 | 800 | 1500 | 명</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">OKR을 정리하는 문서 틀입니다. 0.7 안팎은 OKR을 쓰는 조직에서 흔히 쓰는 참고 기준일 뿐이며, 평가·보상 기준은 조직에서 정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function gen(){var o=$('out'),L=$('kr').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),warn=[],sum=0,cnt=0,txt='',ob=$('ob').value.trim();
+if(!ob)warn.push('목표 문장을 적어 주세요.');if(L.length<2||L.length>5)warn.push('핵심결과는 보통 2~5개가 알맞아요(지금 '+L.length+'개).');
+var rows=L.map(function(s,i){var p=s.split('|').map(function(x){return x.trim()}),nm=p[0]||'',cur=parseFloat((p[1]||'').replace(/,/g,'')),tg=parseFloat((p[2]||'').replace(/,/g,'')),u=p[3]||'',pr='';
+if(!isFinite(cur)||!isFinite(tg)){warn.push((i+1)+'번 핵심결과에 숫자(지금 값·목표 값)가 없어요.');}
+else if(tg===cur){warn.push((i+1)+'번은 목표 값이 지금 값과 같아요.');}
+else{pr=0;cnt++;}
+txt+='  KR'+(i+1)+'. '+nm+(isFinite(cur)&&isFinite(tg)?': '+cur.toLocaleString('ko-KR')+u+' → '+tg.toLocaleString('ko-KR')+u:'')+'\n';
+return '<tr><td>KR'+(i+1)+'</td><td>'+BARO.esc(nm)+'</td><td>'+(isFinite(cur)?BARO.esc(cur.toLocaleString('ko-KR')+u):'-')+'</td><td>'+(isFinite(tg)?BARO.esc(tg.toLocaleString('ko-KR')+u):'-')+'</td></tr>';}).join('');
+var doc=$('tm').value.trim()+' OKR · '+$('pd').value.trim()+'\n\nO. '+ob+'\n\n'+txt+'\n진행률 = (현재 값 − 시작 값) ÷ (목표 값 − 시작 값)\n매주 같은 요일에 숫자를 업데이트하고, 분기 말 0.7(70%) 안팎이면 도전적인 목표를 잘 세운 것으로 봅니다.';
+o.innerHTML='<div>'+BARO.esc($('tm').value.trim())+' · '+BARO.esc($('pd').value.trim())+'</div><div class="big">'+(warn.length?'⚠ 고칠 곳 '+warn.length+'개':'✅ 숫자로 잴 수 있는 OKR 완성')+'</div>'+
+(warn.length?'<div>'+warn.map(BARO.esc).join('<br>')+'</div>':'')+
+'<table><tr><th>#</th><th>핵심결과</th><th>시작</th><th>목표</th></tr>'+rows+'</table>'+
+'<pre style="white-space:pre-wrap;font:inherit;background:#fff;border-radius:10px;padding:14px;margin-top:10px">'+BARO.esc(doc)+'</pre>'+
+'<p>OKR을 이번 주 할 일로 쪼개려면 <a href="/apps/priority/">할 일 우선순위 정리</a>, 매주 진행 보고는 <a href="/apps/weekly/">주간 업무 보고 만들기</a>로 이어 가세요.</p>';
+window._r=$('pd').value.trim()+' OKR: '+ob+' (핵심결과 '+L.length+'개)';}
+['tm','pd','ob','kr'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 OKR(목표·핵심결과) 만들기 https://baroapp.kr/apps/okr/');};
+$('shareBtn').onclick=function(){BARO.share('OKR(목표·핵심결과) 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

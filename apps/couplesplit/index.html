@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부부·커플 생활비 나누기 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="두 사람의 월소득과 함께 쓰는 생활비를 넣으면 반반으로 낼 때와 소득 비율대로 낼 때 각자 얼마를 내고 얼마가 남는지 나란히 비교해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/couplesplit/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="부부·커플 생활비 나누기 계산기 — 설치 없이 바로"><meta property="og:description" content="두 사람의 월소득과 함께 쓰는 생활비를 넣으면 반반으로 낼 때와 소득 비율대로 낼 때 각자 얼마를 내고 얼마가 남는지 나란히 비교해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/couplesplit/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "부부·커플 생활비 나누기 계산기 — 바로앱", "url": "https://baroapp.kr/apps/couplesplit/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="couplesplit">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>부부·커플 생활비 나누기 계산기</h1><p>두 사람의 월소득과 함께 쓰는 생활비를 넣으면 반반으로 낼 때와 소득 비율대로 낼 때 각자 얼마를 내고 얼마가 남는지 나란히 비교해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="na">사람 1 이름</label><input id="na" value="나"></div>
+<div class="field"><label for="nb">사람 2 이름</label><input id="nb" value="짝꿍"></div></div>
+<div class="row2"><div class="field"><label for="a">사람 1 월소득(세후, 원)</label><input id="a" inputmode="numeric" value="4,000,000"></div>
+<div class="field"><label for="b">사람 2 월소득(세후, 원)</label><input id="b" inputmode="numeric" value="3,000,000"></div></div>
+<div class="field"><label for="e">함께 쓰는 생활비(월, 원)</label><input id="e" inputmode="numeric" value="2,000,000"><small>월세·관리비·식비·공과금·통신비처럼 같이 쓰는 돈</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">정답이 있는 방식이 아니라 대화를 돕기 위한 비교용 계산입니다. 저축·용돈·개인 빚 같은 항목을 어떻게 나눌지는 두 사람이 함께 정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var A=Math.max(0,BARO.num($('a').value)),B=Math.max(0,BARO.num($('b').value)),E=Math.max(0,BARO.num($('e').value)),na=BARO.esc($('na').value.trim()||'사람 1'),nb=BARO.esc($('nb').value.trim()||'사람 2'),o=$('out');
+if(!(A+B>0)){o.innerHTML='두 사람의 월소득을 넣어 주세요.';window._r='';return;}
+var ra=A/(A+B),pa=Math.round(E*ra),pb=E-pa,h=E/2,ha=Math.round(h),hb=E-ha;
+function pct(x,y){return y>0?(x/y*100).toFixed(1)+'%':'-'}
+o.innerHTML='<div>생활비 '+BARO.won(E)+' · 소득 비율 '+(ra*100).toFixed(1)+' : '+(100-ra*100).toFixed(1)+'</div><div class="big">'+na+' '+BARO.won(pa)+' · '+nb+' '+BARO.won(pb)+'</div>'+
+'<table><tr><th>방식</th><th>'+na+'</th><th>'+nb+'</th></tr>'+
+'<tr><td>소득 비율로 내기</td><td>'+BARO.won(pa)+'<br><small>소득의 '+pct(pa,A)+' · 남는 돈 '+BARO.won(A-pa)+'</small></td><td>'+BARO.won(pb)+'<br><small>소득의 '+pct(pb,B)+' · 남는 돈 '+BARO.won(B-pb)+'</small></td></tr>'+
+'<tr><td>반반 내기</td><td>'+BARO.won(ha)+'<br><small>소득의 '+pct(ha,A)+' · 남는 돈 '+BARO.won(A-ha)+'</small></td><td>'+BARO.won(hb)+'<br><small>소득의 '+pct(hb,B)+' · 남는 돈 '+BARO.won(B-hb)+'</small></td></tr></table>'+
+(E>A+B?'<div style="color:#B91C1C;font-weight:700">⚠ 생활비가 두 사람 소득 합계보다 많아요.</div>':'')+
+'<div style="margin-top:8px">소득 비율로 내면 두 사람 모두 소득의 같은 비율('+pct(E,A+B)+')을 내게 돼요. 반반과의 차이는 한 달 '+BARO.won(Math.abs(pa-ha))+'입니다.</div>'+
+'<p>남는 돈을 통장별로 나누려면 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 여럿이 낸 돈 정산은 <a href="/apps/dutchpay/">더치페이 정산 계산기</a>를 쓰세요.</p>';
+window._r='생활비 '+BARO.won(E)+' 소득 비율로 나누면 '+na+' '+BARO.won(pa)+', '+nb+' '+BARO.won(pb);}
+['na','nb','a','b','e'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 부부·커플 생활비 나누기 계산기 https://baroapp.kr/apps/couplesplit/');};
+$('shareBtn').onclick=function(){BARO.share('부부·커플 생활비 나누기 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

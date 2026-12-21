@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검색 결과 미리보기(제목·설명 길이 점검기) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="블로그·홈페이지의 제목과 설명(메타 설명)을 넣으면 검색 결과에 어떻게 보일지 미리 보여 주고, 글자 수와 화면 너비로 잘릴 위험이 있는지 점검합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/serp/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="검색 결과 미리보기(제목·설명 길이 점검기) — 설치 없이 바로"><meta property="og:description" content="블로그·홈페이지의 제목과 설명(메타 설명)을 넣으면 검색 결과에 어떻게 보일지 미리 보여 주고, 글자 수와 화면 너비로 잘릴 위험이 있는지 점검합니다."><meta property="og:url" content="https://baroapp.kr/apps/serp/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "검색 결과 미리보기(제목·설명 길이 점검기) — 바로앱", "url": "https://baroapp.kr/apps/serp/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="serp">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>검색 결과 미리보기(제목·설명 길이 점검기)</h1><p>블로그·홈페이지의 제목과 설명(메타 설명)을 넣으면 검색 결과에 어떻게 보일지 미리 보여 주고, 글자 수와 화면 너비로 잘릴 위험이 있는지 점검합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="u">주소</label><input id="u" value="https://baroapp.kr/apps/serp/"></div>
+<div class="field"><label for="t">제목(title)</label><input id="t" value="검색 결과 미리보기 — 제목·설명 길이 점검 | 바로앱"></div>
+<div class="field"><label for="d">설명(meta description)</label><textarea id="d" style="min-height:80px">검색 결과 미리보기로 블로그와 홈페이지 제목·설명이 검색 결과에서 잘리지 않는지 설치 없이 바로 확인하세요. 글자 수와 화면 너비를 함께 보여 줍니다.</textarea></div>
+<div class="field"><label for="kw">핵심 키워드(선택)</label><input id="kw" value="검색 결과 미리보기"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">검색 결과 모양을 흉내 낸 참고용 미리보기입니다. 실제로 보이는 제목·설명은 검색엔진이 정하며, 화면 크기와 기기에 따라 잘리는 위치가 달라집니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var cv=document.createElement('canvas').getContext('2d');function w(s,f){cv.font=f;return Math.round(cv.measureText(s).width);}
+function cut(s,f,max){if(w(s,f)<=max)return s;var x=s;while(x.length&&w(x+'…',f)>max)x=x.slice(0,-1);return x+'…';}
+function gen(){var u=$('u').value.trim(),t=$('t').value.trim(),d=$('d').value.replace(/\s+/g,' ').trim(),kw=$('kw').value.trim(),o=$('out'),TF='20px Arial, sans-serif',DF='14px Arial, sans-serif',TW=600,DW=920*2;
+var tw=w(t,TF),dw=w(d,DF),is=[];
+if(!t)is.push('제목이 비어 있어요.');else if(tw>TW)is.push('제목이 약 '+TW+'px보다 길어 뒤가 잘릴 수 있어요(지금 약 '+tw+'px).');else if(t.length<10)is.push('제목이 너무 짧아요. 무엇을 하는 페이지인지 담아 보세요.');
+if(!d)is.push('설명이 비어 있어요. 비어 있으면 검색엔진이 본문에서 아무 문장이나 가져가요.');else if(dw>DW)is.push('설명이 두 줄(약 '+DW+'px)을 넘어 잘릴 수 있어요.');else if(d.length<40)is.push('설명이 짧아요. 누구에게 무엇이 좋은지 한 문장 더 넣어 보세요.');
+if(kw){if(t.indexOf(kw)<0)is.push('제목에 핵심 키워드 "'+kw+'"가 없어요.');else if(t.indexOf(kw)>t.length/2)is.push('핵심 키워드를 제목 앞쪽으로 옮겨 보세요.');if(d&&d.indexOf(kw)<0)is.push('설명에 핵심 키워드가 없어요.');}
+var host=u.replace(/^https?:\/\//,'').replace(/\/$/,'').split('/').join(' › ');
+o.innerHTML='<div>제목 '+t.length+'자(약 '+tw+'px) · 설명 '+d.length+'자(약 '+dw+'px)</div><div class="big">'+(is.length?'⚠ 고칠 곳 '+is.length+'개':'✅ 잘리지 않을 길이예요')+'</div>'+
+'<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:10px 0;max-width:100%;overflow:hidden;font-family:Arial,sans-serif"><div style="font-size:13px;color:#4d5156;word-break:break-all">'+BARO.esc(host)+'</div><div style="font-size:20px;color:#1a0dab;line-height:1.3;margin:4px 0;word-break:keep-all">'+BARO.esc(cut(t,TF,TW))+'</div><div style="font-size:14px;color:#4d5156;line-height:1.55">'+BARO.esc(cut(d,DF,DW))+'</div></div>'+
+(is.length?'<div>'+is.map(BARO.esc).join('<br>')+'</div>':'')+
+'<p>길이 기준은 화면과 검색엔진에 따라 수시로 바뀌는 대략적인 값이에요. 제목 아이디어는 <a href="/apps/headline/">보도자료 제목 점검기</a>, 글 전체 점검은 <a href="/apps/blogcheck/">블로그 글 점검기</a>로 이어 보세요.</p>';
+window._r='검색 결과 미리보기: 제목 '+t.length+'자 · 설명 '+d.length+'자 — '+(is.length?'고칠 곳 '+is.length+'개':'잘리지 않을 길이');}
+['u','t','d','kw'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 검색 결과 미리보기(제목·설명 길이 점검기) https://baroapp.kr/apps/serp/');};
+$('shareBtn').onclick=function(){BARO.share('검색 결과 미리보기(제목·설명 길이 점검기) — 바로앱',window._r);};
+})();
+</script>
+</body></html>
