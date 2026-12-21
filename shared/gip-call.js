@@ -33,6 +33,7 @@
         '#gcd-side i{display:inline-block;font:900 10px/1 sans-serif;font-style:normal;background:#FF6B35;color:#fff;padding:3px 6px;border-radius:999px;margin-bottom:4px}' +
         '#gcd-side b{display:block;font-size:13.5px;font-weight:900;line-height:1.3;word-break:keep-all}' +
         '#gcd-side small{display:block;font-size:11.5px;font-weight:700;line-height:1.4;color:#DCEFF7;margin-top:3px;word-break:keep-all}' +
+        '#gsa-side{display:block;margin:0 4px 6px;padding:8px;border-radius:12px;text-decoration:none;color:#111;text-align:center;background:#F5B700;font-family:"Noto Sans KR",system-ui,sans-serif}#gsa-side b{display:block;font-size:13.5px;font-weight:900}#gsa-side small{display:block;font-size:11px;font-weight:700;line-height:1.35}@media(max-width:760px){#gip-qm:not(.sheet) #gsa-side{display:none}}@media print{#gsa-side{display:none}}' +
         '#gcd-side:hover{filter:brightness(1.1)}@media(min-width:761px){#gip-qm #gcd-side~ul{max-height:calc(100vh - 190px)!important}}' +
         '@media(max-width:760px){#gip-qm:not(.sheet) #gcd-side{display:none}}@media print{#gcd-bottom,#gcd-side{display:none}}';
       D.head.appendChild(st);
@@ -51,6 +52,7 @@
       var a = D.createElement('a'); a.id = 'gcd-side'; a.href = CD;
       a.innerHTML = '<img src="' + MK + '" alt="" width="34" height="34"><i>NEW</i><b>AI 전화상담원</b><small>GIP CALL DESK<br>무료로 만들어 보기</small>';
       var h = q.querySelector('.qh'); if (h && h.nextSibling) q.insertBefore(a, h.nextSibling); else q.insertBefore(a, q.firstChild);
+      if (!D.getElementById('gsa-side') && HERE.indexOf('/app/') < 0) { var ap = D.createElement('a'); ap.id = 'gsa-side'; ap.href = 'https://www.gipax.kr/app/?from=side'; ap.innerHTML = '<b>📱 GIP 슈퍼앱</b><small>모든 홈을 한 앱에서 · 무료 설치</small>'; a.parentNode.insertBefore(ap, a.nextSibling); }
       return true;
     }
     var n = 0, t = setInterval(function () { n++; var ok = D.body && bottom() && side(); if (ok || n > 40) clearInterval(t); }, 750);
@@ -59,7 +61,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load(cb) {
     if (KB) return cb();
-    fetch('https://baroapp.kr/shared/call-kb.json?v=42').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
+    fetch('https://baroapp.kr/shared/call-kb.json?v=43').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
   }
   function homeHere() {
     if (!KB) return null; var best = null, bl = 0;
