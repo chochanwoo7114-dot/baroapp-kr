@@ -290,9 +290,16 @@
   {
    "name": "마무리 준비 창구",
    "url": "https://www.gipax.kr/ending/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 26,
+     "name": "금지 표현 없음",
+     "ok": false,
+     "info": "['무조건 ']"
+    }
+   ]
   },
   {
    "name": "시니어 이음",
@@ -372,6 +379,41 @@
    "fails": []
   },
   {
+   "name": "입주 점검 도우미",
+   "url": "https://www.gipax.kr/precheck/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "상가 공실 해소",
+   "url": "https://www.gipax.kr/vacancy/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "임대인 장부",
+   "url": "https://www.gipax.kr/landlord/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "전세 안심 점검",
+   "url": "https://www.gipax.kr/jeonse/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "빚 길잡이",
+   "url": "https://bojo24.co.kr/debt/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
    "name": "중소기업 지원 포털",
    "url": "https://ceo100portal.kr/",
    "pass": 100,
@@ -379,10 +421,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-21 10:33 KST",
+ "at": "2026-12-21 14:38 KST",
  "mode": "live",
- "pass": 5400,
- "total": 5400,
- "fail": 0,
+ "pass": 5899,
+ "total": 5900,
+ "fail": 1,
  "missing": []
 }

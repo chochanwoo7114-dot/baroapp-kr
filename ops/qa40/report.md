@@ -1,6 +1,6 @@
-# GIP 54개 홈 검증 100 — 2026-12-21 10:33 KST (live)
+# GIP 59개 홈 검증 100 — 2026-12-21 14:38 KST (live)
 
-통과 5400/5400 · 실패 0
+통과 5899/5900 · 실패 1
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -45,7 +45,7 @@
 | [사장님 공부방](https://www.gipax.kr/ceoclass/) | 100/100 | - |
 | [GIP 콜데스크](https://www.gipax.kr/calldesk/) | 100/100 | - |
 | [부모님 안심](https://www.gipax.kr/ansim/) | 100/100 | - |
-| [마무리 준비 창구](https://www.gipax.kr/ending/) | 100/100 | - |
+| [마무리 준비 창구](https://www.gipax.kr/ending/) | 99/100 | 26. 금지 표현 없음 (['무조건 ']) |
 | [시니어 이음](https://www.gipax.kr/senior/) | 100/100 | - |
 | [시니어 친구 찾기](https://www.gipax.kr/friends/) | 100/100 | - |
 | [경력 이음](https://www.gipax.kr/seniorpro/) | 100/100 | - |
@@ -57,4 +57,9 @@
 | [기준지킴](https://www.gipax.kr/rulekeep/) | 100/100 | - |
 | [공공 AI 이음](https://www.gipax.kr/govai/) | 100/100 | - |
 | [빈집 이음](https://www.gipax.kr/binjip/) | 100/100 | - |
+| [입주 점검 도우미](https://www.gipax.kr/precheck/) | 100/100 | - |
+| [상가 공실 해소](https://www.gipax.kr/vacancy/) | 100/100 | - |
+| [임대인 장부](https://www.gipax.kr/landlord/) | 100/100 | - |
+| [전세 안심 점검](https://www.gipax.kr/jeonse/) | 100/100 | - |
+| [빚 길잡이](https://bojo24.co.kr/debt/) | 100/100 | - |
 | [중소기업 지원 포털](https://ceo100portal.kr/) | 100/100 | - |
