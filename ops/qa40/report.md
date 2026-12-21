@@ -1,6 +1,6 @@
-# GIP 59개 홈 검증 100 — 2026-12-21 14:49 KST (live)
+# GIP 59개 홈 검증 100 — 2026-12-21 15:01 KST (live)
 
-통과 5896/5900 · 실패 4
+통과 5900/5900 · 실패 0
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -15,12 +15,12 @@
 | [용돈학교](https://kidsmoneyai.com/) | 100/100 | - |
 | [보조24](https://bojo24.co.kr/) | 100/100 | - |
 | [정책자금](https://policyfund.co.kr/) | 100/100 | - |
-| [나홀로사장](https://intelcore.kr/solo/) | 99/100 | 67. 사이트 안 링크 열림(최대 40개) (['https://intelcore.kr/solo/books/preview/T01-F06-01.pdf']) |
+| [나홀로사장](https://intelcore.kr/solo/) | 100/100 | - |
 | [일손덜기](https://bizauto.co.kr/) | 100/100 | - |
 | [일터새단장](https://www.gipax.kr/) | 100/100 | - |
 | [밤낮상담원](https://www.gipax.kr/agentbuild) | 100/100 | - |
 | [콘텐츠방앗간](https://www.gipax.kr/content) | 100/100 | - |
-| [경력 책방](https://www.gipax.kr/creator) | 99/100 | 45. 같은 사이트 요청 4xx·5xx 없음(PC) (['503 https://www.gipax.kr/top5.js']) |
+| [경력 책방](https://www.gipax.kr/creator) | 100/100 | - |
 | [K-메디투어](https://www.gipax.kr/meditour) | 100/100 | - |
 | [삶의 신호](https://www.gipax.kr/lifesignal/) | 100/100 | - |
 | [뷰티수출관](https://www.gipax.kr/kbeauty) | 100/100 | - |
@@ -52,7 +52,7 @@
 | [시니어 배움터](https://www.gipax.kr/baeum/) | 100/100 | - |
 | [집 고쳐 살기](https://www.gipax.kr/safehome/) | 100/100 | - |
 | [돌봄 가족 지원](https://www.gipax.kr/carer/) | 100/100 | - |
-| [일하며 돌봄](https://www.gipax.kr/workcare/) | 98/100 | 36. 깨진 이미지 없음(PC) (['https://www.gipax.kr/workcare/mark.png']); 45. 같은 사이트 요청 4xx·5xx 없음(PC) (['503 https://www.gipax.kr/workcare/mark.png']) |
+| [일하며 돌봄](https://www.gipax.kr/workcare/) | 100/100 | - |
 | [돌봄센터 도우미](https://www.gipax.kr/carecenter/) | 100/100 | - |
 | [기준지킴](https://www.gipax.kr/rulekeep/) | 100/100 | - |
 | [공공 AI 이음](https://www.gipax.kr/govai/) | 100/100 | - |

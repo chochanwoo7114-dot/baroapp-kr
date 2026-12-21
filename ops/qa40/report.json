@@ -80,16 +80,9 @@
   {
    "name": "나홀로사장",
    "url": "https://intelcore.kr/solo/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 67,
-     "name": "사이트 안 링크 열림(최대 40개)",
-     "ok": false,
-     "info": "['https://intelcore.kr/solo/books/preview/T01-F06-01.pdf']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "일손덜기",
@@ -122,16 +115,9 @@
   {
    "name": "경력 책방",
    "url": "https://www.gipax.kr/creator",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 45,
-     "name": "같은 사이트 요청 4xx·5xx 없음(PC)",
-     "ok": false,
-     "info": "['503 https://www.gipax.kr/top5.js']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "K-메디투어",
@@ -353,22 +339,9 @@
   {
    "name": "일하며 돌봄",
    "url": "https://www.gipax.kr/workcare/",
-   "pass": 98,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 36,
-     "name": "깨진 이미지 없음(PC)",
-     "ok": false,
-     "info": "['https://www.gipax.kr/workcare/mark.png']"
-    },
-    {
-     "n": 45,
-     "name": "같은 사이트 요청 4xx·5xx 없음(PC)",
-     "ok": false,
-     "info": "['503 https://www.gipax.kr/workcare/mark.png']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "돌봄센터 도우미",
@@ -441,10 +414,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-21 14:49 KST",
+ "at": "2026-12-21 15:01 KST",
  "mode": "live",
- "pass": 5896,
+ "pass": 5900,
  "total": 5900,
- "fail": 4,
+ "fail": 0,
  "missing": []
 }
