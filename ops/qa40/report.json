@@ -295,20 +295,6 @@
    "fails": []
   },
   {
-   "name": "어르신 폰 도우미",
-   "url": "https://www.gipax.kr/phonehelp/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "재혼 준비",
-   "url": "https://www.gipax.kr/remarry/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
    "name": "시니어 이음",
    "url": "https://www.gipax.kr/senior/",
    "pass": 100,
@@ -316,8 +302,8 @@
    "fails": []
   },
   {
-   "name": "다시 봄",
-   "url": "https://www.gipax.kr/dasibom/",
+   "name": "시니어 친구 찾기",
+   "url": "https://www.gipax.kr/friends/",
    "pass": 100,
    "total": 100,
    "fails": []
@@ -337,13 +323,6 @@
    "fails": []
   },
   {
-   "name": "병원 동행",
-   "url": "https://www.gipax.kr/donghaeng/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
    "name": "집 고쳐 살기",
    "url": "https://www.gipax.kr/safehome/",
    "pass": 100,
@@ -351,7 +330,7 @@
    "fails": []
   },
   {
-   "name": "돌봄 가족 안부",
+   "name": "돌봄 가족 지원",
    "url": "https://www.gipax.kr/carer/",
    "pass": 100,
    "total": 100,
@@ -360,13 +339,6 @@
   {
    "name": "일하며 돌봄",
    "url": "https://www.gipax.kr/workcare/",
-   "pass": 100,
-   "total": 100,
-   "fails": []
-  },
-  {
-   "name": "치매 가족 지원 찾기",
-   "url": "https://www.gipax.kr/dfamily/",
    "pass": 100,
    "total": 100,
    "fails": []
@@ -386,6 +358,20 @@
    "fails": []
   },
   {
+   "name": "공공 AI 이음",
+   "url": "https://www.gipax.kr/govai/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "빈집 이음",
+   "url": "https://www.gipax.kr/binjip/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
    "name": "중소기업 지원 포털",
    "url": "https://ceo100portal.kr/",
    "pass": 100,
@@ -393,10 +379,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-21 08:48 KST",
+ "at": "2026-12-21 10:33 KST",
  "mode": "live",
- "pass": 5600,
- "total": 5600,
+ "pass": 5400,
+ "total": 5400,
  "fail": 0,
  "missing": []
 }

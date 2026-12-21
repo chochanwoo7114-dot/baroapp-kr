@@ -1,6 +1,6 @@
-# GIP 56개 홈 검증 100 — 2026-12-21 08:48 KST (live)
+# GIP 54개 홈 검증 100 — 2026-12-21 10:33 KST (live)
 
-통과 5600/5600 · 실패 0
+통과 5400/5400 · 실패 0
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -46,17 +46,15 @@
 | [GIP 콜데스크](https://www.gipax.kr/calldesk/) | 100/100 | - |
 | [부모님 안심](https://www.gipax.kr/ansim/) | 100/100 | - |
 | [마무리 준비 창구](https://www.gipax.kr/ending/) | 100/100 | - |
-| [어르신 폰 도우미](https://www.gipax.kr/phonehelp/) | 100/100 | - |
-| [재혼 준비](https://www.gipax.kr/remarry/) | 100/100 | - |
 | [시니어 이음](https://www.gipax.kr/senior/) | 100/100 | - |
-| [다시 봄](https://www.gipax.kr/dasibom/) | 100/100 | - |
+| [시니어 친구 찾기](https://www.gipax.kr/friends/) | 100/100 | - |
 | [경력 이음](https://www.gipax.kr/seniorpro/) | 100/100 | - |
 | [시니어 배움터](https://www.gipax.kr/baeum/) | 100/100 | - |
-| [병원 동행](https://www.gipax.kr/donghaeng/) | 100/100 | - |
 | [집 고쳐 살기](https://www.gipax.kr/safehome/) | 100/100 | - |
-| [돌봄 가족 안부](https://www.gipax.kr/carer/) | 100/100 | - |
+| [돌봄 가족 지원](https://www.gipax.kr/carer/) | 100/100 | - |
 | [일하며 돌봄](https://www.gipax.kr/workcare/) | 100/100 | - |
-| [치매 가족 지원 찾기](https://www.gipax.kr/dfamily/) | 100/100 | - |
 | [돌봄센터 도우미](https://www.gipax.kr/carecenter/) | 100/100 | - |
 | [기준지킴](https://www.gipax.kr/rulekeep/) | 100/100 | - |
+| [공공 AI 이음](https://www.gipax.kr/govai/) | 100/100 | - |
+| [빈집 이음](https://www.gipax.kr/binjip/) | 100/100 | - |
 | [중소기업 지원 포털](https://ceo100portal.kr/) | 100/100 | - |
