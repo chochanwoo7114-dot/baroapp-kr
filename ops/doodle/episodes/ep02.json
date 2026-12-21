@@ -1,0 +1,73 @@
+{
+ "no": 2,
+ "title": "장사는 되는데 통장은 텅? 가게 돈 새는 구멍 3가지",
+ "thumb": [
+  "장사는 되는데",
+  "통장은 왜 텅?"
+ ],
+ "thumb_sub": "구멍은 딱 3개",
+ "who": "직원 1~49명 가게·회사 사장님",
+ "why": "\"우리 가게 얘기네\" 공감 + 오늘 바로 막을 수 있는 3가지 약속",
+ "jar_labels": [
+  "① 세금 몫 먼저",
+  "② 운영비"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "가게 돈 새는 구멍 3",
+   "line": "장사는 잘되는데, 왜 통장엔 돈이 없을까요? 가게 돈 새는 구멍, 딱 세 가지입니다.",
+   "prompt_en": "shop owner stick figure shocked at empty wallet with moths",
+   "prompt_ko": "빈 지갑 위로 나방이 날아가고 깜짝 놀란 사장님 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "① 잊은 자동이체",
+   "line": "첫째, 잊고 있던 자동이체. 안 쓰는 부가서비스, 렌탈, 광고 요금이 매달 조용히 빠져나갑니다.",
+   "prompt_en": "phone with 5 service icons draining coins from a shop account",
+   "prompt_ko": "가게 통장 앱 아이콘 다섯 개에서 동전이 줄줄 새는 장면"
+  },
+  {
+   "kind": "sub2",
+   "label": "① 안 쓰면 바로 해지",
+   "line": "사업자 통장 자동이체 목록을 열고, 석 달 동안 안 쓴 건 바로 해지하세요.",
+   "prompt_en": "owner tapping phone, red X marks on unused services",
+   "prompt_ko": "사장님이 휴대폰으로 안 쓰는 자동이체를 지우는 장면"
+  },
+  {
+   "kind": "fly",
+   "label": "② 못 받은 외상값",
+   "line": "둘째, 받지 못한 외상값. 장부에만 적어 두고 미루면, 시간이 갈수록 받기 어려워집니다.",
+   "prompt_en": "coins flying away from sad shop owner",
+   "prompt_ko": "외상값 동전이 날아가 버리고 아쉬워하는 사장님"
+  },
+  {
+   "kind": "list",
+   "label": "② 외상 장부 한 장",
+   "line": "거래처별 외상값과 약속한 날짜를 한 장에 적고, 날짜가 지나면 바로 연락하세요.",
+   "prompt_en": "owner holding a receivables checklist paper",
+   "prompt_ko": "사장님이 거래처별 외상 목록 종이를 들고 가리키는 장면"
+  },
+  {
+   "kind": "cal",
+   "label": "③ 세금 달의 충격",
+   "line": "셋째, 세금 낼 돈을 따로 안 모으는 습관. 부가세 신고 때가 오면 한꺼번에 큰돈이 나갑니다.",
+   "prompt_en": "calendar filling up with blue tax blocks, shocked owner",
+   "prompt_ko": "달력 칸마다 세금 블록이 쌓이고 놀란 사장님"
+  },
+  {
+   "kind": "jars",
+   "label": "③ 세금 몫 먼저 떼기",
+   "line": "매출이 들어오는 날, 세금 몫부터 다른 통장에 옮기고 남은 돈으로 가게를 꾸리세요.",
+   "prompt_en": "two jars: tax jar fills first, then operating jar",
+   "prompt_ko": "세금 병이 먼저 차고 운영비 병이 뒤에 차는 장면"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 이체 목록",
+   "line": "오늘은 하나만 해 보세요. 자동이체 목록 열기. 다음 편은 경제 뉴스 1분 풀이, 금리와 내 대출 이자입니다. 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy owner waving, next episode sign",
+   "prompt_ko": "활짝 웃으며 손 흔드는 사장님과 다음 편 예고"
+  }
+ ]
+}

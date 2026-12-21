@@ -1,0 +1,23 @@
+[장면 1] 빈 지갑 위로 나방이 날아가고 깜짝 놀란 사장님 막대 인간
+PROMPT: shop owner stick figure shocked at empty wallet with moths, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 가게 통장 앱 아이콘 다섯 개에서 동전이 줄줄 새는 장면
+PROMPT: phone with 5 service icons draining coins from a shop account, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 사장님이 휴대폰으로 안 쓰는 자동이체를 지우는 장면
+PROMPT: owner tapping phone, red X marks on unused services, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 외상값 동전이 날아가 버리고 아쉬워하는 사장님
+PROMPT: coins flying away from sad shop owner, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 사장님이 거래처별 외상 목록 종이를 들고 가리키는 장면
+PROMPT: owner holding a receivables checklist paper, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 달력 칸마다 세금 블록이 쌓이고 놀란 사장님
+PROMPT: calendar filling up with blue tax blocks, shocked owner, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 세금 병이 먼저 차고 운영비 병이 뒤에 차는 장면
+PROMPT: two jars: tax jar fills first, then operating jar, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 활짝 웃으며 손 흔드는 사장님과 다음 편 예고
+PROMPT: happy owner waving, next episode sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
