@@ -31,7 +31,8 @@ const SRC = [
   [/^https:\/\/chochanwoo7114-dot\.github\.io\/gip-reserve\//, 'gip-reserve', 'index.html'],
 ];
 const GAP = 113; // 3cm
-const FAMN = URLS.filter(u => !/gipax\.kr\/growth\//.test(u)).length; // 패밀리 홈 수(모멘텀 안내 칸 제외)
+// 2026-12-23: EXTRA(패밀리 목록 밖 점검용 주소, 예: 핀게임)는 배너 칸 수에 넣지 않음 — 12-22 핀게임 추가 뒤 전 홈 '47/48' 오탐 정리
+const FAMN = URLS.filter(u => !/gipax\.kr\/growth\//.test(u) && !EXTRA.includes(u)).length; // 패밀리 홈 수(모멘텀 안내 칸 제외)
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 12);
 
 async function getText(u) { try { const r = await fetch(u, { headers: { 'cache-control': 'no-cache' } }); return r.ok ? await r.text() : null; } catch { return null; } }

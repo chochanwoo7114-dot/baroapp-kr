@@ -86,6 +86,7 @@
   // 2026-12-20 대표 지시: 각 컨테이너 상자와 띠 줄 사이 간격을 모두 1.5cm(56px)로
   var G15 = 56, TOPBAR = /^(gip-skip|gip-qroll|gip-roll|gip-en-bar|gip-flags|gip-hub|rn-top|gip-hubtop)$/;
   function vis(e) { var r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.height > 30 && r.width > 280 && c.display !== 'none' && c.visibility !== 'hidden' && c.position !== 'fixed' && c.position !== 'absolute' && c.position !== 'sticky'; }
+  function unp(e) { var c = getComputedStyle(e); return (c.backgroundColor === 'rgba(0, 0, 0, 0)' || c.backgroundColor === 'transparent') && c.backgroundImage === 'none' && !(parseFloat(c.borderTopWidth) > 0) && !(parseFloat(c.borderBottomWidth) > 0) && c.boxShadow === 'none'; }
   function isTop(e) { return TOPBAR.test(e.id || '') || e.tagName === 'HEADER' || /site-head|gnb|navbar/.test(e.className || ''); }
   function g15(parent, depth) {
     var kids = [].filter.call(parent.children, function (c) { return !/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(c.tagName) && vis(c); });
@@ -96,10 +97,12 @@
       if (isTop(a) || isTop(b) || a.contains(D.activeElement) && 0) continue;
       if (b.getBoundingClientRect().height < 30 || b.id === 'grn-help') continue;   // 이용 안내 · 고객 지원 상자 위는 5mm(대표 지시)
       var g = b.getBoundingClientRect().top - a.getBoundingClientRect().bottom;
-      if (Math.abs(g - G15) <= 2 || g < -2) continue;
+      // 2026-12-23: 바탕 없는 구역의 안쪽 여백(위·아래)도 눈에는 빈칸 → 목표 간격에서 빼서 '보이는 빈칸'이 3cm(113px)를 넘지 않게
+      var T = Math.max(16, G15 - (unp(a) ? parseFloat(getComputedStyle(a).paddingBottom) || 0 : 0) - (unp(b) ? parseFloat(getComputedStyle(b).paddingTop) || 0 : 0));
+      if (Math.abs(g - T) <= 2 || g < -2) continue;
       var mb = parseFloat(getComputedStyle(a).marginBottom) || 0;
       if (mb) { a.style.setProperty('margin-bottom', '0px', 'important'); a.setAttribute('data-g15', '1'); g = b.getBoundingClientRect().top - a.getBoundingClientRect().bottom; }
-      var mt = parseFloat(getComputedStyle(b).marginTop) || 0, nm = Math.round(mt + (G15 - g));
+      var mt = parseFloat(getComputedStyle(b).marginTop) || 0, nm = Math.round(mt + (T - g));
       if (nm < -40) continue;
       b.style.setProperty('margin-top', nm + 'px', 'important'); b.setAttribute('data-g15', '1');
     }
@@ -120,7 +123,7 @@
     var pt = n; for (var d = 0; d < 6 && !painted(pt); d++) { var fc = [].filter.call(pt.children, vis)[0]; if (!fc) break; pt = fc; }
     var g = pt.getBoundingClientRect().top - hb, mt = parseFloat(getComputedStyle(n).marginTop) || 0;
     var TG = /globalinvestpartner\.com$/.test(HOST) ? 38 : 19;   // 2026-12-22 대표 지시: 마크 띠 밑 큰 상자까지 1cm 이하(퀀텀 1cm, 나머지 5mm)
-    if (Math.abs(g - TG) > 2) { n.style.setProperty('margin-top', Math.round(mt + TG - g) + 'px', 'important'); n.setAttribute('data-g15', '1'); }
+    var nmt = Math.round(mt + TG - g); if (Math.abs(g - TG) > 2 && nmt <= 300) { n.style.setProperty('margin-top', nmt + 'px', 'important'); n.setAttribute('data-g15', '1'); }
     if (/globalinvestpartner\.com$/.test(HOST)) { var eb = D.getElementById('gip-en-bar'); if (eb && eb.parentNode === D.body) eb.style.setProperty('margin-top', '19px', 'important'); }   // 24개국 언어 띠 위 문구와 5mm
   }
 
@@ -161,7 +164,14 @@
     if (hd) capPair(hd, nextBlock(hd));
     var big = bigBox(); if (big && big.getBoundingClientRect().top + scrollY < 1000) { var pb = prevBlock(big); if (pb) capPair(pb, big); }
   }
-  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {} try { topGap(); } catch (e) {} try { cap1cm(); } catch (e) {} }
+  // 2026-12-23 버그 수정: 스크롤된 상태에서 topGap·cap1cm 을 돌리면 고정(sticky) 머리글 기준 좌표가 어긋나 본문 위에 수천 px 빈 여백이 생김(정밀검증 S44·S49).
+  // → 맨 위(scrollY≈0)일 때만 계산하고, 스크롤 중이면 맨 위로 돌아왔을 때 한 번 다시 계산. 위쪽 여백은 300px 를 넘게 늘리지 않음.
+  var topPending = false;
+  function atTop() { return (window.scrollY || D.documentElement.scrollTop || 0) < 3; }
+  function topFix() { try { topGap(); } catch (e) {} try { cap1cm(); } catch (e) {} }
+  function onTopScroll() { if (atTop()) { removeEventListener('scroll', onTopScroll); topPending = false; topFix(); } }
+  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {}
+    if (atTop()) topFix(); else if (!topPending) { topPending = true; addEventListener('scroll', onTopScroll, { passive: true }); } }
   function run() {
     try { topStrips(); } catch (e) {}
     try { under(); } catch (e) {}
