@@ -18,13 +18,14 @@
     } else if (e.filename) ev('js', e.filename, e.lineno);
   }, true);
 
-  var OFF = H === 'gipax.kr' && /^\/(lifesignal|pay|bugcatch|app)(\/|$)/.test(P); // 결제 심사 중인 화면·결제 센터·자기 자신·슈퍼앱(자체 목록) 제외
+  var OFF = H === 'gipax.kr' && /^\/(lifesignal|pay|bugcatch|bugzero|app)(\/|$)/.test(P); // 결제 심사 중인 화면·결제 센터·자기 자신·슈퍼앱(자체 목록) 제외
   if (OFF) return;
   var txt = '홈페이지에서 안 나오는 그림, 갈 곳 없는 링크, 휴대폰 화면 밀림 같은 33가지를 찾아 고치는 법을 알려 드립니다. 파일은 밖으로 보내지 않습니다.';
+  var Z = 'https://www.gipax.kr/bugzero/', ztxt = '느려진 PC, 안 되는 인터넷, 멈춘 프린터, 빨리 닳는 휴대폰 배터리까지 증상 40가지를 찾아 해결합니다. 윈도 PC 프로그램은 1만 원(부가세 포함)입니다.';
   function strip() {
     var a = D.createElement('aside'); a.id = 'gip-bug'; a.setAttribute('aria-label', '무료 상품 버그 지킴이');
     a.style.cssText = 'box-sizing:border-box;max-width:1120px;margin:18px auto;padding:16px 18px;border:1px solid #c6d0d9;border-left:6px solid #ffd23f;background:#fff;color:#1b2430;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px;line-height:1.6;text-align:left';
-    a.innerHTML = '<div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 지킴이 <span style="color:#0f7a43">무료</span></b><br><span style="color:#4a5767">' + txt + '</span></div><a href="' + U + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1b2430;color:#fff;font-weight:700;text-decoration:none">무료로 점검하기</a>';
+    a.innerHTML = '<div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 지킴이 <span style="color:#0f7a43">무료</span></b><br><span style="color:#4a5767">' + txt + '</span></div><a href="' + U + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1b2430;color:#fff;font-weight:700;text-decoration:none">무료로 점검하기</a><div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 파멸 <span style="color:#0f7a43">무료 찾기</span> · 프로그램 10,000원</b><br><span style="color:#4a5767">' + ztxt + '</span></div><a href="' + Z + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#c8102e;color:#fff;font-weight:700;text-decoration:none">증상 찾기</a>';
     return a;
   }
   function put(n) {
@@ -33,7 +34,8 @@
     if (g) {
       var c = D.createElement('div'); c.id = 'gip-bug'; c.className = 'gpr-c gpr-f';
       c.innerHTML = '<b>버그 지킴이</b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d">' + txt + '</div><a class="gpr-b" href="' + U + '">무료로 점검하기</a>';
-      var f = g.querySelectorAll('.gpr-f'); g.insertBefore(c, f.length ? f[f.length - 1].nextSibling : g.firstChild); return;
+      var f = g.querySelectorAll('.gpr-f'); g.insertBefore(c, f.length ? f[f.length - 1].nextSibling : g.firstChild);
+      var z = D.createElement('div'); z.className = 'gpr-c'; z.id = 'gip-bugzero'; z.innerHTML = '<b>버그 파멸 1인용</b><div class="gpr-p">10,000원</div><div class="gpr-v">부가세 포함 · 증상 찾기는 무료</div><div class="gpr-d">' + ztxt + '</div><a class="gpr-b" href="' + Z + '">증상 찾기·상품 보기</a>'; g.appendChild(z); return;
     }
     if (n < 4) return setTimeout(function () { put(n + 1); }, 1000); // 가격표가 늦게 그려지는 홈을 기다림
     var b = D.getElementById('gip-pricebox'), s = D.getElementById('shop'); 
