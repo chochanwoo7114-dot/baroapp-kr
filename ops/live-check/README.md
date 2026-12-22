@@ -1,6 +1,6 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-23 06:53 KST
+- 점검 시각: 2026-12-23 07:14 KST
 - 공통 레이어: v1.43
 - 통과: **0 / 49**
 
@@ -43,7 +43,7 @@
 | https://www.gipax.kr/landpension/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/npl/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/auction/ | ❌ | skip | 1280px 데스크 줄 수 7 |
-| https://www.gipax.kr/landplan/ | ❌ | skip | 1280px 데스크 줄 수 7 · 390px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/landplan/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/safety/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/together/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/stock/ | ❌ | skip | 1280px 데스크 줄 수 7 |
