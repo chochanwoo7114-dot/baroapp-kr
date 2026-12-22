@@ -87,6 +87,8 @@ async function view(browser, u, w) {
     const rail = document.getElementById('gbr');
     return { shared: window.__gipShared || null, desk: g.length, deskRows: rows, rail: rail ? rail.querySelectorAll('li').length : 0,
       saju: !!document.getElementById('gip-saju') || /lifesignal/.test(location.pathname), overflow: document.documentElement.scrollWidth > innerWidth + 1,
+      // 2026-12-23: 가로 넘침 원인 추적용 — 화면 오른쪽 밖으로 나간 요소(스크롤 상자 안쪽 제외) 최대 5개 기록
+      ovEl: document.documentElement.scrollWidth > innerWidth + 1 ? [...document.querySelectorAll('body *')].filter(e => { const q = e.getBoundingClientRect(); if (!(q.right > innerWidth + 1 && q.width > 0) || getComputedStyle(e).position === 'fixed') return false; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== 'visible') return false; } return true; }).slice(0, 5).map(e => e.tagName + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + ' r=' + Math.round(e.getBoundingClientRect().right)) : [],
       title: document.title.slice(0, 60) };
   });
   await pg.evaluate(async () => { const im = [...document.images]; im.forEach(i => { i.loading = 'eager'; }); await Promise.race([Promise.all(im.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]); });
