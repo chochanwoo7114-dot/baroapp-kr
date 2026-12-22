@@ -283,9 +283,34 @@
   {
    "name": "재고현금",
    "url": "https://www.gipax.kr/stock/",
-   "pass": 100,
+   "pass": 96,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 46,
+     "name": "같은 사이트 요청 4xx·5xx 없음(휴대폰)",
+     "ok": false,
+     "info": "['503 https://www.gipax.kr/stock/']"
+    },
+    {
+     "n": 59,
+     "name": "휴대폰 하단 바로가기 바",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 84,
+     "name": "휴대폰 h1 보임",
+     "ok": false,
+     "info": "0"
+    },
+    {
+     "n": 85,
+     "name": "PC·휴대폰 같은 제목",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "반나절임원",
@@ -470,10 +495,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-23 02:50 KST",
+ "at": "2026-12-23 08:38 KST",
  "mode": "live",
- "pass": 6700,
+ "pass": 6696,
  "total": 6700,
- "fail": 0,
+ "fail": 4,
  "missing": []
 }
