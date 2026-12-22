@@ -1,6 +1,6 @@
-# GIP 67개 홈 검증 100 — 2026-12-23 08:38 KST (live)
+# GIP 67개 홈 검증 100 — 2026-12-23 08:49 KST (live)
 
-통과 6696/6700 · 실패 4
+통과 6700/6700 · 실패 0
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -44,7 +44,7 @@
 | [땅 개발 소식 확인소](https://www.gipax.kr/landplan/) | 100/100 | - |
 | [안전도움](https://www.gipax.kr/safety/) | 100/100 | - |
 | [함께사요](https://www.gipax.kr/together/) | 100/100 | - |
-| [재고현금](https://www.gipax.kr/stock/) | 96/100 | 46. 같은 사이트 요청 4xx·5xx 없음(휴대폰) (['503 https://www.gipax.kr/stock/']); 59. 휴대폰 하단 바로가기 바; 84. 휴대폰 h1 보임 (0); 85. PC·휴대폰 같은 제목 |
+| [재고현금](https://www.gipax.kr/stock/) | 100/100 | - |
 | [반나절임원](https://www.gipax.kr/halfday/) | 100/100 | - |
 | [수출길](https://www.gipax.kr/export/) | 100/100 | - |
 | [평판도움](https://www.gipax.kr/review/) | 100/100 | - |
