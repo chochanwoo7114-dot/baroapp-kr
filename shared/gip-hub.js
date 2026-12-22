@@ -1475,8 +1475,6 @@
     at.parentNode.insertBefore(d, at);
     })(K); } catch (x) {}
   }
-  var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   // 3-1 업그레이드(2026-12-22): 키즈머니 '나이별 출발점' — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261222_kids_n2.js)
   function gx1222k() { var K = HK;
     try { (function (K) {
@@ -1518,7 +1516,210 @@
 
     })(K); } catch (x) {}
   }
+  // 벤처 성장 엔진 1223: 비즈오토 정부 지원사업 확인 6단계(+GIP-AITX AI 바우처)·하루 30분 돌려받기, GIP-AITX AI 비용 계산기, 에이전트빌드 견적 기준·월간 유지보수 점검표 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261223_*.js)
+  function gx1223() { var K = HK;
+    try { (function (K) {
+    // 비즈오토 × 티오더 #8 '정부 지원금(정책자금) 연계 도입' (2026-12-23, 100일 작전 10일차 집중 홈 '정책자금'과 연결)
+    // + GIP-AITX 로 퍼뜨림: #4 '정부 AI 바우처 안내' · 독자 6 '정부 AI 바우처 안내'
+    // 금액·선정 여부는 적지 않습니다(지어낸 숫자 없음). 체크 표시는 이 기기에만 저장하고 어디에도 보내지 않습니다.
+    var CFG = {
+      'bizauto.co.kr': { id: 'gx-ba-gov', key: 'gxBaGov', c: '#c2410c', bg: '#fff7ed', bd: '#fed7aa',
+        t: '🏛️ 자동화 도입, 정부 지원사업부터 확인하는 6단계',
+        s: '자동화 도구·기기 도입에 쓸 수 있는 정부 지원사업이 해마다 공고됩니다. 사업 이름·조건·지원 범위는 해마다 바뀌니, 아래 순서대로 공고문에서 직접 확인하세요.',
+        L: [['자동화할 업무 1개와 필요한 도구를 정한다', '비즈오토 위 순위표에서 맨 위 업무부터'],
+            ['우리 회사 구분을 확인한다(소상공인·중소기업, 업종, 업력)', '사업자등록증·소상공인확인서 기준'],
+            ['기업마당에서 \'자동화\'·\'스마트\'·\'디지털\'로 공고를 찾는다', '기업마당(bizinfo.go.kr)'],
+            ['소상공인이면 스마트상점·디지털 전환 지원 공고를 확인한다', '소상공인시장진흥공단·소상공인24'],
+            ['제조 현장이면 스마트공장(스마트제조) 지원 공고를 확인한다', '중소벤처기업부·스마트제조혁신추진단'],
+            ['도입 자금이 더 필요하면 정책자금 자가 진단을 해 본다', '정책자금 홈(policyfund.co.kr)']],
+        nx: ['정책자금 자가 진단으로 이어 가기', 'https://policyfund.co.kr/'] },
+      'gipax.kr': { id: 'gx-ax-gov', key: 'gxAxGov', c: '#1d4ed8', bg: '#eff6ff', bd: '#bfdbfe',
+        t: '🏛️ AI 도입 정부 지원(AI 바우처 등) 확인 6단계',
+        s: 'AI 솔루션 도입 비용 일부를 돕는 정부 사업(AI 바우처 등)이 해마다 공고됩니다. 시행 여부·조건·지원 범위는 해마다 바뀌니 공고문에서 직접 확인하세요.',
+        L: [['AI로 바꿀 업무 1개(시범 과제)를 정한다', '위 \'작은 시범 과제 고르기\' 활용'],
+            ['우리 회사 구분을 확인한다(중소기업·업종·매출 규모)', '사업자등록증·재무제표 기준'],
+            ['정보통신산업진흥원(NIPA) AI 바우처 공고를 확인한다', '정보통신산업진흥원 누리집·기업마당'],
+            ['기업마당에서 \'AI\'·\'디지털 전환\'으로 다른 공고도 찾는다', '기업마당(bizinfo.go.kr)'],
+            ['공고문의 \'공급기업\'·\'수요기업\' 조건과 자부담 여부를 확인한다', '해당 공고문'],
+            ['도입 자금이 더 필요하면 정책자금 자가 진단을 해 본다', '정책자금 홈(policyfund.co.kr)']],
+        nx: ['정책자금 자가 진단으로 이어 가기', 'https://policyfund.co.kr/'] }
+    };
+    var C = CFG[K]; if (!C || document.getElementById(C.id)) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var S = {}; try { S = JSON.parse(localStorage.getItem(C.key) || '{}') || {}; } catch (x) { S = {}; }
+    var d = document.createElement('section'); d.id = C.id; d.setAttribute('aria-labelledby', C.id + '-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    function draw() {
+      var n = 0, h = '<div style="border:1px solid ' + C.bd + ';background:' + C.bg + ';border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="' + C.id + '-h" style="font-size:18px;margin:0 0 4px;color:' + C.c + '">' + C.t + '</h2>' +
+        '<p style="font-size:14px;color:#475569;margin:0 0 8px">' + C.s + '</p><ol style="list-style:none;margin:0;padding:0">';
+      for (var i = 0; i < C.L.length; i++) { if (S[i]) n++;
+        h += '<li style="background:#fff;border:1px solid ' + C.bd + ';border-radius:10px;padding:8px 10px;margin:0 0 6px"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14.5px">' +
+          '<input type="checkbox" data-i="' + i + '"' + (S[i] ? ' checked' : '') + ' style="width:20px;height:20px;margin-top:2px;flex:none">' +
+          '<span><b>' + (i + 1) + '. ' + C.L[i][0] + '</b><br><span style="font-size:13px;color:#64748b">확인처: ' + C.L[i][1] + '</span></span></label></li>';
+      }
+      h += '</ol><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><b aria-live="polite" style="font-size:14px;color:' + C.c + '">확인한 단계 ' + n + ' / ' + C.L.length + '</b>' +
+        '<a href="' + C.nx[1] + '" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:' + C.c + ';color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + C.nx[0] + ' →</a></div>' +
+        '<div style="margin-top:6px;font-size:12.5px;color:#64748b">지원 여부·금액은 각 기관 심사와 공고에 따릅니다. 이 목록은 확인 순서 안내이며 선정을 약속하지 않습니다. 체크 표시는 이 기기에만 저장됩니다.</div></div>';
+      d.innerHTML = h;
+    }
+    draw();
+    d.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'); if (t.checked) S[i] = 1; else delete S[i]; try { localStorage.setItem(C.key, JSON.stringify(S)); } catch (x) {} draw(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 비즈오토 독자 시스템 9 '사장님 하루 30분 돌려받기 계획' (2026-12-23)
+    // 사장님이 직접 적은 '지금 걸리는 분'과 '줄일 목표 분'으로만 계산합니다(지어낸 절감 수치 없음). 이 기기에만 저장합니다.
+    if (K !== 'bizauto.co.kr' || document.getElementById('gx-ba-30')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var T = [['주문·예약 확인과 답장', '자주 묻는 질문 답장 견본 만들어 두기'], ['거래명세서·영수증 정리', 'PDF·사진을 엑셀로 한 번에 옮기기'],
+      ['매출·지출 장부 입력', '카드·계좌 내역 내려받아 한 번에 붙이기'], ['재고·발주 확인', '최소 재고 칸을 정해 두고 그 아래만 보기'],
+      ['직원 근무표·연락', '고정 근무표 견본 + 바뀐 날만 알리기'], ['블로그·SNS 올리기', '한 번에 일주일 치 써 두고 예약 올리기'],
+      ['세금계산서·청구서 발행', '거래처별 견본 저장해 두고 복사'], ['메일·문자 공지', '공지 문장 견본 3개 만들어 두기']];
+    var SK = 'gxBa30', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    var d = document.createElement('section'); d.id = 'gx-ba-30'; d.setAttribute('aria-labelledby', 'gx-ba-30-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var IN = 'width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;font:inherit;font-size:15px;min-height:40px';
+    var h = '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ba-30-h" style="font-size:18px;margin:0 0 4px;color:#9a3412">⏳ 사장님 하루 30분 돌려받기 계획</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">매일 하는 일마다 <b>지금 걸리는 분</b>과 <b>줄이고 싶은 목표 분</b>을 적어 보세요. 줄일 시간을 더해 하루 30분 목표까지 얼마 남았는지 보여 드리고, 줄이는 방법 한 가지씩을 붙여 드립니다.</p>';
+    for (var i = 0; i < T.length; i++) {
+      var v = S[i] || {};
+      h += '<div style="background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;margin:0 0 6px"><b style="font-size:14.5px">' + T[i][0] + '</b>' +
+        '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:4px">' +
+        '<label style="font-size:12.5px;color:#64748b">지금 하루 몇 분<input data-i="' + i + '" data-k="a" type="number" min="0" max="600" inputmode="numeric" value="' + (v.a || '') + '" style="' + IN + '"></label>' +
+        '<label style="font-size:12.5px;color:#64748b">줄인 뒤 목표 분<input data-i="' + i + '" data-k="b" type="number" min="0" max="600" inputmode="numeric" value="' + (v.b === undefined ? '' : v.b) + '" style="' + IN + '"></label></div>' +
+        '<div data-tip="' + i + '" style="font-size:13px;color:#9a3412;margin-top:4px"></div></div>';
+    }
+    h += '<div id="gx-ba-30-out" aria-live="polite" style="margin-top:8px;font-size:15px"></div>' +
+      '<div style="margin-top:6px;font-size:12.5px;color:#64748b">입력한 숫자는 이 기기에만 저장되고 어디에도 보내지 않습니다. 줄이는 방법은 일반적인 예시입니다.</div></div>';
+    d.innerHTML = h;
+    function calc() {
+      var sum = 0, cnt = 0;
+      for (var i = 0; i < T.length; i++) {
+        var v = S[i] || {}, a = +v.a || 0, b = v.b === undefined || v.b === '' ? a : +v.b, g = Math.max(0, a - b), tip = d.querySelector('[data-tip="' + i + '"]');
+        if (g > 0) { sum += g; cnt++; tip.textContent = '→ 하루 ' + g + '분 줄이기 · 방법: ' + T[i][1]; } else tip.textContent = '';
+      }
+      var left = Math.max(0, 30 - sum), w = Math.min(100, Math.round(sum / 30 * 100));
+      d.querySelector('#gx-ba-30-out').innerHTML = '<div style="height:12px;background:#ffedd5;border-radius:999px;overflow:hidden"><div style="height:12px;width:' + w + '%;background:#ea580c"></div></div>' +
+        '<b style="color:#9a3412">계획한 일 ' + cnt + '개 · 하루 ' + sum + '분 돌려받기</b> ' + (left ? '— 30분까지 ' + left + '분 남았어요.' : '— 30분 목표를 채웠어요. 맨 위 일부터 이번 주에 바꿔 보세요.');
+    }
+    calc();
+    d.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'), k = t.getAttribute('data-k'); S[i] = S[i] || {}; if (t.value === '') delete S[i][k]; else S[i][k] = Math.max(0, Math.min(600, +t.value || 0)); try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} calc(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // GIP-AITX 독자 시스템 9 'AI 비용 계산기' + × 리벨리온 #9 '적은 비용으로 쓰는 AI 구성' (2026-12-23)
+    // 요금은 회사가 직접 넣습니다(기본값·예시 요금 없음 — 지어낸 숫자 없음). 입력값은 이 기기에만 저장합니다.
+    if (K !== 'gipax.kr' || document.getElementById('gx-ax-cost')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var F = [['n', '쓰는 사람 수(명)'], ['p', '1인당 월 구독료(원)'], ['u', '추가 사용료·월(원, 없으면 0)'], ['o', '처음 한 번 드는 설정·교육비(원)'], ['hr', '한 달에 줄어드는 시간(시간, 예상)'], ['w', '시간당 인건비(원)']];
+    var TIP = ['꼭 매일 쓰는 사람만 유료 자리를 주고, 나머지는 무료 요금제로 시작', '무료·체험 기간에 시범 과제 1개로 먼저 써 보기', '같은 기능 도구가 두 개 이상이면 하나로 정리', '연간 결제·팀 요금제 조건을 공급사 안내에서 비교', '사용량 상한(월 한도)을 정해 두고 매달 확인', '한 달 써 보고 실제로 줄어든 시간을 기록해 계속 쓸지 결정'];
+    var SK = 'gxAxCost', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    var d = document.createElement('section'); d.id = 'gx-ax-cost'; d.setAttribute('aria-labelledby', 'gx-ax-cost-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var IN = 'width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;font:inherit;font-size:15px;min-height:40px';
+    var h = '<div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ax-cost-h" style="font-size:18px;margin:0 0 4px;color:#1e3a8a">🧮 AI 비용 계산기 — 적게 쓰고 크게 얻는 구성</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">견적서나 공급사 안내에 있는 요금을 넣으면 한 달·첫해 비용과 1인당 비용을 계산합니다. 줄어드는 시간을 넣으면 인건비로 바꿔 나란히 보여 드립니다.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">';
+    for (var i = 0; i < F.length; i++) h += '<label style="font-size:12.5px;color:#475569">' + F[i][1] + '<input data-k="' + F[i][0] + '" type="number" min="0" inputmode="numeric" value="' + (S[F[i][0]] === undefined ? '' : S[F[i][0]]) + '" style="' + IN + '"></label>';
+    h += '</div><div id="gx-ax-cost-out" aria-live="polite" style="margin-top:10px"></div>' +
+      '<details style="margin-top:8px;background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:700;color:#1e3a8a;min-height:32px">💡 적은 비용으로 쓰는 AI 구성 6가지</summary><ol style="margin:6px 0 0;padding-left:20px;font-size:14px">';
+    for (var j = 0; j < TIP.length; j++) h += '<li>' + TIP[j] + '</li>';
+    h += '</ol></details><div style="margin-top:6px;font-size:12.5px;color:#64748b">계산은 입력한 숫자로만 합니다. 세금·환율·요금 변경은 반영하지 않으니 공급사 견적을 함께 확인하세요. 입력값은 이 기기에만 저장됩니다.</div></div>';
+    d.innerHTML = h;
+    function won(v) { return Math.round(v).toLocaleString('ko-KR') + '원'; }
+    function calc() {
+      var n = +S.n || 0, p = +S.p || 0, u = +S.u || 0, o = +S.o || 0, hr = +S.hr || 0, w = +S.w || 0, m = n * p + u, out = d.querySelector('#gx-ax-cost-out');
+      if (!m && !o) { out.innerHTML = '<span style="font-size:13.5px;color:#64748b">사람 수와 1인당 월 구독료부터 넣어 보세요.</span>'; return; }
+      var r = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">' +
+        '<div style="background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 10px"><span style="font-size:12.5px;color:#64748b">한 달 비용</span><br><b style="font-size:17px;color:#1e3a8a">' + won(m) + '</b></div>' +
+        '<div style="background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 10px"><span style="font-size:12.5px;color:#64748b">첫해 비용(12달+처음 비용)</span><br><b style="font-size:17px;color:#1e3a8a">' + won(m * 12 + o) + '</b></div>' +
+        '<div style="background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 10px"><span style="font-size:12.5px;color:#64748b">1인당 한 달</span><br><b style="font-size:17px;color:#1e3a8a">' + (n ? won(m / n) : '-') + '</b></div></div>';
+      if (hr && w) { var v = hr * w; r += '<p style="margin:8px 0 0;font-size:14px">줄어드는 시간을 인건비로 바꾸면 한 달 <b>' + won(v) + '</b> — 한 달 비용과 ' + (v >= m ? '<b style="color:#047857">같거나 더 큽니다</b>.' : '<b style="color:#b45309">아직 작습니다</b>. 아래 구성 팁으로 비용을 줄이거나 시범 과제를 바꿔 보세요.') + ' (예상 시간 기준, 실제 효과는 써 본 뒤 기록으로 확인)</p>'; }
+      out.innerHTML = r;
+    }
+    calc();
+    d.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.getAttribute('data-k')) return; var k = t.getAttribute('data-k'); if (t.value === '') delete S[k]; else S[k] = Math.max(0, +t.value || 0); try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} calc(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 에이전트빌드 독자 시스템 9 '견적 기준 공개' (2026-12-23) — 약점 '가격 이해가 어려움'을 '견적이 정해지는 기준 공개'로 전환
+    // 금액은 적지 않습니다(가격 안내는 기존 페이지 그대로). 고른 내용은 이 기기에서 복사만 하고 어디에도 보내지 않습니다.
+    if (K !== 'gipax.kr/agentbuild' || document.getElementById('gx-ab-quote')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var Q = [
+      ['상담원이 맡을 일', ['자주 묻는 질문 답변', '예약·주문 접수', '상담 내용 정리·전달', '여러 가지를 함께']],
+      ['답할 때 쓸 자료', ['자료 없음(새로 정리)', '안내문·FAQ 문서 있음', '홈페이지·상품 목록 있음']],
+      ['손님을 만나는 곳(채널)', ['홈페이지 1곳', '메신저 1곳', '홈페이지+메신저 등 2곳 이상']],
+      ['연결할 우리 회사 도구', ['없음', '예약·주문표 1개', '2개 이상(장부·예약·고객 목록 등)']],
+      ['쓰는 말', ['한국어', '한국어+외국어 1개', '외국어 2개 이상']],
+      ['만든 뒤 관리', ['직접 관리', '월 유지보수 함께 상의']]
+    ];
+    var d = document.createElement('section'); d.id = 'gx-ab-quote'; d.setAttribute('aria-labelledby', 'gx-ab-quote-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ab-quote-h" style="font-size:18px;margin:0 0 4px;color:#115e59">📐 견적은 이렇게 정해집니다 — 6가지 기준</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">AI 상담원 제작 견적은 아래 6가지에 따라 달라집니다. 우리 회사에 맞는 것을 고르면 <b>견적 문의 때 붙여 넣을 요약</b>이 만들어져, 같은 설명을 여러 번 하지 않아도 됩니다. 오른쪽(아래)으로 갈수록 준비·연결할 것이 많아집니다.</p>';
+    for (var i = 0; i < Q.length; i++) {
+      h += '<fieldset style="border:1px solid #99f6e4;background:#fff;border-radius:10px;padding:8px 10px;margin:0 0 6px"><legend style="font-weight:700;font-size:14.5px;padding:0 4px">' + (i + 1) + '. ' + Q[i][0] + '</legend><div style="display:flex;gap:6px;flex-wrap:wrap">';
+      for (var j = 0; j < Q[i][1].length; j++) h += '<label style="display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border:1px solid #ccfbf1;border-radius:999px;font-size:14px;cursor:pointer"><input type="radio" name="gx-ab-q' + i + '" value="' + j + '">' + Q[i][1][j] + '</label>';
+      h += '</div></fieldset>';
+    }
+    h += '<div id="gx-ab-quote-out" aria-live="polite" style="margin-top:8px"></div><button type="button" data-copy style="margin-top:6px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:#0d9488;color:#fff;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer">요약 복사하기</button>' +
+      '<div style="margin-top:6px;font-size:12.5px;color:#64748b">이 상자는 견적이 정해지는 기준을 알려 드리는 안내이며 금액을 약속하지 않습니다. 정확한 견적은 상담 후 서면으로 드립니다. 회사 이름·연락처는 여기에 적지 마세요.</div></div>';
+    d.innerHTML = h;
+    function sum() {
+      var lines = [], n = 0;
+      for (var i = 0; i < Q.length; i++) { var c = d.querySelector('input[name="gx-ab-q' + i + '"]:checked'); if (c) { n++; lines.push('- ' + Q[i][0] + ': ' + Q[i][1][+c.value]); } }
+      return { n: n, t: '[에이전트빌드 견적 문의 요약]\n' + lines.join('\n') };
+    }
+    function show() { var s = sum(), o = d.querySelector('#gx-ab-quote-out'); o.innerHTML = s.n ? '<pre style="white-space:pre-wrap;margin:0;background:#fff;border:1px dashed #5eead4;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px">' + s.t.replace(/</g, '&lt;') + '</pre><span style="font-size:13px;color:#115e59">고른 기준 ' + s.n + ' / ' + Q.length + '</span>' : '<span style="font-size:13.5px;color:#64748b">기준을 하나씩 골라 보세요.</span>'; }
+    show();
+    d.addEventListener('change', show);
+    d.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-copy]') : null; if (!b) return;
+      var t = sum().t; function ok() { b.textContent = '복사했어요 ✓'; setTimeout(function () { b.textContent = '요약 복사하기'; }, 1800); }
+      try { navigator.clipboard.writeText(t).then(ok, function () { window.prompt('아래 내용을 복사하세요', t); }); } catch (x) { window.prompt('아래 내용을 복사하세요', t); }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 에이전트빌드 독자 시스템 5 '유지보수 점검표' (2026-12-23) — 만든 AI 상담원을 매달 스스로 점검하는 8가지
+    // 체크는 달마다 새로 시작하고, 이 기기에만 저장합니다(어디에도 보내지 않음).
+    if (K !== 'gipax.kr/agentbuild' || document.getElementById('gx-ab-care')) return;
+    var at = document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at) return;
+    var L = [['가격·영업시간·연락처가 바뀌었으면 상담원 자료도 고쳤다', '틀린 안내는 손님 불만으로 이어지기 쉽습니다'],
+      ['이번 달 상담 기록에서 \'답을 못 한 질문\' 5개를 찾아 답을 추가했다', '모르는 질문이 다음 달 자료가 됩니다'],
+      ['자주 묻는 질문 10개를 직접 물어 답이 맞는지 확인했다', '사람이 직접 시험해 보는 것이 기본'],
+      ['사람 직원에게 넘기는 길(전화·메시지)이 잘 열리는지 확인했다', '상담원이 못 푸는 일은 사람에게'],
+      ['상담 기록에 손님 개인정보가 필요 이상 남지 않게 정리했다', '보관 기간과 지우는 날을 정해 두기'],
+      ['관리자 계정 비밀번호·접근 권한을 점검했다(퇴사자 정리)', '권한은 필요한 사람에게만'],
+      ['새 상품·행사·휴무 안내를 상담원 자료에 넣었다', '행사 끝나면 바로 빼기'],
+      ['손님 반응(잘 풀렸다·불편했다)을 한 줄 메모로 남겼다', '다음 달 고칠 점 1가지 정하기']];
+    var now = new Date(), M = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    var SK = 'gxAbCare', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    if (S.m !== M) S = { m: M, c: {} };
+    var d = document.createElement('section'); d.id = 'gx-ab-care'; d.setAttribute('aria-labelledby', 'gx-ab-care-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    function draw() {
+      var n = 0, h = '<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="gx-ab-care-h" style="font-size:18px;margin:0 0 4px;color:#115e59">🛠️ AI 상담원 월간 유지보수 점검표 (' + M + ')</h2>' +
+        '<p style="font-size:14px;color:#475569;margin:0 0 8px">상담원은 만든 뒤가 더 중요합니다. 한 달에 한 번, 아래 8가지만 확인해도 틀린 안내와 보안 사고를 줄이는 데 도움이 됩니다. 달이 바뀌면 체크가 새로 시작됩니다.</p><ul style="list-style:none;margin:0;padding:0">';
+      for (var i = 0; i < L.length; i++) { if (S.c[i]) n++;
+        h += '<li style="background:#fff;border:1px solid #ccfbf1;border-radius:10px;padding:8px 10px;margin:0 0 6px"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14.5px"><input type="checkbox" data-i="' + i + '"' + (S.c[i] ? ' checked' : '') + ' style="width:20px;height:20px;margin-top:2px;flex:none"><span><b>' + L[i][0] + '</b><br><span style="font-size:13px;color:#64748b">' + L[i][1] + '</span></span></label></li>';
+      }
+      h += '</ul><b aria-live="polite" style="font-size:14px;color:#115e59">이번 달 점검 ' + n + ' / ' + L.length + (n === L.length ? ' — 이번 달 점검을 마쳤어요.' : '') + '</b>' +
+        '<div style="margin-top:6px;font-size:12.5px;color:#64748b">혼자 점검이 어렵다면 아래 상담 창구에서 월 유지보수를 상의할 수 있습니다. 체크 표시는 이 기기에만 저장됩니다.</div></div>';
+      d.innerHTML = h;
+    }
+    draw();
+    d.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'); if (t.checked) S.c[i] = 1; else delete S.c[i]; try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} draw(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
