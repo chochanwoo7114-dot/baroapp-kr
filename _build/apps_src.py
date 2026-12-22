@@ -93,7 +93,8 @@ window._r='1개당 '+BARO.won(unit)+' 남음, 손익분기 월 '+(isFinite(be)?b
 APPS["headline"] = dict(title="보도자료 제목 점검기", desc="보도자료·기사 제목을 넣으면 길이, 숫자, 회사·제품명, 상투어 여부를 따져 100점 만점으로 진단하고 고칠 점을 알려 줍니다.", body="""
 <div class="field"><label for="h">제목</label><input id="h" value="GIP, 설치 없이 바로 쓰는 앱 백화점 '바로앱' 열어…첫날 앱 10종 공개"></div>
 <div class="field"><label for="k">꼭 들어가야 할 이름(회사·제품)</label><input id="k" value="바로앱"></div>
-<div class="result" id="out" aria-live="polite"></div>""", js="""
+<div class="result" id="out" aria-live="polite"></div>
+<details style="margin-top:12px"><summary><b>처음이세요? 어려운 말 3개 풀이</b></summary><ul style="font-size:14px"><li><b>리드</b> — 제목 바로 아래 첫 문장. 누가·무엇을·언제 했는지 한 줄로 씁니다.</li><li><b>상투어</b> — 근거 없이 자주 쓰여 믿음을 떨어뜨리는 꾸밈말입니다. 점검기가 찾아 알려 드립니다.</li><li><b>엠바고</b> — 정해진 시각 전에는 보도하지 말아 달라는 약속입니다.</li></ul></details>""", js="""
 var CL=['최고','혁신적','획기적','국내 최초','세계 최초','업계 최초','차별화된','최상의','완벽','대박','충격'];
 function chk(){var h=$('h').value.trim(),k=$('k').value.trim(),s=0,t=[],len=h.replace(/\\s/g,'').length;
 if(len>=18&&len<=38){s+=25;}else t.push(len<18?'제목이 짧아요('+len+'자). 무엇이 달라졌는지 한 마디 더 넣으세요.':'제목이 길어요('+len+'자). 포털에서 잘릴 수 있어 38자 안쪽을 권해요.');
@@ -103,7 +104,10 @@ var cl=CL.filter(function(w){return h.indexOf(w)>-1});if(!cl.length){s+=15;}else
 if(/(열어|출시|공개|선정|돌파|확대|체결|도입|개발|선보|시작)/.test(h)){s+=10;}else t.push('무슨 일이 있었는지 보여 주는 동사(출시·공개·체결 등)를 넣으세요.');
 if(!/[!?]{2,}|!/.test(h)){s+=10;}else t.push('느낌표는 기사 제목에서 신뢰를 떨어뜨려요.');
 var g=s>=90?'아주 좋아요':s>=70?'좋아요':s>=50?'보통':'고쳐 볼까요';
-$('out').innerHTML='<div>제목 점수</div><div class="big">'+s+'점 · '+g+'</div>'+(t.length?'<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div>고칠 점이 없어요. 바로 송출해도 좋습니다.</div>');window._r='제목 점수 '+s+'점: '+h;}
+$('out').innerHTML='<div>제목 점수</div><div class="big">'+s+'점 · '+g+'</div>'+(t.length?'<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div>고칠 점이 없어요. 바로 송출해도 좋습니다.</div>')+
+'<p style="font-size:14px;margin-top:10px">점검 기준: 글자 수(띄어쓰기 빼고 18~38자)·숫자·회사 이름·상투어·동사·느낌표 6가지 · 기준일 2026-12-23. 매체마다 제목 기준이 달라 최종 판단은 담당 기자·편집자와 확인하세요.</p>'+
+'<p style="font-size:14px"><b>다음 단계</b> — 제목이 정해지면 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 본문을 이어 쓰고, 배포 방법은 <a href="https://newsengineai.com/">뉴스엔진</a>에서 확인하세요.</p>'+
+'<p><button type="button" class="btn ghost" onclick="window.print()">결과 인쇄·PDF 저장</button></p>';window._r='제목 점수 '+s+'점: '+h;}
 ['h','k'].forEach(function(i){$(i).addEventListener('input',chk)});chk();""", note="40년 편집국 경험을 바탕으로 만든 기본 점검표입니다. 매체마다 제목 기준이 다를 수 있습니다.")
 
 APPS["shorts"] = dict(title="쇼츠 제목 10개 만들기", desc="주제와 시청자를 넣으면 클릭을 부르는 검증된 제목 틀 10가지로 유튜브 쇼츠 제목을 한 번에 만들어 줍니다.", body="""
