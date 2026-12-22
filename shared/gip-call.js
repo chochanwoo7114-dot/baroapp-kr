@@ -81,7 +81,7 @@
       '#gip-go .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:18px 22px;border-radius:18px;background:#FFF7ED;border:2px solid #FF6B35}' +
       '#gip-go .t{flex:1 1 300px}#gip-go .k{display:inline-block;background:#FF6B35;color:#fff;font:900 12.5px/1 sans-serif;padding:5px 10px;border-radius:999px;margin-bottom:6px}' +
       '#gip-go b{display:block;font-size:clamp(18px,2.1vw,23px);font-weight:900;color:#1B365D;line-height:1.35;word-break:keep-all}#gip-go p{margin:4px 0 0;font-size:15.5px;color:#475569;font-weight:600;word-break:keep-all}' +
-      '#gip-go .a{display:flex;gap:8px;flex-wrap:wrap}#gip-go .a a{white-space:nowrap;text-decoration:none;font:800 15.5px "Noto Sans KR",sans-serif;padding:12px 16px;border-radius:12px;background:#1B365D;color:#fff}#gip-go .a a.s{background:#fff;color:#1B365D;border:2px solid #1B365D}' +
+      '#gip-go .a{display:flex;gap:8px;flex-wrap:wrap}#gip-go .a a{max-width:100%;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere;text-decoration:none;font:800 15.5px "Noto Sans KR",sans-serif;padding:12px 16px;border-radius:12px;background:#1B365D;color:#fff}#gip-go .a a.s{background:#fff;color:#1B365D;border:2px solid #1B365D}' +
       '@media(max-width:700px){#gip-go{margin-top:44px}#gip-go .a,#gip-go .a a{width:100%;text-align:center;box-sizing:border-box}}@media print{#gip-go{display:none}}';
     D.head.appendChild(st);
     var box = D.createElement('section'); box.id = 'gip-go'; box.setAttribute('aria-label', '1월 그랜드 오픈 안내');
