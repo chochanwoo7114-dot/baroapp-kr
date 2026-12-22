@@ -160,5 +160,10 @@ all_urls = ["/", "/music/", "/music/studio/", "/music/ideas/", "/music/register/
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in all_urls) + "</urlset>\n"
 open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /l/\nSitemap: {BASE}/sitemap.xml\n\n#DaumWebMasterTool:92c075062696edde4f8c376e14a5e609b77a42acefd01470fa73f1fb460db932:uEwY9d4V/BGPkzpGIDivrQ==\n")
+_rp = os.path.join(SITE, "robots.txt")
+_keep = ""  # 기존 robots.txt 의 'AI 비서·검색 AI 환영' 구역은 지우지 않고 이어 붙임
+if os.path.exists(_rp):
+    _old = open(_rp, encoding="utf-8").read(); _i = _old.find("# AI 비서")
+    if _i >= 0: _keep = "\n" + _old[_i:]
+open(_rp, "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /l/\nSitemap: {BASE}/sitemap.xml\n\n#DaumWebMasterTool:92c075062696edde4f8c376e14a5e609b77a42acefd01470fa73f1fb460db932:uEwY9d4V/BGPkzpGIDivrQ==\n" + _keep)
 print("seo pages", len(urls), "sitemap urls", len(all_urls))

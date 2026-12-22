@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고정금리 vs 변동금리 비교 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="대출 금액·기간과 고정금리, 변동금리 시작 금리, 앞으로 금리가 해마다 얼마나 오르내릴지 가정을 넣으면 두 방식의 총이자와 월 상환액 변화를 비교하고, 변동금리가 더 비싸지는 금리 상승 폭(손익 분기점)을 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/ratecompare/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="고정금리 vs 변동금리 비교 계산기 — 설치 없이 바로"><meta property="og:description" content="대출 금액·기간과 고정금리, 변동금리 시작 금리, 앞으로 금리가 해마다 얼마나 오르내릴지 가정을 넣으면 두 방식의 총이자와 월 상환액 변화를 비교하고, 변동금리가 더 비싸지는 금리 상승 폭(손익 분기점)을 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/ratecompare/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "고정금리 vs 변동금리 비교 계산기 — 바로앱", "url": "https://baroapp.kr/apps/ratecompare/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="ratecompare">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>고정금리 vs 변동금리 비교 계산기</h1><p>대출 금액·기간과 고정금리, 변동금리 시작 금리, 앞으로 금리가 해마다 얼마나 오르내릴지 가정을 넣으면 두 방식의 총이자와 월 상환액 변화를 비교하고, 변동금리가 더 비싸지는 금리 상승 폭(손익 분기점)을 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="P">대출 금액(원)</label><input id="P" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="Y">대출 기간(년)</label><input id="Y" inputmode="numeric" value="30"></div></div>
+<div class="row2"><div class="field"><label for="F">고정금리(연 %)</label><input id="F" inputmode="decimal" value="4.2"></div>
+<div class="field"><label for="V">변동금리 시작 금리(연 %)</label><input id="V" inputmode="decimal" value="3.8"></div></div>
+<div class="row2"><div class="field"><label for="D">변동금리가 해마다 바뀌는 폭(%p, 내리면 −)</label><input id="D" inputmode="decimal" value="0.2"></div>
+<div class="field"><label for="K">그 변화가 이어지는 기간(년)</label><input id="K" inputmode="numeric" value="5"><small>그 뒤로는 금리가 그대로라고 가정</small></div></div>
+<p style="margin:0 0 10px"><small>금리 변화 폭은 예측이 아니라 시나리오예요. 여러 값을 넣어 보세요. 원리금균등 상환, 변동금리는 1년마다 바뀐다고 계산해요.</small></p>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육용 시나리오 계산이며 대출 상품 추천이나 금리 예측이 아닙니다. 실제 변동금리는 기준금리(COFIX 등)와 가산금리, 변동 주기·상한 조건에 따라 달라지니 대출 약정서와 금융회사에 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function sim(P,Y,v0,d,k){var n=Y*12,b=P,ti=0,pays=[],rate=v0;for(var m=0;m<n;m++){if(m%12===0){var y=m/12;rate=Math.max(0,v0+d*Math.min(y,k));var i=rate/1200,rem=n-m;var pm=i>0?b*i/(1-Math.pow(1+i,-rem)):b/rem;pays.push([y+1,rate,pm]);}var it=b*i;ti+=it;b-=pm-it;}return {ti:ti,pays:pays};}
+function calc(){var P=Math.max(0,BARO.num($('P').value)),Y=Math.min(50,Math.max(1,Math.round(BARO.num($('Y').value)))),F=BARO.num($('F').value),V=BARO.num($('V').value),D=BARO.num($('D').value),K=Math.max(0,Math.round(BARO.num($('K').value))),o=$('out');
+if(!(P>0)||F<0||V<0){o.innerHTML='대출 금액과 금리를 넣어 주세요.';window._r='';return;}
+var f=sim(P,Y,F,0,0),v=sim(P,Y,V,D,K),diff=v.ti-f.ti;
+var lo=-20,hi=20,ok=K>0&&sim(P,Y,V,lo,K).ti<f.ti&&sim(P,Y,V,hi,K).ti>f.ti,be=null;if(ok){for(var j=0;j<60;j++){var mid=(lo+hi)/2;if(sim(P,Y,V,mid,K).ti<f.ti)lo=mid;else hi=mid;}be=(lo+hi)/2;}
+var rows=v.pays.filter(function(x,i){return i<Math.min(K+2,Y)}).map(function(x){return '<tr><td>'+x[0]+'년차</td><td>'+x[1].toFixed(2)+'%</td><td>'+BARO.won(x[2])+'</td><td>'+BARO.won(f.pays[0][2])+'</td></tr>'}).join('');
+o.innerHTML='<div>고정 총이자 '+BARO.won(f.ti)+' · 변동 총이자 '+BARO.won(v.ti)+'</div><div class="big">'+(Math.abs(diff)<1?'두 방식이 같아요':(diff<0?'이 시나리오에선 변동이 '+BARO.won(-diff)+' 덜 내요':'이 시나리오에선 고정이 '+BARO.won(diff)+' 덜 내요'))+'</div>'+
+(be!==null?'<div>변동금리가 해마다 <b>'+be.toFixed(2)+'%p</b>씩 '+K+'년 동안 바뀌면 두 방식의 총이자가 같아져요. 그보다 많이 오르면 고정이 유리해요.</div>':'')+
+'<table><tr><th>기간</th><th>변동 금리</th><th>변동 월 상환</th><th>고정 월 상환</th></tr>'+rows+'</table>'+
+'<p>갈아탈 때 드는 비용은 <a href="/apps/prepay/">중도상환수수료 계산기</a>와 <a href="/apps/refinance/">대출 갈아타기 이득 계산기</a>, 소득 대비 부담은 <a href="/apps/dsr/">DSR 계산기</a>로 이어서 보세요.</p>';
+window._r=Math.abs(diff)<1?'고정·변동 총이자가 같아요':(diff<0?'변동금리가 총이자 '+BARO.won(-diff)+' 덜 내는 시나리오':'고정금리가 총이자 '+BARO.won(diff)+' 덜 내는 시나리오')+(be!==null?' (분기점: 해마다 '+be.toFixed(2)+'%p)':'');}
+['P','Y','F','V','D','K'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 고정금리 vs 변동금리 비교 계산기 https://baroapp.kr/apps/ratecompare/');};
+$('shareBtn').onclick=function(){BARO.share('고정금리 vs 변동금리 비교 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

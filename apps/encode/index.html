@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base64·URL 인코딩 변환기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="글자를 Base64, URL(퍼센트) 인코딩, HTML 특수문자로 바꾸거나 거꾸로 되돌립니다. 한글도 깨지지 않게 UTF-8로 처리하고, 잘못된 입력이면 어디가 문제인지 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/encode/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="Base64·URL 인코딩 변환기 — 설치 없이 바로"><meta property="og:description" content="글자를 Base64, URL(퍼센트) 인코딩, HTML 특수문자로 바꾸거나 거꾸로 되돌립니다. 한글도 깨지지 않게 UTF-8로 처리하고, 잘못된 입력이면 어디가 문제인지 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/encode/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64·URL 인코딩 변환기 — 바로앱", "url": "https://baroapp.kr/apps/encode/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="encode">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>Base64·URL 인코딩 변환기</h1><p>글자를 Base64, URL(퍼센트) 인코딩, HTML 특수문자로 바꾸거나 거꾸로 되돌립니다. 한글도 깨지지 않게 UTF-8로 처리하고, 잘못된 입력이면 어디가 문제인지 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="md">방식</label><select id="md"><option value="b64">Base64</option><option value="b64u">Base64 (URL용, -_ 사용)</option><option value="url">URL 인코딩 (주소 한 조각)</option><option value="urlf">URL 인코딩 (주소 전체)</option><option value="html">HTML 특수문자</option></select></div>
+<div class="field"><label for="dir">방향</label><select id="dir"><option value="enc">바꾸기(인코딩)</option><option value="dec">되돌리기(디코딩)</option></select></div></div>
+<div class="field"><label for="tx">입력</label><textarea id="tx" style="min-height:90px">바로앱 https://baroapp.kr/?q=한글 검색&x=1</textarea></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="sw">결과를 입력으로 옮기기</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 글은 이 기기 브라우저 안에서만 변환됩니다. Base64·URL 인코딩은 암호화가 아니므로 비밀번호·개인정보를 숨기는 용도로 쓰지 마세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function u8(s){return new TextEncoder().encode(s)}
+function b64e(s){var b=u8(s),t='';for(var i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t)}
+function b64d(s){s=s.replace(/\s+/g,'');if(/[^A-Za-z0-9+\/=]/.test(s))throw new Error('Base64에 쓸 수 없는 글자가 있어요: '+s.match(/[^A-Za-z0-9+\/=]/)[0]);while(s.length%4)s+='=';var t=atob(s),b=new Uint8Array(t.length);for(var i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return new TextDecoder('utf-8',{fatal:true}).decode(b)}
+var R='';
+function run(){var md=$('md').value,dir=$('dir').value,s=$('tx').value,o=$('out'),err='';
+try{if(md==='b64')R=dir==='enc'?b64e(s):b64d(s);
+else if(md==='b64u')R=dir==='enc'?b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):b64d(s.replace(/-/g,'+').replace(/_/g,'/'));
+else if(md==='url')R=dir==='enc'?encodeURIComponent(s):decodeURIComponent(s.replace(/\+/g,' '));
+else if(md==='urlf')R=dir==='enc'?encodeURI(s):decodeURI(s);
+else{if(dir==='enc')R=BARO.esc(s);else{var d=document.createElement('textarea');d.innerHTML=s;R=d.value;}}}catch(e){err=e&&e.message&&/Base64/.test(e.message)?e.message:(dir==='dec'?'되돌릴 수 없는 형식이에요. 방식이 맞는지, 글자가 잘리지 않았는지 확인해 주세요.':'바꿀 수 없는 글자가 있어요.');R='';}
+var L=function(x){return u8(x).length};
+o.innerHTML=err?'<div class="big">⚠ 변환 실패</div><div>'+BARO.esc(err)+'</div>':'<div>입력 '+s.length+'자('+L(s)+'바이트) → 결과 '+R.length+'자('+L(R)+'바이트)</div><div class="big">'+(dir==='enc'?'인코딩 완료':'디코딩 완료')+'</div><pre style="white-space:pre-wrap;word-break:break-all;font:inherit;background:#fff;border-radius:10px;padding:12px;margin:8px 0">'+BARO.esc(R||'(빈 결과)')+'</pre>'+
+'<p>설정 파일(JSON)을 함께 다룬다면 <a href="/apps/jsonfmt/">JSON 정리·검사기</a>, 광고 링크 꼬리표는 <a href="/apps/utm/">UTM 추적 링크 만들기</a>로 이어 가세요. Base64는 암호화가 아니라 누구나 되돌릴 수 있는 표기법이에요.</p>';
+window._r=R;}
+$('sw').onclick=function(){if(!R)return;$('tx').value=R;$('dir').value=$('dir').value==='enc'?'dec':'enc';run();};
+['md','dir','tx'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 Base64·URL 인코딩 변환기 https://baroapp.kr/apps/encode/');};
+$('shareBtn').onclick=function(){BARO.share('Base64·URL 인코딩 변환기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

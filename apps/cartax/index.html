@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차세 계산기(승용차 배기량·차령) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="비영업용 승용차의 배기량과 처음 등록한 해를 넣으면 cc당 세율과 차령(오래된 정도) 경감을 반영해 1년 자동차세와 지방교육세, 6월·12월에 나눠 내는 금액을 계산합니다. 전기·수소차도 고를 수 있어요.">
+<link rel="canonical" href="https://baroapp.kr/apps/cartax/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="자동차세 계산기(승용차 배기량·차령) — 설치 없이 바로"><meta property="og:description" content="비영업용 승용차의 배기량과 처음 등록한 해를 넣으면 cc당 세율과 차령(오래된 정도) 경감을 반영해 1년 자동차세와 지방교육세, 6월·12월에 나눠 내는 금액을 계산합니다. 전기·수소차도 고를 수 있어요."><meta property="og:url" content="https://baroapp.kr/apps/cartax/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자동차세 계산기(승용차 배기량·차령) — 바로앱", "url": "https://baroapp.kr/apps/cartax/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="cartax">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>자동차세 계산기(승용차 배기량·차령)</h1><p>비영업용 승용차의 배기량과 처음 등록한 해를 넣으면 cc당 세율과 차령(오래된 정도) 경감을 반영해 1년 자동차세와 지방교육세, 6월·12월에 나눠 내는 금액을 계산합니다. 전기·수소차도 고를 수 있어요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="tp">차 종류</label><select id="tp"><option value="g">휘발유·경유·LPG·하이브리드 승용</option><option value="e">전기·수소 승용</option></select></div>
+<div class="field"><label for="cc">배기량(cc)</label><input id="cc" inputmode="numeric" value="1,998"><small>자동차등록증의 배기량</small></div></div>
+<div class="row2"><div class="field"><label for="ry">처음 등록한 해</label><input id="ry" inputmode="numeric" value="2022"></div>
+<div class="field"><label for="ty">세금을 낼 해</label><input id="ty" inputmode="numeric" value=""></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">비영업용 승용차 기준 생활 정보용 계산입니다. 영업용·화물·승합차, 경차·다자녀·장애인 감면, 연납 할인은 반영하지 않았으며 실제 고지 금액은 위택스·이택스(서울)와 지자체 고지서로 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+$('ty').value=new Date().getFullYear();
+function calc(){var tp=$('tp').value,cc=Math.max(0,Math.round(BARO.num($('cc').value))),ry=Math.round(BARO.num($('ry').value)),ty=Math.round(BARO.num($('ty').value)),o=$('out');
+$('cc').disabled=tp==='e';
+if(!(ry>1900&&ty>=ry)){o.innerHTML='처음 등록한 해와 세금을 낼 해를 확인해 주세요.';window._r='';return;}
+var age=ty-ry+1,cut=Math.min(0.5,Math.max(0,(age-2)*0.05)),per=0,base;
+if(tp==='e'){base=100000;}else{if(!(cc>0)){o.innerHTML='배기량을 넣어 주세요.';window._r='';return;}per=cc<=1000?80:cc<=1600?140:200;base=cc*per;}
+var tax=Math.floor(base*(1-cut)),edu=Math.floor(tax*0.3),tot=tax+edu;
+o.innerHTML='<div>'+(tp==='e'?'전기·수소 승용 정액 10만 원':cc.toLocaleString('ko-KR')+'cc × '+per+'원')+' · 차령 '+age+'년차'+(cut>0?' → '+Math.round(cut*100)+'% 경감':'')+'</div><div class="big">1년 약 '+BARO.won(tot)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>자동차세 (경감 전)</td><td>'+BARO.won(base)+'</td></tr><tr><td>차령 경감 후 자동차세</td><td>'+BARO.won(tax)+'</td></tr><tr><td>지방교육세 (자동차세의 30%)</td><td>'+BARO.won(edu)+'</td></tr><tr><td><b>합계</b></td><td><b>'+BARO.won(tot)+'</b></td></tr><tr><td>6월·12월 한 번에</td><td>약 '+BARO.won(tot/2)+'</td></tr></table>'+
+(tp!=='e'&&cut<0.5?'<div style="margin-top:8px">차령 경감은 3년차부터 해마다 5%씩 늘어 12년차에 최대 50%가 돼요.</div>':'')+
+'<p>1월에 1년치를 미리 내는 연납 신청을 하면 할인을 받을 수 있어요(할인율은 해마다 위택스에서 확인). 기름값·보험료까지 합친 한 달 비용은 <a href="/apps/carcost/">자동차 유지비 계산기</a>, 할부라면 <a href="/apps/carloan/">자동차 할부 계산기</a>로 이어서 보세요.</p>';
+window._r=(tp==='e'?'전기·수소차':cc.toLocaleString('ko-KR')+'cc')+' '+age+'년차 자동차세 1년 약 '+BARO.won(tot)+' (교육세 포함)';}
+['tp','cc','ry','ty'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자동차세 계산기(승용차 배기량·차령) https://baroapp.kr/apps/cartax/');};
+$('shareBtn').onclick=function(){BARO.share('자동차세 계산기(승용차 배기량·차령) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

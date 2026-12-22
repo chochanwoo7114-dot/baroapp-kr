@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "apps": [
   {
    "id": "compound",
@@ -3102,6 +3102,176 @@
    "path": "/apps/onepager/",
    "added": "2026-12-21",
    "batch": 20
+  },
+  {
+   "id": "medtax",
+   "name": "의료비 세액공제 계산기(연말정산)",
+   "tagline": "병원비, 연말정산에서 얼마 돌려받을까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "bojo24",
+    "intelcore",
+    "fingame"
+   ],
+   "hook": "총급여 3% 문턱을 넘는 부분부터 계산하고, 문턱까지 의료비가 얼마 남았는지·가족 의료비 몰아주기 팁까지 한 화면에",
+   "proof": "연말정산 시즌마다 '의료비 세액공제 계산' 검색이 몰리고, 세금 환급·연말정산 계산 앱(삼쩜삼 등)이 금융 카테고리 상위권",
+   "path": "/apps/medtax/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "ratecompare",
+   "name": "고정금리 vs 변동금리 비교 계산기",
+   "tagline": "고정 vs 변동, 금리가 얼마나 오르면 역전될까?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "fingame"
+   ],
+   "hook": "금리 시나리오별 총이자 비교에 더해 두 방식이 같아지는 '연간 금리 상승 폭(분기점)'을 원 단위로 계산",
+   "proof": "주택담보대출 고정·변동 선택은 은행 앱·부동산 커뮤니티 단골 질문이고 해외에도 fixed vs variable 대출 계산기가 다수 운영됨",
+   "path": "/apps/ratecompare/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "cartax",
+   "name": "자동차세 계산기",
+   "tagline": "내 차 자동차세, 올해 얼마?",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "bojo24",
+    "fingame"
+   ],
+   "hook": "배기량 구간 세율 + 3년차부터 5%씩 차령 경감 + 지방교육세 30%를 한 번에, 6월·12월 분납액까지",
+   "proof": "매년 6월·12월 고지와 1월 연납 시즌마다 '자동차세 계산기' 검색이 몰리고 자동차 관리 앱(마이클 등)의 기본 기능",
+   "path": "/apps/cartax/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "leavepay",
+   "name": "연차수당 계산기",
+   "tagline": "못 쓴 연차, 수당으로 얼마?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "solo",
+    "matgimai"
+   ],
+   "hook": "통상시급 → 1일 통상임금 → 수당 순서로 풀어 보여 주고 반차(0.5일)·퇴사 정산까지 지원",
+   "proof": "연말·퇴사 시즌마다 '연차수당 계산기' 검색이 꾸준하고 급여·노무 앱(시프티·잡코리아 계산기 등)의 대표 기능",
+   "path": "/apps/leavepay/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "timelog",
+   "name": "작업 시간 기록기(타임 트래커)",
+   "tagline": "오늘 무슨 일에 몇 시간 썼지?",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "solo"
+   ],
+   "hook": "가입 없이 시작·정지만 누르면 작업별·날짜별 합계와 시간당 단가로 청구 금액까지 — 기록은 내 기기에만",
+   "proof": "Toggl·Clockify 등 타임 트래커가 생산성 카테고리 상위권이고 프리랜서 시간 청구 수요가 꾸준함",
+   "path": "/apps/timelog/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "encode",
+   "name": "Base64·URL 인코딩 변환기",
+   "tagline": "한글 주소·Base64, 깨지지 않게 변환",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "vibe",
+    "agentbuild",
+    "bizauto"
+   ],
+   "hook": "한글을 UTF-8로 정확히 처리하고 URL용 Base64·주소 전체/한 조각 인코딩을 구분, 잘못된 글자를 짚어 줌",
+   "proof": "base64encode.org·urlencoder 류 변환 사이트가 개발자 도구 검색 상위에 꾸준히 있고 노코드·마케터 사용도 많음",
+   "path": "/apps/encode/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "exifclean",
+   "name": "사진 위치정보(EXIF) 확인·지우기",
+   "tagline": "이 사진, 우리 집 위치가 숨어 있을까?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "content",
+    "crew"
+   ],
+   "hook": "지우기 전에 촬영 좌표·날짜·기기를 먼저 보여 줘 위험을 눈으로 확인시키고, 중고거래·SNS용으로 깨끗이 다시 저장",
+   "proof": "EXIF 보기·지우기 앱(Photo Exif Editor 등)이 사진 도구 카테고리에 다수 있고 중고거래 사진 위치 노출 주의가 반복 보도됨",
+   "path": "/apps/exifclean/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "readplan",
+   "name": "독서 계획 계산기",
+   "tagline": "하루 30분이면 이 책 언제 다 읽을까?",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "creator",
+    "content",
+    "kidsmoney"
+   ],
+   "hook": "내 읽는 속도로 완독일과 '목표일까지 하루 몇 쪽·몇 분'을 함께 계산하고 1년 독서량까지 보여 줌",
+   "proof": "독서 기록·목표 앱(북모리·리더스·Goodreads 챌린지)이 도서 카테고리 상위권이고 새해 독서 목표 수요가 큼",
+   "path": "/apps/readplan/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "finratio",
+   "name": "재무비율 점검기",
+   "tagline": "우리 회사 부채비율, 괜찮을까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "bizauto",
+    "mediair"
+   ],
+   "hook": "재무제표 숫자 8개로 부채비율·유동비율·이자보상배율 등 7개 지표와 경고 신호(자본잠식·이자 못 냄)를 한 번에",
+   "proof": "정책자금·보증 상담에서 부채비율·이자보상배율이 반복 확인되고 재무비율 계산 엑셀 양식이 템플릿 마켓 인기 상품",
+   "path": "/apps/finratio/",
+   "added": "2026-12-22",
+   "batch": 21
+  },
+  {
+   "id": "simplevat",
+   "name": "간이과세 vs 일반과세 비교",
+   "tagline": "간이 vs 일반, 부가세 누가 덜 낼까?",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "solo",
+    "d2c"
+   ],
+   "hook": "같은 매출·매입으로 두 방식 부가세를 나란히 계산하고 매입이 큰 창업 초기엔 일반과세 환급이 유리할 수 있음을 보여 줌",
+   "proof": "창업 커뮤니티·세무 앱(삼쩜삼·자비스 등)에서 '간이과세자 vs 일반과세자' 비교가 단골 질문이며 사업자 등록 때마다 반복 검색됨",
+   "path": "/apps/simplevat/",
+   "added": "2026-12-22",
+   "batch": 21
   }
  ]
 }

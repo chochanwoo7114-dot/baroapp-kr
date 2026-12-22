@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서 계획 계산기(하루 몇 쪽) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="책 쪽수와 지금 읽은 쪽, 하루 독서 시간, 내 읽는 속도를 넣으면 다 읽는 날짜를 알려 주고, 원하는 날까지 끝내려면 하루에 몇 쪽·몇 분을 읽어야 하는지, 1년에 몇 권을 읽을 수 있는지 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/readplan/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="독서 계획 계산기(하루 몇 쪽) — 설치 없이 바로"><meta property="og:description" content="책 쪽수와 지금 읽은 쪽, 하루 독서 시간, 내 읽는 속도를 넣으면 다 읽는 날짜를 알려 주고, 원하는 날까지 끝내려면 하루에 몇 쪽·몇 분을 읽어야 하는지, 1년에 몇 권을 읽을 수 있는지 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/readplan/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "독서 계획 계산기(하루 몇 쪽) — 바로앱", "url": "https://baroapp.kr/apps/readplan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="readplan">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>독서 계획 계산기(하루 몇 쪽)</h1><p>책 쪽수와 지금 읽은 쪽, 하루 독서 시간, 내 읽는 속도를 넣으면 다 읽는 날짜를 알려 주고, 원하는 날까지 끝내려면 하루에 몇 쪽·몇 분을 읽어야 하는지, 1년에 몇 권을 읽을 수 있는지 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="bk">책 제목(선택)</label><input id="bk" value="이번 달 읽을 책"></div>
+<div class="field"><label for="tp">전체 쪽수</label><input id="tp" inputmode="numeric" value="320"></div></div>
+<div class="row2"><div class="field"><label for="rd">지금까지 읽은 쪽</label><input id="rd" inputmode="numeric" value="0"></div>
+<div class="field"><label for="mn">하루 독서 시간(분)</label><input id="mn" inputmode="numeric" value="30"></div></div>
+<div class="row2"><div class="field"><label for="sp">10분에 읽는 쪽수</label><input id="sp" inputmode="decimal" value="7"><small>타이머로 10분 재어 내 속도로 바꿔 넣으세요</small></div>
+<div class="field"><label for="dd">끝내고 싶은 날(선택)</label><input id="dd" type="date"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">읽는 속도 기본값(10분에 7쪽)은 예시일 뿐 평균값이 아닙니다. 책의 판형·글자 크기·내용에 따라 속도가 크게 다르니 직접 재어 넣으세요. 오늘을 1일째로 계산합니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+(function(){var d=new Date();d.setDate(d.getDate()+30);$('dd').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function fmt(d){return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
+function calc(){var T=Math.max(0,Math.round(BARO.num($('tp').value))),R=Math.max(0,Math.round(BARO.num($('rd').value))),M=Math.max(0,BARO.num($('mn').value)),S=Math.max(0,BARO.num($('sp').value)),o=$('out'),bk=$('bk').value.trim()||'이 책';
+if(!(T>0)){o.innerHTML='전체 쪽수를 넣어 주세요.';window._r='';return;}
+var left=Math.max(0,T-R);if(left===0){o.innerHTML='<div class="big">🎉 다 읽었어요!</div><div>다음 책을 골라 새로 계획해 보세요.</div>';window._r=bk+' 완독!';return;}
+if(!(M>0&&S>0)){o.innerHTML='하루 독서 시간과 읽는 속도를 넣어 주세요.';window._r='';return;}
+var ppd=Math.floor(S*M/10*10)/10,days=Math.ceil(left/(S*M/10)-1e-9),end=new Date();end.setDate(end.getDate()+days-1);var pct=Math.round(R/T*100),books=Math.floor(365*S*M/10/T*10)/10;
+var dd=$('dd').value,tg='';if(dd){var td=new Date(dd+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);var nd=Math.round((td-now)/86400000)+1;
+if(nd<1)tg='<div>끝내고 싶은 날이 이미 지났어요.</div>';else{var need=Math.ceil(left/nd-1e-9),nm=Math.ceil(need/S*10-1e-9);tg='<div style="margin-top:8px">'+fmt(td)+'까지('+nd+'일) 끝내려면 하루 <b>'+need+'쪽</b>, 약 <b>'+nm+'분</b>이 필요해요'+(nm>M?' (지금보다 '+(nm-M)+'분 더)':' (지금 계획으로 충분해요)')+'.</div>';}}
+o.innerHTML='<div>'+BARO.esc(bk)+' · 남은 '+left+'쪽 · 하루 약 '+ppd+'쪽</div><div class="big">'+days+'일 뒤 ('+fmt(end)+') 완독</div>'+
+'<div style="background:#fff;border-radius:999px;height:14px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#E5B324"></div></div><div>지금 '+pct+'% 읽었어요.</div>'+tg+
+'<div style="margin-top:8px">이 속도와 시간이면 '+T+'쪽짜리 책을 1년에 약 <b>'+books+'권</b> 읽을 수 있어요.</div>'+
+'<p>읽은 책을 SNS에 나누려면 <a href="/apps/quotecard/">문장 카드 이미지 만들기</a>, 글을 쓰는 쪽이라면 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 이어 가세요.</p>';
+window._r=bk+' — 하루 '+M+'분이면 '+days+'일 뒤 완독, 1년에 약 '+books+'권';}
+['bk','tp','rd','mn','sp','dd'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 독서 계획 계산기(하루 몇 쪽) https://baroapp.kr/apps/readplan/');};
+$('shareBtn').onclick=function(){BARO.share('독서 계획 계산기(하루 몇 쪽) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

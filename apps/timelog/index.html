@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업 시간 기록기(타임 트래커) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="일 이름을 적고 시작·정지 버튼만 누르면 작업 시간이 쌓이고, 오늘과 이번 주 일별·작업별 합계와 시간당 단가로 청구 금액까지 계산합니다. 기록은 이 기기 브라우저에만 저장돼요.">
+<link rel="canonical" href="https://baroapp.kr/apps/timelog/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="작업 시간 기록기(타임 트래커) — 설치 없이 바로"><meta property="og:description" content="일 이름을 적고 시작·정지 버튼만 누르면 작업 시간이 쌓이고, 오늘과 이번 주 일별·작업별 합계와 시간당 단가로 청구 금액까지 계산합니다. 기록은 이 기기 브라우저에만 저장돼요."><meta property="og:url" content="https://baroapp.kr/apps/timelog/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "작업 시간 기록기(타임 트래커) — 바로앱", "url": "https://baroapp.kr/apps/timelog/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="timelog">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>작업 시간 기록기(타임 트래커)</h1><p>일 이름을 적고 시작·정지 버튼만 누르면 작업 시간이 쌓이고, 오늘과 이번 주 일별·작업별 합계와 시간당 단가로 청구 금액까지 계산합니다. 기록은 이 기기 브라우저에만 저장돼요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">지금 하는 일</label><input id="nm" value="고객사 제안서 작성" list="pl"><datalist id="pl"></datalist></div>
+<div class="field"><label for="rate">시간당 단가(원, 선택)</label><input id="rate" inputmode="numeric" value="50,000"></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="go">▶ 시작</button><button type="button" class="btn ghost" id="add15">+ 15분 직접 추가</button><button type="button" class="btn ghost" id="csv">CSV 복사</button><button type="button" class="btn ghost" id="clr">기록 모두 지우기</button></div>
+<div class="field" style="margin-top:10px"><label>진행 중</label><div id="live" style="font-size:28px;font-weight:800">00:00:00</div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">기록은 이 기기의 브라우저 저장소에만 남고 서버로 보내지 않습니다. 브라우저 기록을 지우거나 다른 기기에서 열면 보이지 않으니 중요한 기록은 CSV로 복사해 두세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var K='baro_timelog_v1',S={run:null,logs:[]},TK=null;
+try{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv&&sv.logs)S=sv;}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function hm(ms){var m=Math.round(ms/60000);return Math.floor(m/60)+'시간 '+(m%60)+'분'}
+function hms(ms){var s=Math.floor(ms/1000),p=function(x){return (x<10?'0':'')+x};return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
+function dk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate()}
+function tick(){$('live').textContent=S.run?hms(Date.now()-S.run.s):'00:00:00';}
+function draw(){var o=$('out'),now=Date.now(),R=BARO.num($('rate').value),L=S.logs.slice();if(S.run)L.push({n:S.run.n,s:S.run.s,e:now});
+var today=dk(now),wk=now-6*86400000,tt=0,byN={},byD={};L.forEach(function(x){var ms=x.e-x.s;if(dk(x.s)===today)tt+=ms;if(x.s>=wk){byN[x.n]=(byN[x.n]||0)+ms;byD[dk(x.s)]=(byD[dk(x.s)]||0)+ms;}});
+var wt=0;Object.keys(byD).forEach(function(k){wt+=byD[k]});
+$('go').textContent=S.run?'■ 정지 ('+S.run.n+')':'▶ 시작';$('pl').innerHTML=Object.keys(byN).map(function(n){return '<option value="'+BARO.esc(n)+'">'}).join('');
+var rows=Object.keys(byN).sort(function(a,b){return byN[b]-byN[a]}).map(function(n){return '<tr><td>'+BARO.esc(n)+'</td><td>'+hm(byN[n])+'</td><td>'+(R>0?BARO.won(byN[n]/3600000*R):'-')+'</td></tr>'}).join('');
+var days=Object.keys(byD).sort().reverse().map(function(k){return '<tr><td>'+k+'</td><td>'+hm(byD[k])+'</td></tr>'}).join('');
+var rec=S.logs.slice(-5).reverse().map(function(x){var d=new Date(x.s);return '<li>'+BARO.esc(x.n)+' · '+(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+' · '+hm(x.e-x.s)+'</li>'}).join('');
+o.innerHTML='<div>오늘 '+dk(now)+(S.run?' · 기록 중':'')+'</div><div class="big">오늘 '+hm(tt)+'</div><div>최근 7일 '+hm(wt)+(R>0?' · 청구 금액 약 '+BARO.won(wt/3600000*R):'')+'</div>'+
+(rows?'<table><tr><th>작업(최근 7일)</th><th>시간</th><th>금액</th></tr>'+rows+'</table><table><tr><th>날짜</th><th>합계</th></tr>'+days+'</table>'+(rec?'<div style="margin-top:8px">최근 기록</div><ul>'+rec+'</ul>':''):'<p>아직 기록이 없어요. 일 이름을 적고 ▶ 시작을 누르거나 “+ 15분 직접 추가”로 지난 작업을 넣어 보세요.</p>')+
+'<p>쌓인 시간으로 견적을 내려면 <a href="/apps/quote/">견적서 만들기</a>, 적정 단가는 <a href="/apps/dayrate/">프리랜서 적정 단가 계산기</a>로 이어 가세요.</p>';
+window._r='오늘 '+hm(tt)+' 집중, 최근 7일 '+hm(wt)+' 기록';}
+$('go').onclick=function(){if(S.run){S.logs.push({n:S.run.n,s:S.run.s,e:Date.now()});S.run=null;clearInterval(TK);}else{S.run={n:$('nm').value.trim()||'이름 없는 작업',s:Date.now()};TK=setInterval(tick,1000);}save();tick();draw();};
+$('add15').onclick=function(){var e=Date.now();S.logs.push({n:$('nm').value.trim()||'이름 없는 작업',s:e-900000,e:e});save();draw();};
+$('clr').onclick=function(){if(confirm('이 기기에 저장된 작업 기록을 모두 지울까요?')){S={run:null,logs:[]};clearInterval(TK);save();tick();draw();}};
+$('csv').onclick=function(){var t='작업,시작,끝,분\n'+S.logs.map(function(x){return '"'+x.n.replace(/"/g,'""')+'",'+new Date(x.s).toLocaleString('ko-KR')+','+new Date(x.e).toLocaleString('ko-KR')+','+Math.round((x.e-x.s)/60000)}).join('\n');BARO.copy(t);};
+$('rate').addEventListener('input',draw);if(S.run)TK=setInterval(tick,1000);setInterval(draw,30000);tick();draw();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 작업 시간 기록기(타임 트래커) https://baroapp.kr/apps/timelog/');};
+$('shareBtn').onclick=function(){BARO.share('작업 시간 기록기(타임 트래커) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

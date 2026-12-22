@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재무비율 점검기(부채비율·유동비율) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="재무상태표와 손익계산서의 숫자 몇 개만 넣으면 부채비율, 유동비율, 자기자본비율, 영업이익률, ROE, 이자보상배율을 한 번에 계산하고 정책자금·대출 상담 전에 우리 회사 재무 상태를 미리 점검합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/finratio/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="재무비율 점검기(부채비율·유동비율) — 설치 없이 바로"><meta property="og:description" content="재무상태표와 손익계산서의 숫자 몇 개만 넣으면 부채비율, 유동비율, 자기자본비율, 영업이익률, ROE, 이자보상배율을 한 번에 계산하고 정책자금·대출 상담 전에 우리 회사 재무 상태를 미리 점검합니다."><meta property="og:url" content="https://baroapp.kr/apps/finratio/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "재무비율 점검기(부채비율·유동비율) — 바로앱", "url": "https://baroapp.kr/apps/finratio/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="finratio">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>재무비율 점검기(부채비율·유동비율)</h1><p>재무상태표와 손익계산서의 숫자 몇 개만 넣으면 부채비율, 유동비율, 자기자본비율, 영업이익률, ROE, 이자보상배율을 한 번에 계산하고 정책자금·대출 상담 전에 우리 회사 재무 상태를 미리 점검합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<p style="margin:0 0 10px"><small>단위는 모두 원입니다. 재무제표(재무상태표·손익계산서)에서 옮겨 적으세요.</small></p>
+<div class="row2"><div class="field"><label for="ca">유동자산</label><input id="ca" inputmode="numeric" value="500,000,000"></div>
+<div class="field"><label for="cl">유동부채</label><input id="cl" inputmode="numeric" value="300,000,000"></div></div>
+<div class="row2"><div class="field"><label for="ta">자산총계</label><input id="ta" inputmode="numeric" value="1,200,000,000"></div>
+<div class="field"><label for="tl">부채총계</label><input id="tl" inputmode="numeric" value="700,000,000"><small>자본총계 = 자산총계 − 부채총계</small></div></div>
+<div class="row2"><div class="field"><label for="sl">매출액</label><input id="sl" inputmode="numeric" value="2,000,000,000"></div>
+<div class="field"><label for="op">영업이익(손실은 −)</label><input id="op" inputmode="numeric" value="120,000,000"></div></div>
+<div class="row2"><div class="field"><label for="ni">당기순이익(손실은 −)</label><input id="ni" inputmode="numeric" value="80,000,000"></div>
+<div class="field"><label for="ie">이자비용</label><input id="ie" inputmode="numeric" value="30,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">경영 점검을 돕는 교육용 계산이며 신용평가·대출 심사 결과를 뜻하지 않습니다. 정책자금·보증의 재무 기준과 자격은 중소벤처기업진흥공단·신용보증기금 등 해당 기관 공고에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var g=function(i){return BARO.num($(i).value)},CA=g('ca'),CL=g('cl'),TA=g('ta'),TL=g('tl'),SL=g('sl'),OP=g('op'),NI=g('ni'),IE=g('ie'),EQ=TA-TL,o=$('out');
+if(!(TA>0)){o.innerHTML='자산총계를 넣어 주세요.';window._r='';return;}
+var pc=function(a,b){return b>0?(a/b*100):null},f=function(x,u){return x===null?'계산 불가':x.toFixed(1)+(u||'%')};
+var debt=EQ>0?TL/EQ*100:null,cur=pc(CA,CL),eqr=EQ/TA*100,opm=pc(OP,SL),npm=pc(NI,SL),roe=EQ>0?NI/EQ*100:null,icr=IE>0?OP/IE:null;
+var R=[['부채비율','부채총계 ÷ 자본총계',debt===null?'자본잠식':f(debt),debt===null?'⚠ 자본이 0 이하(자본잠식)예요':debt<=100?'낮은 편':debt<=200?'보통':'높은 편 — 빚이 자본의 2배 넘음'],
+['유동비율','유동자산 ÷ 유동부채',f(cur),cur===null?'':cur>=200?'여유 있음':cur>=100?'1년 안 갚을 빚은 감당':'⚠ 1년 안 갚을 빚이 더 많음'],
+['자기자본비율','자본총계 ÷ 자산총계',f(eqr),eqr<=0?'⚠ 자본잠식':eqr>=50?'탄탄한 편':'빚 의존도 확인'],
+['영업이익률','영업이익 ÷ 매출액',f(opm),opm===null?'':opm<0?'⚠ 영업 적자':'본업에서 남는 비율'],
+['순이익률','당기순이익 ÷ 매출액',f(npm),''],
+['ROE','당기순이익 ÷ 자본총계',f(roe),roe===null?'':'자본 대비 이익'],
+['이자보상배율','영업이익 ÷ 이자비용',icr===null?'이자 없음':icr.toFixed(2)+'배',icr===null?'':icr<1?'⚠ 영업이익으로 이자를 못 냄':icr<3?'빠듯함':'여유 있음']];
+var warn=R.filter(function(r){return r[3].indexOf('⚠')===0}).length;
+o.innerHTML='<div>자본총계 '+BARO.won(EQ)+' · 부채총계 '+BARO.won(TL)+'</div><div class="big">'+(warn?'⚠ 살펴볼 지표 '+warn+'개':'✅ 큰 경고 신호 없음')+'</div>'+
+'<table><tr><th>지표</th><th>값</th><th>읽는 법</th></tr>'+R.map(function(r){return '<tr><td><b>'+r[0]+'</b><br><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</table>'+
+'<p>‘낮은 편·높은 편’은 흔히 쓰는 일반적인 눈금일 뿐 업종마다 기준이 달라요. 정책자금·보증 심사에서는 부채비율·이자보상배율·자본잠식 여부를 보는 경우가 많으니, 실제 기준은 각 기관 공고에서 확인하세요. 남은 현금으로 버틸 기간은 <a href="/apps/runway/">런웨이 계산기</a>, 흑자 기준선은 <a href="/apps/bep/">손익분기점 계산기</a>로 이어 보세요.</p>';
+window._r='우리 회사 부채비율 '+(debt===null?'자본잠식':debt.toFixed(0)+'%')+', 유동비율 '+(cur===null?'-':cur.toFixed(0)+'%')+', 이자보상배율 '+(icr===null?'-':icr.toFixed(1)+'배');}
+['ca','cl','ta','tl','sl','op','ni','ie'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 재무비율 점검기(부채비율·유동비율) https://baroapp.kr/apps/finratio/');};
+$('shareBtn').onclick=function(){BARO.share('재무비율 점검기(부채비율·유동비율) — 바로앱',window._r);};
+})();
+</script>
+</body></html>

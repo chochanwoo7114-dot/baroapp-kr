@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 위치정보(EXIF) 확인·지우기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진 파일을 고르면 그 안에 숨은 촬영 위치(GPS), 촬영 날짜, 휴대폰 기종 같은 정보가 있는지 먼저 보여 주고, 이런 정보를 모두 뺀 깨끗한 사진으로 다시 저장해 줍니다. 중고거래·SNS 올리기 전에 확인하세요.">
+<link rel="canonical" href="https://baroapp.kr/apps/exifclean/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 위치정보(EXIF) 확인·지우기 — 설치 없이 바로"><meta property="og:description" content="사진 파일을 고르면 그 안에 숨은 촬영 위치(GPS), 촬영 날짜, 휴대폰 기종 같은 정보가 있는지 먼저 보여 주고, 이런 정보를 모두 뺀 깨끗한 사진으로 다시 저장해 줍니다. 중고거래·SNS 올리기 전에 확인하세요."><meta property="og:url" content="https://baroapp.kr/apps/exifclean/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 위치정보(EXIF) 확인·지우기 — 바로앱", "url": "https://baroapp.kr/apps/exifclean/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="exifclean">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 위치정보(EXIF) 확인·지우기</h1><p>사진 파일을 고르면 그 안에 숨은 촬영 위치(GPS), 촬영 날짜, 휴대폰 기종 같은 정보가 있는지 먼저 보여 주고, 이런 정보를 모두 뺀 깨끗한 사진으로 다시 저장해 줍니다. 중고거래·SNS 올리기 전에 확인하세요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">사진 파일 (JPG 권장)</label><input id="f" type="file" accept="image/*"><small>파일은 서버로 보내지 않고 이 기기 안에서만 읽어요.</small></div>
+<div class="field"><label for="q">새로 저장할 화질</label><select id="q"><option value="0.95">95% (거의 원본)</option><option value="0.9" selected>90%</option><option value="0.8">80% (용량 작게)</option></select></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 이 기기 브라우저 안에서만 읽고 다시 저장하며 서버로 보내지 않습니다. JPG의 촬영 정보(EXIF)만 읽으며, 일부 형식(HEIC 등)은 브라우저에 따라 열리지 않을 수 있습니다. 사진 속 간판·창밖 풍경처럼 그림 자체에 보이는 정보는 지워지지 않아요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var U0=null;
+function exif(buf){var v=new DataView(buf),r={};if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return null;var p=2;
+while(p+4<v.byteLength){if(v.getUint8(p)!==0xFF)break;var mk=v.getUint8(p+1),ln=v.getUint16(p+2);if(mk===0xDA)break;
+if(mk===0xE1&&v.getUint32(p+4)===0x45786966){var t=p+10,le=v.getUint16(t)===0x4949,g16=function(o){return v.getUint16(t+o,le)},g32=function(o){return v.getUint32(t+o,le)};
+var str=function(o,n){var s='';for(var i=0;i<n;i++){var c=v.getUint8(t+o+i);if(!c)break;s+=String.fromCharCode(c)}return s.trim()};
+var ifd=function(o){var out={},n=g16(o);for(var i=0;i<n;i++){var e=o+2+i*12,tag=g16(e),ty=g16(e+2),cnt=g32(e+4),vo=e+8,sz=[0,1,1,2,4,8,1,1,2,4,8][ty]*cnt;var off=sz>4?g32(vo):vo;out[tag]={ty:ty,cnt:cnt,off:off,val:g32(vo)};}return out};
+var rat=function(o,k){var a=[];for(var i=0;i<k;i++){var d=g32(o+i*8+4);a.push(d?g32(o+i*8)/d:0)}return a};
+try{var i0=ifd(g32(4));if(i0[0x010F])r.make=str(i0[0x010F].off,i0[0x010F].cnt);if(i0[0x0110])r.model=str(i0[0x0110].off,i0[0x0110].cnt);
+if(i0[0x8769]){var ex=ifd(i0[0x8769].val);if(ex[0x9003])r.date=str(ex[0x9003].off,ex[0x9003].cnt);}
+if(!r.date&&i0[0x0132])r.date=str(i0[0x0132].off,i0[0x0132].cnt);
+if(i0[0x8825]){var gp=ifd(i0[0x8825].val);r.gps=true;if(gp[2]&&gp[4]){var la=rat(gp[2].off,3),lo=rat(gp[4].off,3),lat=la[0]+la[1]/60+la[2]/3600,lon=lo[0]+lo[1]/60+lo[2]/3600;
+if(gp[1]&&String.fromCharCode(v.getUint8(t+gp[1].off))==='S')lat=-lat;if(gp[3]&&String.fromCharCode(v.getUint8(t+gp[3].off))==='W')lon=-lon;if(lat||lon){r.lat=lat;r.lon=lon;}}}}catch(e){r.err=true}}
+p+=2+ln;}return r;}
+function show(name,size,info,blob){var o=$('out'),items=[];if(info){if(info.lat!==undefined)items.push('📍 촬영 위치: 위도 '+info.lat.toFixed(5)+', 경도 '+info.lon.toFixed(5));else if(info.gps)items.push('📍 위치 정보 칸이 들어 있어요');if(info.date)items.push('🕒 촬영 날짜: '+BARO.esc(info.date));if(info.make||info.model)items.push('📱 기기: '+BARO.esc(((info.make||'')+' '+(info.model||'')).trim()));}
+var risky=info&&(info.lat!==undefined||info.gps);
+var im=new Image(),u=URL.createObjectURL(blob);im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);URL.revokeObjectURL(u);
+c.toBlob(function(b){if(U0)URL.revokeObjectURL(U0);U0=URL.createObjectURL(b);var fn=name.replace(/\.[^.]+$/,'')+'_clean.jpg';
+o.innerHTML='<div>'+BARO.esc(name)+' · '+c.width+'×'+c.height+'px</div><div class="big">'+(risky?'⚠ 이 사진엔 촬영 위치가 들어 있어요':items.length?'위치는 없지만 촬영 정보가 '+items.length+'개 있어요':'✅ 숨은 촬영 정보가 없어요')+'</div>'+
+(items.length?'<ul>'+items.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>':'<div>'+(info===null?'JPG가 아닌 파일은 촬영 정보를 읽지 않고 새로 저장만 해요.':'GPS·날짜·기기 정보를 찾지 못했어요.')+'</div>')+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U0+'" download="'+BARO.esc(fn)+'">⬇ 정보 지운 사진 내려받기</a></p><div>새 파일: '+Math.max(1,Math.round(b.size/1024)).toLocaleString('ko-KR')+'KB · 위치·날짜·기기 정보 없음</div>'+
+'<img src="'+U0+'" alt="정보를 지운 사진 미리보기" style="max-width:100%;height:auto;border-radius:10px;display:block;margin-top:8px">'+
+'<p>얼굴·차 번호판·택배 송장은 <a href="/apps/mosaic/">사진 모자이크·가리기</a>로 가리고, 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 줄여 올리세요.</p>';
+window._r=risky?'사진 속 촬영 위치를 찾아 지웠어요 — 올리기 전에 꼭 확인!':'사진 촬영 정보 '+items.length+'개 확인 후 깨끗한 사진으로 저장';},'image/jpeg',+$('q').value)};
+im.onerror=function(){o.innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG 사진을 골라 주세요.';window._r=''};im.src=u;}
+var CUR=null;
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;$('out').innerHTML='사진을 읽는 중…';var rd=new FileReader();rd.onload=function(){var info=null;try{info=exif(rd.result)}catch(e){info={}}CUR=[fl.name,fl.size,info,fl];show(fl.name,fl.size,info,fl)};rd.readAsArrayBuffer(fl)});
+$('q').addEventListener('change',function(){if(CUR)show.apply(null,CUR)});
+$('out').innerHTML='<div>아직 고른 사진이 없어요</div><div class="big">사진을 골라 숨은 정보를 확인하세요</div><ul><li>📍 휴대폰 사진에는 찍은 곳의 GPS 좌표가 들어 있는 경우가 많아요</li><li>🕒 촬영 날짜·시간, 📱 휴대폰 기종도 함께 저장돼요</li><li>중고거래·SNS·블로그에 올리기 전에 지운 사진을 쓰면 집 위치가 드러나지 않아요</li></ul>';window._r='사진 올리기 전 위치정보(EXIF) 확인하기';
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 위치정보(EXIF) 확인·지우기 https://baroapp.kr/apps/exifclean/');};
+$('shareBtn').onclick=function(){BARO.share('사진 위치정보(EXIF) 확인·지우기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

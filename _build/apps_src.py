@@ -3815,3 +3815,240 @@ o.innerHTML='<div>'+t.replace(/\s/g,'').length+'자(공백 제외) · 차별점 
 '<p>기자에게 보낼 때는 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>, 지원사업 서류로 늘리려면 <a href="/apps/psst/">사업계획서 뼈대 만들기</a>로 이어 가세요.</p>';
 window._r=(v('nm')||'회사')+' — '+v('ln');}
 ['nm','ct','ln','pb','sv','df','tr','ask'].forEach(function(i){$(i).addEventListener('input',gen)});gen();""", note="회사 소개 문서를 정리하는 틀입니다. 매출·고객 수·수상 같은 실적은 확인된 사실만 적고, 투자 유치 자료로 쓸 때는 관련 법령과 전문가 검토를 거치세요.")
+
+APPS["medtax"] = dict(title="의료비 세액공제 계산기(연말정산)", desc="총급여와 본인·가족 의료비, 난임 시술비를 넣으면 총급여 3%를 넘는 부분부터 공제되는 구조로 연말정산 의료비 세액공제 예상액을 계산하고, 의료비를 얼마나 더 써야 공제가 시작되는지 알려 줍니다.", body=r"""
+<div class="field"><label for="sal">총급여(원, 연봉에서 비과세 소득을 뺀 금액)</label><input id="sal" inputmode="numeric" value="50,000,000"></div>
+<div class="row2"><div class="field"><label for="me">본인·65세 이상·장애인·6세 이하 등 의료비(원)</label><input id="me" inputmode="numeric" value="1,000,000"><small>한도 없이 공제되는 대상</small></div>
+<div class="field"><label for="fa">그 밖의 부양가족 의료비(원)</label><input id="fa" inputmode="numeric" value="3,000,000"><small>공제 대상 금액 연 700만 원 한도</small></div></div>
+<div class="row2"><div class="field"><label for="iv">난임 시술비(원)</label><input id="iv" inputmode="numeric" value="0"><small>공제율 30%</small></div>
+<div class="field"><label for="ins">실손보험으로 돌려받은 금액(원)</label><input id="ins" inputmode="numeric" value="0"><small>그만큼 일반 의료비에서 빼고 계산</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var g=function(i){return Math.max(0,BARO.num($(i).value))},S=g('sal'),ME=g('me'),FA=g('fa'),IV=g('iv'),IN=g('ins'),o=$('out');
+if(!(S>0)){o.innerHTML='총급여를 넣어 주세요.';window._r='';return;}
+var t=IN;var fa=Math.max(0,FA-t);t=Math.max(0,t-FA);var me=Math.max(0,ME-t);t=Math.max(0,t-ME);var iv=Math.max(0,IV-t);
+var th=S*0.03,r=th,fa2=Math.max(0,fa-r);r=Math.max(0,r-fa);var me2=Math.max(0,me-r);r=Math.max(0,r-me);var iv2=Math.max(0,iv-r);
+var faC=Math.min(fa2,7000000),base=faC+me2,cr=Math.floor(base*0.15+iv2*0.30),loc=Math.floor(cr*0.1),tot=fa+me+iv,gap=Math.max(0,th-tot);
+o.innerHTML='<div>총급여 3% 문턱 '+BARO.won(th)+' · 공제 대상 의료비 합계 '+BARO.won(tot)+'</div>'+
+(cr>0?'<div class="big">세액공제 약 '+BARO.won(cr)+'</div><div>지방소득세(10%)까지 합치면 약 '+BARO.won(cr+loc)+' 세금이 줄어요</div>':'<div class="big">아직 공제가 없어요</div><div>의료비가 문턱('+BARO.won(th)+')보다 <b>'+BARO.won(gap)+'</b> 적어요. 가족 의료비를 한 사람에게 모으면 문턱을 넘기 쉬워요.</div>')+
+'<table><tr><th>구분</th><th>문턱 뺀 뒤</th><th>공제율</th><th>공제액</th></tr><tr><td>그 밖의 가족</td><td>'+BARO.won(fa2)+(fa2>7000000?' (700만 원까지)':'')+'</td><td>15%</td><td>'+BARO.won(faC*0.15)+'</td></tr><tr><td>본인 등</td><td>'+BARO.won(me2)+'</td><td>15%</td><td>'+BARO.won(me2*0.15)+'</td></tr><tr><td>난임 시술비</td><td>'+BARO.won(iv2)+'</td><td>30%</td><td>'+BARO.won(iv2*0.3)+'</td></tr></table>'+
+'<p>문턱(총급여 3%)은 그 밖의 가족 의료비 → 본인 등 → 난임 시술비 순서로 먼저 빼고 계산했어요. 의료비를 쓴 날짜·영수증은 국세청 연말정산 간소화 서비스에서 확인하세요. 카드 공제는 <a href="/apps/cardded/">신용카드 소득공제 계산기</a>, 연금 공제는 <a href="/apps/pensionded/">연금저축·IRP 세액공제 계산기</a>로 이어서 보세요.</p>';
+window._r=cr>0?'연말정산 의료비 세액공제 약 '+BARO.won(cr)+' (지방세 포함 '+BARO.won(cr+loc)+')':'의료비 공제 문턱까지 '+BARO.won(gap)+' 남았어요';}
+['sal','me','fa','iv','ins'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="연말정산 이해를 돕는 교육용 단순 계산입니다. 미숙아·선천성이상아 의료비(20%), 공제 대상 의료비 범위, 결정세액 한도(낼 세금보다 많이 돌려받을 수 없음) 등은 반영하지 않았으니 정확한 금액은 국세청 홈택스와 회사 담당자에게 확인하세요.")
+
+APPS["ratecompare"] = dict(title="고정금리 vs 변동금리 비교 계산기", desc="대출 금액·기간과 고정금리, 변동금리 시작 금리, 앞으로 금리가 해마다 얼마나 오르내릴지 가정을 넣으면 두 방식의 총이자와 월 상환액 변화를 비교하고, 변동금리가 더 비싸지는 금리 상승 폭(손익 분기점)을 알려 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="P">대출 금액(원)</label><input id="P" inputmode="numeric" value="300,000,000"></div>
+<div class="field"><label for="Y">대출 기간(년)</label><input id="Y" inputmode="numeric" value="30"></div></div>
+<div class="row2"><div class="field"><label for="F">고정금리(연 %)</label><input id="F" inputmode="decimal" value="4.2"></div>
+<div class="field"><label for="V">변동금리 시작 금리(연 %)</label><input id="V" inputmode="decimal" value="3.8"></div></div>
+<div class="row2"><div class="field"><label for="D">변동금리가 해마다 바뀌는 폭(%p, 내리면 −)</label><input id="D" inputmode="decimal" value="0.2"></div>
+<div class="field"><label for="K">그 변화가 이어지는 기간(년)</label><input id="K" inputmode="numeric" value="5"><small>그 뒤로는 금리가 그대로라고 가정</small></div></div>
+<p style="margin:0 0 10px"><small>금리 변화 폭은 예측이 아니라 시나리오예요. 여러 값을 넣어 보세요. 원리금균등 상환, 변동금리는 1년마다 바뀐다고 계산해요.</small></p>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function sim(P,Y,v0,d,k){var n=Y*12,b=P,ti=0,pays=[],rate=v0;for(var m=0;m<n;m++){if(m%12===0){var y=m/12;rate=Math.max(0,v0+d*Math.min(y,k));var i=rate/1200,rem=n-m;var pm=i>0?b*i/(1-Math.pow(1+i,-rem)):b/rem;pays.push([y+1,rate,pm]);}var it=b*i;ti+=it;b-=pm-it;}return {ti:ti,pays:pays};}
+function calc(){var P=Math.max(0,BARO.num($('P').value)),Y=Math.min(50,Math.max(1,Math.round(BARO.num($('Y').value)))),F=BARO.num($('F').value),V=BARO.num($('V').value),D=BARO.num($('D').value),K=Math.max(0,Math.round(BARO.num($('K').value))),o=$('out');
+if(!(P>0)||F<0||V<0){o.innerHTML='대출 금액과 금리를 넣어 주세요.';window._r='';return;}
+var f=sim(P,Y,F,0,0),v=sim(P,Y,V,D,K),diff=v.ti-f.ti;
+var lo=-20,hi=20,ok=K>0&&sim(P,Y,V,lo,K).ti<f.ti&&sim(P,Y,V,hi,K).ti>f.ti,be=null;if(ok){for(var j=0;j<60;j++){var mid=(lo+hi)/2;if(sim(P,Y,V,mid,K).ti<f.ti)lo=mid;else hi=mid;}be=(lo+hi)/2;}
+var rows=v.pays.filter(function(x,i){return i<Math.min(K+2,Y)}).map(function(x){return '<tr><td>'+x[0]+'년차</td><td>'+x[1].toFixed(2)+'%</td><td>'+BARO.won(x[2])+'</td><td>'+BARO.won(f.pays[0][2])+'</td></tr>'}).join('');
+o.innerHTML='<div>고정 총이자 '+BARO.won(f.ti)+' · 변동 총이자 '+BARO.won(v.ti)+'</div><div class="big">'+(Math.abs(diff)<1?'두 방식이 같아요':(diff<0?'이 시나리오에선 변동이 '+BARO.won(-diff)+' 덜 내요':'이 시나리오에선 고정이 '+BARO.won(diff)+' 덜 내요'))+'</div>'+
+(be!==null?'<div>변동금리가 해마다 <b>'+be.toFixed(2)+'%p</b>씩 '+K+'년 동안 바뀌면 두 방식의 총이자가 같아져요. 그보다 많이 오르면 고정이 유리해요.</div>':'')+
+'<table><tr><th>기간</th><th>변동 금리</th><th>변동 월 상환</th><th>고정 월 상환</th></tr>'+rows+'</table>'+
+'<p>갈아탈 때 드는 비용은 <a href="/apps/prepay/">중도상환수수료 계산기</a>와 <a href="/apps/refinance/">대출 갈아타기 이득 계산기</a>, 소득 대비 부담은 <a href="/apps/dsr/">DSR 계산기</a>로 이어서 보세요.</p>';
+window._r=Math.abs(diff)<1?'고정·변동 총이자가 같아요':(diff<0?'변동금리가 총이자 '+BARO.won(-diff)+' 덜 내는 시나리오':'고정금리가 총이자 '+BARO.won(diff)+' 덜 내는 시나리오')+(be!==null?' (분기점: 해마다 '+be.toFixed(2)+'%p)':'');}
+['P','Y','F','V','D','K'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육용 시나리오 계산이며 대출 상품 추천이나 금리 예측이 아닙니다. 실제 변동금리는 기준금리(COFIX 등)와 가산금리, 변동 주기·상한 조건에 따라 달라지니 대출 약정서와 금융회사에 확인하세요.")
+
+APPS["cartax"] = dict(title="자동차세 계산기(승용차 배기량·차령)", desc="비영업용 승용차의 배기량과 처음 등록한 해를 넣으면 cc당 세율과 차령(오래된 정도) 경감을 반영해 1년 자동차세와 지방교육세, 6월·12월에 나눠 내는 금액을 계산합니다. 전기·수소차도 고를 수 있어요.", body=r"""
+<div class="row2"><div class="field"><label for="tp">차 종류</label><select id="tp"><option value="g">휘발유·경유·LPG·하이브리드 승용</option><option value="e">전기·수소 승용</option></select></div>
+<div class="field"><label for="cc">배기량(cc)</label><input id="cc" inputmode="numeric" value="1,998"><small>자동차등록증의 배기량</small></div></div>
+<div class="row2"><div class="field"><label for="ry">처음 등록한 해</label><input id="ry" inputmode="numeric" value="2022"></div>
+<div class="field"><label for="ty">세금을 낼 해</label><input id="ty" inputmode="numeric" value=""></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+$('ty').value=new Date().getFullYear();
+function calc(){var tp=$('tp').value,cc=Math.max(0,Math.round(BARO.num($('cc').value))),ry=Math.round(BARO.num($('ry').value)),ty=Math.round(BARO.num($('ty').value)),o=$('out');
+$('cc').disabled=tp==='e';
+if(!(ry>1900&&ty>=ry)){o.innerHTML='처음 등록한 해와 세금을 낼 해를 확인해 주세요.';window._r='';return;}
+var age=ty-ry+1,cut=Math.min(0.5,Math.max(0,(age-2)*0.05)),per=0,base;
+if(tp==='e'){base=100000;}else{if(!(cc>0)){o.innerHTML='배기량을 넣어 주세요.';window._r='';return;}per=cc<=1000?80:cc<=1600?140:200;base=cc*per;}
+var tax=Math.floor(base*(1-cut)),edu=Math.floor(tax*0.3),tot=tax+edu;
+o.innerHTML='<div>'+(tp==='e'?'전기·수소 승용 정액 10만 원':cc.toLocaleString('ko-KR')+'cc × '+per+'원')+' · 차령 '+age+'년차'+(cut>0?' → '+Math.round(cut*100)+'% 경감':'')+'</div><div class="big">1년 약 '+BARO.won(tot)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>자동차세 (경감 전)</td><td>'+BARO.won(base)+'</td></tr><tr><td>차령 경감 후 자동차세</td><td>'+BARO.won(tax)+'</td></tr><tr><td>지방교육세 (자동차세의 30%)</td><td>'+BARO.won(edu)+'</td></tr><tr><td><b>합계</b></td><td><b>'+BARO.won(tot)+'</b></td></tr><tr><td>6월·12월 한 번에</td><td>약 '+BARO.won(tot/2)+'</td></tr></table>'+
+(tp!=='e'&&cut<0.5?'<div style="margin-top:8px">차령 경감은 3년차부터 해마다 5%씩 늘어 12년차에 최대 50%가 돼요.</div>':'')+
+'<p>1월에 1년치를 미리 내는 연납 신청을 하면 할인을 받을 수 있어요(할인율은 해마다 위택스에서 확인). 기름값·보험료까지 합친 한 달 비용은 <a href="/apps/carcost/">자동차 유지비 계산기</a>, 할부라면 <a href="/apps/carloan/">자동차 할부 계산기</a>로 이어서 보세요.</p>';
+window._r=(tp==='e'?'전기·수소차':cc.toLocaleString('ko-KR')+'cc')+' '+age+'년차 자동차세 1년 약 '+BARO.won(tot)+' (교육세 포함)';}
+['tp','cc','ry','ty'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="비영업용 승용차 기준 생활 정보용 계산입니다. 영업용·화물·승합차, 경차·다자녀·장애인 감면, 연납 할인은 반영하지 않았으며 실제 고지 금액은 위택스·이택스(서울)와 지자체 고지서로 확인하세요.")
+
+APPS["leavepay"] = dict(title="연차수당 계산기(미사용 연차)", desc="월 통상임금(기본급과 매달 고정으로 받는 수당)과 쓰지 못한 연차 일수를 넣으면 통상시급·1일 통상임금을 구해 연차수당을 계산합니다. 퇴사할 때 남은 연차 정산에도 쓸 수 있어요.", body=r"""
+<div class="field"><label for="w">월 통상임금(원)</label><input id="w" inputmode="numeric" value="3,000,000"><small>기본급 + 매달 똑같이 받는 고정 수당(성과급·연장수당 제외)</small></div>
+<div class="row2"><div class="field"><label for="mh">월 소정근로시간</label><input id="mh" inputmode="decimal" value="209"><small>주 40시간이면 209시간(주휴 포함)</small></div>
+<div class="field"><label for="dh">하루 소정근로시간</label><input id="dh" inputmode="decimal" value="8"></div></div>
+<div class="field"><label for="d">쓰지 못한 연차(일)</label><input id="d" inputmode="decimal" value="5"><small>반차는 0.5일로 넣으세요</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var W=Math.max(0,BARO.num($('w').value)),MH=BARO.num($('mh').value),DH=BARO.num($('dh').value),D=Math.max(0,BARO.num($('d').value)),o=$('out');
+if(!(W>0&&MH>0&&DH>0)){o.innerHTML='월 통상임금과 근로시간을 넣어 주세요.';window._r='';return;}
+var h=W/MH,day=h*DH,pay=Math.floor(day*D);
+o.innerHTML='<div>통상시급 '+BARO.won(h)+' (= '+BARO.won(W)+' ÷ '+MH+'시간)</div><div class="big">연차수당 약 '+BARO.won(pay)+'</div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>1일 통상임금 (시급 × '+DH+'시간)</td><td>'+BARO.won(day)+'</td></tr><tr><td>남은 연차</td><td>'+D+'일</td></tr><tr><td><b>연차수당 (세전)</b></td><td><b>'+BARO.won(pay)+'</b></td></tr></table>'+
+'<p>연차수당도 근로소득이라 4대보험·소득세를 뗀 뒤 받아요. 회사가 연차 사용을 정식으로 권했는데 쓰지 않은 경우(연차 사용 촉진)에는 수당이 없을 수 있어요. 남은 연차 일수는 <a href="/apps/annualleave/">연차 계산기</a>, 퇴사 정산은 <a href="/apps/severance/">퇴직금 계산기</a>로 이어서 확인하세요.</p>';
+window._r='남은 연차 '+D+'일 → 연차수당 약 '+BARO.won(pay)+' (세전)';}
+['w','mh','dh','d'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="근로기준법 일반 원칙에 따른 참고용 계산입니다. 통상임금 범위, 회사 취업규칙·단체협약, 연차 사용 촉진 여부에 따라 달라지니 정확한 금액은 회사 인사 담당자나 고용노동부(국번 없이 1350)에 확인하세요.")
+
+APPS["timelog"] = dict(title="작업 시간 기록기(타임 트래커)", desc="일 이름을 적고 시작·정지 버튼만 누르면 작업 시간이 쌓이고, 오늘과 이번 주 일별·작업별 합계와 시간당 단가로 청구 금액까지 계산합니다. 기록은 이 기기 브라우저에만 저장돼요.", body=r"""
+<div class="row2"><div class="field"><label for="nm">지금 하는 일</label><input id="nm" value="고객사 제안서 작성" list="pl"><datalist id="pl"></datalist></div>
+<div class="field"><label for="rate">시간당 단가(원, 선택)</label><input id="rate" inputmode="numeric" value="50,000"></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="go">▶ 시작</button><button type="button" class="btn ghost" id="add15">+ 15분 직접 추가</button><button type="button" class="btn ghost" id="csv">CSV 복사</button><button type="button" class="btn ghost" id="clr">기록 모두 지우기</button></div>
+<div class="field" style="margin-top:10px"><label>진행 중</label><div id="live" style="font-size:28px;font-weight:800">00:00:00</div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var K='baro_timelog_v1',S={run:null,logs:[]},TK=null;
+try{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv&&sv.logs)S=sv;}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function hm(ms){var m=Math.round(ms/60000);return Math.floor(m/60)+'시간 '+(m%60)+'분'}
+function hms(ms){var s=Math.floor(ms/1000),p=function(x){return (x<10?'0':'')+x};return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
+function dk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate()}
+function tick(){$('live').textContent=S.run?hms(Date.now()-S.run.s):'00:00:00';}
+function draw(){var o=$('out'),now=Date.now(),R=BARO.num($('rate').value),L=S.logs.slice();if(S.run)L.push({n:S.run.n,s:S.run.s,e:now});
+var today=dk(now),wk=now-6*86400000,tt=0,byN={},byD={};L.forEach(function(x){var ms=x.e-x.s;if(dk(x.s)===today)tt+=ms;if(x.s>=wk){byN[x.n]=(byN[x.n]||0)+ms;byD[dk(x.s)]=(byD[dk(x.s)]||0)+ms;}});
+var wt=0;Object.keys(byD).forEach(function(k){wt+=byD[k]});
+$('go').textContent=S.run?'■ 정지 ('+S.run.n+')':'▶ 시작';$('pl').innerHTML=Object.keys(byN).map(function(n){return '<option value="'+BARO.esc(n)+'">'}).join('');
+var rows=Object.keys(byN).sort(function(a,b){return byN[b]-byN[a]}).map(function(n){return '<tr><td>'+BARO.esc(n)+'</td><td>'+hm(byN[n])+'</td><td>'+(R>0?BARO.won(byN[n]/3600000*R):'-')+'</td></tr>'}).join('');
+var days=Object.keys(byD).sort().reverse().map(function(k){return '<tr><td>'+k+'</td><td>'+hm(byD[k])+'</td></tr>'}).join('');
+var rec=S.logs.slice(-5).reverse().map(function(x){var d=new Date(x.s);return '<li>'+BARO.esc(x.n)+' · '+(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+' · '+hm(x.e-x.s)+'</li>'}).join('');
+o.innerHTML='<div>오늘 '+dk(now)+(S.run?' · 기록 중':'')+'</div><div class="big">오늘 '+hm(tt)+'</div><div>최근 7일 '+hm(wt)+(R>0?' · 청구 금액 약 '+BARO.won(wt/3600000*R):'')+'</div>'+
+(rows?'<table><tr><th>작업(최근 7일)</th><th>시간</th><th>금액</th></tr>'+rows+'</table><table><tr><th>날짜</th><th>합계</th></tr>'+days+'</table>'+(rec?'<div style="margin-top:8px">최근 기록</div><ul>'+rec+'</ul>':''):'<p>아직 기록이 없어요. 일 이름을 적고 ▶ 시작을 누르거나 “+ 15분 직접 추가”로 지난 작업을 넣어 보세요.</p>')+
+'<p>쌓인 시간으로 견적을 내려면 <a href="/apps/quote/">견적서 만들기</a>, 적정 단가는 <a href="/apps/dayrate/">프리랜서 적정 단가 계산기</a>로 이어 가세요.</p>';
+window._r='오늘 '+hm(tt)+' 집중, 최근 7일 '+hm(wt)+' 기록';}
+$('go').onclick=function(){if(S.run){S.logs.push({n:S.run.n,s:S.run.s,e:Date.now()});S.run=null;clearInterval(TK);}else{S.run={n:$('nm').value.trim()||'이름 없는 작업',s:Date.now()};TK=setInterval(tick,1000);}save();tick();draw();};
+$('add15').onclick=function(){var e=Date.now();S.logs.push({n:$('nm').value.trim()||'이름 없는 작업',s:e-900000,e:e});save();draw();};
+$('clr').onclick=function(){if(confirm('이 기기에 저장된 작업 기록을 모두 지울까요?')){S={run:null,logs:[]};clearInterval(TK);save();tick();draw();}};
+$('csv').onclick=function(){var t='작업,시작,끝,분\n'+S.logs.map(function(x){return '"'+x.n.replace(/"/g,'""')+'",'+new Date(x.s).toLocaleString('ko-KR')+','+new Date(x.e).toLocaleString('ko-KR')+','+Math.round((x.e-x.s)/60000)}).join('\n');BARO.copy(t);};
+$('rate').addEventListener('input',draw);if(S.run)TK=setInterval(tick,1000);setInterval(draw,30000);tick();draw();""", note="기록은 이 기기의 브라우저 저장소에만 남고 서버로 보내지 않습니다. 브라우저 기록을 지우거나 다른 기기에서 열면 보이지 않으니 중요한 기록은 CSV로 복사해 두세요.")
+
+APPS["encode"] = dict(title="Base64·URL 인코딩 변환기", desc="글자를 Base64, URL(퍼센트) 인코딩, HTML 특수문자로 바꾸거나 거꾸로 되돌립니다. 한글도 깨지지 않게 UTF-8로 처리하고, 잘못된 입력이면 어디가 문제인지 알려 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="md">방식</label><select id="md"><option value="b64">Base64</option><option value="b64u">Base64 (URL용, -_ 사용)</option><option value="url">URL 인코딩 (주소 한 조각)</option><option value="urlf">URL 인코딩 (주소 전체)</option><option value="html">HTML 특수문자</option></select></div>
+<div class="field"><label for="dir">방향</label><select id="dir"><option value="enc">바꾸기(인코딩)</option><option value="dec">되돌리기(디코딩)</option></select></div></div>
+<div class="field"><label for="tx">입력</label><textarea id="tx" style="min-height:90px">바로앱 https://baroapp.kr/?q=한글 검색&x=1</textarea></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="sw">결과를 입력으로 옮기기</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function u8(s){return new TextEncoder().encode(s)}
+function b64e(s){var b=u8(s),t='';for(var i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t)}
+function b64d(s){s=s.replace(/\s+/g,'');if(/[^A-Za-z0-9+\/=]/.test(s))throw new Error('Base64에 쓸 수 없는 글자가 있어요: '+s.match(/[^A-Za-z0-9+\/=]/)[0]);while(s.length%4)s+='=';var t=atob(s),b=new Uint8Array(t.length);for(var i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return new TextDecoder('utf-8',{fatal:true}).decode(b)}
+var R='';
+function run(){var md=$('md').value,dir=$('dir').value,s=$('tx').value,o=$('out'),err='';
+try{if(md==='b64')R=dir==='enc'?b64e(s):b64d(s);
+else if(md==='b64u')R=dir==='enc'?b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):b64d(s.replace(/-/g,'+').replace(/_/g,'/'));
+else if(md==='url')R=dir==='enc'?encodeURIComponent(s):decodeURIComponent(s.replace(/\+/g,' '));
+else if(md==='urlf')R=dir==='enc'?encodeURI(s):decodeURI(s);
+else{if(dir==='enc')R=BARO.esc(s);else{var d=document.createElement('textarea');d.innerHTML=s;R=d.value;}}}catch(e){err=e&&e.message&&/Base64/.test(e.message)?e.message:(dir==='dec'?'되돌릴 수 없는 형식이에요. 방식이 맞는지, 글자가 잘리지 않았는지 확인해 주세요.':'바꿀 수 없는 글자가 있어요.');R='';}
+var L=function(x){return u8(x).length};
+o.innerHTML=err?'<div class="big">⚠ 변환 실패</div><div>'+BARO.esc(err)+'</div>':'<div>입력 '+s.length+'자('+L(s)+'바이트) → 결과 '+R.length+'자('+L(R)+'바이트)</div><div class="big">'+(dir==='enc'?'인코딩 완료':'디코딩 완료')+'</div><pre style="white-space:pre-wrap;word-break:break-all;font:inherit;background:#fff;border-radius:10px;padding:12px;margin:8px 0">'+BARO.esc(R||'(빈 결과)')+'</pre>'+
+'<p>설정 파일(JSON)을 함께 다룬다면 <a href="/apps/jsonfmt/">JSON 정리·검사기</a>, 광고 링크 꼬리표는 <a href="/apps/utm/">UTM 추적 링크 만들기</a>로 이어 가세요. Base64는 암호화가 아니라 누구나 되돌릴 수 있는 표기법이에요.</p>';
+window._r=R;}
+$('sw').onclick=function(){if(!R)return;$('tx').value=R;$('dir').value=$('dir').value==='enc'?'dec':'enc';run();};
+['md','dir','tx'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();""", note="입력한 글은 이 기기 브라우저 안에서만 변환됩니다. Base64·URL 인코딩은 암호화가 아니므로 비밀번호·개인정보를 숨기는 용도로 쓰지 마세요.")
+
+APPS["exifclean"] = dict(title="사진 위치정보(EXIF) 확인·지우기", desc="사진 파일을 고르면 그 안에 숨은 촬영 위치(GPS), 촬영 날짜, 휴대폰 기종 같은 정보가 있는지 먼저 보여 주고, 이런 정보를 모두 뺀 깨끗한 사진으로 다시 저장해 줍니다. 중고거래·SNS 올리기 전에 확인하세요.", body=r"""
+<div class="field"><label for="f">사진 파일 (JPG 권장)</label><input id="f" type="file" accept="image/*"><small>파일은 서버로 보내지 않고 이 기기 안에서만 읽어요.</small></div>
+<div class="field"><label for="q">새로 저장할 화질</label><select id="q"><option value="0.95">95% (거의 원본)</option><option value="0.9" selected>90%</option><option value="0.8">80% (용량 작게)</option></select></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var U0=null;
+function exif(buf){var v=new DataView(buf),r={};if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return null;var p=2;
+while(p+4<v.byteLength){if(v.getUint8(p)!==0xFF)break;var mk=v.getUint8(p+1),ln=v.getUint16(p+2);if(mk===0xDA)break;
+if(mk===0xE1&&v.getUint32(p+4)===0x45786966){var t=p+10,le=v.getUint16(t)===0x4949,g16=function(o){return v.getUint16(t+o,le)},g32=function(o){return v.getUint32(t+o,le)};
+var str=function(o,n){var s='';for(var i=0;i<n;i++){var c=v.getUint8(t+o+i);if(!c)break;s+=String.fromCharCode(c)}return s.trim()};
+var ifd=function(o){var out={},n=g16(o);for(var i=0;i<n;i++){var e=o+2+i*12,tag=g16(e),ty=g16(e+2),cnt=g32(e+4),vo=e+8,sz=[0,1,1,2,4,8,1,1,2,4,8][ty]*cnt;var off=sz>4?g32(vo):vo;out[tag]={ty:ty,cnt:cnt,off:off,val:g32(vo)};}return out};
+var rat=function(o,k){var a=[];for(var i=0;i<k;i++){var d=g32(o+i*8+4);a.push(d?g32(o+i*8)/d:0)}return a};
+try{var i0=ifd(g32(4));if(i0[0x010F])r.make=str(i0[0x010F].off,i0[0x010F].cnt);if(i0[0x0110])r.model=str(i0[0x0110].off,i0[0x0110].cnt);
+if(i0[0x8769]){var ex=ifd(i0[0x8769].val);if(ex[0x9003])r.date=str(ex[0x9003].off,ex[0x9003].cnt);}
+if(!r.date&&i0[0x0132])r.date=str(i0[0x0132].off,i0[0x0132].cnt);
+if(i0[0x8825]){var gp=ifd(i0[0x8825].val);r.gps=true;if(gp[2]&&gp[4]){var la=rat(gp[2].off,3),lo=rat(gp[4].off,3),lat=la[0]+la[1]/60+la[2]/3600,lon=lo[0]+lo[1]/60+lo[2]/3600;
+if(gp[1]&&String.fromCharCode(v.getUint8(t+gp[1].off))==='S')lat=-lat;if(gp[3]&&String.fromCharCode(v.getUint8(t+gp[3].off))==='W')lon=-lon;if(lat||lon){r.lat=lat;r.lon=lon;}}}}catch(e){r.err=true}}
+p+=2+ln;}return r;}
+function show(name,size,info,blob){var o=$('out'),items=[];if(info){if(info.lat!==undefined)items.push('📍 촬영 위치: 위도 '+info.lat.toFixed(5)+', 경도 '+info.lon.toFixed(5));else if(info.gps)items.push('📍 위치 정보 칸이 들어 있어요');if(info.date)items.push('🕒 촬영 날짜: '+BARO.esc(info.date));if(info.make||info.model)items.push('📱 기기: '+BARO.esc(((info.make||'')+' '+(info.model||'')).trim()));}
+var risky=info&&(info.lat!==undefined||info.gps);
+var im=new Image(),u=URL.createObjectURL(blob);im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);URL.revokeObjectURL(u);
+c.toBlob(function(b){if(U0)URL.revokeObjectURL(U0);U0=URL.createObjectURL(b);var fn=name.replace(/\.[^.]+$/,'')+'_clean.jpg';
+o.innerHTML='<div>'+BARO.esc(name)+' · '+c.width+'×'+c.height+'px</div><div class="big">'+(risky?'⚠ 이 사진엔 촬영 위치가 들어 있어요':items.length?'위치는 없지만 촬영 정보가 '+items.length+'개 있어요':'✅ 숨은 촬영 정보가 없어요')+'</div>'+
+(items.length?'<ul>'+items.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>':'<div>'+(info===null?'JPG가 아닌 파일은 촬영 정보를 읽지 않고 새로 저장만 해요.':'GPS·날짜·기기 정보를 찾지 못했어요.')+'</div>')+
+'<p style="margin:12px 0"><a class="btn navy" href="'+U0+'" download="'+BARO.esc(fn)+'">⬇ 정보 지운 사진 내려받기</a></p><div>새 파일: '+Math.max(1,Math.round(b.size/1024)).toLocaleString('ko-KR')+'KB · 위치·날짜·기기 정보 없음</div>'+
+'<img src="'+U0+'" alt="정보를 지운 사진 미리보기" style="max-width:100%;height:auto;border-radius:10px;display:block;margin-top:8px">'+
+'<p>얼굴·차 번호판·택배 송장은 <a href="/apps/mosaic/">사진 모자이크·가리기</a>로 가리고, 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 줄여 올리세요.</p>';
+window._r=risky?'사진 속 촬영 위치를 찾아 지웠어요 — 올리기 전에 꼭 확인!':'사진 촬영 정보 '+items.length+'개 확인 후 깨끗한 사진으로 저장';},'image/jpeg',+$('q').value)};
+im.onerror=function(){o.innerHTML='이 파일은 이미지로 열 수 없어요. JPG·PNG 사진을 골라 주세요.';window._r=''};im.src=u;}
+var CUR=null;
+$('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;$('out').innerHTML='사진을 읽는 중…';var rd=new FileReader();rd.onload=function(){var info=null;try{info=exif(rd.result)}catch(e){info={}}CUR=[fl.name,fl.size,info,fl];show(fl.name,fl.size,info,fl)};rd.readAsArrayBuffer(fl)});
+$('q').addEventListener('change',function(){if(CUR)show.apply(null,CUR)});
+$('out').innerHTML='<div>아직 고른 사진이 없어요</div><div class="big">사진을 골라 숨은 정보를 확인하세요</div><ul><li>📍 휴대폰 사진에는 찍은 곳의 GPS 좌표가 들어 있는 경우가 많아요</li><li>🕒 촬영 날짜·시간, 📱 휴대폰 기종도 함께 저장돼요</li><li>중고거래·SNS·블로그에 올리기 전에 지운 사진을 쓰면 집 위치가 드러나지 않아요</li></ul>';window._r='사진 올리기 전 위치정보(EXIF) 확인하기';""", note="사진은 이 기기 브라우저 안에서만 읽고 다시 저장하며 서버로 보내지 않습니다. JPG의 촬영 정보(EXIF)만 읽으며, 일부 형식(HEIC 등)은 브라우저에 따라 열리지 않을 수 있습니다. 사진 속 간판·창밖 풍경처럼 그림 자체에 보이는 정보는 지워지지 않아요.")
+
+APPS["readplan"] = dict(title="독서 계획 계산기(하루 몇 쪽)", desc="책 쪽수와 지금 읽은 쪽, 하루 독서 시간, 내 읽는 속도를 넣으면 다 읽는 날짜를 알려 주고, 원하는 날까지 끝내려면 하루에 몇 쪽·몇 분을 읽어야 하는지, 1년에 몇 권을 읽을 수 있는지 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="bk">책 제목(선택)</label><input id="bk" value="이번 달 읽을 책"></div>
+<div class="field"><label for="tp">전체 쪽수</label><input id="tp" inputmode="numeric" value="320"></div></div>
+<div class="row2"><div class="field"><label for="rd">지금까지 읽은 쪽</label><input id="rd" inputmode="numeric" value="0"></div>
+<div class="field"><label for="mn">하루 독서 시간(분)</label><input id="mn" inputmode="numeric" value="30"></div></div>
+<div class="row2"><div class="field"><label for="sp">10분에 읽는 쪽수</label><input id="sp" inputmode="decimal" value="7"><small>타이머로 10분 재어 내 속도로 바꿔 넣으세요</small></div>
+<div class="field"><label for="dd">끝내고 싶은 날(선택)</label><input id="dd" type="date"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+(function(){var d=new Date();d.setDate(d.getDate()+30);$('dd').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function fmt(d){return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
+function calc(){var T=Math.max(0,Math.round(BARO.num($('tp').value))),R=Math.max(0,Math.round(BARO.num($('rd').value))),M=Math.max(0,BARO.num($('mn').value)),S=Math.max(0,BARO.num($('sp').value)),o=$('out'),bk=$('bk').value.trim()||'이 책';
+if(!(T>0)){o.innerHTML='전체 쪽수를 넣어 주세요.';window._r='';return;}
+var left=Math.max(0,T-R);if(left===0){o.innerHTML='<div class="big">🎉 다 읽었어요!</div><div>다음 책을 골라 새로 계획해 보세요.</div>';window._r=bk+' 완독!';return;}
+if(!(M>0&&S>0)){o.innerHTML='하루 독서 시간과 읽는 속도를 넣어 주세요.';window._r='';return;}
+var ppd=Math.floor(S*M/10*10)/10,days=Math.ceil(left/(S*M/10)-1e-9),end=new Date();end.setDate(end.getDate()+days-1);var pct=Math.round(R/T*100),books=Math.floor(365*S*M/10/T*10)/10;
+var dd=$('dd').value,tg='';if(dd){var td=new Date(dd+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);var nd=Math.round((td-now)/86400000)+1;
+if(nd<1)tg='<div>끝내고 싶은 날이 이미 지났어요.</div>';else{var need=Math.ceil(left/nd-1e-9),nm=Math.ceil(need/S*10-1e-9);tg='<div style="margin-top:8px">'+fmt(td)+'까지('+nd+'일) 끝내려면 하루 <b>'+need+'쪽</b>, 약 <b>'+nm+'분</b>이 필요해요'+(nm>M?' (지금보다 '+(nm-M)+'분 더)':' (지금 계획으로 충분해요)')+'.</div>';}}
+o.innerHTML='<div>'+BARO.esc(bk)+' · 남은 '+left+'쪽 · 하루 약 '+ppd+'쪽</div><div class="big">'+days+'일 뒤 ('+fmt(end)+') 완독</div>'+
+'<div style="background:#fff;border-radius:999px;height:14px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#E5B324"></div></div><div>지금 '+pct+'% 읽었어요.</div>'+tg+
+'<div style="margin-top:8px">이 속도와 시간이면 '+T+'쪽짜리 책을 1년에 약 <b>'+books+'권</b> 읽을 수 있어요.</div>'+
+'<p>읽은 책을 SNS에 나누려면 <a href="/apps/quotecard/">문장 카드 이미지 만들기</a>, 글을 쓰는 쪽이라면 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 이어 가세요.</p>';
+window._r=bk+' — 하루 '+M+'분이면 '+days+'일 뒤 완독, 1년에 약 '+books+'권';}
+['bk','tp','rd','mn','sp','dd'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="읽는 속도 기본값(10분에 7쪽)은 예시일 뿐 평균값이 아닙니다. 책의 판형·글자 크기·내용에 따라 속도가 크게 다르니 직접 재어 넣으세요. 오늘을 1일째로 계산합니다.")
+
+APPS["finratio"] = dict(title="재무비율 점검기(부채비율·유동비율)", desc="재무상태표와 손익계산서의 숫자 몇 개만 넣으면 부채비율, 유동비율, 자기자본비율, 영업이익률, ROE, 이자보상배율을 한 번에 계산하고 정책자금·대출 상담 전에 우리 회사 재무 상태를 미리 점검합니다.", body=r"""
+<p style="margin:0 0 10px"><small>단위는 모두 원입니다. 재무제표(재무상태표·손익계산서)에서 옮겨 적으세요.</small></p>
+<div class="row2"><div class="field"><label for="ca">유동자산</label><input id="ca" inputmode="numeric" value="500,000,000"></div>
+<div class="field"><label for="cl">유동부채</label><input id="cl" inputmode="numeric" value="300,000,000"></div></div>
+<div class="row2"><div class="field"><label for="ta">자산총계</label><input id="ta" inputmode="numeric" value="1,200,000,000"></div>
+<div class="field"><label for="tl">부채총계</label><input id="tl" inputmode="numeric" value="700,000,000"><small>자본총계 = 자산총계 − 부채총계</small></div></div>
+<div class="row2"><div class="field"><label for="sl">매출액</label><input id="sl" inputmode="numeric" value="2,000,000,000"></div>
+<div class="field"><label for="op">영업이익(손실은 −)</label><input id="op" inputmode="numeric" value="120,000,000"></div></div>
+<div class="row2"><div class="field"><label for="ni">당기순이익(손실은 −)</label><input id="ni" inputmode="numeric" value="80,000,000"></div>
+<div class="field"><label for="ie">이자비용</label><input id="ie" inputmode="numeric" value="30,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var g=function(i){return BARO.num($(i).value)},CA=g('ca'),CL=g('cl'),TA=g('ta'),TL=g('tl'),SL=g('sl'),OP=g('op'),NI=g('ni'),IE=g('ie'),EQ=TA-TL,o=$('out');
+if(!(TA>0)){o.innerHTML='자산총계를 넣어 주세요.';window._r='';return;}
+var pc=function(a,b){return b>0?(a/b*100):null},f=function(x,u){return x===null?'계산 불가':x.toFixed(1)+(u||'%')};
+var debt=EQ>0?TL/EQ*100:null,cur=pc(CA,CL),eqr=EQ/TA*100,opm=pc(OP,SL),npm=pc(NI,SL),roe=EQ>0?NI/EQ*100:null,icr=IE>0?OP/IE:null;
+var R=[['부채비율','부채총계 ÷ 자본총계',debt===null?'자본잠식':f(debt),debt===null?'⚠ 자본이 0 이하(자본잠식)예요':debt<=100?'낮은 편':debt<=200?'보통':'높은 편 — 빚이 자본의 2배 넘음'],
+['유동비율','유동자산 ÷ 유동부채',f(cur),cur===null?'':cur>=200?'여유 있음':cur>=100?'1년 안 갚을 빚은 감당':'⚠ 1년 안 갚을 빚이 더 많음'],
+['자기자본비율','자본총계 ÷ 자산총계',f(eqr),eqr<=0?'⚠ 자본잠식':eqr>=50?'탄탄한 편':'빚 의존도 확인'],
+['영업이익률','영업이익 ÷ 매출액',f(opm),opm===null?'':opm<0?'⚠ 영업 적자':'본업에서 남는 비율'],
+['순이익률','당기순이익 ÷ 매출액',f(npm),''],
+['ROE','당기순이익 ÷ 자본총계',f(roe),roe===null?'':'자본 대비 이익'],
+['이자보상배율','영업이익 ÷ 이자비용',icr===null?'이자 없음':icr.toFixed(2)+'배',icr===null?'':icr<1?'⚠ 영업이익으로 이자를 못 냄':icr<3?'빠듯함':'여유 있음']];
+var warn=R.filter(function(r){return r[3].indexOf('⚠')===0}).length;
+o.innerHTML='<div>자본총계 '+BARO.won(EQ)+' · 부채총계 '+BARO.won(TL)+'</div><div class="big">'+(warn?'⚠ 살펴볼 지표 '+warn+'개':'✅ 큰 경고 신호 없음')+'</div>'+
+'<table><tr><th>지표</th><th>값</th><th>읽는 법</th></tr>'+R.map(function(r){return '<tr><td><b>'+r[0]+'</b><br><small>'+r[1]+'</small></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</table>'+
+'<p>‘낮은 편·높은 편’은 흔히 쓰는 일반적인 눈금일 뿐 업종마다 기준이 달라요. 정책자금·보증 심사에서는 부채비율·이자보상배율·자본잠식 여부를 보는 경우가 많으니, 실제 기준은 각 기관 공고에서 확인하세요. 남은 현금으로 버틸 기간은 <a href="/apps/runway/">런웨이 계산기</a>, 흑자 기준선은 <a href="/apps/bep/">손익분기점 계산기</a>로 이어 보세요.</p>';
+window._r='우리 회사 부채비율 '+(debt===null?'자본잠식':debt.toFixed(0)+'%')+', 유동비율 '+(cur===null?'-':cur.toFixed(0)+'%')+', 이자보상배율 '+(icr===null?'-':icr.toFixed(1)+'배');}
+['ca','cl','ta','tl','sl','op','ni','ie'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="경영 점검을 돕는 교육용 계산이며 신용평가·대출 심사 결과를 뜻하지 않습니다. 정책자금·보증의 재무 기준과 자격은 중소벤처기업진흥공단·신용보증기금 등 해당 기관 공고에서 확인하세요.")
+
+APPS["simplevat"] = dict(title="간이과세 vs 일반과세 부가세 비교 계산기", desc="1년 매출과 업종, 세금계산서·카드로 받은 매입 금액을 넣으면 간이과세자와 일반과세자일 때 부가가치세를 나란히 계산해 어느 쪽 세금이 적은지, 매입이 많으면 왜 일반과세가 유리할 수 있는지 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="S">1년 매출(부가세 포함, 원)</label><input id="S" inputmode="numeric" value="80,000,000"></div>
+<div class="field"><label for="B">1년 매입(부가세 포함, 원)</label><input id="B" inputmode="numeric" value="30,000,000"><small>세금계산서·사업용 카드로 받은 매입만</small></div></div>
+<div class="row2"><div class="field"><label for="ind">업종</label><select id="ind"><option value="15">소매업·음식점업 (부가가치율 15%)</option><option value="20">제조업·농림어업 (20%)</option><option value="25">숙박업 (25%)</option><option value="30" selected>건설·운수·정보통신·그 밖의 업종 (30%)</option><option value="40">금융·전문서비스·부동산임대 등 (40%)</option></select></div>
+<div class="field"><label for="vr">업종별 부가가치율(%)</label><input id="vr" inputmode="decimal" value="30"><small>업종을 고르면 채워져요. 국세청 기준으로 확인</small></div></div>
+<div class="field"><label for="ex">간이과세 납부 면제 기준 매출(원)</label><input id="ex" inputmode="numeric" value="48,000,000"><small>기준 금액은 바뀔 수 있으니 국세청에서 확인</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+$('ind').addEventListener('change',function(){$('vr').value=this.value;calc()});
+function calc(){var S=Math.max(0,BARO.num($('S').value)),B=Math.max(0,BARO.num($('B').value)),vr=Math.max(0,BARO.num($('vr').value))/100,EX=Math.max(0,BARO.num($('ex').value)),o=$('out');
+if(!(S>0)){o.innerHTML='1년 매출을 넣어 주세요.';window._r='';return;}
+var gOut=Math.round(S/11),gIn=Math.round(B/11),gen=gOut-gIn;
+var sRaw=S*vr*0.1,sCr=B*0.005,simp=Math.max(0,Math.round(sRaw-sCr)),free=S<EX;if(free)simp=0;
+var d=gen-simp,win=d>0?'간이과세가 '+BARO.won(d)+' 적어요':d<0?'일반과세가 '+BARO.won(-d)+' 적어요':'두 방식이 같아요';
+o.innerHTML='<div>매출 '+BARO.won(S)+' · 매입 '+BARO.won(B)+' · 부가가치율 '+(vr*100).toFixed(0)+'%</div><div class="big">'+win+'</div>'+
+'<table><tr><th>구분</th><th>일반과세자</th><th>간이과세자</th></tr>'+
+'<tr><td>매출에 붙는 세금</td><td>'+BARO.won(gOut)+'<br><small>매출 × 10/110</small></td><td>'+BARO.won(sRaw)+'<br><small>매출 × '+(vr*100).toFixed(0)+'% × 10%</small></td></tr>'+
+'<tr><td>매입으로 빼는 세금</td><td>'+BARO.won(gIn)+'<br><small>매입 × 10/110</small></td><td>'+BARO.won(sCr)+'<br><small>매입 × 0.5%</small></td></tr>'+
+'<tr><td><b>1년 부가세</b></td><td><b>'+(gen<0?'환급 '+BARO.won(-gen):BARO.won(gen))+'</b></td><td><b>'+(free?'0원 (납부 면제 기준 미만)':BARO.won(simp))+'</b></td></tr></table>'+
+'<p>간이과세자는 매입이 아무리 많아도 환급을 받을 수 없고, 세금계산서를 발급하지 못하는 경우가 있어 기업 거래처가 많으면 불리할 수 있어요. 인테리어·장비 구입처럼 창업 초기 매입이 크면 일반과세 환급이 더 유리할 수 있어요. 신용카드 매출 세액공제, 음식점 의제매입세액공제는 빠져 있어요. 종합소득세는 <a href="/apps/incometax/">종합소득세 계산기</a>, 부가세 금액 나누기는 <a href="/apps/vat/">부가세 계산기</a>, 신고 날짜는 <a href="/apps/taxcal/">사업자 세금 신고 달력</a>에서 확인하세요.</p>';
+window._r='연 매출 '+BARO.won(S)+'이면 '+win+' (일반 '+BARO.won(gen)+' vs 간이 '+BARO.won(simp)+')';}
+['S','B','vr','ex'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="창업 전 이해를 돕는 단순 비교 계산이며 세무 상담을 대신하지 않습니다. 간이과세 적용 기준 금액·배제 업종·업종별 부가가치율은 바뀔 수 있으니 국세청 홈택스와 세무 전문가에게 확인하세요.")
