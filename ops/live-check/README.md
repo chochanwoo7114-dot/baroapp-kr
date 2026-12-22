@@ -1,12 +1,12 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-23 06:06 KST
+- 점검 시각: 2026-12-23 06:27 KST
 - 공통 레이어: v1.43
 - 통과: **0 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ❌ | same | 1280px 데스크 줄 수 7 |
+| https://globalinvestpartner.com/ | ❌ | same | 1280px 데스크 줄 수 7 · 390px 빈 간격 3cm 초과 1곳 |
 | https://www.gipax.kr/app/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://intelcore.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://intelcore.kr/qlens | ❌ | same | 1280px 데스크 줄 수 7 |
@@ -16,7 +16,7 @@
 | https://baroapp.kr/ | ❌ | same | 1280px 데스크 줄 수 7 · 390px 가로 넘침 |
 | https://www.gipax.kr/margin/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://kidsmoneyai.com/ | ❌ | same | 1280px 데스크 줄 수 7 |
-| https://bojo24.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
+| https://bojo24.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 · 1280px 빈 간격 3cm 초과 1곳 |
 | https://policyfund.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://intelcore.kr/solo/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://bizauto.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
