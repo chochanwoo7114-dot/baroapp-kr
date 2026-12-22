@@ -121,7 +121,9 @@
     if (!n || n === D.body) return;
     function painted(e) { var c = getComputedStyle(e); return c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'; }
     var pt = n; for (var d = 0; d < 6 && !painted(pt); d++) { var fc = [].filter.call(pt.children, vis)[0]; if (!fc) break; pt = fc; }
-    var g = pt.getBoundingClientRect().top - hb, mt = parseFloat(getComputedStyle(n).marginTop) || 0;
+    // 2026-12-23: 두 칸 상자에서 첫 칸이 가운데 정렬이면 옆 칸이 머리글·국기 띠 위로 끌려 올라가던 문제 → 가장 높이 있는 내용을 기준으로 맞춤
+    var hi = pt.getBoundingClientRect().top; [].forEach.call(n.querySelectorAll('*'), function (x) { var c = getComputedStyle(x), r = x.getBoundingClientRect(); if (r.height < 8 || r.width < 40 || r.bottom < 0 || c.position === 'fixed' || c.position === 'absolute' || c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0 || x.closest('[aria-hidden=true],[hidden]')) return; if (painted(x) || /^(IMG|SVG|VIDEO|CANVAS|H1|H2|P|INPUT|BUTTON)$/i.test(x.tagName)) hi = Math.min(hi, r.top); });
+    var g = hi - hb, mt = parseFloat(getComputedStyle(n).marginTop) || 0;
     var TG = /globalinvestpartner\.com$/.test(HOST) ? 38 : 19;   // 2026-12-22 대표 지시: 마크 띠 밑 큰 상자까지 1cm 이하(퀀텀 1cm, 나머지 5mm)
     var nmt = Math.round(mt + TG - g); if (Math.abs(g - TG) > 2 && nmt <= 300) { n.style.setProperty('margin-top', nmt + 'px', 'important'); n.setAttribute('data-g15', '1'); }
     if (/globalinvestpartner\.com$/.test(HOST)) { var eb = D.getElementById('gip-en-bar'); if (eb && eb.parentNode === D.body) eb.style.setProperty('margin-top', '19px', 'important'); }   // 24개국 언어 띠 위 문구와 5mm
