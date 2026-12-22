@@ -1,22 +1,22 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-23 06:27 KST
+- 점검 시각: 2026-12-23 06:53 KST
 - 공통 레이어: v1.43
 - 통과: **0 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ❌ | same | 1280px 데스크 줄 수 7 · 390px 빈 간격 3cm 초과 1곳 |
+| https://globalinvestpartner.com/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/app/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://intelcore.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://intelcore.kr/qlens | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://newsengineai.com/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ❌ | same | 1280px 데스크 줄 수 7 |
-| https://baroapp.kr/ | ❌ | same | 1280px 데스크 줄 수 7 · 390px 가로 넘침 |
+| https://baroapp.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/margin/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://kidsmoneyai.com/ | ❌ | same | 1280px 데스크 줄 수 7 |
-| https://bojo24.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 · 1280px 빈 간격 3cm 초과 1곳 |
+| https://bojo24.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://policyfund.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://intelcore.kr/solo/ | ❌ | same | 1280px 데스크 줄 수 7 |
 | https://bizauto.co.kr/ | ❌ | same | 1280px 데스크 줄 수 7 |
@@ -43,7 +43,7 @@
 | https://www.gipax.kr/landpension/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/npl/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/auction/ | ❌ | skip | 1280px 데스크 줄 수 7 |
-| https://www.gipax.kr/landplan/ | ❌ | skip | 1280px 데스크 줄 수 7 |
+| https://www.gipax.kr/landplan/ | ❌ | skip | 1280px 데스크 줄 수 7 · 390px 빈 간격 3cm 초과 1곳 |
 | https://www.gipax.kr/safety/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/together/ | ❌ | skip | 1280px 데스크 줄 수 7 |
 | https://www.gipax.kr/stock/ | ❌ | skip | 1280px 데스크 줄 수 7 |

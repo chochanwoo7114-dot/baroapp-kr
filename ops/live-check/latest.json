@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23 06:27 KST",
+ "checkedAt": "2026-12-23 06:53 KST",
  "sharedVersion": "1.43",
  "pass": 0,
  "total": 49,
@@ -42,16 +42,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [
-      [
-       15840,
-       353
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -60,8 +53,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 7",
-    "390px 빈 간격 3cm 초과 1곳"
+    "1280px 데스크 줄 수 7"
    ]
   },
   {
@@ -407,16 +399,12 @@
      "deskRows": 13,
      "rail": 47,
      "saju": false,
-     "overflow": true,
-     "ovEl": [
-      "A.call r=396"
-     ],
+     "overflow": false,
+     "ovEl": [],
      "title": "BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점 | GIP",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -425,8 +413,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 7",
-    "390px 가로 넘침"
+    "1280px 데스크 줄 수 7"
    ]
   },
   {
@@ -550,16 +537,10 @@
      "overflow": false,
      "ovEl": [],
      "title": "보조24 BOJO24 — 내가 받을 정부 지원금, 3분 무료 조회",
-     "gaps": [
-      [
-       17732,
-       348
-      ]
-     ],
+     "gaps": [],
      "errors": [],
      "fails": [
-      "데스크 줄 수 7",
-      "빈 간격 3cm 초과 1곳"
+      "데스크 줄 수 7"
      ]
     },
     {
@@ -584,8 +565,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 7",
-    "1280px 빈 간격 3cm 초과 1곳"
+    "1280px 데스크 줄 수 7"
    ]
   },
   {
@@ -1926,9 +1906,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "땅 개발 소식 확인소 — 정부 개발 계획·신규 택지·철도망·국가산단 발표 모음과 시골 농지·산 틈새 점검 |",
-     "gaps": [],
+     "gaps": [
+      [
+       31520,
+       2240
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
@@ -1937,7 +1924,8 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 7"
+    "1280px 데스크 줄 수 7",
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
