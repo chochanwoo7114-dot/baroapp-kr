@@ -168,9 +168,10 @@
   // → 맨 위(scrollY≈0)일 때만 계산하고, 스크롤 중이면 맨 위로 돌아왔을 때 한 번 다시 계산. 위쪽 여백은 300px 를 넘게 늘리지 않음.
   var topPending = false;
   function atTop() { return (window.scrollY || D.documentElement.scrollTop || 0) < 3; }
-  function topFix() { try { topGap(); } catch (e) {} try { cap1cm(); } catch (e) {} }
+  function topFix() { try { g15(D.body, 0); } catch (e) {} try { topGap(); } catch (e) {} try { cap1cm(); } catch (e) {} }
   function onTopScroll() { if (atTop()) { removeEventListener('scroll', onTopScroll); topPending = false; topFix(); } }
-  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return; try { g15(D.body, 0); } catch (e) {}
+  // 2026-12-23: 상자 간격 맞춤(g15)도 맨 위에서만 — 읽는 도중 본문이 밀려 화면이 튀거나 빈칸이 생기지 않게
+  function gaps() { if (/(^|\.)gipax\.kr$/.test(HOST) && /^\/growth\//.test(location.pathname)) return;
     if (atTop()) topFix(); else if (!topPending) { topPending = true; addEventListener('scroll', onTopScroll, { passive: true }); } }
   function run() {
     try { topStrips(); } catch (e) {}
