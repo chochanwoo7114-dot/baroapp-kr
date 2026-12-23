@@ -282,7 +282,7 @@ APPS["rentconv"] = dict(title="전월세 전환 계산기", desc="전세를 월�
 <div class="result" id="out" aria-live="polite"></div>""", js="""
 var mode='j2w';$('dir').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.v;[].forEach.call($('dir').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('mw').hidden=mode!=='w2j';$('lj').textContent=mode==='j2w'?'현재 전세 보증금(원)':'현재 월세 보증금(원)';$('ld').textContent=mode==='j2w'?'바꾼 뒤 보증금(원)':'(사용 안 함)';$('D').disabled=mode!=='j2w';calc();};
 function calc(){var r=BARO.num($('RT').value)/100,br=$('BR').value.trim(),cap=br?BARO.num(br)+2:null,o=$('out'),txt;
-var capTxt=cap!==null?'<div>법정 전환율 상한: 기준금리 '+br+'% + 2%p = <b>'+cap.toFixed(2)+'%</b>'+(r*100>cap?' — <span style="color:#B91C1C">적용 전환율이 상한을 넘어요</span>':'')+'</div>':'';
+var capTxt=cap!==null?'<div>법정 전환율 상한: 기준금리 '+BARO.num(br)+'% + 2%p = <b>'+cap.toFixed(2)+'%</b>'+(r*100>cap?' — <span style="color:#B91C1C">적용 전환율이 상한을 넘어요</span>':'')+'</div>':'';
 if(mode==='j2w'){var gap=BARO.num($('J').value)-BARO.num($('D').value),m=gap*r/12;txt='보증금 '+BARO.won(BARO.num($('D').value))+'에 월세 '+BARO.won(m);o.innerHTML='<div>적정 월세</div><div class="big">'+BARO.won(m)+'</div><div>보증금 차액 '+BARO.won(gap)+' × '+(r*100)+'% ÷ 12</div>'+capTxt;}
 else{var add=r?BARO.num($('MW').value)*12/r:0,tot=BARO.num($('J').value)+add;txt='전세 환산 '+BARO.won(tot);o.innerHTML='<div>전세로 바꾸면 보증금</div><div class="big">'+BARO.won(tot)+'</div><div>월세 × 12 ÷ '+(r*100)+'% = '+BARO.won(add)+' 추가</div>'+capTxt;}
 window._r=txt;}
@@ -1409,10 +1409,10 @@ function v(i){return $(i).value.trim()}
 function build(){var t=v('ty'),apa=v('sy')==='apa',A=v('au').split(/\s*,\s*/).filter(Boolean),y=v('yr')||'n.d.',ti=v('ti'),pb=v('pb'),vo=v('vo'),ur=v('ur'),ac=v('ac'),ko=/[가-힣]/.test(A.join('')+ti);
 var au=!A.length?'':apa&&!ko?(A.length===1?A[0]:A.length===2?A[0]+', & '+A[1]:A.slice(0,-1).join(', ')+', & '+A[A.length-1]):A.join(', ');
 var cite=!A.length?'('+(ti.slice(0,12))+', '+y+')':A.length===1?'('+A[0]+', '+y+')':A.length===2?'('+A[0]+(ko?'·':' & ')+A[1]+', '+y+')':'('+A[0]+(ko?' 외':' et al.')+', '+y+')';
-var H,P;if(apa){var a0=au?au+'. ':'';if(t==='b'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
-else if(t==='j'){H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>'+(vo?', '+BARO.esc(vo):'')+'.';P=a0+'('+y+'). '+ti+'. '+pb+(vo?', '+vo:'')+'.';}
-else if(t==='w'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
-else{H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+var H,P;if(apa){var a0=au?au+'. ':'';if(t==='b'){H=BARO.esc(a0)+'('+BARO.esc(y)+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else if(t==='j'){H=BARO.esc(a0)+'('+BARO.esc(y)+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>'+(vo?', '+BARO.esc(vo):'')+'.';P=a0+'('+y+'). '+ti+'. '+pb+(vo?', '+vo:'')+'.';}
+else if(t==='w'){H=BARO.esc(a0)+'('+BARO.esc(y)+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else{H=BARO.esc(a0)+'('+BARO.esc(y)+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
 if(ur){H+=' '+BARO.esc(ur);P+=' '+ur;}}
 else{var a1=au+'('+y+'). ';if(t==='b')P=a1+'『'+ti+'』. '+pb+'.';else if(t==='j')P=a1+'「'+ti+'」. 『'+pb+'』'+(vo?', '+vo:'')+'.';else if(t==='w')P=a1+'「'+ti+'」. '+pb+'.'+(ur?' '+ur:'')+(ac?' ('+ac+' 접속)':'');else P=a1+'「'+ti+'」. 『'+pb+'』.'+(ur?' '+ur:'');H=BARO.esc(P);}
 return {h:H,p:P,c:cite};}

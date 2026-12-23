@@ -251,5 +251,5 @@ if(QS.get('theme')){$('theme').value=QS.get('theme').slice(0,60);var fg=QS.get('
 else try{var saved=JSON.parse(localStorage.getItem('gipmusic:pl')||'null');if(saved&&saved.songs&&saved.songs.length){S.playlist=saved.playlist;S.theme=saved.theme;S.songs=saved.songs.map(function(s,i){var n=M.normalize(s,i);n.log=s.log||[];n._orig=s._orig;return n});renderList();$('status').textContent='지난번 작업 '+S.songs.length+'곡을 이어서 엽니다.'}else draft()}catch(e){draft()}
 })();
 </script>
-</body>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body>
 </html>

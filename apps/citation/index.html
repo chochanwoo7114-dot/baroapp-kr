@@ -42,10 +42,10 @@ function v(i){return $(i).value.trim()}
 function build(){var t=v('ty'),apa=v('sy')==='apa',A=v('au').split(/\s*,\s*/).filter(Boolean),y=v('yr')||'n.d.',ti=v('ti'),pb=v('pb'),vo=v('vo'),ur=v('ur'),ac=v('ac'),ko=/[가-힣]/.test(A.join('')+ti);
 var au=!A.length?'':apa&&!ko?(A.length===1?A[0]:A.length===2?A[0]+', & '+A[1]:A.slice(0,-1).join(', ')+', & '+A[A.length-1]):A.join(', ');
 var cite=!A.length?'('+(ti.slice(0,12))+', '+y+')':A.length===1?'('+A[0]+', '+y+')':A.length===2?'('+A[0]+(ko?'·':' & ')+A[1]+', '+y+')':'('+A[0]+(ko?' 외':' et al.')+', '+y+')';
-var H,P;if(apa){var a0=au?au+'. ':'';if(t==='b'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
-else if(t==='j'){H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>'+(vo?', '+BARO.esc(vo):'')+'.';P=a0+'('+y+'). '+ti+'. '+pb+(vo?', '+vo:'')+'.';}
-else if(t==='w'){H=a0+'('+y+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
-else{H=a0+'('+y+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+var H,P;if(apa){var a0=au?au+'. ':'';if(t==='b'){H=BARO.esc(a0)+'('+BARO.esc(y)+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else if(t==='j'){H=BARO.esc(a0)+'('+BARO.esc(y)+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>'+(vo?', '+BARO.esc(vo):'')+'.';P=a0+'('+y+'). '+ti+'. '+pb+(vo?', '+vo:'')+'.';}
+else if(t==='w'){H=BARO.esc(a0)+'('+BARO.esc(y)+'). <i>'+BARO.esc(ti)+'</i>. '+BARO.esc(pb)+'.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
+else{H=BARO.esc(a0)+'('+BARO.esc(y)+'). '+BARO.esc(ti)+'. <i>'+BARO.esc(pb)+'</i>.';P=a0+'('+y+'). '+ti+'. '+pb+'.';}
 if(ur){H+=' '+BARO.esc(ur);P+=' '+ur;}}
 else{var a1=au+'('+y+'). ';if(t==='b')P=a1+'『'+ti+'』. '+pb+'.';else if(t==='j')P=a1+'「'+ti+'」. 『'+pb+'』'+(vo?', '+vo:'')+'.';else if(t==='w')P=a1+'「'+ti+'」. '+pb+'.'+(ur?' '+ur:'')+(ac?' ('+ac+' 접속)':'');else P=a1+'「'+ti+'」. 『'+pb+'』.'+(ur?' '+ur:'');H=BARO.esc(P);}
 return {h:H,p:P,c:cite};}
@@ -62,4 +62,4 @@ $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로�
 $('shareBtn').onclick=function(){BARO.share('참고문헌 표기 만들기 — 바로앱',window._r);};
 })();
 </script>
-</body></html>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

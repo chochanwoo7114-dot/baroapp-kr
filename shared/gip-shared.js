@@ -1021,4 +1021,4 @@
 var r=JSON.parse(localStorage.getItem('gip-ref')||'null');if(r&&Date.now()-r.t>7776000000)localStorage.removeItem('gip-ref');}catch(e){}})();
 
 /* gip-bug 불러오기 (2026-12-22) — 버그 퇴치 프로그램: 모든 홈 화면 지킴 + 상품 목록 한 칸. 내용은 shared/gip-bug.js */
-(function(){try{if(window.__gipBug||document.querySelector('script[data-gip-bug]'))return;var s=document.createElement('script');s.src='https://baroapp.kr/shared/gip-bug.js?v=4';s.async=true;s.setAttribute('data-gip-bug','1');(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+(function(){try{if(window.__gipBug||document.querySelector('script[data-gip-bug]'))return;var s=document.createElement('script');s.src='https://baroapp.kr/shared/gip-bug.js?v=5';s.async=true;s.setAttribute('data-gip-bug','1');(document.head||document.documentElement).appendChild(s)}catch(e){}})();

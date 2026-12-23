@@ -2,6 +2,7 @@
    ① 화면 지킴: 그림이 안 뜨면 한 번 다시 불러오고, 그래도 안 되면 설명 글로 바꿈
    ② 오류 알림: 스크립트 오류·안 뜬 그림의 '파일 이름과 줄 번호'만 GA4(gip_bug)로 셈 — 손님이 쓴 내용은 보내지 않음
    ③ 상품 목록: 홈의 상품 목록에 무료 상품 「버그 퇴치 프로그램」 한 칸
+   ④ 해킹 지킴  ⑤ 빠진 필수 안내 채우기  (가벼운 화면은 data-gip-bug="lite" 로 부름)
    끄기: window.GIP_BUG_OFF=1 또는 아래 OFF 에 경로 추가 */
 (function () {
   if (window.__gipBug || window.GIP_BUG_OFF) return; window.__gipBug = 1;
@@ -17,6 +18,44 @@
       else { t.setAttribute('data-gipbug', 'img'); if (!(t.getAttribute('alt') || '').trim()) t.style.visibility = 'hidden'; ev('img', t.src); }
     } else if (e.filename) ev('js', e.filename, e.lineno);
   }, true);
+
+  /* ④ 해킹 지킴 (2026-12-23): 낯선 프로그램이 끼어들면 알리고, 다른 사이트가 우리 화면을 몰래 덮어씌우면 가린다 */
+  var ME = D.currentScript || D.querySelector('script[data-gip-bug]'), LITE = ME && ME.getAttribute('data-gip-bug') === 'lite';
+  var OURS = /^(?:[\w-]+\.)*(?:gipax\.kr|baroapp\.kr|matgimai\.com|intelcore\.kr|globalinvestpartner\.com|bizauto\.co\.kr|policyfund\.co\.kr|bojo24\.co\.kr|newsengineai\.com|kidsmoneyai\.com|gipguard\.kr|fingame\.kr|ceo100portal\.(?:com|kr)|hellolaw\.kr|chochanwoo7114-dot\.github\.io|claude\.ai|claudeusercontent\.com|localhost)$/;
+  var KNOWN = /^(?:[\w-]+\.)*(?:googletagmanager\.com|google-analytics\.com|googleapis\.com|gstatic\.com|google\.com|google\.co\.kr|googlesyndication\.com|doubleclick\.net|jsdelivr\.net|cloudflare\.com|unpkg\.com|tosspayments\.com|youtube(?:-nocookie)?\.com|ytimg\.com|coupang\.com|coupangcdn\.com|kakaocdn\.net|kakao\.com|daumcdn\.net|elevenlabs\.io)$/;
+  function odd(n) { if (!n || n.tagName !== 'SCRIPT' && n.tagName !== 'IFRAME' || !n.src) return; try { var u = new URL(n.src, location.href); if (/^https?:$/.test(u.protocol) && !OURS.test(u.hostname) && !KNOWN.test(u.hostname)) ev('foreign', u.hostname, 0); } catch (e) {} }
+  try { new MutationObserver(function (L) { L.forEach(function (m) { [].forEach.call(m.addedNodes, odd); }); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try {
+    if (window.top !== window.self) {
+      var o = location.ancestorOrigins && location.ancestorOrigins[0] || D.referrer, h = o ? new URL(o).hostname : '';
+      if (h && !OURS.test(h) && !KNOWN.test(h)) {
+        ev('framed', h, 0);
+        var hide = function () { D.body.innerHTML = ''; var q = D.createElement('a'); q.href = location.href; q.target = '_blank'; q.rel = 'noopener'; q.textContent = 'GIP 홈페이지는 새 창에서 열어 주세요'; q.style.cssText = 'display:block;padding:24px;font:700 18px/1.5 sans-serif;color:#0b1f3a'; D.body.appendChild(q); };
+        D.body ? hide() : D.addEventListener('DOMContentLoaded', hide);
+      }
+    }
+  } catch (e) {}
+
+  /* ⑤ 꼭 있어야 할 안내: 빠진 홈에만 한 줄을 채운다 */
+  function legal() {
+    if (!D.body || D.getElementById('gip-legal')) return;
+    var t = D.body.textContent || '', L = [].slice.call(D.querySelectorAll('a[href]')), has = function (re) { return D.getElementById('privacy') && /privacy/.test(re.source) || L.some(function (a) { return re.test(a.href + ' ' + a.textContent); }); };
+    var biz = /882-01-04477|868-15-02223/.test(t), pv = has(/privacy|개인정보 ?처리방침/), tm = has(/#terms|\/terms|이용약관/), rf = has(/#refund/), tel = /02-783-3114/.test(t);
+    if (biz && pv && tm && rf && tel) return;
+    var b = D.createElement('div'); b.id = 'gip-legal'; b.setAttribute('role', 'note');
+    b.style.cssText = 'box-sizing:border-box;max-width:1120px;margin:14px auto;padding:12px 16px;font:400 14px/1.7 "Noto Sans KR",system-ui,sans-serif;color:#334155;background:#fff;text-align:left;word-break:keep-all;overflow-wrap:anywhere';
+    var A = function (u, x) { return '<a href="' + u + '" style="color:#0b3b8c;text-decoration:underline;display:inline-block;min-height:24px;margin-right:12px">' + x + '</a>'; };
+    b.innerHTML = (biz ? '' : '운영 국회일보사, 대표 조찬우, 사업자등록번호 868-15-02223. 상품 판매 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477, 서울 강남구 봉은사로 317, 2층 2426호. ') + '대표전화 ' + A('tel:02-783-3114', '02-783-3114') + '<br>' + (pv ? '' : A('https://www.gipax.kr/#privacy', '개인정보처리방침')) + (tm ? '' : A('https://www.gipax.kr/#terms', '이용약관')) + (rf ? '' : A('https://www.gipax.kr/pay/#refund', '환불 안내')) + A('https://www.gipax.kr/', '지팍스 첫 화면');
+    var f = D.querySelectorAll('body > footer, footer'); f = f.length ? f[f.length - 1] : null;
+    if (f && f.parentNode) f.parentNode.insertBefore(b, f.nextSibling); else D.body.appendChild(b);
+  }
+  /* 공용 묶음이 없는 가벼운 화면: 방문 통계도 여기서 켠다(거부한 사람과 민감한 화면은 제외) */
+  if (LITE && !window.__gipGA && !/localhost|127\.0\.0\.1/.test(H)) try {
+    if (localStorage.getItem('gip-noga') !== '1') { window.__gipGA = 1; window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', 'G-CY7PNZ2CKK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+      var gs = D.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-CY7PNZ2CKK'; D.head.appendChild(gs); }
+  } catch (e) {}
+  var lt = function () { setTimeout(legal, LITE ? 60 : 200); }; D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', lt) : lt();
+  if (LITE) return;
 
   var OFF = H === 'gipax.kr' && /^\/(lifesignal|pay|bugcatch|bugzero|app)(\/|$)/.test(P); // 결제 심사 중인 화면·결제 센터·자기 자신·슈퍼앱(자체 목록) 제외
   if (OFF) return;
