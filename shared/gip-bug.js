@@ -1,7 +1,7 @@
-/* gip-bug 2026-12-22: 버그 지킴이 — gip-shared.js 를 쓰는 모든 홈에 자동 적용
+/* gip-bug 2026-12-22: 버그 퇴치 프로그램 — gip-shared.js 를 쓰는 모든 홈에 자동 적용
    ① 화면 지킴: 그림이 안 뜨면 한 번 다시 불러오고, 그래도 안 되면 설명 글로 바꿈
    ② 오류 알림: 스크립트 오류·안 뜬 그림의 '파일 이름과 줄 번호'만 GA4(gip_bug)로 셈 — 손님이 쓴 내용은 보내지 않음
-   ③ 상품 목록: 홈의 상품 목록에 무료 상품 「버그 지킴이」 한 칸
+   ③ 상품 목록: 홈의 상품 목록에 무료 상품 「버그 퇴치 프로그램」 한 칸
    끄기: window.GIP_BUG_OFF=1 또는 아래 OFF 에 경로 추가 */
 (function () {
   if (window.__gipBug || window.GIP_BUG_OFF) return; window.__gipBug = 1;
@@ -23,9 +23,9 @@
   var txt = '홈페이지에서 안 나오는 그림, 갈 곳 없는 링크, 휴대폰 화면 밀림 같은 33가지를 찾아 고치는 법을 알려 드립니다. 파일은 밖으로 보내지 않습니다.';
   var Z = 'https://www.gipax.kr/bugzero/', ztxt = '느려진 PC, 안 되는 인터넷, 멈춘 프린터, 빨리 닳는 휴대폰 배터리까지 증상 40가지를 찾아 해결합니다. 윈도 PC 프로그램도 무료로 내려받습니다.';
   function strip() {
-    var a = D.createElement('aside'); a.id = 'gip-bug'; a.setAttribute('aria-label', '무료 상품 버그 지킴이');
+    var a = D.createElement('aside'); a.id = 'gip-bug'; a.setAttribute('aria-label', '무료 상품 버그 퇴치 프로그램');
     a.style.cssText = 'box-sizing:border-box;max-width:1120px;margin:18px auto;padding:16px 18px;border:1px solid #c6d0d9;border-left:6px solid #ffd23f;background:#fff;color:#1b2430;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px;line-height:1.6;text-align:left';
-    a.innerHTML = '<div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 지킴이 <span style="color:#0f7a43">무료</span></b><br><span style="color:#4a5767">' + txt + '</span></div><a href="' + U + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1b2430;color:#fff;font-weight:700;text-decoration:none">무료로 점검하기</a><div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 파멸 <span style="color:#0f7a43">무료</span></b><br><span style="color:#4a5767">' + ztxt + '</span></div><a href="' + Z + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#c8102e;color:#fff;font-weight:700;text-decoration:none">무료로 해결하기</a>';
+    a.innerHTML = '<div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 퇴치 프로그램 <span style="color:#0f7a43">무료</span></b><br><span style="color:#4a5767">' + txt + '</span></div><a href="' + U + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#1b2430;color:#fff;font-weight:700;text-decoration:none">무료로 점검하기</a><div style="flex:1 1 300px"><b style="font-size:17px;color:#1b2430">버그 파멸 <span style="color:#0f7a43">무료</span></b><br><span style="color:#4a5767">' + ztxt + '</span></div><a href="' + Z + '" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#c8102e;color:#fff;font-weight:700;text-decoration:none">무료로 해결하기</a>';
     return a;
   }
   function put(n) {
@@ -33,7 +33,7 @@
     var g = D.querySelector('#gip-pricebox .gpr-g');
     if (g) {
       var c = D.createElement('div'); c.id = 'gip-bug'; c.className = 'gpr-c gpr-f';
-      c.innerHTML = '<b>버그 지킴이</b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d">' + txt + '</div><a class="gpr-b" href="' + U + '">무료로 점검하기</a>';
+      c.innerHTML = '<b>버그 퇴치 프로그램</b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d">' + txt + '</div><a class="gpr-b" href="' + U + '">무료로 점검하기</a>';
       var f = g.querySelectorAll('.gpr-f'); g.insertBefore(c, f.length ? f[f.length - 1].nextSibling : g.firstChild);
       var z = D.createElement('div'); z.className = 'gpr-c gpr-f'; z.id = 'gip-bugzero'; z.innerHTML = '<b>버그 파멸</b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d">' + ztxt + '</div><a class="gpr-b" href="' + Z + '">무료로 해결하기</a>'; g.insertBefore(z, c.nextSibling); return;
     }
