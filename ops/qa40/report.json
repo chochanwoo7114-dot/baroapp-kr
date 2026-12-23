@@ -463,6 +463,99 @@
    "fails": []
   },
   {
+   "name": "사회보장 다풀어",
+   "url": "https://www.gipax.kr/welfare/",
+   "pass": 100,
+   "total": 100,
+   "fails": []
+  },
+  {
+   "name": "빈틈 다풀어",
+   "url": "https://www.gipax.kr/teum/",
+   "pass": 87,
+   "total": 100,
+   "fails": [
+    {
+     "n": 32,
+     "name": "개인정보처리방침 연결",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 33,
+     "name": "이용약관 연결",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 51,
+     "name": "공용 스크립트(gip-shared) 연결",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 53,
+     "name": "우측 홈 배너(PC) 표시",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 54,
+     "name": "우측 홈 배너 47개",
+     "ok": false,
+     "info": "0"
+    },
+    {
+     "n": 55,
+     "name": "AI 전화상담원 하단 배너",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 56,
+     "name": "AI 전화상담원 세로 배너(PC)",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 58,
+     "name": "24개국 언어 버튼",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 59,
+     "name": "휴대폰 하단 바로가기 바",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 74,
+     "name": "AI 전화상담원 홈 연결",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 75,
+     "name": "40개 홈 무료 상품 모아 보기 연결",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 76,
+     "name": "GIP 지주 홈 연결",
+     "ok": false,
+     "info": ""
+    }
+   ]
+  },
+  {
    "name": "중소기업 지원 포털",
    "url": "https://ceo100portal.kr/",
    "pass": 100,
@@ -470,10 +563,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-23 08:49 KST",
+ "at": "2026-12-23 11:55 KST",
  "mode": "live",
- "pass": 6700,
- "total": 6700,
- "fail": 0,
+ "pass": 6887,
+ "total": 6900,
+ "fail": 13,
  "missing": []
 }
