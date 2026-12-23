@@ -1,0 +1,23 @@
+[장면 1] '금리 인하' 신문을 든 채 그대로인 지갑을 보고 갸웃하는 막대 인간
+PROMPT: stick figure holding newspaper 'rate down' while wallet stays empty, confused, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 기준금리 블록 위에 은행 몫 블록이 얹혀 대출 금리가 되는 장면
+PROMPT: phone banking app showing base rate block plus bank margin block stacking up, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 뉴스 화살표보다 한참 늦게 따라오는 내 이자 화살표를 보는 막대 인간
+PROMPT: stick figure tapping phone, rate arrow moving slowly behind the news arrow, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 달력에 금리 바뀌는 날이 표시되고 기다리는 막대 인간
+PROMPT: calendar with marked reset days, stick figure waiting, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 자물쇠 걸린 금리 표지판 옆으로 동전이 지나가고 어깨를 으쓱하는 막대 인간
+PROMPT: coins flying past a locked rate sign, stick figure shrugging, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 대출 원금 × 금리 차이 계산이 적힌 종이를 가리키는 막대 인간
+PROMPT: stick figure pointing at a paper with simple interest calculation, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 줄어든 이자 병이 먼저 차고 비상금 병이 뒤에 차는 장면
+PROMPT: two jars: saved interest jar fills first, then emergency jar, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고
+PROMPT: happy stick figure waving, next episode sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical

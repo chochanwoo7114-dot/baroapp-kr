@@ -1,0 +1,73 @@
+{
+ "no": 3,
+ "title": "금리 내렸다는데 내 대출 이자는 왜 그대로? 1분 풀이",
+ "thumb": [
+  "금리 내렸다는데",
+  "이자는 그대로?"
+ ],
+ "thumb_sub": "이유는 딱 2가지",
+ "who": "주택·신용대출이 있는 20~40대 직장인, 사업자 대출이 있는 사장님",
+ "why": "\"뉴스랑 내 통장이 왜 달라?\" 궁금증 + 약정서 한 장으로 바로 확인하는 방법",
+ "jar_labels": [
+  "① 줄어든 이자",
+  "② 비상금"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "금리 vs 내 이자",
+   "line": "뉴스에선 금리가 내렸다는데, 왜 내 대출 이자는 그대로일까요? 1분이면 풀립니다.",
+   "prompt_en": "stick figure holding newspaper 'rate down' while wallet stays empty, confused",
+   "prompt_ko": "'금리 인하' 신문을 든 채 그대로인 지갑을 보고 갸웃하는 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "기준금리 + 은행 몫",
+   "line": "기준금리는 한국은행이 정하는 돈의 기본 가격입니다. 대출 금리는 여기에 은행 몫이 더 붙습니다.",
+   "prompt_en": "phone banking app showing base rate block plus bank margin block stacking up",
+   "prompt_ko": "기준금리 블록 위에 은행 몫 블록이 얹혀 대출 금리가 되는 장면"
+  },
+  {
+   "kind": "sub2",
+   "label": "바로 따라오지 않아요",
+   "line": "그래서 기준금리가 바뀌어도, 내 이자가 그날 바로 똑같이 따라 움직이지는 않습니다.",
+   "prompt_en": "stick figure tapping phone, rate arrow moving slowly behind the news arrow",
+   "prompt_ko": "뉴스 화살표보다 한참 늦게 따라오는 내 이자 화살표를 보는 막대 인간"
+  },
+  {
+   "kind": "cal",
+   "label": "① 변동금리: 바뀌는 날",
+   "line": "첫째, 변동금리는 약정서에 적힌 주기마다 금리를 다시 매깁니다. 그날이 와야 이자가 바뀝니다.",
+   "prompt_en": "calendar with marked reset days, stick figure waiting",
+   "prompt_ko": "달력에 금리 바뀌는 날이 표시되고 기다리는 막대 인간"
+  },
+  {
+   "kind": "fly",
+   "label": "② 고정금리: 그대로",
+   "line": "둘째, 고정금리는 약속한 기간 동안 금리가 그대로라, 기준금리가 내려도 이자가 줄지 않습니다.",
+   "prompt_en": "coins flying past a locked rate sign, stick figure shrugging",
+   "prompt_ko": "자물쇠 걸린 금리 표지판 옆으로 동전이 지나가고 어깨를 으쓱하는 막대 인간"
+  },
+  {
+   "kind": "list",
+   "label": "계산은 이렇게",
+   "line": "계산은 간단합니다. 1억 원을 빌렸다면 금리 1%포인트 차이는 1년 이자 약 100만 원 차이입니다.",
+   "prompt_en": "stick figure pointing at a paper with simple interest calculation",
+   "prompt_ko": "대출 원금 × 금리 차이 계산이 적힌 종이를 가리키는 막대 인간"
+  },
+  {
+   "kind": "jars",
+   "label": "줄어든 이자 따로 두기",
+   "line": "이자가 줄어든 달엔 그 차이만큼 따로 모아 두세요. 원금을 더 갚을지는 그다음에 고르면 됩니다.",
+   "prompt_en": "two jars: saved interest jar fills first, then emergency jar",
+   "prompt_ko": "줄어든 이자 병이 먼저 차고 비상금 병이 뒤에 차는 장면"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 약정서 보기",
+   "line": "오늘은 하나만 해 보세요. 내 대출 약정서에서 금리 종류와 바뀌는 주기 확인하기. 다음 편은 연말정산 전에 챙길 것입니다. 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy stick figure waving, next episode sign",
+   "prompt_ko": "활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고"
+  }
+ ]
+}
