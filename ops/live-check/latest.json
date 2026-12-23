@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-23 09:57 KST",
+ "checkedAt": "2026-12-23 11:17 KST",
  "sharedVersion": "1.43",
- "pass": 47,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -40,26 +40,17 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [
-      [
-       26583,
-       457
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -1618,16 +1609,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "잠든 땅 연금 — 놀리는 땅을 연금·보상·임대료로 바꾸는 10가지 길 | GIP",
-     "gaps": [
-      [
-       14067,
-       1773
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -1649,10 +1633,8 @@
     "total": 5,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/npl/",
