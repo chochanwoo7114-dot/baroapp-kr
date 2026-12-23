@@ -1,0 +1,1972 @@
+[
+ {
+  "id": "baddon",
+  "tag": "받을돈 지킴이",
+  "pal": "red",
+  "title": "\"다음 달에 줄게\" 이 말을 3년 들으면 생기는 일",
+  "note": "이해를 돕는 재연입니다. 물품대금 시효 3년 기준(민법 제163조).",
+  "desc": "오래된 외상값, 받을 권리가 며칠 남았는지 날짜만 넣어 확인하세요.",
+  "url": "https://www.gipax.kr/baddon/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "또 다음 달에 준다고요?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "angry",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "hl": "외상값\n*안 주는 말투*",
+      "flash": 1
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "angry",
+      "cam": "shake",
+      "bg": "shop",
+      "hl": "외상값\n*안 주는 말투*",
+      "prop": "phone"
+     }
+    ]
+   },
+   {
+    "who": "client",
+    "say": "에이, 다음 달엔 꼭 줄게.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "client",
+      "shot": "mouth",
+      "emo": "smug",
+      "cam": "whip",
+      "bg": "office"
+     },
+     {
+      "t": "actor",
+      "who": "client",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "pull",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "boss",
+    "say": "벌써 {3년|삼 년}째예요!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "whip",
+      "bg": "shop",
+      "prop": "phone"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "flash": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "물건값은 {3년|삼 년}이 지나면,",
+    "v": {
+     "t": "num",
+     "l": "물품대금 소멸시효",
+     "b": 3,
+     "u": "년",
+     "a": 0
+    }
+   },
+   {
+    "who": "nar",
+    "say": "받을 권리가 사라질 수 있습니다.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mid",
+      "emo": "shock",
+      "cam": "dutch",
+      "bg": "night",
+      "mute": 1
+     },
+     {
+      "t": "actor",
+      "who": "client",
+      "shot": "eyes",
+      "emo": "smug",
+      "cam": "push",
+      "bg": "office",
+      "mute": 1
+     }
+    ]
+   },
+   {
+    "who": "boss",
+    "say": "그럼 저, 며칠 남은 겁니까?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "left",
+      "emo": "worry",
+      "cam": "orbit",
+      "bg": "shop"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "거래 날짜만 넣으세요. 남은 날이 바로 나옵니다.",
+    "v": {
+     "t": "phone",
+     "page": "/baddon/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "nar",
+    "say": "문자, 내용증명, 지급명령까지 순서대로 갑니다.",
+    "v": {
+     "t": "list",
+     "i": [
+      "1단계 확인 문자",
+      "2단계 독촉 문자",
+      "3단계 내용증명",
+      "4단계 지급명령"
+     ],
+     "x": 0
+    }
+   },
+   {
+    "who": "boss",
+    "say": "이번엔 날짜를 정해 주시죠.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "wide",
+      "prop": "doc"
+     },
+     {
+      "t": "actor",
+      "who": "client",
+      "shot": "cu",
+      "emo": "shock",
+      "cam": "shake",
+      "bg": "office",
+      "mute": 1,
+      "flash": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "가장 오래된 외상값부터 넣어 보세요.",
+    "v": {
+     "t": "end",
+     "h": "내 외상값\n며칠 남았을까요?"
+    }
+   }
+  ]
+ },
+ {
+  "id": "noshow",
+  "tag": "노쇼 막는 예약문자",
+  "pal": "yellow",
+  "title": "노쇼 한 달이면 48만 원 (예시)",
+  "note": "이해를 돕는 재연입니다. 예시: 한 팀 6만 원 × 주 2팀 × 4주.",
+  "desc": "안 오는 예약 손님, 한 달 손실을 계산하고 확인 문자까지 가게 이름으로 만듭니다.",
+  "url": "https://www.gipax.kr/noshow/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "예약 손님이 안 온다고?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "hl": "예약 손님\n*또 안 옴*"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "shop",
+      "hl": "예약 손님\n*또 안 옴*",
+      "prop": "phone"
+     }
+    ]
+   },
+   {
+    "who": "man",
+    "say": "아, 깜빡했네요. 죄송합니다.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "whip",
+      "bg": "home",
+      "prop": "phone"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "mouth",
+      "emo": "calm",
+      "cam": "push",
+      "bg": "home"
+     }
+    ]
+   },
+   {
+    "who": "boss",
+    "say": "고기 다 재워 놨는데!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "angry",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "flash": 1
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mid",
+      "emo": "angry",
+      "cam": "shake",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "{6만 원|육만 원}짜리 두 팀씩, 한 달이면 {48만 원|사십팔만 원}.",
+    "v": {
+     "t": "num",
+     "l": "한 달 빈자리 값 (예시)",
+     "b": 48,
+     "u": "만 원",
+     "a": 0
+    }
+   },
+   {
+    "who": "nar",
+    "say": "따지지 말고, 하루 전에 이 문자 하나 보내세요.",
+    "v": {
+     "t": "msg",
+     "i": [
+      [
+       1,
+       "내일 7시 4분 예약, 오시나요?"
+      ],
+      [
+       0,
+       "아 맞다! 갈게요"
+      ],
+      [
+       1,
+       "감사합니다. 준비해 둘게요"
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "가게 이름만 넣으면 문자가 바로 나옵니다.",
+    "v": {
+     "t": "phone",
+     "page": "/noshow/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "boss",
+    "say": "오늘은 다 오셨네!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "wide"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "smile",
+      "cam": "push",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "복사해서 붙이면 끝, 무료입니다.",
+    "v": {
+     "t": "end",
+     "h": "내일 예약 손님께\n지금 보내세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "contract",
+  "tag": "근로계약서 바로쓰기",
+  "pal": "blue",
+  "title": "\"하루만 도와줘\" 했다가 신고당한 사장님",
+  "note": "이해를 돕는 재연입니다. 근로기준법 제17조·제114조 기준.",
+  "desc": "일하는 시간과 월급만 넣으면 근로계약서 초안이 나옵니다.",
+  "url": "https://www.gipax.kr/contract/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "하루 알바인데 무슨 계약서야.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "smug",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "cu",
+      "hl": "이 말 하면\n*걸립니다*"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "pull",
+      "bg": "shop",
+      "hl": "이 말 하면\n*걸립니다*"
+     }
+    ]
+   },
+   {
+    "who": "staff",
+    "say": "저, 계약서 못 받았는데요.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "whip",
+      "bg": "office"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "eyes",
+      "emo": "firm",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "하루만 써도 써야 합니다. 안 쓰면 벌금이 {500만 원|오백만 원} 이하.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "mute": 1,
+      "flash": 1,
+      "w": 0.7
+     },
+     {
+      "t": "num",
+      "l": "안 쓰면 벌금",
+      "b": 500,
+      "u": "만 원 이하",
+      "a": 0
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "꼭 적을 건 임금, 시간, 쉬는 날, 연차.",
+    "v": {
+     "t": "list",
+     "i": [
+      "임금",
+      "일하는 시간",
+      "쉬는 날",
+      "연차"
+     ],
+     "x": 0
+    }
+   },
+   {
+    "who": "boss",
+    "say": "복잡한 거 아니야?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "right",
+      "emo": "worry",
+      "cam": "orbit",
+      "bg": "shop"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "시간과 월급만 넣으면 초안이 나옵니다.",
+    "v": {
+     "t": "phone",
+     "page": "/contract/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "staff",
+    "say": "두 부 뽑아서 한 부는 저 주세요!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "prop": "doc"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "mouth",
+      "emo": "smile",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "첫 출근 전에 끝내세요. 무료입니다.",
+    "v": {
+     "t": "end",
+     "h": "첫 출근 전에\n먼저 쓰세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minwage",
+  "tag": "최저임금 안심 확인",
+  "pal": "plum",
+  "title": "새해부터 월급 220만 원, 주면 위법일까?",
+  "note": "이해를 돕는 재연입니다. 2027년 시급 10,700원, 월 209시간 기준.",
+  "desc": "2027년 시급 10,700원, 우리 월급이 기준을 넘는지 바로 계산합니다.",
+  "url": "https://www.gipax.kr/minwage/",
+  "sc": [
+   {
+    "who": "staff",
+    "say": "사장님, 제 월급 {220만 원|이백이십만 원} 맞아요?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "hl": "1월부터\n*위법*"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "office",
+      "hl": "1월부터\n*위법*",
+      "prop": "doc"
+     }
+    ]
+   },
+   {
+    "who": "boss",
+    "say": "그럼! 작년이랑 똑같지.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "smile",
+      "cam": "whip",
+      "bg": "shop"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "pull",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "그게 문제입니다. 내년 시급은 {10,700원|만 칠백 원}.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "mute": 1,
+      "flash": 1,
+      "w": 0.6
+     },
+     {
+      "t": "num",
+      "l": "2027년 최저임금 시급",
+      "b": 10700,
+      "u": "원",
+      "a": 10000
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "한 달이면 {223만 6,300원|이백이십삼만 육천삼백 원}입니다.",
+    "v": {
+     "t": "num",
+     "l": "월급으로 (209시간)",
+     "b": 2236300,
+     "u": "원",
+     "a": 2000000
+    }
+   },
+   {
+    "who": "boss",
+    "say": "삼만 육천 원이 모자라네?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "left",
+      "emo": "shock",
+      "cam": "orbit",
+      "bg": "shop"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "기본급이랑 수당만 넣으면, 모자란 금액이 나옵니다.",
+    "v": {
+     "t": "phone",
+     "page": "/minwage/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "staff",
+    "say": "사장님, 고맙습니다!",
+    "v": {
+     "t": "actor",
+     "who": "staff",
+     "shot": "cu",
+     "emo": "smile",
+     "cam": "crash",
+     "bg": "office",
+     "shot0": "wide"
+    }
+   },
+   {
+    "who": "nar",
+    "say": "1월 월급 주기 전에 확인하세요.",
+    "v": {
+     "t": "end",
+     "h": "1월 월급 전에\n확인하세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "jeonse",
+  "tag": "전세 안심 점검",
+  "pal": "mint",
+  "title": "도장 찍기 1분 전, 어머니가 멈춰 세웠다",
+  "note": "이해를 돕는 재연입니다. 등기부와 계약서는 꼭 직접 확인하세요.",
+  "desc": "전세 계약 전 14가지 점검과 보증금 안전 비율 계산을 무료로.",
+  "url": "https://www.gipax.kr/jeonse/",
+  "sc": [
+   {
+    "who": "lady",
+    "say": "잠깐! 도장 찍지 마!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "mouth",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "home",
+      "shot0": "cu",
+      "hl": "도장 찍기\n*1분 전*",
+      "flash": 1
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "eyes",
+      "emo": "angry",
+      "cam": "shake",
+      "bg": "home",
+      "hl": "도장 찍기\n*1분 전*"
+     }
+    ]
+   },
+   {
+    "who": "man",
+    "say": "왜요? 집도 좋고 싼데.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "calm",
+      "cam": "whip",
+      "bg": "office",
+      "prop": "doc"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "mouth",
+      "emo": "smug",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "lady",
+    "say": "등기부에 빚이 얼마나 있는지 봤어?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "push",
+      "bg": "home"
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "eyes",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "home",
+      "shot0": "mid"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "집에 잡힌 빚이랑 내 보증금을 더해 보세요.",
+    "v": {
+     "t": "bars",
+     "l": "집값과 비교해 보세요",
+     "i": [
+      [
+       "집값",
+       100
+      ],
+      [
+       "빚 + 보증금",
+       94,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "집값이랑 비슷하면, 다 못 돌려받을 수 있습니다.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "night",
+      "shot0": "mid",
+      "mute": 1
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "mid",
+      "emo": "sad",
+      "cam": "dutch",
+      "bg": "night",
+      "mute": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "{14가지|열네 가지}를 하나씩 체크해 보세요.",
+    "v": {
+     "t": "phone",
+     "page": "/jeonse/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "man",
+    "say": "어머니, 이 집은 안 할게요.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "wide"
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "whip",
+      "bg": "home",
+      "mute": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "전세 구하는 가족에게 보내 주세요.",
+    "v": {
+     "t": "end",
+     "h": "계약 전날 밤에\n꼭 열어 보세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "annual",
+  "tag": "연차 계산소",
+  "pal": "mint",
+  "title": "\"입사 3개월인데 연차요?\" 사장님이 몰랐던 것",
+  "note": "이해를 돕는 재연입니다. 5인 이상 사업장, 개근한 달 기준(근로기준법 제60조).",
+  "desc": "입사일과 쓴 날만 넣으면 남은 연차를 계산합니다.",
+  "url": "https://www.gipax.kr/annual/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "입사 {석 달|석 달}인데 연차가 어딨어?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "angry",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "cu",
+      "hl": "입사 3개월\n*연차 없다?*"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "pull",
+      "bg": "office",
+      "hl": "입사 3개월\n*연차 없다?*"
+     }
+    ]
+   },
+   {
+    "who": "staff",
+    "say": "있는데요. 세 개요.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "eyes",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "boss",
+    "say": "뭐? 세 개?",
+    "v": {
+     "t": "actor",
+     "who": "boss",
+     "shot": "eyes",
+     "emo": "shock",
+     "cam": "crash",
+     "bg": "office",
+     "shot0": "mid",
+     "flash": 1
+    }
+   },
+   {
+    "who": "nar",
+    "say": "한 달 개근하면 하루씩 생깁니다.",
+    "v": {
+     "t": "bars",
+     "l": "개근한 달마다 하루씩",
+     "i": [
+      [
+       "1개월",
+       1
+      ],
+      [
+       "2개월",
+       2
+      ],
+      [
+       "3개월",
+       3,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "첫 {1년|일 년}에 많으면 {11일|십일 일}입니다.",
+    "v": {
+     "t": "num",
+     "l": "첫 1년 안에 많으면",
+     "b": 11,
+     "u": "일",
+     "a": 0
+    }
+   },
+   {
+    "who": "nar",
+    "say": "입사일이랑 쓴 날만 넣어 보세요.",
+    "v": {
+     "t": "phone",
+     "page": "/annual/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "staff",
+    "say": "그럼 금요일에 쉴게요!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "mouth",
+      "emo": "smile",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "cu"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "shock",
+      "cam": "whip",
+      "bg": "office",
+      "mute": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "사장님도 직원도 같이 보세요. 무료입니다.",
+    "v": {
+     "t": "end",
+     "h": "남은 연차\n며칠인지 보세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cashflow",
+  "tag": "13주 자금표",
+  "pal": "red",
+  "title": "매출은 올랐는데 월급날 통장이 비었다",
+  "note": "이해를 돕는 재연입니다. 그래프는 예시입니다.",
+  "desc": "잔액·매출·고정비를 넣으면 돈이 모자라는 주를 13주 앞서 알려 줍니다.",
+  "url": "https://www.gipax.kr/cashflow/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "손님은 많은데, 왜 통장이 비지?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "hl": "월급날\n*통장이 비었다*"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "shop",
+      "hl": "월급날\n*통장이 비었다*",
+      "prop": "money"
+     }
+    ]
+   },
+   {
+    "who": "staff",
+    "say": "사장님, 내일 월급날인데요.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "whip",
+      "bg": "office"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "boss",
+    "say": "아, 큰일 났다.",
+    "v": {
+     "t": "actor",
+     "who": "boss",
+     "shot": "eyes",
+     "emo": "shock",
+     "cam": "crash",
+     "bg": "night",
+     "shot0": "mid",
+     "flash": 1
+    }
+   },
+   {
+    "who": "nar",
+    "say": "나갈 돈은 먼저 나가고, 들어올 돈은 늦게 옵니다.",
+    "v": {
+     "t": "list",
+     "i": [
+      "15일 월세",
+      "20일 재료비",
+      "25일 월급",
+      "다음 달 말 입금"
+     ],
+     "x": 1
+    }
+   },
+   {
+    "who": "nar",
+    "say": "그래서 벌면서도, 어느 주에 바닥이 납니다.",
+    "v": {
+     "t": "bars",
+     "l": "통장 잔액 예시 (만 원)",
+     "i": [
+      [
+       "1주",
+       900
+      ],
+      [
+       "3주",
+       560
+      ],
+      [
+       "5주",
+       210
+      ],
+      [
+       "6주",
+       40,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "세 가지만 넣으면 모자라는 주가 미리 보입니다.",
+    "v": {
+     "t": "phone",
+     "page": "/cashflow/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "boss",
+    "say": "{6주|육 주} 뒤구나. 지금 전화해야겠다.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "shop",
+      "shot0": "mid",
+      "prop": "phone"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "firm",
+      "cam": "push",
+      "bg": "shop"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "우리 가게는 몇 주 차일까요?",
+    "v": {
+     "t": "end",
+     "h": "13주 앞을\n지금 보세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bugzero",
+  "tag": "버그 파멸",
+  "pal": "blue",
+  "title": "느린 컴퓨터, 바꾸려던 어머니를 말린 딸",
+  "note": "이해를 돕는 재연입니다. 증상에 따라 전문가 점검이 필요할 수 있습니다.",
+  "desc": "PC와 휴대폰에서 자주 생기는 문제 40가지를 증상으로 찾아 쉬운 순서대로 해결합니다.",
+  "url": "https://www.gipax.kr/bugzero/",
+  "sc": [
+   {
+    "who": "lady",
+    "say": "컴퓨터가 또 멈췄어! 새로 살까?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "mouth",
+      "emo": "angry",
+      "cam": "crash",
+      "bg": "home",
+      "shot0": "cu",
+      "hl": "컴퓨터\n*사지 마세요*"
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "angry",
+      "cam": "shake",
+      "bg": "home",
+      "hl": "컴퓨터\n*사지 마세요*"
+     }
+    ]
+   },
+   {
+    "who": "staff",
+    "say": "엄마, 잠깐만. 이거부터 봐.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "whip",
+      "bg": "home",
+      "prop": "phone"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "eyes",
+      "emo": "smug",
+      "cam": "push",
+      "bg": "home"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "저장 공간이 꽉 차기만 해도 느려집니다.",
+    "v": {
+     "t": "bars",
+     "l": "이런 것부터 봅니다",
+     "i": [
+      [
+       "쓴 공간",
+       94,
+       1
+      ],
+      [
+       "남은 공간",
+       6
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "증상만 고르세요. 쉬운 것부터 알려 드립니다.",
+    "v": {
+     "t": "phone",
+     "page": "/bugzero/",
+     "tall": 1700
+    }
+   },
+   {
+    "who": "nar",
+    "say": "인터넷, 프린터, 배터리까지 {40가지|마흔 가지}.",
+    "v": {
+     "t": "list",
+     "i": [
+      "느려진 컴퓨터",
+      "안 되는 인터넷",
+      "멈춘 프린터",
+      "빨리 닳는 배터리"
+     ],
+     "x": 0
+    }
+   },
+   {
+    "who": "lady",
+    "say": "어머, 된다!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "home",
+      "shot0": "mid",
+      "flash": 1
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "pull",
+      "bg": "home"
+     }
+    ]
+   },
+   {
+    "who": "staff",
+    "say": "돈 굳었지?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "mouth",
+      "emo": "smug",
+      "cam": "crash",
+      "bg": "home",
+      "shot0": "cu"
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "push",
+      "bg": "home"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "부모님 컴퓨터에도 써 보세요. 무료입니다.",
+    "v": {
+     "t": "end",
+     "h": "새로 사기 전에\n증상부터 고르세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "forms",
+  "tag": "서식 + 양식 백화점",
+  "pal": "yellow",
+  "title": "양식 하나 찾다가 30분 날린 사장님",
+  "note": "이해를 돕는 재연입니다. 무료 양식은 회원 쿠폰으로 받습니다. 법률 자문이 아닙니다.",
+  "desc": "계약서·직원 서류·장부 양식 610종을 층별로 찾으세요. 무료 양식 100종.",
+  "url": "https://www.gipax.kr/forms/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "양식 하나 찾는데 {30분|삼십 분}째야!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "angry",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "hl": "양식 찾다\n*30분 날림*"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "angry",
+      "cam": "shake",
+      "bg": "office",
+      "hl": "양식 찾다\n*30분 날림*",
+      "prop": "doc"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "광고 닫고, 가입하고, 받아 보니 옛날 양식.",
+    "v": {
+     "t": "list",
+     "i": [
+      "광고 창 닫기",
+      "또 가입하기",
+      "받아 보니 옛날 양식"
+     ],
+     "x": 1
+    }
+   },
+   {
+    "who": "boss",
+    "say": "이거 {2019년|이천십구 년} 거잖아!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "flash": 1
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "angry",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "층만 고르세요. {610가지|육백열 가지}가 모여 있습니다.",
+    "v": {
+     "t": "phone",
+     "page": "/forms/",
+     "tall": 1900
+    }
+   },
+   {
+    "who": "nar",
+    "say": "그중 무료가 {100가지|백 가지}입니다.",
+    "v": {
+     "t": "num",
+     "l": "무료 양식",
+     "b": 100,
+     "u": "종",
+     "a": 0
+    }
+   },
+   {
+    "who": "staff",
+    "say": "사장님, 벌써 찾았어요!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "prop": "doc"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "whip",
+      "bg": "office",
+      "mute": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "다음에 찾지 말고, 지금 저장해 두세요.",
+    "v": {
+     "t": "end",
+     "h": "필요한 양식\n각 층에서 찾으세요"
+    }
+   }
+  ]
+ },
+ {
+  "id": "docvault",
+  "tag": "서류 보관 기한",
+  "pal": "white",
+  "title": "대청소하다 버린 이 서류, 3년 뒤 돌아왔다",
+  "note": "이해를 돕는 재연입니다. 보관 기한은 서류와 법에 따라 다릅니다.",
+  "desc": "이 서류 버려도 될까요? 종류와 날짜만 고르면 보관 기한을 알려 드립니다.",
+  "url": "https://www.gipax.kr/docvault/",
+  "sc": [
+   {
+    "who": "boss",
+    "say": "옛날 서류, 싹 다 버려!",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "mouth",
+      "emo": "smile",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "cu",
+      "hl": "이거 버리면\n*큰일 나요*"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "cu",
+      "emo": "smile",
+      "cam": "pull",
+      "bg": "office",
+      "hl": "이거 버리면\n*큰일 나요*",
+      "prop": "doc"
+     }
+    ]
+   },
+   {
+    "who": "staff",
+    "say": "사장님, 그거 근로계약서인데요?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "flash": 1
+     },
+     {
+      "t": "actor",
+      "who": "staff",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "직원이 나간 뒤에도 {3년|삼 년}은 둬야 합니다.",
+    "v": {
+     "t": "num",
+     "l": "근로계약서 · 퇴직 뒤",
+     "b": 3,
+     "u": "년",
+     "a": 0
+    }
+   },
+   {
+    "who": "nar",
+    "say": "장부는 {10년|십 년}, 전표는 {5년|오 년}입니다.",
+    "v": {
+     "t": "bars",
+     "l": "상법 제33조 보존 기간",
+     "i": [
+      [
+       "전표 5년",
+       5
+      ],
+      [
+       "장부 10년",
+       10,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "boss",
+    "say": "그럼 이건 버려도 되나?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "left",
+      "emo": "worry",
+      "cam": "orbit",
+      "bg": "office"
+     },
+     {
+      "t": "actor",
+      "who": "boss",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "서류 종류랑 날짜만 고르면 알려 드립니다.",
+    "v": {
+     "t": "phone",
+     "page": "/docvault/",
+     "tall": 1500
+    }
+   },
+   {
+    "who": "staff",
+    "say": "휴, 살았다.",
+    "v": {
+     "t": "actor",
+     "who": "staff",
+     "shot": "cu",
+     "emo": "smile",
+     "cam": "crash",
+     "bg": "office",
+     "shot0": "wide"
+    }
+   },
+   {
+    "who": "nar",
+    "say": "저장해 두고, 정리할 때 꺼내 보세요.",
+    "v": {
+     "t": "end",
+     "h": "버리기 전에\n한 번만 확인"
+    }
+   }
+  ]
+ },
+ {
+  "id": "book-gakja",
+  "tag": "조찬우의 생존 실전서",
+  "pal": "red",
+  "title": "통장 300만 원, 딱 36일",
+  "note": "이해를 돕는 재연입니다. 출간 준비 중인 책이며 투자 권유가 아닙니다.",
+  "desc": "월급이 끊겨도 버티는 기술 100가지. 『각자도생의 기술』 출간 준비 중입니다.",
+  "url": "https://www.gipax.kr/",
+  "sc": [
+   {
+    "who": "client",
+    "say": "다음 달부터 안 나오셔도 됩니다.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "client",
+      "shot": "mouth",
+      "emo": "calm",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "cu",
+      "hl": "내일부터\n*월급이 없다*"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "flash": 1,
+      "mute": 1,
+      "hl": "내일부터\n*월급이 없다*"
+     }
+    ]
+   },
+   {
+    "who": "man",
+    "say": "며칠이나 버틸 수 있지?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "dutch",
+      "bg": "night"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "mouth",
+      "emo": "sad",
+      "cam": "push",
+      "bg": "night"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "통장에 {300만 원|삼백만 원}. 한 달에 {250만 원|이백오십만 원}을 쓰면,",
+    "v": {
+     "t": "bars",
+     "l": "잔액과 한 달 생활비 (예시)",
+     "i": [
+      [
+       "통장 잔액",
+       300
+      ],
+      [
+       "한 달 생활비",
+       250,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "딱 {36일|삼십육 일}입니다.",
+    "v": {
+     "t": "num",
+     "l": "버틸 수 있는 날",
+     "b": 36,
+     "u": "일",
+     "a": 0
+    }
+   },
+   {
+    "who": "nar",
+    "say": "이 숫자를 모르는 게, 진짜 위험입니다.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "push",
+      "bg": "night",
+      "mute": 1
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid",
+      "mute": 1
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "돈과 몸과 일. 혼자서도 버티는 기술 {100가지|백 가지}.",
+    "v": {
+     "t": "book",
+     "img": "/home/claude/bk/ed/각자도생의_기술_조찬우_감수용_1223_표지.png"
+    }
+   },
+   {
+    "who": "nar",
+    "say": "며칠 나왔는지, 댓글로 남겨 주세요.",
+    "v": {
+     "t": "end",
+     "h": "나는 며칠\n버틸 수 있나요?"
+    }
+   }
+  ]
+ },
+ {
+  "id": "book-income",
+  "tag": "조찬우의 생존 실전서",
+  "pal": "mint",
+  "title": "월급 하나로 사는 사람이 놓친 것",
+  "note": "이해를 돕는 재연입니다. 출간 준비 중인 책이며 투자 권유가 아닙니다.",
+  "desc": "수입을 나누는 기술 100가지. 『소득 포트폴리오』 출간 준비 중입니다.",
+  "url": "https://www.gipax.kr/",
+  "sc": [
+   {
+    "who": "lady",
+    "say": "월급 하나로 불안하지 않니?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "eyes",
+      "emo": "worry",
+      "cam": "crash",
+      "bg": "home",
+      "shot0": "mid",
+      "hl": "월급 하나로\n*괜찮을까*"
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "home",
+      "hl": "월급 하나로\n*괜찮을까*"
+     }
+    ]
+   },
+   {
+    "who": "man",
+    "say": "회사 잘 다니고 있는데, 왜요?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "mouth",
+      "emo": "smug",
+      "cam": "whip",
+      "bg": "office"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "smug",
+      "cam": "pull",
+      "bg": "office"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "다리 하나인 의자는, 그 하나가 흔들리면 넘어집니다.",
+    "v": {
+     "t": "bars",
+     "l": "수입이 하나일 때",
+     "i": [
+      [
+       "월급",
+       100
+      ],
+      [
+       "끊긴 달",
+       3,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "man",
+    "say": "어, 이번 달 월급이...",
+    "v": {
+     "t": "actor",
+     "who": "man",
+     "shot": "eyes",
+     "emo": "shock",
+     "cam": "crash",
+     "bg": "night",
+     "shot0": "mid",
+     "flash": 1,
+     "prop": "phone"
+    }
+   },
+   {
+    "who": "nar",
+    "say": "작은 수입을 하나씩 더해 두면, 하나가 끊겨도 버팁니다.",
+    "v": {
+     "t": "bars",
+     "l": "수입을 나누면 (예시)",
+     "i": [
+      [
+       "월급",
+       70
+      ],
+      [
+       "부업",
+       22,
+       1
+      ],
+      [
+       "쌓인 일",
+       12,
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "who": "nar",
+    "say": "무엇부터 만들지, 순서대로 담았습니다.",
+    "v": {
+     "t": "book",
+     "img": "/home/claude/bk/ed/소득_포트폴리오_조찬우_감수용_1223_표지.png"
+    }
+   },
+   {
+    "who": "man",
+    "say": "저는 지금 하나네요.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "push",
+      "bg": "office"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "eyes",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "office",
+      "shot0": "mid"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "여러분은 몇 개인가요? 댓글로 남겨 주세요.",
+    "v": {
+     "t": "end",
+     "h": "내 수입은\n몇 개인가요?"
+    }
+   }
+  ]
+ },
+ {
+  "id": "book-emergency",
+  "tag": "조찬우의 생존 실전서",
+  "pal": "yellow",
+  "title": "지금 불이 꺼지면, 1분 안에 뭘 해야 할까",
+  "note": "이해를 돕는 재연입니다. 출간 준비 중인 책입니다.",
+  "desc": "급할 때 펼치는 기술 100가지. 『비상 생존 매뉴얼』 출간 준비 중입니다.",
+  "url": "https://www.gipax.kr/",
+  "sc": [
+   {
+    "who": "lady",
+    "say": "불이 왜 다 꺼졌어?",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "eyes",
+      "emo": "shock",
+      "cam": "crash",
+      "bg": "night",
+      "shot0": "mid",
+      "flash": 1,
+      "hl": "갑자기\n*정전*"
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "shake",
+      "bg": "night",
+      "hl": "갑자기\n*정전*"
+     }
+    ]
+   },
+   {
+    "who": "man",
+    "say": "휴대폰도 {30%|삼십 퍼센트}밖에 없어요.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "cu",
+      "emo": "worry",
+      "cam": "whip",
+      "bg": "night",
+      "prop": "phone"
+     },
+     {
+      "t": "actor",
+      "who": "man",
+      "shot": "mouth",
+      "emo": "worry",
+      "cam": "push",
+      "bg": "night"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "지금 검색하면 늦습니다. 순서를 알고 있어야 합니다.",
+    "v": {
+     "t": "num",
+     "l": "내 휴대폰 배터리",
+     "b": 30,
+     "u": "%",
+     "a": 100
+    }
+   },
+   {
+    "who": "nar",
+    "say": "손전등, 물, 휴대폰 아끼기, 만날 곳.",
+    "v": {
+     "t": "list",
+     "i": [
+      "손전등부터 찾기",
+      "물 받아 두기",
+      "휴대폰 아껴 쓰기",
+      "만날 곳 정하기"
+     ],
+     "x": 0
+    }
+   },
+   {
+    "who": "lady",
+    "say": "침착하게, 하나씩 하자.",
+    "shots": [
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "cu",
+      "emo": "firm",
+      "cam": "crash",
+      "bg": "night",
+      "shot0": "mid"
+     },
+     {
+      "t": "actor",
+      "who": "lady",
+      "shot": "eyes",
+      "emo": "firm",
+      "cam": "push",
+      "bg": "night"
+     }
+    ]
+   },
+   {
+    "who": "nar",
+    "say": "급할 때 펼치는 기술 {100가지|백 가지}.",
+    "v": {
+     "t": "book",
+     "img": "/home/claude/bk/ed/비상_생존_매뉴얼_조찬우_감수용_1223_표지.png"
+    }
+   },
+   {
+    "who": "nar",
+    "say": "저장해 두세요. 급할 때는 못 찾습니다.",
+    "v": {
+     "t": "end",
+     "h": "가족에게도\n하나 보내 두세요"
+    }
+   }
+  ]
+ }
+]
