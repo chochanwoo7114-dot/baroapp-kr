@@ -1,9 +1,9 @@
 /* GIP 「AI 감시 알림 — 이 홈이 지켜봐 드리는 것」 v1.0 (2026-12-19) — 40개 홈 공통
    큐번식 감시 에이전트를 홈마다 맞춤: 공공 API(조달청·농산물 유통정보·기업마당 등)로 매일 확인해 조건에 맞는 것만 알림.
-   알림 신청은 GIP 통합 상담 창구(FormSubmit → 대표 메일함)로 접수합니다. 조달도움 홈에는 정보공개 청구서 초안 만들기를 함께 둡니다. */
+   알림 신청은 GIP 통합 상담 창구(우리 접수기)로 접수합니다. 조달도움 홈에는 정보공개 청구서 초안 만들기를 함께 둡니다. */
 (function () {
   if (window.__gipWatch) return; window.__gipWatch = '1.0';
-  var D = document, INBOX = 'https://formsubmit.co/ajax/chochanwoo7114@gmail.com';
+  var D = document, INBOX = 'https://script.google.com/macros/s/AKfycbxnUP6X57M3JTer8jl56So7u6NucBsU-rota2gJB8LC4-Cr-9x_79cWO_TGRRC6S2Kstg/exec';
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   var W = {
@@ -116,7 +116,7 @@
       var id = rid(); b.disabled = true; b.textContent = '신청 중…';
       var data = { _subject: '[GIP 알림 신청 ' + id + '][' + label + '] ' + n, _template: 'table', _captcha: 'false', '신청번호': id, '홈': label, '지켜볼 조건': kw, '알림 항목': L.join(' / '), '이름·회사': n, '받을 곳': c, '신청 페이지': location.href };
       if (/@/.test(c)) data._replyto = c;
-      fetch(INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      fetch(INBOX, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw 0; m.className = 'w-msg ok'; m.innerHTML = '신청되었습니다. 신청번호 <b>' + id + '</b><br>알림이 시작되면 적어 주신 곳으로 먼저 보내 드립니다.'; })
         .catch(function () { m.className = 'w-msg err'; m.innerHTML = '전송이 되지 않았습니다. <a href="mailto:chochanwoo7114@gmail.com?subject=' + encodeURIComponent('[GIP 알림 신청][' + label + '] ' + n) + '&body=' + encodeURIComponent('지켜볼 조건: ' + kw + '\n받을 곳: ' + c) + '">메일로 신청하기</a> 또는 02-783-3114'; })
         .then(function () { b.disabled = false; b.textContent = '알림 신청하기'; });
