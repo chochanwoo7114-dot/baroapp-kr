@@ -10,7 +10,7 @@
 6. 쿠팡 성과(클릭·주문·수수료 7일치)를 매회 기록 → out/latest.json
 
 ## 진행 상태 (2026-12-13)
-- 쿠팡 파트너스 가입 완료: 국회일보사(법인/개인 사업자, 세금계산서 제공), 등록 채널 4곳(baroapp.kr/deals · 스레드 @chanwoo.c · 인스타 chanwoo.c · intelcorenews.wordpress.com)
+- 쿠팡 파트너스 가입 완료: 국회일보사(법인/개인 사업자, 세금계산서 제공), 등록 채널 4곳(baroapp.kr/deals · 스레드 @chanwoo.c · 인스타 chanwoo.c · intelcorenews.wordpress.com(2026-12-21 폐쇄 — 쿠팡 등록 채널에서 빼야 함))
 - 파트너스 API는 누적 판매 15만 원 → 최종 승인 뒤 열림. 그 전에는 config.json 'manual_coupang'(파트너스 화면에서 직접 만든 link.coupang.com 링크)을 엔진이 사용
 - 최종 승인 조건: 등록 채널에 링크가 게시된 화면 스크린샷을 마이페이지에 등록
 
