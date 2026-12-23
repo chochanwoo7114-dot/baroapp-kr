@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24 07:57 KST",
+ "checkedAt": "2026-12-24 08:27 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "0b1f0f2ccbc0",
-    "live": "0b1f0f2ccbc0"
+    "raw": "640f99b6f24c",
+    "live": "640f99b6f24c"
    },
    "views": [
     {
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "e213ce260fbb",
-    "live": "e213ce260fbb"
+    "raw": "2c38f6be1a43",
+    "live": "2c38f6be1a43"
    },
    "views": [
     {
@@ -578,8 +578,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "95c86032b9a5",
-    "live": "95c86032b9a5"
+    "raw": "e567f9d5e0a1",
+    "live": "e567f9d5e0a1"
    },
    "views": [
     {
@@ -626,8 +626,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "b490ebb783a2",
-    "live": "b490ebb783a2"
+    "raw": "9636f7402b8d",
+    "live": "9636f7402b8d"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "a363a6c75edc",
-    "live": "a363a6c75edc"
+    "raw": "76285947ea71",
+    "live": "76285947ea71"
    },
    "views": [
     {
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "2ce1fb8322d3",
-    "live": "2ce1fb8322d3"
+    "raw": "04488af0b51f",
+    "live": "04488af0b51f"
    },
    "views": [
     {
@@ -1106,8 +1106,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "da1af8fb7596",
-    "live": "da1af8fb7596"
+    "raw": "9d316b8c6daf",
+    "live": "9d316b8c6daf"
    },
    "views": [
     {
@@ -1198,8 +1198,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "a0ffe3ae02fa",
-    "live": "a0ffe3ae02fa"
+    "raw": "48d77cdc2373",
+    "live": "48d77cdc2373"
    },
    "views": [
     {
