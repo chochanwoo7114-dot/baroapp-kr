@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23 17:32 KST",
+ "checkedAt": "2026-12-23 18:47 KST",
  "sharedVersion": "1.43",
  "pass": 1,
  "total": 49,
@@ -45,8 +45,8 @@
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
      "gaps": [
       [
-       31063,
-       457
+       6742,
+       138
       ]
      ],
      "errors": [],
@@ -835,8 +835,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "c0ed5483e840",
-    "live": "c0ed5483e840"
+    "raw": "10ee7faee733",
+    "live": "10ee7faee733"
    },
    "views": [
     {
