@@ -419,7 +419,6 @@
     var aw = items; items = [];  // 홈 소개 2개마다 어워즈 공고 1개씩 섞어 보여 줌
     homeItems.forEach(function (it, k) { items.push(it); if (k % 2 === 0 && aw.length) items.push(aw.shift()); });
     items = items.concat(aw);
-    items.unshift(['중소기업 TOTAL AI 지원 시스템, 40개 사이트에 모두 모았다', 'https://globalinvestpartner.com/', 'GIP']);
     if (items.length < 2) return;
     var old = D.getElementById('gip-roll-css'); if (old) old.remove();
     var st = D.createElement('style'); st.id = 'gip-roll-css';

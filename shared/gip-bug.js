@@ -55,6 +55,18 @@
       var gs = D.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-CY7PNZ2CKK'; D.head.appendChild(gs); }
   } catch (e) {}
   var lt = function () { setTimeout(legal, LITE ? 60 : 200); }; D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', lt) : lt();
+  /* ⑥ 맨 위 한 줄 (대표 지시 2026-12-23): 첫 박스가 이미 있는 홈은 gip-renew.js 가 넣는다. 긴급 신고 화면, 심사·결제 화면, 설치한 앱에는 넣지 않는다 */
+  function top1(n) {
+    if (!D.body || D.getElementById('grn-top1') || D.getElementById('gip-top1')) return;
+    if (H === 'gipax.kr' && /^\/(lifesignal|pay|tower)(\/|$)/.test(P) || /[?&]from=(play|app|pwa)/.test(location.search) || window.matchMedia && matchMedia('(display-mode: standalone)').matches) return;
+    if (!/^\/(teum|relief|agency)\/$/.test(P) && D.querySelector('#bye,[data-safe],.ex,a[href="tel:112"],a[href="tel:109"],a[href="tel:1366"]')) return;
+    if (n && D.querySelector('.grn[data-main]')) return setTimeout(function () { top1(n - 1); }, 1000);
+    var a = D.createElement('a'); a.id = 'gip-top1'; a.href = 'https://www.gipax.kr/';
+    a.style.cssText = 'display:block;box-sizing:border-box;width:100%;padding:10px 16px;background:#0b1f3a;color:#fff;font:500 15px/1.5 "Noto Sans KR",system-ui,sans-serif;text-align:center;text-decoration:none;word-break:keep-all;position:relative;z-index:1;margin:0 !important';
+    a.innerHTML = '중소기업 지원부터 일상생활에 필요한 <b style="color:#ffd23f">서식 + 양식 + 비법 + 민원 해결책</b>, GIPAX에 모두 모았다';
+    var up = function () { if (D.body.firstChild !== a) D.body.insertBefore(a, D.body.firstChild); }; up(); [1200, 3000, 6000].forEach(function (t) { setTimeout(up, t); });
+  }
+  var tp = function () { setTimeout(function () { top1(3); }, LITE ? 80 : 1600); }; D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', tp) : tp();
   if (LITE) return;
 
   var OFF = H === 'gipax.kr' && /^\/(lifesignal|pay|bugcatch|bugzero|app)(\/|$)/.test(P); // 결제 심사 중인 화면·결제 센터·자기 자신·슈퍼앱(자체 목록) 제외
