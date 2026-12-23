@@ -1761,7 +1761,186 @@
     g.parentNode.insertBefore(d, g);
     } catch (x) {}
   }
+  // 벤처 성장 엔진 1224: 콘텐츠팩토리·크리에이터스쿨·K-메디투어 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261224_content_06.js, 20261224_content_d09.js, 20261224_creator_07.js, 20261224_meditour_09.js, 20261224_meditour_d07.js)
+  function gx1224() { var K = HK;
+    /* 20261224_content_06.js */
+    try { (function (K) {
+    // 콘텐츠팩토리 × 오늘의집 #6 '검색이 쉬운 정리 → 업종·주제별 분류' (2026-12-24)
+    // 업종을 고르면 그 업종에서 많이 쓰는 콘텐츠 주제 갈래 5개를 보여 주고 복사할 수 있습니다. 숫자·성과 약속 없음.
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/content' || document.getElementById('gx-cf-cat')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var C = [['음식점·카페', ['대표 메뉴가 만들어지는 과정', '재료를 고르는 기준', '처음 온 손님이 많이 묻는 것', '계절 메뉴 소개', '가게 문 열기 전 하루']],
+      ['병원·의원', ['진료 전에 준비하면 좋은 것', '자주 묻는 질문 한 가지씩 풀기', '진료 과정 단계 안내', '찾아오는 길·주차 안내', '의료진이 직접 말하는 생활 습관(광고 규정 확인 후)']],
+      ['학원·교육', ['수업 한 장면 미리 보기', '학부모가 자주 묻는 질문', '공부 습관 팁', '교재·과정 고르는 법', '강사 소개와 수업 원칙']],
+      ['쇼핑몰·브랜드', ['상품을 쓰는 실제 장면', '고르는 기준 비교', '보관·관리 방법', '만드는 사람 이야기', '배송·교환 안내 쉽게 풀기']],
+      ['제조·기업 간 거래(B2B)', ['공장·공정 소개', '품질을 지키는 점검 순서', '도입 문의 전에 준비할 자료', '제품 사양 쉽게 읽는 법', '납품 과정 단계 안내']],
+      ['전문직(세무·법무·노무)', ['이번 달 챙길 일정 정리', '자주 묻는 질문 한 가지씩', '서류 준비 순서', '용어 한 개 쉽게 풀기', '상담 전에 정리할 것']]];
+    var d = document.createElement('section'); d.id = 'gx-cf-cat'; d.setAttribute('aria-labelledby', 'gx-cf-cat-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #fde68a;background:#fffbeb;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-cf-cat-h" style="font-size:18px;margin:0 0 4px;color:#92400e">🗂️ 업종별 콘텐츠 주제 찾기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">우리 업종을 고르면 자주 쓰이는 주제 갈래 5개를 보여 드립니다. 마음에 드는 주제를 복사해 제작 상담 때 보여 주세요.</p><div style="display:flex;flex-wrap:wrap;gap:6px">';
+    for (var i = 0; i < C.length; i++) h += '<button type="button" data-c="' + i + '" style="min-height:40px;border:1px solid #f59e0b;background:#fff;color:#92400e;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">' + C[i][0] + '</button>';
+    h += '</div><div data-o aria-live="polite" style="margin-top:10px"></div></div>';
+    d.innerHTML = h;
+    var cur = -1;
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+      if (b.getAttribute('data-c') !== null) {
+        cur = +b.getAttribute('data-c'); var bs = d.querySelectorAll('[data-c]');
+        for (var j = 0; j < bs.length; j++) { var on = j === cur; bs[j].style.background = on ? '#92400e' : '#fff'; bs[j].style.color = on ? '#fff' : '#92400e'; bs[j].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+        var x = C[cur], o = '<b style="font-size:15px">' + x[0] + ' 주제 갈래</b><ol style="margin:6px 0 8px;padding-left:22px;font-size:14.5px">';
+        for (var k = 0; k < x[1].length; k++) o += '<li>' + x[1][k] + '</li>';
+        o += '</ol><button type="button" data-a="cp" style="min-height:40px;border:1px solid #92400e;background:#fff;color:#92400e;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">주제 목록 복사</button> <span data-m style="font-size:13px;color:#92400e"></span>';
+        d.querySelector('[data-o]').innerHTML = o;
+      } else if (b.getAttribute('data-a') === 'cp' && cur >= 0) {
+        var t = C[cur][0] + ' 콘텐츠 주제\n' + C[cur][1].map(function (s, n) { return (n + 1) + '. ' + s; }).join('\n'), m = d.querySelector('[data-m]');
+        try { navigator.clipboard.writeText(t).then(function () { m.textContent = '복사했어요.'; }, function () { m.textContent = '복사가 막혀 있어요. 목록을 직접 선택해 주세요.'; }); } catch (x2) { m.textContent = '복사가 막혀 있어요. 목록을 직접 선택해 주세요.'; }
+      }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261224_content_d09.js */
+    try { (function (K) {
+    // 콘텐츠팩토리 독자 시스템 9 '저작권 점검표' (2026-12-24) + 크리에이터스쿨로 퍼뜨림(수강생 영상 공개 전 점검용, status 표시 없음)
+    // 체크 표시는 이 기기에만 저장합니다. 법률 판단이 아닌 공개 전 확인 순서입니다.
+    K = String(K).replace(/\.html$/, '');
+    if (!/^gipax\.kr\/(content|creator)$/.test(K) || document.getElementById('gx-cf-cr')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var L = [['사진·이미지', '직접 찍었거나, 쓸 수 있는 조건(상업 이용 가능 여부)을 확인한 것만 썼다'],
+      ['글꼴', '글꼴 사용 조건에서 영상·인쇄·상업 이용이 되는지 확인했다'],
+      ['음악·효과음', '배경 음악·효과음의 사용 조건과 출처 표기 방법을 확인했다'],
+      ['남의 영상·화면', '다른 사람 영상·방송 화면을 가져다 쓰지 않았거나, 허락을 받았다'],
+      ['사람 얼굴·목소리', '화면에 나오는 사람에게 공개해도 되는지 동의를 받았다'],
+      ['상표·로고', '다른 회사 상표·로고를 우리와 관계있는 것처럼 쓰지 않았다'],
+      ['인용·자료', '글·통계를 인용할 때 출처와 기준일을 적었다'],
+      ['AI로 만든 것', 'AI 도구로 만든 글·그림은 그 도구의 이용 조건을 확인했다']];
+    var SK = 'gxCfCr', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    var d = document.createElement('section'); d.id = 'gx-cf-cr'; d.setAttribute('aria-labelledby', 'gx-cf-cr-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-cf-cr-h" style="font-size:18px;margin:0 0 4px;color:#3730a3">©️ 공개 전 저작권 점검표 8가지</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">콘텐츠를 올리기 전에 하나씩 확인하세요. 법률 자문이 아니라 확인 순서이며, 애매하면 공개를 미루고 권리자나 전문가에게 물어보세요.</p>' +
+      '<div data-p style="height:8px;background:#e0e7ff;border-radius:999px;overflow:hidden;margin-bottom:8px"><i style="display:block;height:100%;width:0;background:#4f46e5"></i></div><ol style="margin:0;padding-left:22px;font-size:14.5px">';
+    for (var i = 0; i < L.length; i++) h += '<li style="margin:5px 0"><label style="cursor:pointer"><input type="checkbox" data-i="' + i + '"' + (S[i] ? ' checked' : '') + ' style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><b>' + L[i][0] + '</b> — ' + L[i][1] + '</label></li>';
+    h += '</ol><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><span data-r aria-live="polite" style="font-size:14px;font-weight:700;color:#3730a3"></span><button type="button" data-a="clr" style="min-height:40px;border:1px solid #94a3b8;background:#fff;color:#475569;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer">다음 콘텐츠로 새로 시작</button></div></div>';
+    d.innerHTML = h;
+    function draw() {
+      var c = d.querySelectorAll('[data-i]'), n = 0; for (var j = 0; j < c.length; j++) if (c[j].checked) n++;
+      d.querySelector('[data-p] i').style.width = Math.round(n / L.length * 100) + '%';
+      d.querySelector('[data-r]').textContent = '확인한 항목 ' + n + ' / ' + L.length + (n === L.length ? ' — 공개 준비 끝' : '');
+    }
+    draw();
+    d.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'); if (t.checked) S[i] = 1; else delete S[i]; try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} draw(); });
+    d.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-a="clr"]') : null; if (!b) return; S = {}; try { localStorage.removeItem(SK); } catch (x) {} var c = d.querySelectorAll('[data-i]'); for (var j = 0; j < c.length; j++) c[j].checked = false; draw(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261224_creator_07.js */
+    try { (function (K) {
+    // 크리에이터스쿨 × 휴맥스 #7 '실패에서 배우기 → 실패 사례 수업' + 독자 시스템 9 '실패 영상 분석 수업' (2026-12-24)
+    // + 콘텐츠팩토리로 퍼뜨림(고객사 콘텐츠 반응 점검용, status 표시 없음). 기록은 이 기기에만 저장합니다. 조회수 약속 없음.
+    K = String(K).replace(/\.html$/, '');
+    if (!/^gipax\.kr\/(creator|content)$/.test(K) || document.getElementById('gx-cs-fail')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var Q = [['보여지는 횟수(노출) 자체가 적다', '주제가 너무 넓거나 검색·추천에 걸릴 말이 없음', '제목·설명 첫 줄에 시청자가 실제로 검색할 말을 넣고, 한 영상에 주제 하나만'],
+      ['노출은 되는데 눌러 보지 않는다', '썸네일·제목이 내용을 약속하지 못함', '썸네일 문구를 먼저 정하고 영상을 만들기 — 문구 3개를 써서 가장 짧은 것 고르기'],
+      ['눌렀다가 바로 나간다', '첫 장면이 인사·소개로 시작함', '첫 문장에 "이 영상을 보면 무엇을 알게 되는지"를 말하고 인사는 뒤로'],
+      ['중간에 많이 나간다', '같은 말 반복, 화면 변화 없음', '대본에서 같은 뜻 문장을 지우고, 장면마다 화면 하나(자막·자료·손동작) 넣기'],
+      ['끝까지 보지만 댓글·구독·문의가 없다', '다음 행동을 부탁하지 않음', '끝에 질문 1개와 다음 영상(또는 상담) 안내 1개만 말하기'],
+      ['올리는 간격이 들쭉날쭉하다', '한 편 만드는 데 너무 오래 걸림', '1주 1편 목표로 촬영 날짜를 먼저 달력에 적고, 길이를 줄여 시작']];
+    var SK = 'gxCsFail', S = { s: {}, n: '' }; try { S = JSON.parse(localStorage.getItem(SK) || 'null') || S; } catch (x) {} S.s = S.s || {};
+    var d = document.createElement('section'); d.id = 'gx-cs-fail'; d.setAttribute('aria-labelledby', 'gx-cs-fail-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #fecdd3;background:#fff1f2;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-cs-fail-h" style="font-size:18px;margin:0 0 4px;color:#9f1239">🔍 반응이 약했던 영상, 어디서 막혔을까?</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">채널 통계에서 본 모습과 가장 가까운 것을 고르세요. 흔한 원인과 다음 영상에서 바꿀 한 가지를 알려 드립니다. 실패 영상도 다음 영상의 교재입니다.</p>';
+    for (var i = 0; i < Q.length; i++) h += '<label style="display:block;margin:4px 0;font-size:14.5px;cursor:pointer"><input type="checkbox" data-i="' + i + '"' + (S.s[i] ? ' checked' : '') + ' style="width:18px;height:18px;vertical-align:-3px;margin-right:6px">' + Q[i][0] + '</label>';
+    h += '<div data-o aria-live="polite" style="margin-top:8px"></div>' +
+      '<label style="display:block;margin-top:8px;font-size:13.5px;color:#475569">나의 실패 노트(다음 영상에서 바꿀 것 — 이 기기에만 저장)<textarea data-n rows="3" style="display:block;width:100%;box-sizing:border-box;border:1px solid #fda4af;border-radius:8px;padding:8px;font:inherit;font-size:15px;margin-top:4px"></textarea></label></div>';
+    d.innerHTML = h;
+    d.querySelector('[data-n]').value = S.n || '';
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function draw() {
+      var o = '', n = 0;
+      for (var i = 0; i < Q.length; i++) if (S.s[i]) { n++; o += '<div style="background:#fff;border:1px solid #fecdd3;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px"><b>' + Q[i][0] + '</b><br><span style="color:#64748b">흔한 원인:</span> ' + Q[i][1] + '<br><span style="color:#9f1239;font-weight:700">다음 영상에서:</span> ' + Q[i][2] + '</div>'; }
+      d.querySelector('[data-o]').innerHTML = n ? o + (n > 1 ? '<p style="margin:4px 0 0;font-size:13.5px;color:#9f1239">한 번에 다 바꾸지 말고, 위에서부터 한 가지씩 다음 영상에 적용해 비교해 보세요.</p>' : '') : '<span style="font-size:13.5px;color:#64748b">하나 이상 고르면 점검 결과가 나옵니다.</span>';
+    }
+    draw();
+    d.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-i') === null) return; var i = +t.getAttribute('data-i'); if (t.checked) S.s[i] = 1; else delete S.s[i]; save(); draw(); });
+    d.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.getAttribute('data-n') === null) return; S.n = String(t.value).slice(0, 2000); save(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261224_meditour_09.js */
+    try { (function (K) {
+    // K-메디투어 × 티유게더 #9 '데이터 기반 개선 → 자주 묻는 질문 집계' (2026-12-24)
+    // 상담 직원이 질문 유형을 누를 때마다 이 기기에서만 셉니다. 환자 이름·연락처 등 개인정보는 받지 않습니다.
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/meditour' || document.getElementById('gx-mt-faq')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var T = ['비용·견적', '진료 일정·기간', '회복 기간', '통역 지원', '공항·숙소·이동', '결제 방법', '여행자 보험·서류', '의료진 경력·자격', '귀국 후 관리', '예약 변경·취소'];
+    var SK = 'gxMtFaq', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    var d = document.createElement('section'); d.id = 'gx-mt-faq'; d.setAttribute('aria-labelledby', 'gx-mt-faq-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-mt-faq-h" style="font-size:18px;margin:0 0 4px;color:#115e59">📊 외국인 환자 질문 집계판</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">상담 중 받은 질문 유형을 누를 때마다 숫자가 올라갑니다. 많이 나온 순서대로 병원 소개 페이지·상담봇 답변을 먼저 준비하세요. 집계는 이 기기에만 남습니다.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px">';
+    for (var i = 0; i < T.length; i++) h += '<button type="button" data-t="' + i + '" style="min-height:44px;border:1px solid #14b8a6;background:#fff;color:#115e59;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left">' + T[i] + ' <span data-c style="float:right;color:#0f766e"></span></button>';
+    h += '</div><div data-o aria-live="polite" style="margin-top:10px;font-size:14px"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
+      '<button type="button" data-a="cp" style="min-height:40px;border:1px solid #115e59;background:#fff;color:#115e59;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">집계 복사</button>' +
+      '<button type="button" data-a="undo" style="min-height:40px;border:1px solid #94a3b8;background:#fff;color:#475569;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer">마지막 한 번 취소</button>' +
+      '<button type="button" data-a="clr" style="min-height:40px;border:1px solid #94a3b8;background:#fff;color:#475569;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer">새로 집계</button></div></div>';
+    d.innerHTML = h;
+    var last = -1;
+    function rank() { var r = []; for (var i = 0; i < T.length; i++) if (S[i]) r.push([T[i], S[i]]); r.sort(function (a, b) { return b[1] - a[1]; }); return r; }
+    function draw() {
+      var b = d.querySelectorAll('[data-t]'); for (var i = 0; i < b.length; i++) b[i].querySelector('[data-c]').textContent = S[i] ? S[i] + '회' : '';
+      var r = rank(), o = d.querySelector('[data-o]');
+      if (!r.length) { o.innerHTML = '<span style="color:#64748b">질문을 받을 때마다 해당 유형을 눌러 주세요.</span>'; return; }
+      o.innerHTML = '<b style="color:#115e59">먼저 준비할 답변 순서</b><ol style="margin:4px 0 0;padding-left:22px">' + r.slice(0, 3).map(function (x) { return '<li>' + x[0] + ' (' + x[1] + '회)</li>'; }).join('') + '</ol>';
+    }
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    draw();
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+      var t = b.getAttribute('data-t'), a = b.getAttribute('data-a');
+      if (t !== null) { t = +t; S[t] = (S[t] || 0) + 1; last = t; save(); draw(); }
+      else if (a === 'undo' && last >= 0 && S[last]) { S[last]--; if (!S[last]) delete S[last]; last = -1; save(); draw(); }
+      else if (a === 'clr') { S = {}; last = -1; save(); draw(); }
+      else if (a === 'cp') { var txt = '외국인 환자 질문 집계\n' + rank().map(function (x, n) { return (n + 1) + '. ' + x[0] + ' ' + x[1] + '회'; }).join('\n'); try { navigator.clipboard.writeText(txt); } catch (x2) {} }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261224_meditour_d07.js */
+    try { (function (K) {
+    // K-메디투어 독자 시스템 7 '사후 관리 메시지 견본' (2026-12-24)
+    // 귀국 후 연락용 견본 문장(한국어·영어). 의학적 판단은 넣지 않고 담당 의료진 안내를 따르도록 씁니다. 복사만 하고 어디에도 보내지 않습니다.
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/meditour' || document.getElementById('gx-mt-care')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var M = [['귀국 다음 날', '안녕하세요, [병원 이름] 국제 진료 상담팀입니다. 무사히 도착하셨는지 궁금해 연락드립니다. 퇴원 때 드린 주의 사항 문서를 한 번 더 확인해 주시고, 궁금한 점은 이 메시지에 답장해 주세요.', 'Hello, this is the international patient team at [Hospital]. We hope you arrived home safely. Please review the care instructions we gave you at discharge, and reply to this message if you have any questions.'],
+      ['약 복용 확인', '처방받은 약은 안내받은 방법대로 드시고 계신가요? 복용 중 불편한 점이 있으면 임의로 바꾸지 마시고 저희나 가까운 의료기관에 먼저 문의해 주세요.', 'Are you taking your prescribed medication as instructed? If you notice any discomfort, please do not change it on your own — contact us or a local medical provider first.'],
+      ['정기 확인', '[기간]이 지나 안부를 여쭙니다. 담당 의료진이 안내한 경과 확인 일정이 있다면 사진이나 상태를 보내 주실 수 있는지 알려 주세요. 개인 자료는 동의하신 범위에서만 사용합니다.', 'It has been [period] since your treatment. If your doctor scheduled a follow-up check, please let us know whether you can share an update. Personal information is used only within the scope you agreed to.'],
+      ['응급 안내', '갑자기 증상이 심해지면 먼저 현지 응급 의료기관을 이용하시고, 그다음 저희에게 알려 주세요. 진료 기록이 필요하면 요청해 주시면 준비해 드립니다.', 'If your symptoms suddenly worsen, please visit a local emergency medical service first, then let us know. If you need your medical records, just ask and we will prepare them.']];
+    var d = document.createElement('section'); d.id = 'gx-mt-care'; d.setAttribute('aria-labelledby', 'gx-mt-care-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-mt-care-h" style="font-size:18px;margin:0 0 4px;color:#166534">💌 귀국 후 사후 관리 메시지 견본</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">대괄호 부분을 병원에 맞게 고쳐 쓰세요. 진료 내용·주의 사항은 담당 의료진의 안내를 따르고, 견본은 연락 문장의 뼈대로만 쓰세요.</p>';
+    for (var i = 0; i < M.length; i++) h += '<details style="background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:8px 12px;margin:6px 0"><summary style="cursor:pointer;font-weight:700;color:#166534;min-height:32px">' + M[i][0] + '</summary>' +
+      '<p style="margin:6px 0;font-size:14px">' + M[i][1] + '</p><p lang="en" style="margin:6px 0;font-size:14px;color:#334155">' + M[i][2] + '</p>' +
+      '<button type="button" data-k="' + i + '" style="min-height:40px;border:1px solid #166534;background:#fff;color:#166534;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">한·영 함께 복사</button> <span data-m="' + i + '" style="font-size:13px;color:#166534"></span></details>';
+    h += '</div>';
+    d.innerHTML = h;
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-k]') : null; if (!b) return; var k = +b.getAttribute('data-k'), m = d.querySelector('[data-m="' + k + '"]');
+      try { navigator.clipboard.writeText(M[k][1] + '\n\n' + M[k][2]).then(function () { m.textContent = '복사했어요.'; }, function () { m.textContent = '복사가 막혀 있어요. 문장을 직접 선택해 주세요.'; }); } catch (x) { m.textContent = '복사가 막혀 있어요. 문장을 직접 선택해 주세요.'; }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+  }
   var HK = location.hostname.replace(/^www\./, '') + location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
