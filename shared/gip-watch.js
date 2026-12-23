@@ -67,7 +67,7 @@
     '#gip-watch ul.w-l li:before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#0E7490;box-shadow:0 0 0 4px #CFFAFE}' +
     '#gip-watch .w-n{margin:0;font-size:12.5px;line-height:1.6;color:#64748b;word-break:keep-all}' +
     '#gip-watch form{background:#F8FAFC;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}' +
-    '#gip-watch label{font-size:13px;font-weight:700;color:#334155}#gip-watch input[type=text],#gip-watch textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:14.5px;background:#fff}' +
+    '#gip-watch label{font-size:13px;font-weight:700;color:#334155}#gip-watch input[type=text],#gip-watch textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff}' +
     '#gip-watch textarea{min-height:64px;resize:vertical}#gip-watch .w-ck{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:400;color:#475569;line-height:1.5}' +
     '#gip-watch button{height:46px;border:0;border-radius:12px;background:#0E7490;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}#gip-watch button:disabled{opacity:.6}' +
     '#gip-watch button:focus-visible,#gip-watch input:focus-visible,#gip-watch textarea:focus-visible{outline:3px solid #67E8F9;outline-offset:2px}' +
