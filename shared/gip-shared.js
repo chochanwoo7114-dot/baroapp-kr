@@ -975,12 +975,13 @@
   try{
     var h=location.hostname;
     if(!h||/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(h)) return;
+    try{ if(localStorage.getItem('gip-noga')==='1') return; }catch(e){}
     if(window.__gipGA) return; window.__gipGA=1;
     if(document.querySelector('script[src*="googletagmanager.com/gtag/js?id='+ID+'"]')) return;
     window.dataLayer=window.dataLayer||[];
     if(typeof window.gtag!=='function'){ window.gtag=function(){ window.dataLayer.push(arguments); }; }
     window.gtag('js', new Date());
-    window.gtag('config', ID, { anonymize_ip:true });
+    window.gtag('config', ID, { anonymize_ip:true, allow_google_signals:false, allow_ad_personalization_signals:false });
     var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
     (document.head||document.documentElement).appendChild(s);
   }catch(e){}
