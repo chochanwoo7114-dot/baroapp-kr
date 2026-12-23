@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-24 05:33 KST",
+ "checkedAt": "2026-12-24 06:06 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "7b180f1e5dae",
-    "live": "7b180f1e5dae"
+    "raw": "1ce2988d3dd8",
+    "live": "1ce2988d3dd8"
    },
    "views": [
     {
@@ -1829,16 +1829,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "함께사요 — 작은 회사 여럿이 모여 큰 회사 가격으로 | GIP",
-     "gaps": [
-      [
-       11936,
-       1664
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -1860,10 +1853,8 @@
     "total": 5,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/stock/",
