@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24 06:06 KST",
+ "checkedAt": "2026-12-24 07:15 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -102,8 +102,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "f8637f6c287d",
-    "live": "f8637f6c287d"
+    "raw": "a47874f75a6f",
+    "live": "a47874f75a6f"
    },
    "views": [
     {
@@ -198,8 +198,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "1eafa0b2c2c6",
-    "live": "1eafa0b2c2c6"
+    "raw": "0741dcf82dbb",
+    "live": "0741dcf82dbb"
    },
    "views": [
     {
@@ -294,8 +294,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "1eafa0b2c2c6",
-    "live": "1eafa0b2c2c6"
+    "raw": "0741dcf82dbb",
+    "live": "0741dcf82dbb"
    },
    "views": [
     {
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "6bc257f7262d",
-    "live": "6bc257f7262d"
+    "raw": "e213ce260fbb",
+    "live": "e213ce260fbb"
    },
    "views": [
     {
@@ -578,8 +578,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "f0b71e23a5f3",
-    "live": "f0b71e23a5f3"
+    "raw": "95c86032b9a5",
+    "live": "95c86032b9a5"
    },
    "views": [
     {
@@ -2214,8 +2214,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "c2e2fd4b1cbf",
-    "live": "c2e2fd4b1cbf"
+    "raw": "188d4b3a82c3",
+    "live": "188d4b3a82c3"
    },
    "views": [
     {
