@@ -201,6 +201,7 @@
     '#gip-book5 .p .m input{position:absolute;opacity:0;pointer-events:none}#gip-book5 .p .m label:has(input:checked){background:#0F2A4A;color:#FDE68A;border-color:#0F2A4A;font-weight:800}#gip-book5 .p .m label:focus-within{outline:2px solid #1D4ED8;outline-offset:1px}' +
     '#gip-book5 .p .t{border-top:1px dashed #cbd5e1;padding-top:6px}#gip-book5 .p .t b{font-size:15px;color:#0F2A4A}#gip-book5 .p .t .dc{color:#B45309}' +
     '#gip-book5 .p a.buy{display:block;text-align:center;background:#0F2A4A;color:#FDE68A;border-radius:8px;padding:10px 0;font-weight:800;font-size:14.5px;text-decoration:none;margin-top:6px}#gip-book5 .p a.buy:hover{background:#163b66}' +
+    '#gip-book5 a.more{display:block;width:min(100%,420px);margin:18px auto 0;padding:15px 20px;text-align:center;background:#0F2A4A;color:#fff;border-radius:10px;font-weight:800;font-size:17px;text-decoration:none}#gip-book5 a.more:hover{background:#163b66}#gip-book5 a.more:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}' +
     '#gip-book5 .ft{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#64748b}' +
     '@media(max-width:1100px){#gip-book5 .g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
     '@media(max-width:760px){#gip-book5 .g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}#gip-book5 .c{flex:0 0 74%;scroll-snap-align:start}}';
@@ -239,9 +240,9 @@
     if (D.getElementById('gip-book5')) return;
     if (!D.getElementById('gip-book5-css')) { var st = D.createElement('style'); st.id = 'gip-book5-css'; st.textContent = B5CSS; D.head.appendChild(st); }
     var c = D.createElement('section'); c.id = 'gip-book5'; c.setAttribute('aria-labelledby', 'gip-book5-h');
-    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">집필이 완성된 대표 도서 10권</h2></div><a href="' + STORE + '">다른 책 모두 보기 →</a></div>' +
+    c.innerHTML = '<div class="h"><div><small>BOOK STORE · 조찬우 지음 · 국회일보사</small><h2 id="gip-book5-h">집필이 완성된 대표 도서 10권</h2></div></div>' +
       '<div class="g">' + B5.map(bookCard).join('') + '</div>' +
-      '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 문의 02-783-3114</p>';
+      '<p class="ft">전자책은 내려받은 뒤에는 환불할 수 없습니다. 결제(PG) 연결 전에는 결제하기를 누르면 사전 예약으로 접수되고, 예약 독자는 10% 할인됩니다. 문의 02-783-3114</p><a class="more" href="https://intelcore.kr/books/store/">국회일보사 책 더 알아보기</a>';
     wire(c);
     var at = hid[0] || (function () { var f = q('body > footer, footer'); return f.length ? f[f.length - 1] : null; })();
     if (at && at.parentNode) at.parentNode.insertBefore(c, at); else (D.querySelector('main') || D.body).appendChild(c);
