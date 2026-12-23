@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23 19:49 KST",
+ "checkedAt": "2026-12-23 20:36 KST",
  "sharedVersion": "1.43",
  "pass": 1,
  "total": 49,
@@ -828,8 +828,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "826294775ae3",
-    "live": "826294775ae3"
+    "raw": "a363a6c75edc",
+    "live": "a363a6c75edc"
    },
    "views": [
     {
