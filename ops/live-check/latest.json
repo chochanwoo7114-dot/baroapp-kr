@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23 16:54 KST",
+ "checkedAt": "2026-12-23 17:32 KST",
  "sharedVersion": "1.43",
  "pass": 1,
  "total": 49,
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "9c19c880c662",
-    "live": "9c19c880c662"
+    "raw": "0b1f0f2ccbc0",
+    "live": "0b1f0f2ccbc0"
    },
    "views": [
     {
@@ -43,11 +43,17 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [],
+     "gaps": [
+      [
+       31063,
+       457
+      ]
+     ],
      "errors": [],
      "fails": [
       "안내 데스크 배너 46/47",
-      "우측 레일 46/47"
+      "우측 레일 46/47",
+      "빈 간격 3cm 초과 1곳"
      ]
     }
    ],
@@ -60,7 +66,8 @@
     "1280px 안내 데스크 배너 46/47",
     "1280px 우측 레일 46/47",
     "390px 안내 데스크 배너 46/47",
-    "390px 우측 레일 46/47"
+    "390px 우측 레일 46/47",
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -124,8 +131,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "7618094fe868",
-    "live": "7618094fe868"
+    "raw": "f8637f6c287d",
+    "live": "f8637f6c287d"
    },
    "views": [
     {
@@ -183,8 +190,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "e3f6490f7308",
-    "live": "e3f6490f7308"
+    "raw": "13ee2bb3af10",
+    "live": "13ee2bb3af10"
    },
    "views": [
     {
@@ -301,8 +308,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "80f2775fada5",
-    "live": "80f2775fada5"
+    "raw": "6f7df77aef29",
+    "live": "6f7df77aef29"
    },
    "views": [
     {
@@ -533,8 +540,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "9d6168678b3b",
-    "live": "9d6168678b3b"
+    "raw": "7503ca33ed42",
+    "live": "7503ca33ed42"
    },
    "views": [
     {
@@ -651,8 +658,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "08832908230e",
-    "live": "08832908230e"
+    "raw": "5d88cfcafd5d",
+    "live": "5d88cfcafd5d"
    },
    "views": [
     {
@@ -710,8 +717,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "d648bafeaee4",
-    "live": "d648bafeaee4"
+    "raw": "f0b71e23a5f3",
+    "live": "f0b71e23a5f3"
    },
    "views": [
     {
@@ -769,8 +776,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "b3c86a64af59",
-    "live": "b3c86a64af59"
+    "raw": "b490ebb783a2",
+    "live": "b490ebb783a2"
    },
    "views": [
     {
@@ -828,8 +835,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "483d3ccf0d76",
-    "live": "483d3ccf0d76"
+    "raw": "c0ed5483e840",
+    "live": "c0ed5483e840"
    },
    "views": [
     {
@@ -887,8 +894,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "945d17753aae",
-    "live": "945d17753aae"
+    "raw": "1b63a7c90dfd",
+    "live": "1b63a7c90dfd"
    },
    "views": [
     {
@@ -946,8 +953,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "99a680ffb1e9",
-    "live": "99a680ffb1e9"
+    "raw": "0b2724dcff7b",
+    "live": "0b2724dcff7b"
    },
    "views": [
     {
@@ -1005,8 +1012,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "f67195443be3",
-    "live": "f67195443be3"
+    "raw": "cbd7ff96bf73",
+    "live": "cbd7ff96bf73"
    },
    "views": [
     {
