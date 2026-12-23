@@ -100,3 +100,19 @@
 
 /* 지역 본부장 관심 등록 알림창 (주요 홈 첫 화면만, 2026-12-23) */
 (function () { try { if (window.__gipBr || document.querySelector('script[data-gip-br]')) return; if (!/^(www\.)?(gipax\.kr|globalinvestpartner\.com|bizauto\.co\.kr|matgimai\.com|baroapp\.kr|policyfund\.co\.kr)$/.test(location.hostname) || !/^\/((biz|app|forms)\/)?(index\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/gip-branch.js?v=2'; s.async = true; s.setAttribute('data-gip-br', '1'); document.head.appendChild(s); } catch (e) {} })();
+
+/* 양식·서식 저작권 표기 (모든 양식 홈 하단, 2026-12-23). 빼는 화면: 결제, 로그인, 지역 본부장. 손님이 인쇄하는 문서에는 찍히지 않음 */
+(function () { try {
+  if (window.__gipCr || !/^(www\.)?(gipax\.kr|baroapp\.kr|bojo24\.co\.kr|hellolaw\.kr|bizauto\.co\.kr|policyfund\.co\.kr|matgimai\.com|kidsmoneyai\.com|gipguard\.kr)$/.test(location.hostname) || /^\/(pay|tower|branch|story)\//.test(location.pathname)) return; window.__gipCr = 1;
+  var D = document;
+  function put() {
+    if (D.getElementById('gip-cr')) return;
+    var s = D.createElement('style'); s.textContent = '#gip-cr{box-sizing:border-box;display:block;width:100%;max-width:none;margin:32px 0 0;padding:16px 20px;background:#eceff3;color:#26303d;font:400 15px/1.6 "Noto Sans KR",system-ui,sans-serif;text-align:center;word-break:keep-all;grid-column:1/-1;clear:both}#gip-cr b{font-weight:800;color:#26303d}#gip-cr span{display:block;color:#26303d}@media print{#gip-cr{display:none!important}}'; D.head.appendChild(s);
+    var p = D.createElement('div'); p.id = 'gip-cr'; p.setAttribute('role', 'note');
+    p.innerHTML = '<b>위 양식과 서식의 저작권은 국회일보사에 있습니다. 허락 없이 베껴 팔거나 퍼뜨리면 저작권법 위반으로 처벌받을 수 있습니다.</b><span>내 일에 쓰려고 적고 인쇄하는 것은 괜찮습니다. 법령이 정한 서식은 제외합니다.</span>';
+    var a = D.querySelectorAll('footer'), f = null; for (var i = a.length - 1; i >= 0; i--) if (a[i].offsetHeight > 0 && !a[i].closest('dialog,article,[hidden]')) { f = a[i]; break; }
+    if (f) f.parentNode.insertBefore(p, f); else { p.style.paddingBottom = '96px'; D.body.appendChild(p); }
+  }
+  function go() { setTimeout(put, 1200); }
+  if (D.readyState === 'complete') go(); else window.addEventListener('load', go);
+} catch (e) {} })();
