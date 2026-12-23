@@ -8,6 +8,7 @@
   var INBOX = 'https://script.google.com/macros/s/AKfycbxnUP6X57M3JTer8jl56So7u6NucBsU-rota2gJB8LC4-Cr-9x_79cWO_TGRRC6S2Kstg/exec';
   // [담당 홈, 주소, 키워드]
   var K = [
+    ['GIP 수익사업부', 'https://www.gipax.kr/biz/', '단체구매 단체이용권 협회 상인회 대학교 제휴공급 회원사 협력사 임직원'],
     ['함께사요', 'https://www.gipax.kr/together/', '공동구매 같이 사기 묶음 견적 소모품 포장재 박스'],
     ['재고현금', 'https://www.gipax.kr/stock/', '재고 처분 악성재고 남은 재고 창고 떨이'],
     ['반나절임원', 'https://www.gipax.kr/halfday/', '임원 CFO CMO 재무 담당 마케팅 담당 경영 자문 컨설팅'],
