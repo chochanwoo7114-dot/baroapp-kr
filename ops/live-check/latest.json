@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23 13:19 KST",
+ "checkedAt": "2026-12-23 15:21 KST",
  "sharedVersion": "1.43",
  "pass": 1,
  "total": 49,
@@ -242,8 +242,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "6a355242eed4",
-    "live": "6a355242eed4"
+    "raw": "1eafa0b2c2c6",
+    "live": "1eafa0b2c2c6"
    },
    "views": [
     {
@@ -360,8 +360,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "6a355242eed4",
-    "live": "6a355242eed4"
+    "raw": "1eafa0b2c2c6",
+    "live": "1eafa0b2c2c6"
    },
    "views": [
     {
@@ -419,8 +419,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "fdfaa2e7f0ee",
-    "live": "fdfaa2e7f0ee"
+    "raw": "6bc257f7262d",
+    "live": "6bc257f7262d"
    },
    "views": [
     {
@@ -828,8 +828,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "ef60655d4303",
-    "live": "ef60655d4303"
+    "raw": "67b2149d7063",
+    "live": "67b2149d7063"
    },
    "views": [
     {
@@ -887,8 +887,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "e1d6569f8a46",
-    "live": "e1d6569f8a46"
+    "raw": "518614d6c44d",
+    "live": "518614d6c44d"
    },
    "views": [
     {
@@ -946,8 +946,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "fa267f111039",
-    "live": "fa267f111039"
+    "raw": "326ea230803b",
+    "live": "326ea230803b"
    },
    "views": [
     {
@@ -1005,8 +1005,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "15ec7abf5afa",
-    "live": "15ec7abf5afa"
+    "raw": "922f4c0dd771",
+    "live": "922f4c0dd771"
    },
    "views": [
     {
@@ -1289,8 +1289,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "e47ff24d2434",
-    "live": "e47ff24d2434"
+    "raw": "2ce1fb8322d3",
+    "live": "2ce1fb8322d3"
    },
    "views": [
     {
