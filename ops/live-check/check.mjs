@@ -32,7 +32,9 @@ const SRC = [
 ];
 const GAP = 113; // 3cm
 // 2026-12-23: EXTRA(패밀리 목록 밖 점검용 주소, 예: 핀게임)는 배너 칸 수에 넣지 않음 — 12-22 핀게임 추가 뒤 전 홈 '47/48' 오탐 정리
-const FAMN = URLS.filter(u => !/gipax\.kr\/growth\//.test(u) && !EXTRA.includes(u)).length; // 패밀리 홈 수(모멘텀 안내 칸 제외)
+// 2026-12-24: 12-23 공통 보정(gip-shared.js base100)이 멈춘 홈(삶의 신호)으로 가는 링크를 다른 홈 화면에서 지움 → 배너 칸 수에서 제외(전 홈 '46/47' 오탐 정리)
+const HIDDEN = ['https://www.gipax.kr/lifesignal/'];
+const FAMN = URLS.filter(u => !/gipax\.kr\/growth\//.test(u) && !EXTRA.includes(u) && !HIDDEN.includes(u)).length; // 패밀리 홈 수(모멘텀 안내 칸 제외)
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 12);
 
 async function getText(u) { try { const r = await fetch(u, { headers: { 'cache-control': 'no-cache' } }); return r.ok ? await r.text() : null; } catch { return null; } }
