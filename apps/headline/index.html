@@ -42,7 +42,7 @@ if(!/[!?]{2,}|!/.test(h)){s+=10;}else t.push('느낌표는 기사 제목에서 �
 var g=s>=90?'아주 좋아요':s>=70?'좋아요':s>=50?'보통':'고쳐 볼까요';
 $('out').innerHTML='<div>제목 점수</div><div class="big">'+s+'점 · '+g+'</div>'+(t.length?'<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div>고칠 점이 없어요. 바로 송출해도 좋습니다.</div>')+
 '<p style="font-size:14px;margin-top:10px">점검 기준: 글자 수(띄어쓰기 빼고 18~38자)·숫자·회사 이름·상투어·동사·느낌표 6가지 · 기준일 2026-12-23. 매체마다 제목 기준이 달라 최종 판단은 담당 기자·편집자와 확인하세요.</p>'+
-'<p style="font-size:14px"><b>다음 단계</b> — 제목이 정해지면 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 본문을 이어 쓰고, 배포 방법은 <a href="https://newsengineai.com/">뉴스엔진</a>에서 확인하세요.</p>'+
+'<p style="font-size:14px"><b>다음 단계</b> — 제목이 정해지면 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 본문을 이어 쓰고, 배포 방법은 <a href="https://newsengineai.com/">뉴스엔진</a>에서 확인하세요. 같은 기사 소재를 짧은 영상·카드뉴스로도 알리려면 짝꿍 홈 <a href="https://www.gipax.kr/content">콘텐츠방앗간</a>으로 이어 가세요(광고·GIP 자사 안내).</p>'+
 '<p><button type="button" class="btn ghost" onclick="window.print()">결과 인쇄·PDF 저장</button></p>';window._r='제목 점수 '+s+'점: '+h;}
 ['h','k'].forEach(function(i){$(i).addEventListener('input',chk)});chk();
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 보도자료 제목 점검기 https://baroapp.kr/apps/headline/');};

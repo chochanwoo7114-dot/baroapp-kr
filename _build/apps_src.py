@@ -106,7 +106,7 @@ if(!/[!?]{2,}|!/.test(h)){s+=10;}else t.push('느낌표는 기사 제목에서 �
 var g=s>=90?'아주 좋아요':s>=70?'좋아요':s>=50?'보통':'고쳐 볼까요';
 $('out').innerHTML='<div>제목 점수</div><div class="big">'+s+'점 · '+g+'</div>'+(t.length?'<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div>고칠 점이 없어요. 바로 송출해도 좋습니다.</div>')+
 '<p style="font-size:14px;margin-top:10px">점검 기준: 글자 수(띄어쓰기 빼고 18~38자)·숫자·회사 이름·상투어·동사·느낌표 6가지 · 기준일 2026-12-23. 매체마다 제목 기준이 달라 최종 판단은 담당 기자·편집자와 확인하세요.</p>'+
-'<p style="font-size:14px"><b>다음 단계</b> — 제목이 정해지면 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 본문을 이어 쓰고, 배포 방법은 <a href="https://newsengineai.com/">뉴스엔진</a>에서 확인하세요.</p>'+
+'<p style="font-size:14px"><b>다음 단계</b> — 제목이 정해지면 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 본문을 이어 쓰고, 배포 방법은 <a href="https://newsengineai.com/">뉴스엔진</a>에서 확인하세요. 같은 기사 소재를 짧은 영상·카드뉴스로도 알리려면 짝꿍 홈 <a href="https://www.gipax.kr/content">콘텐츠방앗간</a>으로 이어 가세요(광고·GIP 자사 안내).</p>'+
 '<p><button type="button" class="btn ghost" onclick="window.print()">결과 인쇄·PDF 저장</button></p>';window._r='제목 점수 '+s+'점: '+h;}
 ['h','k'].forEach(function(i){$(i).addEventListener('input',chk)});chk();""", note="40년 편집국 경험을 바탕으로 만든 기본 점검표입니다. 매체마다 제목 기준이 다를 수 있습니다.")
 
@@ -4368,3 +4368,41 @@ o.innerHTML='<div>A4 세로(1240×1754px) · 분류 '+G.filter(function(g){retur
 window._r=($('nm').value.trim()||'우리 가게')+' 메뉴판 완성! 메뉴 '+n+'개'+(up?', 가격 '+up+'% 조정':'');});}
 $('prt').onclick=function(){if(!URLX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>메뉴판</title><style>@page{size:A4;margin:0}body{margin:0}img{width:100%;display:block}</style><img src="'+URLX+'" onload="window.print()">');w.document.close();};
 ['nm','sub','tx','up','th'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();""", note="음식점 등은 가격을 손님이 보기 쉽게 표시해야 하는 의무가 있을 수 있으니 업종별 가격 표시 기준을 관할 지자체에서 확인하세요. 글꼴은 기기에 깔린 기본 한글 글꼴로 그려집니다.")
+
+APPS["tbm"] = dict(title="작업 전 안전점검 회의(TBM) 기록지 만들기", desc="오늘 작업 종류를 고르고 참석자를 적으면, 작업별로 자주 생기는 위험과 확인할 대책, 참석자 확인 칸이 들어간 TBM 기록지를 만들어 복사·인쇄할 수 있게 해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="dt">날짜</label><input id="dt" type="date"></div>
+<div class="field"><label for="wk">작업 장소·작업명</label><input id="wk" value="2층 창고 선반 설치"></div></div>
+<div class="row2"><div class="field"><label for="ld">진행자</label><input id="ld" value="현장 반장"></div>
+<div class="field"><label for="pp">참석자 (쉼표로 구분)</label><input id="pp" value="김OO, 이OO, 박OO"></div></div>
+<div class="field"><span style="display:block;font-weight:700;margin-bottom:6px">오늘 하는 작업 (여러 개 고르기)</span><div class="chips" id="ks" role="group" aria-label="작업 종류"></div></div>
+<div class="field"><label for="ex">그 밖에 오늘 조심할 점 — 한 줄에 하나씩 “위험 | 대책”</label><textarea id="ex" style="min-height:70px">바닥 자재 적치 | 통로 쪽 자재는 작업 전 한쪽으로 정리</textarea></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">기록지 인쇄·PDF 저장</button></div>""", js=r"""
+var K=[['높은 곳 작업','떨어짐','안전대 걸 곳·작업 발판·난간 상태를 올라가기 전에 확인'],
+['무거운 물건 운반','허리 다침·깔림','혼자 들지 않기(2인 운반·대차 사용), 이동 통로 미리 정리'],
+['전기 작업','감전','전원 차단 후 작업, 차단 스위치에 잠금·작업 중 표시, 절연 장갑 착용'],
+['용접·절단(불꽃)','화재·화상','주변 탈 것 치우기, 소화기 가까이 두기, 불티 감시하는 사람 정하기'],
+['지게차·차량','부딪힘·끼임','작업 반경 출입 막기, 신호하는 사람 정하기, 후진 경보음 확인'],
+['밀폐된 곳(탱크·맨홀)','질식','들어가기 전 산소·유해가스 측정, 환기, 밖에서 지켜보는 사람 배치'],
+['기계 정비·청소','끼임','정비 전 기계 정지·전원 차단, 방호 덮개 다시 닫았는지 확인'],
+['추위·눈길','미끄러짐·한랭','통로 눈·얼음 치우기, 미끄럼 방지 신발, 따뜻한 쉼터와 쉬는 시간 정하기']];
+var on={0:1,1:1};
+function chips(){$('ks').innerHTML=K.map(function(k,i){return '<button type="button" class="chip" aria-pressed="'+(on[i]?'true':'false')+'" data-i="'+i+'" style="'+(on[i]?'background:#0F2347;color:#fff':'')+'">'+k[0]+'</button>'}).join('');}
+$('ks').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;if(on[i])delete on[i];else on[i]=1;chips();run();};
+var T='';
+function run(){var o=$('out'),rows=[],ppl=$('pp').value.split(/[,，]/).map(function(x){return x.trim()}).filter(Boolean);
+Object.keys(on).sort(function(a,b){return a-b}).forEach(function(i){var k=K[i];rows.push([k[0],k[1],k[2]]);});
+$('ex').value.split('\n').forEach(function(l){if(!l.trim())return;var a=l.split('|');rows.push(['기타',a[0].trim(),(a[1]||'').trim()||'대책을 함께 정하기']);});
+if(!rows.length){o.innerHTML='오늘 하는 작업을 하나 이상 고르거나 조심할 점을 적어 주세요.';window._r='';T='';return;}
+var d=$('dt').value||'';var tr=rows.map(function(r,i){return '<tr><td><b>'+(i+1)+'. '+BARO.esc(r[0])+'</b><br>'+BARO.esc(r[1])+'</td><td>'+BARO.esc(r[2])+'</td><td>□</td></tr>'}).join('');
+var sg=ppl.map(function(p){return '<tr><td>'+BARO.esc(p)+'</td><td style="min-width:120px">&nbsp;</td></tr>'}).join('');
+T='<h2 style="margin:0 0 6px">작업 전 안전점검 회의(TBM) 기록</h2><p style="margin:0 0 10px">날짜 '+BARO.esc(d)+' · '+BARO.esc($('wk').value)+' · 진행 '+BARO.esc($('ld').value)+'</p>'+
+'<table style="font-size:15px"><tr><th style="width:32%">작업 · 위험</th><th>오늘 확인할 대책</th><th style="width:3.5em">확인</th></tr>'+tr+'</table>'+
+(ppl.length?'<p style="margin:12px 0 4px"><b>참석자 확인</b> ('+ppl.length+'명)</p><table><tr><th>이름</th><th>서명</th></tr>'+sg+'</table>':'')+
+'<p style="margin-top:10px">몸이 안 좋거나 작업이 위험해 보이면 누구든 작업을 멈추고 말할 수 있습니다.</p>';
+var txt='[TBM 기록] '+d+' '+$('wk').value.trim()+' (진행 '+$('ld').value.trim()+')\n'+rows.map(function(r,i){return (i+1)+'. '+r[0]+' — 위험: '+r[1]+' / 대책: '+r[2]}).join('\n')+'\n참석: '+(ppl.join(', ')||'-');
+o.innerHTML='<div class="big">위험 '+rows.length+'가지 · 참석 '+ppl.length+'명</div>'+T+'<p>작업자 근무 시간은 <a href="/apps/worktime/">근무시간 계산기</a>, 근무 순번은 <a href="/apps/shift/">알바 근무표 만들기</a>로 정리할 수 있어요.</p>';
+window._r='오늘 TBM: 위험 '+rows.length+'가지 확인, 참석 '+ppl.length+'명\n'+txt;}
+$('prt').onclick=function(){if(!T)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>TBM 기록</title><style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px;text-align:left;vertical-align:top}</style>'+T+'<script>window.print()<\/script>');w.document.close();};
+(function(){var n=new Date();$('dt').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);})();
+chips();['dt','wk','ld','pp','ex'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="작업 전 짧게 모여 위험과 대책을 함께 확인하도록 돕는 기록 양식 예시입니다. 업종별 법정 안전 기준과 의무는 고용노동부·한국산업안전보건공단 안내를 확인하세요.")
