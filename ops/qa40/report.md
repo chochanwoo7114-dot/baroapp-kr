@@ -1,11 +1,11 @@
-# GIP 69개 홈 검증 100 — 2026-12-23 15:15 KST (live)
+# GIP 69개 홈 검증 100 — 2026-12-23 20:39 KST (live)
 
-통과 6899/6900 · 실패 1
+통과 6900/6900 · 실패 0
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
 | [GIP 지주](https://globalinvestpartner.com/) | 100/100 | - |
-| [GIP 슈퍼앱](https://www.gipax.kr/app/) | 99/100 | 45. 같은 사이트 요청 4xx·5xx 없음(PC) (['503 https://www.gipax.kr/stock/mark-240.webp?v=3']) |
+| [GIP 슈퍼앱](https://www.gipax.kr/app/) | 100/100 | - |
 | [인텔코어](https://intelcore.kr/) | 100/100 | - |
 | [큐렌즈](https://intelcore.kr/qlens) | 100/100 | - |
 | [통합 구독](https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS) | 100/100 | - |
