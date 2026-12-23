@@ -115,7 +115,31 @@
     '#gip-ai100 .a-g a{background:#0B1F4D;color:#fff;border:1px solid #0B1F4D}#gip-ai100 .a-g button{background:#fff;color:#0B1F4D;border:1px solid #cbd5e1}' +
     '#gip-ai100 .a-ft{margin:14px 0 0;font-size:13px;color:#64748b;line-height:1.6;word-break:keep-all}#gip-ai100 .a-ft a{color:#1E3A8A}#gip-ai100 .a-n{font-size:13px;color:#64748b;margin:0 0 8px}' +
     '#gip-ai100 .a-more{display:block;width:100%;margin:14px 0 0;padding:16px 18px;border:0;border-radius:14px;background:#DC2626;color:#fff;font:900 clamp(16px,2vw,19px)/1.35 "Noto Sans KR",system-ui,sans-serif;cursor:pointer;letter-spacing:-.01em;word-break:keep-all;box-shadow:0 6px 16px rgba(220,38,38,.28)}#gip-ai100 .a-more:hover{background:#B91C1C}' +
+    '#gip-ai100 .a-pw{display:flex;flex-direction:column;gap:8px;border-top:3px solid #0B1F4D;padding-top:10px;margin-top:4px}#gip-ai100 .a-pw label,#gip-ai100 .a-pw .p-t{font-weight:800;font-size:14.5px;color:#0B1F4D;display:block}#gip-ai100 .a-pw textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:2px solid #0B1F4D;border-radius:10px;padding:10px;font:400 16px/1.55 "Noto Sans KR",system-ui,sans-serif;color:#0f172a;background:#fff;resize:vertical}#gip-ai100 .a-pw .p2{border-color:#B45309}#gip-ai100 .a-pw .p-o{display:flex;flex-wrap:wrap;gap:6px}#gip-ai100 .a-pw button,#gip-ai100 .a-pw a{min-height:40px;display:inline-flex;align-items:center}#gip-ai100 .a-pw small{font-size:13px;line-height:1.5;color:#475569}' +
     'html.gip-big body{font-size:118%}html.gip-big #gip-ai100 .a-g b{font-size:18px}html.gip-big #gip-ai100 .a-g p{font-size:16px}';
+  // 질문 창 → AI 열기 → AI 답 붙여 넣기 창
+  function paste(li, t, no) {
+    var K = 'gip-ai-ans-' + no, w = D.createElement('div'); w.className = 'a-pw';
+    w.innerHTML = '<label>1. 질문 창<textarea class="p1" rows="7"></textarea></label><button type="button" data-w="cq">질문 복사</button>' +
+      '<span class="p-t">2. AI 열기</span><div class="p-o"><a data-ai="g" href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT</a><a data-ai="m" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이</a><a data-ai="c" href="https://claude.ai/new" target="_blank" rel="noopener">클로드</a></div><small>누르면 질문이 복사되고 AI가 열립니다. 대화 칸이 비어 있으면 붙여 넣으세요.</small>' +
+      '<label>3. AI 답 붙여 넣기 창<textarea class="p2" rows="6" placeholder="AI가 준 답을 여기에 붙여 넣으세요."></textarea></label><div class="p-o"><button type="button" data-w="pa">붙여 넣기</button><button type="button" data-w="ca">답 복사</button><button type="button" data-w="xa">답 지우기</button></div><small class="p-m" role="status">답은 이 기기에만 남습니다. 비밀번호와 카드 번호는 넣지 마세요.</small>';
+    li.insertBefore(w, li.querySelector('.a-bal'));
+    var q = w.querySelector('.p1'), a = w.querySelector('.p2'), m = w.querySelector('.p-m'), say = function (x) { m.textContent = x; };
+    q.value = t; try { a.value = localStorage.getItem(K) || ''; } catch (x) {}
+    var keep = function () { try { localStorage.setItem(K, a.value); } catch (x) {} };
+    var copy = function (el, x) { var no = function () { el.focus(); el.select(); say('글을 골라 두었습니다. 길게 누르거나 Ctrl+C로 복사하세요.'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(function () { say(x); }, no); else no(); };
+    a.addEventListener('input', keep);
+    w.addEventListener('click', function (e) {
+      var l = e.target.closest('a[data-ai]'), b = e.target.closest('button[data-w]');
+      if (l) { var u = l.href.split('?')[0]; l.href = q.value === t && l.dataset.ai !== 'm' ? u + '?q=' + encodeURIComponent(t) : u; copy(q, '질문을 복사했습니다. AI 대화 칸에 붙여 넣으세요.'); return; }
+      if (!b) return; var k = b.dataset.w;
+      if (k === 'cq') copy(q, '질문을 복사했습니다. 2번에서 AI를 여세요.');
+      if (k === 'ca') { if (a.value) copy(a, '답을 복사했습니다.'); else say('붙여 넣은 답이 없습니다.'); }
+      if (k === 'xa') { a.value = ''; keep(); say('답을 지웠습니다.'); }
+      if (k === 'pa') { var no = function () { a.focus(); say('창을 길게 눌러 붙여넣기를 고르세요. 컴퓨터는 Ctrl+V입니다.'); }; if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function (x) { if (!x.trim()) return say('복사한 글이 없습니다. AI 답을 먼저 복사하세요.'); if (x.trim() === q.value.trim()) return say('지금 복사된 것은 질문입니다. AI 답을 복사해 오세요.'); a.value += (a.value ? '\n\n' : '') + x; keep(); say('답을 붙여 넣었습니다.'); }, no); else no(); }
+    });
+    q.scrollIntoView({ block: 'nearest' });
+  }
   function build() {
     if (D.getElementById('gip-ai100')) return;
     var st = D.createElement('style'); st.id = 'gip-ai100-css'; st.textContent = CSS; D.head.appendChild(st);
@@ -149,7 +173,7 @@
       var BAL = '<details class="a-bal"><summary>💧 도움이 됐다면 물풍선 응원 · 🎁 감사 선물 5가지</summary><ol><li><b>1개 1,000원</b> 감사 카드 + 40개 홈 무료 상품 지도</li><li><b>5개 5,000원</b> + 2027 작은 회사 1년 달력</li><li><b>10개 10,000원</b> + 투자 준비 IR 10장 템플릿</li><li><b>30개 30,000원</b> + CEO 4대 점검표 묶음</li><li><b>100개 100,000원</b> + 회사 맞춤 5단 성장 진단 리포트</li></ol><a href="https://www.gipax.kr/growth/#balloon">물풍선 보내기 →</a><small>기부금이 아닌 응원 결제 · 영수증 발행 · 7일 안 전액 환불</small></details>';
       grid.innerHTML = rows.map(function (r) {
         var it = r[2]; return '<li><i>' + String(r[0]).padStart(3, '0') + ' · ' + esc(r[1]) + '</i><b>' + esc(it[0]) + '</b><p>' + esc(it[1]) + '</p><div class="a-b">' +
-          '<a href="' + esc(U[it[2]][1]) + '">' + esc(U[it[2]][0]) + '에서 하기 →</a><button type="button" data-n="' + r[0] + '">AI 요청문 복사</button></div>' + BAL + '</li>';
+          '<a href="' + esc(U[it[2]][1]) + '">' + esc(U[it[2]][0]) + '에서 하기 →</a><button type="button" data-n="' + r[0] + '">AI 질문 창 열기</button></div>' + BAL + '</li>';
       }).join('');
     }
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.c === 'all' ? 'all' : +b.dataset.c; [].forEach.call(tabs.children, function (x) { x.setAttribute('aria-selected', x === b); }); q.value = ''; draw(); });
@@ -157,9 +181,9 @@
     more.addEventListener('click', function () { var to = cur === 'all' ? f : 'all'; var b = tabs.querySelector('button[data-c="' + to + '"]'); if (b) b.click(); if (to === f) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     grid.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-n]'); if (!b) return; var n = +b.dataset.n, ci = 0; while (n > C[ci][1].length) { n -= C[ci][1].length; ci++; } var it = C[ci][1][n - 1], t = prompt(it, C[ci][0]);
-      var ok = function () { b.textContent = '복사됨 ✓'; setTimeout(function () { b.textContent = 'AI 요청문 복사'; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { window.prompt('아래 글을 복사해 쓰시는 AI에 붙여 넣으세요', t); });
-      else window.prompt('아래 글을 복사해 쓰시는 AI에 붙여 넣으세요', t);
+      var li = b.closest('li'), had = li.querySelector('.a-pw'); if (had) { had.remove(); b.textContent = 'AI 질문 창 열기'; return; }
+      var o = grid.querySelector('.a-pw'); if (o) { var ob = o.closest('li').querySelector('button[data-n]'); o.remove(); if (ob) ob.textContent = 'AI 질문 창 열기'; }
+      paste(li, t, b.dataset.n); b.textContent = '질문 창 닫기';
     });
     var nm = sec.querySelector('.a-nm'), tn = sec.querySelector('.a-tn'), bg = sec.querySelector('.a-bg');
     nm.value = S.name || ''; if (S.tone) tn.value = S.tone; bg.checked = !!S.big;
