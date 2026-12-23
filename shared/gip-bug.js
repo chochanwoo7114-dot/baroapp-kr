@@ -97,3 +97,6 @@
   }
   if (D.readyState === 'complete') setTimeout(function () { put(0); }, 900); else window.addEventListener('load', function () { setTimeout(function () { put(0); }, 900); });
 })();
+
+/* 지역 본부장 관심 등록 알림창 (주요 홈 첫 화면만, 2026-12-23) */
+(function () { try { if (window.__gipBr || document.querySelector('script[data-gip-br]')) return; if (!/^(www\.)?(gipax\.kr|globalinvestpartner\.com|bizauto\.co\.kr|matgimai\.com|baroapp\.kr|policyfund\.co\.kr)$/.test(location.hostname) || !/^\/((biz|app|forms)\/)?(index\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/gip-branch.js?v=1'; s.async = true; s.setAttribute('data-gip-br', '1'); document.head.appendChild(s); } catch (e) {} })();
