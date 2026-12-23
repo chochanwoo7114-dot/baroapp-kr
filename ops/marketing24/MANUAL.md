@@ -12,6 +12,9 @@ A 첫인상 훅 10 · B 무료 상품 10 · C 재방문 10 · D 30홈 시너지 
 ## 매일 아침 회의 → 즉시 실행 (24건/일)
 1. 에이전트마다 자기 홈을 위해 전략 100 중 최근 7일 안 쓴 것 1개를 고르고 아이디어 1개를 낸다(사람이 볼 문구: head 40자·body 90자·cta·href, SNS용 sns·shorts 한 줄).
 2. `today_MMDD.json`으로 저장 → `python3 ops/marketing24/build_today.py ops/marketing24/today_MMDD.json` 검사 통과 → `shared/mk_today.js` 갱신 → push. **32개 홈 모두 첫 화면 큰 상자 바로 아래에 '오늘의 제안' 카드로 즉시 실행**됨(gip-shared.js 의 gip-mk-card, 날짜별 캐시 갱신).
+2-1. **(2026-12-23 추가 · 회의 → SNS 자동 연결)** 이 파일의 head·body·href 는 matgimai-com 의 `ops/threads/relay.py` 가 자동으로 읽어 하루 최대 3건을 스레드·텔레그램·페이스북·인스타그램에 올린다. 그래서 head·body 는 우리 홈을 처음 보는 사람이 이 글만 읽어도 뜻을 알 수 있게 쓴다.
+   - 내부 말 금지(있으면 자동으로 걸러짐): 첫 도장, 스탬프, 순번, N일차, MK-번호, 군단. '준비 중'·'예약'이 들어간 글도 SNS 로는 나가지 않는다.
+   - head 는 손님이 겪는 문제나 얻는 것 하나, body 는 무엇을 넣으면 무엇이 나오는지. 걸러진 글과 이유는 `matgimai-com/ops/threads/rejected.json`, 실제 게시 결과는 `ledger.json` 에 남으므로 다음 날 회의 첫 순서로 어제 결과를 확인한다.
 3. 같은 날 SNS 문구(sns·shorts)는 '6시간 송출'·유튜브 작업이 그대로 가져다 쓴다(드라이브 'GIP_마케팅본부'에 '마케팅회의_MMDD.md'로도 저장).
 4. 카드의 링크는 자기 홈의 핵심 무료 도구 또는 짝꿍 홈(전략 D)으로. 외부 링크는 새 창.
 

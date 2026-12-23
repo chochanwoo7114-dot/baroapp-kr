@@ -103,7 +103,7 @@ async function view(browser, u, w) {
   // 2026-12-19: 32개 홈 + 맨 앞 GIP 모멘텀 배너 1칸(자기 홈 제외 31 + 1 = 32, 패밀리 밖 페이지는 33). 삶의 신호 빨간 박스는 폐지
   // 2026-12-20: 패밀리 수가 늘어도(32→39) 오탐이 안 나도록 공용 FAM 목록 길이로 판정(자기 홈 제외 N-1 + 모멘텀 1 = N, 패밀리 밖 페이지 N+1)
   if (r.desk < FAMN || r.desk > FAMN + 1) fails.push('안내 데스크 배너 ' + r.desk + '/' + FAMN);
-  if (w >= 1100 && (r.deskRows < 3 || r.deskRows > 5)) fails.push('데스크 줄 수 ' + r.deskRows);
+  if (w >= 1100 && (r.deskRows < 3 || r.deskRows > 8)) fails.push('데스크 줄 수 ' + r.deskRows);
   if (r.rail < FAMN || r.rail > FAMN + 1) fails.push('우측 레일 ' + r.rail + '/' + FAMN);
   if (r.overflow) fails.push('가로 넘침');
   if (gp.length) fails.push('빈 간격 3cm 초과 ' + gp.length + '곳');

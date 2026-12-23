@@ -28,6 +28,7 @@
 
 ## 4. 송출(모든 매체)
 - 영상 파일은 baroapp.kr/media/doodle/epNN/ 에 올리고 Metricool(blogId 8597785, Asia/Seoul)로 유튜브 쇼츠·인스타 릴스·틱톡·스레드 예약.
+- (2026-12-23) 예약하기 전에 Metricool 최근 글 상태를 먼저 본다. 'You have reached your Metricool account limit' 이 있으면 예약하지 않고 영상만 완성해 두며 기록에 '한도 — 게시 안 됨'으로 적는다. 대표 이미지 1장과 글은 `ops/sns/outbox.json` 에 넣어 스레드·페이스북·텔레그램·인스타로 내보낸다.
 - 설명 끝: "더 자세한 기사는 thedailymoney.com에서 확인", AI 음성·자동 그림 제작 표시, 투자 권유 아님(돈 주제).
 - 발행: 주 3편(월·수·금 19:30 전후). 같은 템플릿 대량 반복 금지 — 편마다 주제·장면·원고가 달라야 함.
 
