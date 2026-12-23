@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어린이 용돈기입장 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="받은 용돈과 쓴 돈을 한 줄씩 적으면 남은 돈, 이번 달 들어온 돈·나간 돈, ‘꼭 필요해요’와 ‘갖고 싶어요’에 쓴 비율을 계산해 우리 아이 돈 습관을 캐릭터로 보여 줍니다. 기록은 이 기기에만 저장됩니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/kidsledger/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="어린이 용돈기입장 — 설치 없이 바로"><meta property="og:description" content="받은 용돈과 쓴 돈을 한 줄씩 적으면 남은 돈, 이번 달 들어온 돈·나간 돈, ‘꼭 필요해요’와 ‘갖고 싶어요’에 쓴 비율을 계산해 우리 아이 돈 습관을 캐릭터로 보여 줍니다. 기록은 이 기기에만 저장됩니다."><meta property="og:url" content="https://baroapp.kr/apps/kidsledger/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "어린이 용돈기입장 — 바로앱", "url": "https://baroapp.kr/apps/kidsledger/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="kidsledger">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>어린이 용돈기입장</h1><p>받은 용돈과 쓴 돈을 한 줄씩 적으면 남은 돈, 이번 달 들어온 돈·나간 돈, ‘꼭 필요해요’와 ‘갖고 싶어요’에 쓴 비율을 계산해 우리 아이 돈 습관을 캐릭터로 보여 줍니다. 기록은 이 기기에만 저장됩니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="dt">날짜</label><input id="dt" type="date"></div>
+<div class="field"><label for="wh">내용</label><input id="wh" placeholder="예: 할머니 용돈, 떡볶이"></div></div>
+<div class="row2"><div class="field"><label for="am">금액(원)</label><input id="am" inputmode="numeric" placeholder="5,000"></div>
+<div class="field"><label for="ty">종류</label><select id="ty"><option value="in">💰 들어온 돈</option><option value="need">✅ 꼭 필요해서 쓴 돈</option><option value="want">🎁 갖고 싶어서 쓴 돈</option><option value="save">🐷 저금(통장·저금통)</option></select></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="addb">한 줄 적기</button><button type="button" class="btn ghost" id="clr">처음부터 다시</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">어린이 금융 교육용 도구입니다. 기록은 이 기기의 브라우저에만 저장되므로 브라우저 기록을 지우면 사라질 수 있어요. 보호자와 함께 매주 한 번 살펴보세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+(function(){var t=new Date();$('dt').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+function sample(){var t=new Date(),m=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-';return [{d:m+'01',w:'이번 달 용돈',a:20000,t:'in'},{d:m+'02',w:'학용품',a:3000,t:'need'},{d:m+'03',w:'과자',a:2000,t:'want'},{d:m+'05',w:'저금통',a:5000,t:'save'}];}
+var L=BARO.store.get('kidsledger',null),demo=false;if(!L||!L.length){L=sample();demo=true;}
+var TN={'in':'💰 들어옴','need':'✅ 필요','want':'🎁 갖고 싶음','save':'🐷 저금'};
+function save(){if(!demo)BARO.store.set('kidsledger',L);}
+$('addb').onclick=function(){var a=Math.round(BARO.num($('am').value)),w=$('wh').value.trim();if(!(a>0)){BARO.toast('금액을 넣어 주세요');return;}if(demo){L=[];demo=false;}
+L.push({d:$('dt').value,w:w||'(내용 없음)',a:a,t:$('ty').value});L.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});save();$('am').value='';$('wh').value='';draw();};
+$('clr').onclick=function(){if(!confirm('적은 내용을 모두 지울까요?'))return;L=[];demo=false;save();draw();};
+function del(i){L.splice(i,1);if(demo&&!L.length)demo=false;save();draw();}
+function draw(){var o=$('out'),now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+if(!L.length){o.innerHTML='<div class="big">빈 용돈기입장</div><div>위에서 첫 줄을 적어 보세요. 받은 용돈부터 적으면 좋아요.</div>';window._r='';return;}
+var bal=0,sv=0,mi=0,mn=0,mw=0,ms=0;L.forEach(function(x){if(x.t==='in')bal+=x.a;else bal-=x.a;if(x.t==='save')sv+=x.a;if(x.d.slice(0,7)===ym){if(x.t==='in')mi+=x.a;if(x.t==='need')mn+=x.a;if(x.t==='want')mw+=x.a;if(x.t==='save')ms+=x.a;}});
+var out=mn+mw+ms,sr=mi>0?Math.round(ms/mi*100):0,wr=(mn+mw)>0?Math.round(mw/(mn+mw)*100):0;
+var ch=mi===0&&out===0?['🌱 새싹 기록가','이번 달 기록이 아직 없어요. 오늘 쓴 돈부터 적어 봐요.']:sr>=30?['🐿️ 알뜰 다람쥐','들어온 돈의 '+sr+'%를 저금했어요. 목표 저금통을 만들어 봐요!']:wr>50?['🦊 갖고 싶은 게 많은 여우','쓴 돈의 '+wr+'%가 갖고 싶어서 쓴 돈이에요. 사기 전에 하루만 기다려 봐요.']:['🐢 꾸준한 거북이','필요한 데 먼저 쓰고 있어요. 저금 비율을 조금만 올려 볼까요?'];
+var rows=L.map(function(x,i){return '<tr><td>'+x.d.slice(5).replace('-','/')+'</td><td>'+BARO.esc(x.w)+'<br><small>'+TN[x.t]+'</small></td><td style="text-align:right">'+(x.t==='in'?'+':'−')+BARO.won(x.a)+'</td><td><button type="button" class="chip" data-del="'+i+'" aria-label="'+BARO.esc(x.w)+' 지우기" style="padding:2px 10px">✕</button></td></tr>'}).reverse().join('');
+o.innerHTML=(demo?'<div><small>보기용 예시예요. 첫 줄을 적으면 예시는 사라지고 내 기록만 남아요.</small></div>':'')+'<div>지금 남은 돈(쓴 돈·저금 뺀 금액)</div><div class="big">'+BARO.won(bal)+'</div>'+
+'<div style="font-size:20px;font-weight:800;margin:6px 0">'+ch[0]+'</div><div>'+ch[1]+'</div>'+
+'<table><tr><th>이번 달</th><th>금액</th></tr><tr><td>들어온 돈</td><td>'+BARO.won(mi)+'</td></tr><tr><td>✅ 꼭 필요해서 쓴 돈</td><td>'+BARO.won(mn)+'</td></tr><tr><td>🎁 갖고 싶어서 쓴 돈</td><td>'+BARO.won(mw)+'</td></tr><tr><td>🐷 저금</td><td>'+BARO.won(ms)+' (지금까지 '+BARO.won(sv)+')</td></tr></table>'+
+'<table><tr><th>날짜</th><th>내용</th><th>금액</th><th></th></tr>'+rows+'</table>'+
+'<p>사고 싶은 게 있으면 <a href="/apps/allowance/">용돈 목표 저금통</a>으로 몇 주 모아야 하는지 계산하고, <a href="/apps/kidsquiz/">어린이 경제 퀴즈</a>로 돈 공부도 해 보세요.</p>';
+window._r='내 용돈 습관은 '+ch[0]+'! 이번 달 들어온 돈 '+BARO.won(mi)+', 저금 '+BARO.won(ms);}
+$('out').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b)del(+b.dataset.del);});draw();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 어린이 용돈기입장 https://baroapp.kr/apps/kidsledger/');};
+$('shareBtn').onclick=function(){BARO.share('어린이 용돈기입장 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

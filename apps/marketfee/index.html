@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오픈마켓 판매 정산금·수수료 비교 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="판매가·배송비·원가와 마켓별 판매 수수료율을 넣으면 마켓 3곳에서 한 개 팔 때 정산받는 돈, 수수료, 택배비·포장비·광고비·부가세를 뺀 실제 남는 돈과 마진율을 나란히 비교하고, 목표 마진을 맞추려면 판매가를 얼마로 해야 하는지 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/marketfee/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="오픈마켓 판매 정산금·수수료 비교 계산기 — 설치 없이 바로"><meta property="og:description" content="판매가·배송비·원가와 마켓별 판매 수수료율을 넣으면 마켓 3곳에서 한 개 팔 때 정산받는 돈, 수수료, 택배비·포장비·광고비·부가세를 뺀 실제 남는 돈과 마진율을 나란히 비교하고, 목표 마진을 맞추려면 판매가를 얼마로 해야 하는지 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/marketfee/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "오픈마켓 판매 정산금·수수료 비교 계산기 — 바로앱", "url": "https://baroapp.kr/apps/marketfee/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="marketfee">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>오픈마켓 판매 정산금·수수료 비교 계산기</h1><p>판매가·배송비·원가와 마켓별 판매 수수료율을 넣으면 마켓 3곳에서 한 개 팔 때 정산받는 돈, 수수료, 택배비·포장비·광고비·부가세를 뺀 실제 남는 돈과 마진율을 나란히 비교하고, 목표 마진을 맞추려면 판매가를 얼마로 해야 하는지 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="pr">판매가(원)</label><input id="pr" inputmode="numeric" value="29,900"></div>
+<div class="field"><label for="sh">고객이 내는 배송비(원)</label><input id="sh" inputmode="numeric" value="0"><small>무료배송이면 0</small></div></div>
+<div class="row2"><div class="field"><label for="co">상품 원가(원)</label><input id="co" inputmode="numeric" value="12,000"></div>
+<div class="field"><label for="dl">실제 택배비 + 포장비(원)</label><input id="dl" inputmode="numeric" value="3,500"></div></div>
+<div class="row2"><div class="field"><label for="ad">주문 1건당 광고비(원)</label><input id="ad" inputmode="numeric" value="2,000"></div>
+<div class="field"><label for="tg">목표 마진율(%)</label><input id="tg" inputmode="decimal" value="20"></div></div>
+<div class="field"><label><input type="checkbox" id="vt" checked style="width:auto"> 일반과세자(부가세 납부분 빼고 보기)</label></div>
+<p style="margin:6px 0"><b>마켓별 수수료율(%)</b> <small>— 기본값은 계산 예시일 뿐 실제 마켓 수수료가 아니에요. 판매자 센터의 카테고리 수수료로 바꿔 넣으세요.</small></p>
+<table style="width:100%"><tr><th style="text-align:left">마켓 이름</th><th style="text-align:left">판매 수수료</th><th style="text-align:left">배송비 수수료</th></tr>
+<tr><td><input id="n1" value="마켓 A" aria-label="마켓 1 이름"></td><td><input id="r1" inputmode="decimal" value="6" aria-label="마켓 1 판매 수수료"></td><td><input id="s1" inputmode="decimal" value="3" aria-label="마켓 1 배송비 수수료"></td></tr>
+<tr><td><input id="n2" value="마켓 B" aria-label="마켓 2 이름"></td><td><input id="r2" inputmode="decimal" value="11" aria-label="마켓 2 판매 수수료"></td><td><input id="s2" inputmode="decimal" value="3" aria-label="마켓 2 배송비 수수료"></td></tr>
+<tr><td><input id="n3" value="마켓 C" aria-label="마켓 3 이름"></td><td><input id="r3" inputmode="decimal" value="15" aria-label="마켓 3 판매 수수료"></td><td><input id="s3" inputmode="decimal" value="3" aria-label="마켓 3 배송비 수수료"></td></tr></table>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">판매 의사결정을 돕는 단순 계산입니다. 마켓 수수료율은 카테고리·프로모션·입점 조건에 따라 다르고 자주 바뀌니 각 마켓 판매자 센터에서 확인하세요. 소득세, 반품·교환 비용, 쿠폰 부담금은 빠져 있습니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function one(pr,sh,co,dl,ad,r,s,vt){var fee=pr*r+sh*s,settle=pr+sh-fee,vat=vt?Math.max(0,((pr+sh)-(co+dl+ad+fee))/11):0,net=settle-co-dl-ad-vat;return {fee:fee,settle:settle,vat:vat,net:net,m:(pr+sh)>0?net/(pr+sh)*100:0};}
+function calc(){var g=function(i){return Math.max(0,BARO.num($(i).value))},pr=g('pr'),sh=g('sh'),co=g('co'),dl=g('dl'),ad=g('ad'),tg=g('tg')/100,vt=$('vt').checked,o=$('out');
+if(!(pr>0)){o.innerHTML='판매가를 넣어 주세요.';window._r='';return;}
+var M=[1,2,3].map(function(k){var r=g('r'+k)/100,s=g('s'+k)/100,x=one(pr,sh,co,dl,ad,r,s,vt);
+var lo=0,hi=Math.max(pr*20,1e7),need=null;if(one(hi,sh,co,dl,ad,r,s,vt).m/100>=tg){for(var j=0;j<60;j++){var mid=(lo+hi)/2;if(one(mid,sh,co,dl,ad,r,s,vt).m/100>=tg)hi=mid;else lo=mid;}need=Math.ceil(hi/100)*100;}
+x.name=$('n'+k).value.trim()||('마켓 '+k);x.need=need;return x;});
+var best=M.slice().sort(function(a,b){return b.net-a.net})[0];
+var c=function(v){return (v<0?'−':'')+BARO.won(Math.abs(v))};
+o.innerHTML='<div>판매가 '+BARO.won(pr)+(sh?' + 배송비 '+BARO.won(sh):'')+' · 1개 팔 때</div><div class="big">'+BARO.esc(best.name)+'에서 '+c(best.net)+' 남아요</div>'+
+'<div style="overflow-x:auto"><table><tr><th>항목</th>'+M.map(function(x){return '<th>'+BARO.esc(x.name)+'</th>'}).join('')+'</tr>'+
+'<tr><td>마켓 수수료</td>'+M.map(function(x){return '<td>'+BARO.won(x.fee)+'</td>'}).join('')+'</tr>'+
+'<tr><td>정산받는 돈</td>'+M.map(function(x){return '<td>'+BARO.won(x.settle)+'</td>'}).join('')+'</tr>'+
+(vt?'<tr><td>부가세 납부분</td>'+M.map(function(x){return '<td>'+BARO.won(x.vat)+'</td>'}).join('')+'</tr>':'')+
+'<tr><td><b>실제 남는 돈</b></td>'+M.map(function(x){return '<td><b>'+c(x.net)+'</b></td>'}).join('')+'</tr>'+
+'<tr><td>마진율</td>'+M.map(function(x){return '<td>'+x.m.toFixed(1)+'%</td>'}).join('')+'</tr>'+
+'<tr><td>목표 '+Math.round(tg*100)+'% 판매가</td>'+M.map(function(x){return '<td>'+(x.need?BARO.won(x.need):'수수료가 너무 높아 불가')+'</td>'}).join('')+'</tr></table></div>'+
+'<p>부가세 납부분은 (매출 − 원가·택배·광고·수수료) ÷ 11로 어림한 값이에요. 원가·광고비에 세금계산서를 못 받으면 더 늘어나요. 할인 쿠폰을 걸 때는 <a href="/apps/promo/">할인 행사 손익 계산기</a>, 광고 효율은 <a href="/apps/roas/">광고 ROAS 계산기</a>, 반품이 많다면 <a href="/apps/returns/">반품 사유 분석기</a>를 함께 보세요.</p>';
+window._r=BARO.won(pr)+'짜리 1개 팔면 '+M.map(function(x){return x.name+' '+c(x.net)}).join(' · ')+' 남아요';}
+['pr','sh','co','dl','ad','tg','vt','n1','r1','s1','n2','r2','s2','n3','r3','s3'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 오픈마켓 판매 정산금·수수료 비교 계산기 https://baroapp.kr/apps/marketfee/');};
+$('shareBtn').onclick=function(){BARO.share('오픈마켓 판매 정산금·수수료 비교 계산기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이메일·전화번호·링크 추출기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="긴 글, 엑셀에서 복사한 표, 단체 문자 목록을 붙여 넣으면 이메일 주소·휴대폰·일반 전화번호·웹 링크만 골라내 중복을 지우고 한 줄씩 정리해 줍니다. 전화번호는 010-1234-5678 형식으로 맞춰 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/extract/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="이메일·전화번호·링크 추출기 — 설치 없이 바로"><meta property="og:description" content="긴 글, 엑셀에서 복사한 표, 단체 문자 목록을 붙여 넣으면 이메일 주소·휴대폰·일반 전화번호·웹 링크만 골라내 중복을 지우고 한 줄씩 정리해 줍니다. 전화번호는 010-1234-5678 형식으로 맞춰 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/extract/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이메일·전화번호·링크 추출기 — 바로앱", "url": "https://baroapp.kr/apps/extract/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="extract">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>이메일·전화번호·링크 추출기</h1><p>긴 글, 엑셀에서 복사한 표, 단체 문자 목록을 붙여 넣으면 이메일 주소·휴대폰·일반 전화번호·웹 링크만 골라내 중복을 지우고 한 줄씩 정리해 줍니다. 전화번호는 010-1234-5678 형식으로 맞춰 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">글 붙여 넣기</label><textarea id="tx" style="min-height:150px">문의: 홍길동 팀장 010 1234 5678 / gildong@example.com
+담당 김바로 010-9876-5432, baro.kim@example.co.kr (회신은 gildong@example.com 으로)
+대표번호 02-123-4567 · 자세한 내용 https://baroapp.kr/apps/ 참고
+같은 사람: 01012345678</textarea></div>
+<div class="field"><label>무엇을 골라낼까요?</label><div class="chips"><label class="chip"><input type="checkbox" id="ce" checked style="width:auto"> 이메일</label><label class="chip"><input type="checkbox" id="cp" checked style="width:auto"> 전화번호</label><label class="chip"><input type="checkbox" id="cu" checked style="width:auto"> 링크</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">글은 이 기기 안에서만 처리됩니다. 모은 연락처로 광고 문자·메일을 보내려면 받는 사람의 사전 동의가 필요하니 개인정보보호법과 정보통신망법을 지켜 주세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function nph(s){var d=s.replace(/[^0-9+]/g,'');if(d.indexOf('+82')===0)d='0'+d.slice(3);d=d.replace(/\D/g,'');
+if(/^01\d{8,9}$/.test(d))return d.replace(/^(01\d)(\d{3,4})(\d{4})$/,'$1-$2-$3');if(/^02\d{7,8}$/.test(d))return d.replace(/^(02)(\d{3,4})(\d{4})$/,'$1-$2-$3');if(/^0\d{9,10}$/.test(d))return d.replace(/^(0\d{2})(\d{3,4})(\d{4})$/,'$1-$2-$3');return null;}
+function uniq(a){var s={},r=[];a.forEach(function(x){var k=x.toLowerCase();if(!s[k]){s[k]=1;r.push(x)}});return r;}
+function calc(){var t=$('tx').value,o=$('out'),E=[],Pn=[],U=[];
+if(!t.trim()){o.innerHTML='글을 붙여 넣어 주세요.';window._r='';return;}
+if($('ce').checked)E=uniq(t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)||[]);
+if($('cu').checked)U=uniq((t.match(/(?:https?:\/\/|www\.)[^\s<>"'()]+/g)||[]).map(function(u){return u.replace(/[.,;:!?。、]+$/,'')}));
+if($('cp').checked){var t2=t;U.forEach(function(u){t2=t2.split(u).join(' ')});Pn=uniq((t2.match(/(?<![\d+])(?:\+82[\s-]?|0)\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}(?!\d)/g)||[]).map(nph).filter(Boolean));}
+var sec=function(h,a){return a.length?'<div style="margin-top:10px"><b>'+h+' '+a.length+'개</b></div><pre style="white-space:pre-wrap;margin:4px 0;font:inherit;background:#fff;padding:8px;border-radius:8px">'+BARO.esc(a.join('\n'))+'</pre>':''};
+var total=E.length+Pn.length+U.length;
+o.innerHTML='<div>중복은 한 번만 남겼어요</div><div class="big">'+total+'개 찾음</div><div>이메일 '+E.length+' · 전화번호 '+Pn.length+' · 링크 '+U.length+'</div>'+sec('📧 이메일',E)+sec('📞 전화번호',Pn)+sec('🔗 링크',U)+
+'<p>결과 복사 버튼을 누르면 목록 전체가 복사돼요. 연락처를 공유하기 전에 가릴 부분은 <a href="/apps/mask/">개인정보 가리기</a>, 남은 중복 정리는 <a href="/apps/dedupe/">목록 중복 정리기</a>, 연락처 파일은 <a href="/apps/vcard/">vCard 만들기</a>로 이어 가세요.</p>';
+window._r=total?('찾은 연락처·링크 '+total+'개\n'+[E.join('\n'),Pn.join('\n'),U.join('\n')].filter(Boolean).join('\n\n')):'';}
+['tx','ce','cp','cu'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 이메일·전화번호·링크 추출기 https://baroapp.kr/apps/extract/');};
+$('shareBtn').onclick=function(){BARO.share('이메일·전화번호·링크 추출기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

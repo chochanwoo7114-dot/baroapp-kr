@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>품의서·기안서 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="문서 종류와 제목, 목적, 구매할 품목·수량·단가, 결재선을 넣으면 합계·부가세·한글 금액까지 계산한 회사용 품의서(기안서) 초안을 결재란과 함께 만들어 인쇄하거나 PDF로 저장할 수 있게 해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/pumui/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="품의서·기안서 만들기 — 설치 없이 바로"><meta property="og:description" content="문서 종류와 제목, 목적, 구매할 품목·수량·단가, 결재선을 넣으면 합계·부가세·한글 금액까지 계산한 회사용 품의서(기안서) 초안을 결재란과 함께 만들어 인쇄하거나 PDF로 저장할 수 있게 해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/pumui/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "품의서·기안서 만들기 — 바로앱", "url": "https://baroapp.kr/apps/pumui/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="pumui">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>품의서·기안서 만들기</h1><p>문서 종류와 제목, 목적, 구매할 품목·수량·단가, 결재선을 넣으면 합계·부가세·한글 금액까지 계산한 회사용 품의서(기안서) 초안을 결재란과 함께 만들어 인쇄하거나 PDF로 저장할 수 있게 해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="ki">문서 종류</label><select id="ki"><option>품의서</option><option>기안서</option><option>지출결의서</option></select></div>
+<div class="field"><label for="dp">부서 · 기안자</label><input id="dp" value="경영지원팀 · 홍길동"></div></div>
+<div class="field"><label for="ti">제목</label><input id="ti" value="업무용 노트북 구매의 건"></div>
+<div class="field"><label for="pu">목적·사유</label><textarea id="pu" style="min-height:70px">신규 입사자 2명의 업무용 노트북이 필요하여 아래와 같이 구매하고자 합니다.</textarea></div>
+<div class="field"><label for="it">품목 (한 줄에 “품목, 수량, 단가”)</label><textarea id="it" style="min-height:80px">노트북, 2, 1,350,000
+마우스·키보드 세트, 2, 45,000</textarea></div>
+<div class="row2"><div class="field"><label for="vt">단가 기준</label><select id="vt"><option value="ex">부가세 별도(합계에 10% 더함)</option><option value="in">부가세 포함</option><option value="no">부가세 없음</option></select></div>
+<div class="field"><label for="ap">결재선(쉼표로)</label><input id="ap" value="담당, 팀장, 이사, 대표"></div></div>
+<div class="field"><label for="ef">기대 효과·첨부(선택)</label><input id="ef" value="첨부: 견적서 2부(비교 견적)"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄·PDF 저장</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">회사마다 품의서 양식과 결재 규정이 다르니 사내 양식에 맞춰 고쳐 쓰세요. 금액은 원 단위에서 반올림합니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function kor(n){n=Math.round(n);if(n===0)return '영';var D=['','일','이','삼','사','오','육','칠','팔','구'],U=['','십','백','천'],B=['','만','억','조'],s='',bi=0;
+while(n>0){var c=n%10000,p='';for(var i=0;i<4&&c>0;i++){var d=c%10;if(d)p=D[d]+U[i]+p;c=Math.floor(c/10);}if(p)s=p+B[bi]+s;n=Math.floor(n/10000);bi++;}return s;}
+var DOC='';
+function calc(){var o=$('out'),rows=[],sum=0;
+$('it').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var p=l.split(/\s*[,，\t]\s*(?!\d{3}(?:\D|$))/);var nm=p[0].trim(),q=p.length>2?(BARO.num(p[1])||1):1,u=BARO.num(p.length>2?p[2]:(p[1]||'0'));rows.push([nm,q,u,q*u]);sum+=q*u;});
+if(!rows.length){o.innerHTML='품목을 한 줄 이상 적어 주세요.';window._r='';return;}
+var vt=$('vt').value,sup=vt==='in'?Math.round(sum/1.1):sum,vat=vt==='ex'?Math.round(sum*0.1):vt==='in'?sum-sup:0,tot=sup+vat,ki=$('ki').value,d=new Date(),ds=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.';
+var ap=$('ap').value.split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean).slice(0,6);
+var td='border:1px solid #333;padding:6px 8px';
+DOC='<h1 style="text-align:center;letter-spacing:12px;margin:0 0 14px;font-size:26px">'+ki.split('').join(' ')+'</h1>'+
+(ap.length?'<table style="border-collapse:collapse;margin-left:auto;margin-bottom:12px"><tr>'+ap.map(function(a){return '<td style="'+td+';text-align:center;min-width:56px;font-size:13px">'+BARO.esc(a)+'</td>'}).join('')+'</tr><tr>'+ap.map(function(){return '<td style="'+td+';height:44px"></td>'}).join('')+'</tr></table>':'')+
+'<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="'+td+';width:90px;background:#f3f4f6">기안 부서</th><td style="'+td+'">'+BARO.esc($('dp').value)+'</td><th style="'+td+';width:70px;background:#f3f4f6">기안일</th><td style="'+td+'">'+ds+'</td></tr>'+
+'<tr><th style="'+td+';background:#f3f4f6">제목</th><td colspan="3" style="'+td+'"><b>'+BARO.esc($('ti').value)+'</b></td></tr>'+
+'<tr><th style="'+td+';background:#f3f4f6">목적</th><td colspan="3" style="'+td+';white-space:pre-wrap">'+BARO.esc($('pu').value)+'</td></tr>'+
+'<tr><th style="'+td+';background:#f3f4f6">금액</th><td colspan="3" style="'+td+'"><b>금 '+kor(tot)+'원정 (₩'+tot.toLocaleString('ko-KR')+')</b>'+(vt==='no'?'':' · 부가세 포함')+'</td></tr></table>'+
+'<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px"><tr><th style="'+td+';background:#f3f4f6">품목</th><th style="'+td+';background:#f3f4f6">수량</th><th style="'+td+';background:#f3f4f6">단가</th><th style="'+td+';background:#f3f4f6">금액</th></tr>'+
+rows.map(function(r){return '<tr><td style="'+td+'">'+BARO.esc(r[0])+'</td><td style="'+td+';text-align:right">'+r[1].toLocaleString('ko-KR')+'</td><td style="'+td+';text-align:right">'+Math.round(r[2]).toLocaleString('ko-KR')+'</td><td style="'+td+';text-align:right">'+Math.round(r[3]).toLocaleString('ko-KR')+'</td></tr>'}).join('')+
+'<tr><td colspan="3" style="'+td+';text-align:right">공급가액</td><td style="'+td+';text-align:right">'+sup.toLocaleString('ko-KR')+'</td></tr><tr><td colspan="3" style="'+td+';text-align:right">부가세</td><td style="'+td+';text-align:right">'+vat.toLocaleString('ko-KR')+'</td></tr><tr><td colspan="3" style="'+td+';text-align:right"><b>합계</b></td><td style="'+td+';text-align:right"><b>'+tot.toLocaleString('ko-KR')+'</b></td></tr></table>'+
+($('ef').value.trim()?'<p style="margin:10px 0 0">'+BARO.esc($('ef').value)+'</p>':'')+'<p style="text-align:center;margin:18px 0 0">위와 같이 '+(ki==='지출결의서'?'지출하고자':'시행하고자')+' 하오니 재가하여 주시기 바랍니다.</p>';
+o.innerHTML='<div>'+ki+' · 품목 '+rows.length+'개</div><div class="big">합계 '+BARO.won(tot)+'</div><div style="background:#fff;color:#111;padding:16px;border-radius:8px;margin-top:10px;overflow-x:auto">'+DOC+'</div>'+
+'<p>비교 견적이 필요하면 <a href="/apps/quote/">견적서 만들기</a>, 물품을 받을 때는 <a href="/apps/invoice/">거래명세서 만들기</a>, 출장 경비는 <a href="/apps/travelexp/">출장비 정산 계산기</a>로 이어 가세요.</p>';
+window._r=ki+' 「'+$('ti').value+'」 합계 '+BARO.won(tot)+' (금 '+kor(tot)+'원정)';}
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>'+$('ki').value+'</title><body style="font-family:sans-serif;max-width:720px;margin:40px auto">'+DOC+'</body>');w.document.close();w.focus();w.print();};
+['ki','dp','ti','pu','it','vt','ap','ef'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 품의서·기안서 만들기 https://baroapp.kr/apps/pumui/');};
+$('shareBtn').onclick=function(){BARO.share('품의서·기안서 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

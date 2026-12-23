@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메뉴판·가격표 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="가게 이름과 메뉴·가격을 한 줄씩 적으면 분류별로 정리된 메뉴판을 A4 세로 이미지로 만들어 PNG로 내려받거나 인쇄할 수 있게 해 줍니다. 가격 일괄 인상률을 넣으면 100원 단위로 반올림한 새 가격표도 바로 만들어 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/menuboard/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="메뉴판·가격표 만들기 — 설치 없이 바로"><meta property="og:description" content="가게 이름과 메뉴·가격을 한 줄씩 적으면 분류별로 정리된 메뉴판을 A4 세로 이미지로 만들어 PNG로 내려받거나 인쇄할 수 있게 해 줍니다. 가격 일괄 인상률을 넣으면 100원 단위로 반올림한 새 가격표도 바로 만들어 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/menuboard/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "메뉴판·가격표 만들기 — 바로앱", "url": "https://baroapp.kr/apps/menuboard/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="menuboard">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>메뉴판·가격표 만들기</h1><p>가게 이름과 메뉴·가격을 한 줄씩 적으면 분류별로 정리된 메뉴판을 A4 세로 이미지로 만들어 PNG로 내려받거나 인쇄할 수 있게 해 줍니다. 가격 일괄 인상률을 넣으면 100원 단위로 반올림한 새 가격표도 바로 만들어 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로 분식"></div>
+<div class="field"><label for="sub">아래 작은 글(선택)</label><input id="sub" value="영업 11:00~21:00 · 포장 가능"></div></div>
+<div class="field"><label for="tx">메뉴 (한 줄에 “메뉴, 가격, 설명”, # 으로 분류)</label><textarea id="tx" style="min-height:170px"># 분식
+떡볶이, 4500, 매콤달콤 기본
+치즈 떡볶이, 6000
+김밥, 3500, 오늘 싼 야채 김밥
+# 튀김·사이드
+모둠 튀김, 5000, 5개
+순대, 4500
+# 음료
+콜라·사이다, 2000</textarea></div>
+<div class="row2"><div class="field"><label for="up">가격 일괄 인상(%)</label><input id="up" inputmode="decimal" value="0"><small>0이면 그대로. 인상 후 100원 단위 반올림</small></div>
+<div class="field"><label for="th">스타일</label><select id="th"><option value="0">크림 + 브라운</option><option value="1">블랙 칠판</option><option value="2">화이트 + 네이비</option></select></div></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">음식점 등은 가격을 손님이 보기 쉽게 표시해야 하는 의무가 있을 수 있으니 업종별 가격 표시 기준을 관할 지자체에서 확인하세요. 글꼴은 기기에 깔린 기본 한글 글꼴로 그려집니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TH=[['#FFF8E7','#3B2A1A','#B45309','#D6C7A8'],['#1F2A24','#F5F5F0','#E5B324','#4B5A52'],['#FFFFFF','#0F2347','#1D4ED8','#CBD5E1']],URLX=null,FF='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+function parse(){var G=[],cur=null,up=BARO.num($('up').value)/100;$('tx').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l[0]==='#'){cur={h:l.replace(/^#+\s*/,''),it:[]};G.push(cur);return;}
+var p=l.split(/\s*[,，\t]\s*(?!\d{3}(?:\D|$))/).map(function(s){return s.trim()});var pr=BARO.num(p[1]||'');if(!cur){cur={h:'',it:[]};G.push(cur);}var np=up?Math.round(pr*(1+up)/100)*100:pr;cur.it.push({n:p[0],p:pr,np:np,d:p.slice(2).join(', ')});});return G.filter(function(g){return g.it.length});}
+function draw(){var G=parse(),o=$('out'),t=TH[+$('th').value],W=1240,H=1754;
+if(!G.length){o.innerHTML='메뉴를 한 줄 이상 적어 주세요.';window._r='';return;}
+var n=G.reduce(function(s,g){return s+g.it.length},0),up=BARO.num($('up').value);
+var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle=t[0];x.fillRect(0,0,W,H);
+x.strokeStyle=t[3];x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+x.fillStyle=t[1];x.textAlign='center';x.font='900 96px '+FF;x.fillText($('nm').value.trim()||'메뉴',W/2,210);
+x.fillStyle=t[2];x.fillRect(W/2-60,250,120,8);
+var units=G.length*2.1+n*(G.some(function(g){return g.it.some(function(i){return i.d})})?1.55:1),avail=H-330-200,u=Math.min(78,avail/units),fs=Math.max(26,u*0.6),y=330;
+G.forEach(function(g,gi){if(g.h){y+=u*(gi?1.4:0.9);x.textAlign='left';x.fillStyle=t[2];x.font='800 '+Math.round(fs*1.05)+'px '+FF;x.fillText(g.h,130,y);x.fillStyle=t[3];x.fillRect(130,y+u*0.25,W-260,3);y+=u*0.7;}
+g.it.forEach(function(i){y+=u;x.fillStyle=t[1];x.textAlign='left';x.font='700 '+Math.round(fs)+'px '+FF;x.fillText(i.n,130,y);var nw=x.measureText(i.n).width;
+var ps=i.np?i.np.toLocaleString('ko-KR'):'';x.textAlign='right';x.font='800 '+Math.round(fs)+'px '+FF;x.fillText(ps,W-130,y);var pw=x.measureText(ps).width;
+x.fillStyle=t[3];for(var dx=130+nw+20;dx<W-130-pw-20;dx+=18)x.fillRect(dx,y-fs*0.25,5,5);
+if(i.d){y+=u*0.55;x.textAlign='left';x.fillStyle=t[1];x.globalAlpha=0.65;x.font='500 '+Math.round(fs*0.62)+'px '+FF;x.fillText(i.d,130,y);x.globalAlpha=1;}});});
+var sub=$('sub').value.trim();x.textAlign='center';x.fillStyle=t[1];if(sub){x.font='600 38px '+FF;x.fillText(sub,W/2,H-150);}
+x.globalAlpha=0.45;x.font='500 24px '+FF;x.fillText('가격 단위: 원',W/2,H-90);x.globalAlpha=1;
+c.toBlob(function(b){if(URLX)URL.revokeObjectURL(URLX);URLX=URL.createObjectURL(b);
+var ch=up?G.map(function(g){return g.it.map(function(i){return '<tr><td>'+BARO.esc(i.n)+'</td><td>'+BARO.won(i.p)+'</td><td><b>'+BARO.won(i.np)+'</b></td></tr>'}).join('')}).join(''):'';
+o.innerHTML='<div>A4 세로(1240×1754px) · 분류 '+G.filter(function(g){return g.h}).length+'개 · 메뉴 '+n+'개</div><div class="big">메뉴판 완성'+(up?' (+'+up+'%)':'')+'</div><img src="'+URLX+'" alt="만든 메뉴판 미리보기" style="width:100%;max-width:380px;height:auto;display:block;margin:10px 0;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15)">'+
+'<p><a class="btn navy" href="'+URLX+'" download="menu-a4.png">PNG 내려받기</a></p>'+(up?'<table><tr><th>메뉴</th><th>지금</th><th>인상 후</th></tr>'+ch+'</table>':'')+
+'<p>가격을 올리기 전에 손님이 얼마나 줄어도 괜찮은지 <a href="/apps/priceup/">가격 인상 손익 계산기</a>로, 메뉴별 원가율은 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로 먼저 확인해 보세요. 휴무 안내는 <a href="/apps/shopnotice/">휴무·영업시간 공지 만들기</a>로 만들 수 있어요.</p>';
+window._r=($('nm').value.trim()||'우리 가게')+' 메뉴판 완성! 메뉴 '+n+'개'+(up?', 가격 '+up+'% 조정':'');});}
+$('prt').onclick=function(){if(!URLX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>메뉴판</title><style>@page{size:A4;margin:0}body{margin:0}img{width:100%;display:block}</style><img src="'+URLX+'" onload="window.print()">');w.document.close();};
+['nm','sub','tx','up','th'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 메뉴판·가격표 만들기 https://baroapp.kr/apps/menuboard/');};
+$('shareBtn').onclick=function(){BARO.share('메뉴판·가격표 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

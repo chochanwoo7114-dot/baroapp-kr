@@ -4056,3 +4056,315 @@ o.innerHTML='<div>매출 '+BARO.won(S)+' · 매입 '+BARO.won(B)+' · 부가가�
 '<p>간이과세자는 매입이 아무리 많아도 환급을 받을 수 없고, 세금계산서를 발급하지 못하는 경우가 있어 기업 거래처가 많으면 불리할 수 있어요. 인테리어·장비 구입처럼 창업 초기 매입이 크면 일반과세 환급이 더 유리할 수 있어요. 신용카드 매출 세액공제, 음식점 의제매입세액공제는 빠져 있어요. 종합소득세는 <a href="/apps/incometax/">종합소득세 계산기</a>, 부가세 금액 나누기는 <a href="/apps/vat/">부가세 계산기</a>, 신고 날짜는 <a href="/apps/taxcal/">사업자 세금 신고 달력</a>에서 확인하세요.</p>';
 window._r='연 매출 '+BARO.won(S)+'이면 '+win+' (일반 '+BARO.won(gen)+' vs 간이 '+BARO.won(simp)+')';}
 ['S','B','vr','ex'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="창업 전 이해를 돕는 단순 비교 계산이며 세무 상담을 대신하지 않습니다. 간이과세 적용 기준 금액·배제 업종·업종별 부가가치율은 바뀔 수 있으니 국세청 홈택스와 세무 전문가에게 확인하세요.")
+
+
+APPS["carlease"] = dict(title="자동차 리스 vs 할부 vs 현금 구매 비교 계산기", desc="차량 가격과 타는 기간, 할부 조건, 리스 견적서의 월 리스료·보증금을 넣으면 현금·할부·리스 세 가지로 샀을 때 실제로 나가는 돈을 나란히 계산합니다. 묶인 돈의 기회비용과 되팔 때 받을 중고 시세까지 반영해 어느 쪽 부담이 적은지 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="P">차량 가격(원)</label><input id="P" inputmode="numeric" value="40,000,000"></div>
+<div class="field"><label for="n">타는 기간(개월)</label><input id="n" inputmode="numeric" value="48"></div></div>
+<div class="row2"><div class="field"><label for="rv">기간 끝 예상 중고 시세(차량가의 %)</label><input id="rv" inputmode="decimal" value="50"><small>현금·할부로 산 차를 팔 때 받을 금액. 중고차 시세로 직접 확인</small></div>
+<div class="field"><label for="oi">묶인 돈의 기대 수익률(연 %)</label><input id="oi" inputmode="decimal" value="3"><small>그 돈을 예금에 뒀다면 받았을 이자(기회비용)</small></div></div>
+<p style="margin:6px 0"><b>할부 조건</b></p>
+<div class="row2"><div class="field"><label for="D">선수금(원)</label><input id="D" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="ir">할부 금리(연 %)</label><input id="ir" inputmode="decimal" value="5.5"></div></div>
+<p style="margin:6px 0"><b>리스 견적서 조건</b> <small>(운용리스, 기간 끝에 반납 기준)</small></p>
+<div class="row2"><div class="field"><label for="L">월 리스료(원)</label><input id="L" inputmode="numeric" value="650,000"><small>받은 견적서 금액으로 바꿔 넣으세요</small></div>
+<div class="field"><label for="dep">보증금(원, 반납 때 돌려받음)</label><input id="dep" inputmode="numeric" value="4,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var P=Math.max(0,BARO.num($('P').value)),n=Math.max(1,Math.round(BARO.num($('n').value))),rv=Math.max(0,BARO.num($('rv').value))/100,oi=Math.max(0,BARO.num($('oi').value))/100/12,
+D=Math.min(P,Math.max(0,BARO.num($('D').value))),ir=Math.max(0,BARO.num($('ir').value))/100/12,L=Math.max(0,BARO.num($('L').value)),dep=Math.max(0,BARO.num($('dep').value)),o=$('out');
+if(!(P>0)){o.innerHTML='차량 가격을 넣어 주세요.';window._r='';return;}
+var opp=function(x){return x*(Math.pow(1+oi,n)-1)},resale=P*rv,fin=P-D,pay=fin<=0?0:(ir>0?fin*ir/(1-Math.pow(1+ir,-n)):fin/n),interest=pay*n-fin;
+var cash=P+opp(P)-resale,inst=D+pay*n+opp(D)-resale,lease=L*n+opp(dep);
+var R=[['현금 구매',cash,'차값 '+BARO.won(P)+' + 기회비용 '+BARO.won(opp(P))+' − 중고 매각 '+BARO.won(resale)],
+['할부 구매',inst,'선수금 '+BARO.won(D)+' + 할부금 '+BARO.won(pay)+'×'+n+'회(이자 '+BARO.won(interest)+') + 기회비용 '+BARO.won(opp(D))+' − 중고 매각 '+BARO.won(resale)],
+['리스(반납)',lease,'리스료 '+BARO.won(L)+'×'+n+'회 + 보증금 기회비용 '+BARO.won(opp(dep))+' (보증금 '+BARO.won(dep)+'은 반납 때 돌려받음)']];
+var best=R.slice().sort(function(a,b){return a[1]-b[1]}),gap=best[1][1]-best[0][1];
+o.innerHTML='<div>'+n+'개월 동안 실제로 나가는 돈(중고 매각·기회비용 반영)</div><div class="big">'+best[0][0]+' 쪽이 '+BARO.won(gap)+' 덜 들어요</div>'+
+'<table><tr><th>방법</th><th>실제 부담</th><th>한 달 환산</th></tr>'+R.map(function(r){return '<tr><td><b>'+r[0]+'</b><br><small>'+r[2]+'</small></td><td>'+BARO.won(r[1])+'</td><td>'+BARO.won(r[1]/n)+'</td></tr>'}).join('')+'</table>'+
+'<p>리스는 차가 내 자산이 아니어서 기간 끝 중고 시세가 떨어져도 부담이 없고, 현금·할부는 중고 시세가 높을수록 유리해져요. 중고 시세 %를 바꿔 가며 결과가 뒤집히는 지점을 찾아보세요. 할부만 자세히 보려면 <a href="/apps/carloan/">자동차 할부 계산기</a>, 차를 산 뒤 드는 돈은 <a href="/apps/carcost/">자동차 유지비 계산기</a>로 이어 가세요.</p>';
+window._r=n+'개월 타면 가장 덜 드는 방법은 '+best[0][0]+' (현금 '+BARO.won(cash)+' · 할부 '+BARO.won(inst)+' · 리스 '+BARO.won(lease)+')';}
+['P','n','rv','oi','D','ir','L','dep'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육용 단순 비교 계산이며 특정 금융상품 가입 권유가 아닙니다. 취득세·보험료·자동차세·정비비, 리스 약정 거리 초과·차량 손상 정산금, 사업자 비용 처리 효과는 빠져 있습니다. 리스료에 무엇이 포함됐는지는 견적서에서 확인하세요.")
+
+APPS["pensiontiming"] = dict(title="국민연금 조기·연기 수령 비교 계산기", desc="예상 국민연금 월액과 정상 수령 나이를 넣으면 몇 년 앞당겨(조기) 받거나 미뤄(연기) 받을 때 월 수령액이 얼마로 바뀌는지, 몇 살까지 살아야 손해가 아닌지(손익분기 나이)와 나이별 누적 수령액을 비교합니다.", body=r"""
+<div class="row2"><div class="field"><label for="A">정상 수령 시작 나이</label><input id="A" inputmode="numeric" value="65"><small>출생 연도에 따라 다르니 국민연금공단에서 확인</small></div>
+<div class="field"><label for="B">정상 수령 때 예상 월 연금액(원)</label><input id="B" inputmode="numeric" value="1,000,000"><small>국민연금공단 ‘내 연금 알아보기’의 예상액을 넣으세요</small></div></div>
+<div class="row2"><div class="field"><label for="e">조기 수령: 몇 년 앞당기기</label><select id="e"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+<div class="field"><label for="d">연기 수령: 몇 년 미루기</label><select id="d"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div></div>
+<div class="row2"><div class="field"><label for="er">조기 감액률(1년당 %)</label><input id="er" inputmode="decimal" value="6"></div>
+<div class="field"><label for="dr">연기 가산율(1년당 %)</label><input id="dr" inputmode="decimal" value="7.2"><small>두 비율 모두 제도 변경 여부를 공단에서 확인</small></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var A=Math.round(BARO.num($('A').value)),B=Math.max(0,BARO.num($('B').value)),e=+$('e').value,d=+$('d').value,er=Math.max(0,BARO.num($('er').value))/100,dr=Math.max(0,BARO.num($('dr').value))/100,o=$('out');
+if(!(B>0)||!(A>=50&&A<=80)){o.innerHTML='정상 수령 나이(50~80)와 예상 월 연금액을 넣어 주세요.';window._r='';return;}
+var Me=Math.max(0,B*(1-er*e)),Md=B*(1+dr*d),se=A-e,sd=A+d;
+var cum=function(m,s,x){return x>s?m*12*(x-s):0};
+var be1=er*e>0&&er*e<1?A+(1-er*e)/er:null,be2=dr>0?A+(1+dr*d)/dr:null;
+var f=function(x){if(x===null)return '-';var y=Math.floor(x),m=Math.round((x-y)*12);if(m===12){y++;m=0;}return '만 '+y+'세'+(m?' '+m+'개월':'')};
+var ages=[70,75,80,85,90,95],rows=ages.map(function(x){var c=[cum(Me,se,x),cum(B,A,x),cum(Md,sd,x)],mx=Math.max.apply(null,c);return '<tr><td>만 '+x+'세까지</td>'+c.map(function(v){return '<td>'+(v===mx&&v>0?'<b>'+BARO.won(v)+'</b>':BARO.won(v))+'</td>'}).join('')+'</tr>'}).join('');
+o.innerHTML='<div>정상 '+A+'세부터 월 '+BARO.won(B)+' 기준</div><div class="big">조기는 '+f(be1)+', 연기는 '+f(be2)+'부터 역전</div>'+
+'<table><tr><th>구분</th><th>시작</th><th>월 수령액</th></tr><tr><td>조기 '+e+'년</td><td>'+se+'세</td><td>'+BARO.won(Me)+' ('+Math.round(er*e*1000)/10+'% 감액)</td></tr><tr><td>정상</td><td>'+A+'세</td><td>'+BARO.won(B)+'</td></tr><tr><td>연기 '+d+'년</td><td>'+sd+'세</td><td>'+BARO.won(Md)+' ('+Math.round(dr*d*1000)/10+'% 가산)</td></tr></table>'+
+'<table><tr><th>누적 수령액</th><th>조기</th><th>정상</th><th>연기</th></tr>'+rows+'</table>'+
+'<p>조기 수령은 '+f(be1)+' 전에 끝나면 정상보다 많이 받고, 그 뒤로는 정상이 앞서요. 연기 수령은 '+f(be2)+'를 넘겨 오래 받을수록 유리해요. 일하면서 소득이 있으면 조기 수령이 제한되거나 감액될 수 있고, 건강·다른 노후 자금도 함께 따져야 해요. 개인연금 수령액은 <a href="/apps/annuity/">연금 수령액 계산기</a>, 노후에 필요한 돈은 <a href="/apps/fire/">은퇴 자금 계산기</a>로 이어 보세요.</p>';
+window._r='국민연금 조기 수령은 '+f(be1)+', 연기 수령은 '+f(be2)+'부터 누적액이 역전돼요';}
+['A','B','e','d','er','dr'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="이해를 돕는 단순 계산이며 수령 시기 결정을 권하는 것이 아닙니다. 물가 연동 인상·소득 활동에 따른 감액·세금·건강보험료는 빠져 있습니다. 수령 나이, 조기 감액률·연기 가산율, 신청 자격은 국민연금공단(1355)에서 꼭 확인하세요.")
+
+APPS["kidsledger"] = dict(title="어린이 용돈기입장", desc="받은 용돈과 쓴 돈을 한 줄씩 적으면 남은 돈, 이번 달 들어온 돈·나간 돈, ‘꼭 필요해요’와 ‘갖고 싶어요’에 쓴 비율을 계산해 우리 아이 돈 습관을 캐릭터로 보여 줍니다. 기록은 이 기기에만 저장됩니다.", body=r"""
+<div class="row2"><div class="field"><label for="dt">날짜</label><input id="dt" type="date"></div>
+<div class="field"><label for="wh">내용</label><input id="wh" placeholder="예: 할머니 용돈, 떡볶이"></div></div>
+<div class="row2"><div class="field"><label for="am">금액(원)</label><input id="am" inputmode="numeric" placeholder="5,000"></div>
+<div class="field"><label for="ty">종류</label><select id="ty"><option value="in">💰 들어온 돈</option><option value="need">✅ 꼭 필요해서 쓴 돈</option><option value="want">🎁 갖고 싶어서 쓴 돈</option><option value="save">🐷 저금(통장·저금통)</option></select></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="addb">한 줄 적기</button><button type="button" class="btn ghost" id="clr">처음부터 다시</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+(function(){var t=new Date();$('dt').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+function sample(){var t=new Date(),m=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-';return [{d:m+'01',w:'이번 달 용돈',a:20000,t:'in'},{d:m+'02',w:'학용품',a:3000,t:'need'},{d:m+'03',w:'과자',a:2000,t:'want'},{d:m+'05',w:'저금통',a:5000,t:'save'}];}
+var L=BARO.store.get('kidsledger',null),demo=false;if(!L||!L.length){L=sample();demo=true;}
+var TN={'in':'💰 들어옴','need':'✅ 필요','want':'🎁 갖고 싶음','save':'🐷 저금'};
+function save(){if(!demo)BARO.store.set('kidsledger',L);}
+$('addb').onclick=function(){var a=Math.round(BARO.num($('am').value)),w=$('wh').value.trim();if(!(a>0)){BARO.toast('금액을 넣어 주세요');return;}if(demo){L=[];demo=false;}
+L.push({d:$('dt').value,w:w||'(내용 없음)',a:a,t:$('ty').value});L.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});save();$('am').value='';$('wh').value='';draw();};
+$('clr').onclick=function(){if(!confirm('적은 내용을 모두 지울까요?'))return;L=[];demo=false;save();draw();};
+function del(i){L.splice(i,1);if(demo&&!L.length)demo=false;save();draw();}
+function draw(){var o=$('out'),now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+if(!L.length){o.innerHTML='<div class="big">빈 용돈기입장</div><div>위에서 첫 줄을 적어 보세요. 받은 용돈부터 적으면 좋아요.</div>';window._r='';return;}
+var bal=0,sv=0,mi=0,mn=0,mw=0,ms=0;L.forEach(function(x){if(x.t==='in')bal+=x.a;else bal-=x.a;if(x.t==='save')sv+=x.a;if(x.d.slice(0,7)===ym){if(x.t==='in')mi+=x.a;if(x.t==='need')mn+=x.a;if(x.t==='want')mw+=x.a;if(x.t==='save')ms+=x.a;}});
+var out=mn+mw+ms,sr=mi>0?Math.round(ms/mi*100):0,wr=(mn+mw)>0?Math.round(mw/(mn+mw)*100):0;
+var ch=mi===0&&out===0?['🌱 새싹 기록가','이번 달 기록이 아직 없어요. 오늘 쓴 돈부터 적어 봐요.']:sr>=30?['🐿️ 알뜰 다람쥐','들어온 돈의 '+sr+'%를 저금했어요. 목표 저금통을 만들어 봐요!']:wr>50?['🦊 갖고 싶은 게 많은 여우','쓴 돈의 '+wr+'%가 갖고 싶어서 쓴 돈이에요. 사기 전에 하루만 기다려 봐요.']:['🐢 꾸준한 거북이','필요한 데 먼저 쓰고 있어요. 저금 비율을 조금만 올려 볼까요?'];
+var rows=L.map(function(x,i){return '<tr><td>'+x.d.slice(5).replace('-','/')+'</td><td>'+BARO.esc(x.w)+'<br><small>'+TN[x.t]+'</small></td><td style="text-align:right">'+(x.t==='in'?'+':'−')+BARO.won(x.a)+'</td><td><button type="button" class="chip" data-del="'+i+'" aria-label="'+BARO.esc(x.w)+' 지우기" style="padding:2px 10px">✕</button></td></tr>'}).reverse().join('');
+o.innerHTML=(demo?'<div><small>보기용 예시예요. 첫 줄을 적으면 예시는 사라지고 내 기록만 남아요.</small></div>':'')+'<div>지금 남은 돈(쓴 돈·저금 뺀 금액)</div><div class="big">'+BARO.won(bal)+'</div>'+
+'<div style="font-size:20px;font-weight:800;margin:6px 0">'+ch[0]+'</div><div>'+ch[1]+'</div>'+
+'<table><tr><th>이번 달</th><th>금액</th></tr><tr><td>들어온 돈</td><td>'+BARO.won(mi)+'</td></tr><tr><td>✅ 꼭 필요해서 쓴 돈</td><td>'+BARO.won(mn)+'</td></tr><tr><td>🎁 갖고 싶어서 쓴 돈</td><td>'+BARO.won(mw)+'</td></tr><tr><td>🐷 저금</td><td>'+BARO.won(ms)+' (지금까지 '+BARO.won(sv)+')</td></tr></table>'+
+'<table><tr><th>날짜</th><th>내용</th><th>금액</th><th></th></tr>'+rows+'</table>'+
+'<p>사고 싶은 게 있으면 <a href="/apps/allowance/">용돈 목표 저금통</a>으로 몇 주 모아야 하는지 계산하고, <a href="/apps/kidsquiz/">어린이 경제 퀴즈</a>로 돈 공부도 해 보세요.</p>';
+window._r='내 용돈 습관은 '+ch[0]+'! 이번 달 들어온 돈 '+BARO.won(mi)+', 저금 '+BARO.won(ms);}
+$('out').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b)del(+b.dataset.del);});draw();""", note="어린이 금융 교육용 도구입니다. 기록은 이 기기의 브라우저에만 저장되므로 브라우저 기록을 지우면 사라질 수 있어요. 보호자와 함께 매주 한 번 살펴보세요.")
+
+APPS["gantt"] = dict(title="업무 일정표(간트 차트) 만들기", desc="업무 이름과 걸리는 날수만 한 줄씩 적으면 시작일부터 순서대로 날짜를 계산해 막대 일정표(간트 차트)를 그려 주고, 주말을 빼고 셀 수 있으며 전체 종료일을 알려 줍니다. 보고서에 붙일 표로 복사할 수 있습니다.", body=r"""
+<div class="row2"><div class="field"><label for="st">프로젝트 시작일</label><input id="st" type="date"></div>
+<div class="field"><label for="wk">날짜 세는 법</label><select id="wk"><option value="1">주말(토·일) 빼고 영업일로</option><option value="0">달력 날짜 그대로</option></select></div></div>
+<div class="field"><label for="tx">업무 목록 (한 줄에 “업무, 일수”)</label><textarea id="tx" style="min-height:150px">기획·자료 조사, 3
+디자인 시안, 5
+개발, 10
+검수·수정, 3, 같이
+오픈 준비, 2</textarea><small>앞 업무가 끝나면 다음 업무가 시작돼요. 세 번째 칸에 “같이”를 쓰면 바로 앞 업무와 같은 날 시작, 날짜(2027-01-11)를 쓰면 그날 시작해요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+(function(){var t=new Date();$('st').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+function P(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function F(d){return (d.getMonth()+1)+'/'+d.getDate();}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function off(d){var x=new Date(d);while(WK&&(x.getDay()===0||x.getDay()===6))x.setDate(x.getDate()+1);return x;}
+function add(d,n){var x=new Date(d),c=1;x=off(x);while(c<n){x.setDate(x.getDate()+1);if(WK&&(x.getDay()===0||x.getDay()===6))continue;c++;}return x;}
+function nxt(d){var x=new Date(d);x.setDate(x.getDate()+1);return off(x);}
+var WK=true;
+function calc(){WK=$('wk').value==='1';var o=$('out'),sv=$('st').value;if(!sv){o.innerHTML='시작일을 골라 주세요.';window._r='';return;}
+var S0=off(P(sv)),T=[],cur=S0,prev=null,bad=[];
+$('tx').value.split('\n').forEach(function(l,li){l=l.trim();if(!l)return;var p=l.split(/[,，\t]/).map(function(s){return s.trim()});var n=Math.round(BARO.num(p[1]||''));if(!(n>0)||n>365){bad.push(li+1);return;}
+var s=cur;if(p[2]){if(p[2]==='같이'&&prev)s=prev.s;else if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(p[2]))s=off(P(p[2]));}
+var e=add(s,n);var t={n:p[0]||'업무',d:n,s:s,e:e};T.push(t);prev=t;cur=T.reduce(function(m,x){var q=nxt(x.e);return q>m?q:m},nxt(e));});
+if(!T.length){o.innerHTML='“업무, 일수” 형식으로 한 줄 이상 적어 주세요.';window._r='';return;}
+var mn=T.reduce(function(m,x){return x.s<m?x.s:m},T[0].s),mx=T.reduce(function(m,x){return x.e>m?x.e:m},T[0].e),span=Math.round((mx-mn)/86400000)+1;
+var bd=0,z=new Date(mn);while(z<=mx){if(!(z.getDay()===0||z.getDay()===6))bd++;z.setDate(z.getDate()+1);}
+var C=['#0F2347','#E5B324','#0F766E','#B91C1C','#1D4ED8','#EA580C'];
+var bars=T.map(function(t,i){var l=(t.s-mn)/86400000/span*100,w=(Math.round((t.e-t.s)/86400000)+1)/span*100;return '<tr><td style="white-space:nowrap"><b>'+BARO.esc(t.n)+'</b><br><small>'+F(t.s)+'~'+F(t.e)+' · '+t.d+'일</small></td><td style="width:62%;min-width:160px"><div style="position:relative;height:18px;background:#eef1f6;border-radius:4px"><div style="position:absolute;left:'+l.toFixed(2)+'%;width:'+w.toFixed(2)+'%;top:0;bottom:0;background:'+C[i%C.length]+';border-radius:4px"></div></div></td></tr>'}).join('');
+o.innerHTML='<div>'+T.length+'개 업무 · '+(WK?'영업일 기준':'달력 날짜 기준')+(bad.length?' · '+bad.join(',')+'번째 줄은 일수를 못 읽어 뺐어요':'')+'</div><div class="big">'+iso(mx)+' 끝 ('+span+'일, 영업일 '+bd+'일)</div>'+
+'<div style="overflow-x:auto"><table><tr><th>업무</th><th>'+F(mn)+' → '+F(mx)+'</th></tr>'+bars+'</table></div>'+
+'<p>공휴일은 따로 빼지 않으니 중간에 휴일이 있으면 그 업무 일수를 하루 늘려 주세요. 공휴일까지 세려면 <a href="/apps/workdays/">영업일 계산기</a>, 회의에서 정할 일은 <a href="/apps/agenda/">회의 안건지 만들기</a>, 매주 보고는 <a href="/apps/weekly/">주간 업무 보고 만들기</a>로 이어 가세요.</p>';
+window._r='프로젝트 일정: '+iso(S0)+' 시작 → '+iso(mx)+' 끝 ('+span+'일)\n'+T.map(function(t){return '- '+t.n+': '+iso(t.s)+' ~ '+iso(t.e)+' ('+t.d+'일)'}).join('\n');}
+['st','wk','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="공휴일·대체공휴일은 자동으로 빼지 않습니다. 실제 일정은 팀원 휴가와 공휴일을 반영해 조정하세요.")
+
+APPS["extract"] = dict(title="이메일·전화번호·링크 추출기", desc="긴 글, 엑셀에서 복사한 표, 단체 문자 목록을 붙여 넣으면 이메일 주소·휴대폰·일반 전화번호·웹 링크만 골라내 중복을 지우고 한 줄씩 정리해 줍니다. 전화번호는 010-1234-5678 형식으로 맞춰 줍니다.", body=r"""
+<div class="field"><label for="tx">글 붙여 넣기</label><textarea id="tx" style="min-height:150px">문의: 홍길동 팀장 010 1234 5678 / gildong@example.com
+담당 김바로 010-9876-5432, baro.kim@example.co.kr (회신은 gildong@example.com 으로)
+대표번호 02-123-4567 · 자세한 내용 https://baroapp.kr/apps/ 참고
+같은 사람: 01012345678</textarea></div>
+<div class="field"><label>무엇을 골라낼까요?</label><div class="chips"><label class="chip"><input type="checkbox" id="ce" checked style="width:auto"> 이메일</label><label class="chip"><input type="checkbox" id="cp" checked style="width:auto"> 전화번호</label><label class="chip"><input type="checkbox" id="cu" checked style="width:auto"> 링크</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function nph(s){var d=s.replace(/[^0-9+]/g,'');if(d.indexOf('+82')===0)d='0'+d.slice(3);d=d.replace(/\D/g,'');
+if(/^01\d{8,9}$/.test(d))return d.replace(/^(01\d)(\d{3,4})(\d{4})$/,'$1-$2-$3');if(/^02\d{7,8}$/.test(d))return d.replace(/^(02)(\d{3,4})(\d{4})$/,'$1-$2-$3');if(/^0\d{9,10}$/.test(d))return d.replace(/^(0\d{2})(\d{3,4})(\d{4})$/,'$1-$2-$3');return null;}
+function uniq(a){var s={},r=[];a.forEach(function(x){var k=x.toLowerCase();if(!s[k]){s[k]=1;r.push(x)}});return r;}
+function calc(){var t=$('tx').value,o=$('out'),E=[],Pn=[],U=[];
+if(!t.trim()){o.innerHTML='글을 붙여 넣어 주세요.';window._r='';return;}
+if($('ce').checked)E=uniq(t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)||[]);
+if($('cu').checked)U=uniq((t.match(/(?:https?:\/\/|www\.)[^\s<>"'()]+/g)||[]).map(function(u){return u.replace(/[.,;:!?。、]+$/,'')}));
+if($('cp').checked){var t2=t;U.forEach(function(u){t2=t2.split(u).join(' ')});Pn=uniq((t2.match(/(?<![\d+])(?:\+82[\s-]?|0)\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}(?!\d)/g)||[]).map(nph).filter(Boolean));}
+var sec=function(h,a){return a.length?'<div style="margin-top:10px"><b>'+h+' '+a.length+'개</b></div><pre style="white-space:pre-wrap;margin:4px 0;font:inherit;background:#fff;padding:8px;border-radius:8px">'+BARO.esc(a.join('\n'))+'</pre>':''};
+var total=E.length+Pn.length+U.length;
+o.innerHTML='<div>중복은 한 번만 남겼어요</div><div class="big">'+total+'개 찾음</div><div>이메일 '+E.length+' · 전화번호 '+Pn.length+' · 링크 '+U.length+'</div>'+sec('📧 이메일',E)+sec('📞 전화번호',Pn)+sec('🔗 링크',U)+
+'<p>결과 복사 버튼을 누르면 목록 전체가 복사돼요. 연락처를 공유하기 전에 가릴 부분은 <a href="/apps/mask/">개인정보 가리기</a>, 남은 중복 정리는 <a href="/apps/dedupe/">목록 중복 정리기</a>, 연락처 파일은 <a href="/apps/vcard/">vCard 만들기</a>로 이어 가세요.</p>';
+window._r=total?('찾은 연락처·링크 '+total+'개\n'+[E.join('\n'),Pn.join('\n'),U.join('\n')].filter(Boolean).join('\n\n')):'';}
+['tx','ce','cp','cu'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="글은 이 기기 안에서만 처리됩니다. 모은 연락처로 광고 문자·메일을 보내려면 받는 사람의 사전 동의가 필요하니 개인정보보호법과 정보통신망법을 지켜 주세요.")
+
+APPS["pumui"] = dict(title="품의서·기안서 만들기", desc="문서 종류와 제목, 목적, 구매할 품목·수량·단가, 결재선을 넣으면 합계·부가세·한글 금액까지 계산한 회사용 품의서(기안서) 초안을 결재란과 함께 만들어 인쇄하거나 PDF로 저장할 수 있게 해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="ki">문서 종류</label><select id="ki"><option>품의서</option><option>기안서</option><option>지출결의서</option></select></div>
+<div class="field"><label for="dp">부서 · 기안자</label><input id="dp" value="경영지원팀 · 홍길동"></div></div>
+<div class="field"><label for="ti">제목</label><input id="ti" value="업무용 노트북 구매의 건"></div>
+<div class="field"><label for="pu">목적·사유</label><textarea id="pu" style="min-height:70px">신규 입사자 2명의 업무용 노트북이 필요하여 아래와 같이 구매하고자 합니다.</textarea></div>
+<div class="field"><label for="it">품목 (한 줄에 “품목, 수량, 단가”)</label><textarea id="it" style="min-height:80px">노트북, 2, 1,350,000
+마우스·키보드 세트, 2, 45,000</textarea></div>
+<div class="row2"><div class="field"><label for="vt">단가 기준</label><select id="vt"><option value="ex">부가세 별도(합계에 10% 더함)</option><option value="in">부가세 포함</option><option value="no">부가세 없음</option></select></div>
+<div class="field"><label for="ap">결재선(쉼표로)</label><input id="ap" value="담당, 팀장, 이사, 대표"></div></div>
+<div class="field"><label for="ef">기대 효과·첨부(선택)</label><input id="ef" value="첨부: 견적서 2부(비교 견적)"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄·PDF 저장</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function kor(n){n=Math.round(n);if(n===0)return '영';var D=['','일','이','삼','사','오','육','칠','팔','구'],U=['','십','백','천'],B=['','만','억','조'],s='',bi=0;
+while(n>0){var c=n%10000,p='';for(var i=0;i<4&&c>0;i++){var d=c%10;if(d)p=D[d]+U[i]+p;c=Math.floor(c/10);}if(p)s=p+B[bi]+s;n=Math.floor(n/10000);bi++;}return s;}
+var DOC='';
+function calc(){var o=$('out'),rows=[],sum=0;
+$('it').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var p=l.split(/\s*[,，\t]\s*(?!\d{3}(?:\D|$))/);var nm=p[0].trim(),q=p.length>2?(BARO.num(p[1])||1):1,u=BARO.num(p.length>2?p[2]:(p[1]||'0'));rows.push([nm,q,u,q*u]);sum+=q*u;});
+if(!rows.length){o.innerHTML='품목을 한 줄 이상 적어 주세요.';window._r='';return;}
+var vt=$('vt').value,sup=vt==='in'?Math.round(sum/1.1):sum,vat=vt==='ex'?Math.round(sum*0.1):vt==='in'?sum-sup:0,tot=sup+vat,ki=$('ki').value,d=new Date(),ds=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.';
+var ap=$('ap').value.split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean).slice(0,6);
+var td='border:1px solid #333;padding:6px 8px';
+DOC='<h1 style="text-align:center;letter-spacing:12px;margin:0 0 14px;font-size:26px">'+ki.split('').join(' ')+'</h1>'+
+(ap.length?'<table style="border-collapse:collapse;margin-left:auto;margin-bottom:12px"><tr>'+ap.map(function(a){return '<td style="'+td+';text-align:center;min-width:56px;font-size:13px">'+BARO.esc(a)+'</td>'}).join('')+'</tr><tr>'+ap.map(function(){return '<td style="'+td+';height:44px"></td>'}).join('')+'</tr></table>':'')+
+'<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="'+td+';width:90px;background:#f3f4f6">기안 부서</th><td style="'+td+'">'+BARO.esc($('dp').value)+'</td><th style="'+td+';width:70px;background:#f3f4f6">기안일</th><td style="'+td+'">'+ds+'</td></tr>'+
+'<tr><th style="'+td+';background:#f3f4f6">제목</th><td colspan="3" style="'+td+'"><b>'+BARO.esc($('ti').value)+'</b></td></tr>'+
+'<tr><th style="'+td+';background:#f3f4f6">목적</th><td colspan="3" style="'+td+';white-space:pre-wrap">'+BARO.esc($('pu').value)+'</td></tr>'+
+'<tr><th style="'+td+';background:#f3f4f6">금액</th><td colspan="3" style="'+td+'"><b>금 '+kor(tot)+'원정 (₩'+tot.toLocaleString('ko-KR')+')</b>'+(vt==='no'?'':' · 부가세 포함')+'</td></tr></table>'+
+'<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px"><tr><th style="'+td+';background:#f3f4f6">품목</th><th style="'+td+';background:#f3f4f6">수량</th><th style="'+td+';background:#f3f4f6">단가</th><th style="'+td+';background:#f3f4f6">금액</th></tr>'+
+rows.map(function(r){return '<tr><td style="'+td+'">'+BARO.esc(r[0])+'</td><td style="'+td+';text-align:right">'+r[1].toLocaleString('ko-KR')+'</td><td style="'+td+';text-align:right">'+Math.round(r[2]).toLocaleString('ko-KR')+'</td><td style="'+td+';text-align:right">'+Math.round(r[3]).toLocaleString('ko-KR')+'</td></tr>'}).join('')+
+'<tr><td colspan="3" style="'+td+';text-align:right">공급가액</td><td style="'+td+';text-align:right">'+sup.toLocaleString('ko-KR')+'</td></tr><tr><td colspan="3" style="'+td+';text-align:right">부가세</td><td style="'+td+';text-align:right">'+vat.toLocaleString('ko-KR')+'</td></tr><tr><td colspan="3" style="'+td+';text-align:right"><b>합계</b></td><td style="'+td+';text-align:right"><b>'+tot.toLocaleString('ko-KR')+'</b></td></tr></table>'+
+($('ef').value.trim()?'<p style="margin:10px 0 0">'+BARO.esc($('ef').value)+'</p>':'')+'<p style="text-align:center;margin:18px 0 0">위와 같이 '+(ki==='지출결의서'?'지출하고자':'시행하고자')+' 하오니 재가하여 주시기 바랍니다.</p>';
+o.innerHTML='<div>'+ki+' · 품목 '+rows.length+'개</div><div class="big">합계 '+BARO.won(tot)+'</div><div style="background:#fff;color:#111;padding:16px;border-radius:8px;margin-top:10px;overflow-x:auto">'+DOC+'</div>'+
+'<p>비교 견적이 필요하면 <a href="/apps/quote/">견적서 만들기</a>, 물품을 받을 때는 <a href="/apps/invoice/">거래명세서 만들기</a>, 출장 경비는 <a href="/apps/travelexp/">출장비 정산 계산기</a>로 이어 가세요.</p>';
+window._r=ki+' 「'+$('ti').value+'」 합계 '+BARO.won(tot)+' (금 '+kor(tot)+'원정)';}
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>'+$('ki').value+'</title><body style="font-family:sans-serif;max-width:720px;margin:40px auto">'+DOC+'</body>');w.document.close();w.focus();w.print();};
+['ki','dp','ti','pu','it','vt','ap','ef'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="회사마다 품의서 양식과 결재 규정이 다르니 사내 양식에 맞춰 고쳐 쓰세요. 금액은 원 단위에서 반올림합니다.")
+
+APPS["ytthumb"] = dict(title="유튜브 썸네일 만들기", desc="제목 문구와 강조할 단어, 배경 사진이나 색을 고르면 1280×720 유튜브 썸네일을 굵은 테두리 글자로 만들어 PNG로 내려받게 해 줍니다. 휴대폰 목록에서 보이는 작은 크기 미리보기로 글자가 읽히는지 바로 확인할 수 있습니다.", body=r"""
+<div class="field"><label for="tx">썸네일 문구 (두 줄까지 추천)</label><textarea id="tx" style="min-height:70px">월급 300만 원
+[통장 쪼개기] 1분 정리</textarea><small>[대괄호]로 감싼 단어는 강조색으로 칠해져요</small></div>
+<div class="row2"><div class="field"><label for="bd">왼쪽 위 작은 띠 문구(선택)</label><input id="bd" value="초보 필수"></div>
+<div class="field"><label for="th">색 조합</label><select id="th"><option value="0">네이비 + 노랑</option><option value="1">블랙 + 빨강</option><option value="2">흰색 + 파랑</option><option value="3">초록 + 흰색</option></select></div></div>
+<div class="row2"><div class="field"><label for="im">배경 사진(선택)</label><input id="im" type="file" accept="image/*"><small>사진은 이 기기 안에서만 쓰이고 서버로 가지 않아요</small></div>
+<div class="field"><label for="dk">사진 어둡게(%)</label><input id="dk" type="range" min="0" max="80" value="45"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var TH=[['#0F2347','#FFFFFF','#FFD400','#000000'],['#111111','#FFFFFF','#FF2D2D','#000000'],['#FFFFFF','#111111','#1D4ED8','#FFFFFF'],['#0F766E','#FFFFFF','#FFFFFF','#063B36']],IMG=null,URLX=null,FF='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+$('im').addEventListener('change',function(){var f=this.files[0];if(!f){IMG=null;draw();return;}var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){IMG=i;draw();};i.src=r.result;};r.readAsDataURL(f);});
+function segs(line){var out=[],re=/\[([^\]]*)\]/g,m,last=0;while((m=re.exec(line))){if(m.index>last)out.push([line.slice(last,m.index),0]);out.push([m[1],1]);last=re.lastIndex;}if(last<line.length)out.push([line.slice(last),0]);return out;}
+function draw(){var raw=$('tx').value.trim(),o=$('out'),t=TH[+$('th').value],W=1280,H=720;
+if(!raw){o.innerHTML='썸네일 문구를 적어 주세요.';window._r='';return;}
+var lines=raw.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,3);
+var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+x.fillStyle=t[0];x.fillRect(0,0,W,H);
+if(IMG){var s=Math.max(W/IMG.width,H/IMG.height),iw=IMG.width*s,ih=IMG.height*s;x.drawImage(IMG,(W-iw)/2,(H-ih)/2,iw,ih);x.fillStyle='rgba(0,0,0,'+(BARO.num($('dk').value)/100)+')';x.fillRect(0,0,W,H);}
+var pad=70,mw=W-pad*2,fs=170,plain=lines.map(function(l){return l.replace(/[\[\]]/g,'')});
+for(;fs>=60;fs-=6){x.font='900 '+fs+'px '+FF;var ok=plain.every(function(l){return x.measureText(l).width<=mw});if(ok&&lines.length*fs*1.18<=H-200)break;}
+var lh=fs*1.18,y0=H-pad-(lines.length-1)*lh-fs*0.18,fg=IMG?'#FFFFFF':t[1],ol=IMG?'#000000':t[3];
+x.lineJoin='round';x.textBaseline='alphabetic';
+lines.forEach(function(l,i){var xx=pad,yy=y0+i*lh;segs(l).forEach(function(sg){x.font='900 '+fs+'px '+FF;x.lineWidth=fs*0.16;x.strokeStyle=ol;x.strokeText(sg[0],xx,yy);x.fillStyle=sg[1]?t[2]:fg;x.fillText(sg[0],xx,yy);xx+=x.measureText(sg[0]).width;});});
+var bd=$('bd').value.trim();if(bd){x.font='800 54px '+FF;var bw=x.measureText(bd).width+48;x.fillStyle=t[2];x.fillRect(pad,56,bw,84);x.fillStyle=t[2]==='#FFFFFF'||t[2]==='#FFD400'?'#111111':'#FFFFFF';x.fillText(bd,pad+24,118);}
+c.toBlob(function(b){if(URLX)URL.revokeObjectURL(URLX);URLX=URL.createObjectURL(b);var kb=Math.round(b.size/1024);
+o.innerHTML='<div>1280×720px · 글자 '+fs+'px · '+lines.length+'줄 · '+kb+'KB</div><div class="big">썸네일 완성</div><img src="'+URLX+'" alt="만든 유튜브 썸네일 미리보기" style="width:100%;max-width:520px;height:auto;display:block;margin:10px 0;border-radius:8px">'+
+'<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0"><img src="'+URLX+'" alt="휴대폰 목록 크기 미리보기" style="width:168px;height:94px;border-radius:6px"><small>휴대폰 목록 크기(168×94)예요. 여기서도 글자가 읽혀야 클릭돼요.'+(fs<100?' 글자가 작아요. 문구를 줄여 보세요.':'')+'</small></div>'+
+'<p><a class="btn navy" href="'+URLX+'" download="thumbnail-1280x720.png">PNG 내려받기</a></p>'+
+'<p>유튜브 썸네일은 2MB 이하여야 하니 용량이 크면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 줄이세요. 제목 아이디어는 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 설명란은 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>로 이어 가세요.</p>';
+window._r='썸네일 문구 「'+plain.join(' ')+'」로 1280×720 썸네일을 만들었어요';});}
+['tx','bd','th','dk'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();""", note="남이 찍은 사진·연예인 사진·다른 채널 썸네일을 쓰면 저작권·초상권 문제가 될 수 있으니 직접 찍었거나 사용 허락을 받은 사진만 쓰세요. 글꼴은 기기에 깔린 기본 한글 글꼴로 그려집니다.")
+
+APPS["prompter"] = dict(title="프롬프터(대본 자동 스크롤)", desc="대본을 붙여 넣고 말하는 속도와 글자 크기를 정하면 화면이 저절로 올라가는 프롬프터가 됩니다. 전체 화면·좌우 반전(반사판용)·스페이스바 일시정지를 지원하고, 다 읽는 데 걸리는 시간을 미리 알려 줍니다.", body=r"""
+<div class="field"><label for="tx">대본</label><textarea id="tx" style="min-height:120px">안녕하세요, 바로앱입니다.
+오늘은 월급 통장을 네 개로 나누는 방법을 1분 안에 알려 드릴게요.
+첫째, 고정비 통장에는 월세와 통신비처럼 매달 꼭 나가는 돈을 넣습니다.
+둘째, 생활비 통장은 체크카드와 연결해서 쓸 만큼만 넣어 둡니다.
+셋째, 저축·투자 통장은 월급날 자동이체로 먼저 빼 둡니다.
+넷째, 비상금 통장은 생활비 3개월치를 목표로 천천히 채웁니다.
+오늘 바로 은행 앱을 열어 통장 이름부터 바꿔 보세요. 감사합니다.</textarea></div>
+<div class="row2"><div class="field"><label for="sp">말하는 속도(1분에 읽는 글자 수)</label><input id="sp" inputmode="numeric" value="300"><small>내 속도는 <a href="/apps/script/">대본 읽는 시간 계산기</a>로 재어 보세요</small></div>
+<div class="field"><label for="fz">글자 크기(px)</label><input id="fz" type="range" min="24" max="80" value="40"></div></div>
+<div class="field"><label><input type="checkbox" id="mr" style="width:auto"> 좌우 반전(유리 반사판 프롬프터용)</label></div>
+<div class="tools-row"><button type="button" class="btn navy" id="go">▶ 시작</button><button type="button" class="btn ghost" id="rs">처음으로</button><button type="button" class="btn ghost" id="fs">전체 화면</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var run=false,pos=0,last=0,raf=0;
+$('out').innerHTML='<div id="inf"></div><div id="pv" style="position:relative;height:320px;overflow:hidden;background:#000;color:#fff;border-radius:10px;margin-top:10px"><div style="position:absolute;left:0;right:0;top:40%;border-top:2px solid rgba(229,179,36,.8);z-index:2;pointer-events:none"></div><div id="sc" style="position:absolute;left:0;right:0;padding:0 24px;line-height:1.5;font-weight:700;white-space:pre-wrap;word-break:keep-all"></div></div>';
+function chars(){return $('tx').value.replace(/\s/g,'').length}
+function dur(){var s=Math.max(30,BARO.num($('sp').value));return chars()/s*60;}
+function setup(){var sc=$('sc'),pv=$('pv');sc.textContent=$('tx').value;sc.style.fontSize=$('fz').value+'px';pv.style.transform=$('mr').checked?'scaleX(-1)':'';var d=dur(),m=Math.floor(d/60),s=Math.round(d%60);if(s===60){m++;s=0;}
+$('inf').innerHTML='<div>공백 뺀 '+chars().toLocaleString('ko-KR')+'자 · 1분에 '+Math.max(30,BARO.num($('sp').value))+'자</div><div class="big">약 '+(m?m+'분 ':'')+s+'초 분량</div><div><small>노란 선에 오는 줄을 읽으세요. 화면을 누르거나 스페이스바로 멈추고 다시 시작해요.</small></div>';
+window._r='대본 '+chars()+'자, 1분 '+BARO.num($('sp').value)+'자 속도로 약 '+(m?m+'분 ':'')+s+'초 분량';place();}
+function place(){var pv=$('pv'),sc=$('sc'),h=pv.clientHeight;sc.style.top=(h*0.4-pos)+'px';}
+function step(ts){if(!run)return;var dt=last?(ts-last)/1000:0;last=ts;var sc=$('sc'),total=Math.max(1,sc.scrollHeight),v=total/Math.max(1,dur());pos+=v*dt;if(pos>=total){pos=total;stop();}place();raf=requestAnimationFrame(step);}
+function start(){if(!chars())return;run=true;last=0;$('go').textContent='⏸ 멈춤';raf=requestAnimationFrame(step);}
+function stop(){run=false;cancelAnimationFrame(raf);$('go').textContent='▶ 시작';}
+$('go').onclick=function(){run?stop():start()};
+$('rs').onclick=function(){stop();pos=0;place();};
+$('fs').onclick=function(){var pv=$('pv');if(pv.requestFullscreen)pv.requestFullscreen().catch(function(){BARO.toast('이 기기에서는 전체 화면을 쓸 수 없어요')});else BARO.toast('이 기기에서는 전체 화면을 쓸 수 없어요');};
+document.addEventListener('fullscreenchange',function(){var pv=$('pv');pv.style.height=document.fullscreenElement?'100vh':'320px';pv.style.borderRadius=document.fullscreenElement?'0':'10px';place();});
+$('pv').addEventListener('click',function(){run?stop():start()});
+document.addEventListener('keydown',function(e){if(e.code==='Space'&&document.activeElement&&!/TEXTAREA|INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();run?stop():start();}});
+['tx','sp','fz','mr'].forEach(function(i){$(i).addEventListener('input',setup);$(i).addEventListener('change',setup)});setup();""", note="대본은 이 기기 안에서만 쓰이고 저장되지 않습니다. 실제 녹화 전에 한 번 따라 읽으며 속도를 맞춰 보세요.")
+
+APPS["marketfee"] = dict(title="오픈마켓 판매 정산금·수수료 비교 계산기", desc="판매가·배송비·원가와 마켓별 판매 수수료율을 넣으면 마켓 3곳에서 한 개 팔 때 정산받는 돈, 수수료, 택배비·포장비·광고비·부가세를 뺀 실제 남는 돈과 마진율을 나란히 비교하고, 목표 마진을 맞추려면 판매가를 얼마로 해야 하는지 알려 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="pr">판매가(원)</label><input id="pr" inputmode="numeric" value="29,900"></div>
+<div class="field"><label for="sh">고객이 내는 배송비(원)</label><input id="sh" inputmode="numeric" value="0"><small>무료배송이면 0</small></div></div>
+<div class="row2"><div class="field"><label for="co">상품 원가(원)</label><input id="co" inputmode="numeric" value="12,000"></div>
+<div class="field"><label for="dl">실제 택배비 + 포장비(원)</label><input id="dl" inputmode="numeric" value="3,500"></div></div>
+<div class="row2"><div class="field"><label for="ad">주문 1건당 광고비(원)</label><input id="ad" inputmode="numeric" value="2,000"></div>
+<div class="field"><label for="tg">목표 마진율(%)</label><input id="tg" inputmode="decimal" value="20"></div></div>
+<div class="field"><label><input type="checkbox" id="vt" checked style="width:auto"> 일반과세자(부가세 납부분 빼고 보기)</label></div>
+<p style="margin:6px 0"><b>마켓별 수수료율(%)</b> <small>— 기본값은 계산 예시일 뿐 실제 마켓 수수료가 아니에요. 판매자 센터의 카테고리 수수료로 바꿔 넣으세요.</small></p>
+<table style="width:100%"><tr><th style="text-align:left">마켓 이름</th><th style="text-align:left">판매 수수료</th><th style="text-align:left">배송비 수수료</th></tr>
+<tr><td><input id="n1" value="마켓 A" aria-label="마켓 1 이름"></td><td><input id="r1" inputmode="decimal" value="6" aria-label="마켓 1 판매 수수료"></td><td><input id="s1" inputmode="decimal" value="3" aria-label="마켓 1 배송비 수수료"></td></tr>
+<tr><td><input id="n2" value="마켓 B" aria-label="마켓 2 이름"></td><td><input id="r2" inputmode="decimal" value="11" aria-label="마켓 2 판매 수수료"></td><td><input id="s2" inputmode="decimal" value="3" aria-label="마켓 2 배송비 수수료"></td></tr>
+<tr><td><input id="n3" value="마켓 C" aria-label="마켓 3 이름"></td><td><input id="r3" inputmode="decimal" value="15" aria-label="마켓 3 판매 수수료"></td><td><input id="s3" inputmode="decimal" value="3" aria-label="마켓 3 배송비 수수료"></td></tr></table>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function one(pr,sh,co,dl,ad,r,s,vt){var fee=pr*r+sh*s,settle=pr+sh-fee,vat=vt?Math.max(0,((pr+sh)-(co+dl+ad+fee))/11):0,net=settle-co-dl-ad-vat;return {fee:fee,settle:settle,vat:vat,net:net,m:(pr+sh)>0?net/(pr+sh)*100:0};}
+function calc(){var g=function(i){return Math.max(0,BARO.num($(i).value))},pr=g('pr'),sh=g('sh'),co=g('co'),dl=g('dl'),ad=g('ad'),tg=g('tg')/100,vt=$('vt').checked,o=$('out');
+if(!(pr>0)){o.innerHTML='판매가를 넣어 주세요.';window._r='';return;}
+var M=[1,2,3].map(function(k){var r=g('r'+k)/100,s=g('s'+k)/100,x=one(pr,sh,co,dl,ad,r,s,vt);
+var lo=0,hi=Math.max(pr*20,1e7),need=null;if(one(hi,sh,co,dl,ad,r,s,vt).m/100>=tg){for(var j=0;j<60;j++){var mid=(lo+hi)/2;if(one(mid,sh,co,dl,ad,r,s,vt).m/100>=tg)hi=mid;else lo=mid;}need=Math.ceil(hi/100)*100;}
+x.name=$('n'+k).value.trim()||('마켓 '+k);x.need=need;return x;});
+var best=M.slice().sort(function(a,b){return b.net-a.net})[0];
+var c=function(v){return (v<0?'−':'')+BARO.won(Math.abs(v))};
+o.innerHTML='<div>판매가 '+BARO.won(pr)+(sh?' + 배송비 '+BARO.won(sh):'')+' · 1개 팔 때</div><div class="big">'+BARO.esc(best.name)+'에서 '+c(best.net)+' 남아요</div>'+
+'<div style="overflow-x:auto"><table><tr><th>항목</th>'+M.map(function(x){return '<th>'+BARO.esc(x.name)+'</th>'}).join('')+'</tr>'+
+'<tr><td>마켓 수수료</td>'+M.map(function(x){return '<td>'+BARO.won(x.fee)+'</td>'}).join('')+'</tr>'+
+'<tr><td>정산받는 돈</td>'+M.map(function(x){return '<td>'+BARO.won(x.settle)+'</td>'}).join('')+'</tr>'+
+(vt?'<tr><td>부가세 납부분</td>'+M.map(function(x){return '<td>'+BARO.won(x.vat)+'</td>'}).join('')+'</tr>':'')+
+'<tr><td><b>실제 남는 돈</b></td>'+M.map(function(x){return '<td><b>'+c(x.net)+'</b></td>'}).join('')+'</tr>'+
+'<tr><td>마진율</td>'+M.map(function(x){return '<td>'+x.m.toFixed(1)+'%</td>'}).join('')+'</tr>'+
+'<tr><td>목표 '+Math.round(tg*100)+'% 판매가</td>'+M.map(function(x){return '<td>'+(x.need?BARO.won(x.need):'수수료가 너무 높아 불가')+'</td>'}).join('')+'</tr></table></div>'+
+'<p>부가세 납부분은 (매출 − 원가·택배·광고·수수료) ÷ 11로 어림한 값이에요. 원가·광고비에 세금계산서를 못 받으면 더 늘어나요. 할인 쿠폰을 걸 때는 <a href="/apps/promo/">할인 행사 손익 계산기</a>, 광고 효율은 <a href="/apps/roas/">광고 ROAS 계산기</a>, 반품이 많다면 <a href="/apps/returns/">반품 사유 분석기</a>를 함께 보세요.</p>';
+window._r=BARO.won(pr)+'짜리 1개 팔면 '+M.map(function(x){return x.name+' '+c(x.net)}).join(' · ')+' 남아요';}
+['pr','sh','co','dl','ad','tg','vt','n1','r1','s1','n2','r2','s2','n3','r3','s3'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="판매 의사결정을 돕는 단순 계산입니다. 마켓 수수료율은 카테고리·프로모션·입점 조건에 따라 다르고 자주 바뀌니 각 마켓 판매자 센터에서 확인하세요. 소득세, 반품·교환 비용, 쿠폰 부담금은 빠져 있습니다.")
+
+APPS["menuboard"] = dict(title="메뉴판·가격표 만들기", desc="가게 이름과 메뉴·가격을 한 줄씩 적으면 분류별로 정리된 메뉴판을 A4 세로 이미지로 만들어 PNG로 내려받거나 인쇄할 수 있게 해 줍니다. 가격 일괄 인상률을 넣으면 100원 단위로 반올림한 새 가격표도 바로 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로 분식"></div>
+<div class="field"><label for="sub">아래 작은 글(선택)</label><input id="sub" value="영업 11:00~21:00 · 포장 가능"></div></div>
+<div class="field"><label for="tx">메뉴 (한 줄에 “메뉴, 가격, 설명”, # 으로 분류)</label><textarea id="tx" style="min-height:170px"># 분식
+떡볶이, 4500, 매콤달콤 기본
+치즈 떡볶이, 6000
+김밥, 3500, 오늘 싼 야채 김밥
+# 튀김·사이드
+모둠 튀김, 5000, 5개
+순대, 4500
+# 음료
+콜라·사이다, 2000</textarea></div>
+<div class="row2"><div class="field"><label for="up">가격 일괄 인상(%)</label><input id="up" inputmode="decimal" value="0"><small>0이면 그대로. 인상 후 100원 단위 반올림</small></div>
+<div class="field"><label for="th">스타일</label><select id="th"><option value="0">크림 + 브라운</option><option value="1">블랙 칠판</option><option value="2">화이트 + 네이비</option></select></div></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var TH=[['#FFF8E7','#3B2A1A','#B45309','#D6C7A8'],['#1F2A24','#F5F5F0','#E5B324','#4B5A52'],['#FFFFFF','#0F2347','#1D4ED8','#CBD5E1']],URLX=null,FF='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+function parse(){var G=[],cur=null,up=BARO.num($('up').value)/100;$('tx').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l[0]==='#'){cur={h:l.replace(/^#+\s*/,''),it:[]};G.push(cur);return;}
+var p=l.split(/\s*[,，\t]\s*(?!\d{3}(?:\D|$))/).map(function(s){return s.trim()});var pr=BARO.num(p[1]||'');if(!cur){cur={h:'',it:[]};G.push(cur);}var np=up?Math.round(pr*(1+up)/100)*100:pr;cur.it.push({n:p[0],p:pr,np:np,d:p.slice(2).join(', ')});});return G.filter(function(g){return g.it.length});}
+function draw(){var G=parse(),o=$('out'),t=TH[+$('th').value],W=1240,H=1754;
+if(!G.length){o.innerHTML='메뉴를 한 줄 이상 적어 주세요.';window._r='';return;}
+var n=G.reduce(function(s,g){return s+g.it.length},0),up=BARO.num($('up').value);
+var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle=t[0];x.fillRect(0,0,W,H);
+x.strokeStyle=t[3];x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+x.fillStyle=t[1];x.textAlign='center';x.font='900 96px '+FF;x.fillText($('nm').value.trim()||'메뉴',W/2,210);
+x.fillStyle=t[2];x.fillRect(W/2-60,250,120,8);
+var units=G.length*2.1+n*(G.some(function(g){return g.it.some(function(i){return i.d})})?1.55:1),avail=H-330-200,u=Math.min(78,avail/units),fs=Math.max(26,u*0.6),y=330;
+G.forEach(function(g,gi){if(g.h){y+=u*(gi?1.4:0.9);x.textAlign='left';x.fillStyle=t[2];x.font='800 '+Math.round(fs*1.05)+'px '+FF;x.fillText(g.h,130,y);x.fillStyle=t[3];x.fillRect(130,y+u*0.25,W-260,3);y+=u*0.7;}
+g.it.forEach(function(i){y+=u;x.fillStyle=t[1];x.textAlign='left';x.font='700 '+Math.round(fs)+'px '+FF;x.fillText(i.n,130,y);var nw=x.measureText(i.n).width;
+var ps=i.np?i.np.toLocaleString('ko-KR'):'';x.textAlign='right';x.font='800 '+Math.round(fs)+'px '+FF;x.fillText(ps,W-130,y);var pw=x.measureText(ps).width;
+x.fillStyle=t[3];for(var dx=130+nw+20;dx<W-130-pw-20;dx+=18)x.fillRect(dx,y-fs*0.25,5,5);
+if(i.d){y+=u*0.55;x.textAlign='left';x.fillStyle=t[1];x.globalAlpha=0.65;x.font='500 '+Math.round(fs*0.62)+'px '+FF;x.fillText(i.d,130,y);x.globalAlpha=1;}});});
+var sub=$('sub').value.trim();x.textAlign='center';x.fillStyle=t[1];if(sub){x.font='600 38px '+FF;x.fillText(sub,W/2,H-150);}
+x.globalAlpha=0.45;x.font='500 24px '+FF;x.fillText('가격 단위: 원',W/2,H-90);x.globalAlpha=1;
+c.toBlob(function(b){if(URLX)URL.revokeObjectURL(URLX);URLX=URL.createObjectURL(b);
+var ch=up?G.map(function(g){return g.it.map(function(i){return '<tr><td>'+BARO.esc(i.n)+'</td><td>'+BARO.won(i.p)+'</td><td><b>'+BARO.won(i.np)+'</b></td></tr>'}).join('')}).join(''):'';
+o.innerHTML='<div>A4 세로(1240×1754px) · 분류 '+G.filter(function(g){return g.h}).length+'개 · 메뉴 '+n+'개</div><div class="big">메뉴판 완성'+(up?' (+'+up+'%)':'')+'</div><img src="'+URLX+'" alt="만든 메뉴판 미리보기" style="width:100%;max-width:380px;height:auto;display:block;margin:10px 0;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15)">'+
+'<p><a class="btn navy" href="'+URLX+'" download="menu-a4.png">PNG 내려받기</a></p>'+(up?'<table><tr><th>메뉴</th><th>지금</th><th>인상 후</th></tr>'+ch+'</table>':'')+
+'<p>가격을 올리기 전에 손님이 얼마나 줄어도 괜찮은지 <a href="/apps/priceup/">가격 인상 손익 계산기</a>로, 메뉴별 원가율은 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로 먼저 확인해 보세요. 휴무 안내는 <a href="/apps/shopnotice/">휴무·영업시간 공지 만들기</a>로 만들 수 있어요.</p>';
+window._r=($('nm').value.trim()||'우리 가게')+' 메뉴판 완성! 메뉴 '+n+'개'+(up?', 가격 '+up+'% 조정':'');});}
+$('prt').onclick=function(){if(!URLX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>메뉴판</title><style>@page{size:A4;margin:0}body{margin:0}img{width:100%;display:block}</style><img src="'+URLX+'" onload="window.print()">');w.document.close();};
+['nm','sub','tx','up','th'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();""", note="음식점 등은 가격을 손님이 보기 쉽게 표시해야 하는 의무가 있을 수 있으니 업종별 가격 표시 기준을 관할 지자체에서 확인하세요. 글꼴은 기기에 깔린 기본 한글 글꼴로 그려집니다.")

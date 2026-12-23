@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유튜브 썸네일 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="제목 문구와 강조할 단어, 배경 사진이나 색을 고르면 1280×720 유튜브 썸네일을 굵은 테두리 글자로 만들어 PNG로 내려받게 해 줍니다. 휴대폰 목록에서 보이는 작은 크기 미리보기로 글자가 읽히는지 바로 확인할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/ytthumb/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="유튜브 썸네일 만들기 — 설치 없이 바로"><meta property="og:description" content="제목 문구와 강조할 단어, 배경 사진이나 색을 고르면 1280×720 유튜브 썸네일을 굵은 테두리 글자로 만들어 PNG로 내려받게 해 줍니다. 휴대폰 목록에서 보이는 작은 크기 미리보기로 글자가 읽히는지 바로 확인할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/ytthumb/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "유튜브 썸네일 만들기 — 바로앱", "url": "https://baroapp.kr/apps/ytthumb/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="ytthumb">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>유튜브 썸네일 만들기</h1><p>제목 문구와 강조할 단어, 배경 사진이나 색을 고르면 1280×720 유튜브 썸네일을 굵은 테두리 글자로 만들어 PNG로 내려받게 해 줍니다. 휴대폰 목록에서 보이는 작은 크기 미리보기로 글자가 읽히는지 바로 확인할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="tx">썸네일 문구 (두 줄까지 추천)</label><textarea id="tx" style="min-height:70px">월급 300만 원
+[통장 쪼개기] 1분 정리</textarea><small>[대괄호]로 감싼 단어는 강조색으로 칠해져요</small></div>
+<div class="row2"><div class="field"><label for="bd">왼쪽 위 작은 띠 문구(선택)</label><input id="bd" value="초보 필수"></div>
+<div class="field"><label for="th">색 조합</label><select id="th"><option value="0">네이비 + 노랑</option><option value="1">블랙 + 빨강</option><option value="2">흰색 + 파랑</option><option value="3">초록 + 흰색</option></select></div></div>
+<div class="row2"><div class="field"><label for="im">배경 사진(선택)</label><input id="im" type="file" accept="image/*"><small>사진은 이 기기 안에서만 쓰이고 서버로 가지 않아요</small></div>
+<div class="field"><label for="dk">사진 어둡게(%)</label><input id="dk" type="range" min="0" max="80" value="45"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">남이 찍은 사진·연예인 사진·다른 채널 썸네일을 쓰면 저작권·초상권 문제가 될 수 있으니 직접 찍었거나 사용 허락을 받은 사진만 쓰세요. 글꼴은 기기에 깔린 기본 한글 글꼴로 그려집니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TH=[['#0F2347','#FFFFFF','#FFD400','#000000'],['#111111','#FFFFFF','#FF2D2D','#000000'],['#FFFFFF','#111111','#1D4ED8','#FFFFFF'],['#0F766E','#FFFFFF','#FFFFFF','#063B36']],IMG=null,URLX=null,FF='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+$('im').addEventListener('change',function(){var f=this.files[0];if(!f){IMG=null;draw();return;}var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){IMG=i;draw();};i.src=r.result;};r.readAsDataURL(f);});
+function segs(line){var out=[],re=/\[([^\]]*)\]/g,m,last=0;while((m=re.exec(line))){if(m.index>last)out.push([line.slice(last,m.index),0]);out.push([m[1],1]);last=re.lastIndex;}if(last<line.length)out.push([line.slice(last),0]);return out;}
+function draw(){var raw=$('tx').value.trim(),o=$('out'),t=TH[+$('th').value],W=1280,H=720;
+if(!raw){o.innerHTML='썸네일 문구를 적어 주세요.';window._r='';return;}
+var lines=raw.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,3);
+var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+x.fillStyle=t[0];x.fillRect(0,0,W,H);
+if(IMG){var s=Math.max(W/IMG.width,H/IMG.height),iw=IMG.width*s,ih=IMG.height*s;x.drawImage(IMG,(W-iw)/2,(H-ih)/2,iw,ih);x.fillStyle='rgba(0,0,0,'+(BARO.num($('dk').value)/100)+')';x.fillRect(0,0,W,H);}
+var pad=70,mw=W-pad*2,fs=170,plain=lines.map(function(l){return l.replace(/[\[\]]/g,'')});
+for(;fs>=60;fs-=6){x.font='900 '+fs+'px '+FF;var ok=plain.every(function(l){return x.measureText(l).width<=mw});if(ok&&lines.length*fs*1.18<=H-200)break;}
+var lh=fs*1.18,y0=H-pad-(lines.length-1)*lh-fs*0.18,fg=IMG?'#FFFFFF':t[1],ol=IMG?'#000000':t[3];
+x.lineJoin='round';x.textBaseline='alphabetic';
+lines.forEach(function(l,i){var xx=pad,yy=y0+i*lh;segs(l).forEach(function(sg){x.font='900 '+fs+'px '+FF;x.lineWidth=fs*0.16;x.strokeStyle=ol;x.strokeText(sg[0],xx,yy);x.fillStyle=sg[1]?t[2]:fg;x.fillText(sg[0],xx,yy);xx+=x.measureText(sg[0]).width;});});
+var bd=$('bd').value.trim();if(bd){x.font='800 54px '+FF;var bw=x.measureText(bd).width+48;x.fillStyle=t[2];x.fillRect(pad,56,bw,84);x.fillStyle=t[2]==='#FFFFFF'||t[2]==='#FFD400'?'#111111':'#FFFFFF';x.fillText(bd,pad+24,118);}
+c.toBlob(function(b){if(URLX)URL.revokeObjectURL(URLX);URLX=URL.createObjectURL(b);var kb=Math.round(b.size/1024);
+o.innerHTML='<div>1280×720px · 글자 '+fs+'px · '+lines.length+'줄 · '+kb+'KB</div><div class="big">썸네일 완성</div><img src="'+URLX+'" alt="만든 유튜브 썸네일 미리보기" style="width:100%;max-width:520px;height:auto;display:block;margin:10px 0;border-radius:8px">'+
+'<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0"><img src="'+URLX+'" alt="휴대폰 목록 크기 미리보기" style="width:168px;height:94px;border-radius:6px"><small>휴대폰 목록 크기(168×94)예요. 여기서도 글자가 읽혀야 클릭돼요.'+(fs<100?' 글자가 작아요. 문구를 줄여 보세요.':'')+'</small></div>'+
+'<p><a class="btn navy" href="'+URLX+'" download="thumbnail-1280x720.png">PNG 내려받기</a></p>'+
+'<p>유튜브 썸네일은 2MB 이하여야 하니 용량이 크면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 줄이세요. 제목 아이디어는 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 설명란은 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>로 이어 가세요.</p>';
+window._r='썸네일 문구 「'+plain.join(' ')+'」로 1280×720 썸네일을 만들었어요';});}
+['tx','bd','th','dk'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 유튜브 썸네일 만들기 https://baroapp.kr/apps/ytthumb/');};
+$('shareBtn').onclick=function(){BARO.share('유튜브 썸네일 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>

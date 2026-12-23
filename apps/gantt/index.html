@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>업무 일정표(간트 차트) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="업무 이름과 걸리는 날수만 한 줄씩 적으면 시작일부터 순서대로 날짜를 계산해 막대 일정표(간트 차트)를 그려 주고, 주말을 빼고 셀 수 있으며 전체 종료일을 알려 줍니다. 보고서에 붙일 표로 복사할 수 있습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/gantt/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="업무 일정표(간트 차트) 만들기 — 설치 없이 바로"><meta property="og:description" content="업무 이름과 걸리는 날수만 한 줄씩 적으면 시작일부터 순서대로 날짜를 계산해 막대 일정표(간트 차트)를 그려 주고, 주말을 빼고 셀 수 있으며 전체 종료일을 알려 줍니다. 보고서에 붙일 표로 복사할 수 있습니다."><meta property="og:url" content="https://baroapp.kr/apps/gantt/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "업무 일정표(간트 차트) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/gantt/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="gantt">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>업무 일정표(간트 차트) 만들기</h1><p>업무 이름과 걸리는 날수만 한 줄씩 적으면 시작일부터 순서대로 날짜를 계산해 막대 일정표(간트 차트)를 그려 주고, 주말을 빼고 셀 수 있으며 전체 종료일을 알려 줍니다. 보고서에 붙일 표로 복사할 수 있습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="st">프로젝트 시작일</label><input id="st" type="date"></div>
+<div class="field"><label for="wk">날짜 세는 법</label><select id="wk"><option value="1">주말(토·일) 빼고 영업일로</option><option value="0">달력 날짜 그대로</option></select></div></div>
+<div class="field"><label for="tx">업무 목록 (한 줄에 “업무, 일수”)</label><textarea id="tx" style="min-height:150px">기획·자료 조사, 3
+디자인 시안, 5
+개발, 10
+검수·수정, 3, 같이
+오픈 준비, 2</textarea><small>앞 업무가 끝나면 다음 업무가 시작돼요. 세 번째 칸에 “같이”를 쓰면 바로 앞 업무와 같은 날 시작, 날짜(2027-01-11)를 쓰면 그날 시작해요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">공휴일·대체공휴일은 자동으로 빼지 않습니다. 실제 일정은 팀원 휴가와 공휴일을 반영해 조정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+(function(){var t=new Date();$('st').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+function P(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function F(d){return (d.getMonth()+1)+'/'+d.getDate();}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function off(d){var x=new Date(d);while(WK&&(x.getDay()===0||x.getDay()===6))x.setDate(x.getDate()+1);return x;}
+function add(d,n){var x=new Date(d),c=1;x=off(x);while(c<n){x.setDate(x.getDate()+1);if(WK&&(x.getDay()===0||x.getDay()===6))continue;c++;}return x;}
+function nxt(d){var x=new Date(d);x.setDate(x.getDate()+1);return off(x);}
+var WK=true;
+function calc(){WK=$('wk').value==='1';var o=$('out'),sv=$('st').value;if(!sv){o.innerHTML='시작일을 골라 주세요.';window._r='';return;}
+var S0=off(P(sv)),T=[],cur=S0,prev=null,bad=[];
+$('tx').value.split('\n').forEach(function(l,li){l=l.trim();if(!l)return;var p=l.split(/[,，\t]/).map(function(s){return s.trim()});var n=Math.round(BARO.num(p[1]||''));if(!(n>0)||n>365){bad.push(li+1);return;}
+var s=cur;if(p[2]){if(p[2]==='같이'&&prev)s=prev.s;else if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(p[2]))s=off(P(p[2]));}
+var e=add(s,n);var t={n:p[0]||'업무',d:n,s:s,e:e};T.push(t);prev=t;cur=T.reduce(function(m,x){var q=nxt(x.e);return q>m?q:m},nxt(e));});
+if(!T.length){o.innerHTML='“업무, 일수” 형식으로 한 줄 이상 적어 주세요.';window._r='';return;}
+var mn=T.reduce(function(m,x){return x.s<m?x.s:m},T[0].s),mx=T.reduce(function(m,x){return x.e>m?x.e:m},T[0].e),span=Math.round((mx-mn)/86400000)+1;
+var bd=0,z=new Date(mn);while(z<=mx){if(!(z.getDay()===0||z.getDay()===6))bd++;z.setDate(z.getDate()+1);}
+var C=['#0F2347','#E5B324','#0F766E','#B91C1C','#1D4ED8','#EA580C'];
+var bars=T.map(function(t,i){var l=(t.s-mn)/86400000/span*100,w=(Math.round((t.e-t.s)/86400000)+1)/span*100;return '<tr><td style="white-space:nowrap"><b>'+BARO.esc(t.n)+'</b><br><small>'+F(t.s)+'~'+F(t.e)+' · '+t.d+'일</small></td><td style="width:62%;min-width:160px"><div style="position:relative;height:18px;background:#eef1f6;border-radius:4px"><div style="position:absolute;left:'+l.toFixed(2)+'%;width:'+w.toFixed(2)+'%;top:0;bottom:0;background:'+C[i%C.length]+';border-radius:4px"></div></div></td></tr>'}).join('');
+o.innerHTML='<div>'+T.length+'개 업무 · '+(WK?'영업일 기준':'달력 날짜 기준')+(bad.length?' · '+bad.join(',')+'번째 줄은 일수를 못 읽어 뺐어요':'')+'</div><div class="big">'+iso(mx)+' 끝 ('+span+'일, 영업일 '+bd+'일)</div>'+
+'<div style="overflow-x:auto"><table><tr><th>업무</th><th>'+F(mn)+' → '+F(mx)+'</th></tr>'+bars+'</table></div>'+
+'<p>공휴일은 따로 빼지 않으니 중간에 휴일이 있으면 그 업무 일수를 하루 늘려 주세요. 공휴일까지 세려면 <a href="/apps/workdays/">영업일 계산기</a>, 회의에서 정할 일은 <a href="/apps/agenda/">회의 안건지 만들기</a>, 매주 보고는 <a href="/apps/weekly/">주간 업무 보고 만들기</a>로 이어 가세요.</p>';
+window._r='프로젝트 일정: '+iso(S0)+' 시작 → '+iso(mx)+' 끝 ('+span+'일)\n'+T.map(function(t){return '- '+t.n+': '+iso(t.s)+' ~ '+iso(t.e)+' ('+t.d+'일)'}).join('\n');}
+['st','wk','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 업무 일정표(간트 차트) 만들기 https://baroapp.kr/apps/gantt/');};
+$('shareBtn').onclick=function(){BARO.share('업무 일정표(간트 차트) 만들기 — 바로앱',window._r);};
+})();
+</script>
+</body></html>
