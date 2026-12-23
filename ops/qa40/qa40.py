@@ -21,6 +21,12 @@ try:
     SHARED_V = re.search(r'gip-shared\.js\?v=(\d+)', (HERE.parent.parent / 'index.html').read_text(encoding='utf-8')).group(1)
 except Exception:
     SHARED_V = '30'
+# 2026-12-21 대표 지시로 '삶의 신호' 바로가기를 숨기는 동안(gip-shared.js HIDE_LS=true)은 우측 배너에서 그 1칸이 빠지는 것이 정상
+try:
+    HIDE_LS = bool(re.search(r'var HIDE_LS = true', (HERE.parent.parent / 'shared' / 'gip-shared.js').read_text(encoding='utf-8')))
+except Exception:
+    HIDE_LS = False
+N_QM = N_FAM - (1 if HIDE_LS else 0)
 HOMES.append(('중소기업 지원 포털', 'https://ceo100portal.kr/', []))  # 2026-12-20 포털 포함(우측 배너 수는 패밀리 홈 수 기준)
 N_HOMES = len(HOMES)
 VERIFIED = set(json.load(open(HERE / 'verified.json')))
@@ -215,7 +221,7 @@ def check_home(br, name, url, pnames, PIDS, R40):
     r.run('공용 스크립트(gip-shared) 연결', lambda: (any('gip-shared.js' in s for s in P['scripts']), ''))
     r.run(f'공용 스크립트 최신판(v={SHARED_V})', lambda: (any(f'gip-shared.js?v={SHARED_V}' in s for s in P['scripts']) or not any('gip-shared.js' in s for s in P['scripts']), [s.split('/')[-1] for s in P['scripts'] if 'gip-shared' in s][:1]))
     r.run('우측 홈 배너(PC) 표시', lambda: P['qmEl'])
-    r.run(f'우측 홈 배너 {N_FAM}개', lambda: (P['qm'] >= N_FAM, P['qm']))
+    r.run(f'우측 홈 배너 {N_FAM}개', lambda: (P['qm'] >= N_QM, P['qm']))
     r.run('AI 전화상담원 하단 배너', lambda: (is_cd or P['gcdB'], ''))
     r.run('AI 전화상담원 세로 배너(PC)', lambda: (is_cd or P['gcdS'], ''))
     r.run('그랜드 오픈 띠', lambda: (P['go'] or M['go'], ''))
