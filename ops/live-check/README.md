@@ -1,57 +1,57 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-23 11:57 KST
+- 점검 시각: 2026-12-23 12:31 KST
 - 공통 레이어: v1.43
-- 통과: **49 / 49**
+- 통과: **1 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ✅ | same | - |
-| https://www.gipax.kr/app/ | ✅ | skip | - |
-| https://intelcore.kr/ | ✅ | same | - |
-| https://intelcore.kr/qlens | ✅ | same | - |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
-| https://newsengineai.com/ | ✅ | same | - |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ✅ | same | - |
-| https://baroapp.kr/ | ✅ | same | - |
-| https://www.gipax.kr/margin/ | ✅ | skip | - |
-| https://kidsmoneyai.com/ | ✅ | same | - |
-| https://bojo24.co.kr/ | ✅ | same | - |
-| https://policyfund.co.kr/ | ✅ | same | - |
-| https://intelcore.kr/solo/ | ✅ | same | - |
-| https://bizauto.co.kr/ | ✅ | same | - |
-| https://www.gipax.kr/ | ✅ | same | - |
-| https://www.gipax.kr/agentbuild | ✅ | same | - |
-| https://www.gipax.kr/content | ✅ | same | - |
-| https://www.gipax.kr/creator | ✅ | same | - |
-| https://www.gipax.kr/meditour | ✅ | same | - |
+| https://globalinvestpartner.com/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 · 390px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/app/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://intelcore.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://intelcore.kr/qlens | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://newsengineai.com/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://baroapp.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/margin/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://kidsmoneyai.com/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://bojo24.co.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://policyfund.co.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://intelcore.kr/solo/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://bizauto.co.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/agentbuild | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/content | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/creator | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/meditour | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
 | https://www.gipax.kr/lifesignal/ | ✅ | same | - |
-| https://www.gipax.kr/kbeauty | ✅ | same | - |
-| https://www.gipax.kr/dub | ✅ | same | - |
-| https://matgimai.com/ | ✅ | same | - |
-| https://gipguard.kr/ | ✅ | same | - |
-| https://bizauto.co.kr/#webmall | ✅ | skip | - |
-| https://www.gipax.kr/kwave/ | ✅ | same | - |
-| https://www.gipax.kr/hellawyer/ | ✅ | skip | - |
-| https://www.gipax.kr/tax/ | ✅ | skip | - |
-| https://www.gipax.kr/insa/ | ✅ | skip | - |
-| https://www.gipax.kr/baddon/ | ✅ | skip | - |
-| https://www.gipax.kr/jodal/ | ✅ | skip | - |
-| https://www.gipax.kr/academy/ | ✅ | skip | - |
-| https://www.gipax.kr/challenge/ | ✅ | skip | - |
-| https://www.gipax.kr/brand100/ | ✅ | skip | - |
-| https://www.gipax.kr/landpension/ | ✅ | skip | - |
-| https://www.gipax.kr/npl/ | ✅ | skip | - |
-| https://www.gipax.kr/auction/ | ✅ | skip | - |
-| https://www.gipax.kr/landplan/ | ✅ | skip | - |
-| https://www.gipax.kr/safety/ | ✅ | skip | - |
-| https://www.gipax.kr/together/ | ✅ | skip | - |
-| https://www.gipax.kr/stock/ | ✅ | skip | - |
-| https://www.gipax.kr/halfday/ | ✅ | skip | - |
-| https://www.gipax.kr/export/ | ✅ | skip | - |
-| https://www.gipax.kr/review/ | ✅ | skip | - |
-| https://www.gipax.kr/ieum/ | ✅ | skip | - |
-| https://www.gipax.kr/ceoclass/ | ✅ | skip | - |
-| https://www.gipax.kr/calldesk/ | ✅ | skip | - |
-| https://www.gipax.kr/growth/ | ✅ | skip | - |
-| https://www.fingame.kr/ | ✅ | same | - |
+| https://www.gipax.kr/kbeauty | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/dub | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://matgimai.com/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://gipguard.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://bizauto.co.kr/#webmall | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/kwave/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/hellawyer/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/tax/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/insa/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/baddon/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/jodal/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/academy/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/challenge/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/brand100/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/landpension/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/npl/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/auction/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/landplan/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/safety/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/together/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/stock/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/halfday/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/export/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/review/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/ieum/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/ceoclass/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/calldesk/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 1280px 우측 레일 46/47 · 390px 안내 데스크 배너 46/47 · 390px 우측 레일 46/47 |
+| https://www.gipax.kr/growth/ | ❌ | skip | 1280px 안내 데스크 배너 46/47 · 390px 안내 데스크 배너 46/47 |
+| https://www.fingame.kr/ | ❌ | same | 1280px 안내 데스크 배너 46/47 · 390px 안내 데스크 배너 46/47 |
