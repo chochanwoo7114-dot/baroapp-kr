@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23 18:47 KST",
+ "checkedAt": "2026-12-23 19:49 KST",
  "sharedVersion": "1.43",
  "pass": 1,
  "total": 49,
@@ -43,17 +43,11 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [
-      [
-       6742,
-       138
-      ]
-     ],
+     "gaps": [],
      "errors": [],
      "fails": [
       "안내 데스크 배너 46/47",
-      "우측 레일 46/47",
-      "빈 간격 3cm 초과 1곳"
+      "우측 레일 46/47"
      ]
     }
    ],
@@ -66,8 +60,7 @@
     "1280px 안내 데스크 배너 46/47",
     "1280px 우측 레일 46/47",
     "390px 안내 데스크 배너 46/47",
-    "390px 우측 레일 46/47",
-    "390px 빈 간격 3cm 초과 1곳"
+    "390px 우측 레일 46/47"
    ]
   },
   {
@@ -835,8 +828,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "10ee7faee733",
-    "live": "10ee7faee733"
+    "raw": "826294775ae3",
+    "live": "826294775ae3"
    },
    "views": [
     {
@@ -1071,8 +1064,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "909938b93651",
-    "live": "909938b93651"
+    "raw": "f239bedd72df",
+    "live": "f239bedd72df"
    },
    "views": [
     {
@@ -1178,8 +1171,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "95bf88d850db",
-    "live": "95bf88d850db"
+    "raw": "147b334fdc06",
+    "live": "147b334fdc06"
    },
    "views": [
     {
@@ -1237,8 +1230,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "ae2e5de00aaf",
-    "live": "ae2e5de00aaf"
+    "raw": "e774a5eebe09",
+    "live": "e774a5eebe09"
    },
    "views": [
     {
