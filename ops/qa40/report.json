@@ -388,22 +388,9 @@
   {
    "name": "일하며 돌봄",
    "url": "https://www.gipax.kr/workcare/",
-   "pass": 98,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 36,
-     "name": "깨진 이미지 없음(PC)",
-     "ok": false,
-     "info": "['https://www.gipax.kr/workcare/mark.svg?v=2']"
-    },
-    {
-     "n": 37,
-     "name": "깨진 이미지 없음(휴대폰)",
-     "ok": false,
-     "info": "['https://www.gipax.kr/workcare/mark.svg?v=2']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "돌봄센터 도우미",
@@ -497,10 +484,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-25 02:27 KST",
+ "at": "2026-12-25 08:38 KST",
  "mode": "live",
- "pass": 6898,
+ "pass": 6900,
  "total": 6900,
- "fail": 2,
+ "fail": 0,
  "missing": []
 }

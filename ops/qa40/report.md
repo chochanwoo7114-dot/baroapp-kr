@@ -1,6 +1,6 @@
-# GIP 69개 홈 검증 100 — 2026-12-25 02:27 KST (live)
+# GIP 69개 홈 검증 100 — 2026-12-25 08:38 KST (live)
 
-통과 6898/6900 · 실패 2
+통과 6900/6900 · 실패 0
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -59,7 +59,7 @@
 | [시니어 배움터](https://www.gipax.kr/baeum/) | 100/100 | - |
 | [집 고쳐 살기](https://www.gipax.kr/safehome/) | 100/100 | - |
 | [돌봄 가족 지원](https://www.gipax.kr/carer/) | 100/100 | - |
-| [일하며 돌봄](https://www.gipax.kr/workcare/) | 98/100 | 36. 깨진 이미지 없음(PC) (['https://www.gipax.kr/workcare/mark.svg?v=2']); 37. 깨진 이미지 없음(휴대폰) (['https://www.gipax.kr/workcare/mark.svg?v=2']) |
+| [일하며 돌봄](https://www.gipax.kr/workcare/) | 100/100 | - |
 | [돌봄센터 도우미](https://www.gipax.kr/carecenter/) | 100/100 | - |
 | [기준지킴](https://www.gipax.kr/rulekeep/) | 100/100 | - |
 | [공공 AI 이음](https://www.gipax.kr/govai/) | 100/100 | - |
