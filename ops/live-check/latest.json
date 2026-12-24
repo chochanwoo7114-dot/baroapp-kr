@@ -1,15 +1,17 @@
 {
- "checkedAt": "2026-12-25 07:17 KST",
+ "checkedAt": "2026-12-25 08:16 KST",
  "sharedVersion": "1.43",
- "pass": 41,
+ "pass": 48,
  "total": 49,
  "results": [
   {
    "url": "https://globalinvestpartner.com/",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "globalinvestpartner-com",
-    "path": "index.html"
+    "path": "index.html",
+    "raw": "640f99b6f24c",
+    "live": "640f99b6f24c"
    },
    "views": [
     {
@@ -47,10 +49,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -99,9 +99,11 @@
   {
    "url": "https://intelcore.kr/",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "intelcore-kr",
-    "path": "index.html"
+    "path": "index.html",
+    "raw": "a47874f75a6f",
+    "live": "a47874f75a6f"
    },
    "views": [
     {
@@ -139,10 +141,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://intelcore.kr/qlens",
@@ -195,9 +195,11 @@
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "gip-reserve",
-    "path": "index.html"
+    "path": "index.html",
+    "raw": "6a54593fb8dc",
+    "live": "6a54593fb8dc"
    },
    "views": [
     {
@@ -235,10 +237,8 @@
     "total": 1,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://newsengineai.com/",
@@ -339,9 +339,11 @@
   {
    "url": "https://baroapp.kr/",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "baroapp-kr",
-    "path": "index.html"
+    "path": "index.html",
+    "raw": "d891e7387d89",
+    "live": "d891e7387d89"
    },
    "views": [
     {
@@ -379,10 +381,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/margin/",
@@ -527,9 +527,11 @@
   {
    "url": "https://policyfund.co.kr/",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "policyfund-co-kr",
-    "path": "index.html"
+    "path": "index.html",
+    "raw": "5d88cfcafd5d",
+    "live": "5d88cfcafd5d"
    },
    "views": [
     {
@@ -567,10 +569,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://intelcore.kr/solo/",
@@ -863,9 +863,11 @@
   {
    "url": "https://www.gipax.kr/meditour",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "gipax-kr",
-    "path": "meditour.html"
+    "path": "meditour.html",
+    "raw": "f239bedd72df",
+    "live": "f239bedd72df"
    },
    "views": [
     {
@@ -903,17 +905,17 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/lifesignal/",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "gipax-kr",
-    "path": "lifesignal/index.html"
+    "path": "lifesignal/index.html",
+    "raw": "35a6d90693f0",
+    "live": "35a6d90693f0"
    },
    "views": [
     {
@@ -951,17 +953,17 @@
     "total": 16,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/kbeauty",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "gipax-kr",
-    "path": "kbeauty.html"
+    "path": "kbeauty.html",
+    "raw": "d66e2f27cd62",
+    "live": "d66e2f27cd62"
    },
    "views": [
     {
@@ -999,10 +1001,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "라이브 또는 원본 조회 실패"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/dub",
@@ -1565,9 +1565,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "100년 브랜드 공방 — 원가 8만 원 가방이 수백만 원에 팔리는 이유 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       24428,
+       372
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -1589,8 +1596,10 @@
     "total": 7,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/landpension/",
