@@ -39,9 +39,9 @@ var vat=Math.round(sum*0.1),d=new Date();
 $('out').innerHTML='<div style="text-align:center;font-size:24px;font-weight:900;letter-spacing:.3em">견 적 서</div><div>'+BARO.esc($('C').value)+'<br>작성일 '+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' · 발신 '+BARO.esc($('F').value)+'</div><table><tr><th>품목</th><th>수량</th><th>단가</th><th>금액</th></tr>'+rows+'<tr><td colspan="3">공급가액</td><td>'+BARO.won(sum)+'</td></tr><tr><td colspan="3">부가세</td><td>'+BARO.won(vat)+'</td></tr><tr><td colspan="3"><b>합계</b></td><td><b>'+BARO.won(sum+vat)+'</b></td></tr></table>';
 window._r='견적 합계 '+BARO.won(sum+vat)+' (부가세 포함)';}
 ['F','C'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('pr').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast('팝업이 막혔어요');return;}w.document.write('<html><head><meta charset=utf-8><title>견적서</title><style>body{font-family:sans-serif;padding:40px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:8px}</style></head><body>'+$('out').innerHTML+'<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>');w.document.close();w.focus();w.print();};
+$('pr').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast('팝업이 막혔어요');return;}w.document.write('<html><head><meta charset=utf-8><title>견적서</title><style>body{font-family:sans-serif;padding:40px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:8px}</style></head><body>'+$('out').innerHTML+'</body></html>');w.document.close();w.focus();w.print();};
 $('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 견적서 만들기 https://baroapp.kr/apps/quote/');};
 $('shareBtn').onclick=function(){BARO.share('견적서 만들기 — 바로앱',window._r);};
 })();
 </script>
-</body></html>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>
