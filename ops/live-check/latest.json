@@ -1,17 +1,15 @@
 {
- "checkedAt": "2026-12-25 06:11 KST",
+ "checkedAt": "2026-12-25 07:17 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 41,
  "total": 49,
  "results": [
   {
    "url": "https://globalinvestpartner.com/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "globalinvestpartner-com",
-    "path": "index.html",
-    "raw": "640f99b6f24c",
-    "live": "640f99b6f24c"
+    "path": "index.html"
    },
    "views": [
     {
@@ -49,8 +47,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -99,11 +99,9 @@
   {
    "url": "https://intelcore.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "intelcore-kr",
-    "path": "index.html",
-    "raw": "a47874f75a6f",
-    "live": "a47874f75a6f"
+    "path": "index.html"
    },
    "views": [
     {
@@ -141,8 +139,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://intelcore.kr/qlens",
@@ -195,11 +195,9 @@
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gip-reserve",
-    "path": "index.html",
-    "raw": "979d3c562643",
-    "live": "979d3c562643"
+    "path": "index.html"
    },
    "views": [
     {
@@ -237,8 +235,10 @@
     "total": 1,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://newsengineai.com/",
@@ -294,8 +294,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "979d3c562643",
-    "live": "979d3c562643"
+    "raw": "6a54593fb8dc",
+    "live": "6a54593fb8dc"
    },
    "views": [
     {
@@ -339,11 +339,9 @@
   {
    "url": "https://baroapp.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "baroapp-kr",
-    "path": "index.html",
-    "raw": "46fe0770fcbb",
-    "live": "46fe0770fcbb"
+    "path": "index.html"
    },
    "views": [
     {
@@ -381,8 +379,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/margin/",
@@ -527,11 +527,9 @@
   {
    "url": "https://policyfund.co.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "policyfund-co-kr",
-    "path": "index.html",
-    "raw": "5d88cfcafd5d",
-    "live": "5d88cfcafd5d"
+    "path": "index.html"
    },
    "views": [
     {
@@ -569,8 +567,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://intelcore.kr/solo/",
@@ -863,11 +863,9 @@
   {
    "url": "https://www.gipax.kr/meditour",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "meditour.html",
-    "raw": "f239bedd72df",
-    "live": "f239bedd72df"
+    "path": "meditour.html"
    },
    "views": [
     {
@@ -905,17 +903,17 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/lifesignal/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "lifesignal/index.html",
-    "raw": "35a6d90693f0",
-    "live": "35a6d90693f0"
+    "path": "lifesignal/index.html"
    },
    "views": [
     {
@@ -953,17 +951,17 @@
     "total": 16,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kbeauty",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "kbeauty.html",
-    "raw": "d66e2f27cd62",
-    "live": "d66e2f27cd62"
+    "path": "kbeauty.html"
    },
    "views": [
     {
@@ -1001,8 +999,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/dub",
@@ -2214,8 +2214,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "f508b07f6539",
-    "live": "f508b07f6539"
+    "raw": "7d0528f07a08",
+    "live": "7d0528f07a08"
    },
    "views": [
     {

@@ -1,32 +1,32 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-25 06:11 KST
+- 점검 시각: 2026-12-25 07:17 KST
 - 공통 레이어: v1.43
-- 통과: **49 / 49**
+- 통과: **41 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ✅ | same | - |
+| https://globalinvestpartner.com/ | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
 | https://www.gipax.kr/app/ | ✅ | skip | - |
-| https://intelcore.kr/ | ✅ | same | - |
+| https://intelcore.kr/ | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
 | https://intelcore.kr/qlens | ✅ | same | - |
-| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
+| https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
 | https://newsengineai.com/ | ✅ | same | - |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어 | ✅ | same | - |
-| https://baroapp.kr/ | ✅ | same | - |
+| https://baroapp.kr/ | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
 | https://www.gipax.kr/margin/ | ✅ | skip | - |
 | https://kidsmoneyai.com/ | ✅ | same | - |
 | https://bojo24.co.kr/ | ✅ | same | - |
-| https://policyfund.co.kr/ | ✅ | same | - |
+| https://policyfund.co.kr/ | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
 | https://intelcore.kr/solo/ | ✅ | same | - |
 | https://bizauto.co.kr/ | ✅ | same | - |
 | https://www.gipax.kr/ | ✅ | same | - |
 | https://www.gipax.kr/agentbuild | ✅ | same | - |
 | https://www.gipax.kr/content | ✅ | same | - |
 | https://www.gipax.kr/creator | ✅ | same | - |
-| https://www.gipax.kr/meditour | ✅ | same | - |
-| https://www.gipax.kr/lifesignal/ | ✅ | same | - |
-| https://www.gipax.kr/kbeauty | ✅ | same | - |
+| https://www.gipax.kr/meditour | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
+| https://www.gipax.kr/lifesignal/ | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
+| https://www.gipax.kr/kbeauty | ❌ | unreachable | 라이브 또는 원본 조회 실패 |
 | https://www.gipax.kr/dub | ✅ | same | - |
 | https://matgimai.com/ | ✅ | same | - |
 | https://gipguard.kr/ | ✅ | same | - |
