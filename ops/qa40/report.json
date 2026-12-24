@@ -164,9 +164,16 @@
   {
    "name": "GIP 보안관",
    "url": "https://gipguard.kr/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 27,
+     "name": "'무료 미끼' 표기 없음",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "AI 웹스튜디오",
@@ -484,10 +491,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-24 11:56 KST",
+ "at": "2026-12-24 20:39 KST",
  "mode": "live",
- "pass": 6900,
+ "pass": 6899,
  "total": 6900,
- "fail": 0,
+ "fail": 1,
  "missing": []
 }

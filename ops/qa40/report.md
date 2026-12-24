@@ -1,6 +1,6 @@
-# GIP 69개 홈 검증 100 — 2026-12-24 11:56 KST (live)
+# GIP 69개 홈 검증 100 — 2026-12-24 20:39 KST (live)
 
-통과 6900/6900 · 실패 0
+통과 6899/6900 · 실패 1
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -27,7 +27,7 @@
 | [뷰티수출관](https://www.gipax.kr/kbeauty) | 100/100 | - |
 | [다국어 영상](https://www.gipax.kr/dub) | 100/100 | - |
 | [맡김](https://matgimai.com/) | 100/100 | - |
-| [GIP 보안관](https://gipguard.kr/) | 100/100 | - |
+| [GIP 보안관](https://gipguard.kr/) | 99/100 | 27. '무료 미끼' 표기 없음 |
 | [AI 웹스튜디오](https://bizauto.co.kr/#webmall) | 100/100 | - |
 | [한류지금](https://www.gipax.kr/kwave/) | 100/100 | - |
 | [헬로법](https://www.gipax.kr/hellawyer/) | 100/100 | - |
