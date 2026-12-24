@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24 12:15 KST",
+ "checkedAt": "2026-12-24 15:27 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "2c38f6be1a43",
-    "live": "2c38f6be1a43"
+    "raw": "46fe0770fcbb",
+    "live": "46fe0770fcbb"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "2ac9cf292dce",
-    "live": "2ac9cf292dce"
+    "raw": "2182cc1f4105",
+    "live": "2182cc1f4105"
    },
    "views": [
     {
