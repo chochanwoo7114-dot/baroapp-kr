@@ -3,6 +3,7 @@
    ② 오류 알림: 스크립트 오류·안 뜬 그림의 '파일 이름과 줄 번호'만 GA4(gip_bug)로 셈 — 손님이 쓴 내용은 보내지 않음
    ③ 상품 목록: 홈의 상품 목록에 무료 상품 「버그 퇴치 프로그램」 한 칸
    ④ 해킹 지킴  ⑤ 빠진 필수 안내 채우기  (가벼운 화면은 data-gip-bug="lite" 로 부름)
+   화면마다 고르기(data-gip-set): guard=지킴이만 켜고 안내 줄·알림창·방문 통계는 넣지 않음, frame=남의 누리집 안에 붙여 쓰게 둠, embed=주소에 ?embed=1 이 있을 때만 붙여 쓰게 둠, nopop=모집 알림창만 띄우지 않음
    끄기: window.GIP_BUG_OFF=1 또는 아래 OFF 에 경로 추가 */
 (function () {
   if (window.__gipBug || window.GIP_BUG_OFF) return; window.__gipBug = 1;
@@ -20,13 +21,16 @@
   }, true);
 
   /* ④ 해킹 지킴 (2026-12-23): 낯선 프로그램이 끼어들면 알리고, 다른 사이트가 우리 화면을 몰래 덮어씌우면 가린다 */
-  var ME = D.currentScript || D.querySelector('script[data-gip-bug]'), LITE = ME && ME.getAttribute('data-gip-bug') === 'lite';
+  var ME = D.currentScript || D.querySelector('script[data-gip-bug]'), LITE = ME && ME.getAttribute('data-gip-bug') === 'lite', SET = LITE && ME.getAttribute('data-gip-set') || '';
+  var EMB = window.top !== window.self && (/\bframe\b/.test(SET) || /\bembed\b/.test(SET) && /[?&]embed=1(&|$)/.test(location.search)), GUARD = /\bguard\b/.test(SET) || EMB;
+  if (GUARD) window.__gipBr = window.__gipCr = 1;
+  if (/\bnopop\b/.test(SET)) window.__gipBr = 1;
   var OURS = /^(?:[\w-]+\.)*(?:gipax\.kr|baroapp\.kr|matgimai\.com|intelcore\.kr|globalinvestpartner\.com|bizauto\.co\.kr|policyfund\.co\.kr|bojo24\.co\.kr|newsengineai\.com|kidsmoneyai\.com|gipguard\.kr|fingame\.kr|ceo100portal\.(?:com|kr)|hellolaw\.kr|chochanwoo7114-dot\.github\.io|claude\.ai|claudeusercontent\.com|localhost)$/;
   var KNOWN = /^(?:[\w-]+\.)*(?:googletagmanager\.com|google-analytics\.com|googleapis\.com|gstatic\.com|google\.com|google\.co\.kr|googlesyndication\.com|doubleclick\.net|jsdelivr\.net|cloudflare\.com|unpkg\.com|tosspayments\.com|youtube(?:-nocookie)?\.com|ytimg\.com|coupang\.com|coupangcdn\.com|kakaocdn\.net|kakao\.com|daumcdn\.net|elevenlabs\.io)$/;
   function odd(n) { if (!n || n.tagName !== 'SCRIPT' && n.tagName !== 'IFRAME' || !n.src) return; try { var u = new URL(n.src, location.href); if (/^https?:$/.test(u.protocol) && !OURS.test(u.hostname) && !KNOWN.test(u.hostname)) ev('foreign', u.hostname, 0); } catch (e) {} }
   try { new MutationObserver(function (L) { L.forEach(function (m) { [].forEach.call(m.addedNodes, odd); }); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (e) {}
   try {
-    if (window.top !== window.self) {
+    if (window.top !== window.self && !EMB) {
       var o = location.ancestorOrigins && location.ancestorOrigins[0] || D.referrer, h = o ? new URL(o).hostname : '';
       if (h && !OURS.test(h) && !KNOWN.test(h)) {
         ev('framed', h, 0);
@@ -50,10 +54,11 @@
     if (f && f.parentNode) f.parentNode.insertBefore(b, f.nextSibling); else D.body.appendChild(b);
   }
   /* 공용 묶음이 없는 가벼운 화면: 방문 통계도 여기서 켠다(거부한 사람과 민감한 화면은 제외) */
-  if (LITE && !window.__gipGA && !/localhost|127\.0\.0\.1/.test(H)) try {
+  if (LITE && !GUARD && !window.__gipGA && !/localhost|127\.0\.0\.1/.test(H)) try {
     if (localStorage.getItem('gip-noga') !== '1') { window.__gipGA = 1; window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', 'G-CY7PNZ2CKK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
       var gs = D.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-CY7PNZ2CKK'; D.head.appendChild(gs); }
   } catch (e) {}
+  if (GUARD) return;
   var lt = function () { setTimeout(legal, LITE ? 60 : 200); }; D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', lt) : lt();
   /* ⑥ 맨 위 한 줄 (대표 지시 2026-12-23): 첫 박스가 이미 있는 홈은 gip-renew.js 가 넣는다. 긴급 신고 화면, 심사·결제 화면, 설치한 앱에는 넣지 않는다 */
   function top1(n) {
