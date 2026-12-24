@@ -99,7 +99,7 @@
 })();
 
 /* 지역 본부장 관심 등록 알림창 (주요 홈 첫 화면만, 2026-12-23) */
-(function () { try { if (window.__gipBr || document.querySelector('script[data-gip-br]')) return; if (!/^(www\.)?(gipax\.kr|globalinvestpartner\.com|bizauto\.co\.kr|matgimai\.com|baroapp\.kr|policyfund\.co\.kr)$/.test(location.hostname) || !/^\/((biz|app|forms)\/)?(index\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/gip-branch.js?v=7'; s.async = true; s.setAttribute('data-gip-br', '1'); document.head.appendChild(s); } catch (e) {} })();
+(function () { try { if (window.__gipBr || document.querySelector('script[data-gip-br]')) return; if (!/^(www\.)?(gipax\.kr|globalinvestpartner\.com|bizauto\.co\.kr|matgimai\.com|baroapp\.kr|policyfund\.co\.kr)$/.test(location.hostname) || !/^\/((biz|app|forms)\/)?(index\.html)?$/.test(location.pathname)) return; var s = document.createElement('script'); s.src = 'https://baroapp.kr/shared/gip-branch.js?v=8'; s.async = true; s.setAttribute('data-gip-br', '1'); document.head.appendChild(s); } catch (e) {} })();
 
 /* 양식·서식 저작권 표기 (모든 양식 홈 하단, 2026-12-23). 빼는 화면: 결제, 로그인, 지역 본부장. 손님이 인쇄하는 문서에는 찍히지 않음 */
 (function () { try {
