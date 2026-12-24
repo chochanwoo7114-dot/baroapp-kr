@@ -185,7 +185,9 @@ def check_home(br, name, url, pnames, PIDS, R40):
     r.run('빈 값 표시 없음(undefined·NaN·[object)', lambda: (not re.search(r'\bundefined\b|\bNaN\b|\[object |\{\{', txt), re.findall(r'.{0,15}(?:undefined|NaN|\[object |\{\{).{0,10}', txt)[:2]))
     r.run('작성 중 표시 없음(TODO·lorem)', lambda: (not re.search(r'TODO|FIXME|lorem ipsum|여기에 입력', txt, re.I), ''))
     r.run('금지 표현 없음', lambda: (not [b for b in BANNED if b in txt], [b for b in BANNED if b in txt]))
-    r.run("'무료 미끼' 표기 없음", lambda: ('미끼' not in txt, ''))
+    # 보안 교육 문구(피싱·스미싱·사기 수법 설명의 '미끼')는 제외하고, 마케팅성 '미끼'만 잡는다
+    bait_txt = re.sub(r'(?:피싱|스미싱|사기|대출)\s*미끼|미끼로\s*한\s*문자', '', txt)
+    r.run("'무료 미끼' 표기 없음", lambda: ('미끼' not in bait_txt, re.findall(r'.{0,12}미끼.{0,8}', bait_txt)[:2]))
     r.run('내부 작업 기록 없음', lambda: (not [b for b in INTERNAL if b in txt], [b for b in INTERNAL if b in txt]))
     r.run(f'홈 개수 표기 최신({N_HOMES}개)', lambda: (not re.search(r'\b(2[4-9]|3[0-9])\s*개\s*홈|\b(2[4-9]|3[0-9])곳\s*통합|GIP\s*(2[4-9]|3[0-9])\b', txt), re.findall(r'.{0,8}(?:\b(?:2[4-9]|3[0-9])\s*개\s*홈|GIP\s*(?:2[4-9]|3[0-9])\b).{0,8}', txt)[:2]))
     def past_due():
