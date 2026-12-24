@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-24 15:27 KST",
+ "checkedAt": "2026-12-24 19:18 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -40,17 +40,26 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [],
+     "gaps": [
+      [
+       33303,
+       457
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -198,8 +207,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "0741dcf82dbb",
-    "live": "0741dcf82dbb"
+    "raw": "979d3c562643",
+    "live": "979d3c562643"
    },
    "views": [
     {
@@ -294,8 +303,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "0741dcf82dbb",
-    "live": "0741dcf82dbb"
+    "raw": "979d3c562643",
+    "live": "979d3c562643"
    },
    "views": [
     {
@@ -626,8 +635,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "9636f7402b8d",
-    "live": "9636f7402b8d"
+    "raw": "10860e4cafa4",
+    "live": "10860e4cafa4"
    },
    "views": [
     {
@@ -1106,8 +1115,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "9d316b8c6daf",
-    "live": "9d316b8c6daf"
+    "raw": "01a087cfbf8b",
+    "live": "01a087cfbf8b"
    },
    "views": [
     {
@@ -2214,8 +2223,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "998a6cd34462",
-    "live": "998a6cd34462"
+    "raw": "f508b07f6539",
+    "live": "f508b07f6539"
    },
    "views": [
     {
