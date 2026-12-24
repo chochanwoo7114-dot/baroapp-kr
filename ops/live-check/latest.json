@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-24 11:41 KST",
+ "checkedAt": "2026-12-24 12:15 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -962,8 +962,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "147b334fdc06",
-    "live": "147b334fdc06"
+    "raw": "d66e2f27cd62",
+    "live": "d66e2f27cd62"
    },
    "views": [
     {
@@ -1712,26 +1712,17 @@
      "overflow": false,
      "ovEl": [],
      "title": "경공매 최저가 내비 — 온비드와 법원 경매에서 싼 물건 찾는 법 | GIP",
-     "gaps": [
-      [
-       33240,
-       520
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 6,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/landplan/",
