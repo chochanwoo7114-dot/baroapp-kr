@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-24 08:27 KST
+- 점검 시각: 2026-12-24 11:41 KST
 - 공통 레이어: v1.43
-- 통과: **49 / 49**
+- 통과: **48 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -42,7 +42,7 @@
 | https://www.gipax.kr/brand100/ | ✅ | skip | - |
 | https://www.gipax.kr/landpension/ | ✅ | skip | - |
 | https://www.gipax.kr/npl/ | ✅ | skip | - |
-| https://www.gipax.kr/auction/ | ✅ | skip | - |
+| https://www.gipax.kr/auction/ | ❌ | skip | 390px 빈 간격 3cm 초과 1곳 |
 | https://www.gipax.kr/landplan/ | ✅ | skip | - |
 | https://www.gipax.kr/safety/ | ✅ | skip | - |
 | https://www.gipax.kr/together/ | ✅ | skip | - |
