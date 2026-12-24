@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>적금·예금 중도해지 손해 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="가입한 적금·예금의 약정 금리와 기간, 지금까지 지난 개월 수, 중도해지 때 적용되는 금리를 넣으면 지금 깨면 받는 이자와 만기까지 두면 받는 이자를 세후로 비교해 얼마를 손해 보는지 알려 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/savecancel/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="적금·예금 중도해지 손해 계산기 — 설치 없이 바로"><meta property="og:description" content="가입한 적금·예금의 약정 금리와 기간, 지금까지 지난 개월 수, 중도해지 때 적용되는 금리를 넣으면 지금 깨면 받는 이자와 만기까지 두면 받는 이자를 세후로 비교해 얼마를 손해 보는지 알려 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/savecancel/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "적금·예금 중도해지 손해 계산기 — 바로앱", "url": "https://baroapp.kr/apps/savecancel/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="savecancel">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>적금·예금 중도해지 손해 계산기</h1><p>가입한 적금·예금의 약정 금리와 기간, 지금까지 지난 개월 수, 중도해지 때 적용되는 금리를 넣으면 지금 깨면 받는 이자와 만기까지 두면 받는 이자를 세후로 비교해 얼마를 손해 보는지 알려 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="chips" id="tp"><button type="button" class="chip" data-t="s" aria-pressed="true">적금(매달 넣기)</button><button type="button" class="chip" data-t="d" aria-pressed="false">예금(한 번에 넣기)</button></div>
+<div class="row2" style="margin-top:12px"><div class="field"><label for="am" id="aml">매달 넣는 돈(원)</label><input id="am" inputmode="numeric" value="500,000"></div>
+<div class="field"><label for="rt">약정 금리(연 %, 세전)</label><input id="rt" inputmode="decimal" value="4"></div></div>
+<div class="row2"><div class="field"><label for="tm">가입 기간(개월)</label><input id="tm" inputmode="numeric" value="12"></div>
+<div class="field"><label for="el">지금까지 지난 기간(개월)</label><input id="el" inputmode="numeric" value="6"></div></div>
+<div class="row2"><div class="field"><label for="cr">중도해지 때 적용 금리(연 %)</label><input id="cr" inputmode="decimal" value="1"><small>기본값은 계산 예시예요. 상품설명서의 ‘중도해지 이율’을 넣으세요.</small></div>
+<div class="field"><label><input type="checkbox" id="tx" checked style="width:auto"> 이자소득세 15.4% 빼고 보기</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 단리 계산 예시이며 특정 상품 가입·해지 권유가 아닙니다. 실제 중도해지 이율은 상품마다 기간별로 다르게 정해져 있으니 상품설명서와 은행에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var T='s';
+function interest(t,a,r,m){return t==='s'?a*r/12*m*(m+1)/2:a*r/12*m;}
+function calc(){var a=Math.max(0,BARO.num($('am').value)),r=Math.max(0,BARO.num($('rt').value))/100,n=Math.max(1,Math.round(BARO.num($('tm').value))),k=Math.max(0,Math.round(BARO.num($('el').value))),c=Math.max(0,BARO.num($('cr').value))/100,f=$('tx').checked?0.846:1,o=$('out');
+if(!a){o.innerHTML='금액을 넣어 주세요.';window._r='';return;}
+if(k>=n){o.innerHTML='<div class="big">이미 만기예요</div><div>지난 기간이 가입 기간 이상이면 약정 금리 이자를 모두 받을 수 있어요.</div>';window._r='이미 만기';return;}
+var pin=T==='s'?a*k:a,pfull=T==='s'?a*n:a,ic=interest(T,a,c,k)*f,im=interest(T,a,r,n)*f,loss=im-ic,left=n-k,gain=T==='s'?interest(T,a,r,n)*f-interest(T,a,r,k)*f:0;
+o.innerHTML='<div>지금 해지하면 받는 이자'+(f<1?'(세후)':'')+'</div><div class="big">'+BARO.won(ic)+'</div>'+
+'<table><tr><th>구분</th><th>넣은 돈</th><th>이자'+(f<1?'(세후)':'')+'</th></tr>'+
+'<tr><td>지금('+k+'개월) 해지</td><td>'+BARO.won(pin)+'</td><td>'+BARO.won(ic)+'</td></tr>'+
+'<tr><td>만기('+n+'개월)까지 유지</td><td>'+BARO.won(pfull)+'</td><td>'+BARO.won(im)+'</td></tr></table>'+
+'<p><b>깨면 덜 받는 이자: '+BARO.won(loss)+'</b> · 만기까지 '+left+'개월 남았어요.'+(T==='s'?' (만기까지 남은 '+left+'번 더 넣는다는 가정)':'')+'</p>'+
+'<p>급한 돈이 필요하다면 해지 전에 가입 은행에 <b>예·적금 담보대출</b>이나 <b>일부 해지</b>가 되는지 먼저 물어보세요. 금리는 은행마다 달라요. 다음 목돈 계획은 <a href="/apps/windmill/">예금 풍차돌리기 계산기</a>, 비상금 크기는 <a href="/apps/emergency/">비상금 목표 계산기</a>로 정해 보세요.</p>';
+window._r=k+'개월 만에 깨면 이자 '+BARO.won(ic)+', 만기까지 두면 '+BARO.won(im)+' — '+BARO.won(loss)+' 차이';}
+$('tp').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;T=x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});$('aml').textContent=T==='s'?'매달 넣는 돈(원)':'맡긴 돈(원)';if(T==='d'&&BARO.num($('am').value)<1000000)$('am').value='10,000,000';calc();};
+['am','rt','tm','el','cr','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 적금·예금 중도해지 손해 계산기 https://baroapp.kr/apps/savecancel/');};
+$('shareBtn').onclick=function(){BARO.share('적금·예금 중도해지 손해 계산기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

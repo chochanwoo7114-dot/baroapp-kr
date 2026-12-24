@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공문(협조 요청 공문) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="보내는 기관·회사, 받는 곳, 제목, 요청 내용과 붙임 파일을 넣으면 1. 가. 순서 항목 번호와 ‘끝.’ 표시, 발신 명의·시행 번호·담당자 칸까지 갖춘 공문 초안을 만들어 복사하거나 인쇄·PDF로 저장할 수 있게 해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/gongmun/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="공문(협조 요청 공문) 만들기 — 설치 없이 바로"><meta property="og:description" content="보내는 기관·회사, 받는 곳, 제목, 요청 내용과 붙임 파일을 넣으면 1. 가. 순서 항목 번호와 ‘끝.’ 표시, 발신 명의·시행 번호·담당자 칸까지 갖춘 공문 초안을 만들어 복사하거나 인쇄·PDF로 저장할 수 있게 해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/gongmun/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "공문(협조 요청 공문) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/gongmun/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="gongmun">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>공문(협조 요청 공문) 만들기</h1><p>보내는 기관·회사, 받는 곳, 제목, 요청 내용과 붙임 파일을 넣으면 1. 가. 순서 항목 번호와 ‘끝.’ 표시, 발신 명의·시행 번호·담당자 칸까지 갖춘 공문 초안을 만들어 복사하거나 인쇄·PDF로 저장할 수 있게 해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="or">보내는 기관·회사</label><input id="or" value="주식회사 바로상사"></div>
+<div class="field"><label for="to">수신(받는 곳)</label><input id="to" value="○○구청장(일자리경제과장)"></div></div>
+<div class="row2"><div class="field"><label for="ref">참조(선택)</label><input id="ref" value=""></div>
+<div class="field"><label for="no">시행 번호</label><input id="no" value="바로상사-2026-015"></div></div>
+<div class="field"><label for="ti">제목</label><input id="ti" value="지역 청년 채용 박람회 참가 협조 요청"></div>
+<div class="field"><label for="bg">관련 근거(선택, 한 줄에 하나)</label><textarea id="bg" rows="2" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">○○구 공고 제2026-000호(2026. 11. 2.)</textarea></div>
+<div class="field"><label for="bd">요청 내용(한 줄에 하나, ‘- ’로 시작하면 세부 항목)</label><textarea id="bd" rows="6" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">귀 기관의 무궁한 발전을 기원합니다.
+당사는 지역 청년 채용 확대를 위해 아래와 같이 채용 박람회 참가를 희망하오니 협조하여 주시기 바랍니다.
+- 일시: 2027. 1. 20.(수) 14:00~17:00
+- 장소: ○○구청 대강당
+- 요청 사항: 부스 1개 배정 및 홍보물 게시
+참가 관련 문의는 아래 담당자에게 연락하여 주시기 바랍니다.</textarea></div>
+<div class="row2"><div class="field"><label for="at">붙임(한 줄에 하나, 선택)</label><textarea id="at" rows="2" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">참가 신청서 1부
+회사 소개서 1부</textarea></div>
+<div class="field"><label for="sg">발신 명의</label><input id="sg" value="주식회사 바로상사 대표이사"></div></div>
+<div class="row2"><div class="field"><label for="dt">시행일</label><input id="dt" type="date"></div>
+<div class="field"><label for="pc">담당자·연락처</label><input id="pc" value="총무팀 김담당 / 02-000-0000 / hello@example.com"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄·PDF 저장</button></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">일반적인 공문서 작성 형식을 참고한 초안입니다. 받는 기관이 정한 서식이나 제출 방법이 있으면 그것을 따르고, 직인·전자 서명은 회사 규정대로 처리하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var TX='',K='가나다라마바사아자차카타파하';
+function lines(i){return $(i).value.split('\n').map(function(s){return s.trim()}).filter(Boolean)}
+function run(){var d=$('dt').value,o=$('out'),L=[],n=0,sub=0,bgs=lines('bg'),bd=lines('bd'),at=lines('at');
+ L.push($('or').value.trim());L.push('');L.push('수신  '+$('to').value.trim());if($('ref').value.trim())L.push('참조  '+$('ref').value.trim());L.push('제목  '+$('ti').value.trim());L.push('');
+ if(bgs.length){n++;L.push(n+'. 관련: '+(bgs.length===1?bgs[0]:''));if(bgs.length>1)bgs.forEach(function(b,i){L.push('  '+K[i]+'. '+b)});}
+ bd.forEach(function(b){if(/^[-·•]\s*/.test(b)){L.push('  '+K[sub%14]+'. '+b.replace(/^[-·•]\s*/,''));sub++;}else{n++;sub=0;L.push(n+'. '+b);}});
+ if(at.length){L.push('');if(at.length===1)L.push('붙임  '+at[0]+'.  끝.');else at.forEach(function(a,i){L.push((i?'      ':'붙임  ')+(i+1)+'. '+a+(i===at.length-1?'.  끝.':''));});}
+ else if(L.length){L[L.length-1]+='.  끝.';L[L.length-1]=L[L.length-1].replace(/\.\.  끝\.$/,'.  끝.');}
+ L.push('');L.push('');L.push($('sg').value.trim());L.push('');L.push('시행  '+$('no').value.trim()+' ('+(d?d.replace(/-/g,'. ').replace(/^(\d+)\. 0?(\d+)\. 0?(\d+)$/,'$1. $2. $3.'):'')+')');L.push('담당  '+$('pc').value.trim());
+ TX=L.join('\n');
+ o.innerHTML='<div>공문 초안 · 항목 '+n+'개'+(at.length?' · 붙임 '+at.length+'건':'')+'</div><div class="big" style="font-size:22px">'+BARO.esc($('ti').value.trim()||'제목을 넣어 주세요')+'</div><pre style="white-space:pre-wrap;font:inherit;margin:10px 0 0;background:#fff;padding:14px;border-radius:10px;line-height:1.8">'+BARO.esc(TX)+'</pre>'+
+ '<p>회사 안에서 결재받을 문서는 <a href="/apps/pumui/">품의서·기안서 만들기</a>, 보도용 글은 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>를 쓰세요.</p>';
+ window._r=$('or').value.trim()+' → '+$('to').value.trim()+' 공문: '+$('ti').value.trim()+'\n'+TX;}
+$('prt').onclick=function(){if(!TX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>공문</title><body style="font-family:serif;max-width:660px;margin:50px auto;font-size:16px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^(.*)/,'<h1 style="text-align:center;font-size:24px;margin:0 0 10px">$1</h1>')+'</body>');w.document.close();w.focus();w.print();};
+(function(){var t=new Date();$('dt').value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);})();
+['or','to','ref','no','ti','bg','bd','at','sg','dt','pc'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 공문(협조 요청 공문) 만들기 https://baroapp.kr/apps/gongmun/');};
+$('shareBtn').onclick=function(){BARO.share('공문(협조 요청 공문) 만들기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

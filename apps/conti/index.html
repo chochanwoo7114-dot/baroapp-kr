@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 촬영 콘티(장면 구성표) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="영상 주제와 총 길이(초), 화면 방향을 정하고 전하고 싶은 핵심 내용을 한 줄씩 적으면 훅-문제-본론-마무리 순서로 장면마다 시작·끝 시간, 화면(샷) 제안, 자막 자리가 들어간 촬영 콘티 표를 만들어 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/conti/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="영상 촬영 콘티(장면 구성표) 만들기 — 설치 없이 바로"><meta property="og:description" content="영상 주제와 총 길이(초), 화면 방향을 정하고 전하고 싶은 핵심 내용을 한 줄씩 적으면 훅-문제-본론-마무리 순서로 장면마다 시작·끝 시간, 화면(샷) 제안, 자막 자리가 들어간 촬영 콘티 표를 만들어 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/conti/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "영상 촬영 콘티(장면 구성표) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/conti/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="conti">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>영상 촬영 콘티(장면 구성표) 만들기</h1><p>영상 주제와 총 길이(초), 화면 방향을 정하고 전하고 싶은 핵심 내용을 한 줄씩 적으면 훅-문제-본론-마무리 순서로 장면마다 시작·끝 시간, 화면(샷) 제안, 자막 자리가 들어간 촬영 콘티 표를 만들어 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="tt">영상 주제</label><input id="tt" value="1분 만에 끝내는 연말정산 준비"></div>
+<div class="field"><label for="ln">총 길이(초)</label><input id="ln" inputmode="numeric" value="60"></div></div>
+<div class="row2"><div class="field"><label for="dr">화면 방향</label><select id="dr"><option value="v">세로(쇼츠·릴스)</option><option value="h">가로(유튜브 롱폼)</option></select></div>
+<div class="field"><label for="hk">첫 장면 한마디(훅)</label><input id="hk" value="이거 모르면 13월의 월급 놓칩니다"></div></div>
+<div class="field"><label for="pt">핵심 내용(한 줄에 하나)</label><textarea id="pt" rows="4" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">간소화 자료 먼저 내려받기
+빠지기 쉬운 공제 3가지 확인
+회사 제출 기한 달력에 적기</textarea></div>
+<div class="field"><label for="ct">마지막 행동 요청(CTA)</label><input id="ct" value="저장해 두고 1월에 다시 보세요"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">장면 시간은 훅·문제·마무리를 각 10% 안팎, 나머지를 본론에 고르게 나눈 기본 배분입니다. 촬영 후 편집하면서 자유롭게 조정하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function ts(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function run(){var T=Math.max(10,Math.min(1800,Math.round(BARO.num($('ln').value)||60))),v=$('dr').value==='v',o=$('out');
+ var pts=$('pt').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(!pts.length)pts=['핵심 내용'];
+ var h=Math.max(2,Math.round(T*0.1)),pr=Math.max(2,Math.round(T*0.1)),c=Math.max(2,Math.round(T*0.1)),body=T-h-pr-c;
+ if(body<pts.length*2){pts=pts.slice(0,Math.max(1,Math.floor(body/2)));}
+ var each=Math.floor(body/pts.length),S=[];
+ S.push(['훅',h,v?'얼굴 클로즈업 + 큰 자막':'결과 화면 먼저 보여 주기',$('hk').value.trim()]);
+ S.push(['문제 제기',pr,v?'상반신, 손짓으로 강조':'상황 재연 컷 또는 화면 녹화','왜 이게 중요한지 한 문장']);
+ pts.forEach(function(p,i){var d=i===pts.length-1?body-each*(pts.length-1):each;S.push(['본론 '+(i+1),d,i%2?(v?'화면 녹화·자료 컷(세로 크롭)':'자료 화면 + 음성 설명'):(v?'정면 상반신':'인물 미디엄 샷'),p]);});
+ S.push(['마무리·CTA',c,v?'얼굴 클로즈업 + 구독·저장 자막':'요약 화면 + 끝 화면(다음 영상)',$('ct').value.trim()]);
+ var t0=0,rows='',txt='콘티 — '+$('tt').value.trim()+' ('+ts(T)+', '+(v?'세로 9:16':'가로 16:9')+')\n';
+ S.forEach(function(s,i){var a=t0,b=t0+s[1];t0=b;rows+='<tr><td>'+(i+1)+'</td><td>'+ts(a)+'–'+ts(b)+'<br><small>'+s[1]+'초</small></td><td>'+BARO.esc(s[0])+'</td><td>'+BARO.esc(s[2])+'</td><td>'+BARO.esc(s[3])+'</td></tr>';txt+=(i+1)+'. '+ts(a)+'–'+ts(b)+' ['+s[0]+'] 화면: '+s[2]+' / 자막: '+s[3]+'\n';});
+ o.innerHTML='<div>'+(v?'세로 9:16':'가로 16:9')+' · 총 '+ts(T)+'</div><div class="big">장면 '+S.length+'개 콘티</div><div style="overflow-x:auto"><table style="min-width:560px"><tr><th style="width:36px">#</th><th style="width:90px">시간</th><th style="width:90px">구간</th><th>화면(샷)</th><th>자막·대사</th></tr>'+rows+'</table></div>'+
+ '<p>대본 길이가 맞는지는 <a href="/apps/script/">대본 읽는 시간 계산기</a>, 촬영할 때는 <a href="/apps/prompter/">프롬프터</a>, 올린 뒤 제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>로 이어 가세요.</p>';
+ window._r=$('tt').value.trim()+' 콘티: '+S.length+'장면 / '+ts(T)+'\n'+txt;}
+['tt','ln','dr','hk','pt','ct'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 영상 촬영 콘티(장면 구성표) 만들기 https://baroapp.kr/apps/conti/');};
+$('shareBtn').onclick=function(){BARO.share('영상 촬영 콘티(장면 구성표) 만들기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

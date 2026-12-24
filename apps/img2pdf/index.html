@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 PDF로 합치기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="휴대폰·PC에 있는 사진 여러 장을 골라 순서를 정하면 A4 또는 사진 크기 그대로 한 개의 PDF 파일로 합쳐 내려받게 해 줍니다. 영수증·서류 사진 제출, 포트폴리오 묶기에 쓰세요. 사진은 서버로 올라가지 않습니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/img2pdf/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 PDF로 합치기 — 설치 없이 바로"><meta property="og:description" content="휴대폰·PC에 있는 사진 여러 장을 골라 순서를 정하면 A4 또는 사진 크기 그대로 한 개의 PDF 파일로 합쳐 내려받게 해 줍니다. 영수증·서류 사진 제출, 포트폴리오 묶기에 쓰세요. 사진은 서버로 올라가지 않습니다."><meta property="og:url" content="https://baroapp.kr/apps/img2pdf/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 PDF로 합치기 — 바로앱", "url": "https://baroapp.kr/apps/img2pdf/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="img2pdf">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 PDF로 합치기</h1><p>휴대폰·PC에 있는 사진 여러 장을 골라 순서를 정하면 A4 또는 사진 크기 그대로 한 개의 PDF 파일로 합쳐 내려받게 해 줍니다. 영수증·서류 사진 제출, 포트폴리오 묶기에 쓰세요. 사진은 서버로 올라가지 않습니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="fi">사진 고르기(여러 장 가능)</label><input id="fi" type="file" accept="image/*" multiple></div>
+<div class="row2"><div class="field"><label for="ps">쪽 크기</label><select id="ps"><option value="a4">A4 세로(사진을 가운데 맞춤)</option><option value="a4l">A4 가로</option><option value="fit">사진 크기 그대로</option></select></div>
+<div class="field"><label for="mg">여백</label><select id="mg"><option value="0">없음</option><option value="20" selected>좁게</option><option value="40">넓게</option></select></div></div>
+<div class="field"><label for="qu">화질</label><select id="qu"><option value="0.6">보통(파일 작게)</option><option value="0.82" selected>좋음</option><option value="0.92">최고</option></select></div>
+<div id="list" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="mk">PDF 만들기</button></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 이 기기 안에서만 PDF로 바뀌며 서버로 올라가지 않습니다. 아주 큰 사진은 긴 변 2,400픽셀로 줄여 담습니다. 아이폰 HEIC 사진은 브라우저에 따라 열리지 않을 수 있으니 JPG로 바꿔 쓰세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var IM=[];
+function show(){var L=$('list');L.innerHTML='';IM.forEach(function(x,i){var d=document.createElement('div');d.style.cssText='width:88px;text-align:center;font-size:13px';
+ d.innerHTML='<img src="'+x.url+'" alt="'+(i+1)+'번째 사진" style="width:88px;height:88px;object-fit:cover;border-radius:8px;border:1px solid #cfd6e4"><div>'+(i+1)+' <button type="button" class="chip" style="padding:2px 8px" data-u="'+i+'" aria-label="앞으로">◀</button><button type="button" class="chip" style="padding:2px 8px" data-x="'+i+'" aria-label="빼기">✕</button></div>';L.appendChild(d);});
+ if(!IM.length)$('out').innerHTML='<div class="big" style="font-size:22px">사진을 골라 주세요</div><div>여러 장을 고르면 고른 순서대로 한 PDF의 쪽이 돼요. ◀로 순서를 바꾸고 ✕로 뺄 수 있어요.</div>';
+ else $('out').innerHTML='<div class="big" style="font-size:22px">사진 '+IM.length+'장 준비됨</div><div>‘PDF 만들기’를 누르세요.</div>';window._r='';}
+$('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null){IM.splice(+b.dataset.x,1);}else{var i=+b.dataset.u;if(i>0){var t=IM[i];IM[i]=IM[i-1];IM[i-1]=t;}}show();};
+$('fi').onchange=function(){[].forEach.call(this.files,function(f){if(/^image\//.test(f.type))IM.push({f:f,url:URL.createObjectURL(f),name:f.name});});this.value='';show();};
+function load(u){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=u;});}
+function b64(s){var b=atob(s.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function build(pages){var parts=[],off=0,xref=[];function add(x){parts.push(x);off+=typeof x==='string'?x.length:x.length;}
+ var n=pages.length,obj=function(id){xref[id]=off;add(id+' 0 obj\n');};
+ add('%PDF-1.4\n');obj(1);add('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ var kids=[];for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');obj(2);add('<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>\nendobj\n');
+ pages.forEach(function(p,i){var pid=3+i*3,cid=pid+1,iid=pid+2,c='q '+p.w.toFixed(2)+' 0 0 '+p.h.toFixed(2)+' '+p.x.toFixed(2)+' '+p.y.toFixed(2)+' cm /Im0 Do Q';
+  obj(pid);add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+p.pw.toFixed(2)+' '+p.ph.toFixed(2)+'] /Resources << /XObject << /Im0 '+iid+' 0 R >> >> /Contents '+cid+' 0 R >>\nendobj\n');
+  obj(cid);add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream\nendobj\n');
+  obj(iid);add('<< /Type /XObject /Subtype /Image /Width '+p.iw+' /Height '+p.ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+' >>\nstream\n');add(p.jpg);add('\nendstream\nendobj\n');});
+ var tot=3+n*3,xo=off,x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(var k=1;k<tot;k++)x+=('000000000'+xref[k]).slice(-10)+' 00000 n \n';
+ add(x+'trailer\n<< /Size '+tot+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts.map(function(q){return typeof q==='string'?new TextEncoder().encode(q):q}),{type:'application/pdf'});}
+$('mk').onclick=function(){if(!IM.length){show();return;}var ps=$('ps').value,mg=+$('mg').value,q=+$('qu').value,o=$('out');o.innerHTML='만드는 중…';
+ Promise.all(IM.map(function(x){return load(x.url)})).then(function(imgs){var pages=imgs.map(function(im){var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,2400/Math.max(w,h)),cw=Math.max(1,Math.round(w*s)),ch=Math.max(1,Math.round(h*s));
+  var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);
+  var pw,ph;if(ps==='fit'){pw=595.28;ph=pw*ch/cw;}else if(ps==='a4l'){pw=841.89;ph=595.28;}else{pw=595.28;ph=841.89;}
+  var aw=pw-mg*2,ah=ph-mg*2,k=Math.min(aw/cw,ah/ch),dw=cw*k,dh=ch*k;
+  return {pw:pw,ph:ph,w:dw,h:dh,x:(pw-dw)/2,y:(ph-dh)/2,iw:cw,ih:ch,jpg:b64(cv.toDataURL('image/jpeg',q))};});
+  var blob=build(pages),url=URL.createObjectURL(blob),kb=Math.round(blob.size/1024),nm='사진묶음_'+pages.length+'장.pdf';
+  o.innerHTML='<div>PDF '+pages.length+'쪽 · '+(kb>1024?(kb/1024).toFixed(1)+'MB':kb+'KB')+'</div><div class="big" style="font-size:24px">PDF가 만들어졌어요</div><p><a class="btn navy" href="'+url+'" download="'+nm+'">PDF 내려받기</a></p>'+
+  '<p>제출처 용량 제한이 있으면 화질을 ‘보통’으로 낮춰 다시 만드세요. 사진 용량만 줄이려면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 개인정보를 가리려면 <a href="/apps/mosaic/">사진 모자이크</a>를 먼저 쓰세요.</p>';
+  window._r='사진 '+pages.length+'장을 PDF 1개('+kb+'KB)로 합쳤어요';}).catch(function(){o.innerHTML='읽을 수 없는 사진이 있어요. 다른 사진으로 바꿔 주세요.';});};
+show();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 PDF로 합치기 https://baroapp.kr/apps/img2pdf/');};
+$('shareBtn').onclick=function(){BARO.share('사진 PDF로 합치기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도장 쿠폰(스탬프 카드) 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="가게 이름과 혜택(예: 10개 모으면 아메리카노 1잔), 칸 수를 정하면 명함 크기 도장 쿠폰을 그려 PNG로 내려받거나 A4 한 장에 10장씩 인쇄할 수 있게 해 줍니다. 단골 손님을 만드는 가장 싼 방법이에요.">
+<link rel="canonical" href="https://baroapp.kr/apps/stampcard/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="도장 쿠폰(스탬프 카드) 만들기 — 설치 없이 바로"><meta property="og:description" content="가게 이름과 혜택(예: 10개 모으면 아메리카노 1잔), 칸 수를 정하면 명함 크기 도장 쿠폰을 그려 PNG로 내려받거나 A4 한 장에 10장씩 인쇄할 수 있게 해 줍니다. 단골 손님을 만드는 가장 싼 방법이에요."><meta property="og:url" content="https://baroapp.kr/apps/stampcard/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "도장 쿠폰(스탬프 카드) 만들기 — 바로앱", "url": "https://baroapp.kr/apps/stampcard/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="stampcard">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>도장 쿠폰(스탬프 카드) 만들기</h1><p>가게 이름과 혜택(예: 10개 모으면 아메리카노 1잔), 칸 수를 정하면 명함 크기 도장 쿠폰을 그려 PNG로 내려받거나 A4 한 장에 10장씩 인쇄할 수 있게 해 줍니다. 단골 손님을 만드는 가장 싼 방법이에요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로 커피"></div>
+<div class="field"><label for="bn">혜택 문구</label><input id="bn" value="10개 모으면 아메리카노 1잔 무료"></div></div>
+<div class="row2"><div class="field"><label for="n">도장 칸 수</label><select id="n"><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+<div class="field"><label for="ex">유효기간·조건(선택)</label><input id="ex" value="발급일로부터 6개월 · 1일 1회 적립"></div></div>
+<div class="row2"><div class="field"><label for="ph">전화·주소(선택)</label><input id="ph" value="02-000-0000 · ○○동 ○○길 00"></div>
+<div class="field"><label for="cl">대표 색</label><input id="cl" type="color" value="#0F766E" style="height:44px"></div></div>
+<div class="result" id="out" aria-live="polite"><canvas id="cv" width="1063" height="591" style="width:100%;max-width:520px;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.15)"></canvas><div id="msg" style="margin-top:12px"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="dl">PNG 내려받기</button><button type="button" class="btn ghost" id="pr">A4에 10장 인쇄</button></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">쿠폰 이미지는 이 기기 안에서만 만들어집니다. 무료 제공 조건·유효기간은 손님이 잘 보이게 적고, 정한 조건은 끝까지 지켜 주세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function v(i){return $(i).value.trim()}
+function fit(g,t,max,size,wt){var s=size;g.font=wt+' '+s+'px sans-serif';while(g.measureText(t).width>max&&s>16){s-=2;g.font=wt+' '+s+'px sans-serif';}}
+function draw(){var c=$('cv'),g=c.getContext('2d'),W=1063,H=591,ac=$('cl').value,n=+$('n').value,cols=n/2,rows=2;
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=ac;g.fillRect(0,0,W,120);
+ g.fillStyle='#fff';fit(g,v('nm'),W-120,48,'800');g.textAlign='center';g.fillText(v('nm'),W/2,78);
+ g.fillStyle='#1b2333';fit(g,v('bn'),W-100,32,'700');g.fillText(v('bn'),W/2,180);
+ var gw=W-120,cell=gw/cols,r=Math.min(cell*0.38,58),top=225;
+ for(var i=0;i<n;i++){var cx=60+cell*(i%cols)+cell/2,cy=top+(Math.floor(i/cols))*(r*2+26)+r;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.lineWidth=4;g.strokeStyle=ac;g.setLineDash(i===n-1?[]:[10,8]);g.stroke();g.setLineDash([]);
+  if(i===n-1){g.fillStyle=ac;g.font='800 '+Math.round(r*0.55)+'px sans-serif';g.fillText('FREE',cx,cy+r*0.2);}else{g.fillStyle='#b8c0cf';g.font='600 '+Math.round(r*0.6)+'px sans-serif';g.fillText(String(i+1),cx,cy+r*0.22);}}
+ g.fillStyle='#5b6475';var ft=[v('ex'),v('ph')].filter(Boolean).join('  |  ');fit(g,ft,W-80,24,'400');g.fillText(ft,W/2,H-30);g.textAlign='left';
+ $('msg').innerHTML='<b>'+BARO.esc(v('nm'))+'</b> 도장 쿠폰 · '+n+'칸 · 90×50mm(300dpi)<br><small>마지막 칸은 ‘FREE’로 표시돼요. 무료로 줄 메뉴 원가가 걱정되면 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로, 할인 행사 손익은 <a href="/apps/promo/">할인 행사 손익 계산기</a>로 먼저 확인하세요. 영업시간 안내는 <a href="/apps/shopnotice/">휴무·영업시간 공지 만들기</a>.</small>';
+ window._r=v('nm')+' 도장 쿠폰: '+v('bn')+' ('+n+'칸)';}
+$('dl').onclick=function(){var a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download='도장쿠폰_'+(v('nm')||'card')+'.png';a.click();};
+$('pr').onclick=function(){var u=$('cv').toDataURL('image/png'),w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}var im='';for(var i=0;i<10;i++)im+='<img src="'+u+'">';w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>도장 쿠폰 인쇄</title><style>@page{size:A4;margin:10mm 15mm}body{margin:0}div{display:grid;grid-template-columns:90mm 90mm}img{width:90mm;height:50mm;outline:0.2mm dashed #bbb}</style><div>'+im+'</div>');w.document.close();w.focus();setTimeout(function(){w.print()},300);};
+['nm','bn','n','ex','ph','cl'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 도장 쿠폰(스탬프 카드) 만들기 https://baroapp.kr/apps/stampcard/');};
+$('shareBtn').onclick=function(){BARO.share('도장 쿠폰(스탬프 카드) 만들기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

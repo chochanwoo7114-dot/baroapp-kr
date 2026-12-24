@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경력기술서 성과 문장 만들기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="맡았던 일, 내가 한 행동, 바뀐 숫자(전·후)를 넣으면 개선율을 계산해 이력서·경력기술서·자기소개서에 바로 쓰는 성과 문장 3가지 버전과 상황-과제-행동-결과(STAR) 정리본을 만들어 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/career/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="경력기술서 성과 문장 만들기 — 설치 없이 바로"><meta property="og:description" content="맡았던 일, 내가 한 행동, 바뀐 숫자(전·후)를 넣으면 개선율을 계산해 이력서·경력기술서·자기소개서에 바로 쓰는 성과 문장 3가지 버전과 상황-과제-행동-결과(STAR) 정리본을 만들어 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/career/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "경력기술서 성과 문장 만들기 — 바로앱", "url": "https://baroapp.kr/apps/career/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="career">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>경력기술서 성과 문장 만들기</h1><p>맡았던 일, 내가 한 행동, 바뀐 숫자(전·후)를 넣으면 개선율을 계산해 이력서·경력기술서·자기소개서에 바로 쓰는 성과 문장 3가지 버전과 상황-과제-행동-결과(STAR) 정리본을 만들어 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="pj">프로젝트·업무 이름</label><input id="pj" value="고객 문의 응대 프로세스 개선"></div>
+<div class="field"><label for="pd">기간</label><input id="pd" value="2025.03~2025.08 (6개월)"></div></div>
+<div class="field"><label for="sit">상황·문제(왜 해야 했나)</label><input id="sit" value="문의가 늘어 답변이 늦어지고 불만 접수가 쌓임"></div>
+<div class="field"><label for="act">내가 한 행동(쉼표로 여러 개)</label><input id="act" value="자주 묻는 질문 40개 정리, 답변 템플릿 도입, 담당자 배정 규칙 마련"></div>
+<div class="row2"><div class="field"><label for="mt">바뀐 지표 이름</label><input id="mt" value="평균 답변 시간"></div>
+<div class="field"><label for="un">단위</label><input id="un" value="분"></div></div>
+<div class="row2"><div class="field"><label for="b4">전</label><input id="b4" inputmode="decimal" value="120"></div>
+<div class="field"><label for="af">후</label><input id="af" inputmode="decimal" value="84"></div></div>
+<div class="row2"><div class="field"><label for="rl">내 역할</label><select id="rl"><option>주도</option><option>공동 수행</option><option>참여</option></select></div>
+<div class="field"><label for="tl">사용한 도구·기술(선택)</label><input id="tl" value="엑셀, 사내 메신저 자동응답"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">입력한 경험을 문장 틀에 맞춰 정리해 주는 도구입니다. 사실과 다른 숫자나 경력을 적지 마시고, 회사 기밀·고객 정보는 넣지 마세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function v(i){return $(i).value.trim()}
+function run(){var b=BARO.num($('b4').value),a=BARO.num($('af').value),un=v('un'),mt=v('mt')||'지표',o=$('out');
+ var acts=v('act').split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean),rl=v('rl'),by=rl==='주도'?'주도하여':rl==='공동 수행'?'팀원과 함께':'참여하여';
+ var ch='',pc=0,dir='';if(b>0&&isFinite(a)){pc=(a-b)/b*100;dir=pc<0?'단축':'향상';if(/(시간|비용|오류|불량|이탈|반품|불만|분|초|일)$/.test(mt)&&pc<0)dir='감소';
+  ch=mt+' '+b.toLocaleString('ko-KR')+un+' → '+a.toLocaleString('ko-KR')+un+' ('+Math.abs(pc).toFixed(1)+'% '+dir+')';}
+ var A=acts.join(', '),tools=v('tl')?' ('+v('tl')+' 활용)':'';
+ var s1='• '+(ch?ch:mt+' 개선')+' — '+A+tools;
+ var s2='• '+v('sit')+' 문제를 해결하기 위해 '+A+'을(를) '+by+' '+(ch?mt+'을(를) '+Math.abs(pc).toFixed(1)+'% '+dir+'시킴':'개선함');
+ var s3='• '+v('pj')+'('+v('pd')+'): '+(acts[0]||'업무 개선')+' 등 '+acts.length+'가지 개선을 '+by+' 실행, '+(ch||mt+' 개선');
+ var star='[프로젝트] '+v('pj')+' / '+v('pd')+' / 역할: '+rl+'\nS(상황) '+v('sit')+'\nT(과제) '+mt+' 개선\nA(행동) '+acts.map(function(x,i){return (i+1)+') '+x}).join(' ')+tools+'\nR(결과) '+(ch||'숫자로 확인한 결과를 적어 주세요');
+ var all='[한 줄 요약형]\n'+s1+'\n\n[문제 해결형]\n'+s2+'\n\n[프로젝트형]\n'+s3+'\n\n[STAR 정리]\n'+star;
+ o.innerHTML='<div>성과를 숫자로 보면</div><div class="big" style="font-size:26px">'+(ch?BARO.esc(mt)+' '+Math.abs(pc).toFixed(1)+'% '+dir:'전·후 숫자를 넣어 주세요')+'</div><pre style="white-space:pre-wrap;font:inherit;margin:10px 0 0;background:#fff;padding:12px;border-radius:10px">'+BARO.esc(all)+'</pre>'+
+ '<p>숫자는 실제 기록으로 확인할 수 있는 것만 쓰세요(면접에서 근거를 물어봐요). 연봉 협상은 <a href="/apps/raise/">연봉 인상률·이직 연봉 계산기</a>, 퇴사 서류는 <a href="/apps/resign/">사직서 만들기</a>를 보세요.</p>';
+ window._r=(ch?ch:mt+' 개선')+' — 경력기술서 문장 완성\n'+all;}
+['pj','pd','sit','act','mt','un','b4','af','rl','tl'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
+$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 경력기술서 성과 문장 만들기 https://baroapp.kr/apps/career/');};
+$('shareBtn').onclick=function(){BARO.share('경력기술서 성과 문장 만들기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

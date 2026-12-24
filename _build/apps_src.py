@@ -4406,3 +4406,303 @@ window._r='오늘 TBM: 위험 '+rows.length+'가지 확인, 참석 '+ppl.length+
 $('prt').onclick=function(){if(!T)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>TBM 기록</title><style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px;text-align:left;vertical-align:top}</style>'+T+'<script>window.print()<\/script>');w.document.close();};
 (function(){var n=new Date();$('dt').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);})();
 chips();['dt','wk','ld','pp','ex'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="작업 전 짧게 모여 위험과 대책을 함께 확인하도록 돕는 기록 양식 예시입니다. 업종별 법정 안전 기준과 의무는 고용노동부·한국산업안전보건공단 안내를 확인하세요.")
+
+APPS["savecancel"] = dict(title="적금·예금 중도해지 손해 계산기", desc="가입한 적금·예금의 약정 금리와 기간, 지금까지 지난 개월 수, 중도해지 때 적용되는 금리를 넣으면 지금 깨면 받는 이자와 만기까지 두면 받는 이자를 세후로 비교해 얼마를 손해 보는지 알려 줍니다.", body=r"""
+<div class="chips" id="tp"><button type="button" class="chip" data-t="s" aria-pressed="true">적금(매달 넣기)</button><button type="button" class="chip" data-t="d" aria-pressed="false">예금(한 번에 넣기)</button></div>
+<div class="row2" style="margin-top:12px"><div class="field"><label for="am" id="aml">매달 넣는 돈(원)</label><input id="am" inputmode="numeric" value="500,000"></div>
+<div class="field"><label for="rt">약정 금리(연 %, 세전)</label><input id="rt" inputmode="decimal" value="4"></div></div>
+<div class="row2"><div class="field"><label for="tm">가입 기간(개월)</label><input id="tm" inputmode="numeric" value="12"></div>
+<div class="field"><label for="el">지금까지 지난 기간(개월)</label><input id="el" inputmode="numeric" value="6"></div></div>
+<div class="row2"><div class="field"><label for="cr">중도해지 때 적용 금리(연 %)</label><input id="cr" inputmode="decimal" value="1"><small>기본값은 계산 예시예요. 상품설명서의 ‘중도해지 이율’을 넣으세요.</small></div>
+<div class="field"><label><input type="checkbox" id="tx" checked style="width:auto"> 이자소득세 15.4% 빼고 보기</label></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var T='s';
+function interest(t,a,r,m){return t==='s'?a*r/12*m*(m+1)/2:a*r/12*m;}
+function calc(){var a=Math.max(0,BARO.num($('am').value)),r=Math.max(0,BARO.num($('rt').value))/100,n=Math.max(1,Math.round(BARO.num($('tm').value))),k=Math.max(0,Math.round(BARO.num($('el').value))),c=Math.max(0,BARO.num($('cr').value))/100,f=$('tx').checked?0.846:1,o=$('out');
+if(!a){o.innerHTML='금액을 넣어 주세요.';window._r='';return;}
+if(k>=n){o.innerHTML='<div class="big">이미 만기예요</div><div>지난 기간이 가입 기간 이상이면 약정 금리 이자를 모두 받을 수 있어요.</div>';window._r='이미 만기';return;}
+var pin=T==='s'?a*k:a,pfull=T==='s'?a*n:a,ic=interest(T,a,c,k)*f,im=interest(T,a,r,n)*f,loss=im-ic,left=n-k,gain=T==='s'?interest(T,a,r,n)*f-interest(T,a,r,k)*f:0;
+o.innerHTML='<div>지금 해지하면 받는 이자'+(f<1?'(세후)':'')+'</div><div class="big">'+BARO.won(ic)+'</div>'+
+'<table><tr><th>구분</th><th>넣은 돈</th><th>이자'+(f<1?'(세후)':'')+'</th></tr>'+
+'<tr><td>지금('+k+'개월) 해지</td><td>'+BARO.won(pin)+'</td><td>'+BARO.won(ic)+'</td></tr>'+
+'<tr><td>만기('+n+'개월)까지 유지</td><td>'+BARO.won(pfull)+'</td><td>'+BARO.won(im)+'</td></tr></table>'+
+'<p><b>깨면 덜 받는 이자: '+BARO.won(loss)+'</b> · 만기까지 '+left+'개월 남았어요.'+(T==='s'?' (만기까지 남은 '+left+'번 더 넣는다는 가정)':'')+'</p>'+
+'<p>급한 돈이 필요하다면 해지 전에 가입 은행에 <b>예·적금 담보대출</b>이나 <b>일부 해지</b>가 되는지 먼저 물어보세요. 금리는 은행마다 달라요. 다음 목돈 계획은 <a href="/apps/windmill/">예금 풍차돌리기 계산기</a>, 비상금 크기는 <a href="/apps/emergency/">비상금 목표 계산기</a>로 정해 보세요.</p>';
+window._r=k+'개월 만에 깨면 이자 '+BARO.won(ic)+', 만기까지 두면 '+BARO.won(im)+' — '+BARO.won(loss)+' 차이';}
+$('tp').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;T=x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});$('aml').textContent=T==='s'?'매달 넣는 돈(원)':'맡긴 돈(원)';if(T==='d'&&BARO.num($('am').value)<1000000)$('am').value='10,000,000';calc();};
+['am','rt','tm','el','cr','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="교육·정보 제공용 단리 계산 예시이며 특정 상품 가입·해지 권유가 아닙니다. 실제 중도해지 이율은 상품마다 기간별로 다르게 정해져 있으니 상품설명서와 은행에서 확인하세요.")
+
+APPS["fintax"] = dict(title="금융소득 종합과세 2천만 원 점검기", desc="올해 받을 예금·적금 이자와 주식·ETF 배당금을 넣으면 금융소득 합계가 연 2,000만 원 종합과세 기준을 넘는지, 얼마나 남았는지, 이미 떼인 원천징수 세금은 얼마인지 한눈에 보여 줍니다.", body=r"""
+<p style="margin:0 0 8px"><b>올해(1~12월) 받을 금융소득을 적어 주세요</b> <small>— 모두 세금 떼기 전 금액</small></p>
+<div class="row2"><div class="field"><label for="it">예금·적금 이자(원)</label><input id="it" inputmode="numeric" value="9,000,000"></div>
+<div class="field"><label for="dv">국내 주식·ETF 배당금(원)</label><input id="dv" inputmode="numeric" value="7,000,000"></div></div>
+<div class="row2"><div class="field"><label for="ot">기타 이자·배당(채권 이자 등, 원)</label><input id="ot" inputmode="numeric" value="2,000,000"></div>
+<div class="field"><label for="ex">비과세·분리과세라서 빼는 금액(원)</label><input id="ex" inputmode="numeric" value="0"><small>ISA 등 비과세 계좌 이자는 여기에</small></div></div>
+<details style="margin:6px 0 12px"><summary>예금 원금과 금리로 이자 어림하기</summary>
+<div class="row2" style="margin-top:8px"><div class="field"><label for="pp">예금 원금(원)</label><input id="pp" inputmode="numeric" value="100,000,000"></div>
+<div class="field"><label for="pr">연 금리(%)</label><input id="pr" inputmode="decimal" value="3.5"></div></div>
+<button type="button" class="btn ghost" id="fill">이 이자를 위 칸에 넣기</button> <small id="est"></small></details>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var LIM=20000000;
+function est(){var v=BARO.num($('pp').value)*BARO.num($('pr').value)/100;$('est').textContent='연 이자 약 '+BARO.won(v);return v;}
+function calc(){est();var it=Math.max(0,BARO.num($('it').value)),dv=Math.max(0,BARO.num($('dv').value)),ot=Math.max(0,BARO.num($('ot').value)),ex=Math.max(0,BARO.num($('ex').value)),o=$('out');
+var tot=Math.max(0,it+dv+ot-ex),wh=tot*0.154,over=tot-LIM,pct=Math.min(100,tot/LIM*100);
+var head=over>0?'기준을 '+BARO.won(over)+' 넘었어요':'기준까지 '+BARO.won(-over)+' 남았어요';
+o.innerHTML='<div>과세 대상 금융소득 합계 '+BARO.won(tot)+'</div><div class="big">'+head+'</div>'+
+'<div style="background:#fff;border-radius:999px;height:16px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct.toFixed(1)+'%;background:'+(over>0?'#DC2626':'#E5B324')+'"></div></div>'+
+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>이자</td><td>'+BARO.won(it+ot)+'</td></tr><tr><td>배당</td><td>'+BARO.won(dv)+'</td></tr><tr><td>빼는 금액</td><td>−'+BARO.won(ex)+'</td></tr>'+
+'<tr><td>이미 떼인 세금(15.4% 원천징수 어림)</td><td>'+BARO.won(wh)+'</td></tr></table>'+
+(over>0?'<p><b>2,000만 원을 넘는 '+BARO.won(over)+'</b>은 다음 해 5월 종합소득세 신고 때 근로·사업소득 등 다른 소득과 합쳐 누진세율로 다시 계산될 수 있어요. 실제 추가 세금은 다른 소득 크기에 따라 달라지니 국세청 홈택스 또는 세무 전문가에게 확인하세요.</p>':
+'<p>지금은 원천징수(15.4%)로 세금이 끝나는 분리과세 범위로 보여요. 만기가 겹치면 한 해에 이자가 몰릴 수 있으니 만기일을 나눠 보세요.</p>')+
+'<p>세금이 덜 붙는 계좌는 <a href="/apps/isa/">ISA 절세 효과 계산기</a>, 예금을 나눠 넣는 방법은 <a href="/apps/windmill/">예금 풍차돌리기 계산기</a>를 함께 보세요.</p>';
+window._r='올해 금융소득 '+BARO.won(tot)+' — 종합과세 기준(2,000만 원) '+(over>0?BARO.won(over)+' 초과':'까지 '+BARO.won(-over)+' 여유');}
+$('fill').onclick=function(){$('it').value=Math.round(est()).toLocaleString('ko-KR');calc();};
+['it','dv','ot','ex','pp','pr'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 어림 계산이며 세무 상담이나 투자 권유가 아닙니다. 종합과세 기준 금액, 원천징수 세율, 비과세·분리과세 대상, 해외 배당 처리 등은 법 개정에 따라 바뀔 수 있으니 국세청(홈택스)에서 확인하세요.")
+
+APPS["hanyoung"] = dict(title="한영 오타 변환기(dkssud → 안녕)", desc="한/영 키를 안 바꾸고 친 글(dkssudgktpdy)을 붙여 넣으면 원래 쓰려던 한글(안녕하세요)로 바로 고쳐 줍니다. 반대로 한글로 잘못 친 영어·비밀번호 자판도 영문으로 바꿔 줍니다.", body=r"""
+<div class="chips" id="md"><button type="button" class="chip" data-m="auto" aria-pressed="true">자동</button><button type="button" class="chip" data-m="k" aria-pressed="false">영문 → 한글</button><button type="button" class="chip" data-m="e" aria-pressed="false">한글 → 영문</button></div>
+<div class="field" style="margin-top:12px"><label for="tx">잘못 친 글을 붙여 넣으세요</label><textarea id="tx" rows="5" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">dkssudgktpdy! qkfhdoq dlqslek.</textarea><small>한글 두벌식 자판 기준이에요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var K={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var VV={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'},CC={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+var R={};Object.keys(K).forEach(function(k){if(!R[K[k]]||k===k.toLowerCase())R[K[k]]=k;});
+var SPLIT={};Object.keys(VV).forEach(function(k){SPLIT[VV[k]]=k});Object.keys(CC).forEach(function(k){SPLIT[CC[k]]=k});
+function isC(c){return CHO.indexOf(c)>=0||JONG.indexOf(c)>0}function isV(c){return JUNG.indexOf(c)>=0}
+function compose(a){var out='',i=0,n=a.length;while(i<n){var c=a[i];
+ if(CHO.indexOf(c)>=0&&i+1<n&&isV(a[i+1])){var v=a[i+1];i+=2;if(i<n&&isV(a[i])&&VV[v+a[i]]){v=VV[v+a[i]];i++;}var j='';
+  if(i<n&&JONG.indexOf(a[i])>0&&!(i+1<n&&isV(a[i+1]))){j=a[i];if(i+1<n&&CC[j+a[i+1]]&&!(i+2<n&&isV(a[i+2]))){j=CC[j+a[i+1]];i+=2;}else i++;}
+  out+=String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28+JONG.indexOf(j));}
+ else if(isV(c)&&i+1<n&&isV(a[i+1])&&VV[c+a[i+1]]){out+=VV[c+a[i+1]];i+=2;}
+ else{out+=c;i++;}}return out;}
+function en2ko(t){var a=[].map.call(t,function(ch){return K[ch]||K[ch.toLowerCase()]||ch});return compose(a);}
+function ko2en(t){var s='';[].forEach.call(t,function(ch){var c=ch.charCodeAt(0);var parts=[];
+ if(c>=0xAC00&&c<=0xD7A3){var x=c-0xAC00;parts=[CHO[Math.floor(x/588)],JUNG[Math.floor(x%588/28)],JONG[x%28]];}else parts=[ch];
+ parts.forEach(function(p){if(!p)return;(SPLIT[p]||p).split('').forEach(function(q){s+=R[q]||q;});});});return s;}
+var M='auto';
+function run(){var t=$('tx').value,o=$('out'),m=M;if(m==='auto')m=/[가-힣ㄱ-ㅣ]/.test(t)?'e':'k';
+ var r=m==='k'?en2ko(t):ko2en(t);
+ o.innerHTML='<div>'+(m==='k'?'영문 → 한글':'한글 → 영문')+'으로 바꿨어요</div><div class="big" style="font-size:24px;white-space:pre-wrap;word-break:break-all">'+BARO.esc(r||'(글을 넣어 주세요)')+'</div>'+
+ '<p>대문자로 친 Q·W·E·R·T·O·P는 쌍자음·ㅒ·ㅖ로 바꿔요. 한글 이름을 여권 영문으로 바꾸려면 <a href="/apps/romanize/">한글 로마자 변환기</a>, 글자 수는 <a href="/apps/charcount/">글자 수 세기</a>를 쓰세요.</p>';
+ window._r=r;}
+$('md').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;M=x.dataset.m;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});run();};
+$('tx').addEventListener('input',run);run();""", note="두벌식 표준 자판 기준으로 글자를 바꿉니다. 영어 단어와 한글이 섞여 있으면 바꾸고 싶은 부분만 붙여 넣으세요.")
+
+APPS["career"] = dict(title="경력기술서 성과 문장 만들기", desc="맡았던 일, 내가 한 행동, 바뀐 숫자(전·후)를 넣으면 개선율을 계산해 이력서·경력기술서·자기소개서에 바로 쓰는 성과 문장 3가지 버전과 상황-과제-행동-결과(STAR) 정리본을 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="pj">프로젝트·업무 이름</label><input id="pj" value="고객 문의 응대 프로세스 개선"></div>
+<div class="field"><label for="pd">기간</label><input id="pd" value="2025.03~2025.08 (6개월)"></div></div>
+<div class="field"><label for="sit">상황·문제(왜 해야 했나)</label><input id="sit" value="문의가 늘어 답변이 늦어지고 불만 접수가 쌓임"></div>
+<div class="field"><label for="act">내가 한 행동(쉼표로 여러 개)</label><input id="act" value="자주 묻는 질문 40개 정리, 답변 템플릿 도입, 담당자 배정 규칙 마련"></div>
+<div class="row2"><div class="field"><label for="mt">바뀐 지표 이름</label><input id="mt" value="평균 답변 시간"></div>
+<div class="field"><label for="un">단위</label><input id="un" value="분"></div></div>
+<div class="row2"><div class="field"><label for="b4">전</label><input id="b4" inputmode="decimal" value="120"></div>
+<div class="field"><label for="af">후</label><input id="af" inputmode="decimal" value="84"></div></div>
+<div class="row2"><div class="field"><label for="rl">내 역할</label><select id="rl"><option>주도</option><option>공동 수행</option><option>참여</option></select></div>
+<div class="field"><label for="tl">사용한 도구·기술(선택)</label><input id="tl" value="엑셀, 사내 메신저 자동응답"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function v(i){return $(i).value.trim()}
+function run(){var b=BARO.num($('b4').value),a=BARO.num($('af').value),un=v('un'),mt=v('mt')||'지표',o=$('out');
+ var acts=v('act').split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean),rl=v('rl'),by=rl==='주도'?'주도하여':rl==='공동 수행'?'팀원과 함께':'참여하여';
+ var ch='',pc=0,dir='';if(b>0&&isFinite(a)){pc=(a-b)/b*100;dir=pc<0?'단축':'향상';if(/(시간|비용|오류|불량|이탈|반품|불만|분|초|일)$/.test(mt)&&pc<0)dir='감소';
+  ch=mt+' '+b.toLocaleString('ko-KR')+un+' → '+a.toLocaleString('ko-KR')+un+' ('+Math.abs(pc).toFixed(1)+'% '+dir+')';}
+ var A=acts.join(', '),tools=v('tl')?' ('+v('tl')+' 활용)':'';
+ var s1='• '+(ch?ch:mt+' 개선')+' — '+A+tools;
+ var s2='• '+v('sit')+' 문제를 해결하기 위해 '+A+'을(를) '+by+' '+(ch?mt+'을(를) '+Math.abs(pc).toFixed(1)+'% '+dir+'시킴':'개선함');
+ var s3='• '+v('pj')+'('+v('pd')+'): '+(acts[0]||'업무 개선')+' 등 '+acts.length+'가지 개선을 '+by+' 실행, '+(ch||mt+' 개선');
+ var star='[프로젝트] '+v('pj')+' / '+v('pd')+' / 역할: '+rl+'\nS(상황) '+v('sit')+'\nT(과제) '+mt+' 개선\nA(행동) '+acts.map(function(x,i){return (i+1)+') '+x}).join(' ')+tools+'\nR(결과) '+(ch||'숫자로 확인한 결과를 적어 주세요');
+ var all='[한 줄 요약형]\n'+s1+'\n\n[문제 해결형]\n'+s2+'\n\n[프로젝트형]\n'+s3+'\n\n[STAR 정리]\n'+star;
+ o.innerHTML='<div>성과를 숫자로 보면</div><div class="big" style="font-size:26px">'+(ch?BARO.esc(mt)+' '+Math.abs(pc).toFixed(1)+'% '+dir:'전·후 숫자를 넣어 주세요')+'</div><pre style="white-space:pre-wrap;font:inherit;margin:10px 0 0;background:#fff;padding:12px;border-radius:10px">'+BARO.esc(all)+'</pre>'+
+ '<p>숫자는 실제 기록으로 확인할 수 있는 것만 쓰세요(면접에서 근거를 물어봐요). 연봉 협상은 <a href="/apps/raise/">연봉 인상률·이직 연봉 계산기</a>, 퇴사 서류는 <a href="/apps/resign/">사직서 만들기</a>를 보세요.</p>';
+ window._r=(ch?ch:mt+' 개선')+' — 경력기술서 문장 완성\n'+all;}
+['pj','pd','sit','act','mt','un','b4','af','rl','tl'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();""", note="입력한 경험을 문장 틀에 맞춰 정리해 주는 도구입니다. 사실과 다른 숫자나 경력을 적지 마시고, 회사 기밀·고객 정보는 넣지 마세요.")
+
+APPS["img2pdf"] = dict(title="사진 PDF로 합치기", desc="휴대폰·PC에 있는 사진 여러 장을 골라 순서를 정하면 A4 또는 사진 크기 그대로 한 개의 PDF 파일로 합쳐 내려받게 해 줍니다. 영수증·서류 사진 제출, 포트폴리오 묶기에 쓰세요. 사진은 서버로 올라가지 않습니다.", body=r"""
+<div class="field"><label for="fi">사진 고르기(여러 장 가능)</label><input id="fi" type="file" accept="image/*" multiple></div>
+<div class="row2"><div class="field"><label for="ps">쪽 크기</label><select id="ps"><option value="a4">A4 세로(사진을 가운데 맞춤)</option><option value="a4l">A4 가로</option><option value="fit">사진 크기 그대로</option></select></div>
+<div class="field"><label for="mg">여백</label><select id="mg"><option value="0">없음</option><option value="20" selected>좁게</option><option value="40">넓게</option></select></div></div>
+<div class="field"><label for="qu">화질</label><select id="qu"><option value="0.6">보통(파일 작게)</option><option value="0.82" selected>좋음</option><option value="0.92">최고</option></select></div>
+<div id="list" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="mk">PDF 만들기</button></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var IM=[];
+function show(){var L=$('list');L.innerHTML='';IM.forEach(function(x,i){var d=document.createElement('div');d.style.cssText='width:88px;text-align:center;font-size:13px';
+ d.innerHTML='<img src="'+x.url+'" alt="'+(i+1)+'번째 사진" style="width:88px;height:88px;object-fit:cover;border-radius:8px;border:1px solid #cfd6e4"><div>'+(i+1)+' <button type="button" class="chip" style="padding:2px 8px" data-u="'+i+'" aria-label="앞으로">◀</button><button type="button" class="chip" style="padding:2px 8px" data-x="'+i+'" aria-label="빼기">✕</button></div>';L.appendChild(d);});
+ if(!IM.length)$('out').innerHTML='<div class="big" style="font-size:22px">사진을 골라 주세요</div><div>여러 장을 고르면 고른 순서대로 한 PDF의 쪽이 돼요. ◀로 순서를 바꾸고 ✕로 뺄 수 있어요.</div>';
+ else $('out').innerHTML='<div class="big" style="font-size:22px">사진 '+IM.length+'장 준비됨</div><div>‘PDF 만들기’를 누르세요.</div>';window._r='';}
+$('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.x!=null){IM.splice(+b.dataset.x,1);}else{var i=+b.dataset.u;if(i>0){var t=IM[i];IM[i]=IM[i-1];IM[i-1]=t;}}show();};
+$('fi').onchange=function(){[].forEach.call(this.files,function(f){if(/^image\//.test(f.type))IM.push({f:f,url:URL.createObjectURL(f),name:f.name});});this.value='';show();};
+function load(u){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=u;});}
+function b64(s){var b=atob(s.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function build(pages){var parts=[],off=0,xref=[];function add(x){parts.push(x);off+=typeof x==='string'?x.length:x.length;}
+ var n=pages.length,obj=function(id){xref[id]=off;add(id+' 0 obj\n');};
+ add('%PDF-1.4\n');obj(1);add('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ var kids=[];for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');obj(2);add('<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>\nendobj\n');
+ pages.forEach(function(p,i){var pid=3+i*3,cid=pid+1,iid=pid+2,c='q '+p.w.toFixed(2)+' 0 0 '+p.h.toFixed(2)+' '+p.x.toFixed(2)+' '+p.y.toFixed(2)+' cm /Im0 Do Q';
+  obj(pid);add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+p.pw.toFixed(2)+' '+p.ph.toFixed(2)+'] /Resources << /XObject << /Im0 '+iid+' 0 R >> >> /Contents '+cid+' 0 R >>\nendobj\n');
+  obj(cid);add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream\nendobj\n');
+  obj(iid);add('<< /Type /XObject /Subtype /Image /Width '+p.iw+' /Height '+p.ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+' >>\nstream\n');add(p.jpg);add('\nendstream\nendobj\n');});
+ var tot=3+n*3,xo=off,x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(var k=1;k<tot;k++)x+=('000000000'+xref[k]).slice(-10)+' 00000 n \n';
+ add(x+'trailer\n<< /Size '+tot+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts.map(function(q){return typeof q==='string'?new TextEncoder().encode(q):q}),{type:'application/pdf'});}
+$('mk').onclick=function(){if(!IM.length){show();return;}var ps=$('ps').value,mg=+$('mg').value,q=+$('qu').value,o=$('out');o.innerHTML='만드는 중…';
+ Promise.all(IM.map(function(x){return load(x.url)})).then(function(imgs){var pages=imgs.map(function(im){var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,2400/Math.max(w,h)),cw=Math.max(1,Math.round(w*s)),ch=Math.max(1,Math.round(h*s));
+  var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);
+  var pw,ph;if(ps==='fit'){pw=595.28;ph=pw*ch/cw;}else if(ps==='a4l'){pw=841.89;ph=595.28;}else{pw=595.28;ph=841.89;}
+  var aw=pw-mg*2,ah=ph-mg*2,k=Math.min(aw/cw,ah/ch),dw=cw*k,dh=ch*k;
+  return {pw:pw,ph:ph,w:dw,h:dh,x:(pw-dw)/2,y:(ph-dh)/2,iw:cw,ih:ch,jpg:b64(cv.toDataURL('image/jpeg',q))};});
+  var blob=build(pages),url=URL.createObjectURL(blob),kb=Math.round(blob.size/1024),nm='사진묶음_'+pages.length+'장.pdf';
+  o.innerHTML='<div>PDF '+pages.length+'쪽 · '+(kb>1024?(kb/1024).toFixed(1)+'MB':kb+'KB')+'</div><div class="big" style="font-size:24px">PDF가 만들어졌어요</div><p><a class="btn navy" href="'+url+'" download="'+nm+'">PDF 내려받기</a></p>'+
+  '<p>제출처 용량 제한이 있으면 화질을 ‘보통’으로 낮춰 다시 만드세요. 사진 용량만 줄이려면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 개인정보를 가리려면 <a href="/apps/mosaic/">사진 모자이크</a>를 먼저 쓰세요.</p>';
+  window._r='사진 '+pages.length+'장을 PDF 1개('+kb+'KB)로 합쳤어요';}).catch(function(){o.innerHTML='읽을 수 없는 사진이 있어요. 다른 사진으로 바꿔 주세요.';});};
+show();""", note="사진은 이 기기 안에서만 PDF로 바뀌며 서버로 올라가지 않습니다. 아주 큰 사진은 긴 변 2,400픽셀로 줄여 담습니다. 아이폰 HEIC 사진은 브라우저에 따라 열리지 않을 수 있으니 JPG로 바꿔 쓰세요.")
+
+APPS["interview"] = dict(title="인터뷰 질문지 만들기", desc="인터뷰할 사람의 유형(창업자·전문가·크리에이터·공직자 등)과 주제, 진행 시간, 매체(기사·영상·팟캐스트)를 고르면 여는 질문부터 핵심·후속·마무리 질문까지 시간 배분이 들어간 인터뷰 질문지와 사전 준비 체크리스트를 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="ty">인터뷰 대상</label><select id="ty"><option value="ceo">창업자·대표</option><option value="pro">전문가·연구자</option><option value="cr">크리에이터·작가</option><option value="pub">공직자·기관장</option><option value="emp">직원·실무자</option><option value="cit">시민·고객</option></select></div>
+<div class="field"><label for="md">매체</label><select id="md"><option>기사</option><option>영상(유튜브)</option><option>팟캐스트</option></select></div></div>
+<div class="row2"><div class="field"><label for="nm">대상 이름·소속(선택)</label><input id="nm" value="홍길동 대표"></div>
+<div class="field"><label for="tm">진행 시간(분)</label><input id="tm" inputmode="numeric" value="30"></div></div>
+<div class="field"><label for="tp">주제</label><input id="tp" value="AI로 작은 회사 업무 바꾸기"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var Q={ceo:['{t}에 처음 관심을 가진 계기는 무엇이었나요?','사업을 시작할 때 가장 크게 반대하거나 걱정한 사람은 누구였고, 어떻게 설득했나요?','{t}과 관련해 지금까지 가장 큰 실패는 무엇이었고, 그 뒤 무엇을 바꿨나요?','고객이 실제로 돈을 내기 시작한 순간은 언제였나요?','숫자로 말할 수 있는 가장 의미 있는 변화는 무엇인가요?','경쟁사와 다르게 하고 있는 한 가지를 꼽는다면요?','직원을 뽑을 때 꼭 보는 것은 무엇인가요?','같은 길을 가려는 사람에게 하지 말라고 하고 싶은 일은요?'],
+pro:['{t}을(를) 처음 듣는 사람에게 한 문장으로 설명한다면요?','사람들이 {t}에 대해 가장 많이 오해하는 것은 무엇인가요?','최근 연구나 현장에서 본 가장 놀라운 변화는요?','그 근거가 되는 자료나 사례를 소개해 주실 수 있나요?','반대 의견을 가진 전문가들은 어떤 점을 지적하나요?','일반인이 당장 해 볼 수 있는 일은 무엇인가요?','앞으로 지켜봐야 할 신호는 무엇인가요?','이 분야를 공부하려는 사람에게 추천할 첫걸음은요?'],
+cr:['{t}을(를) 콘텐츠로 만들기 시작한 계기는요?','처음 반응이 온 콘텐츠는 무엇이었고, 왜 통했다고 보나요?','한 편을 만드는 데 실제로 얼마나 걸리나요? 과정을 보여 주신다면요?','소재가 떨어질 때는 어떻게 찾나요?','악플이나 슬럼프는 어떻게 넘기셨나요?','수익은 어디에서 나오나요? 말할 수 있는 범위에서요.','지금 시작한다면 처음 석 달은 무엇을 하시겠어요?','다음에 꼭 해 보고 싶은 작업은요?'],
+pub:['{t}을(를) 추진하게 된 배경과 목표는 무엇인가요?','이 정책·사업의 혜택을 가장 먼저 받는 사람은 누구인가요?','현장에서 나오는 가장 큰 불만이나 우려는 무엇이고, 어떻게 답하시겠어요?','예산과 성과는 어떤 기준으로 점검하나요?','비슷한 해외·다른 지역 사례와 다른 점은요?','시민이 직접 확인하거나 신청할 수 있는 곳은 어디인가요?','1년 뒤 무엇이 달라져 있으면 성공이라고 보시나요?','마지막으로 시민께 꼭 전하고 싶은 말씀은요?'],
+emp:['지금 맡고 계신 일과 하루 일과를 간단히 소개해 주세요.','{t} 전에는 일이 어떻게 돌아갔나요?','바뀐 뒤 가장 편해진 점과 오히려 불편해진 점은요?','처음 적응할 때 가장 어려웠던 부분은요?','동료나 고객 반응은 어땠나요?','회사에 하나만 더 바꿔 달라고 한다면요?','같은 일을 시작하는 신입에게 줄 팁은요?','이 일을 하며 가장 보람 있었던 순간은요?'],
+cit:['{t}을(를) 처음 접한 건 언제, 어떤 계기였나요?','실제로 써 보니(겪어 보니) 어땠나요?','가장 좋았던 점과 아쉬웠던 점을 하나씩 꼽는다면요?','주변 사람들은 어떻게 반응하나요?','이전과 비교해 생활에서 달라진 것이 있나요?','개선되면 좋겠다고 생각하는 점은요?','다른 사람에게 추천하시겠어요? 이유는요?','마지막으로 하고 싶은 말씀이 있나요?']};
+var FU=['방금 말씀하신 부분을 예를 들어 설명해 주실 수 있나요?','그때 구체적으로 어떤 숫자(기간·금액·인원)였나요?','그 결정을 다시 한다면 무엇을 다르게 하시겠어요?'];
+function run(){var t=$('tp').value.trim()||'이 주제',ty=$('ty').value,md=$('md').value,nm=$('nm').value.trim(),T=Math.max(5,Math.min(180,Math.round(BARO.num($('tm').value)||30))),o=$('out');
+ var core=Math.max(3,Math.min(8,Math.round((T-6)/3.5))),open=T>=10?2:1,each=((T-open*2-4)/core).toFixed(1);
+ var L=['인터뷰 질문지 — '+(nm||'대상자')+' / 주제: '+t+' / '+md+' / '+T+'분',''];
+ L.push('[여는 질문 · 약 '+(open*2)+'분]');L.push('1. 오늘 '+(nm||'본인')+'을(를) 처음 만나는 '+(md==='기사'?'독자':'시청자')+'께 직접 소개해 주시겠어요?');if(open>1)L.push('2. 요즘 가장 많은 시간을 쓰는 일은 무엇인가요?');
+ L.push('');L.push('[핵심 질문 '+core+'개 · 질문당 약 '+each+'분]');
+ Q[ty].slice(0,core).forEach(function(q,i){L.push((open+i+1)+'. '+q.replace(/\{t\}/g,t));});
+ L.push('');L.push('[꼬리 질문 — 답이 짧을 때]');FU.forEach(function(q){L.push('- '+q)});
+ L.push('');L.push('[마무리 · 약 4분]');L.push('- 오늘 이야기 중 꼭 강조하고 싶은 한 가지는요?');L.push('- 제가 묻지 않았지만 하고 싶으셨던 말씀이 있나요?');
+ L.push('');L.push('[사전 준비]');['대상자 최근 기사·발표·SNS 3개 이상 읽기','녹음·녹화 동의 받기(시작할 때 다시 확인)','이름·직함·숫자 표기 확인 방법 정하기','게재 전 사실 확인 범위(인용 확인 여부) 미리 합의',md==='기사'?'사진 촬영 여부·장소 확인':'마이크·조명·배경 소음 점검'].forEach(function(x){L.push('□ '+x)});
+ var txt=L.join('\n');
+ o.innerHTML='<div>'+T+'분 '+md+' 인터뷰</div><div class="big">질문 '+(open+core+2)+'개 + 꼬리 질문 3개</div><pre style="white-space:pre-wrap;font:inherit;margin:10px 0 0;background:#fff;padding:12px;border-radius:10px">'+BARO.esc(txt)+'</pre>'+
+ '<p>녹음을 자막으로 만들 땐 <a href="/apps/srt/">자막 SRT 만들기</a>, 기사로 쓸 땐 <a href="/apps/headline/">보도자료 제목 점검기</a>를 함께 쓰세요.</p>';
+ window._r=(nm||'인터뷰')+' 질문지 완성 — '+t+' ('+T+'분, 질문 '+(open+core+2)+'개)\n'+txt;}
+['ty','md','nm','tm','tp'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();""", note="질문 틀을 만들어 주는 도구입니다. 대상자에 맞게 고치고, 녹음·녹화와 개인정보 게재는 반드시 상대방 동의를 받으세요.")
+
+APPS["conti"] = dict(title="영상 촬영 콘티(장면 구성표) 만들기", desc="영상 주제와 총 길이(초), 화면 방향을 정하고 전하고 싶은 핵심 내용을 한 줄씩 적으면 훅-문제-본론-마무리 순서로 장면마다 시작·끝 시간, 화면(샷) 제안, 자막 자리가 들어간 촬영 콘티 표를 만들어 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="tt">영상 주제</label><input id="tt" value="1분 만에 끝내는 연말정산 준비"></div>
+<div class="field"><label for="ln">총 길이(초)</label><input id="ln" inputmode="numeric" value="60"></div></div>
+<div class="row2"><div class="field"><label for="dr">화면 방향</label><select id="dr"><option value="v">세로(쇼츠·릴스)</option><option value="h">가로(유튜브 롱폼)</option></select></div>
+<div class="field"><label for="hk">첫 장면 한마디(훅)</label><input id="hk" value="이거 모르면 13월의 월급 놓칩니다"></div></div>
+<div class="field"><label for="pt">핵심 내용(한 줄에 하나)</label><textarea id="pt" rows="4" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">간소화 자료 먼저 내려받기
+빠지기 쉬운 공제 3가지 확인
+회사 제출 기한 달력에 적기</textarea></div>
+<div class="field"><label for="ct">마지막 행동 요청(CTA)</label><input id="ct" value="저장해 두고 1월에 다시 보세요"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function ts(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function run(){var T=Math.max(10,Math.min(1800,Math.round(BARO.num($('ln').value)||60))),v=$('dr').value==='v',o=$('out');
+ var pts=$('pt').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(!pts.length)pts=['핵심 내용'];
+ var h=Math.max(2,Math.round(T*0.1)),pr=Math.max(2,Math.round(T*0.1)),c=Math.max(2,Math.round(T*0.1)),body=T-h-pr-c;
+ if(body<pts.length*2){pts=pts.slice(0,Math.max(1,Math.floor(body/2)));}
+ var each=Math.floor(body/pts.length),S=[];
+ S.push(['훅',h,v?'얼굴 클로즈업 + 큰 자막':'결과 화면 먼저 보여 주기',$('hk').value.trim()]);
+ S.push(['문제 제기',pr,v?'상반신, 손짓으로 강조':'상황 재연 컷 또는 화면 녹화','왜 이게 중요한지 한 문장']);
+ pts.forEach(function(p,i){var d=i===pts.length-1?body-each*(pts.length-1):each;S.push(['본론 '+(i+1),d,i%2?(v?'화면 녹화·자료 컷(세로 크롭)':'자료 화면 + 음성 설명'):(v?'정면 상반신':'인물 미디엄 샷'),p]);});
+ S.push(['마무리·CTA',c,v?'얼굴 클로즈업 + 구독·저장 자막':'요약 화면 + 끝 화면(다음 영상)',$('ct').value.trim()]);
+ var t0=0,rows='',txt='콘티 — '+$('tt').value.trim()+' ('+ts(T)+', '+(v?'세로 9:16':'가로 16:9')+')\n';
+ S.forEach(function(s,i){var a=t0,b=t0+s[1];t0=b;rows+='<tr><td>'+(i+1)+'</td><td>'+ts(a)+'–'+ts(b)+'<br><small>'+s[1]+'초</small></td><td>'+BARO.esc(s[0])+'</td><td>'+BARO.esc(s[2])+'</td><td>'+BARO.esc(s[3])+'</td></tr>';txt+=(i+1)+'. '+ts(a)+'–'+ts(b)+' ['+s[0]+'] 화면: '+s[2]+' / 자막: '+s[3]+'\n';});
+ o.innerHTML='<div>'+(v?'세로 9:16':'가로 16:9')+' · 총 '+ts(T)+'</div><div class="big">장면 '+S.length+'개 콘티</div><div style="overflow-x:auto"><table style="min-width:560px"><tr><th style="width:36px">#</th><th style="width:90px">시간</th><th style="width:90px">구간</th><th>화면(샷)</th><th>자막·대사</th></tr>'+rows+'</table></div>'+
+ '<p>대본 길이가 맞는지는 <a href="/apps/script/">대본 읽는 시간 계산기</a>, 촬영할 때는 <a href="/apps/prompter/">프롬프터</a>, 올린 뒤 제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>로 이어 가세요.</p>';
+ window._r=$('tt').value.trim()+' 콘티: '+S.length+'장면 / '+ts(T)+'\n'+txt;}
+['tt','ln','dr','hk','pt','ct'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();""", note="장면 시간은 훅·문제·마무리를 각 10% 안팎, 나머지를 본론에 고르게 나눈 기본 배분입니다. 촬영 후 편집하면서 자유롭게 조정하세요.")
+
+APPS["bizcard"] = dict(title="명함 만들기(PNG·인쇄용)", desc="이름·직함·회사·연락처를 넣고 디자인 3가지 중 하나를 고르면 표준 명함 크기(90×50mm, 300dpi)로 명함을 그려 PNG로 내려받거나 A4 한 장에 10장씩 인쇄할 수 있게 해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="nm">이름</label><input id="nm" value="조바로"></div>
+<div class="field"><label for="jb">직함</label><input id="jb" value="대표"></div></div>
+<div class="row2"><div class="field"><label for="co">회사·가게 이름</label><input id="co" value="바로상사"></div>
+<div class="field"><label for="tl">한 줄 소개(선택)</label><input id="tl" value="작은 회사의 업무 자동화 파트너"></div></div>
+<div class="row2"><div class="field"><label for="ph">전화</label><input id="ph" value="010-0000-0000"></div>
+<div class="field"><label for="em">이메일</label><input id="em" value="hello@example.com"></div></div>
+<div class="row2"><div class="field"><label for="ad">주소</label><input id="ad" value="서울시 ○○구 ○○로 00"></div>
+<div class="field"><label for="wb">웹사이트·SNS</label><input id="wb" value="example.com"></div></div>
+<div class="chips" id="th"><button type="button" class="chip" data-t="0" aria-pressed="true">네이비 클래식</button><button type="button" class="chip" data-t="1" aria-pressed="false">화이트 미니멀</button><button type="button" class="chip" data-t="2" aria-pressed="false">컬러 띠</button></div>
+<div class="field" style="margin-top:10px"><label for="cl">강조색</label><input id="cl" type="color" value="#E5B324" style="height:44px"></div>
+<div class="result" id="out" aria-live="polite"><canvas id="cv" width="1063" height="591" style="width:100%;max-width:520px;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.15)"></canvas><div id="msg" style="margin-top:12px"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="dl">PNG 내려받기</button><button type="button" class="btn ghost" id="pr">A4에 10장 인쇄</button></div></div>""", js=r"""
+var TH=0;function v(i){return $(i).value.trim()}
+function fit(g,t,max,size,wt){var s=size;g.font=wt+' '+s+'px sans-serif';while(g.measureText(t).width>max&&s>18){s-=2;g.font=wt+' '+s+'px sans-serif';}}
+function draw(){var c=$('cv'),g=c.getContext('2d'),W=1063,H=591,ac=$('cl').value,dark=TH===0,bg=dark?'#0F2347':'#ffffff',fg=dark?'#ffffff':'#1b2333',sub=dark?'#c9d3e6':'#5b6475';
+ g.fillStyle=bg;g.fillRect(0,0,W,H);g.textBaseline='alphabetic';
+ if(TH===2){g.fillStyle=ac;g.fillRect(0,0,W,70);}
+ if(TH===0){g.fillStyle=ac;g.fillRect(70,250,80,6);}
+ if(TH===1){g.strokeStyle='#e3e7ef';g.lineWidth=2;g.strokeRect(1,1,W-2,H-2);g.fillStyle=ac;g.fillRect(70,250,6,120);}
+ var x=TH===1?100:70;g.fillStyle=TH===2?'#ffffff':ac;fit(g,v('co'),W-140,34,'700');g.fillText(v('co'),70,TH===2?48:110);
+ if(v('tl')){g.fillStyle=sub;fit(g,v('tl'),W-140,26,'400');g.fillText(v('tl'),70,TH===2?130:155);}
+ g.fillStyle=fg;fit(g,v('nm'),560,76,'800');g.fillText(v('nm'),x,TH===0?240:330);var nw=g.measureText(v('nm')).width;
+ g.fillStyle=sub;fit(g,v('jb'),300,32,'500');g.fillText(v('jb'),x+nw+24,TH===0?240:330);
+ var L=[['T',v('ph')],['E',v('em')],['A',v('ad')],['W',v('wb')]].filter(function(r){return r[1]}),y=TH===0?340:400,lh=L.length>3?44:50;
+ L.forEach(function(r){g.fillStyle=ac;g.font='700 24px sans-serif';g.fillText(r[0],x,y);g.fillStyle=fg;fit(g,r[1],W-x-120,26,'400');g.fillText(r[1],x+40,y);y+=lh;});
+ $('msg').innerHTML='<b>'+BARO.esc(v('nm'))+' '+BARO.esc(v('jb'))+'</b> 명함 · 90×50mm · 1063×591px(300dpi)<br><small>인쇄소에 맡길 땐 PNG를 보내고 ‘재단 여백(도련)’이 필요한지 물어보세요. 연락처 파일은 <a href="/apps/vcard/">연락처 파일(vCard) 만들기</a>, 연락처 QR은 <a href="/apps/qr/">QR 코드 만들기</a>로 만들 수 있어요.</small>';
+ window._r=v('co')+' '+v('nm')+' '+v('jb')+' 명함 완성 (90×50mm)';}
+$('th').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;TH=+x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});draw();};
+$('dl').onclick=function(){var a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download='명함_'+(v('nm')||'card')+'.png';a.click();};
+$('pr').onclick=function(){var u=$('cv').toDataURL('image/png'),w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}var im='';for(var i=0;i<10;i++)im+='<img src="'+u+'">';w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>명함 인쇄</title><style>@page{size:A4;margin:10mm 15mm}body{margin:0}div{display:grid;grid-template-columns:90mm 90mm;gap:0}img{width:90mm;height:50mm;outline:0.2mm dashed #bbb}</style><div>'+im+'</div>');w.document.close();w.focus();setTimeout(function(){w.print()},300);};
+['nm','jb','co','tl','ph','em','ad','wb','cl'].forEach(function(i){$(i).addEventListener('input',draw)});draw();""", note="명함 이미지는 이 기기 안에서만 만들어집니다. 집 프린터로 뽑을 땐 두꺼운 종이(200g 이상)를 쓰고 인쇄 설정을 ‘실제 크기(100%)’로 맞추세요.")
+
+APPS["stampcard"] = dict(title="도장 쿠폰(스탬프 카드) 만들기", desc="가게 이름과 혜택(예: 10개 모으면 아메리카노 1잔), 칸 수를 정하면 명함 크기 도장 쿠폰을 그려 PNG로 내려받거나 A4 한 장에 10장씩 인쇄할 수 있게 해 줍니다. 단골 손님을 만드는 가장 싼 방법이에요.", body=r"""
+<div class="row2"><div class="field"><label for="nm">가게 이름</label><input id="nm" value="바로 커피"></div>
+<div class="field"><label for="bn">혜택 문구</label><input id="bn" value="10개 모으면 아메리카노 1잔 무료"></div></div>
+<div class="row2"><div class="field"><label for="n">도장 칸 수</label><select id="n"><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+<div class="field"><label for="ex">유효기간·조건(선택)</label><input id="ex" value="발급일로부터 6개월 · 1일 1회 적립"></div></div>
+<div class="row2"><div class="field"><label for="ph">전화·주소(선택)</label><input id="ph" value="02-000-0000 · ○○동 ○○길 00"></div>
+<div class="field"><label for="cl">대표 색</label><input id="cl" type="color" value="#0F766E" style="height:44px"></div></div>
+<div class="result" id="out" aria-live="polite"><canvas id="cv" width="1063" height="591" style="width:100%;max-width:520px;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.15)"></canvas><div id="msg" style="margin-top:12px"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="dl">PNG 내려받기</button><button type="button" class="btn ghost" id="pr">A4에 10장 인쇄</button></div></div>""", js=r"""
+function v(i){return $(i).value.trim()}
+function fit(g,t,max,size,wt){var s=size;g.font=wt+' '+s+'px sans-serif';while(g.measureText(t).width>max&&s>16){s-=2;g.font=wt+' '+s+'px sans-serif';}}
+function draw(){var c=$('cv'),g=c.getContext('2d'),W=1063,H=591,ac=$('cl').value,n=+$('n').value,cols=n/2,rows=2;
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=ac;g.fillRect(0,0,W,120);
+ g.fillStyle='#fff';fit(g,v('nm'),W-120,48,'800');g.textAlign='center';g.fillText(v('nm'),W/2,78);
+ g.fillStyle='#1b2333';fit(g,v('bn'),W-100,32,'700');g.fillText(v('bn'),W/2,180);
+ var gw=W-120,cell=gw/cols,r=Math.min(cell*0.38,58),top=225;
+ for(var i=0;i<n;i++){var cx=60+cell*(i%cols)+cell/2,cy=top+(Math.floor(i/cols))*(r*2+26)+r;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.lineWidth=4;g.strokeStyle=ac;g.setLineDash(i===n-1?[]:[10,8]);g.stroke();g.setLineDash([]);
+  if(i===n-1){g.fillStyle=ac;g.font='800 '+Math.round(r*0.55)+'px sans-serif';g.fillText('FREE',cx,cy+r*0.2);}else{g.fillStyle='#b8c0cf';g.font='600 '+Math.round(r*0.6)+'px sans-serif';g.fillText(String(i+1),cx,cy+r*0.22);}}
+ g.fillStyle='#5b6475';var ft=[v('ex'),v('ph')].filter(Boolean).join('  |  ');fit(g,ft,W-80,24,'400');g.fillText(ft,W/2,H-30);g.textAlign='left';
+ $('msg').innerHTML='<b>'+BARO.esc(v('nm'))+'</b> 도장 쿠폰 · '+n+'칸 · 90×50mm(300dpi)<br><small>마지막 칸은 ‘FREE’로 표시돼요. 무료로 줄 메뉴 원가가 걱정되면 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로, 할인 행사 손익은 <a href="/apps/promo/">할인 행사 손익 계산기</a>로 먼저 확인하세요. 영업시간 안내는 <a href="/apps/shopnotice/">휴무·영업시간 공지 만들기</a>.</small>';
+ window._r=v('nm')+' 도장 쿠폰: '+v('bn')+' ('+n+'칸)';}
+$('dl').onclick=function(){var a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download='도장쿠폰_'+(v('nm')||'card')+'.png';a.click();};
+$('pr').onclick=function(){var u=$('cv').toDataURL('image/png'),w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}var im='';for(var i=0;i<10;i++)im+='<img src="'+u+'">';w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>도장 쿠폰 인쇄</title><style>@page{size:A4;margin:10mm 15mm}body{margin:0}div{display:grid;grid-template-columns:90mm 90mm}img{width:90mm;height:50mm;outline:0.2mm dashed #bbb}</style><div>'+im+'</div>');w.document.close();w.focus();setTimeout(function(){w.print()},300);};
+['nm','bn','n','ex','ph','cl'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();""", note="쿠폰 이미지는 이 기기 안에서만 만들어집니다. 무료 제공 조건·유효기간은 손님이 잘 보이게 적고, 정한 조건은 끝까지 지켜 주세요.")
+
+APPS["gongmun"] = dict(title="공문(협조 요청 공문) 만들기", desc="보내는 기관·회사, 받는 곳, 제목, 요청 내용과 붙임 파일을 넣으면 1. 가. 순서 항목 번호와 ‘끝.’ 표시, 발신 명의·시행 번호·담당자 칸까지 갖춘 공문 초안을 만들어 복사하거나 인쇄·PDF로 저장할 수 있게 해 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="or">보내는 기관·회사</label><input id="or" value="주식회사 바로상사"></div>
+<div class="field"><label for="to">수신(받는 곳)</label><input id="to" value="○○구청장(일자리경제과장)"></div></div>
+<div class="row2"><div class="field"><label for="ref">참조(선택)</label><input id="ref" value=""></div>
+<div class="field"><label for="no">시행 번호</label><input id="no" value="바로상사-2026-015"></div></div>
+<div class="field"><label for="ti">제목</label><input id="ti" value="지역 청년 채용 박람회 참가 협조 요청"></div>
+<div class="field"><label for="bg">관련 근거(선택, 한 줄에 하나)</label><textarea id="bg" rows="2" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">○○구 공고 제2026-000호(2026. 11. 2.)</textarea></div>
+<div class="field"><label for="bd">요청 내용(한 줄에 하나, ‘- ’로 시작하면 세부 항목)</label><textarea id="bd" rows="6" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">귀 기관의 무궁한 발전을 기원합니다.
+당사는 지역 청년 채용 확대를 위해 아래와 같이 채용 박람회 참가를 희망하오니 협조하여 주시기 바랍니다.
+- 일시: 2027. 1. 20.(수) 14:00~17:00
+- 장소: ○○구청 대강당
+- 요청 사항: 부스 1개 배정 및 홍보물 게시
+참가 관련 문의는 아래 담당자에게 연락하여 주시기 바랍니다.</textarea></div>
+<div class="row2"><div class="field"><label for="at">붙임(한 줄에 하나, 선택)</label><textarea id="at" rows="2" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">참가 신청서 1부
+회사 소개서 1부</textarea></div>
+<div class="field"><label for="sg">발신 명의</label><input id="sg" value="주식회사 바로상사 대표이사"></div></div>
+<div class="row2"><div class="field"><label for="dt">시행일</label><input id="dt" type="date"></div>
+<div class="field"><label for="pc">담당자·연락처</label><input id="pc" value="총무팀 김담당 / 02-000-0000 / hello@example.com"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄·PDF 저장</button></div>""", js=r"""
+var TX='',K='가나다라마바사아자차카타파하';
+function lines(i){return $(i).value.split('\n').map(function(s){return s.trim()}).filter(Boolean)}
+function run(){var d=$('dt').value,o=$('out'),L=[],n=0,sub=0,bgs=lines('bg'),bd=lines('bd'),at=lines('at');
+ L.push($('or').value.trim());L.push('');L.push('수신  '+$('to').value.trim());if($('ref').value.trim())L.push('참조  '+$('ref').value.trim());L.push('제목  '+$('ti').value.trim());L.push('');
+ if(bgs.length){n++;L.push(n+'. 관련: '+(bgs.length===1?bgs[0]:''));if(bgs.length>1)bgs.forEach(function(b,i){L.push('  '+K[i]+'. '+b)});}
+ bd.forEach(function(b){if(/^[-·•]\s*/.test(b)){L.push('  '+K[sub%14]+'. '+b.replace(/^[-·•]\s*/,''));sub++;}else{n++;sub=0;L.push(n+'. '+b);}});
+ if(at.length){L.push('');if(at.length===1)L.push('붙임  '+at[0]+'.  끝.');else at.forEach(function(a,i){L.push((i?'      ':'붙임  ')+(i+1)+'. '+a+(i===at.length-1?'.  끝.':''));});}
+ else if(L.length){L[L.length-1]+='.  끝.';L[L.length-1]=L[L.length-1].replace(/\.\.  끝\.$/,'.  끝.');}
+ L.push('');L.push('');L.push($('sg').value.trim());L.push('');L.push('시행  '+$('no').value.trim()+' ('+(d?d.replace(/-/g,'. ').replace(/^(\d+)\. 0?(\d+)\. 0?(\d+)$/,'$1. $2. $3.'):'')+')');L.push('담당  '+$('pc').value.trim());
+ TX=L.join('\n');
+ o.innerHTML='<div>공문 초안 · 항목 '+n+'개'+(at.length?' · 붙임 '+at.length+'건':'')+'</div><div class="big" style="font-size:22px">'+BARO.esc($('ti').value.trim()||'제목을 넣어 주세요')+'</div><pre style="white-space:pre-wrap;font:inherit;margin:10px 0 0;background:#fff;padding:14px;border-radius:10px;line-height:1.8">'+BARO.esc(TX)+'</pre>'+
+ '<p>회사 안에서 결재받을 문서는 <a href="/apps/pumui/">품의서·기안서 만들기</a>, 보도용 글은 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>를 쓰세요.</p>';
+ window._r=$('or').value.trim()+' → '+$('to').value.trim()+' 공문: '+$('ti').value.trim()+'\n'+TX;}
+$('prt').onclick=function(){if(!TX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>공문</title><body style="font-family:serif;max-width:660px;margin:50px auto;font-size:16px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^(.*)/,'<h1 style="text-align:center;font-size:24px;margin:0 0 10px">$1</h1>')+'</body>');w.document.close();w.focus();w.print();};
+(function(){var t=new Date();$('dt').value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);})();
+['or','to','ref','no','ti','bg','bd','at','sg','dt','pc'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();""", note="일반적인 공문서 작성 형식을 참고한 초안입니다. 받는 기관이 정한 서식이나 제출 방법이 있으면 그것을 따르고, 직인·전자 서명은 회사 규정대로 처리하세요.")
