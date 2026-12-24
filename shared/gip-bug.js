@@ -86,7 +86,7 @@
       var c = D.createElement('div'); c.id = 'gip-bug'; c.className = 'gpr-c gpr-f';
       c.innerHTML = '<b>버그 퇴치 프로그램</b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d">' + txt + '</div><a class="gpr-b" href="' + U + '">무료로 점검하기</a>';
       var f = g.querySelectorAll('.gpr-f'); g.insertBefore(c, f.length ? f[f.length - 1].nextSibling : g.firstChild);
-      var z = D.createElement('div'); z.className = 'gpr-c gpr-f'; z.id = 'gip-bugzero'; z.innerHTML = '<b>버그 파멸</b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d">' + ztxt + '</div><a class="gpr-b" href="' + Z + '">무료로 해결하기</a>'; g.insertBefore(z, c.nextSibling); return;
+      if (g.querySelectorAll('.gpr-f').length === 1) c.style.gridColumn = '1/-1'; return;
     }
     if (n < 4) return setTimeout(function () { put(n + 1); }, 1000); // 가격표가 늦게 그려지는 홈을 기다림
     var b = D.getElementById('gip-pricebox'), s = D.getElementById('shop'); 

@@ -931,7 +931,7 @@
   else if (H==='gipax.kr') {
     if (at('/agentbuild')) K='agentbuild'; else if (at('/margin')) K='margin'; else if (at('/halfday')) K='halfday'; else if (at('/export')) K='export'; else if (at('/review')) K='review'; else if (at('/ieum')) K='ieum'; else if (at('/ceoclass')) K='ceoclass'; else if (at('/together')) K='together'; else if (at('/stock')) K='stock'; else if (at('/content')) K='content'; else if (at('/dub')) K='dub';
     else if (at('/kbeauty')) K='kbeauty'; else if (at('/meditour')) K='meditour'; else if (at('/creator')) K='creator';
-    else if (P==='/'||P==='/index.html') PICK=['AITX-DIAG','CEO-CHECK','CEO-DESK','CEO-SALES90'];
+    else if (P==='/'||P==='/index.html') PICK=['AITX-DIAG','CEO-CHECK','CEO-DESK','CEO-SALES90','AITX-TENK','BIZ-AUTO1'];
     else if (at('/kwave')) PICK=['DUB-1','KB-START'];
     else if (at('/lifesignal')||at('/academy')) FREE=true;
   }
@@ -963,7 +963,7 @@
     sec.innerHTML='<h2></h2><p class="gpr-s"></p><div class="gpr-g"></div><p class="gpr-n"></p>';
     sec.querySelector('h2').textContent= K ? (frees.length?'상품과 가격 · 무료 '+frees.length+'종 · 유료 '+items.length+'종':'가격표') : '기본 이용은 무료 · 함께 쓰면 좋은 유료 상품';
     sec.querySelector('.gpr-s').textContent='결제는 판매자 지팍스(GIPAX)의 결제 센터에서 진행합니다. 결제 창구가 열리기 전에는 결제 센터에서 "결제 준비 중"으로 보입니다.';
-    var gr=sec.querySelector('.gpr-g');
+    var gr=sec.querySelector('.gpr-g'); if (PICK&&items.length===6) gr.style.gridTemplateColumns='repeat(auto-fill,minmax(min(100%,280px),1fr))';
     frees.forEach(function(f){ var c=document.createElement('div'); c.className='gpr-c gpr-f';
       c.innerHTML='<b></b><div class="gpr-p">무료</div><div class="gpr-v">무료 상품 · 가입·결제 없이 바로</div><div class="gpr-d"></div><a class="gpr-b">무료로 쓰기</a>';
       c.querySelector('b').textContent=f.name; c.querySelector('.gpr-d').textContent=f.desc; var a=c.querySelector('a'); var h=f.link||'#'; a.href=(h.indexOf(location.origin+location.pathname)===0)?h.slice((location.origin+location.pathname).length):h; gr.appendChild(c); });
