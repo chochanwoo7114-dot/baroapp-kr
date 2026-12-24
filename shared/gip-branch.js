@@ -39,7 +39,7 @@ if(!j.success||(a.length&&j.files!==a.length)){b.disabled=false;return say(en?T.
 f.reset();sync();m.className='gbr-m ok';m.textContent=ab?IT.ok(id):T.ok(id,left);try{window.gtag&&gtag('event','branch_apply',{region:r})}catch(x){}}
 catch(x){say(T.no)}b.disabled=false});el.appendChild(f);if(first)q('r').focus()}
 var here=D.getElementById('gip-brf'),hen=D.getElementById('gip-brf-en');if(hen)form(hen,0,'en');if(here)return form(here,0,'all');if(!ON)return;
-try{if(localStorage.getItem(K)===day&&localStorage.getItem(K+'-ov')===day)return}catch(e){}
+try{if(localStorage.getItem(K)===day)return}catch(e){}
 var H=location.hostname.replace(/^www\./,'')+location.pathname.replace(/index\.html$/,'');
 /* 모든 홈에 띄움. 결제·접수 화면만 뺌 */if(/^gipax\.kr\/(pay|branch)\//.test(H))return;
 /* '닫기'는 이 홈에서만, 이번 방문 동안. 틈새·민원·기관 홈은 둘째 칸까지가 홈 하나 */var G=H.split('/'),S0='gip-br-x:'+G.slice(0,/^(teum|relief|agency|ask|biz)$/.test(G[1])?3:2).join('/');
@@ -64,6 +64,6 @@ function show(m){M=m;var x=P[m],h=c0.querySelector('h2'),w=c0.querySelector('.gb
 if(sel){sel.addEventListener('change',function(){var c=CN[sel.value],l=c?c[3]:'ko';pick=c&&!c[5]?'해외 '+c[0]:'';show(c&&l!=='en'?'ov':'en');if(window.GIPTR)window.GIPTR.go(l);else if(l!=='ko'&&l!=='en')location.href='https://www.gipax.kr/?gtl='+l});
 CN.some(function(c,i){if(c[3]===L){sel.value=i;return true}})}show(k==='ko'?'ko':L==='ko'||L==='en'?'en':'ov');
 c0.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m)return show(b.dataset.m);if(b.dataset.a){/* 접수함으로 보낼 수 없는 보안 설정을 쓰는 홈은 접수 페이지로 */if(D.querySelector('script[data-gip-bug=lite]')){location.href=U+(M==='en'?'#gip-brf-en':'#gip-brf');return}c0.querySelector('.gbr-w').hidden=true;form(c0.querySelector('.gbr-x'),1,M,pick);c0.scrollTop=0;c0.scrollIntoView({block:'nearest'});return}if(b.dataset.h)try{localStorage.setItem(k==='ko'?K:K+'-ov',day)}catch(x){}if(b.dataset.h||b.dataset.c){try{sessionStorage.setItem(S0+k,1)}catch(x){}c0.remove();if(!d.querySelector('.gbr-card'))d.close()}});d.appendChild(c0)}
-(L==='ko'?['ko','ov']:['ov','ko']).forEach(function(k){if(!hid(k))card(k)});if(!d.firstChild)return;
+/* 해외판 알림창은 2026-12-24 내림. 국내판만 띄움 */if(!hid('ko'))card('ko');if(!d.firstChild)return;
 D.body.appendChild(d);d.showModal();d.querySelector('h2').focus();d.scrollTop=0}
 setTimeout(go,1500)})();
