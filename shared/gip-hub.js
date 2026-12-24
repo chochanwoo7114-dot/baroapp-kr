@@ -1991,6 +1991,213 @@
     draw();
     } catch (x) {}
   }
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  // 벤처 성장 엔진 1225(2026-12-25): 삶의 신호·뷰티수출관·다국어 영상 6건 — 원본 ops/growth24/features/20261225_*.js
+  function gx1225g() { var K = HK;
+    /* 20261225_lifesignal_09.js */
+    try { (function (K) {
+    // 삶의 신호 × 여기어때 #9 '멤버십 혜택 → 출석 연속 보상' (2026-12-25)
+    // '오늘 신호 확인' 버튼으로 이 기기에만 출석을 남기고, 연속 일수·이번 달 일수·최근 7일을 보여 줍니다. 보상은 배지 이름뿐(돈·쿠폰 아님).
+    K = String(K).replace(/\.html$/, '').replace(/\/index$/, '');
+    if (K !== 'gipax.kr/lifesignal' || document.getElementById('gx-ls-att')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var SK = 'gxLsAtt', A = []; try { A = JSON.parse(localStorage.getItem(SK) || '[]') || []; } catch (x) { A = []; }
+    function ds(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    var d = document.createElement('section'); d.id = 'gx-ls-att'; d.setAttribute('aria-labelledby', 'gx-ls-att-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #c4b5fd;background:#f5f3ff;border-radius:14px;padding:16px;color:#1e1b4b;line-height:1.6">' +
+      '<h2 id="gx-ls-att-h" style="font-size:18px;margin:0 0 4px;color:#5b21b6">🔥 신호 출석 도장</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">오늘의 신호를 읽었다면 도장을 찍어 두세요. 연속으로 찍을수록 배지가 바뀝니다. 기록은 이 기기에만 남고, 재미로 보는 콘텐츠입니다.</p>' +
+      '<button type="button" data-a="in" style="min-height:44px;border:0;background:#6d28d9;color:#fff;border-radius:999px;padding:8px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">오늘 신호 확인했어요</button>' +
+      '<div data-w style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px"></div><div data-o aria-live="polite" style="font-size:14px"></div></div>';
+    function streak() { var n = 0, t = new Date(); if (A.indexOf(ds(t)) < 0) t.setDate(t.getDate() - 1); while (A.indexOf(ds(t)) >= 0) { n++; t.setDate(t.getDate() - 1); } return n; }
+    function draw() {
+      var w = d.querySelector('[data-w]'), h = '', t = new Date(), wd = '일월화수목금토';
+      for (var i = 6; i >= 0; i--) { var x = new Date(t); x.setDate(t.getDate() - i); var on = A.indexOf(ds(x)) >= 0; h += '<span title="' + ds(x) + '" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:48px;border-radius:10px;font-size:12px;border:1px solid ' + (on ? '#6d28d9' : '#cbd5e1') + ';background:' + (on ? '#ede9fe' : '#fff') + ';color:#334155">' + wd[x.getDay()] + '<b style="font-size:16px">' + (on ? '●' : '·') + '</b></span>'; }
+      w.innerHTML = h;
+      var s = streak(), m = ds(t).slice(0, 7), mc = A.filter(function (v) { return v.slice(0, 7) === m; }).length;
+      var b = s >= 30 ? '보름달 배지' : s >= 7 ? '반달 배지' : s >= 3 ? '초승달 배지' : '';
+      d.querySelector('[data-o]').innerHTML = '연속 <b>' + s + '일</b> · 이번 달 <b>' + mc + '일</b>' + (b ? ' · 지금 배지: <b style="color:#6d28d9">' + b + '</b>' : '') + '<br><span style="color:#64748b">배지: 3일 연속 초승달 · 7일 반달 · 30일 보름달</span>';
+      var bt = d.querySelector('[data-a="in"]'); if (A.indexOf(ds(t)) >= 0) { bt.textContent = '오늘 도장 완료 ✓'; bt.disabled = true; bt.style.opacity = '.7'; }
+    }
+    draw();
+    d.querySelector('[data-a="in"]').addEventListener('click', function () { var k = ds(new Date()); if (A.indexOf(k) < 0) { A.push(k); if (A.length > 400) A = A.slice(-400); try { localStorage.setItem(SK, JSON.stringify(A)); } catch (x) {} } draw(); });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261225_lifesignal_d09.js */
+    try { (function (K) {
+    // 삶의 신호 독자 시스템 9 '연말 1년 돌아보기' (2026-12-25)
+    // 다섯 질문에 직접 적으면 이 기기에 저장하고, 한 장 글로 복사합니다. 이름·연락처 같은 개인정보는 적지 않도록 안내.
+    K = String(K).replace(/\.html$/, '').replace(/\/index$/, '');
+    if (K !== 'gipax.kr/lifesignal' || document.getElementById('gx-ls-year')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var Y = new Date().getFullYear(), SK = 'gxLsYear' + Y, S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    var Q = ['올해 가장 잘한 일 하나', '올해 아쉬웠던 일과 거기서 배운 점', '올해 맞았다고 느낀 신호(또는 예감)', '올해 고마웠던 사람(이름 대신 관계로: 예) 동료, 어머니)', '내년을 한 단어로 정한다면'];
+    var d = document.createElement('section'); d.id = 'gx-ls-year'; d.setAttribute('aria-labelledby', 'gx-ls-year-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #fcd34d;background:#fffbeb;border-radius:14px;padding:16px;color:#1f2937;line-height:1.6">' +
+      '<h2 id="gx-ls-year-h" style="font-size:18px;margin:0 0 4px;color:#92400e">🎁 ' + Y + ' 나의 1년 돌아보기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">다섯 질문에 한두 줄씩 적어 보세요. 적은 내용은 이 기기에만 저장되고, 복사해서 다이어리나 가족 단톡방에 남길 수 있습니다.</p>';
+    for (var i = 0; i < Q.length; i++) h += '<label style="display:block;font-size:14px;font-weight:700;margin:8px 0 2px">' + (i + 1) + '. ' + Q[i] + '</label><textarea data-q="' + i + '" rows="2" maxlength="300" style="width:100%;box-sizing:border-box;border:1px solid #d6d3d1;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical"></textarea>';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" data-a="cp" style="min-height:42px;border:0;background:#b45309;color:#fff;border-radius:999px;padding:6px 18px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">한 장으로 복사</button>' +
+      '<button type="button" data-a="clr" style="min-height:42px;border:1px solid #a8a29e;background:#fff;color:#57534e;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer">모두 지우기</button></div>' +
+      '<div data-o aria-live="polite" style="font-size:14px;color:#92400e;margin-top:6px"></div></div>';
+    d.innerHTML = h;
+    var ta = d.querySelectorAll('textarea');
+    for (var j = 0; j < ta.length; j++) { ta[j].value = S[j] || ''; ta[j].addEventListener('input', function () { S[this.getAttribute('data-q')] = this.value; try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }); }
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return; var a = b.getAttribute('data-a'), o = d.querySelector('[data-o]');
+      if (a === 'cp') { var t = Y + ' 나의 1년 돌아보기 (삶의 신호)\n'; for (var i = 0; i < Q.length; i++) if (S[i]) t += '\n' + (i + 1) + '. ' + Q[i] + '\n- ' + S[i] + '\n'; try { navigator.clipboard.writeText(t); o.textContent = '복사했습니다.'; } catch (x) { o.textContent = '복사가 막혀 있어요. 글을 길게 눌러 직접 복사해 주세요.'; } }
+      else if (a === 'clr') { S = {}; for (var k = 0; k < ta.length; k++) ta[k].value = ''; try { localStorage.removeItem(SK); } catch (x) {} o.textContent = '지웠습니다.'; }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261225_kbeauty_d01.js */
+    try { (function (K) {
+    // 뷰티수출관 독자 시스템 1 '제품 정보 넣으면 수출 준비도 점검' (2026-12-25)
+    // 제품명·목표 국가를 적고 준비 항목 10개를 체크하면 준비된 개수와 '다음에 할 3가지'를 보여 줍니다. 점수는 체크 개수일 뿐 판정·인증이 아닙니다.
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/kbeauty' || document.getElementById('gx-kb-ready')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var C = ['목표 국가 1곳을 정했다', '전 성분 영문 표기(INCI) 목록이 있다', '목표 국가의 금지·제한 성분을 확인했다', '제조사·책임판매 정보를 정리했다', '영문 라벨(용량·사용법·주의) 초안이 있다', '제품 사진과 영문 상세 설명이 있다', '보낼 수 있는 소량 샘플 재고가 있다', '해외 판매가(원가·운송·수수료 포함)를 계산했다', '운송 방법(특송·해상 등)을 정했다', '해외 대금 받는 방법을 정했다'];
+    var SK = 'gxKbReady', S = { c: {} }; try { S = JSON.parse(localStorage.getItem(SK) || '{"c":{}}') || { c: {} }; } catch (x) { S = { c: {} }; } S.c = S.c || {};
+    function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var d = document.createElement('section'); d.id = 'gx-kb-ready'; d.setAttribute('aria-labelledby', 'gx-kb-ready-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #f9a8d4;background:#fdf2f8;border-radius:14px;padding:16px;color:#1f2937;line-height:1.6">' +
+      '<h2 id="gx-kb-ready-h" style="font-size:18px;margin:0 0 4px;color:#9d174d">🧴 내 제품 수출 준비도 점검</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">제품 이름과 목표 국가를 적고, 이미 준비된 것에 체크하세요. 이 기기에만 저장됩니다. 규제·인증 판단은 전문 기관 확인이 필요합니다.</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input data-f="p" maxlength="60" placeholder="제품 이름 (예: 수분 크림)" style="flex:1 1 200px;min-height:42px;border:1px solid #d1d5db;border-radius:8px;padding:6px 10px;font:inherit;font-size:15px;box-sizing:border-box">' +
+      '<input data-f="n" maxlength="40" placeholder="목표 국가 (예: 미국)" style="flex:1 1 160px;min-height:42px;border:1px solid #d1d5db;border-radius:8px;padding:6px 10px;font:inherit;font-size:15px;box-sizing:border-box"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 12px">';
+    for (var i = 0; i < C.length; i++) h += '<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:4px 0;cursor:pointer"><input type="checkbox" data-c="' + i + '" style="width:20px;height:20px;margin-top:2px;flex:none">' + C[i] + '</label>';
+    h += '</div><div data-o aria-live="polite" style="margin-top:10px;font-size:14px"></div><button type="button" data-a="cp" style="margin-top:8px;min-height:40px;border:1px solid #9d174d;background:#fff;color:#9d174d;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">점검 결과 복사</button></div>';
+    d.innerHTML = h;
+    var P = d.querySelector('[data-f="p"]'), N = d.querySelector('[data-f="n"]'); P.value = S.p || ''; N.value = S.n || '';
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function todo() { var r = []; for (var i = 0; i < C.length; i++) if (!S.c[i]) r.push(C[i].replace(/(했다|있다|정했다)$/, '')); return r; }
+    function draw() {
+      var n = 0; for (var i = 0; i < C.length; i++) if (S.c[i]) n++;
+      var st = n >= 9 ? '샘플 발송·첫 주문 상담 단계' : n >= 6 ? '서류·가격 마무리 단계' : n >= 3 ? '기본 정보 정리 단계' : '시작 단계';
+      var t = todo().slice(0, 3);
+      d.querySelector('[data-o]').innerHTML = '<b style="color:#9d174d">' + esc(S.p || '내 제품') + (S.n ? ' → ' + esc(S.n) : '') + '</b> : 준비 ' + n + ' / ' + C.length + ' · <b>' + st + '</b>' +
+        '<div style="height:8px;background:#fce7f3;border-radius:99px;margin:6px 0;overflow:hidden"><div style="height:8px;width:' + (n * 10) + '%;background:#db2777"></div></div>' +
+        (t.length ? '다음에 할 3가지<ol style="margin:2px 0 0;padding-left:22px">' + t.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '모두 준비됐습니다. 수출 상담에서 샘플 발송 순서를 확인하세요.');
+    }
+    var cb = d.querySelectorAll('[data-c]'); for (var j = 0; j < cb.length; j++) { cb[j].checked = !!S.c[j]; cb[j].addEventListener('change', function () { var k = this.getAttribute('data-c'); if (this.checked) S.c[k] = 1; else delete S.c[k]; save(); draw(); }); }
+    P.addEventListener('input', function () { S.p = P.value; save(); draw(); }); N.addEventListener('input', function () { S.n = N.value; save(); draw(); });
+    draw();
+    d.querySelector('[data-a="cp"]').addEventListener('click', function () { var n = 0; for (var i = 0; i < C.length; i++) if (S.c[i]) n++; var t = '수출 준비도 점검 — ' + (S.p || '내 제품') + (S.n ? ' → ' + S.n : '') + '\n준비 ' + n + '/' + C.length + '\n남은 일:\n' + todo().map(function (x) { return '- ' + x; }).join('\n'); try { navigator.clipboard.writeText(t); } catch (x) {} });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261225_kbeauty_07.js */
+    try { (function (K) {
+    // 뷰티수출관 × 콜로세움코퍼레이션 #7 '단계별 성장 → 작은 브랜드용 소량 수출' + 독자 시스템 10 '첫 수출 30일 계획' (2026-12-25)
+    // 시작일을 고르면 4주 계획(주마다 할 일 4개)에 날짜를 붙여 보여 주고, 체크 진행을 이 기기에 저장·복사합니다. 기간은 예시 일정이며 결과 약속 아님.
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/kbeauty' || document.getElementById('gx-kb-30')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var W = [['1주 · 고르기', ['수출할 대표 제품 1~3개 고르기', '목표 국가 1곳 정하기', '성분표를 영문(INCI)으로 정리', '그 나라 금지·제한 성분 확인']],
+      ['2주 · 서류', ['영문 라벨 초안 만들기', '제품 사진·영문 상세 설명 준비', '필요 서류 목록 확인(수출 서류 체크리스트)', '샘플용 소량 재고 확보']],
+      ['3주 · 가격·물류', ['원가·운송비·수수료로 해외 판매가 계산', '소량 운송 방법(특송 등) 견적 비교', '해외 대금 받는 방법 정하기', '해외 판매처(온라인몰·바이어) 후보 정리']],
+      ['4주 · 첫 발송', ['샘플 또는 소량 첫 주문 발송', '도착·통관 진행 확인', '받은 의견 기록', '다음 달 수량·품목 정하기']]];
+    var SK = 'gxKb30', S = { c: {} }; try { S = JSON.parse(localStorage.getItem(SK) || '{"c":{}}') || { c: {} }; } catch (x) { S = { c: {} }; } S.c = S.c || {};
+    function ds(t) { return (t.getMonth() + 1) + '/' + t.getDate(); }
+    var d = document.createElement('section'); d.id = 'gx-kb-30'; d.setAttribute('aria-labelledby', 'gx-kb-30-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #a7f3d0;background:#ecfdf5;border-radius:14px;padding:16px;color:#1f2937;line-height:1.6">' +
+      '<h2 id="gx-kb-30-h" style="font-size:18px;margin:0 0 4px;color:#065f46">📦 작은 브랜드 첫 수출 30일 계획</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">큰 물량 없이 소량으로 시작하는 순서입니다. 시작일을 고르면 주마다 날짜가 붙습니다. 체크는 이 기기에만 저장됩니다.</p>' +
+      '<label style="font-size:14px;font-weight:700">시작일 <input type="date" data-f="s" style="min-height:40px;border:1px solid #d1d5db;border-radius:8px;padding:4px 8px;font:inherit;font-size:15px"></label>' +
+      '<div data-w style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px"></div>' +
+      '<div data-o aria-live="polite" style="font-size:14px;margin-top:8px"></div>' +
+      '<button type="button" data-a="cp" style="margin-top:6px;min-height:40px;border:1px solid #065f46;background:#fff;color:#065f46;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">계획 복사</button></div>';
+    var F = d.querySelector('[data-f="s"]'); if (!S.s) { var t0 = new Date(); S.s = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2); } F.value = S.s;
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function wk(i) { var p = S.s.split('-'), a = new Date(+p[0], +p[1] - 1, +p[2] + i * 7), b = new Date(+p[0], +p[1] - 1, +p[2] + i * 7 + (i === 3 ? 8 : 6)); return ds(a) + '~' + ds(b); }
+    function draw() {
+      var h = '', n = 0, all = 0;
+      for (var i = 0; i < W.length; i++) { h += '<div style="background:#fff;border:1px solid #d1fae5;border-radius:10px;padding:10px"><b style="color:#065f46">' + W[i][0] + '</b> <span style="font-size:13px;color:#64748b">' + wk(i) + '</span>';
+        for (var j = 0; j < W[i][1].length; j++) { var k = i + '-' + j, on = !!S.c[k]; all++; if (on) n++; h += '<label style="display:flex;gap:6px;align-items:flex-start;font-size:14px;margin-top:4px;cursor:pointer"><input type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + ' style="width:18px;height:18px;margin-top:3px;flex:none">' + W[i][1][j] + '</label>'; }
+        h += '</div>'; }
+      d.querySelector('[data-w]').innerHTML = h; d.querySelector('[data-o]').textContent = '진행 ' + n + ' / ' + all + (n === all ? ' — 첫 수출 한 바퀴 완료! 다음 달 계획을 세워 보세요.' : '');
+    }
+    draw();
+    F.addEventListener('change', function () { if (F.value) { S.s = F.value; save(); draw(); } });
+    d.addEventListener('change', function (ev) { var k = ev.target.getAttribute && ev.target.getAttribute('data-k'); if (!k) return; if (ev.target.checked) S.c[k] = 1; else delete S.c[k]; save(); draw(); });
+    d.querySelector('[data-a="cp"]').addEventListener('click', function () { var t = '작은 브랜드 첫 수출 30일 계획 (시작 ' + S.s + ')\n'; for (var i = 0; i < W.length; i++) { t += '\n' + W[i][0] + ' (' + wk(i) + ')\n'; for (var j = 0; j < W[i][1].length; j++) t += (S.c[i + '-' + j] ? '[v] ' : '[ ] ') + W[i][1][j] + '\n'; } try { navigator.clipboard.writeText(t); } catch (x) {} });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261225_dub_09.js */
+    try { (function (K) {
+    // 다국어 영상 × 야놀자 #9 '자동화로 비용 절감 → 더빙 비용 비교 안내' (2026-12-25)
+    // 받은 견적(분당 비용)을 직접 넣으면 두 방식의 총비용과 차이를 계산합니다. 기본값·GIP 요금 없음(가격 안내는 그대로).
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/dub' || document.getElementById('gx-db-cost')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var d = document.createElement('section'); d.id = 'gx-db-cost'; d.setAttribute('aria-labelledby', 'gx-db-cost-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var I = [['m', '영상 길이(분)'], ['l', '언어 수'], ['a', '방식 A 분당 비용(원) — 예: 성우 더빙 견적'], ['b', '방식 B 분당 비용(원) — 예: AI 더빙 견적'], ['r', '방식 B 사람 검수 비용(원, 언어당·없으면 0)']];
+    var h = '<div style="border:1px solid #93c5fd;background:#eff6ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-db-cost-h" style="font-size:18px;margin:0 0 4px;color:#1e40af">🧮 더빙 비용 비교 계산기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">받으신 견적 숫자를 넣으면 두 방식의 총비용을 나란히 계산합니다. 미리 들어 있는 가격은 없습니다. 입력값은 저장하지 않습니다.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">';
+    for (var i = 0; i < I.length; i++) h += '<label style="font-size:14px;font-weight:700">' + I[i][1] + '<input type="number" inputmode="decimal" min="0" data-f="' + I[i][0] + '" style="display:block;width:100%;box-sizing:border-box;min-height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font:inherit;font-size:15px;margin-top:2px"></label>';
+    h += '</div><div data-o aria-live="polite" style="margin-top:10px;font-size:15px"></div></div>';
+    d.innerHTML = h;
+    function v(k) { var x = parseFloat(d.querySelector('[data-f="' + k + '"]').value); return isFinite(x) && x >= 0 ? x : NaN; }
+    function won(x) { return Math.round(x).toLocaleString('ko-KR') + '원'; }
+    function calc() {
+      var m = v('m'), l = v('l'), a = v('a'), b = v('b'), r = v('r'); if (!isFinite(r)) r = 0; var o = d.querySelector('[data-o]');
+      if (!(m > 0 && l > 0 && isFinite(a) && isFinite(b))) { o.innerHTML = '<span style="color:#64748b">영상 길이·언어 수·두 방식의 분당 비용을 넣어 주세요.</span>'; return; }
+      var A = m * l * a, B = m * l * b + l * r, df = A - B;
+      o.innerHTML = '방식 A 총비용 <b>' + won(A) + '</b> · 방식 B 총비용 <b>' + won(B) + '</b><br>' + (df === 0 ? '두 방식의 비용이 같습니다.' : (df > 0 ? '방식 B가 ' : '방식 A가 ') + '<b style="color:#1e40af">' + won(Math.abs(df)) + '</b> 적게 듭니다.') +
+        '<br><span style="font-size:13px;color:#64748b">비용만이 아니라 감정 표현·입 모양 맞춤·목소리 사용 허락(라이선스)도 함께 비교하세요.</span>';
+    }
+    d.addEventListener('input', calc); calc();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+    /* 20261225_dub_d09.js */
+    try { (function (K) {
+    // 다국어 영상 독자 시스템 9 '해외 반응 기록장' (2026-12-25)
+    // 언어별로 올린 영상의 조회수·댓글 수·메모를 직접 적어 이 기기에 쌓고, 언어별 합계와 CSV 복사를 제공합니다. 외부 통계 연결 없음.
+    K = String(K).replace(/\.html$/, '');
+    if (K !== 'gipax.kr/dub' || document.getElementById('gx-db-log')) return;
+    var at = document.getElementById('gip-growth'); if (!at || at.offsetParent === null) at = document.getElementById('gip-cross'); if (!at || at.offsetParent === null) at = document.querySelector('footer'); if (!at) return;
+    var L = ['영어', '일본어', '중국어', '스페인어', '베트남어', '인도네시아어', '태국어', '프랑스어', '독일어', '아랍어', '기타'];
+    var SK = 'gxDbLog', R = []; try { R = JSON.parse(localStorage.getItem(SK) || '[]') || []; } catch (x) { R = []; }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var ip = 'min-height:40px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 8px;font:inherit;font-size:14px;box-sizing:border-box;width:100%';
+    var d = document.createElement('section'); d.id = 'gx-db-log'; d.setAttribute('aria-labelledby', 'gx-db-log-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-db-log-h" style="font-size:18px;margin:0 0 4px;color:#3730a3">🌏 해외 반응 기록장</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">언어별로 올린 영상의 반응을 채널 통계에서 보고 직접 적어 두세요. 어느 언어부터 더 키울지 정할 때 씁니다. 기록은 이 기기에만 남습니다.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px">' +
+      '<select data-f="l" aria-label="언어" style="' + ip + '">' + L.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select>' +
+      '<input data-f="t" maxlength="60" placeholder="영상 제목" style="' + ip + '"><input data-f="v" type="number" min="0" placeholder="조회수" style="' + ip + '"><input data-f="c" type="number" min="0" placeholder="댓글 수" style="' + ip + '"><input data-f="m" maxlength="80" placeholder="메모(많이 나온 댓글 등)" style="' + ip + '">' +
+      '<button type="button" data-a="add" style="min-height:40px;border:0;background:#4338ca;color:#fff;border-radius:8px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">기록 추가</button></div>' +
+      '<div data-o aria-live="polite" style="margin-top:10px;font-size:14px;overflow-x:auto"></div>' +
+      '<button type="button" data-a="cp" style="margin-top:6px;min-height:40px;border:1px solid #3730a3;background:#fff;color:#3730a3;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">CSV로 복사</button></div>';
+    function f(k) { return d.querySelector('[data-f="' + k + '"]'); }
+    function save() { try { localStorage.setItem(SK, JSON.stringify(R)); } catch (x) {} }
+    function draw() {
+      var o = d.querySelector('[data-o]'); if (!R.length) { o.innerHTML = '<span style="color:#64748b">아직 기록이 없습니다.</span>'; return; }
+      var s = {}; R.forEach(function (r) { var x = s[r.l] = s[r.l] || [0, 0, 0]; x[0]++; x[1] += r.v || 0; x[2] += r.c || 0; });
+      var ks = Object.keys(s).sort(function (a, b) { return s[b][1] - s[a][1]; });
+      var h = '<b style="color:#3730a3">언어별 합계 (조회수 많은 순)</b><ul style="margin:2px 0 8px;padding-left:20px">' + ks.map(function (k) { return '<li>' + esc(k) + ': 영상 ' + s[k][0] + '편 · 조회 ' + s[k][1].toLocaleString('ko-KR') + ' · 댓글 ' + s[k][2].toLocaleString('ko-KR') + '</li>'; }).join('') + '</ul>';
+      h += '<table style="border-collapse:collapse;font-size:13px;min-width:100%"><tr style="background:#e0e7ff"><th style="padding:4px;text-align:left">날짜</th><th style="padding:4px;text-align:left">언어</th><th style="padding:4px;text-align:left">제목</th><th style="padding:4px">조회</th><th style="padding:4px">댓글</th><th style="padding:4px;text-align:left">메모</th><th></th></tr>';
+      for (var i = R.length - 1; i >= 0 && i >= R.length - 20; i--) { var r = R[i]; h += '<tr style="border-top:1px solid #e2e8f0"><td style="padding:4px">' + esc(r.d) + '</td><td style="padding:4px">' + esc(r.l) + '</td><td style="padding:4px">' + esc(r.t) + '</td><td style="padding:4px;text-align:right">' + (r.v || 0) + '</td><td style="padding:4px;text-align:right">' + (r.c || 0) + '</td><td style="padding:4px">' + esc(r.m) + '</td><td><button type="button" data-del="' + i + '" aria-label="이 기록 지우기" style="border:0;background:none;color:#64748b;cursor:pointer;font-size:14px">✕</button></td></tr>'; }
+      o.innerHTML = h + '</table>';
+    }
+    draw();
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+      if (b.hasAttribute('data-del')) { R.splice(+b.getAttribute('data-del'), 1); save(); draw(); return; }
+      var a = b.getAttribute('data-a');
+      if (a === 'add') { var t = new Date(); R.push({ d: (t.getMonth() + 1) + '/' + t.getDate(), l: f('l').value, t: f('t').value.slice(0, 60), v: Math.max(0, parseInt(f('v').value, 10) || 0), c: Math.max(0, parseInt(f('c').value, 10) || 0), m: f('m').value.slice(0, 80) }); if (R.length > 300) R = R.slice(-300); f('t').value = f('v').value = f('c').value = f('m').value = ''; save(); draw(); }
+      else if (a === 'cp') { var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; }; var c = '날짜,언어,제목,조회수,댓글수,메모\n' + R.map(function (r) { return [r.d, r.l, r.t, r.v, r.c, r.m].map(q).join(','); }).join('\n'); try { navigator.clipboard.writeText(c); } catch (x) {} }
+    });
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (x) {}
+  }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
