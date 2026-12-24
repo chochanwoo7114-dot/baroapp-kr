@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25 03:54 KST",
+ "checkedAt": "2026-12-25 05:41 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "04488af0b51f",
-    "live": "04488af0b51f"
+    "raw": "763f6b581a1f",
+    "live": "763f6b581a1f"
    },
    "views": [
     {
