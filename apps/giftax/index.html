@@ -47,7 +47,7 @@ o.innerHTML='<div>신고 기한 안에 신고하면 낼 증여세(대략)</div><
 '<p>집을 살 때 세금은 <a href="/apps/acqtax/">주택 취득세 계산기</a>, 팔 때는 <a href="/apps/cgtax/">부동산 양도소득세 계산기</a>로 이어서 보세요.</p>';
 window._r=R[RI][0]+'에게 '+BARO.won(a)+' 받으면 증여세 약 '+BARO.won(pay);}
 ['amt','pri','ded','gs'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 증여세 계산기 https://baroapp.kr/apps/giftax/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 증여세 계산기 https://baroapp.kr/apps/giftax/');};
 $('shareBtn').onclick=function(){BARO.share('증여세 계산기 — 바로앱',window._r);};
 })();
 </script>

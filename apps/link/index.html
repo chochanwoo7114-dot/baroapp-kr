@@ -47,7 +47,7 @@ function gen(){var L=[];box.querySelectorAll('.row2').forEach(function(r){var v=
 var o={n:$('nm').value.trim().slice(0,40),e:$('em').value.trim().slice(0,4),b:$('bio').value.trim().slice(0,80),c:col,l:L};var url=location.origin+'/l/#'+enc(o);$('url').value=url;$('open').href=url;window._r=url;}
 ['nm','em','bio'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
 $('cp').onclick=function(){BARO.copy($('url').value);};
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 바로링크 — 링크 하나로 다 모으기 https://baroapp.kr/apps/link/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 바로링크 — 링크 하나로 다 모으기 https://baroapp.kr/apps/link/');};
 $('shareBtn').onclick=function(){BARO.share('바로링크 — 링크 하나로 다 모으기 — 바로앱',window._r);};
 })();
 </script>

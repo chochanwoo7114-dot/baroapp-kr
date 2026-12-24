@@ -48,7 +48,7 @@ var L=url.toString();o.innerHTML='<div>'+BARO.esc(v('s'))+' / '+BARO.esc(v('m'))
 '<p>광고 성과는 <a href="/apps/roas/">광고 ROAS 계산기</a>, 게시물 반응은 <a href="/apps/engage/">SNS 참여율 계산기</a>로 이어서 확인하세요.</p>';
 window._r=L;}
 ['u','s','m','c','t','ct'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 UTM 추적 링크 만들기 https://baroapp.kr/apps/utm/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 UTM 추적 링크 만들기 https://baroapp.kr/apps/utm/');};
 $('shareBtn').onclick=function(){BARO.share('UTM 추적 링크 만들기 — 바로앱',window._r);};
 })();
 </script>

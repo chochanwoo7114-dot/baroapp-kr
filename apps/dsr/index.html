@@ -44,7 +44,7 @@ o.innerHTML='<div>새 대출을 받으면 내 DSR</div><div class="big">'+(d*100
 '<p>매달 얼마씩 갚게 되는지는 <a href="/apps/loan/">대출 이자 계산기</a>, 미리 갚을 때 수수료는 <a href="/apps/prepay/">중도상환수수료 계산기</a>로 이어서 보세요.</p>';
 window._r='내 DSR '+(d*100).toFixed(1)+'% · 한도 '+(lim*100)+'%면 최대 '+BARO.won(mx)+' 대출 가능(단순 계산)';}
 ['inc','ex','la','lr','ly','lim'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 DSR 계산기 https://baroapp.kr/apps/dsr/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 DSR 계산기 https://baroapp.kr/apps/dsr/');};
 $('shareBtn').onclick=function(){BARO.share('DSR 계산기 — 바로앱',window._r);};
 })();
 </script>

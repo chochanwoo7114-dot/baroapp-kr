@@ -40,7 +40,7 @@ o.innerHTML='<div>고객 1명이 평생 남겨 주는 이익 (LTV)</div><div cla
 '<p>LTV÷CAC 3배, 회수 기간 12개월 안쪽을 목표로 삼는 경우가 많아요. 이탈률을 낮추는 것이 광고비를 줄이는 것보다 LTV를 더 크게 올리는 경우가 많습니다. 광고 효율은 <a href="/apps/roas/">광고 ROAS 계산기</a>로 함께 보세요.</p>';
 window._r='고객 1명 LTV '+BARO.won(L)+', LTV÷CAC '+(isFinite(r)?(Math.round(r*10)/10)+'배':'-')+(K>0?' — 광고비 회수 '+(Math.round(pb*10)/10)+'개월':'');}
 ['ar','gm','ch','cac'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 고객 생애가치(LTV)·CAC 계산기 https://baroapp.kr/apps/ltv/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 고객 생애가치(LTV)·CAC 계산기 https://baroapp.kr/apps/ltv/');};
 $('shareBtn').onclick=function(){BARO.share('고객 생애가치(LTV)·CAC 계산기 — 바로앱',window._r);};
 })();
 </script>

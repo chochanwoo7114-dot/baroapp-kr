@@ -55,7 +55,7 @@ o.innerHTML='<div>내 순자산 (자산 − 부채)</div><div class="big">'+eok(
 '<p>빚이 여러 개라면 <a href="/apps/debtplan/">빚 갚기 순서 계산기</a>, 비상금은 <a href="/apps/emergency/">비상금 목표 계산기</a>로 이어서 확인하세요.</p>';
 window._r='내 순자산 '+eok(NW)+' · 부채 비율 '+dr.toFixed(1)+'% ('+t+')';}
 ['a1','a2','a3','a4','d1','d2','d3','d4'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 순자산 계산기 https://baroapp.kr/apps/networth/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 순자산 계산기 https://baroapp.kr/apps/networth/');};
 $('shareBtn').onclick=function(){BARO.share('순자산 계산기 — 바로앱',window._r);};
 })();
 </script>

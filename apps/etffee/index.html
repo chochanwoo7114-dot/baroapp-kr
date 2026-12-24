@@ -45,7 +45,7 @@ o.innerHTML='<div>'+n+'년 동안 넣은 돈 '+BARO.won(prin)+' · 보수 '+(fa*
 '<p>총보수 말고도 매매 수수료·세금·추적 오차가 있어요. 수익률을 바꿔 가며 보고 싶다면 <a href="/apps/compound/">복리 계산기</a>, 한 번에 넣을지 나눠 넣을지는 <a href="/apps/lumpdca/">한 번에 vs 나눠서 투자 비교</a>로 이어서 보세요.</p>';
 window._r='보수 '+(fa*100).toFixed(2)+'%와 '+(fb*100).toFixed(2)+'% 차이, '+n+'년 뒤 '+BARO.won(Math.abs(diff))+' 벌어져요';}
 ['p','m','r','n','fa','fb'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 ETF·펀드 보수 차이 계산기 https://baroapp.kr/apps/etffee/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 ETF·펀드 보수 차이 계산기 https://baroapp.kr/apps/etffee/');};
 $('shareBtn').onclick=function(){BARO.share('ETF·펀드 보수 차이 계산기 — 바로앱',window._r);};
 })();
 </script>

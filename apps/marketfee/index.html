@@ -59,7 +59,7 @@ o.innerHTML='<div>판매가 '+BARO.won(pr)+(sh?' + 배송비 '+BARO.won(sh):'')+
 '<p>부가세 납부분은 (매출 − 원가·택배·광고·수수료) ÷ 11로 어림한 값이에요. 원가·광고비에 세금계산서를 못 받으면 더 늘어나요. 할인 쿠폰을 걸 때는 <a href="/apps/promo/">할인 행사 손익 계산기</a>, 광고 효율은 <a href="/apps/roas/">광고 ROAS 계산기</a>, 반품이 많다면 <a href="/apps/returns/">반품 사유 분석기</a>를 함께 보세요.</p>';
 window._r=BARO.won(pr)+'짜리 1개 팔면 '+M.map(function(x){return x.name+' '+c(x.net)}).join(' · ')+' 남아요';}
 ['pr','sh','co','dl','ad','tg','vt','n1','r1','s1','n2','r2','s2','n3','r3','s3'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 오픈마켓 판매 정산금·수수료 비교 계산기 https://baroapp.kr/apps/marketfee/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 오픈마켓 판매 정산금·수수료 비교 계산기 https://baroapp.kr/apps/marketfee/');};
 $('shareBtn').onclick=function(){BARO.share('오픈마켓 판매 정산금·수수료 비교 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -40,7 +40,7 @@ if(days<365){o.innerHTML='<div class="big">퇴직금 대상 아님</div><div>계
 o.innerHTML='<div>예상 퇴직금(세전)</div><div class="big">'+BARO.won(sev)+'</div><div>재직 '+days.toLocaleString('ko-KR')+'일 · 1일 평균임금 '+BARO.won(avg)+' (최근 3개월 '+d3+'일 기준)</div>';
 window._r='예상 퇴직금 '+BARO.won(sev)+' (재직 '+days+'일)';}
 ['S','E','W','B','L'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 퇴직금 계산기 https://baroapp.kr/apps/severance/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 퇴직금 계산기 https://baroapp.kr/apps/severance/');};
 $('shareBtn').onclick=function(){BARO.share('퇴직금 계산기 — 바로앱',window._r);};
 })();
 </script>

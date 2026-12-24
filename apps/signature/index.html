@@ -57,7 +57,7 @@ function fb(){var b=$('sigbox');if(!b)return;var r=document.createRange();r.sele
 $('cpRich').onclick=function(){if(!SIG)return;try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([SIG],{type:'text/html'}),'text/plain':new Blob([TXT],{type:'text/plain'})})]).then(function(){BARO.toast('서명을 복사했어요. 메일 서명 칸에 붙여 넣으세요')},fb);return;}}catch(x){}fb();};
 $('cpHtml').onclick=function(){if(SIG)BARO.copy(SIG);};
 ['n','j','co','ph','em','web','ad','sl','col'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 이메일 서명 만들기 https://baroapp.kr/apps/signature/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 이메일 서명 만들기 https://baroapp.kr/apps/signature/');};
 $('shareBtn').onclick=function(){BARO.share('이메일 서명 만들기 — 바로앱',window._r);};
 })();
 </script>

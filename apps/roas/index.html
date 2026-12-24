@@ -40,7 +40,7 @@ o.innerHTML='<div>ROAS (광고비 1원당 매출)</div><div class="big">'+Math.r
 '<p>'+(ok?'ROAS가 손익분기보다 '+Math.round(roas-be)+'%p 높아요. 같은 효율이 유지되는지 보면서 예산을 조금씩 늘려 보세요.':(mg<=0?'개당 비용이 판매가보다 커요. 광고보다 가격·원가부터 점검하세요.':'ROAS를 '+Math.round(be)+'% 이상으로 올리거나 개당 비용을 줄여야 해요.'))+' 가격 구조는 <a href="/apps/margin/">1인 사업 마진 계산기</a>, 본전 판매량은 <a href="/apps/bep/">손익분기점 계산기</a>로 이어서 보세요.</p>';
 window._r='광고 ROAS '+Math.round(roas)+'% (손익분기 '+(isFinite(be)?Math.round(be)+'%':'-')+') — 광고 뒤 '+(pf<0?'손실 ':'이익 ')+BARO.won(Math.abs(pf));}
 ['ad','rv','pr','cs'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 광고 ROAS 계산기 https://baroapp.kr/apps/roas/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 광고 ROAS 계산기 https://baroapp.kr/apps/roas/');};
 $('shareBtn').onclick=function(){BARO.share('광고 ROAS 계산기 — 바로앱',window._r);};
 })();
 </script>

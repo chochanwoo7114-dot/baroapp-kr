@@ -62,7 +62,7 @@ o.innerHTML='<div>'+a+'줄 → <b>'+b+'줄</b>로 정리했어요</div><textarea
 '<p>정리한 글에서 할 일만 뽑으려면 <a href="/apps/minutes/">회의 할 일 뽑기</a>, AI에 넣기 전 전화번호 등은 <a href="/apps/mask/">개인정보 가리기</a>로 먼저 가리세요.</p>';
 window._r=r;}
 ['src','o1','o2','o3','o4','o5'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 PDF 복사 글 줄바꿈 정리기 https://baroapp.kr/apps/pdftext/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 PDF 복사 글 줄바꿈 정리기 https://baroapp.kr/apps/pdftext/');};
 $('shareBtn').onclick=function(){BARO.share('PDF 복사 글 줄바꿈 정리기 — 바로앱',window._r);};
 })();
 </script>

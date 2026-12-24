@@ -58,7 +58,7 @@ o.innerHTML='<div>'+T.length+'개 업무 · '+(WK?'영업일 기준':'달력 날
 '<p>공휴일은 따로 빼지 않으니 중간에 휴일이 있으면 그 업무 일수를 하루 늘려 주세요. 공휴일까지 세려면 <a href="/apps/workdays/">영업일 계산기</a>, 회의에서 정할 일은 <a href="/apps/agenda/">회의 안건지 만들기</a>, 매주 보고는 <a href="/apps/weekly/">주간 업무 보고 만들기</a>로 이어 가세요.</p>';
 window._r='프로젝트 일정: '+iso(S0)+' 시작 → '+iso(mx)+' 끝 ('+span+'일)\n'+T.map(function(t){return '- '+t.n+': '+iso(t.s)+' ~ '+iso(t.e)+' ('+t.d+'일)'}).join('\n');}
 ['st','wk','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 업무 일정표(간트 차트) 만들기 https://baroapp.kr/apps/gantt/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 업무 일정표(간트 차트) 만들기 https://baroapp.kr/apps/gantt/');};
 $('shareBtn').onclick=function(){BARO.share('업무 일정표(간트 차트) 만들기 — 바로앱',window._r);};
 })();
 </script>

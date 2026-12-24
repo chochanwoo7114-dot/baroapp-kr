@@ -41,7 +41,7 @@ o.innerHTML=(O>0?'<div>제안 연봉 '+BARO.won(O)+'은 지금보다</div><div c
 '<p>세금 뗀 월 실수령 차이는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 시급 환산은 <a href="/apps/wageconv/">시급·월급·연봉 변환기</a>로 확인하세요.</p>';
 window._r=O>0?'연봉 '+BARO.won(C)+' → '+BARO.won(O)+' = '+(r>=0?'+':'')+r.toFixed(1)+'% (월 세전 '+(dm>=0?'+':'−')+BARO.won(Math.abs(dm))+')':'목표 '+(G*100).toFixed(1)+'% 인상 연봉 '+BARO.won(tgt);}
 ['cur','off','tg'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연봉 인상률·이직 연봉 계산기 https://baroapp.kr/apps/raise/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연봉 인상률·이직 연봉 계산기 https://baroapp.kr/apps/raise/');};
 $('shareBtn').onclick=function(){BARO.share('연봉 인상률·이직 연봉 계산기 — 바로앱',window._r);};
 })();
 </script>

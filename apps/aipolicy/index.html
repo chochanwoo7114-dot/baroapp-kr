@@ -46,7 +46,7 @@ o.innerHTML='<div>도구 '+tl.length+'개 · 허용 업무 '+ok.length+'개 · �
 '<p>공지 전에 개인정보 보호 책임자나 법무 담당과 한 번 확인하세요. 직원 프롬프트 연습은 <a href="/apps/prompt/">업무 프롬프트 만들기</a>, 자료 속 개인정보를 지우려면 <a href="/apps/mask/">개인정보 가리기</a>를 쓰세요.</p>';
 window._r=co+' AI 사용 가이드라인 초안: 규칙 '+rs.length+'개, 문의 '+(ow||'미정');window._doc=t;}
 ['co','ow','tl','ok'].forEach(function(i){$(i).addEventListener('input',gen)});$('rl').addEventListener('change',gen);gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사내 AI 사용 가이드라인 만들기 https://baroapp.kr/apps/aipolicy/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사내 AI 사용 가이드라인 만들기 https://baroapp.kr/apps/aipolicy/');};
 $('shareBtn').onclick=function(){BARO.share('사내 AI 사용 가이드라인 만들기 — 바로앱',window._r);};
 })();
 </script>

@@ -45,7 +45,7 @@ o.innerHTML='<div>지금 추세라면</div>'+hd+'<div>매출이 지금에서 늘
 '<p>본전이 되는 판매량은 <a href="/apps/bep/">손익분기점 계산기</a>, 고객 한 명의 가치는 <a href="/apps/ltv/">고객 생애가치(LTV)·CAC 계산기</a>로 이어서 보세요.</p>';
 window._r=out?'우리 회사 런웨이: 약 '+(out-1)+'개월 (조달 시작 '+ym(Math.max(0,out-1-ld))+')':(be?'우리 회사: '+be+'개월째 흑자 전환 예상':'우리 회사: 10년 넘게 버팀');}
 ['cash','ex','rv','g','eg','lead'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 스타트업 현금 소진(런웨이) 계산기 https://baroapp.kr/apps/runway/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 스타트업 현금 소진(런웨이) 계산기 https://baroapp.kr/apps/runway/');};
 $('shareBtn').onclick=function(){BARO.share('스타트업 현금 소진(런웨이) 계산기 — 바로앱',window._r);};
 })();
 </script>

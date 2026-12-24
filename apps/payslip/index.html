@@ -62,7 +62,7 @@ o.innerHTML='<div>'+BARO.esc(v('em').split('·')[0].trim())+'님 '+BARO.esc(v('y
 $('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('임금명세서를 복사했어요')});else prompt('복사하세요',DOC);};
 window._r=v('ym')+' 임금명세서 완성 — 지급 '+BARO.won(gross)+', 공제 '+BARO.won(dd)+', 실지급 '+BARO.won(net);}
 ['co','em','ym','pd','bs','ot','otm','ml','et','fam','itx'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 급여명세서 만들기 https://baroapp.kr/apps/payslip/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 급여명세서 만들기 https://baroapp.kr/apps/payslip/');};
 $('shareBtn').onclick=function(){BARO.share('급여명세서 만들기 — 바로앱',window._r);};
 })();
 </script>

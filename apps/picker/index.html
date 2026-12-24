@@ -51,7 +51,7 @@ else if(mode==='team'){k=Math.min(k,L.length);var T=[];for(var i=0;i<k;i++)T.pus
 else {o.innerHTML='<div>'+L.length+'명 순서</div><div class="big">1번 '+E(s[0])+'</div><table><tr><th>순서</th><th>이름</th></tr>'+s.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+E(x)+'</td></tr>'}).join('')+'</table>';window._r='순서 정하기: '+s.map(function(x,i){return (i+1)+'.'+x}).join(' ');}
 o.innerHTML+='<p style="font-size:13px">뽑은 시각 '+stamp+' · 브라우저 보안 난수(crypto)로 섞었어요. 회의 시간은 <a href="/apps/pomodoro/">뽀모도로 타이머</a>로 관리해 보세요.</p>';}
 $('go').onclick=calc;$('k').addEventListener('change',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 제비뽑기·조 나누기 https://baroapp.kr/apps/picker/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 제비뽑기·조 나누기 https://baroapp.kr/apps/picker/');};
 $('shareBtn').onclick=function(){BARO.share('제비뽑기·조 나누기 — 바로앱',window._r);};
 })();
 </script>

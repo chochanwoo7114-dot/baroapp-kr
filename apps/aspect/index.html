@@ -47,7 +47,7 @@ o.innerHTML='<div>'+A+':'+B+' 비율, 가로 '+W+'px이면 세로</div><div clas
 '<p>영상 용량은 <a href="/apps/videosize/">영상 파일 크기 계산기</a>, 이미지 용량은 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 이어서 확인하세요.</p>';
 window._r=A+':'+B+' 비율 가로 '+W+'px → 세로 '+(Math.round(H*100)/100)+'px';}
 ['ra','rb','w','iw','ih'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 화면 비율·해상도 계산기 https://baroapp.kr/apps/aspect/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 화면 비율·해상도 계산기 https://baroapp.kr/apps/aspect/');};
 $('shareBtn').onclick=function(){BARO.share('화면 비율·해상도 계산기 — 바로앱',window._r);};
 })();
 </script>

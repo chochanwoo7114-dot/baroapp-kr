@@ -50,7 +50,7 @@ o.innerHTML='<div>'+BARO.esc($('tm').value.trim())+' · '+BARO.esc($('pd').value
 '<p>OKR을 이번 주 할 일로 쪼개려면 <a href="/apps/priority/">할 일 우선순위 정리</a>, 매주 진행 보고는 <a href="/apps/weekly/">주간 업무 보고 만들기</a>로 이어 가세요.</p>';
 window._r=$('pd').value.trim()+' OKR: '+ob+' (핵심결과 '+L.length+'개)';}
 ['tm','pd','ob','kr'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 OKR(목표·핵심결과) 만들기 https://baroapp.kr/apps/okr/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 OKR(목표·핵심결과) 만들기 https://baroapp.kr/apps/okr/');};
 $('shareBtn').onclick=function(){BARO.share('OKR(목표·핵심결과) 만들기 — 바로앱',window._r);};
 })();
 </script>

@@ -50,7 +50,7 @@ $('out').innerHTML='<div>'+BARO.esc(NM)+' → '+C+'×'+R+' 조각 · 한 조각 
 $('all').onclick=function(){var as=$('out').querySelectorAll('a[download]'),list=[].slice.call(as).sort(function(a,b){return a.download<b.download?-1:1});list.forEach(function(a,i){setTimeout(function(){a.click()},i*350)});};
 window._r='사진 한 장을 '+C+'×'+R+' = '+tot+'조각 인스타 그리드로 나눴어요, 설치 없이 브라우저에서';}
 $('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});$('rt').addEventListener('change',run);sample();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 바둑판 분할(인스타 그리드) https://baroapp.kr/apps/imggrid/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 바둑판 분할(인스타 그리드) https://baroapp.kr/apps/imggrid/');};
 $('shareBtn').onclick=function(){BARO.share('사진 바둑판 분할(인스타 그리드) — 바로앱',window._r);};
 })();
 </script>

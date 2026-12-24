@@ -36,7 +36,7 @@ $('out').innerHTML='<div class="big">'+f(p)+'평 = '+f(m)+'㎡</div><div style="
 $('py').addEventListener('input',function(){var p=BARO.num(this.value);$('m2').value=p?f(p*K):'';show(p,p*K)});
 $('m2').addEventListener('input',function(){var m=BARO.num(this.value);$('py').value=m?f(m/K):'';show(m/K,m)});
 var p0=BARO.num($('py').value);$('m2').value=f(p0*K);show(p0,p0*K);
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 평수 ↔ 제곱미터 변환 https://baroapp.kr/apps/pyeong/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 평수 ↔ 제곱미터 변환 https://baroapp.kr/apps/pyeong/');};
 $('shareBtn').onclick=function(){BARO.share('평수 ↔ 제곱미터 변환 — 바로앱',window._r);};
 })();
 </script>

@@ -46,7 +46,7 @@ o.innerHTML='<div>오늘 먼저 할 일</div><div class="big">'+(Q.a.length?E(Q.
 '<p>②는 달력에 시간을 먼저 잡아 두고, ③은 다른 사람에게 맡기거나 15분 안에 끝내세요. 집중이 필요하면 <a href="/apps/pomodoro/">뽀모도로 집중 타이머</a>를 켜 보세요.</p>';
 window._r='오늘 할 일 '+L.length+'개 정리 — 바로 할 일 '+Q.a.length+'개, 첫 번째는 "'+(Q.a[0]||Q.b[0]||L[0])+'"';}
 $('tx').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 할 일 우선순위 정리 https://baroapp.kr/apps/priority/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 할 일 우선순위 정리 https://baroapp.kr/apps/priority/');};
 $('shareBtn').onclick=function(){BARO.share('할 일 우선순위 정리 — 바로앱',window._r);};
 })();
 </script>

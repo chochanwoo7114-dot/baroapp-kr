@@ -42,7 +42,7 @@ o.innerHTML='<div>같은 이익을 내려면 판매량을</div><div class="big">
 '<table><tr><th>할인율</th><th>개당 이익</th><th>필요한 판매량 증가</th></tr>'+rows+'</table><p>할인 대신 사은품·묶음 판매로 같은 혜택을 주면 이익이 덜 깎이는지도 비교해 보세요. 광고비까지 따지려면 <a href="/apps/roas/">광고 ROAS 계산기</a>를 함께 쓰세요.</p>';
 window._r=(D*100)+'% 할인하면 판매량을 '+inc.toFixed(1)+'% 늘려야 지금 이익과 같아요';}
 ['pr','co','dc','q'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 할인 행사 손익 계산기 https://baroapp.kr/apps/promo/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 할인 행사 손익 계산기 https://baroapp.kr/apps/promo/');};
 $('shareBtn').onclick=function(){BARO.share('할인 행사 손익 계산기 — 바로앱',window._r);};
 })();
 </script>

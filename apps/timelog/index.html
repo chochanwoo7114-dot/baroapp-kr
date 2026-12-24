@@ -55,7 +55,7 @@ $('add15').onclick=function(){var e=Date.now();S.logs.push({n:$('nm').value.trim
 $('clr').onclick=function(){if(confirm('이 기기에 저장된 작업 기록을 모두 지울까요?')){S={run:null,logs:[]};clearInterval(TK);save();tick();draw();}};
 $('csv').onclick=function(){var t='작업,시작,끝,분\n'+S.logs.map(function(x){return '"'+x.n.replace(/"/g,'""')+'",'+new Date(x.s).toLocaleString('ko-KR')+','+new Date(x.e).toLocaleString('ko-KR')+','+Math.round((x.e-x.s)/60000)}).join('\n');BARO.copy(t);};
 $('rate').addEventListener('input',draw);if(S.run)TK=setInterval(tick,1000);setInterval(draw,30000);tick();draw();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 작업 시간 기록기(타임 트래커) https://baroapp.kr/apps/timelog/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 작업 시간 기록기(타임 트래커) https://baroapp.kr/apps/timelog/');};
 $('shareBtn').onclick=function(){BARO.share('작업 시간 기록기(타임 트래커) — 바로앱',window._r);};
 })();
 </script>

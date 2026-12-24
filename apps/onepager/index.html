@@ -51,7 +51,7 @@ o.innerHTML='<div>'+t.replace(/\s/g,'').length+'자(공백 제외) · 차별점 
 '<p>기자에게 보낼 때는 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>, 지원사업 서류로 늘리려면 <a href="/apps/psst/">사업계획서 뼈대 만들기</a>로 이어 가세요.</p>';
 window._r=(v('nm')||'회사')+' — '+v('ln');}
 ['nm','ct','ln','pb','sv','df','tr','ask'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 회사 소개 한 장(원페이저) 만들기 https://baroapp.kr/apps/onepager/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 회사 소개 한 장(원페이저) 만들기 https://baroapp.kr/apps/onepager/');};
 $('shareBtn').onclick=function(){BARO.share('회사 소개 한 장(원페이저) 만들기 — 바로앱',window._r);};
 })();
 </script>

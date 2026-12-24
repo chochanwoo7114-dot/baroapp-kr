@@ -52,7 +52,7 @@ o.innerHTML='<div>/'+BARO.esc(src)+'/'+fl+'</div><div class="big">'+ms.length+'�
 '<p>찾은 목록에서 겹치는 줄을 지우려면 <a href="/apps/dedupe/">목록 중복 정리기</a>, 전화번호·이메일을 가리려면 <a href="/apps/mask/">개인정보 가리기</a>를 쓰세요.</p>';
 window._r=rp?rep:'정규식 /'+src+'/'+fl+' → '+ms.length+'곳 일치'+(ms.length?': '+ms.slice(0,5).map(function(x){return x[0]}).join(', '):'');}
 ['re','fg','fi','fm','tx','rp'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 정규식 테스트기 https://baroapp.kr/apps/regex/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 정규식 테스트기 https://baroapp.kr/apps/regex/');};
 $('shareBtn').onclick=function(){BARO.share('정규식 테스트기 — 바로앱',window._r);};
 })();
 </script>

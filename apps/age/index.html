@@ -36,7 +36,7 @@ var m=O.getFullYear()-B.getFullYear();if(O.getMonth()<B.getMonth()||(O.getMonth(
 var y=O.getFullYear()-B.getFullYear(),n=new Date(O.getFullYear(),B.getMonth(),B.getDate());if(n<O)n=new Date(O.getFullYear()+1,B.getMonth(),B.getDate());var dd=Math.round((n-O)/864e5),lived=Math.round((O-B)/864e5);
 $('out').innerHTML='<div class="big">만 '+m+'세</div><div>연 나이 '+y+'세 · 세는 나이 '+(y+1)+'세</div><div>'+(dd===0?'🎂 오늘이 생일이에요!':'다음 생일까지 <b>'+dd+'일</b>')+' · 태어난 지 '+lived.toLocaleString()+'일째</div>';window._r='만 '+m+'세 (다음 생일까지 '+dd+'일)';}
 $('bd').addEventListener('input',c);$('on').addEventListener('input',c);c();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 만 나이 계산기 https://baroapp.kr/apps/age/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 만 나이 계산기 https://baroapp.kr/apps/age/');};
 $('shareBtn').onclick=function(){BARO.share('만 나이 계산기 — 바로앱',window._r);};
 })();
 </script>

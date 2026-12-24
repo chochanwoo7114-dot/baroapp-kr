@@ -39,7 +39,7 @@ $('out').innerHTML='<div>소리 내어 읽으면</div><div class="big">약 '+mms
 window._r='대본 '+n.toLocaleString('ko-KR')+'자, 읽는 시간 약 '+mmss(sec);}
 $('sp').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;$('cpm').value=x.dataset.v;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
 ['tx','cpm','tg'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 대본 읽는 시간 계산기 https://baroapp.kr/apps/script/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 대본 읽는 시간 계산기 https://baroapp.kr/apps/script/');};
 $('shareBtn').onclick=function(){BARO.share('대본 읽는 시간 계산기 — 바로앱',window._r);};
 })();
 </script>

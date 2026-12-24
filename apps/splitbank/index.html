@@ -38,7 +38,7 @@ $('out').innerHTML='<div>저축·투자 통장에 매달</div><div class="big">'
 window._r='월 '+BARO.won(I)+' 쪼개기: 저축 '+BARO.won(c)+', 비상금 '+em+'개월이면 완성';}
 $('rt').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;R=x.dataset.r.split(',').map(Number);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
 ['inc','emo'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 월급 통장 쪼개기 https://baroapp.kr/apps/splitbank/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 월급 통장 쪼개기 https://baroapp.kr/apps/splitbank/');};
 $('shareBtn').onclick=function(){BARO.share('월급 통장 쪼개기 — 바로앱',window._r);};
 })();
 </script>

@@ -35,7 +35,7 @@ function calc(){var A=BARO.num($('A').value),y=BARO.num($('Y').value)/100,G=BARO
 $('out').innerHTML='<div>세후 한 달 평균 배당</div><div class="big">'+BARO.won(yr/12)+'</div><div>세후 1년 '+BARO.won(yr)+' (세전 '+BARO.won(A*y)+')</div><div style="margin-top:8px">월 '+BARO.won(G)+'을 받으려면 투자금 약 <b>'+BARO.won(need)+'</b>이 필요해요.</div>';
 window._r='월 배당 '+BARO.won(yr/12)+' / 목표 월 '+BARO.won(G)+'에 필요한 투자금 '+BARO.won(need);}
 ['A','Y','G'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 배당 수익 계산기 https://baroapp.kr/apps/dividend/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 배당 수익 계산기 https://baroapp.kr/apps/dividend/');};
 $('shareBtn').onclick=function(){BARO.share('배당 수익 계산기 — 바로앱',window._r);};
 })();
 </script>

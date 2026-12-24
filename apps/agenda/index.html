@@ -47,7 +47,7 @@ o.innerHTML='<div>'+BARO.esc($('tt').value)+' · 안건 '+items.length+'개</div
 '<p>이 회의가 얼마짜리인지는 <a href="/apps/meetcost/">회의 비용 계산기</a>, 끝난 뒤 할 일은 <a href="/apps/minutes/">회의 할 일 뽑기</a>로 정리하세요.</p>';
 window._r=txt;}
 ['tt','st','gl','it'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 회의 안건지 만들기 https://baroapp.kr/apps/agenda/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 회의 안건지 만들기 https://baroapp.kr/apps/agenda/');};
 $('shareBtn').onclick=function(){BARO.share('회의 안건지 만들기 — 바로앱',window._r);};
 })();
 </script>

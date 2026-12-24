@@ -51,7 +51,7 @@ o.innerHTML='<div>'+P.length+'명 · 주 '+(Math.round(th*10)/10)+'시간</div><
 $('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(TSV).then(function(){BARO.toast('근무표를 복사했어요. 시트에 붙여 넣으세요')});else prompt('복사하세요',TSV);};
 window._r='알바 '+P.length+'명 주간 근무표 완성 — 주 '+(Math.round(th*10)/10)+'시간, 한 주 인건비 약 '+BARO.won(tot);}
 ['tx','w','brk'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 알바 근무표 만들기 https://baroapp.kr/apps/shift/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 알바 근무표 만들기 https://baroapp.kr/apps/shift/');};
 $('shareBtn').onclick=function(){BARO.share('알바 근무표 만들기 — 바로앱',window._r);};
 })();
 </script>

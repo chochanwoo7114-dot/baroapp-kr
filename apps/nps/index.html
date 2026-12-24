@@ -45,7 +45,7 @@ o.innerHTML='<div>'+src+' · 응답 '+n+'명</div><div class="big">NPS '+(nps>0?
 '<p>응답이 적으면(수십 명 이하) 점수가 크게 출렁이니 기간을 정해 꾸준히 모으세요. 비추천 고객의 이유는 <a href="/apps/returns/">반품 사유 분석기</a>처럼 분류해 보고, 리뷰 응대는 <a href="/apps/reviewreply/">리뷰 답글 만들기</a>로 이어 가세요.</p>';
 window._r='우리 가게 NPS '+(nps>0?'+':'')+nps+'점 (응답 '+n+'명, 추천 '+pp.toFixed(0)+'%)';}
 ['p','m','d','g','raw'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 NPS(고객 추천 지수) 계산기 https://baroapp.kr/apps/nps/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 NPS(고객 추천 지수) 계산기 https://baroapp.kr/apps/nps/');};
 $('shareBtn').onclick=function(){BARO.share('NPS(고객 추천 지수) 계산기 — 바로앱',window._r);};
 })();
 </script>

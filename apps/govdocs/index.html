@@ -54,7 +54,7 @@ o.innerHTML='<div>'+TY[TI]+' · '+BZ[BI]+dd+'</div><div class="big">'+done+'/'+i
 '<p>신청 자격부터 보려면 <a href="/apps/fundcheck/">정책자금 1분 자격 진단</a>, 사업계획서 뼈대는 <a href="/apps/psst/">사업계획서 뼈대 만들기</a>를 쓰세요.</p>';
 window._r=TY[TI]+' 서류 '+done+'/'+it.length+' 준비 완료'+(left.length?', 남은 서류: '+left.map(function(x){return x[0]}).join(', '):'');}
 $('dl').addEventListener('input',sum);build();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 정부지원사업 서류 준비 체크리스트 https://baroapp.kr/apps/govdocs/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 정부지원사업 서류 준비 체크리스트 https://baroapp.kr/apps/govdocs/');};
 $('shareBtn').onclick=function(){BARO.share('정부지원사업 서류 준비 체크리스트 — 바로앱',window._r);};
 })();
 </script>

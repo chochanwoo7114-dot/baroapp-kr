@@ -42,7 +42,7 @@ o.innerHTML='<div>재고가 이만큼 남으면 주문하세요 (발주점)</div
 '<p>입고가 늦어질수록 안전재고가 커져 돈이 재고에 묶여요. 공급처와 입고 기간을 줄이는 것이 가장 큰 절약이에요. 판매가·원가 구조는 <a href="/apps/margin/">1인 사업 마진 계산기</a>로 함께 보세요.</p>';
 window._r='재고 '+rop+'개 남으면 주문 — 지금 재고 '+st+'개면 '+(now?'지금 '+q+'개 주문':'약 '+Math.floor((st-rop)/da)+'일 뒤 주문');}
 ['da','dm','la','lm','st','cy'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 재고 발주점 계산기 https://baroapp.kr/apps/reorder/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 재고 발주점 계산기 https://baroapp.kr/apps/reorder/');};
 $('shareBtn').onclick=function(){BARO.share('재고 발주점 계산기 — 바로앱',window._r);};
 })();
 </script>

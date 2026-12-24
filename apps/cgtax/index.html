@@ -47,7 +47,7 @@ o.innerHTML='<div>내야 할 양도소득세(지방소득세 포함)</div><div c
 '<p>해외주식을 팔았다면 <a href="/apps/ustax/">해외주식 양도세 계산기</a>, 중개보수는 <a href="/apps/brokerfee/">중개수수료 계산기</a>로 이어서 계산하세요.</p>';
 window._r='부동산 양도세 예상 '+BARO.won(tot)+' (양도차익 '+BARO.won(gain)+', 보유 '+H+'년)';}
 ['kind','S','B','F','H','U'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 부동산 양도소득세 계산기 https://baroapp.kr/apps/cgtax/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 부동산 양도소득세 계산기 https://baroapp.kr/apps/cgtax/');};
 $('shareBtn').onclick=function(){BARO.share('부동산 양도소득세 계산기 — 바로앱',window._r);};
 })();
 </script>

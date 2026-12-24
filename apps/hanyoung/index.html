@@ -54,7 +54,7 @@ function run(){var t=$('tx').value,o=$('out'),m=M;if(m==='auto')m=/[가-힣ㄱ-�
  window._r=r;}
 $('md').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;M=x.dataset.m;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});run();};
 $('tx').addEventListener('input',run);run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 한영 오타 변환기(dkssud → 안녕) https://baroapp.kr/apps/hanyoung/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 한영 오타 변환기(dkssud → 안녕) https://baroapp.kr/apps/hanyoung/');};
 $('shareBtn').onclick=function(){BARO.share('한영 오타 변환기(dkssud → 안녕) — 바로앱',window._r);};
 })();
 </script>

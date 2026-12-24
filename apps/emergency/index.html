@@ -45,7 +45,7 @@ o.innerHTML='<div>'+M+'개월 버틸 비상금</div><div class="big">'+BARO.won(
 '<p>비상금은 바로 꺼낼 수 있는 통장에 따로 두는 게 좋아요. 월급 나누는 법은 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 새는 구독료는 <a href="/apps/subs/">구독료 정리 계산기</a>로 찾아보세요.</p>';
 window._r='내 비상금은 '+lv+' — 지금 '+cov.toFixed(1)+'개월 버팀, '+M+'개월치('+BARO.won(T)+')까지 '+(isFinite(mm)?mm+'개월':'?');}
 ['fx','sv','mo'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 비상금 목표 계산기 https://baroapp.kr/apps/emergency/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 비상금 목표 계산기 https://baroapp.kr/apps/emergency/');};
 $('shareBtn').onclick=function(){BARO.share('비상금 목표 계산기 — 바로앱',window._r);};
 })();
 </script>

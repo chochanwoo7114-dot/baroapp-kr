@@ -40,7 +40,7 @@ o.innerHTML='<div>월세 세액공제 예상액</div><div class="big">'+BARO.won
 '<p>확인할 것: 무주택 세대주(또는 조건 맞는 세대원), 전입신고, 계약서 주소 일치, 국민주택규모 또는 기준시가 조건. 다른 공제는 <a href="/apps/cardded/">신용카드 소득공제</a>·<a href="/apps/pensionded/">연금저축·IRP 세액공제</a>로 함께 보세요.</p>';
 window._r='월세 '+BARO.won(M)+' 내면 연말정산에서 약 '+BARO.won(ded)+' 돌려받아요';}
 ['sal','rent','mo'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 월세 세액공제 계산기 https://baroapp.kr/apps/rentded/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 월세 세액공제 계산기 https://baroapp.kr/apps/rentded/');};
 $('shareBtn').onclick=function(){BARO.share('월세 세액공제 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -63,7 +63,7 @@ window._r='오늘 TBM: 위험 '+rows.length+'가지 확인, 참석 '+ppl.length+
 $('prt').onclick=function(){if(!T)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>TBM 기록</title><style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:6px;text-align:left;vertical-align:top}</style>'+T+'<script>window.print()<\/script>');w.document.close();};
 (function(){var n=new Date();$('dt').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);})();
 chips();['dt','wk','ld','pp','ex'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 작업 전 안전점검 회의(TBM) 기록지 만들기 https://baroapp.kr/apps/tbm/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 작업 전 안전점검 회의(TBM) 기록지 만들기 https://baroapp.kr/apps/tbm/');};
 $('shareBtn').onclick=function(){BARO.share('작업 전 안전점검 회의(TBM) 기록지 만들기 — 바로앱',window._r);};
 })();
 </script>

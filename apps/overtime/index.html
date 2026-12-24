@@ -43,7 +43,7 @@ $('out').innerHTML='<div>연장·야간·휴일에 받을 돈'+(F?'':' (5인 미
 '<p>야간 가산(+0.5)은 그 시간의 기본 임금과 따로 붙어요. 밤 10시 이후 연장근로라면 연장 칸과 야간 칸에 모두 넣으세요.</p>';
 window._r='연장·야간·휴일수당 '+BARO.won(sa)+' (시급 '+BARO.won(w)+' 기준)';}
 ['hw','mw','ot','nt','h8','h9','five'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연장·야간·휴일수당 계산기 https://baroapp.kr/apps/overtime/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연장·야간·휴일수당 계산기 https://baroapp.kr/apps/overtime/');};
 $('shareBtn').onclick=function(){BARO.share('연장·야간·휴일수당 계산기 — 바로앱',window._r);};
 })();
 </script>

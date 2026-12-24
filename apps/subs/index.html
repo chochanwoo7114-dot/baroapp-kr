@@ -45,7 +45,7 @@ o.innerHTML='<div>구독 '+L.length+'개 · 하루 약 '+BARO.won(M*12/365)+'</d
 '<p>아낀 돈을 어디에 둘지는 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 모으면 얼마가 되는지는 <a href="/apps/compound/">복리 계산기</a>로 이어서 보세요.</p>';
 window._r='내 구독료 한 달 '+BARO.won(M)+', 1년이면 '+BARO.won(M*12)+(X>0?' — 안 쓰는 것만 끊어도 1년 '+BARO.won(X*12)+' 절약':'');}
 $('tx').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 구독료 정리 계산기 https://baroapp.kr/apps/subs/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 구독료 정리 계산기 https://baroapp.kr/apps/subs/');};
 $('shareBtn').onclick=function(){BARO.share('구독료 정리 계산기 — 바로앱',window._r);};
 })();
 </script>

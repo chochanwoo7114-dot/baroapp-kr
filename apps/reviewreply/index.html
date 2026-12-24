@@ -59,7 +59,7 @@ A.map(function(a,i){return '<div style="background:#fff;border-radius:12px;paddi
 o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){BARO.copy(A[+b.dataset.k][1])}});
 window._r='★'+S+' 리뷰에 사장님 답글 3가지를 1초 만에 만들었어요\n\n'+A[0][1];}
 ['nm','ty','rv','sg'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 리뷰 답글 만들기 https://baroapp.kr/apps/reviewreply/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 리뷰 답글 만들기 https://baroapp.kr/apps/reviewreply/');};
 $('shareBtn').onclick=function(){BARO.share('리뷰 답글 만들기 — 바로앱',window._r);};
 })();
 </script>

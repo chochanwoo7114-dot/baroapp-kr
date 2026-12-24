@@ -39,7 +39,7 @@ $('out').innerHTML='<div>예상 월 광고 수익</div><div class="big">'+BARO.w
 '<p>목표 월 '+BARO.won(gl)+'을 벌려면 롱폼만으로 한 달 <b>'+nl.toLocaleString('ko-KR')+'회</b>, 쇼츠만으로 <b>'+ns.toLocaleString('ko-KR')+'회</b>가 필요해요'+(M>0?' (지금의 '+(gl/M).toFixed(1)+'배)':'')+'.</p><p>광고 수익 외에 협찬·멤버십·강의 같은 수익원을 더하면 같은 조회수로도 수익이 커집니다.</p>';
 window._r='유튜브 예상 월수익 '+BARO.won(M)+' (롱폼 '+lv.toLocaleString('ko-KR')+'회 + 쇼츠 '+sv.toLocaleString('ko-KR')+'회)';}
 ['lv','lr','sv','sr','gl'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 유튜브 수익 계산기 https://baroapp.kr/apps/ytrevenue/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 유튜브 수익 계산기 https://baroapp.kr/apps/ytrevenue/');};
 $('shareBtn').onclick=function(){BARO.share('유튜브 수익 계산기 — 바로앱',window._r);};
 })();
 </script>

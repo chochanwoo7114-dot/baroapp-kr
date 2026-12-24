@@ -47,7 +47,7 @@ o.innerHTML='<div>'+MW+'×'+MH+'mm 종이에 꽉 채우면</div><div class="big"
 '<p>책 판형·쪽수가 정해졌다면 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 표지 전체 크기도 확인하세요. 인쇄소에 따라 재단 여백(도련)을 위해 사방 몇 mm를 더 요구합니다.</p>';
 window._r=W+'×'+H+'px 이미지를 '+MW+'×'+MH+'mm에 뽑으면 '+Math.floor(real)+'dpi '+v.split(' (')[0];}
 ['pw','ph','dp','mw','mh'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 인쇄 해상도(DPI) 계산기 https://baroapp.kr/apps/printdpi/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 인쇄 해상도(DPI) 계산기 https://baroapp.kr/apps/printdpi/');};
 $('shareBtn').onclick=function(){BARO.share('인쇄 해상도(DPI) 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -59,7 +59,7 @@ T.map(function(x,i){return '<div style="background:#fff;border-radius:12px;paddi
 o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){BARO.copy(T[+b.dataset.k][1])}});
 window._r=nm+' '+head+'\n\n'+sns;}
 ['nm','kd','sd','ed','hr','ph','rs'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 휴무·영업시간 공지 만들기 https://baroapp.kr/apps/shopnotice/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 휴무·영업시간 공지 만들기 https://baroapp.kr/apps/shopnotice/');};
 $('shareBtn').onclick=function(){BARO.share('휴무·영업시간 공지 만들기 — 바로앱',window._r);};
 })();
 </script>

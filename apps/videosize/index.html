@@ -41,7 +41,7 @@ o.innerHTML='<div>예상 파일 크기</div><div class="big">'+f(MB)+' MB</div><
 '<table><tr><th>거꾸로 계산</th><th>값</th></tr><tr><td>'+f(L)+' MB 안에 넣으려면 영상 비트레이트</td><td>'+(tv>0?f(tv)+' kbps ('+f(tv/1000)+' Mbps) 이하':'오디오만으로도 넘쳐요')+'</td></tr><tr><td>지금 설정으로 '+f(L)+' MB에 담기는 최대 길이</td><td>'+(kbps>0?f(L*8*1000/kbps/60)+'분':'-')+'</td></tr></table>';
 window._r=Math.floor(T/60)+'분 '+Math.round(T%60)+'초 영상('+V+'Mbps+'+A+'kbps) ≈ '+f(MB)+' MB';}
 ['mn','sc','vb','ab','lim'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 영상 파일 크기·비트레이트 계산기 https://baroapp.kr/apps/videosize/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 영상 파일 크기·비트레이트 계산기 https://baroapp.kr/apps/videosize/');};
 $('shareBtn').onclick=function(){BARO.share('영상 파일 크기·비트레이트 계산기 — 바로앱',window._r);};
 })();
 </script>

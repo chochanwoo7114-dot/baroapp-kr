@@ -52,7 +52,7 @@ function run(){var T=Math.max(10,Math.min(1800,Math.round(BARO.num($('ln').value
  '<p>대본 길이가 맞는지는 <a href="/apps/script/">대본 읽는 시간 계산기</a>, 촬영할 때는 <a href="/apps/prompter/">프롬프터</a>, 올린 뒤 제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>로 이어 가세요.</p>';
  window._r=$('tt').value.trim()+' 콘티: '+S.length+'장면 / '+ts(T)+'\n'+txt;}
 ['tt','ln','dr','hk','pt','ct'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 영상 촬영 콘티(장면 구성표) 만들기 https://baroapp.kr/apps/conti/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 영상 촬영 콘티(장면 구성표) 만들기 https://baroapp.kr/apps/conti/');};
 $('shareBtn').onclick=function(){BARO.share('영상 촬영 콘티(장면 구성표) 만들기 — 바로앱',window._r);};
 })();
 </script>

@@ -40,7 +40,7 @@ if(!/(배송|교환|반품|환불)/.test(x)){s-=15;t.push('배송·교환·반�
 if(!/(주문|구매|신청|담기)/.test(x)){s-=10;t.push('구매를 부르는 행동 문구(지금 주문하기 등)를 넣으세요.');}
 s=Math.max(0,s);$('out').innerHTML='<div>문구 점수</div><div class="big">'+s+'점</div>'+(t.length?'<ul>'+t.map(function(y){return '<li>'+y+'</li>'}).join('')+'</ul>':'<div>좋아요! 바로 써도 됩니다.</div>');window._r='상세페이지 문구 '+s+'점';}
 $('X').addEventListener('input',chk);chk();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 상세페이지 문구 점검기 https://baroapp.kr/apps/pagecheck/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 상세페이지 문구 점검기 https://baroapp.kr/apps/pagecheck/');};
 $('shareBtn').onclick=function(){BARO.share('상세페이지 문구 점검기 — 바로앱',window._r);};
 })();
 </script>

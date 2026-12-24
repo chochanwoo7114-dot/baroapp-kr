@@ -56,7 +56,7 @@ o.innerHTML='<div>1280×720px · 글자 '+fs+'px · '+lines.length+'줄 · '+kb+
 '<p>유튜브 썸네일은 2MB 이하여야 하니 용량이 크면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>로 줄이세요. 제목 아이디어는 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 설명란은 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>로 이어 가세요.</p>';
 window._r='썸네일 문구 「'+plain.join(' ')+'」로 1280×720 썸네일을 만들었어요';});}
 ['tx','bd','th','dk'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 유튜브 썸네일 만들기 https://baroapp.kr/apps/ytthumb/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 유튜브 썸네일 만들기 https://baroapp.kr/apps/ytthumb/');};
 $('shareBtn').onclick=function(){BARO.share('유튜브 썸네일 만들기 — 바로앱',window._r);};
 })();
 </script>

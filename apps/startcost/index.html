@@ -48,7 +48,7 @@ $('out').innerHTML='<div>창업에 필요한 총자금</div><div class="big">'+B
 (gap>0?'<p>모자란 자금은 소상공인 정책자금(소상공인시장진흥공단), 지역신용보증재단 보증 같은 제도를 알아볼 수 있어요. 한도·금리·자격은 해마다 바뀌니 공식 기관에서 확인하세요.</p>':'');
 window._r='가게 창업 총자금 '+BARO.won(tot)+(gap>0?', 부족 '+BARO.won(gap):', 자기자금으로 충분');}
 F.forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 가게 창업 비용 계산기 https://baroapp.kr/apps/startcost/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 가게 창업 비용 계산기 https://baroapp.kr/apps/startcost/');};
 $('shareBtn').onclick=function(){BARO.share('가게 창업 비용 계산기 — 바로앱',window._r);};
 })();
 </script>

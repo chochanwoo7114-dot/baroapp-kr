@@ -58,7 +58,7 @@ o.innerHTML='<div>'+BARO.esc(t)+'</div><div class="big">'+BARO.esc(R)+'</div><ta
 window._r=t+' → '+R;}
 o.innerHTML+='<p>영문 자료를 만들 땐 <a href="/apps/citation/">참고문헌 표기 만들기</a>, 보도자료는 <a href="/apps/pressrelease/">보도자료 초안 만들기</a>로 이어서 보세요.</p>';}
 $('tx').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 한글 로마자 변환기(여권 영문 이름) https://baroapp.kr/apps/romanize/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 한글 로마자 변환기(여권 영문 이름) https://baroapp.kr/apps/romanize/');};
 $('shareBtn').onclick=function(){BARO.share('한글 로마자 변환기(여권 영문 이름) — 바로앱',window._r);};
 })();
 </script>

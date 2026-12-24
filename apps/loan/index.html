@@ -37,7 +37,7 @@ for(var k=1;k<=n;k++){var it=bal*i,pp;if(t==='eq'){var pay=i?P*i/(1-Math.pow(1+i
 $('out').innerHTML='<div>첫 달 낼 돈</div><div class="big">'+BARO.won(first)+'</div><div>총이자 '+BARO.won(tot)+' · 총 갚을 돈 '+BARO.won(P+tot)+'</div><table><tr><th>회차</th><th>낼 돈</th><th>원금</th><th>이자</th></tr>'+rows+'</table><small>처음 12회만 표시</small>';
 window._r='첫 달 '+BARO.won(first)+', 총이자 '+BARO.won(tot);}
 ['P','R','N','T'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 대출 이자 계산기 https://baroapp.kr/apps/loan/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 대출 이자 계산기 https://baroapp.kr/apps/loan/');};
 $('shareBtn').onclick=function(){BARO.share('대출 이자 계산기 — 바로앱',window._r);};
 })();
 </script>

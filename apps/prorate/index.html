@@ -44,7 +44,7 @@ o.innerHTML='<div>'+A.m+'월에 '+w+'일 근무 (그 달 '+dim+'일)</div><div c
 '<p>어느 방식을 쓰는지는 취업규칙·근로계약서를 확인하세요. 세금 뗀 금액은 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 명세서는 <a href="/apps/payslip/">급여명세서 만들기</a>로 이어서 만드세요.</p>';
 window._r='월급 '+BARO.won(P)+', '+A.m+'월 '+w+'일 근무 → 일할 월급 '+BARO.won(cal);}
 ['pay','a','b'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 월급 일할 계산기 https://baroapp.kr/apps/prorate/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 월급 일할 계산기 https://baroapp.kr/apps/prorate/');};
 $('shareBtn').onclick=function(){BARO.share('월급 일할 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -43,7 +43,7 @@ o.innerHTML='<div>손익분기 판매 부수</div><div class="big">'+be.toLocale
 '<table><tr><th>항목</th><th>값</th></tr><tr><td>한 권 팔 때 받는 돈 (정가×공급률)</td><td>'+BARO.won(net)+'</td></tr><tr><td>한 권당 인세</td><td>'+BARO.won(roy)+'</td></tr><tr><td>한 권당 남는 돈</td><td>'+BARO.won(per)+'</td></tr><tr><td>총 제작비 (고정비 + 제작비×부수)</td><td>'+BARO.won(cost)+'</td></tr><tr><td>'+R.toLocaleString('ko-KR')+'부 다 팔면</td><td>'+(all>=0?'+':'')+BARO.won(all)+'</td></tr><tr><td>절반만 팔면</td><td>'+BARO.won(per*Math.floor(R/2)-cost)+'</td></tr></table><p>쪽수에 따른 책등 두께는 <a href="/apps/bookpages/">책 쪽수·책등 계산기</a>, 저자 인세는 <a href="/apps/royalty/">책 인세 계산기</a>로 함께 보세요.</p>';
 window._r='책 '+R.toLocaleString('ko-KR')+'부 찍으면 '+be.toLocaleString('ko-KR')+'부 팔아야 본전 (다 팔면 '+BARO.won(all)+')';}
 ['pr','sr','run','uc','fx','ry'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 책 제작 손익 계산기 https://baroapp.kr/apps/bookpl/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 책 제작 손익 계산기 https://baroapp.kr/apps/bookpl/');};
 $('shareBtn').onclick=function(){BARO.share('책 제작 손익 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -42,7 +42,7 @@ if(!core.length){$('out').textContent='키워드를 넣어 주세요';return;}
 $('out').innerHTML='<div><b>핵심 해시태그 '+core.length+'개</b> (게시물마다 꼭)</div><div class="big" style="font-size:22px;word-break:break-all">'+BARO.esc(core.join(' '))+'</div><p style="margin-top:12px"><b>확장 후보 '+ext.length+'개</b> (게시물마다 바꿔 가며 몇 개씩)</p><p style="word-break:break-all">'+BARO.esc(ext.join(' '))+'</p><p style="font-size:14px;color:#64748b">팁: 많이 넣기보다 글·사진과 관련 깊은 몇 개가 효과적이에요. 같은 묶음을 매번 복사해 붙이면 노출이 줄 수 있어요.</p>';
 window._r=core.join(' ')+'\n'+ext.join(' ');}
 ['kw','rg','ct'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 해시태그 만들기 https://baroapp.kr/apps/hashtag/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 해시태그 만들기 https://baroapp.kr/apps/hashtag/');};
 $('shareBtn').onclick=function(){BARO.share('해시태그 만들기 — 바로앱',window._r);};
 })();
 </script>

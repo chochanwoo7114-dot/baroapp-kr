@@ -47,7 +47,7 @@ o.innerHTML='<div>예상 쪽수 '+raw.toLocaleString('ko-KR')+'쪽 → '+U+'쪽 
 window._r='원고 '+C.toLocaleString('ko-KR')+'자 → 책 '+fin.toLocaleString('ko-KR')+'쪽, 책등 약 '+(Math.round(sp*10)/10)+'mm';}
 $('tx').addEventListener('input',function(){var t=this.value.replace(/\r?\n/g,'');if(t.length)$('ch').value=t.length.toLocaleString('ko-KR');calc();});
 ['ch','pp','nc','ce','fm','im','un','th'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 책 쪽수·책등 두께 계산기 https://baroapp.kr/apps/bookpages/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 책 쪽수·책등 두께 계산기 https://baroapp.kr/apps/bookpages/');};
 $('shareBtn').onclick=function(){BARO.share('책 쪽수·책등 두께 계산기 — 바로앱',window._r);};
 })();
 </script>

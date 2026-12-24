@@ -44,7 +44,7 @@ $('out').innerHTML='<div>내 청약 가점</div><div class="big">'+t+'점 <small
 '<p>지금 조건 그대로 1년이 지나면 <b>'+(t+nh+na)+'점</b>'+(nh+na?' (무주택 +'+nh+', 통장 +'+na+')':' (더 오를 기간 점수 없음)')+'이에요. 단지마다 당첨 가점이 크게 다르니 청약홈의 지난 당첨 결과와 비교해 보세요.</p>';
 window._r='내 청약 가점 '+t+'점 (84점 만점), 1년 뒤 '+(t+nh+na)+'점';}
 ['hs','dp','ac'].forEach(function(i){$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 청약 가점 계산기 https://baroapp.kr/apps/subscore/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 청약 가점 계산기 https://baroapp.kr/apps/subscore/');};
 $('shareBtn').onclick=function(){BARO.share('청약 가점 계산기 — 바로앱',window._r);};
 })();
 </script>

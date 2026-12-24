@@ -89,7 +89,7 @@ o.innerHTML='<div>'+BARO.esc(s.length>60?s.slice(0,60)+'…':s)+'</div><div clas
 '<p>인쇄하기 전에 휴대폰 카메라로 꼭 한 번 찍어 보세요. 링크에 유입 꼬리표를 달려면 <a href="/apps/utm/">UTM 추적 링크 만들기</a>, 명함용 연락처 파일은 <a href="/apps/vcard/">연락처 파일 만들기</a>를 쓰세요.</p>';
 window._r='QR 코드를 1초 만에 만들었어요 — 카메라로 찍으면 '+(s.length>40?s.slice(0,40)+'…':s);},'image/png');}
 ['u','ws','wp','ec','px','fg','bg'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 QR 코드 만들기 https://baroapp.kr/apps/qr/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 QR 코드 만들기 https://baroapp.kr/apps/qr/');};
 $('shareBtn').onclick=function(){BARO.share('QR 코드 만들기 — 바로앱',window._r);};
 })();
 </script>

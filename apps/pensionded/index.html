@@ -40,7 +40,7 @@ o.innerHTML='<div>연말정산에서 돌려받을 세액공제(최대)</div><div
 '<p>실제로 돌려받는 돈은 내가 낸 세금(결정세액)을 넘을 수 없어요. 내 세금 규모는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 나중에 받을 연금은 <a href="/apps/annuity/">연금 수령액 계산기</a>로 이어서 보세요.</p>';
 window._r='연금저축·IRP '+BARO.won(P+I)+' 납입 → 세액공제 최대 '+BARO.won(cr)+(left>0?' (한도까지 '+BARO.won(left)+' 남음)':' (한도 꽉 채움)');}
 ['ty','G','ps','irp'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연금저축·IRP 세액공제 계산기 https://baroapp.kr/apps/pensionded/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연금저축·IRP 세액공제 계산기 https://baroapp.kr/apps/pensionded/');};
 $('shareBtn').onclick=function(){BARO.share('연금저축·IRP 세액공제 계산기 — 바로앱',window._r);};
 })();
 </script>

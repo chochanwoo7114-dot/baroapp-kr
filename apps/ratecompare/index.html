@@ -47,7 +47,7 @@ o.innerHTML='<div>고정 총이자 '+BARO.won(f.ti)+' · 변동 총이자 '+BARO
 '<p>갈아탈 때 드는 비용은 <a href="/apps/prepay/">중도상환수수료 계산기</a>와 <a href="/apps/refinance/">대출 갈아타기 이득 계산기</a>, 소득 대비 부담은 <a href="/apps/dsr/">DSR 계산기</a>로 이어서 보세요.</p>';
 window._r=Math.abs(diff)<1?'고정·변동 총이자가 같아요':(diff<0?'변동금리가 총이자 '+BARO.won(-diff)+' 덜 내는 시나리오':'고정금리가 총이자 '+BARO.won(diff)+' 덜 내는 시나리오')+(be!==null?' (분기점: 해마다 '+be.toFixed(2)+'%p)':'');}
 ['P','Y','F','V','D','K'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 고정금리 vs 변동금리 비교 계산기 https://baroapp.kr/apps/ratecompare/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 고정금리 vs 변동금리 비교 계산기 https://baroapp.kr/apps/ratecompare/');};
 $('shareBtn').onclick=function(){BARO.share('고정금리 vs 변동금리 비교 계산기 — 바로앱',window._r);};
 })();
 </script>

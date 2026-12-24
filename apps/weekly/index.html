@@ -53,7 +53,7 @@ o.innerHTML='<div>'+BARO.esc(per)+' · 이번 주 '+D.length+'건</div><div clas
 $('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('보고서를 복사했어요')});else prompt('복사하세요',DOC);};
 window._r='이번 주 업무 '+D.length+'건 중 '+done+'건 완료, 평균 진척도 '+avg+'% — 주간 보고 1분 완성';}
 ['nm','st','dn','nx','is'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 주간 업무 보고 만들기 https://baroapp.kr/apps/weekly/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 주간 업무 보고 만들기 https://baroapp.kr/apps/weekly/');};
 $('shareBtn').onclick=function(){BARO.share('주간 업무 보고 만들기 — 바로앱',window._r);};
 })();
 </script>

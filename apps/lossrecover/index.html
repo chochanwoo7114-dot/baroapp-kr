@@ -45,7 +45,7 @@ o.innerHTML='<div>−'+(L*100).toFixed(1)+'% 손실에서 본전까지</div><div
 '<p>잃는 것보다 되찾기가 훨씬 어려워요. 다음엔 <a href="/apps/stoploss/">손절·익절가 계산기</a>로 미리 기준을 정하고, 추가 매수 평단은 <a href="/apps/avgprice/">물타기 평단 계산기</a>로 확인하세요.</p>';
 window._r='−'+(L*100).toFixed(0)+'% 손실이면 본전까지 +'+(g*100).toFixed(1)+'% 올라야 해요';}
 ['a','l','v','r'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 손실 회복 수익률 계산기 https://baroapp.kr/apps/lossrecover/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 손실 회복 수익률 계산기 https://baroapp.kr/apps/lossrecover/');};
 $('shareBtn').onclick=function(){BARO.share('손실 회복 수익률 계산기 — 바로앱',window._r);};
 })();
 </script>

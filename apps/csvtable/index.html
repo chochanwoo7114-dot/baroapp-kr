@@ -51,7 +51,7 @@ o.innerHTML='<div>'+dn+' 구분 · '+C+'열 × '+(R.length-1)+'행 (+제목 줄)
 '<p>겹치는 줄 정리는 <a href="/apps/dedupe/">목록 중복 정리기</a>, 데이터 형식 검사는 <a href="/apps/jsonfmt/">JSON 정리·검사기</a>로 이어서 하세요.</p>';
 window._r=out;}
 ['src','fmt','al'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 엑셀 표 → 마크다운·HTML 표 변환기 https://baroapp.kr/apps/csvtable/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 엑셀 표 → 마크다운·HTML 표 변환기 https://baroapp.kr/apps/csvtable/');};
 $('shareBtn').onclick=function(){BARO.share('엑셀 표 → 마크다운·HTML 표 변환기 — 바로앱',window._r);};
 })();
 </script>

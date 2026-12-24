@@ -53,7 +53,7 @@ o.innerHTML='<div>빚 '+D.length+'개, 합계 '+BARO.won(tot)+'</div><div class=
 '<p>눈사태는 이자를 아끼고, 눈덩이는 빚 개수가 빨리 줄어 끝까지 갚을 힘을 줘요. 중간에 목돈이 생기면 <a href="/apps/prepay/">중도상환수수료 계산기</a>로 수수료부터 확인하세요.</p>';
 window._r='빚 '+BARO.won(tot)+', 월 '+BARO.won(B)+'씩 갚으면 '+A.mo+'개월 만에 끝 — '+best+(diff>=1?'가 이자 '+BARO.won(diff)+' 덜 내요':'로 갚으면 돼요');}
 ['tx','B'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 빚 갚기 순서 계산기 https://baroapp.kr/apps/debtplan/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 빚 갚기 순서 계산기 https://baroapp.kr/apps/debtplan/');};
 $('shareBtn').onclick=function(){BARO.share('빚 갚기 순서 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -47,7 +47,7 @@ o.innerHTML='<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap
 window._r='색상 '+V.hex+' = '+V.rgb+' · '+V.hsl+' · '+V.cmyk;}
 $('out').onclick=function(e){var b=e.target.closest('[data-c]');if(b)BARO.copy(b.dataset.c);};
 $('hx').addEventListener('input',calc);$('pk').addEventListener('input',function(){$('hx').value=this.value.toUpperCase();calc();});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 색상 코드 변환기 https://baroapp.kr/apps/colorconv/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 색상 코드 변환기 https://baroapp.kr/apps/colorconv/');};
 $('shareBtn').onclick=function(){BARO.share('색상 코드 변환기 — 바로앱',window._r);};
 })();
 </script>

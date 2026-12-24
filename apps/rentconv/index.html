@@ -41,7 +41,7 @@ if(mode==='j2w'){var gap=BARO.num($('J').value)-BARO.num($('D').value),m=gap*r/1
 else{var add=r?BARO.num($('MW').value)*12/r:0,tot=BARO.num($('J').value)+add;txt='전세 환산 '+BARO.won(tot);o.innerHTML='<div>전세로 바꾸면 보증금</div><div class="big">'+BARO.won(tot)+'</div><div>월세 × 12 ÷ '+(r*100)+'% = '+BARO.won(add)+' 추가</div>'+capTxt;}
 window._r=txt;}
 ['J','D','RT','BR','MW'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 전월세 전환 계산기 https://baroapp.kr/apps/rentconv/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 전월세 전환 계산기 https://baroapp.kr/apps/rentconv/');};
 $('shareBtn').onclick=function(){BARO.share('전월세 전환 계산기 — 바로앱',window._r);};
 })();
 </script>

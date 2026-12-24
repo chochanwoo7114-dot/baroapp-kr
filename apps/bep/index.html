@@ -43,7 +43,7 @@ o.innerHTML='<div>한 달 손익분기 판매량</div><div class="big">'+q.toLoc
 '<p>상품별 마진은 <a href="/apps/margin/">1인 사업 마진 계산기</a>, 가게 열 때 드는 돈은 <a href="/apps/startcost/">가게 창업 비용 계산기</a>로 이어서 보세요.</p>';
 window._r='손익분기점: 한 달 '+q.toLocaleString('ko-KR')+'개, 하루 '+qd+'개 팔아야 본전';}
 ['fx','pr','vc','dy','tp','cur'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 손익분기점 계산기 https://baroapp.kr/apps/bep/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 손익분기점 계산기 https://baroapp.kr/apps/bep/');};
 $('shareBtn').onclick=function(){BARO.share('손익분기점 계산기 — 바로앱',window._r);};
 })();
 </script>

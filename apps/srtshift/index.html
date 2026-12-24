@@ -54,7 +54,7 @@ o.innerHTML='<div>자막 '+res.length+'개 중 '+cnt+'개를 '+(D>=0?'+':'')+(D/
 window._r='자막 '+cnt+'개 싱크를 '+(D>=0?'+':'')+(D/1000)+'초 맞췄어요 — 첫 줄 '+first;}
 ['src','sh','from'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
 $('dl').onclick=function(){if(!OUT)return;var b=new Blob([OUT],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='subtitle_shifted.srt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);};
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자막 싱크 맞추기(SRT 시간 밀기) https://baroapp.kr/apps/srtshift/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 자막 싱크 맞추기(SRT 시간 밀기) https://baroapp.kr/apps/srtshift/');};
 $('shareBtn').onclick=function(){BARO.share('자막 싱크 맞추기(SRT 시간 밀기) — 바로앱',window._r);};
 })();
 </script>

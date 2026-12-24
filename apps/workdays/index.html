@@ -43,7 +43,7 @@ o.innerHTML='<div>'+s(a)+' ~ '+s(b)+' (양 끝 날 포함)</div><div class="big"
 '<table><tr><th>계산</th><th>날짜</th></tr><tr><td>'+s(F)+' 다음 날부터 '+N+'영업일째</td><td>'+s(e)+' ('+W[e.getDay()]+')</td></tr></table>';
 window._r=s(a)+'~'+s(b)+' 영업일 '+cnt+'일, '+s(F)+'부터 '+N+'영업일 뒤는 '+s(e)+'('+W[e.getDay()]+')';}
 ['fr','to','nd','sat','hol'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 영업일 계산기 https://baroapp.kr/apps/workdays/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 영업일 계산기 https://baroapp.kr/apps/workdays/');};
 $('shareBtn').onclick=function(){BARO.share('영업일 계산기 — 바로앱',window._r);};
 })();
 </script>

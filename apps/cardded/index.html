@@ -47,7 +47,7 @@ o.innerHTML='<div>카드 소득공제 예상</div><div class="big">'+BARO.won(de
 '<p>'+msg+'</p><p>내 월급에서 세금이 얼마 빠지는지는 <a href="/apps/netpay/">연봉 실수령액 계산기</a>로 이어서 보세요.</p>';
 window._r='카드 소득공제 '+BARO.won(ded)+' → 세금 약 '+BARO.won(save)+' 절약 (총급여 '+BARO.won(G)+')';}
 ['G','C','D','M','T','K','R'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 신용카드 소득공제 계산기 https://baroapp.kr/apps/cardded/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 신용카드 소득공제 계산기 https://baroapp.kr/apps/cardded/');};
 $('shareBtn').onclick=function(){BARO.share('신용카드 소득공제 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -48,7 +48,7 @@ o.innerHTML='<div>보험 '+n+'개 · 매달 '+BARO.won(tot)+' (소득의 '+tr_.t
 '<p>줄인 보험료를 어디에 둘지는 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 매달 새는 돈 전체는 <a href="/apps/subs/">구독료 정리 계산기</a>로 함께 보세요.</p>';
 window._r='우리 집 보장성 보험료는 소득의 '+pr.toFixed(1)+'% — '+lv[0].replace(/^\S+\s/,'')+' (참고 범위 5~10%)';}
 ['inc','yr'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 보험료 적정 비율 점검기 https://baroapp.kr/apps/insure/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 보험료 적정 비율 점검기 https://baroapp.kr/apps/insure/');};
 $('shareBtn').onclick=function(){BARO.share('보험료 적정 비율 점검기 — 바로앱',window._r);};
 })();
 </script>

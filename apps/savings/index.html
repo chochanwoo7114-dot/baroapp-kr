@@ -37,7 +37,7 @@ var si=M*rs/12*n*(n+1)/2*T,P=M*n,di=P*rd*n/12*T,w=si>di?'적금':'예금';
 $('out').innerHTML='<div>원금 '+BARO.won(P)+' 기준 세후 이자</div><div class="big">'+w+'이 '+BARO.won(Math.abs(si-di))+' 더 받아요</div><table><tr><th></th><th>세후 이자</th><th>받는 돈</th></tr><tr><td>적금(매달 '+BARO.won(M)+')</td><td>'+BARO.won(si)+'</td><td>'+BARO.won(P+si)+'</td></tr><tr><td>예금(처음에 '+BARO.won(P)+')</td><td>'+BARO.won(di)+'</td><td>'+BARO.won(P+di)+'</td></tr></table><p>적금 금리는 매달 넣은 돈이 머문 기간만큼만 붙어서, 표시 금리의 약 절반 효과입니다. 예금은 처음부터 목돈이 있어야 합니다.</p>';
 window._r=w+'이 '+BARO.won(Math.abs(si-di))+' 유리 (세후)';}
 ['M','N','RS','RD'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 적금 vs 예금 비교 https://baroapp.kr/apps/savings/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 적금 vs 예금 비교 https://baroapp.kr/apps/savings/');};
 $('shareBtn').onclick=function(){BARO.share('적금 vs 예금 비교 — 바로앱',window._r);};
 })();
 </script>

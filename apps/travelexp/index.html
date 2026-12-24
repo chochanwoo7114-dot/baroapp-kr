@@ -51,7 +51,7 @@ o.innerHTML='<div>총 출장비 '+BARO.won(tot)+' − 가지급금 '+BARO.won(ad
 '<p>‘결과 복사’를 누르면 위 정산서 글이 복사돼요. 근무 일수 계산은 <a href="/apps/workdays/">영업일 계산기</a>, 거래처에 보낼 청구서는 <a href="/apps/invoice/">거래명세서 만들기</a>로 이어서 하세요.</p>';
 window._r='출장비 정산: 총 '+BARO.won(tot)+' · '+st+'\n\n'+txt;}
 ['wh','dy','nt','pp','tr','lg','pd','ml','et','ad'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 출장비 정산 계산기 https://baroapp.kr/apps/travelexp/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 출장비 정산 계산기 https://baroapp.kr/apps/travelexp/');};
 $('shareBtn').onclick=function(){BARO.share('출장비 정산 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -39,7 +39,7 @@ var prin=P+M*12*n,int=bal-prin;if(tax.checked){int=int*(1-0.154);bal=prin+int;}
 out.innerHTML='<div>'+n+'년 뒤 예상 금액</div><div class="big">'+BARO.won(bal)+'</div><div>낸 돈 '+BARO.won(prin)+' · 늘어난 돈 '+BARO.won(int)+(tax.checked?' (세후)':'')+'</div><table><tr><th>기간</th><th>낸 돈</th><th>예상 금액(세전)</th></tr>'+rows+'</table>';
 window._r=n+'년 뒤 예상 '+BARO.won(bal)+' (낸 돈 '+BARO.won(prin)+')';}
 var p=$('p'),m=$('m'),r_=$('r'),n_=$('n'),tax=$('tax'),out=$('out');[p,m,r_,n_,tax].forEach(function(e){e.addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 복리 계산기 https://baroapp.kr/apps/compound/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 복리 계산기 https://baroapp.kr/apps/compound/');};
 $('shareBtn').onclick=function(){BARO.share('복리 계산기 — 바로앱',window._r);};
 })();
 </script>

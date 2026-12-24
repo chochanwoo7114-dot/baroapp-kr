@@ -41,7 +41,7 @@ window._r=lab+' 원천징수: 세전 '+BARO.won(g)+' → 실수령 '+BARO.won(r[
 function sel(id,cb){$(id).onclick=function(e){var x=e.target.closest('.chip');if(!x)return;cb(x);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};}
 sel('ty',function(x){TY=x.dataset.t});sel('dr',function(x){DR=x.dataset.d});
 $('amt').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 프리랜서 3.3% 계산기 https://baroapp.kr/apps/freelance33/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 프리랜서 3.3% 계산기 https://baroapp.kr/apps/freelance33/');};
 $('shareBtn').onclick=function(){BARO.share('프리랜서 3.3% 계산기 — 바로앱',window._r);};
 })();
 </script>

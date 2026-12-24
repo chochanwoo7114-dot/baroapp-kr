@@ -42,7 +42,7 @@ var nx=1;while(L(Math.max(y,1)+nx)<=now&&nx<30)nx++;var nd=y<1?add(J,1,0):add(J,
 $('out').innerHTML='<div>지금 받을 수 있는 휴가</div><div class="big">'+now+'일</div><div>'+txt+' · 입사 뒤 지금까지 생긴 휴가 합계 '+tot+'일</div><div>다음 변화: '+s(nd)+'부터 '+nv+'일</div><table><tr><th>시점</th><th>생기는 연차</th></tr>'+rows+'</table>';
 window._r='근속 '+y+'년, 올해 연차 '+now+'일 (다음 '+s(nd)+'부터 '+nv+'일)';}
 ['jd','bd2'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연차 계산기 https://baroapp.kr/apps/annualleave/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연차 계산기 https://baroapp.kr/apps/annualleave/');};
 $('shareBtn').onclick=function(){BARO.share('연차 계산기 — 바로앱',window._r);};
 })();
 </script>

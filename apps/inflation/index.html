@@ -40,7 +40,7 @@ $('out').innerHTML='<div>지금 '+BARO.won(A)+'의 '+Y+'년 뒤 가치</div><div
 '<table><tr><th>기간</th><th>지금 돈의 가치</th><th>같은 물건 가격</th></tr>'+rows+'</table><p>물가보다 빨리 불리는 원리는 <a href="/apps/compound/">복리 계산기</a>에서 확인해 보세요.</p>';
 window._r='지금 '+BARO.won(A)+'은 '+Y+'년 뒤 '+BARO.won(pv)+'어치 (물가 연 '+(f*100)+'%)';}
 ['amt','yr','inf','int'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 돈의 가치 계산기 https://baroapp.kr/apps/inflation/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 돈의 가치 계산기 https://baroapp.kr/apps/inflation/');};
 $('shareBtn').onclick=function(){BARO.share('돈의 가치 계산기 — 바로앱',window._r);};
 })();
 </script>

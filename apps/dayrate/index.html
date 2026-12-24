@@ -40,7 +40,7 @@ o.innerHTML='<div>받아야 할 시간당 단가</div><div class="big">'+BARO.wo
 '<table><tr><th>단위</th><th>단가</th></tr><tr><td>하루(8시간)</td><td>'+BARO.won(rate*8)+'</td></tr><tr><td>반나절(4시간)</td><td>'+BARO.won(rate*4)+'</td></tr><tr><td>한 달(월평균)</td><td>'+BARO.won(rate*hrs/12)+'</td></tr><tr><td>20시간짜리 프로젝트</td><td>'+BARO.won(rate*20)+'</td></tr></table><p>세금은 빠진 금액입니다. 3.3% 원천징수 뒤 실제 받는 돈은 <a href="/apps/freelance33/">프리랜서 3.3% 계산기</a>로 확인하세요.</p>';
 window._r='연 '+BARO.won(I)+' 벌려면 시간당 '+BARO.won(rate)+', 하루 '+BARO.won(rate*8)+'은 받아야 해요';}
 ['inc','ex','wk','hr','buf'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 프리랜서 적정 단가 계산기 https://baroapp.kr/apps/dayrate/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 프리랜서 적정 단가 계산기 https://baroapp.kr/apps/dayrate/');};
 $('shareBtn').onclick=function(){BARO.share('프리랜서 적정 단가 계산기 — 바로앱',window._r);};
 })();
 </script>

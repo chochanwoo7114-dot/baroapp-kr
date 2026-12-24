@@ -42,7 +42,7 @@ o.innerHTML='<div>월 예상 매출</div><div class="big">'+BARO.won(mon)+'</div
 '<p>남는 돈까지 보려면 <a href="/apps/menucost/">메뉴 원가율 계산기</a>와 <a href="/apps/bep/">손익분기점 계산기</a>로 이어서 확인하세요.</p>';
 window._r='좌석 '+S+'석·회전율 '+T+'회면 월 매출 약 '+BARO.won(mon)+(G>0?' — 목표까지 회전율 '+needT.toFixed(2)+'회 필요':'');}
 ['seat','turn','fill','ppl','days','goal'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 매장 테이블 회전율·매출 계산기 https://baroapp.kr/apps/tablerev/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 매장 테이블 회전율·매출 계산기 https://baroapp.kr/apps/tablerev/');};
 $('shareBtn').onclick=function(){BARO.share('매장 테이블 회전율·매출 계산기 — 바로앱',window._r);};
 })();
 </script>

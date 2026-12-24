@@ -44,7 +44,7 @@ o.innerHTML='<div>'+BARO.esc($('what').value)+'까지 남은 돈 '+BARO.won(left
 '<div style="background:#fff;border-radius:999px;height:16px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#E5B324"></div></div><div>지금 '+pct+'% 모았어요. 일주일에 '+BARO.won(W*1.5)+'씩 모으면 '+Math.ceil(left/(W*1.5))+'주로 줄어요.</div>';
 window._r=BARO.esc($('what').value)+' 목표: '+wk+'주 뒤 달성';}
 ['what','g','s','w'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 용돈 목표 저금통 https://baroapp.kr/apps/allowance/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 용돈 목표 저금통 https://baroapp.kr/apps/allowance/');};
 $('shareBtn').onclick=function(){BARO.share('용돈 목표 저금통 — 바로앱',window._r);};
 })();
 </script>

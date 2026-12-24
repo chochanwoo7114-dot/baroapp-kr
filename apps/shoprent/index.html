@@ -43,7 +43,7 @@ o.innerHTML='<div>월세 인상률 '+pm.toFixed(2)+'% · 보증금 인상률 '+p
 '<p>월세가 매출에 비해 적당한지는 <a href="/apps/bep/">손익분기점 계산기</a>, 새 가게 비용은 <a href="/apps/startcost/">가게 창업 비용 계산기</a>로 확인해 보세요.</p>';
 window._r='상가 월세 '+BARO.won(m0)+'→'+BARO.won(m1)+' 인상률 '+pm.toFixed(1)+'% — '+(over?'5% 상한 초과':'5% 이내');}
 ['d0','m0','d1','m1'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 상가 임대료 인상 계산기 https://baroapp.kr/apps/shoprent/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 상가 임대료 인상 계산기 https://baroapp.kr/apps/shoprent/');};
 $('shareBtn').onclick=function(){BARO.share('상가 임대료 인상 계산기 — 바로앱',window._r);};
 })();
 </script>

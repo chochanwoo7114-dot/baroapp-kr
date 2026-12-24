@@ -44,7 +44,7 @@ $('out').innerHTML='<div>'+(diff>=0?'5월에 돌려받을 예상 금액':'5월�
 '<p>필요경비를 빠짐없이 챙기면 과세표준이 줄어요. 지금 구간 세율은 '+(b[1]*100)+'%라서 경비 100만 원을 더 인정받으면 세금(지방세 포함)이 약 '+BARO.won(1000000*b[1]*1.1)+' 줄어듭니다.</p>';
 window._r='종합소득세 예상 '+(diff>=0?'환급 ':'추가 납부 ')+BARO.won(Math.abs(diff))+' (결정세액 '+BARO.won(tot)+')';}
 ['rv','ex','pp','od','pre','auto','std'].forEach(function(i){$(i).addEventListener('input',calc)});$('pre').addEventListener('input',function(){$('auto').checked=false;});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 종합소득세 계산기 https://baroapp.kr/apps/incometax/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 종합소득세 계산기 https://baroapp.kr/apps/incometax/');};
 $('shareBtn').onclick=function(){BARO.share('종합소득세 계산기 — 바로앱',window._r);};
 })();
 </script>

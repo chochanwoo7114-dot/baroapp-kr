@@ -40,7 +40,7 @@ o.innerHTML='<div>지금 갚으면 내는 중도상환수수료</div><div class=
 '<p>'+(wait>fee?'수수료보다 기다리는 동안 낼 이자가 '+BARO.won(wait-fee)+' 더 많아요. 계산상으로는 지금 갚는 쪽이 유리합니다.':'기다리는 동안 낼 이자보다 수수료가 더 커요. 계산상으로는 면제 시점까지 기다리는 쪽이 유리합니다.')+'</p>';
 window._r='중도상환수수료 '+BARO.won(fee)+', 약 '+be.toFixed(1)+'개월 이자로 회수';}
 ['amt','rt','ex','el','ir'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 중도상환수수료 계산기 https://baroapp.kr/apps/prepay/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 중도상환수수료 계산기 https://baroapp.kr/apps/prepay/');};
 $('shareBtn').onclick=function(){BARO.share('중도상환수수료 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -48,7 +48,7 @@ o.innerHTML='<div>'+BARO.esc(u[1])+' · '+s[0]+' · '+m[0]+' · '+u[0]+'</div><d
 '<p>만든 그림에 글을 넣어 카드로 만들려면 <a href="/apps/quotecard/">문장 카드 이미지 만들기</a>, 비율을 다시 맞추려면 <a href="/apps/imgcrop/">사진 비율 맞춰 자르기</a>를 쓰세요.</p>';
 window._r=ko;}
 ['sb','us','lt','ng'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 AI 이미지 프롬프트 만들기 https://baroapp.kr/apps/imgprompt/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 AI 이미지 프롬프트 만들기 https://baroapp.kr/apps/imgprompt/');};
 $('shareBtn').onclick=function(){BARO.share('AI 이미지 프롬프트 만들기 — 바로앱',window._r);};
 })();
 </script>

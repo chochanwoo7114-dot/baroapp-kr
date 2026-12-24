@@ -56,7 +56,7 @@ o.innerHTML='<div>'+nm(base)+' '+fmt(R[0].p)+' 회의는</div><div class="big" s
 '<p>회의가 끝나면 <a href="/apps/minutes/">회의 할 일 뽑기</a>로 담당자·기한을 바로 정리하세요.</p>';
 window._r=nm(base)+' '+fmt(R[0].p)+' 회의 = '+R.slice(1).map(function(r){return nm(r.z)+' '+fmt(r.p)}).join(' · ');}
 ['d','t','c0','c1','c2','c3'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 해외 회의 시간 맞추기 https://baroapp.kr/apps/timezone/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 해외 회의 시간 맞추기 https://baroapp.kr/apps/timezone/');};
 $('shareBtn').onclick=function(){BARO.share('해외 회의 시간 맞추기 — 바로앱',window._r);};
 })();
 </script>

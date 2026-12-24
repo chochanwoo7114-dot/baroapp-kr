@@ -54,7 +54,7 @@ o.innerHTML='<div>'+BARO.esc(who)+'</div><div class="big">연락처 파일 완�
 '<p>받는 사람이 파일을 누르면 연락처에 바로 저장돼요. 위 글을 복사해 <a href="/apps/qr/">QR 코드 만들기</a>의 ‘그냥 글’에 넣으면 찍기만 해도 저장되는 QR 명함이 되고, 메일 끝에는 <a href="/apps/signature/">이메일 서명</a>을 붙여 보세요.</p>';
 window._r=who+' 연락처 파일(vCard)을 1분 만에 만들었어요\n\n'+txt;}
 ['ln','fn','og','ti','mo','tw','em','ur','ad','nt'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연락처 파일(vCard) 만들기 https://baroapp.kr/apps/vcard/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연락처 파일(vCard) 만들기 https://baroapp.kr/apps/vcard/');};
 $('shareBtn').onclick=function(){BARO.share('연락처 파일(vCard) 만들기 — 바로앱',window._r);};
 })();
 </script>

@@ -45,7 +45,7 @@ $('out').innerHTML='<div>'+(fm==='title'?'제목 10개':P+'문단 · 문단마�
 '<p>글자 수를 맞춰야 하면 <a href="/apps/charcount/">글자 수 세기</a>, 버튼 색이 잘 보이는지는 <a href="/apps/contrast/">글자색·배경색 대비 검사기</a>로 확인하세요.</p>';
 window._r=txt;}
 $('re').onclick=function(){seed=(seed*48271)%2147483647||7;gen();};['pn','sn','fm'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 한글 더미 텍스트 만들기 https://baroapp.kr/apps/lorem/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 한글 더미 텍스트 만들기 https://baroapp.kr/apps/lorem/');};
 $('shareBtn').onclick=function(){BARO.share('한글 더미 텍스트 만들기 — 바로앱',window._r);};
 })();
 </script>

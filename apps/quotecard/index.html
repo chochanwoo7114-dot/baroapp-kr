@@ -53,7 +53,7 @@ o.innerHTML='<div>'+W+'×'+H+'px · '+t[0]+' · 글자 '+fs+'px · '+lines.lengt
 '<p><a class="btn navy" href="'+URLX+'" download="baro_card_'+W+'x'+H+'.png">⬇ PNG 내려받기</a></p><p>긴 글을 여러 장 카드뉴스로 나누려면 <a href="/apps/cardnews/">카드뉴스 문구 나누기</a>, 올릴 때 쓸 해시태그는 <a href="/apps/hashtag/">해시태그 만들기</a>를 쓰세요.</p>';},'image/png');
 window._r='“'+tx.replace(/\n/g,' ')+'” 문장 카드를 1분 만에 만들었어요';}
 ['tx','by','sz','al'].forEach(function(i){$(i).addEventListener('input',draw)});draw();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 문장 카드 이미지 만들기 https://baroapp.kr/apps/quotecard/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 문장 카드 이미지 만들기 https://baroapp.kr/apps/quotecard/');};
 $('shareBtn').onclick=function(){BARO.share('문장 카드 이미지 만들기 — 바로앱',window._r);};
 })();
 </script>

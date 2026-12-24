@@ -49,7 +49,7 @@ o.innerHTML='<div>'+f(g,2)+'g = '+f(g/3.75,3)+'돈 = '+f(g/37.5,4)+'냥 = '+f(g/
 '<p>금값이 몇 년 동안 얼마나 올랐는지 연평균으로 보려면 <a href="/apps/cagr/">연평균 수익률(CAGR) 계산기</a>, 돈의 가치 변화는 <a href="/apps/inflation/">돈의 가치 계산기</a>로 이어서 보세요.</p>';
 window._r='금 '+f(g/3.75,3)+'돈('+f(g,2)+'g) '+kn+' = 약 '+BARO.won(v)+' (순금 1돈 '+BARO.won(ppg*3.75)+' 기준)';}
 ['pr','pu','w','wu','k','dc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 금 한 돈 값 계산기 https://baroapp.kr/apps/gold/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 금 한 돈 값 계산기 https://baroapp.kr/apps/gold/');};
 $('shareBtn').onclick=function(){BARO.share('금 한 돈 값 계산기 — 바로앱',window._r);};
 })();
 </script>

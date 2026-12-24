@@ -46,7 +46,7 @@ o.innerHTML='<div>내 차 한 달 유지비</div><div class="big">'+BARO.won(M)+
 '<p>할부로 살 계획이라면 <a href="/apps/carloan/">자동차 할부 계산기</a>로 매달 낼 돈을 먼저 확인하세요.</p>';
 window._r='내 차 유지비 한 달 '+BARO.won(M)+', 1년 '+BARO.won(M*12)+(km>0?' — 1km 달릴 때마다 '+BARO.won(pk):'');}
 ['km','ef','fp','ins','tax','mt','pk','ln'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자동차 유지비 계산기 https://baroapp.kr/apps/carcost/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 자동차 유지비 계산기 https://baroapp.kr/apps/carcost/');};
 $('shareBtn').onclick=function(){BARO.share('자동차 유지비 계산기 — 바로앱',window._r);};
 })();
 </script>

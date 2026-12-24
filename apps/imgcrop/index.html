@@ -45,7 +45,7 @@ $('out').innerHTML='<div>'+BARO.esc(NM)+' '+W0+'×'+H0+'px에서 '+cw+'×'+ch+'p
 '<p>용량을 더 줄이려면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 내 이름을 넣으려면 <a href="/apps/watermark/">사진 워터마크 넣기</a>로 이어서 쓰세요.</p>';
 window._r='사진을 '+r[0]+'('+r[1]+'×'+r[2]+'px)로 1초 만에 잘랐어요, 설치 없이 브라우저에서';},'image/jpeg',0.9)}
 $('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});$('ps').addEventListener('change',run);sample();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 비율 맞춰 자르기 https://baroapp.kr/apps/imgcrop/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 비율 맞춰 자르기 https://baroapp.kr/apps/imgcrop/');};
 $('shareBtn').onclick=function(){BARO.share('사진 비율 맞춰 자르기 — 바로앱',window._r);};
 })();
 </script>

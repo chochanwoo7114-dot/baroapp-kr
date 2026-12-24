@@ -45,7 +45,7 @@ o.innerHTML='<div>총 '+n+'장 카드뉴스</div><div class="big">표지 1 + 본
 '<p>표지 문구는 <a href="/apps/headline/">보도자료 제목 점검기</a>, 해시태그는 <a href="/apps/hashtag/">해시태그 만들기</a>, 줄바꿈은 <a href="/apps/linebreak/">인스타 줄바꿈 정리기</a>로 마무리하세요.</p>';
 window._r='카드뉴스 '+n+'장 문구 완성: '+(T||'제목')+'\n'+all.map(function(s,i){return (i+1)+'/'+n+' '+s}).join('\n');}
 ['tt','tx','cnt','mx','cta'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 카드뉴스 문구 나누기 https://baroapp.kr/apps/cardnews/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 카드뉴스 문구 나누기 https://baroapp.kr/apps/cardnews/');};
 $('shareBtn').onclick=function(){BARO.share('카드뉴스 문구 나누기 — 바로앱',window._r);};
 })();
 </script>

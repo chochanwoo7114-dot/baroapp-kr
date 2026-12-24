@@ -35,7 +35,7 @@ function c(){var a=BARO.num($('a').value),b=BARO.num($('b').value);
 $('out').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><td>A의 B%는</td><td style="text-align:right"><b>'+f(a*b/100)+'</b></td></tr><tr><td>A에서 B% 할인하면</td><td style="text-align:right"><b>'+f(a*(1-b/100))+'</b></td></tr><tr><td>A에 B% 더하면</td><td style="text-align:right"><b>'+f(a*(1+b/100))+'</b></td></tr><tr><td>A는 B의 몇 %</td><td style="text-align:right"><b>'+f(a/b*100)+'%</b></td></tr><tr><td>A → B 증감률</td><td style="text-align:right"><b>'+(b>=a?'+':'')+f((b-a)/a*100)+'%</b></td></tr></table>';
 window._r=f(a)+'의 '+f(b)+'% = '+f(a*b/100);}
 $('a').addEventListener('input',c);$('b').addEventListener('input',c);c();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 퍼센트 계산기 https://baroapp.kr/apps/percent/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 퍼센트 계산기 https://baroapp.kr/apps/percent/');};
 $('shareBtn').onclick=function(){BARO.share('퍼센트 계산기 — 바로앱',window._r);};
 })();
 </script>

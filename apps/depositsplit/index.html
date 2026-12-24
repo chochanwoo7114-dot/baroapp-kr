@@ -43,7 +43,7 @@ o.innerHTML='<div>한 곳당 원금은 '+BARO.won(mx)+'까지 (만기 원리금 
 '<p>여러 곳에 나눈 예금을 매달 만기로 돌리려면 <a href="/apps/windmill/">예금 풍차돌리기 계산기</a>, 비상금 크기는 <a href="/apps/emergency/">비상금 목표 계산기</a>로 보세요.</p>';
 window._r=BARO.won(T)+'을 예금자보호 한도 안에 두려면 '+n+'곳에 '+BARO.won(mx)+'씩 나눠 넣기';}
 ['t','lim','r','m'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 예금자보호 한도 나누기 계산기 https://baroapp.kr/apps/depositsplit/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 예금자보호 한도 나누기 계산기 https://baroapp.kr/apps/depositsplit/');};
 $('shareBtn').onclick=function(){BARO.share('예금자보호 한도 나누기 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -40,7 +40,7 @@ o.innerHTML='<div>통상시급 '+BARO.won(h)+' (= '+BARO.won(W)+' ÷ '+MH+'시�
 '<p>연차수당도 근로소득이라 4대보험·소득세를 뗀 뒤 받아요. 회사가 연차 사용을 정식으로 권했는데 쓰지 않은 경우(연차 사용 촉진)에는 수당이 없을 수 있어요. 남은 연차 일수는 <a href="/apps/annualleave/">연차 계산기</a>, 퇴사 정산은 <a href="/apps/severance/">퇴직금 계산기</a>로 이어서 확인하세요.</p>';
 window._r='남은 연차 '+D+'일 → 연차수당 약 '+BARO.won(pay)+' (세전)';}
 ['w','mh','dh','d'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연차수당 계산기(미사용 연차) https://baroapp.kr/apps/leavepay/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연차수당 계산기(미사용 연차) https://baroapp.kr/apps/leavepay/');};
 $('shareBtn').onclick=function(){BARO.share('연차수당 계산기(미사용 연차) — 바로앱',window._r);};
 })();
 </script>

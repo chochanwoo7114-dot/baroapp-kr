@@ -52,7 +52,7 @@ window._r='사진에 워터마크 “'+t+'”를 1분 만에 넣었어요, 설�
 function later(){clearTimeout(TM);TM=setTimeout(run,150)}
 $('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('out').innerHTML='이미지를 여는 중…';load(fl)});
 $('op').addEventListener('input',function(){$('opv').textContent=this.value;later()});$('sz').addEventListener('input',function(){$('szv').textContent=this.value;later()});['tx','ps','cl'].forEach(function(i){$(i).addEventListener('input',later)});sample();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 워터마크 넣기 https://baroapp.kr/apps/watermark/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 워터마크 넣기 https://baroapp.kr/apps/watermark/');};
 $('shareBtn').onclick=function(){BARO.share('사진 워터마크 넣기 — 바로앱',window._r);};
 })();
 </script>

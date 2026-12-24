@@ -45,7 +45,7 @@ o.innerHTML='<div>'+N+'년 동안 매달 받는 돈(세후)</div><div class="big
 '<p>은퇴까지 얼마를 모아야 하는지는 <a href="/apps/fire/">은퇴 자금 계산기</a>, 물가 영향은 <a href="/apps/inflation/">돈의 가치 계산기</a>로 이어서 보세요.</p>';
 window._r='노후 자금 '+BARO.won(P)+' → '+N+'년간 매달 '+BARO.won(net)+'(세후)'+(yrs?' / 월 '+BARO.won(W)+'이면 '+Math.floor(yrs)+'년':'');}
 ['P','r','N','W','age'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연금 수령액 계산기 https://baroapp.kr/apps/annuity/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연금 수령액 계산기 https://baroapp.kr/apps/annuity/');};
 $('shareBtn').onclick=function(){BARO.share('연금 수령액 계산기 — 바로앱',window._r);};
 })();
 </script>

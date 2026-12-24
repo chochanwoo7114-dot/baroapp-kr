@@ -43,7 +43,7 @@ o.innerHTML='<div>이번 주 실제 근무시간 ('+days+'일)</div><div class="
 '<p>연장·야간 근무 수당은 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>, 주휴수당은 <a href="/apps/weeklypay/">주휴수당 계산기</a>로 이어서 계산해 보세요.</p>';
 window._r='이번 주 근무 '+hm(tot)+(ot>0?' (연장 '+hm(ot)+')':'');}
 tb.addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 근무시간 계산기 https://baroapp.kr/apps/worktime/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 근무시간 계산기 https://baroapp.kr/apps/worktime/');};
 $('shareBtn').onclick=function(){BARO.share('근무시간 계산기 — 바로앱',window._r);};
 })();
 </script>

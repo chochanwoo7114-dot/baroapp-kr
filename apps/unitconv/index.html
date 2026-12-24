@@ -50,7 +50,7 @@ var j=ui===0?1:0;o.innerHTML='<div>'+f(v)+' '+BARO.esc(from)+'</div><div class="
 '<p>넓이(평·㎡)는 <a href="/apps/pyeong/">평수 ↔ 제곱미터 변환</a>, 화면 크기는 <a href="/apps/aspect/">화면 비율·해상도 계산기</a>에서 바꿔 보세요.</p>';
 window._r=f(v)+' '+from+' = '+f(res[j])+' '+L[j][0];}
 $('v').addEventListener('input',calc);$('u').addEventListener('change',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 단위 변환기(근·돈·자 포함) https://baroapp.kr/apps/unitconv/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 단위 변환기(근·돈·자 포함) https://baroapp.kr/apps/unitconv/');};
 $('shareBtn').onclick=function(){BARO.share('단위 변환기(근·돈·자 포함) — 바로앱',window._r);};
 })();
 </script>

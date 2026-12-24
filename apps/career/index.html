@@ -53,7 +53,7 @@ function run(){var b=BARO.num($('b4').value),a=BARO.num($('af').value),un=v('un'
  '<p>숫자는 실제 기록으로 확인할 수 있는 것만 쓰세요(면접에서 근거를 물어봐요). 연봉 협상은 <a href="/apps/raise/">연봉 인상률·이직 연봉 계산기</a>, 퇴사 서류는 <a href="/apps/resign/">사직서 만들기</a>를 보세요.</p>';
  window._r=(ch?ch:mt+' 개선')+' — 경력기술서 문장 완성\n'+all;}
 ['pj','pd','sit','act','mt','un','b4','af','rl','tl'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 경력기술서 성과 문장 만들기 https://baroapp.kr/apps/career/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 경력기술서 성과 문장 만들기 https://baroapp.kr/apps/career/');};
 $('shareBtn').onclick=function(){BARO.share('경력기술서 성과 문장 만들기 — 바로앱',window._r);};
 })();
 </script>

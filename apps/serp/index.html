@@ -46,7 +46,7 @@ o.innerHTML='<div>제목 '+t.length+'자(약 '+tw+'px) · 설명 '+d.length+'자
 '<p>길이 기준은 화면과 검색엔진에 따라 수시로 바뀌는 대략적인 값이에요. 제목 아이디어는 <a href="/apps/headline/">보도자료 제목 점검기</a>, 글 전체 점검은 <a href="/apps/blogcheck/">블로그 글 점검기</a>로 이어 보세요.</p>';
 window._r='검색 결과 미리보기: 제목 '+t.length+'자 · 설명 '+d.length+'자 — '+(is.length?'고칠 곳 '+is.length+'개':'잘리지 않을 길이');}
 ['u','t','d','kw'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 검색 결과 미리보기(제목·설명 길이 점검기) https://baroapp.kr/apps/serp/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 검색 결과 미리보기(제목·설명 길이 점검기) https://baroapp.kr/apps/serp/');};
 $('shareBtn').onclick=function(){BARO.share('검색 결과 미리보기(제목·설명 길이 점검기) — 바로앱',window._r);};
 })();
 </script>

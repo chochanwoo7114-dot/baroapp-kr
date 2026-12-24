@@ -47,7 +47,7 @@ o.innerHTML='<div>중복은 한 번만 남겼어요</div><div class="big">'+tota
 '<p>결과 복사 버튼을 누르면 목록 전체가 복사돼요. 연락처를 공유하기 전에 가릴 부분은 <a href="/apps/mask/">개인정보 가리기</a>, 남은 중복 정리는 <a href="/apps/dedupe/">목록 중복 정리기</a>, 연락처 파일은 <a href="/apps/vcard/">vCard 만들기</a>로 이어 가세요.</p>';
 window._r=total?('찾은 연락처·링크 '+total+'개\n'+[E.join('\n'),Pn.join('\n'),U.join('\n')].filter(Boolean).join('\n\n')):'';}
 ['tx','ce','cp','cu'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 이메일·전화번호·링크 추출기 https://baroapp.kr/apps/extract/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 이메일·전화번호·링크 추출기 https://baroapp.kr/apps/extract/');};
 $('shareBtn').onclick=function(){BARO.share('이메일·전화번호·링크 추출기 — 바로앱',window._r);};
 })();
 </script>

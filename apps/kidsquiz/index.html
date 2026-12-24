@@ -42,7 +42,7 @@ var sc=0,done=0;$('qz').innerHTML=Q.map(function(q,i){return '<div class="field"
 $('qz').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode;if(g.dataset.done)return;g.dataset.done=1;var i=+g.dataset.i,ok=+b.dataset.j===Q[i][2];if(ok)sc++;done++;b.setAttribute('aria-pressed','true');$('ex'+i).textContent=(ok?'⭕ 정답! ':'❌ 정답은 '+Q[i][1][Q[i][2]]+'. ')+Q[i][3];
 $('out').innerHTML='<div class="big">'+sc+' / '+done+'</div>'+(done===10?'<div>'+(sc>=8?'경제 박사예요! 🎉':sc>=5?'잘했어요! 해설을 한 번 더 읽어 봐요.':'괜찮아요, 다시 도전!')+'</div>':'');window._r='어린이 경제 퀴즈 '+sc+'/10';};
 $('out').textContent='문제를 풀면 점수가 나와요.';
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 어린이 경제 퀴즈 https://baroapp.kr/apps/kidsquiz/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 어린이 경제 퀴즈 https://baroapp.kr/apps/kidsquiz/');};
 $('shareBtn').onclick=function(){BARO.share('어린이 경제 퀴즈 — 바로앱',window._r);};
 })();
 </script>

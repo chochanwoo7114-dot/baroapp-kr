@@ -44,7 +44,7 @@ var tot=c.rrn+c.card+c.ph+c.em+c.nm;
 $('out').innerHTML='<div><b>가린 곳 '+tot+'군데</b> · 주민번호 '+c.rrn+' · 카드 '+c.card+' · 전화 '+c.ph+' · 이메일 '+c.em+' · 이름 '+c.nm+'</div><pre style="white-space:pre-wrap;word-break:break-all;font:inherit;margin:10px 0 0;background:#fff;padding:12px;border-radius:10px">'+BARO.esc(t)+'</pre>';
 window._r=t;}
 ['txt','nm'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 개인정보 가리기 https://baroapp.kr/apps/mask/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 개인정보 가리기 https://baroapp.kr/apps/mask/');};
 $('shareBtn').onclick=function(){BARO.share('개인정보 가리기 — 바로앱',window._r);};
 })();
 </script>

@@ -54,7 +54,7 @@ var s=[0,0,0];A.forEach(function(v,i){s[Q[i][3]]+=v});var k=(s[0]>=2?'C':'S')+(s
 $('out').innerHTML='<div style="font-size:64px;line-height:1">'+t[0]+'</div><div class="big">'+t[1]+'</div><p style="margin:4px 0 12px;font-weight:700">'+t[2]+'</p><p><b>강점</b> '+t[3]+'</p><p><b>주의</b> '+t[4]+'</p><p><b>지금 써 보면 좋은 무료 도구</b><br>'+t[5].map(function(id){return '<a href="/apps/'+id+'/">'+N[id]+' →</a>'}).join('<br>')+'</p><p style="font-size:13px;color:#64748b">8가지 유형 중 하나예요. 친구 유형과 비교해 보세요!</p>';
 window._r='나의 돈 성향은 '+t[0]+' '+t[1]+' — '+t[2];BARO.track('result','moneytype:'+k);}
 show();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 돈 성향 테스트 https://baroapp.kr/apps/moneytype/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 돈 성향 테스트 https://baroapp.kr/apps/moneytype/');};
 $('shareBtn').onclick=function(){BARO.share('돈 성향 테스트 — 바로앱',window._r);};
 })();
 </script>

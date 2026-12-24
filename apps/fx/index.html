@@ -43,7 +43,7 @@ o.innerHTML='<div>'+(buy?'필요한 원화':'받는 원화')+'</div><div class="
 '<p>수수료율 '+(sp*100).toFixed(2)+'% 중 '+Math.round(pr*100)+'%를 우대받아 실제 수수료율은 '+(eff*100).toFixed(2)+'%예요.</p><p>해외주식 수익의 세금은 <a href="/apps/ustax/">해외주식 양도세 계산기</a>에서 볼 수 있어요.</p>';
 window._r=A.toLocaleString('ko-KR')+' '+nm+' 환전 '+BARO.won(krw)+' (우대로 '+BARO.won(save)+' 절약)';}
 ['cur','R','dir','A','SP','PR'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 환율·환전 수수료 계산기 https://baroapp.kr/apps/fx/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 환율·환전 수수료 계산기 https://baroapp.kr/apps/fx/');};
 $('shareBtn').onclick=function(){BARO.share('환율·환전 수수료 계산기 — 바로앱',window._r);};
 })();
 </script>

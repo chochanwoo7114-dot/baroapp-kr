@@ -41,7 +41,7 @@ else if(/^\d{9}[\dX]$/.test(raw)){var ok=c10(raw)===raw[9],t='978'+raw.slice(0,9
 else{h='<div>숫자 '+raw.length+'자리예요</div><div class="big">10·12·13자리로 넣어 주세요</div>';r='';}
 o.innerHTML=h+'<p>체크 숫자 계산은 번호 오타를 잡는 용도예요. 책 제작비는 <a href="/apps/bookpl/">책 제작 손익 계산기</a>, 책등 두께는 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 이어서 보세요.</p>';window._r=r;}
 $('ib').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 ISBN 검사·변환기 https://baroapp.kr/apps/isbn/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 ISBN 검사·변환기 https://baroapp.kr/apps/isbn/');};
 $('shareBtn').onclick=function(){BARO.share('ISBN 검사·변환기 — 바로앱',window._r);};
 })();
 </script>

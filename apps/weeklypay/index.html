@@ -36,7 +36,7 @@ var warn=W<10320?'<div style="color:#DC2626;font-weight:800;margin-top:6px">⚠�
 $('out').innerHTML='<div>한 달 월급(주휴 포함)</div><div class="big">'+BARO.won(mp)+'</div><div>월 환산 '+mh+'시간 기준</div>'+warn+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>주 근무 '+wk+'시간</td><td>'+BARO.won(wk*W)+'</td></tr><tr><td>주휴수당 ('+(Math.round(jh*10)/10)+'시간)</td><td>'+BARO.won(jp)+'</td></tr><tr><td>주급 합계</td><td>'+BARO.won(wp)+'</td></tr></table>'+(wk<15?'<p>주 15시간 미만이라 주휴수당이 생기지 않아요.</p>':'');
 window._r='시급 '+BARO.won(W)+' 주 '+wk+'시간 → 월 '+BARO.won(mp)+' (주휴수당 주 '+BARO.won(jp)+')';}
 ['wg','hd','dw'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 주휴수당·월급 계산기 https://baroapp.kr/apps/weeklypay/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 주휴수당·월급 계산기 https://baroapp.kr/apps/weeklypay/');};
 $('shareBtn').onclick=function(){BARO.share('주휴수당·월급 계산기 — 바로앱',window._r);};
 })();
 </script>

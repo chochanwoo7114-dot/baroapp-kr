@@ -47,7 +47,7 @@ var sj=f(T[TY][0]),bd=to+', 안녕하세요.\n'+fr+'입니다.\n\n'+f(T[TY][1])+
 var t='제목: '+sj+'\n\n'+bd;$('out').textContent=t;window._r=t;}
 $('ty').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;TY=x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});gen();};
 ['to','fr','it','du'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 업무 메일 만들기 https://baroapp.kr/apps/bizmail/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 업무 메일 만들기 https://baroapp.kr/apps/bizmail/');};
 $('shareBtn').onclick=function(){BARO.share('업무 메일 만들기 — 바로앱',window._r);};
 })();
 </script>

@@ -62,7 +62,7 @@ function run(){var d=$('dt').value,o=$('out'),L=[],n=0,sub=0,bgs=lines('bg'),bd=
 $('prt').onclick=function(){if(!TX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>공문</title><body style="font-family:serif;max-width:660px;margin:50px auto;font-size:16px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^(.*)/,'<h1 style="text-align:center;font-size:24px;margin:0 0 10px">$1</h1>')+'</body>');w.document.close();w.focus();w.print();};
 (function(){var t=new Date();$('dt').value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);})();
 ['or','to','ref','no','ti','bg','bd','at','sg','dt','pc'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 공문(협조 요청 공문) 만들기 https://baroapp.kr/apps/gongmun/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 공문(협조 요청 공문) 만들기 https://baroapp.kr/apps/gongmun/');};
 $('shareBtn').onclick=function(){BARO.share('공문(협조 요청 공문) 만들기 — 바로앱',window._r);};
 })();
 </script>

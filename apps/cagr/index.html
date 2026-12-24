@@ -39,7 +39,7 @@ o.innerHTML='<div>연평균 수익률 (CAGR)</div><div class="big">'+(c*100).toF
 '<table><tr><th>기간</th><th>해마다 같은 비율로 불었다면</th></tr>'+rows+'</table><p>단순히 전체 수익률÷년수('+(tot/Y).toFixed(2)+'%)로 나누면 복리 효과 때문에 실제보다 높게 보입니다.</p>';
 window._r=Y+'년 동안 '+BARO.won(A)+' → '+BARO.won(B)+', 연평균 '+(c*100).toFixed(2)+'%씩 불어난 셈';}
 ['a','b','y'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 연평균 수익률(CAGR) 계산기 https://baroapp.kr/apps/cagr/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 연평균 수익률(CAGR) 계산기 https://baroapp.kr/apps/cagr/');};
 $('shareBtn').onclick=function(){BARO.share('연평균 수익률(CAGR) 계산기 — 바로앱',window._r);};
 })();
 </script>

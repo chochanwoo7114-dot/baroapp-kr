@@ -45,7 +45,7 @@ var t='[사업계획서 뼈대] '+v('it')+' — '+v('cu')+'의 문제를 푸는 
 '[제출 전 점검]\n☐ 공고문의 양식·분량·평가 항목을 다시 확인했다\n☐ 숫자마다 출처를 적었다\n☐ 첫 장 요약만 읽어도 무엇을 누구에게 파는지 알 수 있다'+(e?'\n\n※ 빈칸 '+e+'곳을 채우면 완성도가 올라가요.':'');
 $('out').textContent=t;window._r=t;}
 F.forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사업계획서 뼈대 만들기 https://baroapp.kr/apps/psst/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사업계획서 뼈대 만들기 https://baroapp.kr/apps/psst/');};
 $('shareBtn').onclick=function(){BARO.share('사업계획서 뼈대 만들기 — 바로앱',window._r);};
 })();
 </script>

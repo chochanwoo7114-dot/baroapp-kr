@@ -47,7 +47,7 @@ o.innerHTML='<div>매출 '+BARO.won(S)+' · 매입 '+BARO.won(B)+' · 부가가�
 '<p>간이과세자는 매입이 아무리 많아도 환급을 받을 수 없고, 세금계산서를 발급하지 못하는 경우가 있어 기업 거래처가 많으면 불리할 수 있어요. 인테리어·장비 구입처럼 창업 초기 매입이 크면 일반과세 환급이 더 유리할 수 있어요. 신용카드 매출 세액공제, 음식점 의제매입세액공제는 빠져 있어요. 종합소득세는 <a href="/apps/incometax/">종합소득세 계산기</a>, 부가세 금액 나누기는 <a href="/apps/vat/">부가세 계산기</a>, 신고 날짜는 <a href="/apps/taxcal/">사업자 세금 신고 달력</a>에서 확인하세요.</p>';
 window._r='연 매출 '+BARO.won(S)+'이면 '+win+' (일반 '+BARO.won(gen)+' vs 간이 '+BARO.won(simp)+')';}
 ['S','B','vr','ex'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 간이과세 vs 일반과세 부가세 비교 계산기 https://baroapp.kr/apps/simplevat/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 간이과세 vs 일반과세 부가세 비교 계산기 https://baroapp.kr/apps/simplevat/');};
 $('shareBtn').onclick=function(){BARO.share('간이과세 vs 일반과세 부가세 비교 계산기 — 바로앱',window._r);};
 })();
 </script>

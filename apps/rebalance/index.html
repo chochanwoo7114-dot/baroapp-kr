@@ -45,7 +45,7 @@ o.innerHTML='<div>목표 비중으로 맞추려면 (총 '+BARO.won(T)+')</div><d
 '<p>오래 모으면 얼마가 되는지는 <a href="/apps/compound/">복리 계산기</a>, 나눠 넣기 효과는 <a href="/apps/lumpdca/">한 번에 vs 나눠서 투자 비교</a>로 이어서 보세요.</p>';
 window._r='내 포트폴리오 리밸런싱: '+A.filter(function(a){return Math.round(a.d)!==0}).map(function(a){return a.n+' '+(a.d>0?'+':'−')+BARO.won(Math.abs(a.d))}).join(', ');}
 calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 포트폴리오 리밸런싱 계산기 https://baroapp.kr/apps/rebalance/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 포트폴리오 리밸런싱 계산기 https://baroapp.kr/apps/rebalance/');};
 $('shareBtn').onclick=function(){BARO.share('포트폴리오 리밸런싱 계산기 — 바로앱',window._r);};
 })();
 </script>

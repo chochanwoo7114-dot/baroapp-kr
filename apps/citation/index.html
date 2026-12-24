@@ -58,7 +58,7 @@ $('cp1').onclick=function(){BARO.copy(CUR)};$('add').onclick=function(){if(LIST.
 if($('cpa'))$('cpa').onclick=function(){BARO.copy(LIST.slice().sort(function(a,b){return a.localeCompare(b,'ko')}).join('\n'))};if($('clr'))$('clr').onclick=function(){LIST=[];calc()};
 window._r='참고문헌 표기 완성: '+r.p;}
 ['ty','sy','au','yr','ti','pb','vo','ur','ac'].forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 참고문헌 표기 만들기 https://baroapp.kr/apps/citation/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 참고문헌 표기 만들기 https://baroapp.kr/apps/citation/');};
 $('shareBtn').onclick=function(){BARO.share('참고문헌 표기 만들기 — 바로앱',window._r);};
 })();
 </script>

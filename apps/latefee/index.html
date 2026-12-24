@@ -43,7 +43,7 @@ o.innerHTML='<div>'+days+'일 늦었을 때 지연이자</div><div class="big">'
 '<p>독촉 메일은 <a href="/apps/bizmail/">업무 메일 만들기</a>로 정중하게, 청구서는 <a href="/apps/quote/">견적서 만들기</a>로 다시 보낼 수 있어요.</p>';
 window._r=BARO.won(A)+' '+days+'일 연체 → 지연이자 '+BARO.won(it)+' (연 '+(R*100)+'%)';}
 ['amt','due','paid','rt'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 지연이자 계산기 https://baroapp.kr/apps/latefee/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 지연이자 계산기 https://baroapp.kr/apps/latefee/');};
 $('shareBtn').onclick=function(){BARO.share('지연이자 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -48,7 +48,7 @@ $('out').innerHTML=HT+'<div style="margin-top:8px">인수자 확인: ___________
 window._r='거래명세서: '+BARO.esc($('by').value)+' 앞 합계 '+BARO.won(SUM)+' (공급가액 '+BARO.won(sup)+' + 세액 '+BARO.won(vat)+')';}
 ['sp','spn','by','dt','vi'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
 $('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>거래명세서</title><style>body{font-family:sans-serif;max-width:760px;margin:40px auto;font-size:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #333;padding:6px;text-align:left}</style><body>'+HT+'<p style="margin-top:30px">인수자 확인: ____________ (인)</p></body>');w.document.close();w.focus();w.print();};
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 거래명세서 만들기 https://baroapp.kr/apps/invoice/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 거래명세서 만들기 https://baroapp.kr/apps/invoice/');};
 $('shareBtn').onclick=function(){BARO.share('거래명세서 만들기 — 바로앱',window._r);};
 })();
 </script>

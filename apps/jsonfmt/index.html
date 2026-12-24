@@ -44,7 +44,7 @@ if(out===null){out=JSON.stringify(v,null,2);typ+=' · CSV는 [{...},{...}] 모�
 o.innerHTML='<div>✅ 올바른 JSON</div><div class="big">'+typ+'</div><div>키 '+cnt(v)+'개 · 결과 '+out.length.toLocaleString('ko-KR')+'자 ('+(MD==='csv'?'CSV':'JSON')+')</div><pre style="background:#fff;border-radius:10px;padding:12px;max-height:360px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:13px">'+BARO.esc(out)+'</pre><p>[결과 복사]를 누르면 정리된 내용이 복사돼요. 엑셀 수식은 <a href="/apps/excelfx/">엑셀 함수 만들기</a>에서 도와드려요.</p>';
 window._r=out;}
 $('src').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 JSON 정리·검사기 https://baroapp.kr/apps/jsonfmt/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 JSON 정리·검사기 https://baroapp.kr/apps/jsonfmt/');};
 $('shareBtn').onclick=function(){BARO.share('JSON 정리·검사기 — 바로앱',window._r);};
 })();
 </script>

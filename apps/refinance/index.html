@@ -44,7 +44,7 @@ o.innerHTML='<div>갈아타면 실제 이득 (비용 뺀 금액)</div><div class
 '<p>중도상환수수료는 남은 기간에 따라 줄어드는 경우가 많으니 몇 달 뒤 갈아타는 것도 비교해 보세요: <a href="/apps/prepay/">중도상환수수료 계산기</a> · <a href="/apps/dsr/">DSR 계산기</a></p>';
 window._r='대출 갈아타기: 월 '+BARO.won(d)+' 줄고, 비용 빼고 '+(net>=0?'+':'')+BARO.won(net)+(isFinite(be)?' ('+be+'개월이면 본전)':'');}
 ['bal','mon','r0','r1','pf','oc'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 대출 갈아타기 이득 계산기 https://baroapp.kr/apps/refinance/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 대출 갈아타기 이득 계산기 https://baroapp.kr/apps/refinance/');};
 $('shareBtn').onclick=function(){BARO.share('대출 갈아타기 이득 계산기 — 바로앱',window._r);};
 })();
 </script>

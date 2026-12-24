@@ -57,7 +57,7 @@ document.addEventListener('fullscreenchange',function(){var pv=$('pv');pv.style.
 $('pv').addEventListener('click',function(){run?stop():start()});
 document.addEventListener('keydown',function(e){if(e.code==='Space'&&document.activeElement&&!/TEXTAREA|INPUT|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();run?stop():start();}});
 ['tx','sp','fz','mr'].forEach(function(i){$(i).addEventListener('input',setup);$(i).addEventListener('change',setup)});setup();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 프롬프터(대본 자동 스크롤) https://baroapp.kr/apps/prompter/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 프롬프터(대본 자동 스크롤) https://baroapp.kr/apps/prompter/');};
 $('shareBtn').onclick=function(){BARO.share('프롬프터(대본 자동 스크롤) — 바로앱',window._r);};
 })();
 </script>

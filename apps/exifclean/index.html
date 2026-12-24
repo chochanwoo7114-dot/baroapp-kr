@@ -58,7 +58,7 @@ var CUR=null;
 $('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;$('out').innerHTML='사진을 읽는 중…';var rd=new FileReader();rd.onload=function(){var info=null;try{info=exif(rd.result)}catch(e){info={}}CUR=[fl.name,fl.size,info,fl];show(fl.name,fl.size,info,fl)};rd.readAsArrayBuffer(fl)});
 $('q').addEventListener('change',function(){if(CUR)show.apply(null,CUR)});
 $('out').innerHTML='<div>아직 고른 사진이 없어요</div><div class="big">사진을 골라 숨은 정보를 확인하세요</div><ul><li>📍 휴대폰 사진에는 찍은 곳의 GPS 좌표가 들어 있는 경우가 많아요</li><li>🕒 촬영 날짜·시간, 📱 휴대폰 기종도 함께 저장돼요</li><li>중고거래·SNS·블로그에 올리기 전에 지운 사진을 쓰면 집 위치가 드러나지 않아요</li></ul>';window._r='사진 올리기 전 위치정보(EXIF) 확인하기';
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 위치정보(EXIF) 확인·지우기 https://baroapp.kr/apps/exifclean/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 위치정보(EXIF) 확인·지우기 https://baroapp.kr/apps/exifclean/');};
 $('shareBtn').onclick=function(){BARO.share('사진 위치정보(EXIF) 확인·지우기 — 바로앱',window._r);};
 })();
 </script>

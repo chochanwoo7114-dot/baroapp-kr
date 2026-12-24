@@ -52,7 +52,7 @@ o.innerHTML='<div>챕터 '+cs.length+'개'+(ln>0?' · 영상 '+fm(ln,ln>=3600):'
 '<p>설명란 전체를 만들려면 <a href="/apps/ytdesc/">유튜브 설명란 만들기</a>, 대본 길이는 <a href="/apps/script/">대본 읽는 시간 계산기</a>로 확인하세요.</p>';
 window._r=txt;}
 ['tx','ln','pf'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 유튜브 챕터(타임스탬프) 만들기 https://baroapp.kr/apps/chapters/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 유튜브 챕터(타임스탬프) 만들기 https://baroapp.kr/apps/chapters/');};
 $('shareBtn').onclick=function(){BARO.share('유튜브 챕터(타임스탬프) 만들기 — 바로앱',window._r);};
 })();
 </script>

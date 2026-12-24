@@ -50,7 +50,7 @@ o.innerHTML='<div>자막 '+cues.length+'장면 · 전체 길이</div><div class=
 $('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+SRT],{type:'text/plain;charset=utf-8'}));a.download='subtitle.srt';document.body.appendChild(a);a.click();a.remove();BARO.toast('SRT 파일을 내려받았어요');};
 window._r='대본으로 자막 '+cues.length+'장면 SRT 완성 (길이 '+end.toFixed(1)+'초)';}
 ['tx','cps','mx','st','gp'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자막 SRT 만들기 https://baroapp.kr/apps/srt/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 자막 SRT 만들기 https://baroapp.kr/apps/srt/');};
 $('shareBtn').onclick=function(){BARO.share('자막 SRT 만들기 — 바로앱',window._r);};
 })();
 </script>

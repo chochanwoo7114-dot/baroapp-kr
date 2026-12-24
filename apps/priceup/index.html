@@ -42,7 +42,7 @@ o.innerHTML='<div>'+BARO.won(p)+' → '+BARO.won(np)+'으로 올리면</div><div
 '<p>할인 행사의 손익은 <a href="/apps/promo/">할인 행사 손익 계산기</a>, 메뉴 원가는 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로 이어서 보세요.</p>';
 window._r=(u*100).toFixed(0)+'% 가격 인상: 손님이 '+drop.toFixed(1)+'% 줄어도 이익은 그대로';}
 ['p','c','q','u'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 가격 인상 손익 계산기 https://baroapp.kr/apps/priceup/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 가격 인상 손익 계산기 https://baroapp.kr/apps/priceup/');};
 $('shareBtn').onclick=function(){BARO.share('가격 인상 손익 계산기 — 바로앱',window._r);};
 })();
 </script>

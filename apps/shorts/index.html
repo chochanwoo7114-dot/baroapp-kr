@@ -35,7 +35,7 @@ function gen(){var t=$('tp').value.trim()||'주제',a=$('au').value.trim()||'여
 var L=[a+'라면 '+t+' 이것 모르면 손해',t+', '+n+'가지만 기억하세요',n+'분 만에 끝내는 '+t+' 정리','아무도 안 알려 준 '+t+'의 진실',a+'가 '+t+'에서 가장 많이 하는 실수',t+' 전에 꼭 확인할 '+n+'가지','지금 안 보면 늦는 '+t+' 소식',t+' 한 번에 이해하기 (1분 요약)','40년 경제 기자가 본 '+t,'"'+t+'" 이렇게 하면 됩니다'];
 $('out').innerHTML='<ol>'+L.map(function(x){return '<li>'+BARO.esc(x)+'</li>'}).join('')+'</ol>';window._r=L.map(function(x,i){return (i+1)+'. '+x}).join('\n');}
 ['tp','au','nm'].forEach(function(i){$(i).addEventListener('input',gen)});gen();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 쇼츠 제목 10개 만들기 https://baroapp.kr/apps/shorts/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 쇼츠 제목 10개 만들기 https://baroapp.kr/apps/shorts/');};
 $('shareBtn').onclick=function(){BARO.share('쇼츠 제목 10개 만들기 — 바로앱',window._r);};
 })();
 </script>

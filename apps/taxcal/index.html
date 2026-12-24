@@ -56,7 +56,7 @@ o.innerHTML='<div>다음 마감</div><div class="big">'+(dd===0?'오늘':'D-'+dd
 '<p>원천세 낼 돈은 <a href="/apps/freelance33/">프리랜서 3.3% 계산기</a>, 5월 종합소득세는 <a href="/apps/incometax/">종합소득세 계산기</a>로 미리 가늠해 보세요.</p>';
 window._r='다음 세금 마감 '+(dd===0?'오늘':'D-'+dd)+': '+(f[0].getMonth()+1)+'월 '+f[0].getDate()+'일 '+f[1];}
 ['tp','bd','em','hf'].forEach(function(i){$(i).addEventListener('input',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사업자 세금 신고 달력 https://baroapp.kr/apps/taxcal/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사업자 세금 신고 달력 https://baroapp.kr/apps/taxcal/');};
 $('shareBtn').onclick=function(){BARO.share('사업자 세금 신고 달력 — 바로앱',window._r);};
 })();
 </script>

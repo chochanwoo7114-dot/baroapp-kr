@@ -45,7 +45,7 @@ o.innerHTML='<div>'+BARO.esc(NM)+' '+BARO.won(C)+' × 주 '+F+'번 = 한 달 약
 '<p>줄이기보다 “절반만” 아껴도 충분해요. 매달 아낀 돈은 <a href="/apps/splitbank/">월급 통장 쪼개기</a>로 자리를 정하고, 목표는 <a href="/apps/savegoal/">목표 금액 월 저축액 계산기</a>로 세워 보세요.</p>';
 window._r=BARO.esc(NM)+' 주 '+F+'번, '+Y+'년이면 '+BARO.won(tot)+' — 모았다면 '+BARO.won(end);}
 ['c','f','y','r'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 라떼 효과 계산기 https://baroapp.kr/apps/latte/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 라떼 효과 계산기 https://baroapp.kr/apps/latte/');};
 $('shareBtn').onclick=function(){BARO.share('라떼 효과 계산기 — 바로앱',window._r);};
 })();
 </script>

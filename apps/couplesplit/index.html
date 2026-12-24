@@ -46,7 +46,7 @@ o.innerHTML='<div>생활비 '+BARO.won(E)+' · 소득 비율 '+(ra*100).toFixed(
 '<p>남는 돈을 통장별로 나누려면 <a href="/apps/splitbank/">월급 통장 쪼개기</a>, 여럿이 낸 돈 정산은 <a href="/apps/dutchpay/">더치페이 정산 계산기</a>를 쓰세요.</p>';
 window._r='생활비 '+BARO.won(E)+' 소득 비율로 나누면 '+na+' '+BARO.won(pa)+', '+nb+' '+BARO.won(pb);}
 ['na','nb','a','b','e'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 부부·커플 생활비 나누기 계산기 https://baroapp.kr/apps/couplesplit/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 부부·커플 생활비 나누기 계산기 https://baroapp.kr/apps/couplesplit/');};
 $('shareBtn').onclick=function(){BARO.share('부부·커플 생활비 나누기 계산기 — 바로앱',window._r);};
 })();
 </script>

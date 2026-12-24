@@ -35,7 +35,7 @@ function calc(){var a=BARO.num($('A').value),sup,vat;if(mode==='sup'){sup=a;vat=
 $('out').innerHTML='<table><tr><th>공급가액</th><td>'+BARO.won(sup)+'</td></tr><tr><th>부가세(10%)</th><td>'+BARO.won(vat)+'</td></tr><tr><th>합계</th><td><b>'+BARO.won(sup+vat)+'</b></td></tr></table>';
 window._r='공급가액 '+BARO.won(sup)+' / 부가세 '+BARO.won(vat)+' / 합계 '+BARO.won(sup+vat);}
 $('A').addEventListener('input',calc);calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 부가세 계산기 https://baroapp.kr/apps/vat/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 부가세 계산기 https://baroapp.kr/apps/vat/');};
 $('shareBtn').onclick=function(){BARO.share('부가세 계산기 — 바로앱',window._r);};
 })();
 </script>

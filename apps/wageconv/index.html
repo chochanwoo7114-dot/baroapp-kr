@@ -43,7 +43,7 @@ o.innerHTML='<div>'+L[T]+' '+BARO.won(A)+'을 바꾸면</div><div class="big">�
 '<p>세금 뗀 실수령은 <a href="/apps/netpay/">연봉 실수령액 계산기</a>, 주휴수당·최저임금 확인은 <a href="/apps/weeklypay/">주휴수당·월급 계산기</a>로 이어서 보세요.</p>';
 window._r=L[T]+' '+BARO.won(A)+' = 시급 '+BARO.won(h)+' · 월 '+BARO.won(m)+' · 연 '+BARO.won(y);}
 ['amt','wh'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 시급·월급·연봉 변환기 https://baroapp.kr/apps/wageconv/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 시급·월급·연봉 변환기 https://baroapp.kr/apps/wageconv/');};
 $('shareBtn').onclick=function(){BARO.share('시급·월급·연봉 변환기 — 바로앱',window._r);};
 })();
 </script>

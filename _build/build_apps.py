@@ -52,7 +52,7 @@ for a in data["apps"]:
 <script>
 (function(){{function $(i){{return document.getElementById(i)}}window.$=$;
 {s['js'].strip()}
-$('copyBtn').onclick=function(){{if(window._r)BARO.copy(window._r+'\\n— 바로앱 {t} https://baroapp.kr/apps/{a['id']}/');}};
+$('copyBtn').onclick=function(){{if(!window._r){{alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}}BARO.copy(window._r+'\\n— 바로앱 {t} https://baroapp.kr/apps/{a['id']}/');}};
 $('shareBtn').onclick=function(){{BARO.share('{t} — 바로앱',window._r);}};
 }})();
 </script>

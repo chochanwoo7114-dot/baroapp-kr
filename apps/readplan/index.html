@@ -49,7 +49,7 @@ o.innerHTML='<div>'+BARO.esc(bk)+' · 남은 '+left+'쪽 · 하루 약 '+ppd+'�
 '<p>읽은 책을 SNS에 나누려면 <a href="/apps/quotecard/">문장 카드 이미지 만들기</a>, 글을 쓰는 쪽이라면 <a href="/apps/bookpages/">책 쪽수·책등 두께 계산기</a>로 이어 가세요.</p>';
 window._r=bk+' — 하루 '+M+'분이면 '+days+'일 뒤 완독, 1년에 약 '+books+'권';}
 ['bk','tp','rd','mn','sp','dd'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 독서 계획 계산기(하루 몇 쪽) https://baroapp.kr/apps/readplan/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 독서 계획 계산기(하루 몇 쪽) https://baroapp.kr/apps/readplan/');};
 $('shareBtn').onclick=function(){BARO.share('독서 계획 계산기(하루 몇 쪽) — 바로앱',window._r);};
 })();
 </script>

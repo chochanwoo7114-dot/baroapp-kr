@@ -44,7 +44,7 @@ var h=out.map(function(r){var bg=r[0]==='+'?'#DCFCE7':r[0]==='-'?'#FEE2E2':'tran
 $('out').innerHTML='<div><b>'+(add+del?'바뀐 줄: 추가 '+add+' · 삭제 '+del:'두 글이 같아요')+'</b></div><div style="margin-top:8px;background:#fff;border-radius:10px;padding:8px">'+h+'</div>';
 window._r=(add+del?'추가 '+add+'줄 · 삭제 '+del+'줄 바뀜':'두 글이 같아요')+'\n'+txt;}
 ['a','b','ws'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 글 바뀐 곳 찾기 https://baroapp.kr/apps/textdiff/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 글 바뀐 곳 찾기 https://baroapp.kr/apps/textdiff/');};
 $('shareBtn').onclick=function(){BARO.share('글 바뀐 곳 찾기 — 바로앱',window._r);};
 })();
 </script>

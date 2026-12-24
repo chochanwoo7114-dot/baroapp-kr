@@ -45,7 +45,7 @@ o.innerHTML='<div>'+L+'자 · 글자 '+pool.length+'종</div><div class="big" st
 window._r='방금 '+L+'자 비밀번호를 만들었어요 — 강도 '+lv[0]+'(약 '+Math.round(bits)+'비트)';}
 $('out').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var p=PW[+b.dataset.i];if(navigator.clipboard)navigator.clipboard.writeText(p).then(function(){BARO.toast('비밀번호를 복사했어요')});else prompt('복사하세요',p);});
 $('go').onclick=calc;['L','N','u','l','d','s','x'].forEach(function(k){$(k).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 비밀번호 생성기 https://baroapp.kr/apps/password/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 비밀번호 생성기 https://baroapp.kr/apps/password/');};
 $('shareBtn').onclick=function(){BARO.share('비밀번호 생성기 — 바로앱',window._r);};
 })();
 </script>

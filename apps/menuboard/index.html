@@ -68,7 +68,7 @@ o.innerHTML='<div>A4 세로(1240×1754px) · 분류 '+G.filter(function(g){retur
 window._r=($('nm').value.trim()||'우리 가게')+' 메뉴판 완성! 메뉴 '+n+'개'+(up?', 가격 '+up+'% 조정':'');});}
 $('prt').onclick=function(){if(!URLX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>메뉴판</title><style>@page{size:A4;margin:0}body{margin:0}img{width:100%;display:block}</style><img src="'+URLX+'" onload="window.print()">');w.document.close();};
 ['nm','sub','tx','up','th'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 메뉴판·가격표 만들기 https://baroapp.kr/apps/menuboard/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 메뉴판·가격표 만들기 https://baroapp.kr/apps/menuboard/');};
 $('shareBtn').onclick=function(){BARO.share('메뉴판·가격표 만들기 — 바로앱',window._r);};
 })();
 </script>

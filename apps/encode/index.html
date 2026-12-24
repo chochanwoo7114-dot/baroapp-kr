@@ -48,7 +48,7 @@ o.innerHTML=err?'<div class="big">⚠ 변환 실패</div><div>'+BARO.esc(err)+'<
 window._r=R;}
 $('sw').onclick=function(){if(!R)return;$('tx').value=R;$('dir').value=$('dir').value==='enc'?'dec':'enc';run();};
 ['md','dir','tx'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 Base64·URL 인코딩 변환기 https://baroapp.kr/apps/encode/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 Base64·URL 인코딩 변환기 https://baroapp.kr/apps/encode/');};
 $('shareBtn').onclick=function(){BARO.share('Base64·URL 인코딩 변환기 — 바로앱',window._r);};
 })();
 </script>

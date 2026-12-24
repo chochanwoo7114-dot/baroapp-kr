@@ -55,7 +55,7 @@ o.innerHTML=(demo?'<div><small>보기용 예시예요. 첫 줄을 적으면 예�
 '<p>사고 싶은 게 있으면 <a href="/apps/allowance/">용돈 목표 저금통</a>으로 몇 주 모아야 하는지 계산하고, <a href="/apps/kidsquiz/">어린이 경제 퀴즈</a>로 돈 공부도 해 보세요.</p>';
 window._r='내 용돈 습관은 '+ch[0]+'! 이번 달 들어온 돈 '+BARO.won(mi)+', 저금 '+BARO.won(ms);}
 $('out').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b)del(+b.dataset.del);});draw();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 어린이 용돈기입장 https://baroapp.kr/apps/kidsledger/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 어린이 용돈기입장 https://baroapp.kr/apps/kidsledger/');};
 $('shareBtn').onclick=function(){BARO.share('어린이 용돈기입장 — 바로앱',window._r);};
 })();
 </script>

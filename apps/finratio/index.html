@@ -54,7 +54,7 @@ o.innerHTML='<div>자본총계 '+BARO.won(EQ)+' · 부채총계 '+BARO.won(TL)+'
 '<p>‘낮은 편·높은 편’은 흔히 쓰는 일반적인 눈금일 뿐 업종마다 기준이 달라요. 정책자금·보증 심사에서는 부채비율·이자보상배율·자본잠식 여부를 보는 경우가 많으니, 실제 기준은 각 기관 공고에서 확인하세요. 남은 현금으로 버틸 기간은 <a href="/apps/runway/">런웨이 계산기</a>, 흑자 기준선은 <a href="/apps/bep/">손익분기점 계산기</a>로 이어 보세요.</p>';
 window._r='우리 회사 부채비율 '+(debt===null?'자본잠식':debt.toFixed(0)+'%')+', 유동비율 '+(cur===null?'-':cur.toFixed(0)+'%')+', 이자보상배율 '+(icr===null?'-':icr.toFixed(1)+'배');}
 ['ca','cl','ta','tl','sl','op','ni','ie'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 재무비율 점검기(부채비율·유동비율) https://baroapp.kr/apps/finratio/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 재무비율 점검기(부채비율·유동비율) https://baroapp.kr/apps/finratio/');};
 $('shareBtn').onclick=function(){BARO.share('재무비율 점검기(부채비율·유동비율) — 바로앱',window._r);};
 })();
 </script>

@@ -65,7 +65,7 @@ $('mk').onclick=function(){if(!IM.length){show();return;}var ps=$('ps').value,mg
   '<p>제출처 용량 제한이 있으면 화질을 ‘보통’으로 낮춰 다시 만드세요. 사진 용량만 줄이려면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 개인정보를 가리려면 <a href="/apps/mosaic/">사진 모자이크</a>를 먼저 쓰세요.</p>';
   window._r='사진 '+pages.length+'장을 PDF 1개('+kb+'KB)로 합쳤어요';}).catch(function(){o.innerHTML='읽을 수 없는 사진이 있어요. 다른 사진으로 바꿔 주세요.';});};
 show();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 PDF로 합치기 https://baroapp.kr/apps/img2pdf/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 PDF로 합치기 https://baroapp.kr/apps/img2pdf/');};
 $('shareBtn').onclick=function(){BARO.share('사진 PDF로 합치기 — 바로앱',window._r);};
 })();
 </script>

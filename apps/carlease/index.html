@@ -52,7 +52,7 @@ o.innerHTML='<div>'+n+'개월 동안 실제로 나가는 돈(중고 매각·기�
 '<p>리스는 차가 내 자산이 아니어서 기간 끝 중고 시세가 떨어져도 부담이 없고, 현금·할부는 중고 시세가 높을수록 유리해져요. 중고 시세 %를 바꿔 가며 결과가 뒤집히는 지점을 찾아보세요. 할부만 자세히 보려면 <a href="/apps/carloan/">자동차 할부 계산기</a>, 차를 산 뒤 드는 돈은 <a href="/apps/carcost/">자동차 유지비 계산기</a>로 이어 가세요.</p>';
 window._r=n+'개월 타면 가장 덜 드는 방법은 '+best[0][0]+' (현금 '+BARO.won(cash)+' · 할부 '+BARO.won(inst)+' · 리스 '+BARO.won(lease)+')';}
 ['P','n','rv','oi','D','ir','L','dep'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자동차 리스 vs 할부 vs 현금 구매 비교 계산기 https://baroapp.kr/apps/carlease/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 자동차 리스 vs 할부 vs 현금 구매 비교 계산기 https://baroapp.kr/apps/carlease/');};
 $('shareBtn').onclick=function(){BARO.share('자동차 리스 vs 할부 vs 현금 구매 비교 계산기 — 바로앱',window._r);};
 })();
 </script>

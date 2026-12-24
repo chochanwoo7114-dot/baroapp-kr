@@ -50,7 +50,7 @@ o.innerHTML='<div>지금 해지하면 받는 이자'+(f<1?'(세후)':'')+'</div>
 window._r=k+'개월 만에 깨면 이자 '+BARO.won(ic)+', 만기까지 두면 '+BARO.won(im)+' — '+BARO.won(loss)+' 차이';}
 $('tp').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;T=x.dataset.t;[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});$('aml').textContent=T==='s'?'매달 넣는 돈(원)':'맡긴 돈(원)';if(T==='d'&&BARO.num($('am').value)<1000000)$('am').value='10,000,000';calc();};
 ['am','rt','tm','el','cr','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 적금·예금 중도해지 손해 계산기 https://baroapp.kr/apps/savecancel/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 적금·예금 중도해지 손해 계산기 https://baroapp.kr/apps/savecancel/');};
 $('shareBtn').onclick=function(){BARO.share('적금·예금 중도해지 손해 계산기 — 바로앱',window._r);};
 })();
 </script>

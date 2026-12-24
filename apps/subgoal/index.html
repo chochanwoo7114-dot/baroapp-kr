@@ -42,7 +42,7 @@ o.innerHTML='<div>'+T.toLocaleString('ko-KR')+'명까지 (매달 '+A.toLocaleStr
 '<table><tr><th>고비</th><th>매달 같은 수</th><th>월 성장률</th></tr>'+rows+'</table><p>한 달 늘어나는 수를 2배로 만들면 '+(A>0&&T>C?Math.ceil((T-C)/(A*2))+'개월':'-')+'로 줄어요. 올릴 영상 제목은 <a href="/apps/shorts/">쇼츠 제목 10개 만들기</a>, 발행 계획은 <a href="/apps/contentcal/">콘텐츠 발행 달력</a>으로 세워 보세요.</p>';
 window._r=T.toLocaleString('ko-KR')+'명까지 '+(isFinite(ml)?ml+'개월 남았어요 ('+ym(ml)+' 예상)':'계산 불가');}
 ['cur','tg','add','gr'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 구독자 목표 달성 예측 https://baroapp.kr/apps/subgoal/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 구독자 목표 달성 예측 https://baroapp.kr/apps/subgoal/');};
 $('shareBtn').onclick=function(){BARO.share('구독자 목표 달성 예측 — 바로앱',window._r);};
 })();
 </script>

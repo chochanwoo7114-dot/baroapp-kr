@@ -47,7 +47,7 @@ o.innerHTML='<div>명도 대비</div><div class="big">'+r.toFixed(2)+' : 1 · '+
 window._r='글자 #'+F+' / 배경 #'+B+' 대비 '+r.toFixed(2)+':1 — '+lv;}
 ['fg','bg'].forEach(function(x){$(x).addEventListener('input',function(){calc()})});['fgc','bgc'].forEach(function(x){$(x).addEventListener('input',function(){calc('c')})});
 $('sw').onclick=function(){var t=$('fg').value;$('fg').value=$('bg').value;$('bg').value=t;calc();};calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 글자색·배경색 대비 검사기 https://baroapp.kr/apps/contrast/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 글자색·배경색 대비 검사기 https://baroapp.kr/apps/contrast/');};
 $('shareBtn').onclick=function(){BARO.share('글자색·배경색 대비 검사기 — 바로앱',window._r);};
 })();
 </script>

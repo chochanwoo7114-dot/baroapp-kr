@@ -54,7 +54,7 @@ function run(){var t=$('tp').value.trim()||'이 주제',ty=$('ty').value,md=$('m
  '<p>녹음을 자막으로 만들 땐 <a href="/apps/srt/">자막 SRT 만들기</a>, 기사로 쓸 땐 <a href="/apps/headline/">보도자료 제목 점검기</a>를 함께 쓰세요.</p>';
  window._r=(nm||'인터뷰')+' 질문지 완성 — '+t+' ('+T+'분, 질문 '+(open+core+2)+'개)\n'+txt;}
 ['ty','md','nm','tm','tp'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 인터뷰 질문지 만들기 https://baroapp.kr/apps/interview/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 인터뷰 질문지 만들기 https://baroapp.kr/apps/interview/');};
 $('shareBtn').onclick=function(){BARO.share('인터뷰 질문지 만들기 — 바로앱',window._r);};
 })();
 </script>

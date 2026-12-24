@@ -50,7 +50,7 @@ function draw(){var c=$('cv'),g=c.getContext('2d'),W=1063,H=591,ac=$('cl').value
 $('dl').onclick=function(){var a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download='도장쿠폰_'+(v('nm')||'card')+'.png';a.click();};
 $('pr').onclick=function(){var u=$('cv').toDataURL('image/png'),w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}var im='';for(var i=0;i<10;i++)im+='<img src="'+u+'">';w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>도장 쿠폰 인쇄</title><style>@page{size:A4;margin:10mm 15mm}body{margin:0}div{display:grid;grid-template-columns:90mm 90mm}img{width:90mm;height:50mm;outline:0.2mm dashed #bbb}</style><div>'+im+'</div>');w.document.close();w.focus();setTimeout(function(){w.print()},300);};
 ['nm','bn','n','ex','ph','cl'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 도장 쿠폰(스탬프 카드) 만들기 https://baroapp.kr/apps/stampcard/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 도장 쿠폰(스탬프 카드) 만들기 https://baroapp.kr/apps/stampcard/');};
 $('shareBtn').onclick=function(){BARO.share('도장 쿠폰(스탬프 카드) 만들기 — 바로앱',window._r);};
 })();
 </script>

@@ -44,7 +44,7 @@ o.innerHTML='<div>한 달에 아끼는 돈(구독료 뺀 값)</div><div class="b
 '<p>시간을 아낄 업무는 <a href="/apps/priority/">할 일 우선순위 정리</a>로 고르고, 회의 시간 비용은 <a href="/apps/meetcost/">회의 비용 계산기</a>로 함께 보세요.</p>';
 window._r='AI 도입하면 한 달 '+hm.toFixed(0)+'시간, '+BARO.won(Math.max(0,net))+' 절약'+(isFinite(pb)?' (본전 약 '+pb.toFixed(1)+'개월)':'');}
 ['pp','hs','hc','ad','sub','set'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 AI 업무 자동화 절감 계산기 https://baroapp.kr/apps/airoi/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 AI 업무 자동화 절감 계산기 https://baroapp.kr/apps/airoi/');};
 $('shareBtn').onclick=function(){BARO.share('AI 업무 자동화 절감 계산기 — 바로앱',window._r);};
 })();
 </script>

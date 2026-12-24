@@ -44,7 +44,7 @@ o.innerHTML='<div>계좌의 '+(R*100).toFixed(1)+'%('+BARO.won(A*R)+')만 잃으
 '<p>손절가를 정하는 법은 <a href="/apps/stoploss/">손절·익절가 계산기</a>, 잃었을 때 회복이 얼마나 어려운지는 <a href="/apps/lossrecover/">손실 회복 수익률 계산기</a>에서 보세요.</p>';
 window._r='계좌 '+(R*100).toFixed(1)+'% 위험 기준 최대 '+n+'주, 비중 '+(pos/A*100).toFixed(1)+'%';}
 ['ac','rk','bp','sp'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 투자 비중(포지션 크기) 계산기 https://baroapp.kr/apps/possize/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 투자 비중(포지션 크기) 계산기 https://baroapp.kr/apps/possize/');};
 $('shareBtn').onclick=function(){BARO.share('투자 비중(포지션 크기) 계산기 — 바로앱',window._r);};
 })();
 </script>

@@ -43,7 +43,7 @@ o.innerHTML='<div>보증금 + 앞선 채권 = '+BARO.won(tot)+' / 시세 '+BARO.
 '<p>전세와 월세 중 무엇이 나은지는 <a href="/apps/jeonsevs/">전세 vs 월세 비용 비교 계산기</a>, 전환 금액은 <a href="/apps/rentconv/">전월세 전환 계산기</a>로 보세요.</p>';
 window._r='우리 집 전세 부채 비율 '+rt.toFixed(1)+'% — '+lv[0].replace(/^\S+\s/,'')+(sh>0?' (경매 시 '+BARO.won(sh)+' 못 받을 수도)':'');}
 ['p','d','s','t','a'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 깡통전세 위험 점검기 https://baroapp.kr/apps/jeonsesafe/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 깡통전세 위험 점검기 https://baroapp.kr/apps/jeonsesafe/');};
 $('shareBtn').onclick=function(){BARO.share('깡통전세 위험 점검기 — 바로앱',window._r);};
 })();
 </script>

@@ -47,7 +47,7 @@ st.map(function(x){return '<div style="margin:6px 0"><div style="display:flex;ju
 '<p>광고비 대비 매출은 <a href="/apps/roas/">광고 ROAS 계산기</a>, 고객 1명의 가치는 <a href="/apps/ltv/">LTV·CAC 계산기</a>로 이어서 보세요.</p>';
 window._r='월 매출 '+BARO.won(R)+' 목표엔 문의 '+l+'건 → 계약 '+k+'건이 필요해요';}
 ['R','A','c1','c2','c3','cpl'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 영업 퍼널 목표 매출 역산 계산기 https://baroapp.kr/apps/funnel/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 영업 퍼널 목표 매출 역산 계산기 https://baroapp.kr/apps/funnel/');};
 $('shareBtn').onclick=function(){BARO.share('영업 퍼널 목표 매출 역산 계산기 — 바로앱',window._r);};
 })();
 </script>

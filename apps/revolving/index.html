@@ -44,7 +44,7 @@ o.innerHTML='<div>잔액 '+BARO.won(B)+' · 연 '+(r*100).toFixed(1)+'% · 첫 �
 '<p>새로 쓰는 카드값이 없다고 가정했어요. 리볼빙에 새 사용액이 더해지면 기간과 이자는 더 늘어납니다. 여러 빚을 어떤 순서로 갚을지는 <a href="/apps/debtplan/">빚 갚기 순서 계산기</a>, 할부와 비교는 <a href="/apps/cardinst/">카드 할부 수수료 계산기</a>로 보세요.</p>';
 window._r='리볼빙 '+BARO.won(B)+', 이대로면 '+(a.m<0?'잔액이 줄지 않아요':yr(a.m)+' 동안 이자 '+BARO.won(a.ti));}
 ['bal','r','pp','mn','fx'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 리볼빙(일부결제금액이월) 이자 계산기 https://baroapp.kr/apps/revolving/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 리볼빙(일부결제금액이월) 이자 계산기 https://baroapp.kr/apps/revolving/');};
 $('shareBtn').onclick=function(){BARO.share('리볼빙(일부결제금액이월) 이자 계산기 — 바로앱',window._r);};
 })();
 </script>

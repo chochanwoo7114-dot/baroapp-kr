@@ -50,7 +50,7 @@ $('out').innerHTML='<b>제목 '+len+'자</b> '+(len>45?'— 40자 안팎으로 �
 window._r=title;window._full=t;}
 F.forEach(function(x){$(x).addEventListener('input',calc)});calc();
 var cb=$('copyBtn');if(cb)cb.addEventListener('click',function(e){e.stopImmediatePropagation();BARO.copy(window._full)},true);
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 보도자료 초안 만들기 https://baroapp.kr/apps/pressrelease/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 보도자료 초안 만들기 https://baroapp.kr/apps/pressrelease/');};
 $('shareBtn').onclick=function(){BARO.share('보도자료 초안 만들기 — 바로앱',window._r);};
 })();
 </script>

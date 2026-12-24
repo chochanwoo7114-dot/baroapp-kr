@@ -48,7 +48,7 @@ o.innerHTML='<div>한 그릇 재료 원가</div><div class="big">'+BARO.won(tot)
 '<p>인건비·임대료까지 넣은 본전 매출은 <a href="/apps/bep/">손익분기점 계산기</a>, 할인 행사 전에는 <a href="/apps/promo/">할인 행사 손익 계산기</a>로 확인하세요.</p>';
 window._r='메뉴 1개 재료비 '+BARO.won(tot)+(P>0?', 원가율 '+rt.toFixed(1)+'%':'')+(sug?' → 목표 맞춤 가격 '+BARO.won(sug):'');}
 ['pr','tg'].forEach(function(x){$(x).addEventListener('input',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 메뉴 원가율 계산기 https://baroapp.kr/apps/menucost/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 메뉴 원가율 계산기 https://baroapp.kr/apps/menucost/');};
 $('shareBtn').onclick=function(){BARO.share('메뉴 원가율 계산기 — 바로앱',window._r);};
 })();
 </script>

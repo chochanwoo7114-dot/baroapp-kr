@@ -45,7 +45,7 @@ o.innerHTML='<div>'+(tp==='e'?'전기·수소 승용 정액 10만 원':cc.toLoca
 '<p>1월에 1년치를 미리 내는 연납 신청을 하면 할인을 받을 수 있어요(할인율은 해마다 위택스에서 확인). 기름값·보험료까지 합친 한 달 비용은 <a href="/apps/carcost/">자동차 유지비 계산기</a>, 할부라면 <a href="/apps/carloan/">자동차 할부 계산기</a>로 이어서 보세요.</p>';
 window._r=(tp==='e'?'전기·수소차':cc.toLocaleString('ko-KR')+'cc')+' '+age+'년차 자동차세 1년 약 '+BARO.won(tot)+' (교육세 포함)';}
 ['tp','cc','ry','ty'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 자동차세 계산기(승용차 배기량·차령) https://baroapp.kr/apps/cartax/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 자동차세 계산기(승용차 배기량·차령) https://baroapp.kr/apps/cartax/');};
 $('shareBtn').onclick=function(){BARO.share('자동차세 계산기(승용차 배기량·차령) — 바로앱',window._r);};
 })();
 </script>

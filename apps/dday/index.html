@@ -36,7 +36,7 @@ var d=Math.round((T-F)/864e5),lab=d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d);
 var ms=[100,200,300,365,500,1000].map(function(n){var x=new Date(F);x.setDate(x.getDate()+n-1);return '<tr><td>'+n+'일째</td><td>'+s(x)+' ('+W[x.getDay()]+')</td></tr>'}).join('');
 $('out').innerHTML='<div class="big">'+lab+'</div><div>목표일 '+$('to').value+' ('+W[T.getDay()]+') · 약 '+(Math.abs(d)/7).toFixed(1)+'주</div><table style="width:100%;margin-top:8px"><tr><th style="text-align:left">시작일을 1일째로 셀 때</th><th style="text-align:left">날짜</th></tr>'+ms+'</table>';window._r=$('to').value+'까지 '+lab;}
 $('fr').addEventListener('input',c);$('to').addEventListener('input',c);c();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 D-day 계산기 https://baroapp.kr/apps/dday/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 D-day 계산기 https://baroapp.kr/apps/dday/');};
 $('shareBtn').onclick=function(){BARO.share('D-day 계산기 — 바로앱',window._r);};
 })();
 </script>
