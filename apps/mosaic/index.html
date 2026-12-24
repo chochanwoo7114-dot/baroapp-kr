@@ -54,7 +54,7 @@ $('undo').onclick=function(){RS.pop();draw()};$('clr').onclick=function(){RS=[];
 $('dl').onclick=function(){if(!IM)return;cv.toBlob(function(b){var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=NM.replace(/\.[^.]+$/,'')+'_가림.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);},'image/jpeg',0.92)};
 $('md').addEventListener('change',draw);$('bs').addEventListener('input',function(){$('bsv').textContent=this.value;draw()});
 $('f').addEventListener('change',function(){var fl=this.files&&this.files[0];if(!fl)return;NM=fl.name;IM=null;$('info').innerHTML='이미지를 여는 중…';load(fl)});sample();
-$('copyBtn').onclick=function(){if(window._r)BARO.copy(window._r+'\n— 바로앱 사진 모자이크·가리기 https://baroapp.kr/apps/mosaic/');};
+$('copyBtn').onclick=function(){if(!window._r){alert('사진을 먼저 골라 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 모자이크·가리기 https://baroapp.kr/apps/mosaic/');};
 $('shareBtn').onclick=function(){BARO.share('사진 모자이크·가리기 — 바로앱',window._r);};
 })();
 </script>

@@ -16,6 +16,7 @@
   function size() { var long = $('kind').value === 'long'; cv.width = long ? 1280 : 720; cv.height = long ? 720 : 1280; }
 
   function pickBook() {
+    if (!S.D) return;
     var n = Math.max(1, Math.min(S.D.books.length, parseInt($('bno').value, 10) || 1));
     S.book = byNo(n); S.prev = byNo(n - 1); S.next = byNo(n + 1);
     if (S.next && S.next.ti !== S.book.ti) S.next = null;
@@ -25,7 +26,9 @@
     $('bkinfo').innerHTML = '<span style="display:inline-block;width:38px;height:56px;border-radius:4px;background:' + S.book.bg + ';box-shadow:inset 3px 0 0 ' + S.book.ac + '"></span><div><b>No.' + S.book.no + ' 「' + esc(S.book.title) + '」</b>' + (S.book.first ? ' <small style="background:#F5C451;border-radius:99px;padding:0 6px;font-weight:800">1차</small>' : '') + '<br>' + esc(S.book.sub) + '<br><small>' + esc(S.book.series || S.book.theme) + ' · 형식 자동 선택: ' + BT.FORMATS.filter(function (f) { return f.id === $('fmt').value; })[0].name + '</small></div>';
   }
 
-  function makeDraft() { pickBook(); S.sc = BT.draft(S.book, $('fmt').value, S.prev, S.next, $('kind').value); $('sc').value = JSON.stringify(S.sc, null, 2); apply(); }
+  // 책 목록이 오기 전에 누른 단추는 안내만 하고 멈춘다
+  ['click', 'change', 'input'].forEach(function (t) { document.addEventListener(t, function (e) { if (S.D || !e.target.closest || !e.target.closest('main') || e.target.closest('a')) return; e.stopPropagation(); $('status').textContent = '책 목록을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.'; }, true); });
+  function makeDraft() { if (!S.D) return; pickBook(); S.sc = BT.draft(S.book, $('fmt').value, S.prev, S.next, $('kind').value); $('sc').value = JSON.stringify(S.sc, null, 2); apply(); }
 
   function apply() {
     try {
@@ -129,10 +132,10 @@
     makeDraft(); $('wkpre').textContent = weekPrompt().slice(0, 1200) + '…';
   }
 
-  $('theme').onchange = function () { var ti = +$('theme').value, f = null; S.D.books.forEach(function (b) { if (!f && b[6] === ti) f = b; }); if (f) { $('bno').value = f[0]; makeDraft(); } };
-  $('bno').onchange = makeDraft; $('fmt').onchange = function () { S.sc = BT.draft(S.book, $('fmt').value, S.prev, S.next, $('kind').value); $('sc').value = JSON.stringify(S.sc, null, 2); apply(); };
+  $('theme').onchange = function () { if (!S.D) return; var ti = +$('theme').value, f = null; S.D.books.forEach(function (b) { if (!f && b[6] === ti) f = b; }); if (f) { $('bno').value = f[0]; makeDraft(); } };
+  $('bno').onchange = makeDraft; $('fmt').onchange = function () { if (!S.book) return; S.sc = BT.draft(S.book, $('fmt').value, S.prev, S.next, $('kind').value); $('sc').value = JSON.stringify(S.sc, null, 2); apply(); };
   $('kind').onchange = makeDraft; $('mk').onclick = makeDraft; $('load').onclick = apply;
-  $('cpcl').onclick = function () { copy(claudePrompt(S.book, S.prev, S.next, $('fmt').value) + ($('kind').value === 'long' ? '\n(롱폼용: 챕터당 lines 3~5개)' : '\n(쇼츠용: 챕터당 lines 1개, 전체 60초 안)'), '클로드 프롬프트를 복사했어요', true); };
+  $('cpcl').onclick = function () { if (!S.book) { $('status').textContent = '책 목록을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.'; return; } copy(claudePrompt(S.book, S.prev, S.next, $('fmt').value) + ($('kind').value === 'long' ? '\n(롱폼용: 챕터당 lines 3~5개)' : '\n(쇼츠용: 챕터당 lines 1개, 전체 60초 안)'), '클로드 프롬프트를 복사했어요', true); };
   $('cpgm').onclick = function () { copy(geminiPrompt(S.book, S.sc ? S.sc.hook : S.book.title), '제미나이 프롬프트를 복사했어요'); };
   $('voice').onchange = function (e) { var f = e.target.files[0]; if (!f) return; var ac = new (window.AudioContext || window.webkitAudioContext)(); f.arrayBuffer().then(function (b) { return ac.decodeAudioData(b); }).then(function (b) { S.voice = b; ac.close(); apply(); toast('내레이션을 넣었어요(' + b.duration.toFixed(0) + '초)'); }).catch(function () { toast('이 음성 파일은 열 수 없어요'); }); };
   $('bg').onchange = function (e) { var f = e.target.files[0]; if (!f) return; var im = new Image(); im.onload = function () { S.bg = im; apply(); }; im.src = URL.createObjectURL(f); };
