@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25 05:41 KST",
+ "checkedAt": "2026-12-25 06:11 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "1ce2988d3dd8",
-    "live": "1ce2988d3dd8"
+    "raw": "dc43470084c9",
+    "live": "dc43470084c9"
    },
    "views": [
     {
@@ -722,8 +722,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "1b63a7c90dfd",
-    "live": "1b63a7c90dfd"
+    "raw": "30306a9e64a0",
+    "live": "30306a9e64a0"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "0b2724dcff7b",
-    "live": "0b2724dcff7b"
+    "raw": "f78ac4934313",
+    "live": "f78ac4934313"
    },
    "views": [
     {
@@ -818,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "cbd7ff96bf73",
-    "live": "cbd7ff96bf73"
+    "raw": "297c055164af",
+    "live": "297c055164af"
    },
    "views": [
     {
