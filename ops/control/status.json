@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 02:51",
+ "at": "2026-12-25 08:08",
  "repo": "chochanwoo7114-dot/baroapp-kr",
  "items": [
   {
@@ -17,14 +17,14 @@
   {
    "name": "자동 복구 — 고장 난 화면을 마지막 정상본으로",
    "file": "gip-heal.yml",
-   "last": "12/24 20:50",
+   "last": "12/25 07:55",
    "state": "정상"
   },
   {
    "name": "GIP 라이브 크로스체크",
    "file": "gip-live-check.yml",
-   "last": "12/25 00:56",
-   "state": "정상"
+   "last": "12/25 07:55",
+   "state": "가동 중"
   },
   {
    "name": "GIP 반려동물 쇼츠 자동 제작",
