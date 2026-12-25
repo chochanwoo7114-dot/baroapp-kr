@@ -1028,3 +1028,18 @@ var r=JSON.parse(localStorage.getItem('gip-ref')||'null');if(r&&Date.now()-r.t>7
 
 /* gip-bug 불러오기 (2026-12-22) — 버그 퇴치 프로그램: 모든 홈 화면 지킴 + 상품 목록 한 칸. 내용은 shared/gip-bug.js */
 (function(){try{if(window.__gipBug||document.querySelector('script[data-gip-bug]'))return;var s=document.createElement('script');s.src='https://baroapp.kr/shared/gip-bug.js?v=5';s.async=true;s.setAttribute('data-gip-bug','1');(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+
+/* gip-f20: 손님이 온 홈 20곳은 공통 안내를 단추 하나로 접음. 지우지 않고 누르면 모두 펼침 (2026-12-25 승인 P1225-1) */
+(function(){try{
+  if(!/^(gipax\.kr\/(calldesk\/|hellawyer\/|ceoclass\/|export\/|kbeauty(\.html)?|kwave\/|dub(\.html)?|meditour(\.html)?|academy\/|ieum\/|growth\/|stock\/|margin\/)?|(bojo24\.co\.kr|matgimai\.com|bizauto\.co\.kr|kidsmoneyai\.com|gipguard\.kr|intelcore\.kr)\/)$/.test(location.hostname.replace(/^www\./,'')+location.pathname.replace(/index\.html$/,'')))return;
+  var D=document,R=D.documentElement,ID=['gip-watch','gip-solo','gip-book5','gip-ceo','gip-bdy','gip-ai1','gip-awards-notice','gip-ai100','gip-syn5','gip-jobs'];
+  var st=D.createElement('style');st.id='gip-f20-css';st.textContent=ID.map(function(i){return 'html:not(.f20-all) body #'+i}).join(',')+'{display:none!important}#gip-f20{max-width:760px;margin:0 auto;padding:28px 20px;text-align:center}#gip-f20 button{font:600 17px/1.5 inherit;font-family:inherit;min-height:52px;padding:12px 26px;border:1.5px solid #16213a;border-radius:4px;background:#fff;color:#16213a;cursor:pointer}#gip-f20 button:focus-visible{outline:3px solid #0b4fa8;outline-offset:3px}.f20-all #gip-f20{display:none}';
+  (D.head||R).appendChild(st);
+  var open=function(){R.classList.add('f20-all')},n=0,put=function(){
+    var f=null;ID.forEach(function(i){var x=D.getElementById(i);if(x&&(!f||x.compareDocumentPosition(f)&4))f=x});if(!f)return;
+    var b=D.getElementById('gip-f20');if(!b){b=D.createElement('div');b.id='gip-f20';b.innerHTML='<button type="button">GIP의 다른 안내 더 보기</button>';b.firstChild.onclick=function(){var y=b.getBoundingClientRect().top+scrollY;open();var t=ID.map(function(i){return D.getElementById(i)}).filter(Boolean).sort(function(p,q){return p.compareDocumentPosition(q)&4?-1:1})[0];scrollTo(0,y-20);if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
+    if(b.nextElementSibling!==f)f.parentNode.insertBefore(b,f)};
+  var hash=function(h){var x=h&&h.length>1&&D.getElementById(decodeURIComponent(h.slice(1)));if(x&&x.closest(ID.map(function(i){return '#'+i}).join(','))){open();x.scrollIntoView()}};
+  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)hash(a.getAttribute('href'))});
+  var t=setInterval(function(){put();if(++n>24)clearInterval(t)},500);setTimeout(function(){hash(location.hash)},3000);
+}catch(e){}})();
