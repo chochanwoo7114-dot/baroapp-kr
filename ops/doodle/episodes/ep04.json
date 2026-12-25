@@ -1,0 +1,73 @@
+{
+ "no": 4,
+ "title": "연말정산 또 토해낼까 걱정? 12월에 챙길 것 3가지",
+ "thumb": [
+  "연말정산 준비",
+  "12월이 마감"
+ ],
+ "thumb_sub": "딱 3가지만",
+ "who": "연말정산을 앞둔 20~40대 직장인, 월세·부양가족이 있는 맞벌이·1인 가구",
+ "why": "\"올해도 뱉어내면 어쩌지?\" 걱정 + 12월 안에 끝낼 수 있는 준비 3가지",
+ "jar_labels": [
+  "① 비상금",
+  "② 생활비"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "연말정산 또 토해내?",
+   "line": "연말정산 때마다 돈을 뱉어내셨나요? 12월이 가기 전에 챙길 건 딱 3가지입니다.",
+   "prompt_en": "stick figure holding a tax return envelope, coins spilling out, worried face",
+   "prompt_ko": "연말정산 봉투에서 동전이 새어 나가 걱정하는 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "올해 쓴 돈만 들어가요",
+   "line": "연말정산은 올해 1월부터 12월까지 쓴 돈으로 계산합니다. 해가 바뀌면 올해 몫은 못 늘립니다.",
+   "prompt_en": "phone screen showing a year timeline ending at Dec 31, stick figure looking at it",
+   "prompt_ko": "1월부터 12월 31일까지 이어진 줄을 휴대폰으로 보는 막대 인간"
+  },
+  {
+   "kind": "sub2",
+   "label": "간소화에 다 안 잡혀요",
+   "line": "1월에 열리는 홈택스 간소화 자료에 모든 게 다 잡히지는 않습니다. 빠진 건 내가 챙겨야 합니다.",
+   "prompt_en": "stick figure tapping phone, a few receipts missing from an online list",
+   "prompt_ko": "휴대폰 목록에서 영수증 몇 장이 빠진 걸 발견하는 막대 인간"
+  },
+  {
+   "kind": "list",
+   "label": "① 월세 서류 모으기",
+   "line": "첫째, 월세를 냈다면 임대차계약서와 이체 내역을 미리 모아 두세요. 조건은 국세청 안내로 확인하세요.",
+   "prompt_en": "stick figure pointing at a paper checklist: lease contract, transfer history",
+   "prompt_ko": "임대차계약서·이체 내역 체크리스트를 가리키는 막대 인간"
+  },
+  {
+   "kind": "cal",
+   "label": "② 부양가족 미리 정하기",
+   "line": "둘째, 부모님과 자녀를 누가 올릴지 가족끼리 미리 정하세요. 한 사람을 두 번 올리면 나중에 다시 냅니다.",
+   "prompt_en": "calendar with a family meeting day marked, stick figures deciding together",
+   "prompt_ko": "달력에 가족 회의 날을 표시하고 함께 정하는 막대 인간들"
+  },
+  {
+   "kind": "fly",
+   "label": "③ 빠지는 영수증 챙기기",
+   "line": "셋째, 안경 구입이나 기부처럼 간소화에 빠질 수 있는 영수증은 지금 한곳에 모아 두세요.",
+   "prompt_en": "receipts flying away in the wind, stick figure catching them in a folder",
+   "prompt_ko": "바람에 날아가는 영수증을 파일철로 잡아내는 막대 인간"
+  },
+  {
+   "kind": "jars",
+   "label": "환급금은 비상금 먼저",
+   "line": "환급금은 보너스가 아니라 내 월급에서 미리 낸 돈입니다. 받으면 비상금 병부터 먼저 채우세요.",
+   "prompt_en": "two jars: emergency fund jar fills first with refund coins, then living expense jar",
+   "prompt_ko": "환급금 동전으로 비상금 병이 먼저 차고 생활비 병이 뒤에 차는 장면"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 가족과 정하기",
+   "line": "오늘은 하나만 해 보세요. 부양가족을 누가 올릴지 가족과 정하기. 다음 편은 사장님 편, 직원 4대보험 신고 놓치는 순간입니다. 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy stick figure waving, next episode sign",
+   "prompt_ko": "활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고"
+  }
+ ]
+}

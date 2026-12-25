@@ -1,0 +1,23 @@
+[장면 1] 연말정산 봉투에서 동전이 새어 나가 걱정하는 막대 인간
+PROMPT: stick figure holding a tax return envelope, coins spilling out, worried face, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 1월부터 12월 31일까지 이어진 줄을 휴대폰으로 보는 막대 인간
+PROMPT: phone screen showing a year timeline ending at Dec 31, stick figure looking at it, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 휴대폰 목록에서 영수증 몇 장이 빠진 걸 발견하는 막대 인간
+PROMPT: stick figure tapping phone, a few receipts missing from an online list, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 임대차계약서·이체 내역 체크리스트를 가리키는 막대 인간
+PROMPT: stick figure pointing at a paper checklist: lease contract, transfer history, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 달력에 가족 회의 날을 표시하고 함께 정하는 막대 인간들
+PROMPT: calendar with a family meeting day marked, stick figures deciding together, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 바람에 날아가는 영수증을 파일철로 잡아내는 막대 인간
+PROMPT: receipts flying away in the wind, stick figure catching them in a folder, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 환급금 동전으로 비상금 병이 먼저 차고 생활비 병이 뒤에 차는 장면
+PROMPT: two jars: emergency fund jar fills first with refund coins, then living expense jar, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고
+PROMPT: happy stick figure waving, next episode sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
