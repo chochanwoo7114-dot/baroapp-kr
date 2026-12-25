@@ -2198,6 +2198,233 @@
     at.parentNode.insertBefore(d, at);
     })(K); } catch (x) {}
   }
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  // 벤처 성장 엔진 1226(2026-12-26): 맡김AI·GIP 보안관·AI 웹스튜디오 6건(+콘텐츠팩토리 퍼뜨림) — growth24.js 가 꺼져 있어 허브에서 실행(원본 ops/growth24/features/20261226_*.js)
+  function gx1226() { var K = HK;
+    /* 20261226_gipguard_07.js */
+    try { (function (K) {
+    // GIP 보안관 × 인텔리안테크 #7 '까다로운 인증 통과 → 보안 인증 준비 안내' (2026-12-26)
+    // 보안 인증을 준비할 때 먼저 갖춰 두면 좋은 기본 6단계를 체크하고 진행률을 보는 준비판. 이 기기에만 저장.
+    if (K !== 'gipguard.kr' || document.getElementById('gx-gg-cert')) return;
+    var at = document.getElementById('grn-help') || document.getElementById('gip-growth') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var SK = 'gxGgCert', C = {}; try { C = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { C = {}; }
+    var S = [['지킬 자산 목록', '업무 PC·서버·클라우드 계정·고객 자료가 어디에 있는지 한 장 표로 정리합니다.'],
+      ['보안 담당자 정하기', '작은 회사라도 보안을 챙길 사람 1명과 대신할 사람 1명을 정해 문서에 적습니다.'],
+      ['접근 권한 목록', '누가 어떤 자료·계정을 볼 수 있는지 적고, 퇴사자·외주 계정을 정리한 날짜를 남깁니다.'],
+      ['기본 규칙 문서', '비밀번호·백업·사고 대응 규칙을 짧은 문서로 만듭니다(아래 비밀번호 정책 견본 활용).'],
+      ['직원 교육 기록', '의심 메일 대처 같은 교육을 하고 날짜·참석자를 기록합니다.'],
+      ['점검·개선 기록', '정기 점검 결과와 고친 내용을 날짜별로 모아 둡니다. 심사에서는 “했다는 기록”을 봅니다.']];
+    var d = document.createElement('section'); d.id = 'gx-gg-cert'; d.setAttribute('aria-labelledby', 'gx-gg-cert-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-gg-cert-h" style="font-size:18px;margin:0 0 4px;color:#3730a3">🏅 보안 인증 준비 첫걸음 6단계</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">어떤 보안 인증이든 심사 전에 기본 문서와 기록이 갖춰져 있어야 합니다. 끝낸 단계를 체크해 진행률을 확인하세요. 인증별 세부 요건은 해당 인증 기관의 공고를 꼭 확인해 주세요.</p>' +
+      '<div style="height:10px;background:#e0e7ff;border-radius:99px;overflow:hidden" aria-hidden="true"><div data-bar style="height:100%;width:0;background:#4f46e5;transition:width .3s"></div></div><div data-o aria-live="polite" style="font-size:14px;font-weight:700;margin:6px 0"></div><ol style="list-style:none;padding:0;margin:0">';
+    for (var i = 0; i < S.length; i++) h += '<li style="border-top:1px dashed #c7d2fe;padding:8px 0"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px"><input type="checkbox" data-i="' + i + '" style="width:20px;height:20px;margin-top:3px;flex:none"><span><b>' + (i + 1) + '. ' + S[i][0] + '</b><br><span style="font-size:14px;color:#475569">' + S[i][1] + '</span></span></label></li>';
+    d.innerHTML = h + '</ol></div>';
+    var bx = d.querySelectorAll('input[type=checkbox]');
+    function draw() { var n = 0; for (var i = 0; i < bx.length; i++) { bx[i].checked = !!C[i]; if (C[i]) n++; } d.querySelector('[data-bar]').style.width = Math.round(n / S.length * 100) + '%'; d.querySelector('[data-o]').textContent = '준비 ' + n + ' / ' + S.length + ' 단계' + (n === S.length ? ' — 기본 준비를 마쳤습니다. 이제 인증 기관 요건과 하나씩 맞춰 보세요.' : ''); }
+    for (var j = 0; j < bx.length; j++) bx[j].addEventListener('change', function () { C[this.getAttribute('data-i')] = this.checked; try { localStorage.setItem(SK, JSON.stringify(C)); } catch (x) {} draw(); });
+    draw();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (e) {}
+    /* 20261226_gipguard_d04.js */
+    try { (function (K) {
+    // GIP 보안관 독자 시스템 4 '비밀번호 정책 견본' (2026-12-26)
+    // 회사 이름과 몇 가지 선택만 하면 사내 비밀번호 정책 문서 견본을 만들어 복사·내려받기(.txt). 실제 비밀번호는 입력받지 않음. 서버 전송 없음.
+    if (K !== 'gipguard.kr' || document.getElementById('gx-gg-pw')) return;
+    var at = document.getElementById('grn-help') || document.getElementById('gip-growth') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var d = document.createElement('section'); d.id = 'gx-gg-pw'; d.setAttribute('aria-labelledby', 'gx-gg-pw-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var sel = 'min-height:40px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 8px;font:inherit;font-size:15px;max-width:100%;box-sizing:border-box';
+    d.innerHTML = '<div style="border:1px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-gg-pw-h" style="font-size:18px;margin:0 0 4px;color:#166534">🔑 우리 회사 비밀번호 정책 견본 만들기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">몇 가지만 고르면 직원에게 바로 나눠 줄 수 있는 정책 문서 견본이 만들어집니다. 회사 상황에 맞게 고쳐 쓰세요. 실제 비밀번호는 어디에도 적지 마세요.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:14px">' +
+      '<label>회사 이름(선택)<br><input data-k="co" maxlength="40" placeholder="예) ○○상사" style="' + sel + ';width:100%"></label>' +
+      '<label>비밀번호 최소 길이<br><select data-k="len" style="' + sel + '"><option>10</option><option selected>12</option><option>14</option><option>16</option></select> 자 이상</label>' +
+      '<label>2단계 인증 적용 범위<br><select data-k="mfa" style="' + sel + '"><option value="all">모든 업무 계정</option><option value="adm">관리자·메일·클라우드 계정</option></select></label>' +
+      '<label>비밀번호 바꾸는 때<br><select data-k="chg" style="' + sel + '"><option value="leak">유출이 의심될 때 즉시</option><option value="90">90일마다 + 유출 의심 시 즉시</option></select></label></div>' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" data-k="pm" checked style="width:20px;height:20px">회사가 정한 비밀번호 관리 프로그램 사용을 권장</label>' +
+      '<textarea data-out rows="10" readonly aria-label="정책 견본" style="width:100%;box-sizing:border-box;margin-top:10px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit;font-size:14px;background:#fff"></textarea>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-a="cp" style="min-height:44px;border:0;background:#15803d;color:#fff;border-radius:999px;padding:8px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">견본 복사</button>' +
+      '<button type="button" data-a="dl" style="min-height:44px;border:1px solid #86efac;background:#fff;color:#166534;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer">텍스트 파일로 받기</button></div><div data-o aria-live="polite" style="font-size:14px;color:#166534;margin-top:6px"></div></div>';
+    function v(k) { var el = d.querySelector('[data-k="' + k + '"]'); return el.type === 'checkbox' ? el.checked : el.value.trim(); }
+    function make() {
+      var co = v('co') || '우리 회사', r = [co + ' 비밀번호 정책 (견본)', '', '1. 적용 대상: ' + co + '의 모든 직원·외주 인력이 쓰는 업무 계정',
+        '2. 길이: 비밀번호는 ' + v('len') + '자 이상으로 하고, 외우기 쉬운 여러 단어 조합을 권장합니다.',
+        '3. 재사용 금지: 개인 계정과 같은 비밀번호, 이전에 쓴 비밀번호를 다시 쓰지 않습니다.',
+        '4. 2단계 인증: ' + (v('mfa') === 'all' ? '모든 업무 계정' : '관리자 계정·업무 메일·클라우드 계정') + '에 2단계 인증을 켭니다.',
+        '5. 바꾸는 때: ' + (v('chg') === '90' ? '90일마다 바꾸고, 유출이 의심되면 즉시 바꿉니다.' : '유출이 의심되거나 기기를 잃어버렸을 때 즉시 바꿉니다.'),
+        '6. 공유 금지: 비밀번호를 메신저·메일·메모지로 전달하거나 모니터에 붙여 두지 않습니다.',
+        '7. 처음 설정값 변경: 공유기·복합기·관리 화면의 처음 비밀번호는 설치 당일 바꿉니다.',
+        '8. 퇴사·계약 종료: 일이 끝나는 날 계정을 막고, 함께 쓰던 비밀번호를 바꿉니다.'];
+      if (v('pm')) r.push('9. 관리 프로그램: 회사가 정한 비밀번호 관리 프로그램에 저장하고, 브라우저 자동 저장은 업무 계정에 쓰지 않습니다.');
+      r.push('', '신고: 비밀번호 유출이 의심되면 보안 담당자에게 바로 알립니다. 알린 사람에게 불이익을 주지 않습니다.', '시행일: ____년 __월 __일   보안 담당자: ________');
+      d.querySelector('[data-out]').value = r.join('\n');
+    }
+    d.addEventListener('input', make); d.addEventListener('change', make);
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return; var a = b.getAttribute('data-a'), o = d.querySelector('[data-o]'), t = d.querySelector('[data-out]').value;
+      if (a === 'cp') { try { navigator.clipboard.writeText(t); o.textContent = '복사했습니다.'; } catch (x) { o.textContent = '복사가 막혀 있어요. 글 상자를 길게 눌러 직접 복사해 주세요.'; } }
+      else if (a === 'dl') { try { var u = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/plain;charset=utf-8' })), l = document.createElement('a'); l.href = u; l.download = '비밀번호_정책_견본.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000); o.textContent = '내려받기를 시작했습니다.'; } catch (x) { o.textContent = '이 브라우저에서는 내려받기가 막혀 있어요. 복사해서 쓰세요.'; } }
+    });
+    make();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (e) {}
+    /* 20261226_matgim_02.js */
+    try { (function (K) {
+    // 맡김AI × 컬리 #2 '까다로운 품질 선별 → AI 결과물 점검 기준 공개' (2026-12-26)
+    // AI가 만든 메일·보고서를 내보내기 전 7가지 기준으로 직접 점검하는 체크리스트. 체크 상태는 이 기기에만 저장. 콘텐츠팩토리에도 퍼뜨림.
+    K = String(K).replace(/\.html$/, '').replace(/\/index$/, '');
+    if ((K !== 'matgimai.com' && K !== 'gipax.kr/content') || document.getElementById('gx-mk-qc')) return;
+    var at = document.getElementById('grn-help') || document.getElementById('gip-growth') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var SK = 'gxMkQc', C = {}; try { C = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { C = {}; }
+    var Q = ['사람·회사 이름, 날짜, 금액이 원래 자료와 똑같다', '숫자·통계마다 어디서 나왔는지 확인했다(출처가 없으면 뺀다)', '받는 사람에게 맞는 존댓말과 어조다',
+      '주민번호·계좌·연락처 같은 개인정보가 필요 없이 들어가 있지 않다', '“언제까지 하겠다” 같은 약속을 내가 실제로 지킬 수 있다', '첨부 파일과 링크가 맞는 파일·주소다', '보내기·결제·제출 버튼은 내가 직접 누른다'];
+    var d = document.createElement('section'); d.id = 'gx-mk-qc'; d.setAttribute('aria-labelledby', 'gx-mk-qc-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-mk-qc-h" style="font-size:18px;margin:0 0 4px;color:#0f766e">🔎 AI 결과물, 내보내기 전 7가지 점검</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">AI가 쓴 메일·보고서·안내문은 빠르지만 틀릴 수 있습니다. 내보내기 전에 아래 기준을 하나씩 확인해 보세요. 점검 상태는 이 기기에만 저장됩니다.</p><div data-l>';
+    for (var i = 0; i < Q.length; i++) h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed #ccfbf1;font-size:15px;cursor:pointer"><input type="checkbox" data-i="' + i + '" style="width:20px;height:20px;margin-top:3px;flex:none"><span>' + (i + 1) + '. ' + Q[i] + '</span></label>';
+    h += '</div><div data-o aria-live="polite" style="font-size:15px;font-weight:700;margin-top:8px"></div>' +
+      '<button type="button" data-a="rs" style="min-height:42px;margin-top:8px;border:1px solid #5eead4;background:#fff;color:#0f766e;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer">새 문서 점검하기(초기화)</button></div>';
+    d.innerHTML = h;
+    var bx = d.querySelectorAll('input[type=checkbox]');
+    function draw() {
+      var n = 0, miss = []; for (var i = 0; i < bx.length; i++) { bx[i].checked = !!C[i]; if (C[i]) n++; else miss.push(i + 1); }
+      d.querySelector('[data-o]').innerHTML = n === Q.length ? '<span style="color:#047857">7개 모두 확인했습니다. 이제 직접 보내셔도 좋습니다.</span>' : '확인 ' + n + ' / ' + Q.length + ' · 남은 항목: ' + miss.join(', ') + '번';
+    }
+    function save() { try { localStorage.setItem(SK, JSON.stringify(C)); } catch (x) {} }
+    for (var j = 0; j < bx.length; j++) bx[j].addEventListener('change', function () { C[this.getAttribute('data-i')] = this.checked; save(); draw(); });
+    d.querySelector('[data-a="rs"]').addEventListener('click', function () { C = {}; save(); draw(); });
+    draw();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (e) {}
+    /* 20261226_matgim_d05.js */
+    try { (function (K) {
+    // 맡김AI 독자 시스템 5 '회의록 → 할 일 자동 정리' (2026-12-26)
+    // 회의 메모를 붙여 넣으면 '까지·요청·담당·확인' 같은 말이 든 문장을 골라 담당자·기한과 함께 할 일 목록으로 정리. 모든 처리는 이 브라우저 안에서만(어디로도 보내지 않음). 회의록 원문은 저장하지 않고 할 일 목록만 이 기기에 저장.
+    K = String(K).replace(/\.html$/, '').replace(/\/index$/, '');
+    if (K !== 'matgimai.com' || document.getElementById('gx-mk-todo')) return;
+    var at = document.getElementById('grn-help') || document.getElementById('gip-growth') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var SK = 'gxMkTodo', T = []; try { T = JSON.parse(localStorage.getItem(SK) || '[]') || []; } catch (x) { T = []; }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
+    var d = document.createElement('section'); d.id = 'gx-mk-todo'; d.setAttribute('aria-labelledby', 'gx-mk-todo-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-mk-todo-h" style="font-size:18px;margin:0 0 4px;color:#1d4ed8">📝 회의록 → 할 일 정리기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">회의 메모를 붙여 넣고 버튼을 누르면 할 일이 담긴 문장만 골라 담당자·기한과 함께 목록으로 만듭니다. 이 브라우저 안에서만 처리되고 어디로도 보내지 않습니다. 고객 개인정보는 지우고 붙여 넣어 주세요.</p>' +
+      '<label for="gx-mk-todo-in" style="font-size:14px;font-weight:700">회의 메모</label>' +
+      '<textarea id="gx-mk-todo-in" rows="5" maxlength="6000" placeholder="예) 김과장님이 금요일까지 견적서 보내기로 함. 다음 주 월요일 거래처 미팅 준비 부탁." style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical;margin-top:4px"></textarea>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-a="go" style="min-height:44px;border:0;background:#1d4ed8;color:#fff;border-radius:999px;padding:8px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">할 일 뽑기</button>' +
+      '<button type="button" data-a="cp" style="min-height:44px;border:1px solid #93c5fd;background:#fff;color:#1d4ed8;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer">목록 복사</button>' +
+      '<button type="button" data-a="clr" style="min-height:44px;border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer">목록 비우기</button></div>' +
+      '<div data-o aria-live="polite" style="font-size:14px;color:#1e40af;margin-top:6px"></div><ul data-l style="list-style:none;padding:0;margin:8px 0 0"></ul></div>';
+    var KW = /(까지|하기로|해야|부탁|요청|담당|확인|준비|보내|제출|검토|예정|합시다|하자|할 것|정리해|연락|공유)/;
+    var WHO = /([가-힣]{1,4})\s?(대표님|대표|부장님|부장|팀장님|팀장|과장님|과장|대리님|대리|주임|사원|실장님|실장|님|씨)/;
+    var DUE = /(\d{1,2}\s?월\s?\d{1,2}\s?일|\d{1,2}\/\d{1,2}|오늘|내일|모레|이번\s?주\s?[월화수목금토일]?요?일?|다음\s?주\s?[월화수목금토일]?요?일?|[월화수목금토일]요일)/;
+    function draw() {
+      var l = d.querySelector('[data-l]'), h = '';
+      for (var i = 0; i < T.length; i++) h += '<li style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed #bfdbfe;font-size:15px"><input type="checkbox" data-i="' + i + '" aria-label="완료 표시" ' + (T[i].ok ? 'checked ' : '') + 'style="width:20px;height:20px;margin-top:3px;flex:none"><span style="' + (T[i].ok ? 'text-decoration:line-through;color:#94a3b8' : '') + '">' + esc(T[i].t) +
+        '<br><small style="color:#475569">담당: ' + esc(T[i].w || '정하지 않음') + ' · 기한: ' + esc(T[i].d || '정하지 않음') + '</small></span></li>';
+      l.innerHTML = h;
+    }
+    function save() { try { localStorage.setItem(SK, JSON.stringify(T)); } catch (x) {} }
+    d.addEventListener('change', function (ev) { var i = ev.target.getAttribute && ev.target.getAttribute('data-i'); if (i === null || !T[i]) return; T[i].ok = ev.target.checked; save(); draw(); });
+    d.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return; var a = b.getAttribute('data-a'), o = d.querySelector('[data-o]');
+      if (a === 'go') {
+        var src = d.querySelector('textarea').value, parts = src.replace(/([.!?。])\s+/g, '$1\n').split(/[\n\r]+/), n = 0;
+        for (var i = 0; i < parts.length; i++) { var s = parts[i].replace(/^[\s\-*•·\d.)]+/, '').trim(); if (s.length < 4 || !KW.test(s)) continue; var w = WHO.exec(s), du = DUE.exec(s); T.push({ t: s.slice(0, 200), w: w ? w[0] : '', d: du ? du[0] : '', ok: false }); n++; }
+        if (T.length > 60) T = T.slice(-60); save(); draw();
+        o.textContent = n ? '할 일 ' + n + '개를 찾았습니다. 빠진 것은 직접 고쳐 적어 주세요.' : '할 일로 보이는 문장을 찾지 못했습니다. “○○까지 ○○하기”처럼 적으면 잘 찾습니다.';
+      } else if (a === 'cp') {
+        var t = '회의 후 할 일\n'; for (var j = 0; j < T.length; j++) t += '\n' + (T[j].ok ? '[완료] ' : '[ ] ') + T[j].t + ' (담당: ' + (T[j].w || '-') + ', 기한: ' + (T[j].d || '-') + ')';
+        try { navigator.clipboard.writeText(t); o.textContent = '복사했습니다.'; } catch (x) { o.textContent = '복사가 막혀 있어요. 목록을 길게 눌러 직접 복사해 주세요.'; }
+      } else if (a === 'clr') { T = []; save(); draw(); o.textContent = '목록을 비웠습니다.'; }
+    });
+    draw();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (e) {}
+    /* 20261226_webstudio_03.js */
+    try { (function (K) {
+    // AI 웹스튜디오 × 직방 #3 '3D·VR로 미리 보기 → 만들기 전 시안 미리 보기' (2026-12-26)
+    // 업종·가게 이름·한 줄 소개를 넣으면 휴대폰 첫 화면 예시를 바로 그려 보여 줌(예시 화면, 실제 시안은 상담 후 제작). 입력값은 이 기기에만 저장.
+    if (K !== 'bizauto.co.kr' || document.getElementById('gx-ws-prev')) return;
+    var at = document.getElementById('grn-help') || document.getElementById('gip-growth') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var SK = 'gxWsPrev', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    var B = { cafe: ['카페', '#7c2d12', '#fff7ed', '☕', ['오늘의 메뉴', '영업시간', '오시는 길']], hair: ['미용실', '#9d174d', '#fdf2f8', '✂️', ['시술 메뉴·가격', '디자이너 소개', '예약 안내']],
+      food: ['식당', '#b91c1c', '#fef2f2', '🍲', ['대표 메뉴', '단체·포장 안내', '오시는 길']], edu: ['학원·교습소', '#1d4ed8', '#eff6ff', '📚', ['과정 안내', '상담 신청', '수업 시간표']],
+      shop: ['공방·소품', '#047857', '#ecfdf5', '🧶', ['작품 모음', '원데이 클래스', '주문 방법']], office: ['사무소·전문직', '#334155', '#f1f5f9', '💼', ['업무 분야', '상담 절차', '찾아오는 길']] };
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
+    var d = document.createElement('section'); d.id = 'gx-ws-prev'; d.setAttribute('aria-labelledby', 'gx-ws-prev-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var ip = 'min-height:40px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 8px;font:inherit;font-size:15px;width:100%;box-sizing:border-box', op = '';
+    for (var k in B) op += '<option value="' + k + '">' + B[k][0] + '</option>';
+    d.innerHTML = '<div style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ws-prev-h" style="font-size:18px;margin:0 0 4px;color:#0f172a">📱 우리 가게 홈페이지, 휴대폰 첫 화면 미리 보기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">업종과 가게 이름을 넣으면 휴대폰에서 처음 보일 화면을 예시로 그려 드립니다. 실제 시안은 상담 후 가게에 맞춰 만듭니다.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:1 1 240px;min-width:0;display:grid;gap:8px;font-size:14px">' +
+      '<label>업종<br><select data-k="t" style="' + ip + '">' + op + '</select></label>' +
+      '<label>가게 이름<br><input data-k="n" maxlength="20" placeholder="예) 골목 커피" style="' + ip + '"></label>' +
+      '<label>한 줄 소개<br><input data-k="s" maxlength="40" placeholder="예) 매일 아침 직접 볶는 원두" style="' + ip + '"></label>' +
+      '<a href="#webmall" style="display:inline-block;text-align:center;min-height:44px;line-height:44px;border-radius:999px;background:#0f172a;color:#fff;font-weight:800;text-decoration:none;margin-top:4px">이 구성으로 시안 상담 보기</a></div>' +
+      '<div data-ph aria-label="휴대폰 화면 예시" role="img" style="flex:0 1 260px;max-width:260px;width:100%;margin:0 auto;border:8px solid #0f172a;border-radius:28px;overflow:hidden;background:#fff;box-sizing:border-box"></div></div></div>';
+    function draw() {
+      var t = B[S.t] ? S.t : 'cafe', b = B[t], n = S.n || '가게 이름', s = S.s || '한 줄 소개가 여기에 들어갑니다', i, li = '';
+      for (i = 0; i < b[4].length; i++) li += '<div style="padding:10px 12px;border-top:1px solid #e5e7eb;font-size:13px;display:flex;justify-content:space-between"><span>' + b[4][i] + '</span><span style="color:#94a3b8">›</span></div>';
+      d.querySelector('[data-ph]').innerHTML = '<div style="background:' + b[1] + ';color:#fff;padding:18px 12px 14px;text-align:center"><div style="font-size:30px">' + b[3] + '</div><div style="font-size:18px;font-weight:800;word-break:keep-all">' + esc(n) + '</div><div style="font-size:12px;opacity:.9;word-break:keep-all">' + esc(s) + '</div></div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px;background:' + b[2] + '"><span style="text-align:center;font-size:12px;padding:8px 2px;border-radius:8px;background:#fff">📞 전화</span><span style="text-align:center;font-size:12px;padding:8px 2px;border-radius:8px;background:#fff">📍 길찾기</span><span style="text-align:center;font-size:12px;padding:8px 2px;border-radius:8px;background:#fff">🗓 예약·문의</span></div>' + li +
+        '<div style="padding:8px;text-align:center;font-size:11px;color:#94a3b8">예시 화면 · ' + b[0] + '</div>';
+      d.querySelector('[data-ph]').setAttribute('aria-label', '휴대폰 화면 예시: ' + b[0] + ' ' + n);
+    }
+    var els = d.querySelectorAll('[data-k]');
+    for (var j = 0; j < els.length; j++) { var kk = els[j].getAttribute('data-k'); if (S[kk]) els[j].value = S[kk]; els[j].addEventListener(els[j].tagName === 'SELECT' ? 'change' : 'input', function () { S[this.getAttribute('data-k')] = this.value; try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} draw(); }); }
+    draw();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (e) {}
+    /* 20261226_webstudio_d02.js */
+    try { (function (K) {
+    // AI 웹스튜디오 독자 시스템 2 '홈페이지 점검 10항목 무료 진단' (2026-12-26)
+    // 지금 쓰는 가게 홈페이지를 10가지 질문으로 스스로 점검하고, 빠진 항목별 고칠 방법을 바로 보여 줌. 점수는 참고용, 결과는 이 기기에만 저장.
+    if (K !== 'bizauto.co.kr' || document.getElementById('gx-ws-chk')) return;
+    var at = document.getElementById('grn-help') || document.getElementById('gip-growth') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var SK = 'gxWsChk', C = {}; try { C = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { C = {}; }
+    var Q = [['휴대폰에서 글자를 확대하지 않고도 읽을 수 있다', '휴대폰 화면 기준으로 글자 크기와 줄 간격부터 다시 잡으세요.'],
+      ['첫 화면에서 무엇을 파는지 한 문장으로 보인다', '맨 위에 “무엇을, 누구에게” 한 문장을 크게 넣으세요.'],
+      ['휴대폰에서 전화 버튼을 누르면 바로 전화가 걸린다', '전화번호에 바로 걸기 링크를 달아 주세요.'],
+      ['주소와 찾아오는 길(지도 링크)이 있다', '지도 앱으로 바로 열리는 길찾기 링크를 넣으세요.'],
+      ['영업시간·휴무일이 지금 기준으로 맞다', '영업시간을 첫 화면 가까이에 두고 바뀔 때마다 고치세요.'],
+      ['가격 또는 가격 범위를 안내한다', '대표 상품 몇 가지라도 가격이나 “부터” 가격을 적으세요.'],
+      ['사진마다 무엇인지 설명 글(대체 글)이 붙어 있다', '사진에 짧은 설명 글을 붙이면 검색과 화면 낭독기에 모두 도움이 됩니다.'],
+      ['검색 결과에 보이는 페이지 제목에 가게 이름과 지역이 들어 있다', '페이지 제목을 “가게 이름 | 지역 업종”처럼 바꾸세요.'],
+      ['예약·문의 방법이 한 번에 보인다', '예약·문의 버튼을 위아래 두 곳에 같은 모양으로 두세요.'],
+      ['최근 석 달 안에 소식이나 사진을 고친 적이 있다', '한 달에 한 번 새 사진·소식 한 건을 올리는 날을 정하세요.']];
+    var d = document.createElement('section'); d.id = 'gx-ws-chk'; d.setAttribute('aria-labelledby', 'gx-ws-chk-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var h = '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ws-chk-h" style="font-size:18px;margin:0 0 4px;color:#9a3412">🩺 우리 가게 홈페이지 10항목 셀프 점검</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 8px">지금 쓰는 홈페이지를 휴대폰으로 열어 놓고, 맞는 항목에 체크하세요. 빠진 항목은 고치는 방법을 바로 알려 드립니다. 점수는 스스로 해 보는 참고용입니다.</p>';
+    for (var i = 0; i < Q.length; i++) h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed #fed7aa;font-size:15px;cursor:pointer"><input type="checkbox" data-i="' + i + '" style="width:20px;height:20px;margin-top:3px;flex:none"><span>' + (i + 1) + '. ' + Q[i][0] + '</span></label>';
+    d.innerHTML = h + '<div data-o aria-live="polite" style="font-size:15px;margin-top:8px"></div><button type="button" data-a="cp" style="min-height:44px;margin-top:8px;border:0;background:#c2410c;color:#fff;border-radius:999px;padding:8px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer">결과 복사(상담 때 붙여 넣기)</button><div data-m aria-live="polite" style="font-size:14px;color:#9a3412;margin-top:4px"></div></div>';
+    var bx = d.querySelectorAll('input[type=checkbox]');
+    function txt() { var n = 0, f = []; for (var i = 0; i < Q.length; i++) { if (C[i]) n++; else f.push(Q[i]); } return { n: n, f: f }; }
+    function draw() {
+      for (var i = 0; i < bx.length; i++) bx[i].checked = !!C[i];
+      var r = txt(), g = r.n >= 8 ? '기본이 잘 갖춰져 있습니다' : r.n >= 5 ? '몇 군데만 보완하면 좋아집니다' : '처음부터 다시 설계해 보는 것을 권합니다', h = '<b>' + r.n + ' / 10</b> · ' + g;
+      if (r.f.length) { h += '<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:#475569">'; for (var j = 0; j < r.f.length; j++) h += '<li>' + r.f[j][1] + '</li>'; h += '</ul>'; }
+      d.querySelector('[data-o]').innerHTML = h;
+    }
+    for (var j = 0; j < bx.length; j++) bx[j].addEventListener('change', function () { C[this.getAttribute('data-i')] = this.checked; try { localStorage.setItem(SK, JSON.stringify(C)); } catch (x) {} draw(); });
+    d.querySelector('[data-a="cp"]').addEventListener('click', function () {
+      var r = txt(), t = '홈페이지 셀프 점검 결과: ' + r.n + '/10\n빠진 항목:\n' + (r.f.length ? r.f.map(function (q) { return '- ' + q[0]; }).join('\n') : '- 없음'), m = d.querySelector('[data-m]');
+      try { navigator.clipboard.writeText(t); m.textContent = '복사했습니다.'; } catch (x) { m.textContent = '복사가 막혀 있어요. 직접 적어 주세요.'; }
+    });
+    draw();
+    at.parentNode.insertBefore(d, at);
+    })(K); } catch (e) {}
+  }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
