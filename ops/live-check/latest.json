@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-26 06:06 KST",
+ "checkedAt": "2026-12-26 07:16 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "b8f23d795503",
-    "live": "b8f23d795503"
+    "raw": "746dc0104670",
+    "live": "746dc0104670"
    },
    "views": [
     {
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "2664ad97a599",
-    "live": "2664ad97a599"
+    "raw": "204dc2723546",
+    "live": "204dc2723546"
    },
    "views": [
     {
@@ -2214,8 +2214,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "672767162e6e",
-    "live": "672767162e6e"
+    "raw": "2011c9561478",
+    "live": "2011c9561478"
    },
    "views": [
     {
