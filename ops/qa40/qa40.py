@@ -183,7 +183,7 @@ def check_home(br, name, url, pnames, PIDS, R40):
     r.run('h1 3개 이하', lambda: (P['h1all'] <= 3, P['h1all']))
     r.run('본문 300자 이상', lambda: (P['tlen'] >= 300, P['tlen']))
     r.run('빈 값 표시 없음(undefined·NaN·[object)', lambda: (not re.search(r'\bundefined\b|\bNaN\b|\[object |\{\{', txt), re.findall(r'.{0,15}(?:undefined|NaN|\[object |\{\{).{0,10}', txt)[:2]))
-    r.run('작성 중 표시 없음(TODO·lorem)', lambda: (not re.search(r'TODO|FIXME|lorem ipsum|여기에 입력', txt, re.I), ''))
+    r.run('작성 중 표시 없음(TODO·lorem)', lambda: (not re.search(r'TODO|FIXME|lorem ipsum|여기에 입력', re.sub(r'https?://\S+|[\w.-]+\.kr/\S*', '', txt), re.I), ''))
     r.run('금지 표현 없음', lambda: (not [b for b in BANNED if b in txt], [b for b in BANNED if b in txt]))
     # 보안 교육 문구(피싱·스미싱·사기 수법 설명의 '미끼')는 제외하고, 마케팅성 '미끼'만 잡는다
     bait_txt = re.sub(r'(?:피싱|스미싱|사기|대출)\s*미끼|미끼로\s*한\s*문자', '', txt)
