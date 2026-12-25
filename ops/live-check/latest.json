@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-26 00:25 KST",
+ "checkedAt": "2026-12-26 01:13 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -497,16 +497,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "정부 지원금 조회: 내가 받을 지원금 3분 무료 진단 | 보조24",
-     "gaps": [
-      [
-       6803,
-       131
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -528,10 +521,8 @@
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://policyfund.co.kr/",
@@ -683,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "d8dd1d5f49f9",
-    "live": "d8dd1d5f49f9"
+    "raw": "ed4ecc779ba4",
+    "live": "ed4ecc779ba4"
    },
    "views": [
     {
