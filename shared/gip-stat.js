@@ -1,5 +1,7 @@
 /* 가벼운 화면용 방문 통계 (2026-12-25 승인 P1225-3). 본 화면 주소와 도구를 썼는지만 셉니다. 적은 내용, 주소 뒤에 붙은 값은 보내지 않습니다.
    세지 않는 곳: 민감한 주제, 남의 누리집 안에 붙은 화면, 통계를 거부한 분, 내려받아 쓰는 파일 */
+/* 소개 파트너 주소(?ref=코드)로 온 손님을 90일 동안 이 기기에만 적어 둡니다. 접수할 때 함께 보냅니다 */
+(function(){try{var m=/[?&]ref=([A-Za-z0-9_-]{2,24})/.exec(location.search);if(m&&window.top===window.self)localStorage.setItem('gip-ref',JSON.stringify({c:m[1],t:Date.now(),p:location.pathname}));var r=JSON.parse(localStorage.getItem('gip-ref')||'null');if(r&&Date.now()-r.t>7776000000)localStorage.removeItem('gip-ref')}catch(e){}})();
 (function(){try{
   var D=document,L=location,ID='G-CY7PNZ2CKK';
   if(window.__gipGA||L.protocol!=='https:'||window.top!==window.self||/claude|localhost|^127\./.test(L.hostname))return;
