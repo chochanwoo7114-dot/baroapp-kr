@@ -79,6 +79,7 @@
       b.disabled = true; b.textContent = '접수 중…';
       var data = { _subject: '[GIP 접수 ' + id + '][담당: ' + owner + '] ' + n, _template: 'table', _captcha: 'false', '접수번호': id, '담당 홈': owner, '담당 홈 주소': to ? to[1] : 'https://globalinvestpartner.com', '접수한 홈': from + ' (' + location.href.split('#')[0] + ')', '이름': n, '연락처': c, '필요한 일': t, '접수 시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) };
       if (/@/.test(c)) data._replyto = c;
+      try { var rf = JSON.parse(localStorage.getItem('gip-ref') || '{}').c; if (rf) data['소개한 파트너'] = rf; } catch (e) {}
       var ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(function () { ac.abort(); }, 12000);
       fetch(INBOX, { method: 'POST', signal: ac ? ac.signal : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
