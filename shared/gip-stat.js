@@ -3,7 +3,7 @@
 (function(){try{
   var D=document,L=location,ID='G-CY7PNZ2CKK';
   if(window.__gipGA||L.protocol!=='https:'||window.top!==window.self||/claude|localhost|^127\./.test(L.hostname))return;
-  if(/폭력|성범죄|성희롱|성폭|학대|자살|자해|스토킹|불법 ?촬영|디지털 ?성|마약|도박|실종|violence|abuse|suicide/i.test(D.title+' '+((D.querySelector('h1')||{}).textContent||'')))return;
+  if(/폭력|성범죄|성희롱|성폭|학대(?!학|회)|자살|자해|스토킹|불법 ?촬영|디지털 ?성|마약|도박|실종|violence|abuse|suicide/i.test(D.title+' '+((D.querySelector('h1')||{}).textContent||'')))return;
   try{if(localStorage.getItem('gip-noga')==='1')return}catch(e){}
   window.__gipGA=1;var U=L.origin+L.pathname,w=window,r='';try{r=D.referrer?new URL(D.referrer).origin+new URL(D.referrer).pathname:''}catch(e){}
   w.dataLayer=w.dataLayer||[];if(typeof w.gtag!=='function')w.gtag=function(){w.dataLayer.push(arguments)};
