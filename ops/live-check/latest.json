@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-25 14:23 KST",
+ "checkedAt": "2026-12-25 15:26 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 47,
  "total": 49,
  "results": [
   {
@@ -84,17 +84,26 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP 슈퍼앱 — 중소기업·생활 지원 홈을 한 앱에서 | 맞춤 추천·후기 노트·새 서비스 10",
-     "gaps": [],
+     "gaps": [
+      [
+       24800,
+       2240
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 1,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://intelcore.kr/",
@@ -497,9 +506,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "정부 지원금 조회: 내가 받을 지원금 3분 무료 진단 | 보조24",
-     "gaps": [],
+     "gaps": [
+      [
+       6855,
+       131
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -521,8 +537,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://policyfund.co.kr/",
