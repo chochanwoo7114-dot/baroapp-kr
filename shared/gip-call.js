@@ -61,7 +61,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load(cb) {
     if (KB) return cb();
-    fetch('https://baroapp.kr/shared/call-kb.json?v=54').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
+    fetch('https://baroapp.kr/shared/call-kb.json?v=55').then(function (r) { return r.json(); }).then(function (j) { KB = j; TEL = j.tel || TEL; SMS = j.sms || SMS; cb(); }).catch(function () { cb(); });
   }
   function homeHere() {
     if (!KB) return null; var best = null, bl = 0;
