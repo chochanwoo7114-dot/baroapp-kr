@@ -18,7 +18,7 @@ header h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,40px)}header p{margin:0 auto
 </head><body>
 <header><h1>🐶 매일 웃음 한 컷 🐱</h1><p>강아지·고양이 웃음 쇼츠가 매일 새로 올라옵니다. 출처가 분명한 자유 이용 허락 영상만 골라 세로 쇼츠로 다듬었습니다.</p></header>
 <main class="g" id="g"><p class="empty">쇼츠를 불러오는 중…</p></main>
-<p class="note">영상 출처: Wikimedia Commons의 퍼블릭 도메인·CC0·CC BY·CC BY-SA 영상(각 영상에 촬영자와 라이선스 표기). 원작자 요청 시 즉시 내립니다 · 문의 news@dailypress.co.kr · 운영 국회일보사 GIP</p>
+<p class="note">영상 출처: Wikimedia Commons의 퍼블릭 도메인·CC0·CC BY·CC BY-SA 영상(각 영상에 촬영자와 라이선스 표기). 원작자 요청 시 즉시 내립니다 · 문의 news@dailypress.co.kr · 운영 지팍스(GIPAX)</p>
 <script>
 fetch('index.json?'+Date.now()).then(r=>r.json()).then(d=>{const g=document.getElementById('g');if(!d.items||!d.items.length){g.innerHTML='<p class="empty">첫 쇼츠를 만들고 있습니다. 내일 다시 와 주세요!</p>';return;}
 g.innerHTML=d.items.map(i=>`<article class="c"><video src="${i.file}" controls playsinline preload="metadata" muted loop></video><div><b>${i.hook}</b>${i.at}<small>영상: <a href="${i.src.page}" target="_blank" rel="noopener">${i.src.artist}</a> · ${i.src.license}</small></div></article>`).join('');}).catch(()=>{document.getElementById('g').innerHTML='<p class="empty">잠시 후 다시 시도해 주세요.</p>';});

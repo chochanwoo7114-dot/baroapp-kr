@@ -44,12 +44,12 @@
   function legal() {
     if (!D.body || D.getElementById('gip-legal')) return;
     var t = D.body.textContent || '', L = [].slice.call(D.querySelectorAll('a[href]')), has = function (re) { return D.getElementById('privacy') && /privacy/.test(re.source) || L.some(function (a) { return re.test(a.href + ' ' + a.textContent); }); };
-    var biz = /882-01-04477|868-15-02223/.test(t), pv = has(/privacy|개인정보 ?처리방침/), tm = has(/#terms|\/terms|이용약관/), rf = has(/#refund/), tel = /02-783-3114/.test(t);
+    var biz = /882-01-04477|882-01-04477/.test(t), pv = has(/privacy|개인정보 ?처리방침/), tm = has(/#terms|\/terms|이용약관/), rf = has(/#refund/), tel = /02-783-3114/.test(t);
     if (biz && pv && tm && rf && tel) return;
     var b = D.createElement('div'); b.id = 'gip-legal'; b.setAttribute('role', 'note');
     b.style.cssText = 'box-sizing:border-box;max-width:1120px;margin:14px auto;padding:12px 16px;font:400 14px/1.7 "Noto Sans KR",system-ui,sans-serif;color:#334155;background:#fff;text-align:left;word-break:keep-all;overflow-wrap:anywhere';
     var A = function (u, x) { return '<a href="' + u + '" style="color:#0b3b8c;text-decoration:underline;display:inline-block;min-height:24px;margin-right:12px">' + x + '</a>'; };
-    b.innerHTML = (biz ? '' : '운영 국회일보사, 대표 조찬우, 사업자등록번호 868-15-02223. 상품 판매 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477, 서울 강남구 봉은사로 317, 2층 2426호. ') + '대표전화 ' + A('tel:02-783-3114', '02-783-3114') + '<br>' + (pv ? '' : A('https://www.gipax.kr/#privacy', '개인정보처리방침')) + (tm ? '' : A('https://www.gipax.kr/#terms', '이용약관')) + (rf ? '' : A('https://www.gipax.kr/pay/#refund', '환불 안내')) + A('https://www.gipax.kr/', '지팍스 첫 화면');
+    b.innerHTML = (biz ? '' : '운영 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477. 상품 판매 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477, 서울 강남구 봉은사로 317, 2층 2426호. ') + '대표전화 ' + A('tel:02-783-3114', '02-783-3114') + '<br>' + (pv ? '' : A('https://www.gipax.kr/#privacy', '개인정보처리방침')) + (tm ? '' : A('https://www.gipax.kr/#terms', '이용약관')) + (rf ? '' : A('https://www.gipax.kr/pay/#refund', '환불 안내')) + A('https://www.gipax.kr/', '지팍스 첫 화면');
     var f = D.querySelectorAll('body > footer, footer'); f = f.length ? f[f.length - 1] : null;
     if (f && f.parentNode) f.parentNode.insertBefore(b, f.nextSibling); else D.body.appendChild(b);
   }

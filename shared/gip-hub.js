@@ -269,7 +269,7 @@
     var cta = D.querySelector('#gw-hook .gb'), href = cta ? cta.getAttribute('href') : '#gip-hub', lab = cta ? cta.textContent.replace(/\s*→\s*$/, '') : '무료로 먼저 둘러보기';
     var e = D.createElement('section'); e.id = 'gip-end'; e.setAttribute('aria-label', '시작하기');
     e.innerHTML = '<div class="in"><h2>부담 없이, 무료로 먼저 써 보세요</h2><p>마음에 들 때만 결제하세요. 구독은 해지 언제든, 위약금 없습니다.</p><a class="go" href="' + href + '">' + lab + ' →</a>' +
-      '<div class="tr"><span>운영 국회일보사</span><span>사업자등록번호 868-15-02223</span><span>출판사 신고 제2026-000457호</span><span>대표 조찬우 · 1997년 데일리머니 창간 발행인</span></div><div class="tr" style="margin-top:8px"><span>판매·결제·환불 대행 지팍스(GIPAX)</span><span>대표 조광진</span><span>사업자등록번호 882-01-04477</span><span>사업장 주소 서울 강남구 봉은사로 317, 2층 2426호(논현동, 아모제논현빌딩)</span></div><div class="tr" style="margin-top:8px"><span>대표전화 02-783-3114 / 02-783-5114</span><span>상품개발실 02-782-7114</span><span>제휴·협력 02-783-7373</span><span>소비자 불만 신고 02-783-2999</span><span>해외 협력 02-783-3353</span><span>news@dailypress.co.kr</span></div></div>';
+      '<div class="tr"><span>판매·운영 지팍스(GIPAX)</span><span>대표 조광진</span><span>사업자등록번호 882-01-04477</span><span>사업장 주소 서울 강남구 봉은사로 317, 2층 2426호(논현동, 아모제논현빌딩)</span></div><div class="tr" style="margin-top:8px"><span>대표전화 02-783-3114 / 02-783-5114</span><span>상품개발실 02-782-7114</span><span>제휴·협력 02-783-7373</span><span>소비자 불만 신고 02-783-2999</span><span>해외 협력 02-783-3353</span><span>news@dailypress.co.kr</span></div></div>';
     f.parentNode.insertBefore(e, f);
   }
 
@@ -487,7 +487,7 @@
     var s = D.createElement('section'); s.id = 'gip-sub'; s.setAttribute('aria-label', '소식 받기');
     s.innerHTML = '<div class="sw"><h2>GIP 소식 받기</h2><p>새 기능·무료 자료·행사 소식을 받아 보세요. 원할 때 언제든 끊을 수 있습니다.</p><form novalidate><input type="email" name="email" required placeholder="이메일 주소" autocomplete="email" aria-label="이메일 주소"><input type="tel" name="phone" placeholder="휴대폰(선택, 문자 소식용)" autocomplete="tel" aria-label="휴대폰 번호(선택)"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">소식 받기</button>' +
       '<label><input type="checkbox" name="pv" required> [필수] 개인정보 수집·이용에 동의합니다.</label><label><input type="checkbox" name="ad" required> [필수] GIP의 광고성 정보(이메일·문자) 수신에 동의합니다.</label>' +
-      '<details><summary>수집 내용 보기</summary>수집 항목: 이메일, 휴대폰(선택), 관심 홈 · 목적: GIP 서비스 소식·광고 안내 · 보관: 수신 거부 또는 동의 철회 때까지(2년마다 동의 재확인) · 동의하지 않을 수 있으며, 이 경우 소식을 받을 수 없습니다. 수신 거부: 받은 메일에 「수신거부」 답장 또는 02-783-3114 · 운영: GIP(국회일보사·지팍스)</details><div class="ms" role="status"></div></form></div>';
+      '<details><summary>수집 내용 보기</summary>수집 항목: 이메일, 휴대폰(선택), 관심 홈 · 목적: GIP 서비스 소식·광고 안내 · 보관: 수신 거부 또는 동의 철회 때까지(2년마다 동의 재확인) · 동의하지 않을 수 있으며, 이 경우 소식을 받을 수 없습니다. 수신 거부: 받은 메일에 「수신거부」 답장 또는 02-783-3114 · 운영: 지팍스(GIPAX)</details><div class="ms" role="status"></div></form></div>';
     end.parentNode.insertBefore(s, end);
     var fm = s.querySelector('form'), ms = s.querySelector('.ms');
     fm.addEventListener('submit', function (e) {

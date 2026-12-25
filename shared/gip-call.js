@@ -103,7 +103,7 @@
       if (p && t) return;
       var d = D.createElement('div'); d.id = 'gip-legal';
       d.style.cssText = 'text-align:center;font:500 13px/1.6 "Noto Sans KR",system-ui,sans-serif;color:#475569;padding:14px 12px 18px';
-      d.innerHTML = '<a href="https://www.gipax.kr/#privacy" style="color:inherit">개인정보처리방침</a> · <a href="https://www.gipax.kr/#terms" style="color:inherit">이용약관</a> · 운영 국회일보사 · 판매자 지팍스(GIPAX) · 02-783-3114';
+      d.innerHTML = '<a href="https://www.gipax.kr/#privacy" style="color:inherit">개인정보처리방침</a> · <a href="https://www.gipax.kr/#terms" style="color:inherit">이용약관</a> · 판매·운영 지팍스(GIPAX), 대표 조광진 · 02-783-3114';
       var f = D.querySelector('footer'); (f || D.body).appendChild(d);
     }
     if (D.readyState === 'complete') setTimeout(run, 1500); else W.addEventListener('load', function () { setTimeout(run, 1500); });
