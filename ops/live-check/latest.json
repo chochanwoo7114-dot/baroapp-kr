@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27 06:06 KST",
+ "checkedAt": "2026-12-27 07:12 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -2214,8 +2214,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "2011c9561478",
-    "live": "2011c9561478"
+    "raw": "ed3757d3e4b1",
+    "live": "ed3757d3e4b1"
    },
    "views": [
     {
