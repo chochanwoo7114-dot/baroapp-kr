@@ -634,6 +634,8 @@
     var ft = document.querySelector('body > footer') || document.querySelector('footer'), nv = document.querySelector('nav.gip-family');
     if (ft && ft.parentNode) ft.parentNode.insertBefore(sec, ft); else if (nv && nv.parentNode) nv.parentNode.insertBefore(sec, nv.nextSibling); else document.body.appendChild(sec);
     deskBottom(0);
+    // 2026-12-27 대표 지시: 배너를 줄여 가로 10 × 세로 20, 홈 200곳 모두 노출
+    if (!document.getElementById('gip-desk200-js')) { var d2 = document.createElement('script'); d2.id = 'gip-desk200-js'; d2.src = 'https://baroapp.kr/shared/gip-desk200.js?v=1'; d2.async = true; document.head.appendChild(d2); }
   }
   // 2026-12-18: 안내 데스크 안 — 감사 물풍선·유니콘 성장 지원 띠(40개 홈 공통)
   function deskBalloon(n) {
@@ -888,7 +890,7 @@
     if (!document.getElementById('gip-upg-css')) { var st = document.createElement('style'); st.id = 'gip-upg-css'; st.textContent = '.gip-upg{position:absolute;top:4px;right:4px;z-index:3;background:#DC2626;color:#fff;font:900 10px/1 system-ui,sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}.gip-upg.up{background:#F59E0B;color:#111}'; document.head.appendChild(st); }
     UPG.forEach(function (u) {
       if (u[3] && today > u[3]) return;
-      [].forEach.call(document.querySelectorAll('#gip-qm a, #gbr a, section.gbw-sp a, section.gbw-mob a, #gip-desk a, #gip-famtop a'), function (a) {
+      [].forEach.call(document.querySelectorAll('#gip-qm a, #gbr a, section.gbw-sp a, section.gbw-mob a, #gip-desk .gd-grid a, #gip-famtop a'), function (a) {
         if (a.querySelector('.gip-upg') || key(a.href) !== key('https://' + u[0])) return;
         if (getComputedStyle(a).position === 'static') a.style.position = 'relative';
         var b = document.createElement('span'); b.className = 'gip-upg' + (u[1] === 'UP' ? ' up' : ''); b.textContent = u[1]; b.title = u[2]; a.appendChild(b);
