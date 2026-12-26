@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27 00:33 KST",
+ "checkedAt": "2026-12-27 06:06 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "204dc2723546",
-    "live": "204dc2723546"
+    "raw": "fa8e9b6ba45f",
+    "live": "fa8e9b6ba45f"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "a50a1701576c",
-    "live": "a50a1701576c"
+    "raw": "8b7f11281491",
+    "live": "8b7f11281491"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "a4c2ab2f048c",
-    "live": "a4c2ab2f048c"
+    "raw": "0cf57b986ae7",
+    "live": "0cf57b986ae7"
    },
    "views": [
     {
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "445bc0e2979e",
-    "live": "445bc0e2979e"
+    "raw": "f0b01f23c758",
+    "live": "f0b01f23c758"
    },
    "views": [
     {
