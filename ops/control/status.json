@@ -1,17 +1,17 @@
 {
- "at": "2026-12-26 08:06",
+ "at": "2026-12-26 12:12",
  "repo": "chochanwoo7114-dot/baroapp-kr",
  "items": [
   {
    "name": "GIP AI 홍보 핑 (IndexNow)",
    "file": "gip-ai-ping.yml",
-   "last": "12/25 12:12",
+   "last": "12/26 12:07",
    "state": "정상"
   },
   {
    "name": "GIP 카드뉴스 공장 (데일리머니·경제투데이 → 카드 6장 → 인스타·스레드)",
    "file": "gip-cardnews.yml",
-   "last": "12/26 01:26",
+   "last": "12/26 11:11",
    "state": "정상"
   },
   {
@@ -24,7 +24,7 @@
    "name": "GIP 라이브 크로스체크",
    "file": "gip-live-check.yml",
    "last": "12/26 07:56",
-   "state": "가동 중"
+   "state": "정상"
   },
   {
    "name": "GIP 반려동물 쇼츠 자동 제작",
@@ -41,7 +41,7 @@
   {
    "name": "qa40",
    "file": "qa40.yml",
-   "last": "12/26 02:24",
+   "last": "12/26 11:38",
    "state": "정상"
   }
  ],
