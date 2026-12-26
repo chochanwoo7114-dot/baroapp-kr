@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27 07:12 KST",
+ "checkedAt": "2026-12-27 08:22 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -962,8 +962,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "84b3900e9245",
-    "live": "84b3900e9245"
+    "raw": "3c5eed7d1d12",
+    "live": "3c5eed7d1d12"
    },
    "views": [
     {
@@ -1106,8 +1106,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "cf34e37b1e9f",
-    "live": "cf34e37b1e9f"
+    "raw": "4076d4b51518",
+    "live": "4076d4b51518"
    },
    "views": [
     {
