@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-26 08:16 KST",
+ "checkedAt": "2026-12-26 15:12 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -530,8 +530,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "dbfaed1af034",
-    "live": "dbfaed1af034"
+    "raw": "f17199e6f3b1",
+    "live": "f17199e6f3b1"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "cfea8944e12a",
-    "live": "cfea8944e12a"
+    "raw": "335a27db1458",
+    "live": "335a27db1458"
    },
    "views": [
     {
