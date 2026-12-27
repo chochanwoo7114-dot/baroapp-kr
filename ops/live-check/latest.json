@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-27 23:43 KST",
+ "checkedAt": "2026-12-28 01:32 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 39,
  "total": 49,
  "results": [
   {
@@ -147,11 +147,9 @@
   {
    "url": "https://intelcore.kr/qlens",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "intelcore-kr",
-    "path": "qlens.html",
-    "raw": "5bedf292fede",
-    "live": "5bedf292fede"
+    "path": "qlens.html"
    },
    "views": [
     {
@@ -189,17 +187,17 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gip-reserve",
-    "path": "index.html",
-    "raw": "973ffb50c741",
-    "live": "973ffb50c741"
+    "path": "index.html"
    },
    "views": [
     {
@@ -237,17 +235,17 @@
     "total": 1,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://newsengineai.com/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "newsengineai-com",
-    "path": "index.html",
-    "raw": "c5edec0e66ea",
-    "live": "c5edec0e66ea"
+    "path": "index.html"
    },
    "views": [
     {
@@ -285,8 +283,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
@@ -339,11 +339,9 @@
   {
    "url": "https://baroapp.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "baroapp-kr",
-    "path": "index.html",
-    "raw": "746dc0104670",
-    "live": "746dc0104670"
+    "path": "index.html"
    },
    "views": [
     {
@@ -381,8 +379,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/margin/",
@@ -527,11 +527,9 @@
   {
    "url": "https://policyfund.co.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "policyfund-co-kr",
-    "path": "index.html",
-    "raw": "f17199e6f3b1",
-    "live": "f17199e6f3b1"
+    "path": "index.html"
    },
    "views": [
     {
@@ -569,8 +567,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://intelcore.kr/solo/",
@@ -719,11 +719,9 @@
   {
    "url": "https://www.gipax.kr/agentbuild",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "agentbuild.html",
-    "raw": "09968fe352b5",
-    "live": "09968fe352b5"
+    "path": "agentbuild.html"
    },
    "views": [
     {
@@ -761,8 +759,10 @@
     "total": 18,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/content",
@@ -815,11 +815,9 @@
   {
    "url": "https://www.gipax.kr/creator",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "creator.html",
-    "raw": "b8d4eee11358",
-    "live": "b8d4eee11358"
+    "path": "creator.html"
    },
    "views": [
     {
@@ -867,7 +865,8 @@
    },
    "ok": false,
    "fails": [
-    "390px 가로 넘침"
+    "390px 가로 넘침",
+    "라이브 또는 원본 조회 실패"
    ]
   },
   {
@@ -969,11 +968,9 @@
   {
    "url": "https://www.gipax.kr/kbeauty",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "kbeauty.html",
-    "raw": "3c5eed7d1d12",
-    "live": "3c5eed7d1d12"
+    "path": "kbeauty.html"
    },
    "views": [
     {
@@ -1011,17 +1008,17 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://www.gipax.kr/dub",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "dub.html",
-    "raw": "c11130da243d",
-    "live": "c11130da243d"
+    "path": "dub.html"
    },
    "views": [
     {
@@ -1059,8 +1056,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   },
   {
    "url": "https://matgimai.com/",
@@ -2221,11 +2220,9 @@
   {
    "url": "https://www.fingame.kr/",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "fingame-kr",
-    "path": "index.html",
-    "raw": "ed3757d3e4b1",
-    "live": "ed3757d3e4b1"
+    "path": "index.html"
    },
    "views": [
     {
@@ -2263,8 +2260,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "라이브 또는 원본 조회 실패"
+   ]
   }
  ]
 }
