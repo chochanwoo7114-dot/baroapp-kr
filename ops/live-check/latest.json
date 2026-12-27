@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-28 06:06 KST",
+ "checkedAt": "2026-12-28 07:16 KST",
  "sharedVersion": "1.43",
  "pass": 47,
  "total": 49,
@@ -37,20 +37,27 @@
      "deskRows": 50,
      "rail": 46,
      "saju": false,
-     "overflow": false,
-     "ovEl": [],
+     "overflow": true,
+     "ovEl": [
+      "DIV.gr-s.on r=392",
+      "DIV.gr-box r=392"
+     ],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
      "gaps": [],
      "errors": [],
-     "fails": []
+     "fails": [
+      "가로 넘침"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 가로 넘침"
+   ]
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -512,26 +519,17 @@
      "overflow": false,
      "ovEl": [],
      "title": "정부 지원금 조회: 내가 받을 지원금 3분 무료 진단 | 보조24",
-     "gaps": [
-      [
-       22484,
-       130
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://policyfund.co.kr/",
@@ -587,8 +585,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "2a3b64ed8ef2",
-    "live": "2a3b64ed8ef2"
+    "raw": "a7cbf2fc8d57",
+    "live": "a7cbf2fc8d57"
    },
    "views": [
     {
