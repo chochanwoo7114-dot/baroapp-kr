@@ -202,7 +202,7 @@
     '#gip-book5 .p .t{border-top:1px dashed #cbd5e1;padding-top:6px}#gip-book5 .p .t b{font-size:15px;color:#0F2A4A}#gip-book5 .p .t .dc{color:#B45309}' +
     '#gip-book5 .p a.buy{display:block;text-align:center;background:#0F2A4A;color:#FDE68A;border-radius:8px;padding:10px 0;font-weight:800;font-size:14.5px;text-decoration:none;margin-top:6px}#gip-book5 .p a.buy:hover{background:#163b66}' +
     '#gip-book5 a.more{display:block;width:min(100%,420px);margin:18px auto 0;padding:15px 20px;text-align:center;background:#0F2A4A;color:#fff;border-radius:10px;font-weight:800;font-size:17px;text-decoration:none}#gip-book5 a.more:hover{background:#163b66}#gip-book5 a.more:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}' +
-    '#gip-book5 .ft{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#64748b}' +
+    '#gip-book5 .ft{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#475569}' +
     '@media(max-width:1100px){#gip-book5 .g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
     '@media(max-width:760px){#gip-book5 .g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}#gip-book5 .c{flex:0 0 74%;scroll-snap-align:start}}';
   function won(n) { return n.toLocaleString('ko-KR') + '원'; }
@@ -912,7 +912,7 @@
       '#gip-ai1 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 4px}#gip-ai1 .vs div{border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5}#gip-ai1 .vs .a{background:#f1f5f9;color:#475569}#gip-ai1 .vs .b{background:#fef9e7;border:1px solid #f3d98b}#gip-ai1 .vs b{display:block;font-size:12.5px;margin-bottom:4px}' +
       '#gip-ai1 ol{list-style:none;margin:0;padding:12px 20px;display:grid;gap:8px;counter-reset:p}#gip-ai1 li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}' +
       '#gip-ai1 li:before{content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;background:#0b1f3a;color:#f3d98b;font:800 13px/24px system-ui;text-align:center}#gip-ai1 li span{flex:1;min-width:0}#gip-ai1 li button{flex:none;border:1px solid #0b1f3a;background:#fff;color:#0b1f3a;border-radius:999px;padding:5px 12px;font:800 12.5px "Noto Sans KR",system-ui,sans-serif;cursor:pointer;min-height:32px}' +
-      '#gip-ai1 .rt{margin:0 20px 14px;font-size:14px;color:#334155;line-height:1.6}#gip-ai1 .ft{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 20px 18px}#gip-ai1 .ft a{background:#f3d98b;color:#0b1f3a;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;text-decoration:none}#gip-ai1 .ft small{color:#64748b;font-size:12.5px}' +
+      '#gip-ai1 .rt{margin:0 20px 14px;font-size:14px;color:#334155;line-height:1.6}#gip-ai1 .ft{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 20px 18px;background:transparent}#gip-ai1 .ft a{background:#f3d98b;color:#0b1f3a;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;text-decoration:none}#gip-ai1 .ft small{color:#475569;font-size:12.5px}' +
       '@media(max-width:600px){#gip-ai1 .vs{grid-template-columns:1fr}#gip-ai1 h2{font-size:19px}#gip-ai1 li{flex-wrap:wrap}}@media print{#gip-ai1 li button{display:none}}';
     D.head.appendChild(st);
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
