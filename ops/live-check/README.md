@@ -1,13 +1,13 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-27 15:06 KST
+- 점검 시각: 2026-12-27 16:11 KST
 - 공통 레이어: v1.43
 - 통과: **0 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
-| https://globalinvestpartner.com/ | ❌ | same | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 |
-| https://www.gipax.kr/app/ | ❌ | skip | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 · 390px 빈 간격 3cm 초과 1곳 |
+| https://globalinvestpartner.com/ | ❌ | same | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 · 390px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/app/ | ❌ | skip | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 |
 | https://intelcore.kr/ | ❌ | same | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 |
 | https://intelcore.kr/qlens | ❌ | same | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ❌ | same | 1280px 안내 데스크 배너 0/46 · 1280px 데스크 줄 수 0 · 390px 안내 데스크 배너 0/46 |
