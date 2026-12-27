@@ -178,9 +178,16 @@
   {
    "name": "한류지금",
    "url": "https://www.gipax.kr/kwave/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 64,
+     "name": "휴대폰 11px 미만 글자 5곳 이하",
+     "ok": false,
+     "info": "7"
+    }
+   ]
   },
   {
    "name": "헬로법",
@@ -505,10 +512,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-27 20:25 KST",
+ "at": "2026-12-28 02:08 KST",
  "mode": "live",
- "pass": 7200,
+ "pass": 7199,
  "total": 7200,
- "fail": 0,
+ "fail": 1,
  "missing": []
 }

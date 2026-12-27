@@ -1,6 +1,6 @@
-# GIP 72개 홈 검증 100 — 2026-12-27 20:25 KST (live)
+# GIP 72개 홈 검증 100 — 2026-12-28 02:08 KST (live)
 
-통과 7200/7200 · 실패 0
+통과 7199/7200 · 실패 1
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -29,7 +29,7 @@
 | [맡김](https://matgimai.com/) | 100/100 | - |
 | [GIP 보안관](https://gipguard.kr/) | 100/100 | - |
 | [AI 웹스튜디오](https://bizauto.co.kr/#webmall) | 100/100 | - |
-| [한류지금](https://www.gipax.kr/kwave/) | 100/100 | - |
+| [한류지금](https://www.gipax.kr/kwave/) | 99/100 | 64. 휴대폰 11px 미만 글자 5곳 이하 (7) |
 | [헬로법](https://www.gipax.kr/hellawyer/) | 100/100 | - |
 | [세무도움](https://www.gipax.kr/tax/) | 100/100 | - |
 | [인사도움](https://www.gipax.kr/insa/) | 100/100 | - |
