@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-27 11:46 KST",
+ "updated": "2026-12-27 19:40 KST",
  "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
  "items": [
+  {
+   "kind": "coupang",
+   "title": "히트맨 충전식 25단 온도조절 발열장갑",
+   "price": 144000,
+   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/4936/3c8212bf620ff06f4eb3e5a8862badb2cf8723faa21af6e25db2d75a4ed0.png",
+   "url": "https://link.coupang.com/a/jrjMWZpzl6",
+   "src": "발열 장갑",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울 준비, 장바구니에 담아 둘 것\n히트맨 충전식 25단 온도조절 발열장갑 144,000원\nhttps://link.coupang.com/a/jrjMWZpzl6",
+   "at": "2026-12-27 19:40"
+  },
   {
    "kind": "coupang",
    "title": "핫터치 스마트 발열장갑 3단 온도조절(KC인증)",
@@ -9,8 +19,38 @@
    "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/017b/d780264ea56fe6c1929100a9e4fc8a5b1942600f6c420094553a53443715.png",
    "url": "https://link.coupang.com/a/jrjM97h9Uq",
    "src": "발열 장갑",
-   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n난방비 걱정 덜어 주는 겨울 살림\n핫터치 스마트 발열장갑 3단 온도조절(KC인증) 63,800원\nhttps://link.coupang.com/a/jrjM97h9Uq",
-   "at": "2026-12-27 11:46"
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울 준비, 장바구니에 담아 둘 것\n핫터치 스마트 발열장갑 3단 온도조절(KC인증) 63,800원\nhttps://link.coupang.com/a/jrjM97h9Uq",
+   "at": "2026-12-27 19:40"
+  },
+  {
+   "kind": "coupang",
+   "title": "제주 조생감귤 특품 10kg",
+   "price": 37800,
+   "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a0f8/cc3faf0797950c19b7ca0c57d9b2bd420c7f799d08ef06e8833ba463014e.jpg",
+   "url": "https://link.coupang.com/a/jrjLFRPTXM",
+   "src": "귤",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울 준비, 장바구니에 담아 둘 것\n제주 조생감귤 특품 10kg 37,800원\nhttps://link.coupang.com/a/jrjLFRPTXM",
+   "at": "2026-12-27 19:40"
+  },
+  {
+   "kind": "coupang",
+   "title": "해트케 프레오스 압력이불",
+   "price": 109000,
+   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c575/526eb897d6cfba7bf92540eb66f49c9b7fadbefdd34634114914351b22a7.png",
+   "url": "https://link.coupang.com/a/jrjMqX83CS",
+   "src": "이불",
+   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n난방비 걱정 덜어 주는 겨울 살림\n해트케 프레오스 압력이불 109,000원\nhttps://link.coupang.com/a/jrjMqX83CS",
+   "at": "2026-12-27 19:40"
+  },
+  {
+   "kind": "own",
+   "title": "용돈학교 — 놀이로 배우는 어린이 금융",
+   "price": null,
+   "image": null,
+   "url": "https://kidsmoneyai.com/",
+   "src": null,
+   "kakao": "용돈학교 — 놀이로 배우는 어린이 금융\n우리 아이 첫 용돈 관리, 게임처럼 쉽게 시작해요.\nhttps://kidsmoneyai.com/",
+   "at": "2026-12-27 19:40"
   },
   {
    "kind": "coupang",
@@ -193,16 +233,6 @@
    "at": "2026-12-25 20:00"
   },
   {
-   "kind": "own",
-   "title": "용돈학교 — 놀이로 배우는 어린이 금융",
-   "price": null,
-   "image": null,
-   "url": "https://kidsmoneyai.com/",
-   "src": null,
-   "kakao": "용돈학교 — 놀이로 배우는 어린이 금융\n우리 아이 첫 용돈 관리, 게임처럼 쉽게 시작해요.\nhttps://kidsmoneyai.com/",
-   "at": "2026-12-25 20:00"
-  },
-  {
    "kind": "coupang",
    "title": "손일병 핫팩 100g 60개",
    "price": 36000,
@@ -244,16 +274,6 @@
   },
   {
    "kind": "coupang",
-   "title": "해트케 프레오스 압력이불",
-   "price": 109000,
-   "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c575/526eb897d6cfba7bf92540eb66f49c9b7fadbefdd34634114914351b22a7.png",
-   "url": "https://link.coupang.com/a/jrjMqX83CS",
-   "src": "이불",
-   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울 준비, 장바구니에 담아 둘 것\n해트케 프레오스 압력이불 109,000원\nhttps://link.coupang.com/a/jrjMqX83CS",
-   "at": "2026-12-24 19:52"
-  },
-  {
-   "kind": "coupang",
    "title": "코코베딩 모노 극세사 이불세트(이불+패드+베개커버)",
    "price": 139780,
    "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d65d/e5c9228f5b62443784d6ab7613ce6c01346bd6bfeee8bc00ec278e37ce09.jpg",
@@ -271,16 +291,6 @@
    "src": null,
    "kakao": "투자 대가 104인 교과서 — 무료 공개\n그레이엄부터 버핏·린치·달리오까지 104인의 철학·방법·한계를 한 권씩 정리했습니다.\nhttps://intelcore.kr/masters/",
    "at": "2026-12-24 19:52"
-  },
-  {
-   "kind": "coupang",
-   "title": "히트맨 충전식 25단 온도조절 발열장갑",
-   "price": 144000,
-   "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/4936/3c8212bf620ff06f4eb3e5a8862badb2cf8723faa21af6e25db2d75a4ed0.png",
-   "url": "https://link.coupang.com/a/jrjMWZpzl6",
-   "src": "발열 장갑",
-   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n연말연시 선물로 고민 중이라면\n히트맨 충전식 25단 온도조절 발열장갑 144,000원\nhttps://link.coupang.com/a/jrjMWZpzl6",
-   "at": "2026-12-23 19:48"
   },
   {
    "kind": "own",
@@ -351,16 +361,6 @@
    "src": "보온 텀블러",
    "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n난방비 걱정 덜어 주는 겨울 살림\n테팔 316 스텐 이지 오픈 텀블러 450ml 21,570원\nhttps://link.coupang.com/a/jrjFHI9Dno",
    "at": "2026-12-20 18:42"
-  },
-  {
-   "kind": "coupang",
-   "title": "제주 조생감귤 특품 10kg",
-   "price": 37800,
-   "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a0f8/cc3faf0797950c19b7ca0c57d9b2bd420c7f799d08ef06e8833ba463014e.jpg",
-   "url": "https://link.coupang.com/a/jrjLFRPTXM",
-   "src": "귤",
-   "kakao": "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n추운 출근길에 챙기면 좋은 것\n제주 조생감귤 특품 10kg 37,800원\nhttps://link.coupang.com/a/jrjLFRPTXM",
-   "at": "2026-12-16 08:44"
   },
   {
    "kind": "coupang",
