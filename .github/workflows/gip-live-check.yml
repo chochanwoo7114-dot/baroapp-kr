@@ -41,7 +41,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add ops/live-check/latest.json ops/live-check/README.md || true
           git commit -m "라이브 크로스체크 결과 $(date -u +%F_%H%M) [skip ci]" || exit 0
-          git pull --rebase -q origin main && git push -q origin HEAD:main
+          git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main
       - name: 실패 알림 (이슈)
         if: always()
         env:
