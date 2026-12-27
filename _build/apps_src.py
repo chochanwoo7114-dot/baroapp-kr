@@ -20,7 +20,10 @@ APPS["allowance"] = dict(title="용돈 목표 저금통", desc="갖고 싶은 �
 <div class="row2"><div class="field"><label for="g">가격(원)</label><input id="g" inputmode="numeric" value="150,000"></div>
 <div class="field"><label for="s">지금 모은 돈(원)</label><input id="s" inputmode="numeric" value="20,000"></div></div>
 <div class="field"><label for="w">일주일에 모을 돈(원)</label><input id="w" inputmode="numeric" value="10,000"><small>용돈의 일부를 정해 두면 목표가 빨리 와요.</small></div>
-<div class="result" id="out" aria-live="polite"></div>""", js="""
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row" id="kidAct"><button type="button" class="btn ghost" id="icsBtn">저금하는 날 달력에 넣기(.ics)</button><button type="button" class="btn ghost" id="prtBtn">결과 인쇄·PDF 저장</button></div>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>이 계산의 기준</b> · 남은 돈 ÷ 일주일에 모을 돈을 올림한 주 수입니다. 이자·물가 변화는 넣지 않았습니다(기준일 2026-12-28). 달력 파일은 받은 분의 기기 달력에만 들어가며, 이 앱은 알림을 따로 보내지 않습니다.</p>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 모으는 동안 <a href="/apps/kidsledger/">어린이 용돈기입장</a>에 들어온 돈·쓴 돈을 적고, 돈 공부는 <a href="https://kidsmoneyai.com/" target="_blank" rel="noopener">용돈학교</a>에서 이어 가세요.</p>""", js="""
 var ideas=[['게임기',350000],['자전거',150000],['운동화',90000],['책 5권',75000],['레고',60000]];
 $('ideas').innerHTML=ideas.map(function(x){return '<button type="button" class="chip" data-v="'+x[1]+'">'+x[0]+'</button>'}).join('');
 $('ideas').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('what').value=b.textContent;$('g').value=Number(b.dataset.v).toLocaleString('ko-KR');calc();};
@@ -31,7 +34,14 @@ var wk=Math.ceil(left/W),d=new Date();d.setDate(d.getDate()+wk*7);var pct=Math.r
 o.innerHTML='<div>'+BARO.esc($('what').value)+'까지 남은 돈 '+BARO.won(left)+'</div><div class="big">'+wk+'주 뒤 ('+(d.getMonth()+1)+'월 '+d.getDate()+'일쯤)</div>'+
 '<div style="background:#fff;border-radius:999px;height:16px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#E5B324"></div></div><div>지금 '+pct+'% 모았어요. 일주일에 '+BARO.won(W*1.5)+'씩 모으면 '+Math.ceil(left/(W*1.5))+'주로 줄어요.</div>';
 window._r=BARO.esc($('what').value)+' 목표: '+wk+'주 뒤 달성';}
-['what','g','s','w'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="어린이 금융 교육용 도구입니다. 보호자와 함께 목표와 저축 계획을 세워 보세요.")
+['what','g','s','w'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('prtBtn').onclick=function(){window.print();};
+$('icsBtn').onclick=function(){var G=BARO.num($('g').value),S=BARO.num($('s').value),W=BARO.num($('w').value),left=Math.max(0,G-S);
+if(left===0||W<=0){alert('남은 돈과 일주일에 모을 돈이 있어야 달력 일정을 만들 수 있어요.');return;}
+var wk=Math.min(Math.ceil(left/W),104),d=new Date();d.setDate(d.getDate()+7);function z(n){return(n<10?'0':'')+n}
+var ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()),nm=String($('what').value||'목표').replace(/[\\r\\n,;\\\\]/g,' ').slice(0,30),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BaroApp//allowance//KO','BEGIN:VEVENT','UID:allowance-'+Date.now()+'@baroapp.kr','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ds,'RRULE:FREQ=WEEKLY;COUNT='+wk,'SUMMARY:저금하는 날 — '+nm+' ('+W.toLocaleString('ko-KR')+'원)','DESCRIPTION:바로앱 용돈 목표 저금통에서 만든 일정입니다.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:저금하는 날','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='allowance-goal.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);};""", note="어린이 금융 교육용 도구입니다. 보호자와 함께 목표와 저축 계획을 세워 보세요.")
 
 APPS["avgprice"] = dict(title="물타기 평단 계산기", desc="여러 번 나눠 산 가격과 수량을 넣으면 평균 매수 단가와 현재가 기준 수익률을 계산합니다.", body="""
 <table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">회차</th><th style="text-align:left">산 가격(원)</th><th style="text-align:left">수량(주)</th></tr></thead><tbody></tbody></table>
