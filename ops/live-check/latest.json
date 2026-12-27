@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-27 21:07 KST",
+ "checkedAt": "2026-12-27 23:43 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -818,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "1d00bfdfab3f",
-    "live": "1d00bfdfab3f"
+    "raw": "b8d4eee11358",
+    "live": "b8d4eee11358"
    },
    "views": [
     {
@@ -845,20 +845,30 @@
      "deskRows": 50,
      "rail": 46,
      "saju": false,
-     "overflow": false,
-     "ovEl": [],
+     "overflow": true,
+     "ovEl": [
+      "DIV.rq-menu r=402",
+      "LABEL.rq-it r=402",
+      "LABEL.rq-it r=402",
+      "LABEL.rq-it r=402",
+      "LABEL.rq-it r=402"
+     ],
      "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
      "gaps": [],
      "errors": [],
-     "fails": []
+     "fails": [
+      "가로 넘침"
+     ]
     }
    ],
    "menu": {
-    "total": 20,
+    "total": 21,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 가로 넘침"
+   ]
   },
   {
    "url": "https://www.gipax.kr/meditour",
