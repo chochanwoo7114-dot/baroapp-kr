@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-28 07:16 KST",
+ "checkedAt": "2026-12-28 08:33 KST",
  "sharedVersion": "1.43",
- "pass": 47,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "8a8c6e3a8395",
-    "live": "8a8c6e3a8395"
+    "raw": "548f87ec7e3b",
+    "live": "548f87ec7e3b"
    },
    "views": [
     {
@@ -37,27 +37,20 @@
      "deskRows": 50,
      "rail": 46,
      "saju": false,
-     "overflow": true,
-     "ovEl": [
-      "DIV.gr-s.on r=392",
-      "DIV.gr-box r=392"
-     ],
+     "overflow": false,
+     "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -777,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "52e7ce5d5bdc",
-    "live": "52e7ce5d5bdc"
+    "raw": "f17ebe08644a",
+    "live": "f17ebe08644a"
    },
    "views": [
     {
@@ -825,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "fa51a3d33ead",
-    "live": "fa51a3d33ead"
+    "raw": "4b48835c4a4c",
+    "live": "4b48835c4a4c"
    },
    "views": [
     {
@@ -852,30 +845,20 @@
      "deskRows": 50,
      "rail": 46,
      "saju": false,
-     "overflow": true,
-     "ovEl": [
-      "DIV.rq-menu r=402",
-      "LABEL.rq-it r=402",
-      "LABEL.rq-it r=402",
-      "LABEL.rq-it r=402",
-      "LABEL.rq-it r=402"
-     ],
+     "overflow": false,
+     "ovEl": [],
      "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
      "gaps": [],
      "errors": [],
-     "fails": [
-      "가로 넘침"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 21,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 가로 넘침"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/meditour",
@@ -1027,8 +1010,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "c11130da243d",
-    "live": "c11130da243d"
+    "raw": "414c584ceeee",
+    "live": "414c584ceeee"
    },
    "views": [
     {
