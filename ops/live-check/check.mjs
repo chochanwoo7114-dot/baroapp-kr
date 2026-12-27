@@ -35,6 +35,7 @@ const GAP = 113; // 3cm
 // 2026-12-24: 12-23 공통 보정(gip-shared.js base100)이 멈춘 홈(삶의 신호)으로 가는 링크를 다른 홈 화면에서 지움 → 배너 칸 수에서 제외(전 홈 '46/47' 오탐 정리)
 const HIDDEN = ['https://www.gipax.kr/lifesignal/'];
 const FAMN = URLS.filter(u => !/gipax\.kr\/growth\//.test(u) && !EXTRA.includes(u) && !HIDDEN.includes(u)).length; // 패밀리 홈 수(모멘텀 안내 칸 제외)
+const DESKN = 200;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 12);
 
 async function getText(u) { try { const r = await fetch(u, { headers: { 'cache-control': 'no-cache' } }); return r.ok ? await r.text() : null; } catch { return null; } }
@@ -84,7 +85,7 @@ async function view(browser, u, w) {
   await pg.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
   await pg.waitForTimeout(1500);
   const r = await pg.evaluate(() => {
-    const d = document.getElementById('gip-desk'), g = d ? d.querySelectorAll('.gd-grid li') : [];
+    const d = document.getElementById('gip-desk'), g = d ? d.querySelectorAll('.d2 li') : [];
     const rows = new Set([...g].map(l => Math.round(l.getBoundingClientRect().top))).size;
     const rail = document.getElementById('gbr');
     return { shared: window.__gipShared || null, desk: g.length, deskRows: rows, rail: rail ? rail.querySelectorAll('li').length : 0,
@@ -104,8 +105,9 @@ async function view(browser, u, w) {
   if (errs.length) fails.push('스크립트 오류 ' + errs.length);
   // 2026-12-19: 32개 홈 + 맨 앞 GIP 모멘텀 배너 1칸(자기 홈 제외 31 + 1 = 32, 패밀리 밖 페이지는 33). 삶의 신호 빨간 박스는 폐지
   // 2026-12-20: 패밀리 수가 늘어도(32→39) 오탐이 안 나도록 공용 FAM 목록 길이로 판정(자기 홈 제외 N-1 + 모멘텀 1 = N, 패밀리 밖 페이지 N+1)
-  if (r.desk < FAMN || r.desk > FAMN + 1) fails.push('안내 데스크 배너 ' + r.desk + '/' + FAMN);
-  if (w >= 1100 && (r.deskRows < 3 || r.deskRows > 8)) fails.push('데스크 줄 수 ' + r.deskRows);
+  // 2026-12-27: 안내 데스크가 홈 200칸(gip-desk200.js, 가로 10 세로 20)으로 바뀜 — 옛 칸 수(패밀리 수)로 재던 전 홈 '0/46' 오탐 정리
+  if (r.desk < DESKN) fails.push('안내 데스크 배너 ' + r.desk + '/' + DESKN);
+  if (w >= 1100 && (r.deskRows < 15 || r.deskRows > 25)) fails.push('데스크 줄 수 ' + r.deskRows);
   if (r.rail < FAMN || r.rail > FAMN + 1) fails.push('우측 레일 ' + r.rail + '/' + FAMN);
   if (r.overflow) fails.push('가로 넘침');
   if (gp.length) fails.push('빈 간격 3cm 초과 ' + gp.length + '곳');
