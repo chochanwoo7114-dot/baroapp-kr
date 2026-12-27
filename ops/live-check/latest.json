@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-28 03:53 KST",
+ "checkedAt": "2026-12-28 06:06 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 47,
  "total": 49,
  "results": [
   {
@@ -512,17 +512,26 @@
      "overflow": false,
      "ovEl": [],
      "title": "정부 지원금 조회: 내가 받을 지원금 3분 무료 진단 | 보조24",
-     "gaps": [],
+     "gaps": [
+      [
+       22484,
+       130
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://policyfund.co.kr/",
@@ -674,8 +683,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "8b7f11281491",
-    "live": "8b7f11281491"
+    "raw": "e7abb9c545f4",
+    "live": "e7abb9c545f4"
    },
    "views": [
     {
@@ -722,8 +731,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "09968fe352b5",
-    "live": "09968fe352b5"
+    "raw": "d75bcae45c5f",
+    "live": "d75bcae45c5f"
    },
    "views": [
     {
@@ -770,8 +779,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "0cf57b986ae7",
-    "live": "0cf57b986ae7"
+    "raw": "52e7ce5d5bdc",
+    "live": "52e7ce5d5bdc"
    },
    "views": [
     {
@@ -818,8 +827,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "b8d4eee11358",
-    "live": "b8d4eee11358"
+    "raw": "fa51a3d33ead",
+    "live": "fa51a3d33ead"
    },
    "views": [
     {
