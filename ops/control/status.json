@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28 19:00",
+ "at": "2026-12-29 05:57",
  "repo": "chochanwoo7114-dot/baroapp-kr",
  "items": [
   {
@@ -11,19 +11,19 @@
   {
    "name": "GIP 카드뉴스 공장 (데일리머니·경제투데이 → 카드 6장 → 인스타·스레드)",
    "file": "gip-cardnews.yml",
-   "last": "12/28 11:00",
+   "last": "12/29 04:56",
    "state": "정상"
   },
   {
    "name": "자동 복구 — 고장 난 화면을 마지막 정상본으로",
    "file": "gip-heal.yml",
-   "last": "12/28 18:58",
+   "last": "12/29 05:48",
    "state": "정상"
   },
   {
    "name": "GIP 라이브 크로스체크",
    "file": "gip-live-check.yml",
-   "last": "12/28 18:43",
+   "last": "12/29 05:48",
    "state": "가동 중"
   },
   {
@@ -35,13 +35,13 @@
   {
    "name": "GIP 판매 엔진 (쿠팡·Threads·Instagram·카톡 딜 페이지)",
    "file": "gip-sales-engine.yml",
-   "last": "12/28 12:11",
+   "last": "12/28 21:19",
    "state": "정상"
   },
   {
    "name": "qa40",
    "file": "qa40.yml",
-   "last": "12/28 11:22",
+   "last": "12/28 22:39",
    "state": "정상"
   }
  ],
