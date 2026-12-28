@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-28 19:02 KST",
+ "checkedAt": "2026-12-28 19:28 KST",
  "sharedVersion": "1.43",
  "pass": 48,
  "total": 49,
@@ -683,8 +683,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "258fd07a158c",
-    "live": "258fd07a158c"
+    "raw": "609129180656",
+    "live": "609129180656"
    },
    "views": [
     {
@@ -923,8 +923,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "024629c3d1dd",
-    "live": "024629c3d1dd"
+    "raw": "30705d7dee17",
+    "live": "30705d7dee17"
    },
    "views": [
     {
@@ -959,7 +959,7 @@
     }
    ],
    "menu": {
-    "total": 16,
+    "total": 17,
     "bad": []
    },
    "ok": true,
