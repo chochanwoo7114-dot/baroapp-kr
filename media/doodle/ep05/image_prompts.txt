@@ -1,0 +1,23 @@
+[장면 1] 새 직원과 악수하며 머리 위에 물음표가 뜬 사장님 막대 인간
+PROMPT: stick figure shop owner shaking hands with a new employee, question mark above head, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 다음 달 15일에 동그라미 친 달력을 가리키는 막대 인간
+PROMPT: calendar page with the 15th of next month circled, stick figure pointing, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 서류 더미에 파묻힌 막대 인간과 똑딱이는 시계
+PROMPT: stick figure buried under a pile of paperwork, clock ticking, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 수습 명찰을 단 직원과 체크리스트를 든 사장님 막대 인간
+PROMPT: stick figure with a trainee badge, owner holding a checklist, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 말일에 표시하고 다음 달로 화살표가 넘어가는 달력
+PROMPT: calendar with the last day of month marked, arrow jumping to next month, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 문 앞에서 손 흔들며 떠나는 직원과 우편함에서 날아드는 고지서
+PROMPT: stick figure waving goodbye at the door, bills flying in from the mailbox, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 직원 몫·회사 몫 두 병에 동전이 나눠 들어가는 장면
+PROMPT: two jars labeled employee share and company share, coins dropping into both, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고
+PROMPT: happy stick figure waving, next episode sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical

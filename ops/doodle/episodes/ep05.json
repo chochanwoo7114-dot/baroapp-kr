@@ -1,0 +1,73 @@
+{
+ "no": 5,
+ "title": "직원 4대보험 신고, 놓치기 쉬운 순간 3가지",
+ "thumb": [
+  "4대보험 신고",
+  "언제까지?"
+ ],
+ "thumb_sub": "사장님 필수 3가지",
+ "who": "직원 1~49명 회사·가게 사장님, 처음 직원을 뽑은 1인 사업자",
+ "why": "\"신고 기한이 언제였지?\" 불안 + 놓치기 쉬운 순간 3가지와 오늘 할 일 하나",
+ "jar_labels": [
+  "① 직원 몫",
+  "② 회사 몫"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "4대보험 신고 언제까지?",
+   "line": "직원 뽑고 4대보험 신고, 언제까지인지 아세요? 놓치기 쉬운 순간은 딱 3가지입니다.",
+   "prompt_en": "stick figure shop owner shaking hands with a new employee, question mark above head",
+   "prompt_ko": "새 직원과 악수하며 머리 위에 물음표가 뜬 사장님 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "입사한 달의 다음 달 15일",
+   "line": "4대보험 취득 신고는 보통 입사한 달의 다음 달 15일까지입니다. 내 사업장 기준은 공단 안내로 확인하세요.",
+   "prompt_en": "calendar page with the 15th of next month circled, stick figure pointing",
+   "prompt_ko": "다음 달 15일에 동그라미 친 달력을 가리키는 막대 인간"
+  },
+  {
+   "kind": "sub2",
+   "label": "바쁠 때 꼭 밀려요",
+   "line": "문제는 바쁠 때 밀린다는 것. 늦게 신고하면 보험료를 한꺼번에 내거나 과태료가 붙을 수 있습니다.",
+   "prompt_en": "stick figure buried under a pile of paperwork, clock ticking",
+   "prompt_ko": "서류 더미에 파묻힌 막대 인간과 똑딱이는 시계"
+  },
+  {
+   "kind": "list",
+   "label": "① 수습이라 나중에?",
+   "line": "첫째, 수습이니까 나중에 하자는 순간. 수습 기간이라도 신고 대상일 수 있으니 입사 때 바로 확인하세요.",
+   "prompt_en": "stick figure with a trainee badge, owner holding a checklist",
+   "prompt_ko": "수습 명찰을 단 직원과 체크리스트를 든 사장님 막대 인간"
+  },
+  {
+   "kind": "cal",
+   "label": "② 월말 입사 헷갈림",
+   "line": "둘째, 월말에 들어온 직원. 며칠 차이로 기한 달이 바뀌니, 입사일을 달력에 바로 적어 두세요.",
+   "prompt_en": "calendar with the last day of month marked, arrow jumping to next month",
+   "prompt_ko": "말일에 표시하고 다음 달로 화살표가 넘어가는 달력"
+  },
+  {
+   "kind": "fly",
+   "label": "③ 퇴사자 상실 신고",
+   "line": "셋째, 직원이 그만둔 뒤 상실 신고를 잊는 순간. 그대로 두면 보험료 고지가 계속 나올 수 있습니다.",
+   "prompt_en": "stick figure waving goodbye at the door, bills flying in from the mailbox",
+   "prompt_ko": "문 앞에서 손 흔들며 떠나는 직원과 우편함에서 날아드는 고지서"
+  },
+  {
+   "kind": "jars",
+   "label": "보험료는 두 몫 떼어 두기",
+   "line": "4대보험료는 직원 몫과 회사 몫이 함께 나갑니다. 월급 날에 두 몫을 미리 따로 떼어 두세요.",
+   "prompt_en": "two jars labeled employee share and company share, coins dropping into both",
+   "prompt_ko": "직원 몫·회사 몫 두 병에 동전이 나눠 들어가는 장면"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 입퇴사 명단",
+   "line": "오늘은 하나만 해 보세요. 이번 달 입사·퇴사 직원 명단 적기. 다음 편은 경제 뉴스 풀이, 환율이 오르면 내 지갑엔 무슨 일이? 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy stick figure waving, next episode sign",
+   "prompt_ko": "활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고"
+  }
+ ]
+}
