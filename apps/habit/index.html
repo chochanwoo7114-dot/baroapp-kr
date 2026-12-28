@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>습관 체크 달력(습관 트래커) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="만들고 싶은 습관을 최대 5개 적고, 이번 달 달력에서 한 날을 눌러 체크하면 습관별 달성률과 지금 이어지는 연속 일수를 보여 줍니다. 가입 없이 이 기기에 저장돼요.">
+<link rel="canonical" href="https://baroapp.kr/apps/habit/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="습관 체크 달력(습관 트래커) — 설치 없이 바로"><meta property="og:description" content="만들고 싶은 습관을 최대 5개 적고, 이번 달 달력에서 한 날을 눌러 체크하면 습관별 달성률과 지금 이어지는 연속 일수를 보여 줍니다. 가입 없이 이 기기에 저장돼요."><meta property="og:url" content="https://baroapp.kr/apps/habit/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "습관 체크 달력(습관 트래커) — 바로앱", "url": "https://baroapp.kr/apps/habit/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="habit">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>습관 체크 달력(습관 트래커)</h1><p>만들고 싶은 습관을 최대 5개 적고, 이번 달 달력에서 한 날을 눌러 체크하면 습관별 달성률과 지금 이어지는 연속 일수를 보여 줍니다. 가입 없이 이 기기에 저장돼요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="hs">습관(한 줄에 하나, 최대 5개)</label><textarea id="hs" rows="3" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">물 8잔 마시기
+30분 걷기
+책 10쪽 읽기</textarea></div>
+<div id="grid" style="overflow-x:auto;max-width:100%"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">체크 기록은 이 기기 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 연속 일수는 오늘을 아직 체크하지 않았다면 어제까지로 셉니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var K='baro_habit_v1',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){S={};}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var now=new Date(),Y=now.getFullYear(),Mo=now.getMonth(),T=now.getDate(),DN=new Date(Y,Mo+1,0).getDate(),PFX=Y+'-'+(Mo+1)+'-';
+if(S._h)$('hs').value=S._h;
+function hab(){return $('hs').value.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,5)}
+function on(h,d){return !!(S[h]&&S[h][PFX+d])}
+function render(){var H=hab(),g='<table style="border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;padding:4px">습관</th>';
+ for(var d=1;d<=DN;d++)g+='<th style="padding:2px;min-width:26px;'+(d===T?'color:#B91C1C':'')+'">'+d+'</th>';g+='</tr>';
+ H.forEach(function(h,hi){g+='<tr><td style="padding:4px;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis">'+BARO.esc(h)+'</td>';for(var d=1;d<=DN;d++){var c=on(h,d);g+='<td style="padding:2px"><button type="button" data-h="'+hi+'" data-d="'+d+'" aria-label="'+BARO.esc(h)+' '+d+'일" '+(d>T?'disabled ':'')+'style="width:24px;height:24px;border-radius:6px;border:1.5px solid #cfd6e4;cursor:pointer;background:'+(c?'#0F766E':'#fff')+';color:#fff;padding:0">'+(c?'✓':'')+'</button></td>';}g+='</tr>';});
+ $('grid').innerHTML=g+'</table>';
+ var rows='',sum=0,best=null;H.forEach(function(h){var n=0;for(var d=1;d<=T;d++)if(on(h,d))n++;var st=0;for(var d2=T;d2>=1;d2--){if(on(h,d2))st++;else if(d2===T)continue;else break;}var p=Math.round(n/T*100);sum+=p;if(!best||st>best[1])best=[h,st];rows+='<tr><td>'+BARO.esc(h)+'</td><td>'+n+'/'+T+'일 ('+p+'%)</td><td>'+st+'일</td></tr>';});
+ var avg=H.length?Math.round(sum/H.length):0;
+ $('out').innerHTML='<div>'+(Mo+1)+'월 '+T+'일까지 평균 달성률</div><div class="big">'+avg+'%</div>'+(best&&best[1]?'<div>가장 길게 잇는 습관: '+BARO.esc(best[0])+' '+best[1]+'일 연속</div>':'<div>오늘 한 습관을 눌러 첫 체크를 해 보세요.</div>')+
+ '<table><tr><th>습관</th><th>이번 달</th><th>연속</th></tr>'+rows+'</table><p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 집중 시간을 늘리려면 <a href="/apps/pomodoro/">뽀모도로 집중 타이머</a>, 하루 할 일은 <a href="/apps/kanban/">칸반 보드</a>에 정리하세요.</p>';
+ window._r=(Mo+1)+'월 습관 달성률 '+avg+'%'+(best&&best[1]?' · '+best[0]+' '+best[1]+'일 연속':'');}
+$('grid').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var h=hab()[+b.dataset.h],k=PFX+b.dataset.d;S[h]=S[h]||{};if(S[h][k])delete S[h][k];else S[h][k]=1;save();render();};
+$('hs').addEventListener('input',function(){S._h=$('hs').value;save();render();});render();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 습관 체크 달력(습관 트래커) https://baroapp.kr/apps/habit/');};
+$('shareBtn').onclick=function(){BARO.share('습관 체크 달력(습관 트래커) — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

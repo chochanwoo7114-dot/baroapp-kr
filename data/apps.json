@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "apps": [
   {
    "id": "compound",
@@ -3629,6 +3629,174 @@
    "path": "/apps/gongmun/",
    "added": "2026-12-24",
    "batch": 24
+  },
+  {
+   "id": "ipo",
+   "name": "공모주 청약 계산기(증거금·예상 배정)",
+   "tagline": "증거금과 받을 수 있는 주식 수를 청약 전에",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "qlens",
+    "stockradar"
+   ],
+   "hook": "한국 공모주 균등·비례 배정 방식과 증거금률·청약 수수료를 그대로 넣어 ‘몇 % 확률로 1주’까지 보여 줌",
+   "proof": "공모주 청약 일정·계산 앱이 금융 분야 상위권에 여럿 있고 ‘공모주 균등배정 계산’은 청약 때마다 검색이 몰리는 키워드",
+   "path": "/apps/ipo/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "parking",
+   "name": "파킹통장 이자 계산기(하루 이자·한도 초과분)",
+   "tagline": "하루 이자와 우대 한도 초과분까지 세후로",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "intelcore",
+    "fingame"
+   ],
+   "hook": "우대 금리 한도까지와 초과분 금리를 나눠 계산하고 일반·비과세·세금우대 세율을 고를 수 있음",
+   "proof": "파킹통장 금리 비교·이자 계산은 금융 앱 상위권 은행·비교 앱의 핵심 기능이고 매일 이자 확인 수요가 큼",
+   "path": "/apps/parking/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "fairprice",
+   "name": "적정주가 계산기(PER·PBR)",
+   "tagline": "EPS·BPS와 비교 배수로 적정주가 연습",
+   "floor": "1F",
+   "cat": "finance",
+   "links": [
+    "qlens",
+    "intelcore",
+    "stockradar"
+   ],
+   "hook": "PER·PBR 두 방식을 한 화면에서 비교하고 지금 주가 기준 PER·PBR·ROE까지 한국 원 단위로 보여 줌",
+   "proof": "‘적정주가 계산’은 주식 커뮤니티에서 꾸준히 검색되고 주식 분석 앱(증권사·리포트 앱)이 금융 분야 상위권",
+   "path": "/apps/fairprice/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "kanban",
+   "name": "칸반 보드(할 일 보드)",
+   "tagline": "할 일 → 하는 중 → 끝, 가입 없이 바로",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "bizauto",
+    "agentops",
+    "matgimai"
+   ],
+   "hook": "로그인 없이 이 기기에 저장되고 진행률과 목록을 한국어 글로 복사해 보고에 바로 붙일 수 있음",
+   "proof": "Trello·Notion 같은 칸반형 할 일 앱이 생산성 분야 상위 20위에 여럿 있는 검증된 유형",
+   "path": "/apps/kanban/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "habit",
+   "name": "습관 체크 달력(습관 트래커)",
+   "tagline": "이번 달 달력에 체크하고 연속 일수 보기",
+   "floor": "2F",
+   "cat": "ai",
+   "links": [
+    "matgimai",
+    "solo"
+   ],
+   "hook": "가입·앱 설치 없이 한 달 달력 한 장에 최대 5개 습관을 체크하고 달성률·연속 일수를 바로 계산",
+   "proof": "습관 트래커(Habit Tracker) 앱은 건강·생산성 분야 상위 20위에 꾸준히 여럿 오르고 유료 구독으로 팔리는 유형",
+   "path": "/apps/habit/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "nocrop",
+   "name": "사진 안 자르고 정사각형 만들기(여백 넣기)",
+   "tagline": "사진 그대로, 인스타 비율에 여백만",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "lens",
+    "content",
+    "crew"
+   ],
+   "hook": "앱 설치·워터마크 없이 브라우저 안에서 1:1·4:5·9:16·16:9 여백 이미지를 만들고 원본은 서버로 보내지 않음",
+   "proof": "‘노크롭’ 계열(InstaSize·Whitagram 등) 앱이 사진·비디오 분야 상위권에 오랫동안 머문 검증된 유형",
+   "path": "/apps/nocrop/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "timecode",
+   "name": "타임코드 계산기(더하기·빼기·프레임 환산)",
+   "tagline": "영상 길이를 프레임까지 정확히 더하고 빼기",
+   "floor": "3F",
+   "cat": "media",
+   "links": [
+    "content",
+    "creator",
+    "crew"
+   ],
+   "hook": "시:분:초:프레임을 한 줄씩 적고 -로 빼는 한국어 입력 방식, 24·25·30·60fps와 누적 표를 함께 보여 줌",
+   "proof": "타임코드 계산기 앱은 영상 편집자용 유료 앱으로 사진·비디오 분야에 여럿 있고 편집 실무에서 매일 쓰임",
+   "path": "/apps/timecode/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "swot",
+   "name": "SWOT 분석표 만들기(전략 4칸 포함)",
+   "tagline": "강점·약점·기회·위협과 SO·ST·WO·WT 질문까지",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "solo",
+    "aitx"
+   ],
+   "hook": "한국 정부지원사업·사업계획서 서식에 옮기기 쉽게 4칸 표와 교차 전략 질문을 함께 만들어 인쇄·PDF 저장",
+   "proof": "SWOT·비즈니스 캔버스 템플릿은 비즈니스 분야 문서 앱·템플릿 마켓에서 꾸준히 팔리고 창업 서류마다 요구되는 항목",
+   "path": "/apps/swot/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "cashcount",
+   "name": "매장 시재 정산 계산기(돈 세기)",
+   "tagline": "마감 현금 합계와 과부족·입금액을 한 번에",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "bizauto",
+    "solo",
+    "niche"
+   ],
+   "hook": "5만·1만·5천·1천 원 지폐와 500·100·50·10원 동전 등 한국 권종 그대로, 준비금·포스 현금 매출로 과부족 계산",
+   "proof": "돈 세기(Money Counter)·시재 관리 앱이 비즈니스·금융 분야에 여럿 있고 자영업자가 매일 마감 때 쓰는 일",
+   "path": "/apps/cashcount/",
+   "added": "2026-12-28",
+   "batch": 25
+  },
+  {
+   "id": "dilution",
+   "name": "투자 유치 지분 희석 계산기",
+   "tagline": "투자 뒤 내 지분율과 포스트머니 계산",
+   "floor": "4F",
+   "cat": "biz",
+   "links": [
+    "policyfund",
+    "mediair",
+    "saas"
+   ],
+   "hook": "프리머니·투자금을 원 단위로 넣으면 신주 발행가·신주 수·투자 후 지분율을 한국어로 정리",
+   "proof": "캡 테이블·지분 희석 계산기(Carta 등)는 스타트업이 돈을 내고 쓰는 검증된 도구이고 투자 유치 때마다 검색됨",
+   "path": "/apps/dilution/",
+   "added": "2026-12-28",
+   "batch": 25
   }
  ]
 }

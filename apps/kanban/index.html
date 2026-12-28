@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>칸반 보드(할 일 보드) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="할 일을 카드로 적어 ‘할 일 → 하는 중 → 끝’ 세 칸으로 옮기며 진행 상황을 한눈에 보는 칸반 보드입니다. 가입 없이 이 기기에 저장되고, 진행률과 목록을 글로 복사할 수 있어요.">
+<link rel="canonical" href="https://baroapp.kr/apps/kanban/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="칸반 보드(할 일 보드) — 설치 없이 바로"><meta property="og:description" content="할 일을 카드로 적어 ‘할 일 → 하는 중 → 끝’ 세 칸으로 옮기며 진행 상황을 한눈에 보는 칸반 보드입니다. 가입 없이 이 기기에 저장되고, 진행률과 목록을 글로 복사할 수 있어요."><meta property="og:url" content="https://baroapp.kr/apps/kanban/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "칸반 보드(할 일 보드) — 바로앱", "url": "https://baroapp.kr/apps/kanban/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="kanban">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-2F">2층 AI·업무 자동화</a></div><h1>칸반 보드(할 일 보드)</h1><p>할 일을 카드로 적어 ‘할 일 → 하는 중 → 끝’ 세 칸으로 옮기며 진행 상황을 한눈에 보는 칸반 보드입니다. 가입 없이 이 기기에 저장되고, 진행률과 목록을 글로 복사할 수 있어요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="nt">새 카드</label><input id="nt" placeholder="예: 견적서 보내기" maxlength="80"></div>
+<div class="field"><label for="nc">넣을 칸</label><select id="nc"><option value="0">할 일</option><option value="1">하는 중</option><option value="2">끝</option></select></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="add">카드 추가</button><button type="button" class="btn ghost" id="clr">끝난 카드 비우기</button></div>
+<div id="board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">카드는 이 기기 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 브라우저 기록을 지우면 함께 지워질 수 있으니 중요한 목록은 ‘결과 복사’로 따로 보관하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var K='baro_kanban_v1',N=['할 일','하는 중','끝'],S=null;
+try{S=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
+if(!S||!S.c)S={c:[[{t:'이번 주 할 일 적기'},{t:'견적서 보내기'}],[{t:'보도자료 초안 쓰기'}],[{t:'회의 안건 정리'}]]};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function render(){var h='';S.c.forEach(function(col,ci){h+='<div style="background:#f3f5f9;border-radius:12px;padding:10px;min-width:0"><b>'+N[ci]+' ('+col.length+')</b>';
+ col.forEach(function(it,ii){h+='<div style="background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);word-break:break-all">'+BARO.esc(it.t)+'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+
+ (ci>0?'<button type="button" class="chip" data-a="l" data-c="'+ci+'" data-i="'+ii+'" aria-label="왼쪽 칸으로">←</button>':'')+(ci<2?'<button type="button" class="chip" data-a="r" data-c="'+ci+'" data-i="'+ii+'" aria-label="오른쪽 칸으로">→</button>':'')+
+ '<button type="button" class="chip" data-a="x" data-c="'+ci+'" data-i="'+ii+'" aria-label="삭제">삭제</button></div></div>';});h+='</div>';});
+ $('board').innerHTML=h;var a=S.c[0].length,b=S.c[1].length,d=S.c[2].length,t=a+b+d,p=t?Math.round(d/t*100):0;
+ $('out').innerHTML='<div>진행률</div><div class="big">'+p+'% 완료</div><div>할 일 '+a+' · 하는 중 '+b+' · 끝 '+d+' (전체 '+t+'개)</div><div style="background:#fff;border-radius:999px;height:12px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+p+'%;background:#0F766E"></div></div>'+
+ '<p style="margin:6px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 급한 일부터 고르려면 <a href="/apps/priority/">할 일 우선순위 정리</a>, 한 주를 정리하려면 <a href="/apps/weekly/">주간 업무 보고 만들기</a>를 쓰세요.</p>';
+ window._r='칸반 진행률 '+p+'% (할 일 '+a+' · 하는 중 '+b+' · 끝 '+d+')\n'+S.c.map(function(col,ci){return '['+N[ci]+'] '+col.map(function(x){return x.t}).join(', ')}).join('\n');}
+$('board').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=+b.dataset.c,i=+b.dataset.i,it=S.c[c].splice(i,1)[0];if(b.dataset.a==='l')S.c[c-1].push(it);else if(b.dataset.a==='r')S.c[c+1].push(it);save();render();};
+$('add').onclick=function(){var t=$('nt').value.trim();if(!t){$('nt').focus();return;}S.c[+$('nc').value].push({t:t.slice(0,80)});$('nt').value='';save();render();};
+$('nt').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('add').click();}});
+$('clr').onclick=function(){S.c[2]=[];save();render();};render();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 칸반 보드(할 일 보드) https://baroapp.kr/apps/kanban/');};
+$('shareBtn').onclick=function(){BARO.share('칸반 보드(할 일 보드) — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

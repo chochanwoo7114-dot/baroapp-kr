@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>적정주가 계산기(PER·PBR) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="주당순이익(EPS)과 주당순자산(BPS), 비교할 PER·PBR 배수와 지금 주가를 넣으면 두 방식으로 구한 적정주가와 지금 주가와의 차이, ROE를 한 번에 보여 줍니다. 숫자로 주식 읽는 법을 연습하는 교육용 도구예요.">
+<link rel="canonical" href="https://baroapp.kr/apps/fairprice/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="적정주가 계산기(PER·PBR) — 설치 없이 바로"><meta property="og:description" content="주당순이익(EPS)과 주당순자산(BPS), 비교할 PER·PBR 배수와 지금 주가를 넣으면 두 방식으로 구한 적정주가와 지금 주가와의 차이, ROE를 한 번에 보여 줍니다. 숫자로 주식 읽는 법을 연습하는 교육용 도구예요."><meta property="og:url" content="https://baroapp.kr/apps/fairprice/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "적정주가 계산기(PER·PBR) — 바로앱", "url": "https://baroapp.kr/apps/fairprice/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="fairprice">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>적정주가 계산기(PER·PBR)</h1><p>주당순이익(EPS)과 주당순자산(BPS), 비교할 PER·PBR 배수와 지금 주가를 넣으면 두 방식으로 구한 적정주가와 지금 주가와의 차이, ROE를 한 번에 보여 줍니다. 숫자로 주식 읽는 법을 연습하는 교육용 도구예요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="eps">주당순이익 EPS(원)</label><input id="eps" inputmode="numeric" value="5,000"></div>
+<div class="field"><label for="per">비교 PER(배)</label><input id="per" inputmode="decimal" value="10"><small>같은 업종 평균이나 과거 평균을 직접 찾아 넣으세요.</small></div></div>
+<div class="row2"><div class="field"><label for="bps">주당순자산 BPS(원)</label><input id="bps" inputmode="numeric" value="40,000"></div>
+<div class="field"><label for="pbr">비교 PBR(배)</label><input id="pbr" inputmode="decimal" value="1.2"></div></div>
+<div class="field"><label for="cur">지금 주가(원)</label><input id="cur" inputmode="numeric" value="45,000"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 계산기이며 매수·매도 권유가 아닙니다. 적정주가는 넣은 EPS·BPS와 비교 배수에 따라 크게 달라지는 단순 계산값일 뿐, 실제 주가나 기업 가치를 예측하지 않습니다. 재무 숫자는 사업보고서 등 공식 공시에서 직접 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function pct(a,b){return b?((a/b-1)*100):0}
+function calc(){var E=BARO.num($('eps').value),Pe=BARO.num($('per').value),B=BARO.num($('bps').value),Pb=BARO.num($('pbr').value),C=BARO.num($('cur').value),o=$('out');
+var v1=E*Pe,v2=B*Pb,n=(v1>0?1:0)+(v2>0?1:0);if(!n||C<=0){o.innerHTML='EPS 또는 BPS와 지금 주가를 넣어 주세요.';window._r='';return;}
+var avg=((v1>0?v1:0)+(v2>0?v2:0))/n,gap=pct(avg,C),cper=E>0?C/E:0,cpbr=B>0?C/B:0,roe=B>0?E/B*100:0;
+o.innerHTML='<div>두 방식 평균 적정주가(계산값)</div><div class="big">'+BARO.won(avg)+'</div><div>지금 주가 '+BARO.won(C)+' 대비 '+(gap>=0?'+':'')+gap.toFixed(1)+'%</div>'+
+'<table><tr><th>방식</th><th>계산</th><th>적정주가</th></tr><tr><td>PER</td><td>EPS × '+Pe+'배</td><td>'+(v1>0?BARO.won(v1):'-')+'</td></tr><tr><td>PBR</td><td>BPS × '+Pb+'배</td><td>'+(v2>0?BARO.won(v2):'-')+'</td></tr></table>'+
+'<div style="margin-top:8px">지금 주가 기준 PER '+(cper?cper.toFixed(1)+'배':'-')+' · PBR '+(cpbr?cpbr.toFixed(2)+'배':'-')+' · ROE '+roe.toFixed(1)+'%</div>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 한 종목에 얼마를 넣을지는 <a href="/apps/possize/">투자 비중 계산기</a>, 배당까지 보려면 <a href="/apps/dividend/">배당 수익 계산기</a>로 이어 보세요.</p>';
+window._r='PER·PBR로 계산한 적정주가 '+BARO.won(avg)+' (지금 주가 대비 '+(gap>=0?'+':'')+gap.toFixed(1)+'%)';}
+['eps','per','bps','pbr','cur'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 적정주가 계산기(PER·PBR) https://baroapp.kr/apps/fairprice/');};
+$('shareBtn').onclick=function(){BARO.share('적정주가 계산기(PER·PBR) — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

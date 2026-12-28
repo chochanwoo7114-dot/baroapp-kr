@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 안 자르고 정사각형 만들기(여백 넣기) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="사진을 고르고 1:1·4:5·9:16 중 비율을 정하면 사진을 자르지 않고 흰색·검정·흐린 배경 여백을 넣어 인스타그램·스토리에 꼭 맞는 이미지로 만들어 PNG·JPG로 내려받게 해 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/nocrop/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="사진 안 자르고 정사각형 만들기(여백 넣기) — 설치 없이 바로"><meta property="og:description" content="사진을 고르고 1:1·4:5·9:16 중 비율을 정하면 사진을 자르지 않고 흰색·검정·흐린 배경 여백을 넣어 인스타그램·스토리에 꼭 맞는 이미지로 만들어 PNG·JPG로 내려받게 해 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/nocrop/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 안 자르고 정사각형 만들기(여백 넣기) — 바로앱", "url": "https://baroapp.kr/apps/nocrop/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="nocrop">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>사진 안 자르고 정사각형 만들기(여백 넣기)</h1><p>사진을 고르고 1:1·4:5·9:16 중 비율을 정하면 사진을 자르지 않고 흰색·검정·흐린 배경 여백을 넣어 인스타그램·스토리에 꼭 맞는 이미지로 만들어 PNG·JPG로 내려받게 해 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="f">사진 고르기</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 그림으로 미리 보여 줘요.</small></div>
+<div class="row2"><div class="field"><label for="ar">비율</label><select id="ar"><option value="1:1" selected>1:1 정사각형(피드)</option><option value="4:5">4:5 세로(피드)</option><option value="9:16">9:16 스토리·릴스</option><option value="16:9">16:9 가로(유튜브)</option></select></div>
+<div class="field"><label for="bg">여백 배경</label><select id="bg"><option value="#ffffff" selected>흰색</option><option value="#000000">검정</option><option value="blur">사진 흐리게</option><option value="custom">색 직접 고르기</option></select></div></div>
+<div class="row2"><div class="field"><label for="cc">직접 고를 색</label><input id="cc" type="color" value="#f3e9dc" style="height:44px"></div>
+<div class="field"><label for="pd">사진 둘레 여백(%)</label><input id="pd" type="range" min="0" max="20" value="4"></div></div>
+<div class="result" id="out" aria-live="polite"><canvas id="cv" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.15)"></canvas><div id="msg" style="margin-top:10px"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="png">PNG 내려받기</button><button type="button" class="btn ghost" id="jpg">JPG 내려받기</button></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">사진은 이 기기 브라우저 안에서만 처리되고 어디에도 올라가지 않습니다. 다른 사람의 사진이나 저작물은 허락받은 범위 안에서만 쓰세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+var IMG=null,NAME='sample';
+function sample(){var c=document.createElement('canvas');c.width=1200;c.height=800;var g=c.getContext('2d'),gr=g.createLinearGradient(0,0,1200,800);gr.addColorStop(0,'#1D4ED8');gr.addColorStop(1,'#F59E0B');g.fillStyle=gr;g.fillRect(0,0,1200,800);g.fillStyle='rgba(255,255,255,.9)';g.font='800 90px sans-serif';g.textAlign='center';g.fillText('예시 사진 3:2',600,430);return c;}
+function draw(){var src=IMG||sample(),ar=$('ar').value.split(':'),W=1080,H=Math.round(W*ar[1]/ar[0]),c=$('cv'),g=c.getContext('2d'),bg=$('bg').value,pd=+$('pd').value/100;
+ c.width=W;c.height=H;var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+ if(bg==='blur'){var s=Math.max(W/sw,H/sh);g.filter='blur(30px)';g.drawImage(src,(W-sw*s)/2,(H-sh*s)/2,sw*s,sh*s);g.filter='none';g.fillStyle='rgba(0,0,0,.15)';g.fillRect(0,0,W,H);}
+ else{g.fillStyle=bg==='custom'?$('cc').value:bg;g.fillRect(0,0,W,H);}
+ var bw=W*(1-2*pd),bh=H*(1-2*pd),k=Math.min(bw/sw,bh/sh),dw=sw*k,dh=sh*k;g.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+ $('msg').innerHTML=(IMG?'원본 '+sw+'×'+sh+'px → ':'예시 그림 → ')+'<b>'+W+'×'+H+'px ('+$('ar').value+')</b>, 사진은 잘리지 않았어요.<br><small><b>다음 단계</b> · 용량이 크면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 여러 장으로 나눠 올리려면 <a href="/apps/imggrid/">사진 바둑판 분할</a>, 위치정보가 걱정되면 <a href="/apps/exifclean/">EXIF 지우기</a>.</small>';
+ window._r='사진을 자르지 않고 '+$('ar').value+' ('+W+'×'+H+'px) 이미지로 만들었어요';}
+$('f').onchange=function(){var fl=this.files&&this.files[0];if(!fl)return;NAME=fl.name.replace(/\.[^.]+$/,'').slice(0,40);var u=URL.createObjectURL(fl),im=new Image();im.onload=function(){IMG=im;draw();};im.onerror=function(){BARO.toast&&BARO.toast('이 파일은 열 수 없어요');};im.src=u;};
+function dl(t){var a=document.createElement('a');a.href=$('cv').toDataURL(t,0.92);a.download=NAME+'_'+$('ar').value.replace(':','x')+(t==='image/png'?'.png':'.jpg');document.body.appendChild(a);a.click();a.remove();}
+$('png').onclick=function(){dl('image/png')};$('jpg').onclick=function(){dl('image/jpeg')};
+['ar','bg','cc','pd'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 사진 안 자르고 정사각형 만들기(여백 넣기) https://baroapp.kr/apps/nocrop/');};
+$('shareBtn').onclick=function(){BARO.share('사진 안 자르고 정사각형 만들기(여백 넣기) — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

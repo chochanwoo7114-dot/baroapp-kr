@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공모주 청약 계산기(증거금·예상 배정) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="공모가와 청약 주수, 증거금률을 넣으면 넣어야 할 증거금을 계산하고, 균등 배정 물량·청약 건수와 비례 경쟁률로 받을 수 있는 예상 주식 수와 상장일 가격 가정에 따른 손익을 보여 줍니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/ipo/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="공모주 청약 계산기(증거금·예상 배정) — 설치 없이 바로"><meta property="og:description" content="공모가와 청약 주수, 증거금률을 넣으면 넣어야 할 증거금을 계산하고, 균등 배정 물량·청약 건수와 비례 경쟁률로 받을 수 있는 예상 주식 수와 상장일 가격 가정에 따른 손익을 보여 줍니다."><meta property="og:url" content="https://baroapp.kr/apps/ipo/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "공모주 청약 계산기(증거금·예상 배정) — 바로앱", "url": "https://baroapp.kr/apps/ipo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="ipo">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-1F">1층 금융·투자</a></div><h1>공모주 청약 계산기(증거금·예상 배정)</h1><p>공모가와 청약 주수, 증거금률을 넣으면 넣어야 할 증거금을 계산하고, 균등 배정 물량·청약 건수와 비례 경쟁률로 받을 수 있는 예상 주식 수와 상장일 가격 가정에 따른 손익을 보여 줍니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="pp">확정 공모가(원)</label><input id="pp" inputmode="numeric" value="20,000"></div>
+<div class="field"><label for="q">청약 주수(주)</label><input id="q" inputmode="numeric" value="20"><small>균등 배정은 보통 최소 청약 주수(예: 10주)만 넣어도 받을 수 있어요.</small></div></div>
+<div class="row2"><div class="field"><label for="mr">증거금률(%)</label><input id="mr" inputmode="decimal" value="50"></div>
+<div class="field"><label for="fee">청약 수수료(원, 배정 시)</label><input id="fee" inputmode="numeric" value="2,000"></div></div>
+<div class="row2"><div class="field"><label for="eq">이 증권사 균등 배정 물량(주)</label><input id="eq" inputmode="numeric" value="500,000"></div>
+<div class="field"><label for="cnt">예상 청약 건수(건)</label><input id="cnt" inputmode="numeric" value="1,000,000"></div></div>
+<div class="row2"><div class="field"><label for="cr">비례 경쟁률(: 1)</label><input id="cr" inputmode="decimal" value="1,000"></div>
+<div class="field"><label for="lp">상장일 가격 가정(원)</label><input id="lp" inputmode="numeric" value="30,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 계산기이며 투자 권유가 아닙니다. 균등·비례 배정 방식, 최소 청약 주수, 증거금률, 수수료는 증권사·종목마다 다르니 투자설명서와 증권사 공지를 꼭 확인하세요. 상장일 가격은 사용자가 넣은 가정일 뿐 예측이 아닙니다. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function calc(){var P=BARO.num($('pp').value),Q=BARO.num($('q').value),M=BARO.num($('mr').value)/100,F=BARO.num($('fee').value),E=BARO.num($('eq').value),C=BARO.num($('cnt').value),R=BARO.num($('cr').value),L=BARO.num($('lp').value),o=$('out');
+if(P<=0||Q<=0){o.innerHTML='공모가와 청약 주수를 넣어 주세요.';window._r='';return;}
+var dep=P*Q*M,eqx=C>0?E/C:0,prx=R>0?Q/R:0,tot=eqx+prx,base=Math.floor(tot),pr=Math.round((tot-base)*100),pl=(L-P),sh=Math.max(1,Math.round(tot));
+var got=base>=1?('약 '+base+'주'+(pr?' + '+pr+'% 확률로 1주 더':'')):(pr+'% 확률로 1주');
+o.innerHTML='<div>넣어야 할 청약 증거금</div><div class="big">'+BARO.won(dep)+'</div>'+
+'<div>예상 배정: <b>'+got+'</b> (균등 '+eqx.toFixed(2)+'주 + 비례 '+prx.toFixed(2)+'주)</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>청약 금액(공모가×주수)</td><td>'+BARO.won(P*Q)+'</td></tr><tr><td>1주 받으면 손익(가정)</td><td>'+(pl>=0?'+':'')+BARO.won(pl-F)+' (수수료 '+BARO.won(F)+' 포함)</td></tr>'+(sh>1?'<tr><td>'+sh+'주 받으면 손익(가정)</td><td>'+(pl*sh-F>=0?'+':'')+BARO.won(pl*sh-F)+'</td></tr>':'')+'<tr><td>환불 예상액(배정 '+sh+'주 기준)</td><td>'+BARO.won(Math.max(0,dep-P*sh-F))+'</td></tr></table>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 받은 주식을 언제 팔지 미리 정하려면 <a href="/apps/stoploss/">손절·익절가 계산기</a>, 매매 뒤 손익은 <a href="/apps/stockpl/">주식 매매 손익 계산기</a>로 확인하세요.</p>';
+window._r='공모주 청약 증거금 '+BARO.won(dep)+', 예상 배정 '+got;}
+['pp','q','mr','fee','eq','cnt','cr','lp'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 공모주 청약 계산기(증거금·예상 배정) https://baroapp.kr/apps/ipo/');};
+$('shareBtn').onclick=function(){BARO.share('공모주 청약 계산기(증거금·예상 배정) — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

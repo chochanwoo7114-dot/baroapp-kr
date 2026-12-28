@@ -4716,3 +4716,207 @@ function run(){var d=$('dt').value,o=$('out'),L=[],n=0,sub=0,bgs=lines('bg'),bd=
 $('prt').onclick=function(){if(!TX)return;var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>공문</title><body style="font-family:serif;max-width:660px;margin:50px auto;font-size:16px;line-height:1.9;white-space:pre-wrap">'+BARO.esc(TX).replace(/^(.*)/,'<h1 style="text-align:center;font-size:24px;margin:0 0 10px">$1</h1>')+'</body>');w.document.close();w.focus();w.print();};
 (function(){var t=new Date();$('dt').value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);})();
 ['or','to','ref','no','ti','bg','bd','at','sg','dt','pc'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();""", note="일반적인 공문서 작성 형식을 참고한 초안입니다. 받는 기관이 정한 서식이나 제출 방법이 있으면 그것을 따르고, 직인·전자 서명은 회사 규정대로 처리하세요.")
+
+APPS["ipo"] = dict(title="공모주 청약 계산기(증거금·예상 배정)", desc="공모가와 청약 주수, 증거금률을 넣으면 넣어야 할 증거금을 계산하고, 균등 배정 물량·청약 건수와 비례 경쟁률로 받을 수 있는 예상 주식 수와 상장일 가격 가정에 따른 손익을 보여 줍니다.", body=r"""
+<div class="row2"><div class="field"><label for="pp">확정 공모가(원)</label><input id="pp" inputmode="numeric" value="20,000"></div>
+<div class="field"><label for="q">청약 주수(주)</label><input id="q" inputmode="numeric" value="20"><small>균등 배정은 보통 최소 청약 주수(예: 10주)만 넣어도 받을 수 있어요.</small></div></div>
+<div class="row2"><div class="field"><label for="mr">증거금률(%)</label><input id="mr" inputmode="decimal" value="50"></div>
+<div class="field"><label for="fee">청약 수수료(원, 배정 시)</label><input id="fee" inputmode="numeric" value="2,000"></div></div>
+<div class="row2"><div class="field"><label for="eq">이 증권사 균등 배정 물량(주)</label><input id="eq" inputmode="numeric" value="500,000"></div>
+<div class="field"><label for="cnt">예상 청약 건수(건)</label><input id="cnt" inputmode="numeric" value="1,000,000"></div></div>
+<div class="row2"><div class="field"><label for="cr">비례 경쟁률(: 1)</label><input id="cr" inputmode="decimal" value="1,000"></div>
+<div class="field"><label for="lp">상장일 가격 가정(원)</label><input id="lp" inputmode="numeric" value="30,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var P=BARO.num($('pp').value),Q=BARO.num($('q').value),M=BARO.num($('mr').value)/100,F=BARO.num($('fee').value),E=BARO.num($('eq').value),C=BARO.num($('cnt').value),R=BARO.num($('cr').value),L=BARO.num($('lp').value),o=$('out');
+if(P<=0||Q<=0){o.innerHTML='공모가와 청약 주수를 넣어 주세요.';window._r='';return;}
+var dep=P*Q*M,eqx=C>0?E/C:0,prx=R>0?Q/R:0,tot=eqx+prx,base=Math.floor(tot),pr=Math.round((tot-base)*100),pl=(L-P),sh=Math.max(1,Math.round(tot));
+var got=base>=1?('약 '+base+'주'+(pr?' + '+pr+'% 확률로 1주 더':'')):(pr+'% 확률로 1주');
+o.innerHTML='<div>넣어야 할 청약 증거금</div><div class="big">'+BARO.won(dep)+'</div>'+
+'<div>예상 배정: <b>'+got+'</b> (균등 '+eqx.toFixed(2)+'주 + 비례 '+prx.toFixed(2)+'주)</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>청약 금액(공모가×주수)</td><td>'+BARO.won(P*Q)+'</td></tr><tr><td>1주 받으면 손익(가정)</td><td>'+(pl>=0?'+':'')+BARO.won(pl-F)+' (수수료 '+BARO.won(F)+' 포함)</td></tr>'+(sh>1?'<tr><td>'+sh+'주 받으면 손익(가정)</td><td>'+(pl*sh-F>=0?'+':'')+BARO.won(pl*sh-F)+'</td></tr>':'')+'<tr><td>환불 예상액(배정 '+sh+'주 기준)</td><td>'+BARO.won(Math.max(0,dep-P*sh-F))+'</td></tr></table>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 받은 주식을 언제 팔지 미리 정하려면 <a href="/apps/stoploss/">손절·익절가 계산기</a>, 매매 뒤 손익은 <a href="/apps/stockpl/">주식 매매 손익 계산기</a>로 확인하세요.</p>';
+window._r='공모주 청약 증거금 '+BARO.won(dep)+', 예상 배정 '+got;}
+['pp','q','mr','fee','eq','cnt','cr','lp'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 투자 권유가 아닙니다. 균등·비례 배정 방식, 최소 청약 주수, 증거금률, 수수료는 증권사·종목마다 다르니 투자설명서와 증권사 공지를 꼭 확인하세요. 상장일 가격은 사용자가 넣은 가정일 뿐 예측이 아닙니다.")
+
+APPS["parking"] = dict(title="파킹통장 이자 계산기(하루 이자·한도 초과분)", desc="넣어 둔 돈과 연 금리, 기간(일)을 넣으면 하루 이자와 기간 이자를 세전·세후로 계산합니다. 우대 금리 한도가 있는 통장이면 한도까지와 초과분 금리를 나눠 계산해 줘요.", body=r"""
+<div class="row2"><div class="field"><label for="b">넣어 둔 돈(원)</label><input id="b" inputmode="numeric" value="10,000,000"></div>
+<div class="field"><label for="d">기간(일)</label><input id="d" inputmode="numeric" value="30"></div></div>
+<div class="row2"><div class="field"><label for="r1">연 금리(%) — 한도까지</label><input id="r1" inputmode="decimal" value="3.0"></div>
+<div class="field"><label for="lim">우대 금리 한도(원, 없으면 0)</label><input id="lim" inputmode="numeric" value="5,000,000"></div></div>
+<div class="row2"><div class="field"><label for="r2">한도 초과분 연 금리(%)</label><input id="r2" inputmode="decimal" value="1.0"></div>
+<div class="field"><label for="tx">이자소득세</label><select id="tx"><option value="15.4" selected>일반 15.4%</option><option value="0">비과세 0%</option><option value="9.5">세금우대 9.5%</option></select></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function calc(){var B=BARO.num($('b').value),D=Math.max(0,Math.round(BARO.num($('d').value))),r1=BARO.num($('r1').value)/100,r2=BARO.num($('r2').value)/100,L=BARO.num($('lim').value),T=BARO.num($('tx').value)/100,o=$('out');
+if(B<=0){o.innerHTML='넣어 둔 돈을 입력해 주세요.';window._r='';return;}
+var a=L>0?Math.min(B,L):B,c=L>0?Math.max(0,B-L):0,day=(a*r1+c*r2)/365,gross=day*D,tax=gross*T,net=gross-tax,eff=B?(a*r1+c*r2)/B*100:0;
+o.innerHTML='<div>'+D+'일 동안 받는 이자(세후)</div><div class="big">'+BARO.won(net)+'</div>'+
+'<div>하루 이자 '+BARO.won(day)+' (세전) · 세전 '+BARO.won(gross)+' − 세금 '+BARO.won(tax)+'</div>'+
+'<table><tr><th>구간</th><th>금액</th><th>연 금리</th></tr><tr><td>한도까지</td><td>'+BARO.won(a)+'</td><td>'+(r1*100).toFixed(2)+'%</td></tr>'+(L>0?'<tr><td>한도 초과분</td><td>'+BARO.won(c)+'</td><td>'+(r2*100).toFixed(2)+'%</td></tr>':'')+'<tr><td>전체 평균</td><td>'+BARO.won(B)+'</td><td>'+eff.toFixed(2)+'%</td></tr></table>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 묶어 둘 돈이면 <a href="/apps/savings/">적금 vs 예금 비교</a>, 비상금 크기는 <a href="/apps/emergency/">비상금 목표 계산기</a>로 정해 보세요.</p>';
+window._r='파킹통장 '+BARO.won(B)+' '+D+'일 이자: 세후 '+BARO.won(net)+' (하루 '+BARO.won(day)+')';}
+['b','d','r1','lim','r2','tx'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="교육·정보 제공용 계산기이며 특정 상품 가입 권유가 아닙니다. 매일 잔액에 연 금리÷365를 곱하는 단리 방식 예시이며, 실제 이자 지급 주기(매일·매월), 원 단위 절사, 세금 계산 방식은 은행마다 다릅니다. 비과세·세금우대는 가입 자격이 있을 때만 적용되니 은행에서 확인하세요.")
+
+APPS["fairprice"] = dict(title="적정주가 계산기(PER·PBR)", desc="주당순이익(EPS)과 주당순자산(BPS), 비교할 PER·PBR 배수와 지금 주가를 넣으면 두 방식으로 구한 적정주가와 지금 주가와의 차이, ROE를 한 번에 보여 줍니다. 숫자로 주식 읽는 법을 연습하는 교육용 도구예요.", body=r"""
+<div class="row2"><div class="field"><label for="eps">주당순이익 EPS(원)</label><input id="eps" inputmode="numeric" value="5,000"></div>
+<div class="field"><label for="per">비교 PER(배)</label><input id="per" inputmode="decimal" value="10"><small>같은 업종 평균이나 과거 평균을 직접 찾아 넣으세요.</small></div></div>
+<div class="row2"><div class="field"><label for="bps">주당순자산 BPS(원)</label><input id="bps" inputmode="numeric" value="40,000"></div>
+<div class="field"><label for="pbr">비교 PBR(배)</label><input id="pbr" inputmode="decimal" value="1.2"></div></div>
+<div class="field"><label for="cur">지금 주가(원)</label><input id="cur" inputmode="numeric" value="45,000"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function pct(a,b){return b?((a/b-1)*100):0}
+function calc(){var E=BARO.num($('eps').value),Pe=BARO.num($('per').value),B=BARO.num($('bps').value),Pb=BARO.num($('pbr').value),C=BARO.num($('cur').value),o=$('out');
+var v1=E*Pe,v2=B*Pb,n=(v1>0?1:0)+(v2>0?1:0);if(!n||C<=0){o.innerHTML='EPS 또는 BPS와 지금 주가를 넣어 주세요.';window._r='';return;}
+var avg=((v1>0?v1:0)+(v2>0?v2:0))/n,gap=pct(avg,C),cper=E>0?C/E:0,cpbr=B>0?C/B:0,roe=B>0?E/B*100:0;
+o.innerHTML='<div>두 방식 평균 적정주가(계산값)</div><div class="big">'+BARO.won(avg)+'</div><div>지금 주가 '+BARO.won(C)+' 대비 '+(gap>=0?'+':'')+gap.toFixed(1)+'%</div>'+
+'<table><tr><th>방식</th><th>계산</th><th>적정주가</th></tr><tr><td>PER</td><td>EPS × '+Pe+'배</td><td>'+(v1>0?BARO.won(v1):'-')+'</td></tr><tr><td>PBR</td><td>BPS × '+Pb+'배</td><td>'+(v2>0?BARO.won(v2):'-')+'</td></tr></table>'+
+'<div style="margin-top:8px">지금 주가 기준 PER '+(cper?cper.toFixed(1)+'배':'-')+' · PBR '+(cpbr?cpbr.toFixed(2)+'배':'-')+' · ROE '+roe.toFixed(1)+'%</div>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 한 종목에 얼마를 넣을지는 <a href="/apps/possize/">투자 비중 계산기</a>, 배당까지 보려면 <a href="/apps/dividend/">배당 수익 계산기</a>로 이어 보세요.</p>';
+window._r='PER·PBR로 계산한 적정주가 '+BARO.won(avg)+' (지금 주가 대비 '+(gap>=0?'+':'')+gap.toFixed(1)+'%)';}
+['eps','per','bps','pbr','cur'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 매수·매도 권유가 아닙니다. 적정주가는 넣은 EPS·BPS와 비교 배수에 따라 크게 달라지는 단순 계산값일 뿐, 실제 주가나 기업 가치를 예측하지 않습니다. 재무 숫자는 사업보고서 등 공식 공시에서 직접 확인하세요.")
+
+APPS["kanban"] = dict(title="칸반 보드(할 일 보드)", desc="할 일을 카드로 적어 ‘할 일 → 하는 중 → 끝’ 세 칸으로 옮기며 진행 상황을 한눈에 보는 칸반 보드입니다. 가입 없이 이 기기에 저장되고, 진행률과 목록을 글로 복사할 수 있어요.", body=r"""
+<div class="row2"><div class="field"><label for="nt">새 카드</label><input id="nt" placeholder="예: 견적서 보내기" maxlength="80"></div>
+<div class="field"><label for="nc">넣을 칸</label><select id="nc"><option value="0">할 일</option><option value="1">하는 중</option><option value="2">끝</option></select></div></div>
+<div class="tools-row"><button type="button" class="btn navy" id="add">카드 추가</button><button type="button" class="btn ghost" id="clr">끝난 카드 비우기</button></div>
+<div id="board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var K='baro_kanban_v1',N=['할 일','하는 중','끝'],S=null;
+try{S=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
+if(!S||!S.c)S={c:[[{t:'이번 주 할 일 적기'},{t:'견적서 보내기'}],[{t:'보도자료 초안 쓰기'}],[{t:'회의 안건 정리'}]]};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function render(){var h='';S.c.forEach(function(col,ci){h+='<div style="background:#f3f5f9;border-radius:12px;padding:10px;min-width:0"><b>'+N[ci]+' ('+col.length+')</b>';
+ col.forEach(function(it,ii){h+='<div style="background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);word-break:break-all">'+BARO.esc(it.t)+'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+
+ (ci>0?'<button type="button" class="chip" data-a="l" data-c="'+ci+'" data-i="'+ii+'" aria-label="왼쪽 칸으로">←</button>':'')+(ci<2?'<button type="button" class="chip" data-a="r" data-c="'+ci+'" data-i="'+ii+'" aria-label="오른쪽 칸으로">→</button>':'')+
+ '<button type="button" class="chip" data-a="x" data-c="'+ci+'" data-i="'+ii+'" aria-label="삭제">삭제</button></div></div>';});h+='</div>';});
+ $('board').innerHTML=h;var a=S.c[0].length,b=S.c[1].length,d=S.c[2].length,t=a+b+d,p=t?Math.round(d/t*100):0;
+ $('out').innerHTML='<div>진행률</div><div class="big">'+p+'% 완료</div><div>할 일 '+a+' · 하는 중 '+b+' · 끝 '+d+' (전체 '+t+'개)</div><div style="background:#fff;border-radius:999px;height:12px;margin:10px 0;overflow:hidden"><div style="height:100%;width:'+p+'%;background:#0F766E"></div></div>'+
+ '<p style="margin:6px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 급한 일부터 고르려면 <a href="/apps/priority/">할 일 우선순위 정리</a>, 한 주를 정리하려면 <a href="/apps/weekly/">주간 업무 보고 만들기</a>를 쓰세요.</p>';
+ window._r='칸반 진행률 '+p+'% (할 일 '+a+' · 하는 중 '+b+' · 끝 '+d+')\n'+S.c.map(function(col,ci){return '['+N[ci]+'] '+col.map(function(x){return x.t}).join(', ')}).join('\n');}
+$('board').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=+b.dataset.c,i=+b.dataset.i,it=S.c[c].splice(i,1)[0];if(b.dataset.a==='l')S.c[c-1].push(it);else if(b.dataset.a==='r')S.c[c+1].push(it);save();render();};
+$('add').onclick=function(){var t=$('nt').value.trim();if(!t){$('nt').focus();return;}S.c[+$('nc').value].push({t:t.slice(0,80)});$('nt').value='';save();render();};
+$('nt').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('add').click();}});
+$('clr').onclick=function(){S.c[2]=[];save();render();};render();""", note="카드는 이 기기 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 브라우저 기록을 지우면 함께 지워질 수 있으니 중요한 목록은 ‘결과 복사’로 따로 보관하세요.")
+
+APPS["habit"] = dict(title="습관 체크 달력(습관 트래커)", desc="만들고 싶은 습관을 최대 5개 적고, 이번 달 달력에서 한 날을 눌러 체크하면 습관별 달성률과 지금 이어지는 연속 일수를 보여 줍니다. 가입 없이 이 기기에 저장돼요.", body=r"""
+<div class="field"><label for="hs">습관(한 줄에 하나, 최대 5개)</label><textarea id="hs" rows="3" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">물 8잔 마시기
+30분 걷기
+책 10쪽 읽기</textarea></div>
+<div id="grid" style="overflow-x:auto;max-width:100%"></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var K='baro_habit_v1',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){S={};}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var now=new Date(),Y=now.getFullYear(),Mo=now.getMonth(),T=now.getDate(),DN=new Date(Y,Mo+1,0).getDate(),PFX=Y+'-'+(Mo+1)+'-';
+if(S._h)$('hs').value=S._h;
+function hab(){return $('hs').value.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,5)}
+function on(h,d){return !!(S[h]&&S[h][PFX+d])}
+function render(){var H=hab(),g='<table style="border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;padding:4px">습관</th>';
+ for(var d=1;d<=DN;d++)g+='<th style="padding:2px;min-width:26px;'+(d===T?'color:#B91C1C':'')+'">'+d+'</th>';g+='</tr>';
+ H.forEach(function(h,hi){g+='<tr><td style="padding:4px;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis">'+BARO.esc(h)+'</td>';for(var d=1;d<=DN;d++){var c=on(h,d);g+='<td style="padding:2px"><button type="button" data-h="'+hi+'" data-d="'+d+'" aria-label="'+BARO.esc(h)+' '+d+'일" '+(d>T?'disabled ':'')+'style="width:24px;height:24px;border-radius:6px;border:1.5px solid #cfd6e4;cursor:pointer;background:'+(c?'#0F766E':'#fff')+';color:#fff;padding:0">'+(c?'✓':'')+'</button></td>';}g+='</tr>';});
+ $('grid').innerHTML=g+'</table>';
+ var rows='',sum=0,best=null;H.forEach(function(h){var n=0;for(var d=1;d<=T;d++)if(on(h,d))n++;var st=0;for(var d2=T;d2>=1;d2--){if(on(h,d2))st++;else if(d2===T)continue;else break;}var p=Math.round(n/T*100);sum+=p;if(!best||st>best[1])best=[h,st];rows+='<tr><td>'+BARO.esc(h)+'</td><td>'+n+'/'+T+'일 ('+p+'%)</td><td>'+st+'일</td></tr>';});
+ var avg=H.length?Math.round(sum/H.length):0;
+ $('out').innerHTML='<div>'+(Mo+1)+'월 '+T+'일까지 평균 달성률</div><div class="big">'+avg+'%</div>'+(best&&best[1]?'<div>가장 길게 잇는 습관: '+BARO.esc(best[0])+' '+best[1]+'일 연속</div>':'<div>오늘 한 습관을 눌러 첫 체크를 해 보세요.</div>')+
+ '<table><tr><th>습관</th><th>이번 달</th><th>연속</th></tr>'+rows+'</table><p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 집중 시간을 늘리려면 <a href="/apps/pomodoro/">뽀모도로 집중 타이머</a>, 하루 할 일은 <a href="/apps/kanban/">칸반 보드</a>에 정리하세요.</p>';
+ window._r=(Mo+1)+'월 습관 달성률 '+avg+'%'+(best&&best[1]?' · '+best[0]+' '+best[1]+'일 연속':'');}
+$('grid').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var h=hab()[+b.dataset.h],k=PFX+b.dataset.d;S[h]=S[h]||{};if(S[h][k])delete S[h][k];else S[h][k]=1;save();render();};
+$('hs').addEventListener('input',function(){S._h=$('hs').value;save();render();});render();""", note="체크 기록은 이 기기 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 연속 일수는 오늘을 아직 체크하지 않았다면 어제까지로 셉니다.")
+
+APPS["nocrop"] = dict(title="사진 안 자르고 정사각형 만들기(여백 넣기)", desc="사진을 고르고 1:1·4:5·9:16 중 비율을 정하면 사진을 자르지 않고 흰색·검정·흐린 배경 여백을 넣어 인스타그램·스토리에 꼭 맞는 이미지로 만들어 PNG·JPG로 내려받게 해 줍니다.", body=r"""
+<div class="field"><label for="f">사진 고르기</label><input id="f" type="file" accept="image/*"><small>고르기 전에는 예시 그림으로 미리 보여 줘요.</small></div>
+<div class="row2"><div class="field"><label for="ar">비율</label><select id="ar"><option value="1:1" selected>1:1 정사각형(피드)</option><option value="4:5">4:5 세로(피드)</option><option value="9:16">9:16 스토리·릴스</option><option value="16:9">16:9 가로(유튜브)</option></select></div>
+<div class="field"><label for="bg">여백 배경</label><select id="bg"><option value="#ffffff" selected>흰색</option><option value="#000000">검정</option><option value="blur">사진 흐리게</option><option value="custom">색 직접 고르기</option></select></div></div>
+<div class="row2"><div class="field"><label for="cc">직접 고를 색</label><input id="cc" type="color" value="#f3e9dc" style="height:44px"></div>
+<div class="field"><label for="pd">사진 둘레 여백(%)</label><input id="pd" type="range" min="0" max="20" value="4"></div></div>
+<div class="result" id="out" aria-live="polite"><canvas id="cv" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.15)"></canvas><div id="msg" style="margin-top:10px"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="png">PNG 내려받기</button><button type="button" class="btn ghost" id="jpg">JPG 내려받기</button></div></div>""", js=r"""
+var IMG=null,NAME='sample';
+function sample(){var c=document.createElement('canvas');c.width=1200;c.height=800;var g=c.getContext('2d'),gr=g.createLinearGradient(0,0,1200,800);gr.addColorStop(0,'#1D4ED8');gr.addColorStop(1,'#F59E0B');g.fillStyle=gr;g.fillRect(0,0,1200,800);g.fillStyle='rgba(255,255,255,.9)';g.font='800 90px sans-serif';g.textAlign='center';g.fillText('예시 사진 3:2',600,430);return c;}
+function draw(){var src=IMG||sample(),ar=$('ar').value.split(':'),W=1080,H=Math.round(W*ar[1]/ar[0]),c=$('cv'),g=c.getContext('2d'),bg=$('bg').value,pd=+$('pd').value/100;
+ c.width=W;c.height=H;var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+ if(bg==='blur'){var s=Math.max(W/sw,H/sh);g.filter='blur(30px)';g.drawImage(src,(W-sw*s)/2,(H-sh*s)/2,sw*s,sh*s);g.filter='none';g.fillStyle='rgba(0,0,0,.15)';g.fillRect(0,0,W,H);}
+ else{g.fillStyle=bg==='custom'?$('cc').value:bg;g.fillRect(0,0,W,H);}
+ var bw=W*(1-2*pd),bh=H*(1-2*pd),k=Math.min(bw/sw,bh/sh),dw=sw*k,dh=sh*k;g.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+ $('msg').innerHTML=(IMG?'원본 '+sw+'×'+sh+'px → ':'예시 그림 → ')+'<b>'+W+'×'+H+'px ('+$('ar').value+')</b>, 사진은 잘리지 않았어요.<br><small><b>다음 단계</b> · 용량이 크면 <a href="/apps/imgshrink/">이미지 용량 줄이기</a>, 여러 장으로 나눠 올리려면 <a href="/apps/imggrid/">사진 바둑판 분할</a>, 위치정보가 걱정되면 <a href="/apps/exifclean/">EXIF 지우기</a>.</small>';
+ window._r='사진을 자르지 않고 '+$('ar').value+' ('+W+'×'+H+'px) 이미지로 만들었어요';}
+$('f').onchange=function(){var fl=this.files&&this.files[0];if(!fl)return;NAME=fl.name.replace(/\.[^.]+$/,'').slice(0,40);var u=URL.createObjectURL(fl),im=new Image();im.onload=function(){IMG=im;draw();};im.onerror=function(){BARO.toast&&BARO.toast('이 파일은 열 수 없어요');};im.src=u;};
+function dl(t){var a=document.createElement('a');a.href=$('cv').toDataURL(t,0.92);a.download=NAME+'_'+$('ar').value.replace(':','x')+(t==='image/png'?'.png':'.jpg');document.body.appendChild(a);a.click();a.remove();}
+$('png').onclick=function(){dl('image/png')};$('jpg').onclick=function(){dl('image/jpeg')};
+['ar','bg','cc','pd'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw();""", note="사진은 이 기기 브라우저 안에서만 처리되고 어디에도 올라가지 않습니다. 다른 사람의 사진이나 저작물은 허락받은 범위 안에서만 쓰세요.")
+
+APPS["timecode"] = dict(title="타임코드 계산기(더하기·빼기·프레임 환산)", desc="영상 편집할 때 쓰는 타임코드(시:분:초:프레임)를 한 줄에 하나씩 적으면 모두 더하거나 앞에 - 를 붙인 줄은 빼서 총길이를 타임코드·초·프레임 수로 계산합니다. 24·25·30·60fps를 고를 수 있어요.", body=r"""
+<div class="field"><label for="fps">프레임 수(fps)</label><select id="fps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select><small>29.97·23.976은 프레임 번호가 같은 30·24(논드롭)로 고르세요.</small></div>
+<div class="field"><label for="tc">타임코드(한 줄에 하나, 빼려면 앞에 -)</label><textarea id="tc" rows="5" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">00:01:30:12
+00:02:15:20
+-00:00:10:05</textarea><small>시:분:초:프레임, 분:초, 초만 써도 돼요. 예) 1:30 = 1분 30초</small></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function p2(n){return(n<10?'0':'')+n}
+function parse(s,f){var neg=/^-/.test(s);s=s.replace(/^[-+]\s*/,'');var a=s.split(/[:;.]/).map(function(x){return parseInt(x,10)});if(a.some(isNaN))return null;var h=0,m=0,sc=0,fr=0;
+ if(a.length===4){h=a[0];m=a[1];sc=a[2];fr=a[3];}else if(a.length===3){h=a[0];m=a[1];sc=a[2];}else if(a.length===2){m=a[0];sc=a[1];}else if(a.length===1){sc=a[0];}else return null;
+ if(fr>=f)return null;var t=((h*60+m)*60+sc)*f+fr;return neg?-t:t;}
+function fmt(t,f){var s=t<0?'-':'';t=Math.abs(t);var fr=t%f,x=Math.floor(t/f),sc=x%60,m=Math.floor(x/60)%60,h=Math.floor(x/3600);return s+p2(h)+':'+p2(m)+':'+p2(sc)+':'+p2(fr);}
+function calc(){var f=+$('fps').value,L=$('tc').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),tot=0,rows='',bad=0;
+ L.forEach(function(l,i){var v=parse(l,f);if(v===null){bad++;rows+='<tr><td>'+(i+1)+'</td><td>'+BARO.esc(l)+'</td><td>읽을 수 없음</td></tr>';return;}tot+=v;rows+='<tr><td>'+(i+1)+'</td><td>'+(v<0?'빼기 ':'')+fmt(Math.abs(v),f)+'</td><td>'+fmt(tot,f)+'</td></tr>';});
+ var o=$('out');if(!L.length){o.innerHTML='타임코드를 한 줄 이상 넣어 주세요.';window._r='';return;}
+ o.innerHTML='<div>총길이 ('+f+'fps)</div><div class="big">'+fmt(tot,f)+'</div><div>'+(tot/f).toFixed(2)+'초 · '+tot.toLocaleString('ko-KR')+'프레임'+(bad?' · 읽지 못한 줄 '+bad+'개(프레임이 fps 이상이거나 형식 오류)':'')+'</div>'+
+ '<table><tr><th>줄</th><th>값</th><th>누적</th></tr>'+rows+'</table><p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 영상 구간에 제목을 붙이려면 <a href="/apps/chapters/">유튜브 챕터 만들기</a>, 자막 시간이 어긋났다면 <a href="/apps/srtshift/">자막 싱크 맞추기</a>, 파일 크기는 <a href="/apps/videosize/">영상 파일 크기 계산기</a>로.</p>';
+ window._r='타임코드 합계 '+fmt(tot,f)+' ('+f+'fps, '+(tot/f).toFixed(2)+'초)';}
+['fps','tc'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();""", note="논드롭 프레임(NDF) 방식으로 계산합니다. 29.97fps 드롭 프레임(DF) 타임코드는 실제 시간과 조금 차이가 날 수 있으니 편집 프로그램 표시와 함께 확인하세요.")
+
+APPS["swot"] = dict(title="SWOT 분석표 만들기(전략 4칸 포함)", desc="사업·제품 이름과 강점·약점·기회·위협을 한 줄씩 적으면 SWOT 4칸 표를 그리고, 강점×기회(SO)·강점×위협(ST)·약점×기회(WO)·약점×위협(WT) 전략 질문까지 짝지어 사업계획서·지원사업 서류에 바로 옮길 수 있게 정리해 줍니다.", body=r"""
+<div class="field"><label for="nm">사업·제품 이름</label><input id="nm" value="동네 반찬 구독 서비스"></div>
+<div class="row2"><div class="field"><label for="s">강점 S(한 줄에 하나)</label><textarea id="s" rows="3" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">10년 운영한 반찬가게 손맛
+단골 300명</textarea></div>
+<div class="field"><label for="w">약점 W</label><textarea id="w" rows="3" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">배송 인력 부족
+온라인 홍보 경험 없음</textarea></div></div>
+<div class="row2"><div class="field"><label for="op">기회 O</label><textarea id="op" rows="3" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">1인 가구 증가
+맞벌이 가정의 저녁 준비 부담</textarea></div>
+<div class="field"><label for="t">위협 T</label><textarea id="t" rows="3" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">대형 플랫폼 밀키트 경쟁
+식재료 값 상승</textarea></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prt">인쇄·PDF 저장</button></div>""", js=r"""
+var TX='',HT='';
+function ls(i){return $(i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,8)}
+function box(t,a,c){return '<div style="background:'+c+';border-radius:10px;padding:10px;min-width:0"><b>'+t+'</b><ul style="margin:6px 0 0;padding-left:18px">'+(a.length?a.map(function(x){return '<li>'+BARO.esc(x)+'</li>'}).join(''):'<li>(비어 있음)</li>')+'</ul></div>';}
+function q(x,y,v){return x.length&&y.length?('「'+x[0]+'」'+v+'「'+y[0]+'」'):'(두 칸을 모두 채우면 질문이 만들어져요)';}
+function run(){var S=ls('s'),W=ls('w'),O=ls('op'),T=ls('t'),nm=$('nm').value.trim()||'우리 사업';
+ var st=[['SO 전략(강점으로 기회 잡기)',q(S,O,'(으)로 ')+(S.length&&O.length?' 기회를 어떻게 잡을까?':'')],['ST 전략(강점으로 위협 막기)',q(S,T,'(으)로 ')+(S.length&&T.length?' 위협을 어떻게 막을까?':'')],['WO 전략(기회로 약점 메우기)',q(O,W,'을(를) 활용해 ')+(O.length&&W.length?' 약점을 어떻게 메울까?':'')],['WT 전략(약점·위협 줄이기)',q(W,T,'와(과) ')+(W.length&&T.length?'이 겹칠 때 피해를 어떻게 줄일까?':'')]];
+ HT='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px">'+box('강점 S',S,'#e6f4ef')+box('약점 W',W,'#fdecea')+box('기회 O',O,'#e8eefc')+box('위협 T',T,'#fff4e0')+'</div>'+
+ '<table style="margin-top:10px"><tr><th>전략</th><th>생각해 볼 질문</th></tr>'+st.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+BARO.esc(r[1])+'</td></tr>'}).join('')+'</table>';
+ $('out').innerHTML='<div>SWOT 분석표</div><div class="big" style="font-size:22px">'+BARO.esc(nm)+'</div><div>강점 '+S.length+' · 약점 '+W.length+' · 기회 '+O.length+' · 위협 '+T.length+'</div>'+HT+
+ '<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 이 표를 <a href="/apps/psst/">사업계획서 뼈대 만들기</a>의 ‘문제·해결’ 칸에 옮기고, 지원사업 서류는 <a href="/apps/govdocs/">정부지원사업 서류 준비 체크리스트</a>로 챙기세요.</p>';
+ TX=nm+' SWOT 분석\n[강점] '+S.join(' / ')+'\n[약점] '+W.join(' / ')+'\n[기회] '+O.join(' / ')+'\n[위협] '+T.join(' / ')+'\n'+st.map(function(r){return '['+r[0]+'] '+r[1]}).join('\n');
+ window._r=nm+' SWOT: 강점 '+S.length+'·약점 '+W.length+'·기회 '+O.length+'·위협 '+T.length+'\n'+TX;}
+$('prt').onclick=function(){var w=window.open('','_blank');if(!w){BARO.toast&&BARO.toast('팝업을 허용해 주세요');return;}w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>SWOT 분석</title><body style="font-family:sans-serif;max-width:760px;margin:30px auto;line-height:1.6"><h1 style="font-size:22px">'+BARO.esc($('nm').value)+' SWOT 분석</h1>'+HT+'</body>');w.document.close();w.focus();setTimeout(function(){w.print()},300);};
+['nm','s','w','op','t'].forEach(function(i){$(i).addEventListener('input',run)});run();""", note="SWOT 표는 생각을 정리하는 틀입니다. 전략 질문은 넣은 첫 항목끼리 짝지은 예시이니, 다른 항목끼리도 바꿔 보며 실제 근거(매출·고객 의견·시장 자료)로 채우세요.")
+
+APPS["cashcount"] = dict(title="매장 시재 정산 계산기(돈 세기)", desc="마감 때 금고의 지폐·동전 개수를 권종별로 넣으면 현금 합계를 계산하고, 시작 준비금과 포스(POS) 현금 매출을 넣으면 남거나 모자란 돈(과부족)과 오늘 입금할 금액을 바로 보여 줍니다.", body=r"""
+<table style="width:100%;border-collapse:collapse" id="tbl"><thead><tr><th style="text-align:left">권종</th><th style="text-align:left">개수</th><th style="text-align:right">금액</th></tr></thead><tbody></tbody></table>
+<div class="row2" style="margin-top:12px"><div class="field"><label for="st">시작 준비금(원)</label><input id="st" inputmode="numeric" value="100,000"></div>
+<div class="field"><label for="pos">포스 현금 매출(원)</label><input id="pos" inputmode="numeric" value="415,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+var D=[[50000,4],[10000,23],[5000,6],[1000,42],[500,20],[100,35],[50,4],[10,3]],tb=document.querySelector('#tbl tbody');
+D.forEach(function(d,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+d[0].toLocaleString('ko-KR')+'원 '+(d[0]>=1000?'지폐':'동전')+'</td><td><input inputmode="numeric" id="c'+i+'" aria-label="'+d[0]+'원 개수" value="'+d[1]+'" style="max-width:120px"></td><td style="text-align:right" id="v'+i+'"></td>';tb.appendChild(tr);});
+function calc(){var tot=0,bill=0;D.forEach(function(d,i){var n=Math.max(0,Math.round(BARO.num($('c'+i).value))),v=n*d[0];tot+=v;if(d[0]>=1000)bill+=v;$('v'+i).textContent=BARO.won(v);});
+ var S=BARO.num($('st').value),P=BARO.num($('pos').value),exp=S+P,diff=tot-exp,dep=tot-S,o=$('out');
+ var tag=diff===0?'딱 맞아요':(diff>0?BARO.won(diff)+' 남아요':BARO.won(-diff)+' 모자라요');
+ o.innerHTML='<div>금고 현금 합계</div><div class="big">'+BARO.won(tot)+'</div><div>지폐 '+BARO.won(bill)+' · 동전 '+BARO.won(tot-bill)+'</div>'+
+ '<table><tr><th>항목</th><th>금액</th></tr><tr><td>있어야 할 돈(준비금+현금 매출)</td><td>'+BARO.won(exp)+'</td></tr><tr><td>과부족</td><td><b>'+(diff>0?'+':'')+BARO.won(diff)+'</b> ('+tag+')</td></tr><tr><td>오늘 입금할 돈(합계−준비금)</td><td>'+BARO.won(dep)+'</td></tr></table>'+
+ '<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 테이블당 매출을 보려면 <a href="/apps/tablerev/">매장 테이블 회전율·매출 계산기</a>, 메뉴별로 남는 돈은 <a href="/apps/menucost/">메뉴 원가율 계산기</a>로 확인하세요.</p>';
+ window._r='오늘 시재 '+BARO.won(tot)+' · 과부족 '+(diff>0?'+':'')+BARO.won(diff)+' · 입금할 돈 '+BARO.won(dep);}
+tb.addEventListener('input',calc);['st','pos'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="현금 정산을 돕는 계산 도구입니다. 카드·계좌이체 매출은 포함하지 않으며, 과부족이 생기면 환불·거스름돈·현금 지출 기록을 함께 확인하세요.")
+
+APPS["dilution"] = dict(title="투자 유치 지분 희석 계산기", desc="지금 발행 주식 수와 내 주식 수, 투자 전 기업가치(프리머니)와 투자금을 넣으면 신주 발행가와 새로 발행할 주식 수, 투자 후 기업가치(포스트머니), 투자 뒤 내 지분율과 투자자 지분율을 계산합니다.", body=r"""
+<div class="row2"><div class="field"><label for="sh">지금 발행 주식 수(주)</label><input id="sh" inputmode="numeric" value="100,000"></div>
+<div class="field"><label for="my">내(창업자) 주식 수(주)</label><input id="my" inputmode="numeric" value="60,000"></div></div>
+<div class="row2"><div class="field"><label for="pre">투자 전 기업가치 프리머니(원)</label><input id="pre" inputmode="numeric" value="3,000,000,000"></div>
+<div class="field"><label for="inv">이번 투자금(원)</label><input id="inv" inputmode="numeric" value="1,000,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>""", js=r"""
+function pc(a,b){return b?(a/b*100).toFixed(2)+'%':'-'}
+function calc(){var N=BARO.num($('sh').value),M=BARO.num($('my').value),PR=BARO.num($('pre').value),I=BARO.num($('inv').value),o=$('out');
+if(N<=0||PR<=0){o.innerHTML='발행 주식 수와 프리머니를 넣어 주세요.';window._r='';return;}
+var price=PR/N,ns=Math.floor(I/price),post=N+ns,pm=PR+I;
+o.innerHTML='<div>투자 뒤 내 지분율</div><div class="big">'+pc(M,post)+'</div><div>투자 전 '+pc(M,N)+' → 투자 후 '+pc(M,post)+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>신주 1주 가격(프리머니÷주식 수)</td><td>'+BARO.won(price)+'</td></tr><tr><td>새로 발행할 주식</td><td>'+ns.toLocaleString('ko-KR')+'주</td></tr><tr><td>투자 후 총 주식 수</td><td>'+post.toLocaleString('ko-KR')+'주</td></tr><tr><td>투자 후 기업가치(포스트머니)</td><td>'+BARO.won(pm)+'</td></tr><tr><td>투자자 지분율</td><td>'+pc(ns,post)+'</td></tr><tr><td>내 주식 가치(포스트머니 기준)</td><td>'+BARO.won(M*price)+'</td></tr></table>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 투자금으로 몇 달 버틸지는 <a href="/apps/runway/">스타트업 현금 소진(런웨이) 계산기</a>, 투자자에게 보낼 회사 소개는 <a href="/apps/onepager/">원페이저 만들기</a>로 준비하세요.</p>';
+window._r='투자 '+BARO.won(I)+' 유치 뒤 내 지분 '+pc(M,N)+' → '+pc(M,post)+' (포스트머니 '+BARO.won(pm)+')';}
+['sh','my','pre','inv'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 단순 계산이며 투자 권유나 법률·세무 자문이 아닙니다. 스톡옵션 풀, 전환사채·상환전환우선주(RCPS) 전환 조건, 단주 처리 방식에 따라 실제 지분은 달라지니 계약 전 전문가와 확인하세요.")

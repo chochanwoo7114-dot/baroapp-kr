@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투자 유치 지분 희석 계산기 — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="지금 발행 주식 수와 내 주식 수, 투자 전 기업가치(프리머니)와 투자금을 넣으면 신주 발행가와 새로 발행할 주식 수, 투자 후 기업가치(포스트머니), 투자 뒤 내 지분율과 투자자 지분율을 계산합니다.">
+<link rel="canonical" href="https://baroapp.kr/apps/dilution/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="투자 유치 지분 희석 계산기 — 설치 없이 바로"><meta property="og:description" content="지금 발행 주식 수와 내 주식 수, 투자 전 기업가치(프리머니)와 투자금을 넣으면 신주 발행가와 새로 발행할 주식 수, 투자 후 기업가치(포스트머니), 투자 뒤 내 지분율과 투자자 지분율을 계산합니다."><meta property="og:url" content="https://baroapp.kr/apps/dilution/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "투자 유치 지분 희석 계산기 — 바로앱", "url": "https://baroapp.kr/apps/dilution/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="dilution">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-4F">4층 정책자금·비즈니스</a></div><h1>투자 유치 지분 희석 계산기</h1><p>지금 발행 주식 수와 내 주식 수, 투자 전 기업가치(프리머니)와 투자금을 넣으면 신주 발행가와 새로 발행할 주식 수, 투자 후 기업가치(포스트머니), 투자 뒤 내 지분율과 투자자 지분율을 계산합니다.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="row2"><div class="field"><label for="sh">지금 발행 주식 수(주)</label><input id="sh" inputmode="numeric" value="100,000"></div>
+<div class="field"><label for="my">내(창업자) 주식 수(주)</label><input id="my" inputmode="numeric" value="60,000"></div></div>
+<div class="row2"><div class="field"><label for="pre">투자 전 기업가치 프리머니(원)</label><input id="pre" inputmode="numeric" value="3,000,000,000"></div>
+<div class="field"><label for="inv">이번 투자금(원)</label><input id="inv" inputmode="numeric" value="1,000,000,000"></div></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">교육·정보 제공용 단순 계산이며 투자 권유나 법률·세무 자문이 아닙니다. 스톡옵션 풀, 전환사채·상환전환우선주(RCPS) 전환 조건, 단주 처리 방식에 따라 실제 지분은 달라지니 계약 전 전문가와 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function pc(a,b){return b?(a/b*100).toFixed(2)+'%':'-'}
+function calc(){var N=BARO.num($('sh').value),M=BARO.num($('my').value),PR=BARO.num($('pre').value),I=BARO.num($('inv').value),o=$('out');
+if(N<=0||PR<=0){o.innerHTML='발행 주식 수와 프리머니를 넣어 주세요.';window._r='';return;}
+var price=PR/N,ns=Math.floor(I/price),post=N+ns,pm=PR+I;
+o.innerHTML='<div>투자 뒤 내 지분율</div><div class="big">'+pc(M,post)+'</div><div>투자 전 '+pc(M,N)+' → 투자 후 '+pc(M,post)+'</div>'+
+'<table><tr><th>항목</th><th>값</th></tr><tr><td>신주 1주 가격(프리머니÷주식 수)</td><td>'+BARO.won(price)+'</td></tr><tr><td>새로 발행할 주식</td><td>'+ns.toLocaleString('ko-KR')+'주</td></tr><tr><td>투자 후 총 주식 수</td><td>'+post.toLocaleString('ko-KR')+'주</td></tr><tr><td>투자 후 기업가치(포스트머니)</td><td>'+BARO.won(pm)+'</td></tr><tr><td>투자자 지분율</td><td>'+pc(ns,post)+'</td></tr><tr><td>내 주식 가치(포스트머니 기준)</td><td>'+BARO.won(M*price)+'</td></tr></table>'+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 투자금으로 몇 달 버틸지는 <a href="/apps/runway/">스타트업 현금 소진(런웨이) 계산기</a>, 투자자에게 보낼 회사 소개는 <a href="/apps/onepager/">원페이저 만들기</a>로 준비하세요.</p>';
+window._r='투자 '+BARO.won(I)+' 유치 뒤 내 지분 '+pc(M,N)+' → '+pc(M,post)+' (포스트머니 '+BARO.won(pm)+')';}
+['sh','my','pre','inv'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 투자 유치 지분 희석 계산기 https://baroapp.kr/apps/dilution/');};
+$('shareBtn').onclick=function(){BARO.share('투자 유치 지분 희석 계산기 — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>

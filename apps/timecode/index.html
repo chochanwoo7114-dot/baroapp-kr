@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>타임코드 계산기(더하기·빼기·프레임 환산) — 무료 웹앱 | 바로앱 BARO APP</title>
+<meta name="description" content="영상 편집할 때 쓰는 타임코드(시:분:초:프레임)를 한 줄에 하나씩 적으면 모두 더하거나 앞에 - 를 붙인 줄은 빼서 총길이를 타임코드·초·프레임 수로 계산합니다. 24·25·30·60fps를 고를 수 있어요.">
+<link rel="canonical" href="https://baroapp.kr/apps/timecode/"><meta name="theme-color" content="#0F2347">
+<meta property="og:type" content="website"><meta property="og:site_name" content="바로앱 BARO APP"><meta property="og:title" content="타임코드 계산기(더하기·빼기·프레임 환산) — 설치 없이 바로"><meta property="og:description" content="영상 편집할 때 쓰는 타임코드(시:분:초:프레임)를 한 줄에 하나씩 적으면 모두 더하거나 앞에 - 를 붙인 줄은 빼서 총길이를 타임코드·초·프레임 수로 계산합니다. 24·25·30·60fps를 고를 수 있어요."><meta property="og:url" content="https://baroapp.kr/apps/timecode/"><meta property="og:image" content="https://baroapp.kr/assets/og-image.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/baro.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "타임코드 계산기(더하기·빼기·프레임 환산) — 바로앱", "url": "https://baroapp.kr/apps/timecode/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "GIP Global Invest Partner"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2197378415423766" crossorigin="anonymous"></script>
+</head><body data-app="timecode">
+<div data-baro-header></div>
+<main id="main">
+<div class="apphead"><div class="wrap"><div class="crumb"><a href="/">바로앱</a> › <a href="/#floor-3F">3층 미디어·출판</a></div><h1>타임코드 계산기(더하기·빼기·프레임 환산)</h1><p>영상 편집할 때 쓰는 타임코드(시:분:초:프레임)를 한 줄에 하나씩 적으면 모두 더하거나 앞에 - 를 붙인 줄은 빼서 총길이를 타임코드·초·프레임 수로 계산합니다. 24·25·30·60fps를 고를 수 있어요.</p></div></div>
+<div class="wrap"><div class="tool">
+<div class="field"><label for="fps">프레임 수(fps)</label><select id="fps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select><small>29.97·23.976은 프레임 번호가 같은 30·24(논드롭)로 고르세요.</small></div>
+<div class="field"><label for="tc">타임코드(한 줄에 하나, 빼려면 앞에 -)</label><textarea id="tc" rows="5" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid #cfd6e4">00:01:30:12
+00:02:15:20
+-00:00:10:05</textarea><small>시:분:초:프레임, 분:초, 초만 써도 돼요. 예) 1:30 = 1분 30초</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
+<p class="notice">논드롭 프레임(NDF) 방식으로 계산합니다. 29.97fps 드롭 프레임(DF) 타임코드는 실제 시간과 조금 차이가 날 수 있으니 편집 프로그램 표시와 함께 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div data-baro-ad></div>
+<section class="next" id="next" aria-label="연결된 GIP 서비스"></section>
+<p style="max-width:760px;margin:24px auto 0;text-align:center"><a class="btn ghost" href="/#today">다른 무료 앱 보기</a></p>
+</div>
+</main>
+<div style="height:60px"></div>
+<div data-baro-footer></div>
+<script src="/js/baro.js" data-root="/"></script>
+<script>
+(function(){function $(i){return document.getElementById(i)}window.$=$;
+function p2(n){return(n<10?'0':'')+n}
+function parse(s,f){var neg=/^-/.test(s);s=s.replace(/^[-+]\s*/,'');var a=s.split(/[:;.]/).map(function(x){return parseInt(x,10)});if(a.some(isNaN))return null;var h=0,m=0,sc=0,fr=0;
+ if(a.length===4){h=a[0];m=a[1];sc=a[2];fr=a[3];}else if(a.length===3){h=a[0];m=a[1];sc=a[2];}else if(a.length===2){m=a[0];sc=a[1];}else if(a.length===1){sc=a[0];}else return null;
+ if(fr>=f)return null;var t=((h*60+m)*60+sc)*f+fr;return neg?-t:t;}
+function fmt(t,f){var s=t<0?'-':'';t=Math.abs(t);var fr=t%f,x=Math.floor(t/f),sc=x%60,m=Math.floor(x/60)%60,h=Math.floor(x/3600);return s+p2(h)+':'+p2(m)+':'+p2(sc)+':'+p2(fr);}
+function calc(){var f=+$('fps').value,L=$('tc').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),tot=0,rows='',bad=0;
+ L.forEach(function(l,i){var v=parse(l,f);if(v===null){bad++;rows+='<tr><td>'+(i+1)+'</td><td>'+BARO.esc(l)+'</td><td>읽을 수 없음</td></tr>';return;}tot+=v;rows+='<tr><td>'+(i+1)+'</td><td>'+(v<0?'빼기 ':'')+fmt(Math.abs(v),f)+'</td><td>'+fmt(tot,f)+'</td></tr>';});
+ var o=$('out');if(!L.length){o.innerHTML='타임코드를 한 줄 이상 넣어 주세요.';window._r='';return;}
+ o.innerHTML='<div>총길이 ('+f+'fps)</div><div class="big">'+fmt(tot,f)+'</div><div>'+(tot/f).toFixed(2)+'초 · '+tot.toLocaleString('ko-KR')+'프레임'+(bad?' · 읽지 못한 줄 '+bad+'개(프레임이 fps 이상이거나 형식 오류)':'')+'</div>'+
+ '<table><tr><th>줄</th><th>값</th><th>누적</th></tr>'+rows+'</table><p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 영상 구간에 제목을 붙이려면 <a href="/apps/chapters/">유튜브 챕터 만들기</a>, 자막 시간이 어긋났다면 <a href="/apps/srtshift/">자막 싱크 맞추기</a>, 파일 크기는 <a href="/apps/videosize/">영상 파일 크기 계산기</a>로.</p>';
+ window._r='타임코드 합계 '+fmt(tot,f)+' ('+f+'fps, '+(tot/f).toFixed(2)+'초)';}
+['fps','tc'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});calc();
+$('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 타임코드 계산기(더하기·빼기·프레임 환산) https://baroapp.kr/apps/timecode/');};
+$('shareBtn').onclick=function(){BARO.share('타임코드 계산기(더하기·빼기·프레임 환산) — 바로앱',window._r);};
+})();
+</script>
+<script src="https://baroapp.kr/shared/gip-bug.js?v=5" data-gip-bug="lite" defer></script></body></html>
