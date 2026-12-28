@@ -1,4 +1,4 @@
-# GIP 72개 홈 검증 100 — 2026-12-28 02:08 KST (live)
+# GIP 72개 홈 검증 100 — 2026-12-28 11:23 KST (live)
 
 통과 7199/7200 · 실패 1
 
@@ -10,7 +10,7 @@
 | [큐렌즈](https://intelcore.kr/qlens) | 100/100 | - |
 | [통합 구독](https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS) | 100/100 | - |
 | [뉴스엔진](https://newsengineai.com/) | 100/100 | - |
-| [마이이북스토어](https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어) | 100/100 | - |
+| [마이이북스토어](https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어) | 99/100 | 77. 상품명 1개 이상 화면 표시 |
 | [바로앱](https://baroapp.kr/) | 100/100 | - |
 | [남는장사](https://www.gipax.kr/margin/) | 100/100 | - |
 | [용돈학교](https://kidsmoneyai.com/) | 100/100 | - |
@@ -29,7 +29,7 @@
 | [맡김](https://matgimai.com/) | 100/100 | - |
 | [GIP 보안관](https://gipguard.kr/) | 100/100 | - |
 | [AI 웹스튜디오](https://bizauto.co.kr/#webmall) | 100/100 | - |
-| [한류지금](https://www.gipax.kr/kwave/) | 99/100 | 64. 휴대폰 11px 미만 글자 5곳 이하 (7) |
+| [한류지금](https://www.gipax.kr/kwave/) | 100/100 | - |
 | [헬로법](https://www.gipax.kr/hellawyer/) | 100/100 | - |
 | [세무도움](https://www.gipax.kr/tax/) | 100/100 | - |
 | [인사도움](https://www.gipax.kr/insa/) | 100/100 | - |

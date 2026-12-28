@@ -45,9 +45,16 @@
   {
    "name": "마이이북스토어",
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 77,
+     "name": "상품명 1개 이상 화면 표시",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "바로앱",
@@ -178,16 +185,9 @@
   {
    "name": "한류지금",
    "url": "https://www.gipax.kr/kwave/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 64,
-     "name": "휴대폰 11px 미만 글자 5곳 이하",
-     "ok": false,
-     "info": "7"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "헬로법",
@@ -512,7 +512,7 @@
    "fails": []
   }
  ],
- "at": "2026-12-28 02:08 KST",
+ "at": "2026-12-28 11:23 KST",
  "mode": "live",
  "pass": 7199,
  "total": 7200,
