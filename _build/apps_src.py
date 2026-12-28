@@ -23,7 +23,7 @@ APPS["allowance"] = dict(title="용돈 목표 저금통", desc="갖고 싶은 �
 <div class="result" id="out" aria-live="polite"></div>
 <div class="tools-row" id="kidAct"><button type="button" class="btn ghost" id="icsBtn">저금하는 날 달력에 넣기(.ics)</button><button type="button" class="btn ghost" id="prtBtn">결과 인쇄·PDF 저장</button></div>
 <p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>이 계산의 기준</b> · 남은 돈 ÷ 일주일에 모을 돈을 올림한 주 수입니다. 이자·물가 변화는 넣지 않았습니다(기준일 2026-12-28). 달력 파일은 받은 분의 기기 달력에만 들어가며, 이 앱은 알림을 따로 보내지 않습니다.</p>
-<p style="margin:8px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 모으는 동안 <a href="/apps/kidsledger/">어린이 용돈기입장</a>에 들어온 돈·쓴 돈을 적고, 돈 공부는 <a href="https://kidsmoneyai.com/" target="_blank" rel="noopener">용돈학교</a>에서 이어 가세요.</p>""", js="""
+<p style="margin:8px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 모으는 동안 <a href="/apps/kidsledger/">어린이 용돈기입장</a>에 들어온 돈·쓴 돈을 적고, 돈 공부는 <a href="https://kidsmoneyai.com/" target="_blank" rel="noopener">용돈학교</a>에서 이어 가세요. 배운 것은 <a href="https://www.fingame.kr/" target="_blank" rel="noopener">핀게임</a>의 짧은 경제 게임으로 아이와 함께 복습할 수 있어요.</p>""", js="""
 var ideas=[['게임기',350000],['자전거',150000],['운동화',90000],['책 5권',75000],['레고',60000]];
 $('ideas').innerHTML=ideas.map(function(x){return '<button type="button" class="chip" data-v="'+x[1]+'">'+x[0]+'</button>'}).join('');
 $('ideas').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('what').value=b.textContent;$('g').value=Number(b.dataset.v).toLocaleString('ko-KR');calc();};
