@@ -54,7 +54,7 @@
     '#gip-solo .s-r a img{width:20px;height:20px;border-radius:50%;background:#fff}#gip-solo .s-r a:hover,#gip-solo .s-r a:focus-visible{border-color:var(--c);outline:none}' +
     '#gip-solo .s-r a[aria-current]{background:var(--c);color:#fff}#gip-solo .s-r a[aria-current]:after{content:"지금 여기";font-size:11px;font-weight:700;margin-left:2px;opacity:.9}' +
     '#gip-solo .s-r.on{border-color:#1E3A8A;box-shadow:0 0 0 2px #1E3A8A22}' +
-    '#gip-solo .s-src{margin:16px 0 0;font-size:12px;line-height:1.6;color:#64748b;word-break:keep-all}' +
+    '#gip-solo .s-src{margin:16px 0 0;font-size:14px;line-height:1.6;color:#64748b;word-break:keep-all}' +
     '@media(max-width:600px){#gip-solo .s-hd,#gip-solo .s-bd{padding:18px 14px}#gip-solo .s-num div{max-width:none;flex:1 1 100%}}';
 
   function build() {

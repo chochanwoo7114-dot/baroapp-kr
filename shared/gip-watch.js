@@ -65,7 +65,7 @@
     '#gip-watch .w-s{margin:0 0 14px;font-size:15px;line-height:1.7;color:#334155;word-break:keep-all}' +
     '#gip-watch ul.w-l{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}#gip-watch ul.w-l li{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid #e2e8f0;border-radius:12px;font-size:14.5px;line-height:1.5}' +
     '#gip-watch ul.w-l li:before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#0E7490;box-shadow:0 0 0 4px #CFFAFE}' +
-    '#gip-watch .w-n{margin:0;font-size:12.5px;line-height:1.6;color:#64748b;word-break:keep-all}' +
+    '#gip-watch .w-n{margin:0;font-size:14px;line-height:1.6;color:#64748b;word-break:keep-all}' +
     '#gip-watch form{background:#F8FAFC;border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}' +
     '#gip-watch label{font-size:13px;font-weight:700;color:#334155}#gip-watch input[type=text],#gip-watch textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff}' +
     '#gip-watch textarea{min-height:64px;resize:vertical}#gip-watch .w-ck{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:400;color:#475569;line-height:1.5}' +

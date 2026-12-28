@@ -247,4 +247,10 @@
 <url><loc>https://baroapp.kr/calc/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://baroapp.kr/calc/area/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://baroapp.kr/about/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://baroapp.kr/world/</loc></url></urlset>
+<url><loc>https://baroapp.kr/world/</loc></url><url><loc>https://baroapp.kr/cardnews/</loc></url>
+<url><loc>https://baroapp.kr/deals/</loc></url>
+<url><loc>https://baroapp.kr/deals/coupang/</loc></url>
+<url><loc>https://baroapp.kr/growth24/</loc></url>
+<url><loc>https://baroapp.kr/growth24/100days/</loc></url>
+<url><loc>https://baroapp.kr/pets/</loc></url>
+</urlset>

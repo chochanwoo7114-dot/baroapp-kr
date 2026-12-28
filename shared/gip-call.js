@@ -189,7 +189,7 @@
       '#gip-call .chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}#gip-call .chips button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 11px;font:700 13.5px inherit;font-family:inherit;color:#0F172A;cursor:pointer}' +
       '#gip-call form{display:flex;gap:6px;padding:10px 12px}#gip-call input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;font:600 15.5px inherit;font-family:inherit}#gip-call form button{border:0;border-radius:12px;padding:0 14px;font:800 15px inherit;font-family:inherit;cursor:pointer;background:#0F2A4A;color:#fff}#gip-call form button.mic{background:#FDE68A;color:#0F2A4A;font-size:19px}#gip-call form button.mic.on{background:#DC2626;color:#fff;animation:gcpulse 1s infinite}' +
       '@keyframes gcpulse{50%{opacity:.6}}#gip-call .cf{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e2e8f0}#gip-call .cf a,#gip-call .cf button{display:block;text-align:center;padding:11px 4px;font:800 13.5px inherit;font-family:inherit;color:#0F2A4A;text-decoration:none;background:#fff;border:0;border-right:1px solid #e2e8f0;cursor:pointer}#gip-call .cf>*:last-child{border-right:0}#gip-call .cf a.tel{background:#FFFBEB;color:#B45309}' +
-      '#gip-call .nt{margin:0;padding:6px 14px 10px;font-size:12px;color:#64748B;line-height:1.5}' +
+      '#gip-call .nt{margin:0;padding:6px 14px 10px;font-size:14px;color:#64748B;line-height:1.5}' +
       '@media(max-width:760px){#gip-call{right:10px;left:10px;bottom:74px;width:auto;max-height:calc(100vh - 90px)}}@media print{#gip-call{display:none}}';
     (D.head || D.documentElement).appendChild(s);
   }

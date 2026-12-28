@@ -110,7 +110,7 @@
     '#gip-ai100 .a-tabs button[aria-selected=true]{background:#0B1F4D;color:#fff;border-color:#0B1F4D}' +
     '#gip-ai100 .a-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:0;padding:0;list-style:none}' +
     '#gip-ai100 .a-g li{border:1px solid #e2e8f0;border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;background:#FCFDFF}#gip-ai100 .a-g i{font-style:normal;font-weight:900;color:#B45309;font-size:12.5px}' +
-    '#gip-ai100 .a-g b{font-size:15.5px;line-height:1.35;word-break:keep-all}#gip-ai100 .a-g p{margin:0;font-size:13.5px;line-height:1.55;color:#475569;word-break:keep-all;flex:1}' +
+    '#gip-ai100 .a-g b{font-size:15.5px;line-height:1.35;word-break:keep-all}#gip-ai100 .a-g p{margin:0;font-size:14px;line-height:1.55;color:#475569;word-break:keep-all;flex:1}' +
     '#gip-ai100 .a-g .a-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px}#gip-ai100 .a-g a,#gip-ai100 .a-g button{font:700 12.5px "Noto Sans KR",system-ui,sans-serif;border-radius:9px;padding:7px 10px;text-decoration:none;cursor:pointer}' +
     '#gip-ai100 .a-g a{background:#0B1F4D;color:#fff;border:1px solid #0B1F4D}#gip-ai100 .a-g button{background:#fff;color:#0B1F4D;border:1px solid #cbd5e1}' +
     '#gip-ai100 .a-ft{margin:14px 0 0;font-size:13px;color:#64748b;line-height:1.6;word-break:keep-all}#gip-ai100 .a-ft a{color:#1E3A8A}#gip-ai100 .a-n{font-size:13px;color:#64748b;margin:0 0 8px}' +
