@@ -2868,6 +2868,235 @@
     I.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(find, 250); });
     })(K); } catch (e) {}
   }
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  // 벤처 성장 엔진 1229: 바로앱 앱 레시피, 핀게임 가족 대결·용어 사전, 키즈머니 이번 주 가족 돈 미션 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20261229_*.js)
+  function gx1229() { var K = HK;
+    try { (function (K) {
+    // 바로앱 독자 1 '오늘의 할 일에 맞는 앱 3개 자동 추천' + 독자 2 '앱끼리 이어 쓰는 앱 레시피' (2026-12-29)
+    // 약점 '앱 수가 많아 고르기 어려움' → 상황 하나를 고르면 실제 있는 앱 3개를 쓰는 순서대로 묶어 보여 줍니다.
+    // 고른 상황만 이 기기(localStorage)에 기억합니다. 이용 횟수·순위를 지어내지 않습니다.
+    if (K !== 'baroapp.kr' || document.getElementById('gx-ba-recipe')) return;
+    var at = document.getElementById('today') || document.getElementById('floors') || document.getElementById('faq'); if (!at) return;
+    var R = [
+      ['이사·전월세 구할 때', [['jeonsesafe', '깡통전세 위험 점검기', '보증금이 안전한지 먼저 확인'], ['jeonsevs', '전세 vs 월세 비용 비교', '어느 쪽이 덜 드는지 비교'], ['brokerfee', '부동산 중개수수료 계산기', '계약 전 수수료 미리 계산']]],
+      ['대출을 알아볼 때', [['dsr', 'DSR 계산기', '얼마까지 빌릴 수 있는지 감 잡기'], ['ratecompare', '고정금리 vs 변동금리 비교', '금리 방식 고르기'], ['loan', '대출 이자 계산기', '매달 갚을 돈 확인']]],
+      ['가게·1인 사업을 시작할 때', [['startcost', '가게 창업 비용 계산기', '처음 드는 돈 정리'], ['bep', '손익분기점 계산기', '한 달에 얼마 팔아야 남는지'], ['fundcheck', '정책자금 1분 자격 진단', '받을 수 있는 자금 확인']]],
+      ['월급·연봉이 바뀔 때', [['netpay', '연봉 실수령액 계산기', '손에 쥐는 돈 확인'], ['splitbank', '월급 통장 쪼개기', '쓸 돈·모을 돈 나누기'], ['savegoal', '목표 금액 월 저축액 계산기', '목표까지 매달 얼마씩']]],
+      ['아이 용돈 교육을 시작할 때', [['allowance', '용돈 목표 저금통', '갖고 싶은 것 목표 정하기'], ['kidsledger', '어린이 용돈기입장', '들어온 돈·나간 돈 적기'], ['kidsquiz', '어린이 경제 퀴즈', '가족이 함께 풀어 보기']]],
+      ['블로그·쇼츠를 올릴 때', [['shorts', '쇼츠 제목 10개 만들기', '제목 후보 뽑기'], ['charcount', '글자 수 세기', '길이 맞추기'], ['hashtag', '해시태그 만들기', '태그 붙이고 올리기']]],
+      ['연말정산·세금 챙길 때', [['cardded', '신용카드 소득공제 계산기', '카드 공제 확인'], ['pensionded', '연금저축·IRP 세액공제 계산기', '연금 공제 확인'], ['medtax', '의료비 세액공제 계산기', '의료비 공제 확인']]],
+      ['직원·알바를 처음 둘 때', [['hirecost', '직원 1명 인건비 계산기', '실제 드는 인건비'], ['contract', '근로계약서 초안 만들기', '계약서 초안'], ['shift', '알바 근무표 만들기', '근무표 짜기']]]
+    ];
+    var KEY = 'gx-ba-recipe-v1', sel = -1;
+    try { sel = parseInt(localStorage.getItem(KEY) || '-1', 10); if (!(sel >= 0 && sel < R.length)) sel = -1; } catch (x) { sel = -1; }
+    var d = document.createElement('section'); d.id = 'gx-ba-recipe'; d.setAttribute('aria-labelledby', 'gx-ba-recipe-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    function draw() {
+      var h = '<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="gx-ba-recipe-h" style="font-size:18px;margin:0 0 4px;color:#115e59">앱 레시피 — 지금 상황을 고르면 앱 3개를 순서대로</h2>' +
+        '<p style="font-size:14px;color:#334155;margin:0 0 10px">앱이 많아 무엇부터 쓸지 막막할 때, 상황 하나만 누르세요. 1번부터 차례로 쓰면 됩니다.</p>' +
+        '<div role="group" aria-label="상황 고르기" style="display:flex;flex-wrap:wrap;gap:8px">';
+      for (var i = 0; i < R.length; i++) h += '<button type="button" data-gx-r="' + i + '" aria-pressed="' + (i === sel) + '" style="min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid ' + (i === sel ? '#0f766e;background:#0f766e;color:#fff' : '#5eead4;background:#fff;color:#115e59') + '">' + R[i][0] + '</button>';
+      h += '</div>';
+      if (sel >= 0) {
+        h += '<ol style="list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">';
+        R[sel][1].forEach(function (a, j) {
+          h += '<li style="background:#fff;border:1px solid #ccfbf1;border-radius:12px;padding:10px 12px"><span style="display:inline-block;min-width:24px;height:24px;border-radius:50%;background:#0f766e;color:#fff;text-align:center;font-weight:800;font-size:13px;line-height:24px;margin-right:6px">' + (j + 1) + '</span>' +
+            '<a href="/apps/' + a[0] + '/" style="color:#115e59;font-weight:800;text-decoration:underline;font-size:15px">' + a[1] + '</a><span style="display:block;font-size:13px;color:#475569;margin-top:2px">' + a[2] + '</span></li>';
+        });
+        h += '</ol><p style="font-size:12.5px;color:#64748b;margin:8px 0 0">계산 결과는 참고용입니다. 세금·대출·계약은 최종 결정 전에 전문가나 해당 기관에 확인하세요.</p>';
+      }
+      h += '<p style="font-size:12.5px;color:#64748b;margin:6px 0 0">고른 상황은 이 기기(브라우저)에만 기억하고 어디에도 보내지 않습니다.</p></div>';
+      d.innerHTML = h;
+    }
+    draw();
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-gx-r]'); if (!b) return;
+      var i = +b.getAttribute('data-gx-r'); sel = (sel === i) ? -1 : i;
+      try { localStorage.setItem(KEY, String(sel)); } catch (x) {}
+      draw(); var f = d.querySelector('[data-gx-r="' + i + '"]'); if (f) f.focus();
+    });
+    at.parentNode.insertBefore(d, at);
+
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 핀게임 독자 2 '가족 대결 모드' + 강점 7 '점수 자랑·공유 버튼' (2026-12-29)
+    // 한 휴대폰으로 두 사람이 번갈아 경제 문제 10개(각 5개)를 풀고, 결과를 공유합니다. 서버·로그인 없음. 다른 사람 점수·순위를 지어내지 않습니다.
+    if (K !== 'fingame.kr' || document.getElementById('gx-fg-duel')) return;
+    // 리뉴얼 레이어가 섹션을 탭 패널(.grn)로 나누므로, 처음 보이는 게임 패널의 #play 바로 뒤에 붙입니다.
+    var at = document.getElementById('play') || document.getElementById('why') || document.querySelector('footer'); if (!at) return;
+    var Q = [
+      ['물건값이 전반적으로 계속 오르는 현상을 무엇이라고 할까요?', ['인플레이션', '디플레이션', '리볼빙'], 0, '물가가 계속 오르면 같은 돈으로 살 수 있는 것이 줄어듭니다.'],
+      ['원금에만 이자가 붙는 것은 단리, 이자에도 이자가 붙는 것은?', ['월리', '복리', '금리'], 1, '복리는 시간이 길수록 차이가 커집니다.'],
+      ['은행에 맡긴 돈을 일정 한도까지 지켜 주는 제도는?', ['예금자보호', '신용점수', '연말정산'], 0, '한도와 대상 상품은 예금보험공사 안내에서 확인하세요.'],
+      ['10,000원짜리 물건을 20% 할인하면 얼마일까요?', ['8,000원', '9,800원', '2,000원'], 0, '10,000원의 20%는 2,000원, 그래서 8,000원입니다.'],
+      ['수입보다 지출이 많으면 그 달 가계부는?', ['흑자', '적자', '본전'], 1, '쓰는 돈이 버는 돈보다 많으면 적자입니다.'],
+      ['매달 정해진 돈을 넣고 만기에 찾는 은행 상품은?', ['적금', '보험금', '세금'], 0, '예금은 한 번에, 적금은 나눠서 넣습니다.'],
+      ['갖고 싶은 것과 꼭 필요한 것 중 먼저 챙길 것은?', ['갖고 싶은 것', '꼭 필요한 것', '둘 다 나중에'], 1, '필요한 것을 먼저 챙기고, 남은 돈으로 원하는 것을 계획합니다.'],
+      ['한 회사의 작은 조각(소유권)을 나타내는 것은?', ['채권', '주식', '영수증'], 1, '주식은 회사의 일부를 가진다는 뜻입니다(투자 권유 아님).'],
+      ['돈을 빌려줄 때 받는 대가의 비율을 뜻하는 말은?', ['금리', '환율', '세율'], 0, '금리가 오르면 빌린 돈의 이자 부담도 커집니다.'],
+      ['다른 나라 돈과 우리 돈을 바꾸는 비율은?', ['물가', '환율', '배당'], 1, '여행 갈 때 환전하면 환율이 적용됩니다.'],
+      ['갑작스러운 일에 대비해 따로 모아 두는 돈은?', ['비상금', '용돈', '할부금'], 0, '비상금은 쓰는 통장과 나눠 두면 지키기 쉽습니다.'],
+      ['신용카드 할부로 사면 보통 함께 붙을 수 있는 것은?', ['포인트만', '할부 수수료', '할인 쿠폰'], 1, '무이자가 아니면 할부 수수료가 붙습니다.']
+    ];
+    var d = document.createElement('section'); d.id = 'gx-fg-duel'; d.setAttribute('aria-labelledby', 'gx-fg-duel-h');
+    d.style.cssText = 'max-width:1060px;margin:16px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var S = null;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var BTN = 'min-height:44px;padding:0 16px;border-radius:12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;';
+    function box(inner) { return '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6"><h2 id="gx-fg-duel-h" style="font-size:18px;margin:0 0 4px;color:#3730a3">가족 대결 — 한 휴대폰으로 둘이 번갈아 10문제</h2>' + inner + '</div>'; }
+    function start() {
+      d.innerHTML = box('<p style="font-size:14px;color:#334155;margin:0 0 10px">이름을 넣고 시작하세요(비워 두면 1번·2번). 한 문제씩 번갈아 풀고, 끝나면 정답 풀이와 결과 공유 버튼이 나옵니다.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label style="font-size:14px">1번 <input data-n1 maxlength="8" placeholder="예: 엄마" style="min-height:44px;width:120px;border:1px solid #a5b4fc;border-radius:10px;padding:0 10px;font:inherit;font-size:15px"></label>' +
+        '<label style="font-size:14px">2번 <input data-n2 maxlength="8" placeholder="예: 민지" style="min-height:44px;width:120px;border:1px solid #a5b4fc;border-radius:10px;padding:0 10px;font:inherit;font-size:15px"></label>' +
+        '<button type="button" data-go style="' + BTN + 'border:0;background:#4338ca;color:#fff">대결 시작</button></div>' +
+        '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">이름과 점수는 이 화면에만 있고 어디에도 보내지 않습니다.</p>');
+    }
+    function pick() { var a = Q.map(function (_, i) { return i; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a.slice(0, 10); }
+    function ask() {
+      var i = S.k, q = Q[S.q[i]], p = i % 2;
+      var h = '<p role="status" aria-live="polite" style="font-size:14px;margin:0 0 6px;color:#3730a3"><b>' + (i + 1) + ' / 10</b> · 지금 차례: <b>' + esc(S.n[p]) + '</b> &nbsp; (' + esc(S.n[0]) + ' ' + S.s[0] + '점 : ' + esc(S.n[1]) + ' ' + S.s[1] + '점)</p>' +
+        '<p style="font-size:16px;font-weight:700;margin:0 0 10px">' + q[0] + '</p><div style="display:flex;flex-wrap:wrap;gap:8px">';
+      q[1].forEach(function (o, j) { h += '<button type="button" data-a="' + j + '" style="' + BTN + 'border:1px solid #a5b4fc;background:#fff;color:#1e1b4b">' + o + '</button>'; });
+      d.innerHTML = box(h + '</div><div data-fb style="margin-top:8px;font-size:14px"></div>');
+    }
+    function answer(j) {
+      var i = S.k, q = Q[S.q[i]], p = i % 2, ok = j === q[2];
+      if (ok) S.s[p]++;
+      S.log.push([S.n[p], q[0], q[1][q[2]], ok, q[3]]);
+      var fb = d.querySelector('[data-fb]');
+      d.querySelectorAll('[data-a]').forEach(function (b) { b.disabled = true; if (+b.getAttribute('data-a') === q[2]) b.style.background = '#dcfce7'; });
+      fb.innerHTML = '<b style="color:' + (ok ? '#15803d' : '#b91c1c') + '">' + (ok ? '정답!' : '아쉬워요.') + '</b> ' + q[3] + ' <button type="button" data-next style="' + BTN + 'margin-left:6px;border:0;background:#4338ca;color:#fff">' + (i === 9 ? '결과 보기' : '다음 차례') + '</button>';
+      var nb = fb.querySelector('[data-next]'); if (nb) nb.focus();
+    }
+    function result() {
+      var w = S.s[0] === S.s[1] ? '비겼습니다! 둘 다 잘했어요.' : (esc(S.n[S.s[0] > S.s[1] ? 0 : 1]) + ' 승리!');
+      var h = '<p style="font-size:17px;font-weight:800;margin:0 0 6px">' + esc(S.n[0]) + ' ' + S.s[0] + '점 : ' + esc(S.n[1]) + ' ' + S.s[1] + '점 — ' + w + '</p>' +
+        '<details style="margin:6px 0 10px;font-size:14px"><summary style="cursor:pointer;min-height:32px">정답 풀이 다시 보기</summary><ol style="margin:6px 0 0;padding-left:20px">';
+      S.log.forEach(function (l) { h += '<li style="margin-bottom:4px">' + l[1] + ' → <b>' + l[2] + '</b> (' + esc(l[0]) + (l[3] ? ' ⭕' : ' ❌') + ')<br><span style="color:#475569">' + l[4] + '</span></li>'; });
+      h += '</ol></details><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" data-share style="' + BTN + 'border:0;background:#4338ca;color:#fff">결과 자랑하기(공유)</button>' +
+        '<button type="button" data-again style="' + BTN + 'border:1px solid #4338ca;background:#fff;color:#4338ca">한 판 더</button></div><div data-msg role="status" aria-live="polite" style="font-size:13.5px;color:#15803d;margin-top:6px"></div>';
+      d.innerHTML = box(h);
+    }
+    function share() {
+      var t = '핀게임 가족 대결 결과: ' + S.n[0] + ' ' + S.s[0] + '점 : ' + S.n[1] + ' ' + S.s[1] + '점! 우리 집도 해 보세요 → ' + location.origin + '/#gx-fg-duel';
+      var m = d.querySelector('[data-msg]');
+      function cp() { try { navigator.clipboard.writeText(t).then(function () { m.textContent = '결과 문장을 복사했습니다. 가족 단톡방에 붙여 넣어 보세요.'; }, function () { window.prompt('아래 문장을 복사하세요', t); }); } catch (x) { window.prompt('아래 문장을 복사하세요', t); } }
+      if (navigator.share) navigator.share({ title: '핀게임 가족 대결', text: t }).then(function () { m.textContent = '보냈습니다.'; }, function () {}); else cp();
+    }
+    d.addEventListener('click', function (e) {
+      var t = e.target; if (!t.closest) return;
+      if (t.closest('[data-go]')) { var a = (d.querySelector('[data-n1]').value || '').trim() || '1번', b = (d.querySelector('[data-n2]').value || '').trim() || '2번'; S = { n: [a, b], s: [0, 0], k: 0, q: pick(), log: [] }; ask(); return; }
+      var o = t.closest('[data-a]'); if (o && !o.disabled) { answer(+o.getAttribute('data-a')); return; }
+      if (t.closest('[data-next]')) { S.k++; if (S.k >= 10) result(); else ask(); return; }
+      if (t.closest('[data-share]')) { share(); return; }
+      if (t.closest('[data-again]')) { start(); }
+    });
+    start();
+    if (at.tagName === 'FOOTER') at.parentNode.insertBefore(d, at); else at.parentNode.insertBefore(d, at.nextSibling);
+
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 핀게임 독자 9 '게임 속 용어 사전' (2026-12-29)
+    // 게임에 나오는 경제 낱말을 검색해 쉬운 말 풀이와 예시를 봅니다. 외부 요청·저장 없음. 투자 관련 낱말은 '투자 권유 아님'.
+    if (K !== 'fingame.kr' || document.getElementById('gx-fg-dict')) return;
+    var at = document.getElementById('gx-fg-duel') || document.getElementById('play') || document.getElementById('why'); if (!at) return;
+    var W = [
+      ['금리', '돈을 빌리거나 맡길 때 붙는 이자의 비율', '금리가 오르면 대출 이자도 늘어나요.'],
+      ['단리', '처음 넣은 돈(원금)에만 이자가 붙는 방식', '10,000원에 해마다 10% 단리면 매년 1,000원씩 붙어요.'],
+      ['복리', '이자에도 다시 이자가 붙는 방식', '기간이 길수록 단리와 차이가 커져요.'],
+      ['원금', '처음 맡기거나 빌린 돈 그 자체', '이자는 원금을 기준으로 계산해요.'],
+      ['인플레이션', '물건값이 전반적으로 계속 오르는 현상', '같은 1만 원으로 살 수 있는 것이 줄어들어요.'],
+      ['디플레이션', '물건값이 전반적으로 계속 내리는 현상', '값이 더 내릴까 봐 소비를 미루기도 해요.'],
+      ['환율', '우리 돈과 다른 나라 돈을 바꾸는 비율', '환율이 오르면 해외여행 경비가 더 들어요.'],
+      ['예금', '은행에 돈을 한 번에 맡기고 이자를 받는 상품', '만기까지 두면 약속한 이자를 받아요.'],
+      ['적금', '매달 정해진 돈을 나눠 넣는 저축 상품', '용돈의 일부를 매달 모을 때 알맞아요.'],
+      ['주식', '회사의 일부를 가진다는 증표(투자 권유 아님)', '회사가 잘되면 값이 오를 수도, 내릴 수도 있어요.'],
+      ['채권', '나라나 회사가 돈을 빌리며 써 주는 약속 증서(투자 권유 아님)', '정해진 날에 이자와 원금을 돌려받기로 약속해요.'],
+      ['배당', '회사가 번 돈의 일부를 주주에게 나눠 주는 것(투자 권유 아님)', '모든 회사가 배당을 주는 것은 아니에요.'],
+      ['분산', '한곳에 몰지 않고 여러 곳에 나눠 두는 것', '달걀을 한 바구니에 담지 않는 것과 같아요.'],
+      ['예산', '쓸 돈을 미리 나눠 정해 둔 계획', '이번 주 간식 예산은 3,000원!'],
+      ['흑자·적자', '번 돈이 더 많으면 흑자, 쓴 돈이 더 많으면 적자', '가계부로 이번 달이 흑자인지 확인해요.'],
+      ['신용', '약속한 돈을 제때 갚을 것이라는 믿음', '제때 갚는 기록이 쌓이면 신용이 좋아져요.'],
+      ['할부', '물건값을 여러 달에 나눠 내는 것', '무이자가 아니면 수수료가 붙어요.'],
+      ['세금', '나라 살림에 쓰도록 국민이 내는 돈', '물건값에는 부가가치세가 들어 있어요.'],
+      ['기회비용', '하나를 고르면서 포기한 다른 것의 가치', '게임 대신 공부를 고르면 게임 시간이 기회비용이에요.'],
+      ['수요·공급', '사려는 마음(수요)과 팔려는 양(공급)', '사려는 사람이 많고 물건이 적으면 값이 올라요.'],
+      ['비상금', '갑작스러운 일에 대비해 따로 둔 돈', '쓰는 돈과 나눠 두면 지키기 쉬워요.'],
+      ['물가', '여러 물건과 서비스의 평균적인 값 수준', '물가가 오르면 생활비가 더 들어요.']
+    ];
+    var d = document.createElement('section'); d.id = 'gx-fg-dict'; d.setAttribute('aria-labelledby', 'gx-fg-dict-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #fde68a;background:#fffbeb;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-fg-dict-h" style="font-size:18px;margin:0 0 4px;color:#92400e">게임 속 용어 사전</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">게임하다 모르는 낱말이 나오면 찾아보세요. 쉬운 풀이와 예시가 나옵니다.</p>' +
+      '<label for="gx-fg-dict-q" style="font-size:14px;font-weight:700">낱말 찾기</label> ' +
+      '<input id="gx-fg-dict-q" type="search" placeholder="예: 복리, 환율" autocomplete="off" style="min-height:44px;width:min(320px,100%);box-sizing:border-box;border:1px solid #fbbf24;border-radius:10px;padding:0 12px;font:inherit;font-size:15px">' +
+      '<div data-c role="status" aria-live="polite" style="font-size:13px;color:#64748b;margin:6px 0"></div><dl data-l style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px"></dl></div>';
+    var inp = d.querySelector('input'), L = d.querySelector('[data-l]'), C = d.querySelector('[data-c]');
+    function draw() {
+      var q = (inp.value || '').trim(), n = 0, h = '';
+      W.forEach(function (w) {
+        if (q && (w[0] + w[1] + w[2]).indexOf(q) < 0) return;
+        if (!q && n >= 6) { n++; return; }
+        n++;
+        h += '<div style="background:#fff;border:1px solid #fef3c7;border-radius:12px;padding:10px 12px"><dt style="font-weight:800;color:#92400e;font-size:15.5px">' + w[0] + '</dt><dd style="margin:2px 0 0;font-size:14px">' + w[1] + '<span style="display:block;color:#64748b;font-size:13px;margin-top:2px">예) ' + w[2] + '</span></dd></div>';
+      });
+      L.innerHTML = h;
+      C.textContent = q ? (n ? '맞는 낱말 ' + n + '개' : '아직 사전에 없는 낱말입니다. 다른 말로 찾아보세요.') : '전체 ' + W.length + '개 중 6개를 보여 줍니다. 낱말을 입력해 찾아보세요.';
+    }
+    inp.addEventListener('input', draw); draw();
+    at.parentNode.insertBefore(d, at.nextSibling);
+
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 키즈머니 독자 1 '아이 나이만 넣으면 이번 주 미션 1개' + 강점 6 '가족이 함께 푸는 주간 미션' + 강점 7 '미션 완료 배지·스티커' (2026-12-29)
+    // 나이대를 고르면 이번 주(월요일 기준) 가족 미션 1개. 해냈어요를 누르면 스티커 1장이 이 기기(localStorage)에만 모입니다. 서버·개인정보 없음.
+    if (K !== 'kidsmoneyai.com' || document.getElementById('gx-kids-mission')) return;
+    var at = document.getElementById('gx-kids-age') || document.getElementById('age') || document.getElementById('journey'); if (!at) return;
+    var B = [
+      ['4~6세', [['동전 분류 놀이', '집에 있는 동전을 종류별로 나누고, 어떤 동전이 가장 큰 돈인지 함께 맞혀 보세요.'], ['가게 놀이', '장난감에 가격표를 붙이고 손님·주인 역할을 바꿔 가며 사고팔아 보세요.'], ['갖고 싶은 것 그림', '갖고 싶은 것을 그리고, 얼마일지 부모님과 함께 찾아보세요.'], ['저금통 이름 짓기', '저금통에 이름을 붙이고, 이번 주에 동전 1개 이상 넣어 보세요.'], ['필요해 vs 갖고 싶어', '장 볼 때 물건 3개를 골라 꼭 필요한 것인지, 갖고 싶은 것인지 말해 보세요.'], ['기다리기 연습', '간식을 바로 먹지 않고 정한 시간까지 기다렸다 먹어 보세요.']]],
+      ['7~9세', [['가격 비교 탐정', '같은 과자를 두 곳 이상에서 보고 값이 어떻게 다른지 적어 보세요.'], ['일주일 용돈 계획', '이번 주 용돈을 쓰기·모으기·나누기 세 칸으로 나눠 적어 보세요.'], ['영수증 읽기', '장 본 영수증에서 가장 비싼 것과 가장 싼 것을 찾아보세요.'], ['목표 스티커판', '갖고 싶은 물건 값을 정하고, 모을 때마다 칸을 색칠해 보세요.'], ['나눔 한 가지', '이번 주 모은 돈이나 물건 중 작은 것 하나를 나눌 곳을 가족과 정해 보세요.'], ['광고 찾기', 'TV·영상에서 광고를 하나 찾아 무엇을 사라고 하는지 이야기해 보세요.']]],
+      ['10~12세', [['장보기 예산 맡기', '정한 금액 안에서 저녁 재료를 직접 골라 보세요. 남은 돈도 세어 보세요.'], ['용돈 기입장 일주일', '들어온 돈·나간 돈을 7일 동안 적고, 주말에 가족과 함께 살펴보세요.'], ['이자 알아보기', '은행 적금 안내문을 함께 보고 이자가 언제, 얼마나 붙는지 이야기해 보세요.'], ['구독료 찾기', '우리 집이 매달 내는 구독 서비스를 함께 찾아 적어 보세요.'], ['할인 계산', '마트 할인 표시(예: 20%)를 보고 실제로 얼마를 아끼는지 계산해 보세요.'], ['중고로 팔기 계획', '안 쓰는 물건 하나를 골라 얼마에 팔면 좋을지 가족과 정해 보세요.']]],
+      ['13~18세', [['한 달 예산표', '교통비·간식비·저축을 넣어 한 달 예산표를 만들고 1주일 지켜 보세요.'], ['카드와 현금 차이', '체크카드와 현금으로 쓸 때 차이(기록·충동구매)를 가족과 이야기해 보세요.'], ['아르바이트 시급 계산', '최저임금 안내를 찾아보고 한 달 몇 시간 일하면 얼마인지 계산해 보세요.'], ['뉴스 속 경제 낱말', '경제 뉴스 한 개에서 모르는 낱말 3개를 찾아 뜻을 정리해 보세요.'], ['목표 저축 기간', '사고 싶은 것 값을 정하고 매주 얼마씩 모으면 몇 주가 걸리는지 계산해 보세요.'], ['사기 문자 구별', '"돈을 쉽게 번다"는 문자·광고의 공통점을 가족과 함께 찾아보세요.']]]
+    ];
+    var ST = ['🌱', '🐷', '⭐', '🍎', '🚲', '🎈', '🐳', '🌈', '🏆', '🧸', '🍀', '🎵'];
+    function monday(t) { var x = new Date(t); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+    var mon = monday(Date.now()), wk = Math.floor(mon.getTime() / 6048e5), wkey = mon.getFullYear() + '-' + (mon.getMonth() + 1) + '-' + mon.getDate();
+    var KEY = 'gx-kids-mission-v1', S = { age: -1, done: {} };
+    try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o && typeof o === 'object') { S.age = typeof o.age === 'number' ? o.age : -1; S.done = o.done && typeof o.done === 'object' ? o.done : {}; } } catch (x) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {} }
+    var d = document.createElement('section'); d.id = 'gx-kids-mission'; d.setAttribute('aria-labelledby', 'gx-kids-mission-h');
+    d.style.cssText = 'max-width:1060px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var BTN = 'min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
+    function draw() {
+      var h = '<div style="border:1px solid #fbcfe8;background:#fdf2f8;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="gx-kids-mission-h" style="font-size:18px;margin:0 0 4px;color:#9d174d">이번 주 가족 돈 미션</h2>' +
+        '<p style="font-size:14px;color:#334155;margin:0 0 10px">아이 나이대를 누르면 이번 주(월요일 시작) 미션 1개가 나옵니다. 가족이 함께 해내면 스티커를 받아요.</p>' +
+        '<div role="group" aria-label="나이대 고르기" style="display:flex;flex-wrap:wrap;gap:8px">';
+      B.forEach(function (b, i) { h += '<button type="button" data-ag="' + i + '" aria-pressed="' + (i === S.age) + '" style="' + BTN + 'border:1px solid ' + (i === S.age ? '#be185d;background:#be185d;color:#fff' : '#f9a8d4;background:#fff;color:#9d174d') + '">' + b[0] + '</button>'; });
+      h += '</div>';
+      if (S.age >= 0) {
+        var L = B[S.age][1], m = L[wk % L.length], dk = wkey + '#' + S.age, ok = !!S.done[dk];
+        h += '<div style="margin-top:12px;background:#fff;border:1px solid #fce7f3;border-radius:12px;padding:12px 14px"><b style="display:block;font-size:16px;color:#831843">🎯 ' + m[0] + '</b><span style="font-size:14.5px">' + m[1] + '</span>' +
+          '<div style="margin-top:10px">' + (ok ? '<span role="status" style="font-weight:800;color:#15803d">해냈어요! 이번 주 스티커를 받았어요.</span> <button type="button" data-undo style="border:0;background:none;color:#64748b;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;min-height:32px">되돌리기</button>'
+            : '<button type="button" data-ok style="' + BTN + 'border:0;background:#be185d;color:#fff">우리 가족 해냈어요</button>') + '</div></div>';
+      }
+      var keys = Object.keys(S.done).filter(function (k) { return S.done[k]; });
+      h += '<div style="margin-top:12px;font-size:14px"><b>스티커 모음</b> ' + (keys.length ? '<span aria-label="모은 스티커 ' + keys.length + '장" style="font-size:22px;letter-spacing:2px">' + keys.map(function (k, i) { return ST[i % ST.length]; }).join('') + '</span> <span style="color:#64748b">(' + keys.length + '장)</span>' : '<span style="color:#64748b">아직 없어요. 첫 미션을 해내면 여기에 붙어요.</span>') + '</div>' +
+        '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">미션과 스티커는 이 기기(브라우저)에만 저장되고 어디에도 보내지 않습니다. 실제 돈 거래나 투자를 권하지 않는 교육용 놀이입니다.</p></div>';
+      d.innerHTML = h;
+    }
+    draw();
+    d.addEventListener('click', function (e) {
+      var t = e.target; if (!t.closest) return;
+      var a = t.closest('[data-ag]'); if (a) { S.age = +a.getAttribute('data-ag'); save(); draw(); var f = d.querySelector('[data-ag="' + S.age + '"]'); if (f) f.focus(); return; }
+      if (t.closest('[data-ok]')) { S.done[wkey + '#' + S.age] = 1; save(); draw(); return; }
+      if (t.closest('[data-undo]')) { delete S.done[wkey + '#' + S.age]; save(); draw(); }
+    });
+    if (at.id === 'gx-kids-age') at.parentNode.insertBefore(d, at.nextSibling); else at.parentNode.insertBefore(d, at);
+
+    })(K); } catch (x) {}
+  }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
