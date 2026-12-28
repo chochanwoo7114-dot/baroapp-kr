@@ -1,13 +1,13 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-29 04:42 KST
+- 점검 시각: 2026-12-29 06:07 KST
 - 공통 레이어: v1.43
-- 통과: **48 / 49**
+- 통과: **49 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
 | https://globalinvestpartner.com/ | ✅ | same | - |
-| https://www.gipax.kr/app/ | ❌ | skip | 1280px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/app/ | ✅ | skip | - |
 | https://intelcore.kr/ | ✅ | same | - |
 | https://intelcore.kr/qlens | ✅ | same | - |
 | https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS | ✅ | same | - |
