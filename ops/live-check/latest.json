@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-28 15:58 KST",
+ "checkedAt": "2026-12-28 19:02 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "548f87ec7e3b",
-    "live": "548f87ec7e3b"
+    "raw": "5cc394fdace9",
+    "live": "5cc394fdace9"
    },
    "views": [
     {
@@ -69,9 +69,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP 슈퍼앱 — 중소기업·생활 지원 홈을 한 앱에서 | 맞춤 추천·후기 노트·새 서비스 10",
-     "gaps": [],
+     "gaps": [
+      [
+       18241,
+       347
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -93,8 +100,10 @@
     "total": 1,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://intelcore.kr/",
@@ -102,8 +111,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "3ef64a302490",
-    "live": "3ef64a302490"
+    "raw": "e75e46d94e52",
+    "live": "e75e46d94e52"
    },
    "views": [
     {
@@ -150,8 +159,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "61f3e401ce81",
-    "live": "61f3e401ce81"
+    "raw": "5fba4138d1ec",
+    "live": "5fba4138d1ec"
    },
    "views": [
     {
@@ -198,8 +207,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "cae192e8c47e",
-    "live": "cae192e8c47e"
+    "raw": "8c64a4e0810e",
+    "live": "8c64a4e0810e"
    },
    "views": [
     {
@@ -246,8 +255,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "c5edec0e66ea",
-    "live": "c5edec0e66ea"
+    "raw": "87333733ea07",
+    "live": "87333733ea07"
    },
    "views": [
     {
@@ -294,8 +303,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "cae192e8c47e",
-    "live": "cae192e8c47e"
+    "raw": "8c64a4e0810e",
+    "live": "8c64a4e0810e"
    },
    "views": [
     {
@@ -342,8 +351,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "663681e4a790",
-    "live": "663681e4a790"
+    "raw": "b59c4ddbc9f7",
+    "live": "b59c4ddbc9f7"
    },
    "views": [
     {
@@ -434,8 +443,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "f197091e0264",
-    "live": "f197091e0264"
+    "raw": "abe102e4b2f4",
+    "live": "abe102e4b2f4"
    },
    "views": [
     {
@@ -482,8 +491,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "fa8e9b6ba45f",
-    "live": "fa8e9b6ba45f"
+    "raw": "cc032c941383",
+    "live": "cc032c941383"
    },
    "views": [
     {
@@ -530,8 +539,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "f17199e6f3b1",
-    "live": "f17199e6f3b1"
+    "raw": "c30c18cd90ac",
+    "live": "c30c18cd90ac"
    },
    "views": [
     {
@@ -578,8 +587,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "eb0cb0b91a6d",
-    "live": "eb0cb0b91a6d"
+    "raw": "2d90a1ebb793",
+    "live": "2d90a1ebb793"
    },
    "views": [
     {
@@ -626,8 +635,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "74da21ecc731",
-    "live": "74da21ecc731"
+    "raw": "68793f102368",
+    "live": "68793f102368"
    },
    "views": [
     {
@@ -674,8 +683,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "0df80b8b851a",
-    "live": "0df80b8b851a"
+    "raw": "258fd07a158c",
+    "live": "258fd07a158c"
    },
    "views": [
     {
@@ -722,8 +731,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "7f27d2e60ae3",
-    "live": "7f27d2e60ae3"
+    "raw": "fb192c3bf57d",
+    "live": "fb192c3bf57d"
    },
    "views": [
     {
@@ -770,8 +779,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "172f8615b69b",
-    "live": "172f8615b69b"
+    "raw": "18f2ebf76873",
+    "live": "18f2ebf76873"
    },
    "views": [
     {
@@ -818,8 +827,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "7b54ff1f1f94",
-    "live": "7b54ff1f1f94"
+    "raw": "07ca04c575e0",
+    "live": "07ca04c575e0"
    },
    "views": [
     {
@@ -866,8 +875,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "06668afa0a3d",
-    "live": "06668afa0a3d"
+    "raw": "46af732a06ea",
+    "live": "46af732a06ea"
    },
    "views": [
     {
@@ -914,8 +923,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "bc4aa2f12b93",
-    "live": "bc4aa2f12b93"
+    "raw": "024629c3d1dd",
+    "live": "024629c3d1dd"
    },
    "views": [
     {
@@ -962,8 +971,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "3e68acb7cf20",
-    "live": "3e68acb7cf20"
+    "raw": "5820d3c9551e",
+    "live": "5820d3c9551e"
    },
    "views": [
     {
@@ -1010,8 +1019,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "8ab563cd8d2d",
-    "live": "8ab563cd8d2d"
+    "raw": "6632b303fb4c",
+    "live": "6632b303fb4c"
    },
    "views": [
     {
@@ -1058,8 +1067,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "d5562e5b536c",
-    "live": "d5562e5b536c"
+    "raw": "5337e314ddd6",
+    "live": "5337e314ddd6"
    },
    "views": [
     {
@@ -1106,8 +1115,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "4076d4b51518",
-    "live": "4076d4b51518"
+    "raw": "b391de67a2c9",
+    "live": "b391de67a2c9"
    },
    "views": [
     {
@@ -1198,8 +1207,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "b6aebb0baefd",
-    "live": "b6aebb0baefd"
+    "raw": "27942f803819",
+    "live": "27942f803819"
    },
    "views": [
     {
