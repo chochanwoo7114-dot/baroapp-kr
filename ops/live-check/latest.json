@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-28 08:33 KST",
+ "checkedAt": "2026-12-28 12:16 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -40,17 +40,26 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [],
+     "gaps": [
+      [
+       28823,
+       458
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -102,8 +111,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "a5b7cffab3c0",
-    "live": "a5b7cffab3c0"
+    "raw": "3ef64a302490",
+    "live": "3ef64a302490"
    },
    "views": [
     {
@@ -150,8 +159,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "5bedf292fede",
-    "live": "5bedf292fede"
+    "raw": "61f3e401ce81",
+    "live": "61f3e401ce81"
    },
    "views": [
     {
@@ -198,8 +207,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "973ffb50c741",
-    "live": "973ffb50c741"
+    "raw": "cae192e8c47e",
+    "live": "cae192e8c47e"
    },
    "views": [
     {
@@ -294,8 +303,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "973ffb50c741",
-    "live": "973ffb50c741"
+    "raw": "cae192e8c47e",
+    "live": "cae192e8c47e"
    },
    "views": [
     {
@@ -342,8 +351,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "746dc0104670",
-    "live": "746dc0104670"
+    "raw": "bf516de8d3bd",
+    "live": "bf516de8d3bd"
    },
    "views": [
     {
@@ -578,8 +587,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "a7cbf2fc8d57",
-    "live": "a7cbf2fc8d57"
+    "raw": "eb0cb0b91a6d",
+    "live": "eb0cb0b91a6d"
    },
    "views": [
     {
@@ -674,8 +683,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "e7abb9c545f4",
-    "live": "e7abb9c545f4"
+    "raw": "0df80b8b851a",
+    "live": "0df80b8b851a"
    },
    "views": [
     {
@@ -722,8 +731,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "d75bcae45c5f",
-    "live": "d75bcae45c5f"
+    "raw": "7f27d2e60ae3",
+    "live": "7f27d2e60ae3"
    },
    "views": [
     {
@@ -758,7 +767,7 @@
     }
    ],
    "menu": {
-    "total": 18,
+    "total": 19,
     "bad": []
    },
    "ok": true,
@@ -770,8 +779,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "f17ebe08644a",
-    "live": "f17ebe08644a"
+    "raw": "172f8615b69b",
+    "live": "172f8615b69b"
    },
    "views": [
     {
@@ -800,54 +809,6 @@
      "overflow": false,
      "ovEl": [],
      "title": "CONTENT FACTORY 콘텐츠팩토리 — AI 콘텐츠 에이전시 (GIP)",
-     "gaps": [],
-     "errors": [],
-     "fails": []
-    }
-   ],
-   "menu": {
-    "total": 20,
-    "bad": []
-   },
-   "ok": true,
-   "fails": []
-  },
-  {
-   "url": "https://www.gipax.kr/creator",
-   "compare": {
-    "status": "same",
-    "repo": "gipax-kr",
-    "path": "creator.html",
-    "raw": "4b48835c4a4c",
-    "live": "4b48835c4a4c"
-   },
-   "views": [
-    {
-     "w": 1280,
-     "status": 200,
-     "shared": "v1.19",
-     "desk": 200,
-     "deskRows": 20,
-     "rail": 46,
-     "saju": false,
-     "overflow": false,
-     "ovEl": [],
-     "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
-     "gaps": [],
-     "errors": [],
-     "fails": []
-    },
-    {
-     "w": 390,
-     "status": 200,
-     "shared": "v1.19",
-     "desk": 200,
-     "deskRows": 50,
-     "rail": 46,
-     "saju": false,
-     "overflow": false,
-     "ovEl": [],
-     "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -861,13 +822,61 @@
    "fails": []
   },
   {
+   "url": "https://www.gipax.kr/creator",
+   "compare": {
+    "status": "same",
+    "repo": "gipax-kr",
+    "path": "creator.html",
+    "raw": "7b54ff1f1f94",
+    "live": "7b54ff1f1f94"
+   },
+   "views": [
+    {
+     "w": 1280,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 200,
+     "deskRows": 20,
+     "rail": 46,
+     "saju": false,
+     "overflow": false,
+     "ovEl": [],
+     "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
+     "gaps": [],
+     "errors": [],
+     "fails": []
+    },
+    {
+     "w": 390,
+     "status": 200,
+     "shared": "v1.19",
+     "desk": 200,
+     "deskRows": 50,
+     "rail": 46,
+     "saju": false,
+     "overflow": false,
+     "ovEl": [],
+     "title": "CREATOR SCHOOL 크리에이터스쿨 — 지식 크리에이터 과정 (GIP)",
+     "gaps": [],
+     "errors": [],
+     "fails": []
+    }
+   ],
+   "menu": {
+    "total": 22,
+    "bad": []
+   },
+   "ok": true,
+   "fails": []
+  },
+  {
    "url": "https://www.gipax.kr/meditour",
    "compare": {
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "5b318237f693",
-    "live": "5b318237f693"
+    "raw": "06668afa0a3d",
+    "live": "06668afa0a3d"
    },
    "views": [
     {
@@ -914,8 +923,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "6ba23a69a635",
-    "live": "6ba23a69a635"
+    "raw": "bc4aa2f12b93",
+    "live": "bc4aa2f12b93"
    },
    "views": [
     {
@@ -962,8 +971,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "3c5eed7d1d12",
-    "live": "3c5eed7d1d12"
+    "raw": "3e68acb7cf20",
+    "live": "3e68acb7cf20"
    },
    "views": [
     {
@@ -1010,8 +1019,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "414c584ceeee",
-    "live": "414c584ceeee"
+    "raw": "8ab563cd8d2d",
+    "live": "8ab563cd8d2d"
    },
    "views": [
     {
@@ -1058,8 +1067,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "f0b01f23c758",
-    "live": "f0b01f23c758"
+    "raw": "d5562e5b536c",
+    "live": "d5562e5b536c"
    },
    "views": [
     {
