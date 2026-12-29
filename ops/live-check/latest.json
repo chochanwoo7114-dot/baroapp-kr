@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29 13:13 KST",
+ "checkedAt": "2026-12-29 16:29 KST",
  "sharedVersion": "1.43",
  "pass": 0,
  "total": 49,
@@ -42,16 +42,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [
-      [
-       6880,
-       345
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -60,8 +53,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6",
-    "390px 빈 간격 3cm 초과 1곳"
+    "1280px 데스크 줄 수 6"
    ]
   },
   {
@@ -738,8 +730,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "106164ded05d",
-    "live": "106164ded05d"
+    "raw": "bc0719f2c2ad",
+    "live": "bc0719f2c2ad"
    },
    "views": [
     {
@@ -1047,11 +1039,9 @@
   {
    "url": "https://www.gipax.kr/kbeauty",
    "compare": {
-    "status": "same",
+    "status": "unreachable",
     "repo": "gipax-kr",
-    "path": "kbeauty.html",
-    "raw": "0344fefe1c09",
-    "live": "0344fefe1c09"
+    "path": "kbeauty.html"
    },
    "views": [
     {
@@ -1093,7 +1083,8 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6"
+    "1280px 데스크 줄 수 6",
+    "라이브 또는 원본 조회 실패"
    ]
   },
   {
