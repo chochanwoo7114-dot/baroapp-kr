@@ -3097,6 +3097,253 @@
 
     })(K); } catch (x) {}
   }
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function gx1230() { var K = HK;
+    try { (function (K) {
+    // 보조24 독자 2 '신청 마감 달력 저장' + 강점 2 '오늘 마감 알림' → 정책자금 독자 4 '자금별 마감 달력'으로 퍼뜨림 (2026-12-30)
+    // 사용자가 공고문에서 직접 확인한 이름·마감일만 적습니다. 마감일·금액을 지어내지 않습니다.
+    // 목록은 이 기기(localStorage)에만 저장하고, '달력에 넣기'는 .ics 파일을 이 기기에서 바로 만듭니다(서버 전송 없음).
+    var CFG = {
+      'bojo24.co.kr': { id: 'gx-bj-due', key: 'gx-bj-due-v1', c: '#0f766e', bg: '#f0fdfa', bd: '#99f6e4',
+        t: '🗓 내 지원금 신청 마감 달력', what: '지원금 이름', ph: '예: ○○구 청년 월세 지원',
+        p: '공고문에서 확인한 신청 마감일을 적어 두면, 남은 날짜 순서로 보여 주고 오늘·7일 안에 마감되는 것을 맨 위에 알려 드립니다.' },
+      'policyfund.co.kr': { id: 'gx-pf-due', key: 'gx-pf-due-v1', c: '#1d4ed8', bg: '#eff6ff', bd: '#bfdbfe',
+        t: '🗓 자금별 신청 마감 달력', what: '자금·사업 이름', ph: '예: ○○ 창업 지원 사업',
+        p: '정책자금은 공고마다 접수 기간이 짧을 수 있습니다. 공고문에서 확인한 마감일을 적어 두고 서류 준비 순서를 거꾸로 잡아 보세요.' }
+    };
+    var C = CFG[K]; if (!C || document.getElementById(C.id)) return;
+    var ref = document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var L = [];
+    try { L = JSON.parse(localStorage.getItem(C.key) || '[]'); if (!Array.isArray(L)) L = []; } catch (x) { L = []; }
+    function save() { try { localStorage.setItem(C.key, JSON.stringify(L)); } catch (x) {} }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+    function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+    function left(ds) { var p = String(ds).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return Math.round((d - today()) / 864e5); }
+    var d = document.createElement('section'); d.id = C.id; d.setAttribute('aria-labelledby', C.id + '-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var B = 'min-height:44px;padding:0 14px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
+    function draw() {
+      L.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+      var soon = L.filter(function (x) { var n = left(x.d); return n >= 0 && n <= 7; });
+      var h = '<div style="border:1px solid ' + C.bd + ';background:' + C.bg + ';border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="' + C.id + '-h" style="font-size:18px;margin:0 0 4px;color:' + C.c + '">' + C.t + '</h2>' +
+        '<p style="font-size:14px;color:#475569;margin:0 0 10px">' + C.p + '</p>' +
+        '<div role="status" aria-live="polite" style="font-size:14px;font-weight:700;margin:0 0 8px;color:' + (soon.length ? '#b91c1c' : '#475569') + '">' +
+        (soon.length ? '⏰ 7일 안에 마감: ' + soon.map(function (x) { var n = left(x.d); return esc(x.n) + ' (' + (n === 0 ? '오늘 마감' : 'D-' + n) + ')'; }).join(', ') : (L.length ? '7일 안에 마감되는 항목은 없습니다.' : '아직 적은 마감일이 없습니다.')) + '</div>' +
+        '<form data-f style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">' +
+        '<label style="flex:1 1 220px;font-size:13px;font-weight:700">' + C.what + '<input data-n required maxlength="60" placeholder="' + C.ph + '" style="display:block;width:100%;box-sizing:border-box;min-height:44px;border:1px solid ' + C.bd + ';border-radius:10px;padding:0 12px;font:inherit;font-size:15px;margin-top:2px"></label>' +
+        '<label style="flex:0 1 180px;font-size:13px;font-weight:700">마감일<input data-d type="date" required style="display:block;width:100%;box-sizing:border-box;min-height:44px;border:1px solid ' + C.bd + ';border-radius:10px;padding:0 10px;font:inherit;font-size:15px;margin-top:2px"></label>' +
+        '<button type="submit" style="' + B + 'border:0;background:' + C.c + ';color:#fff">추가</button></form>';
+      if (L.length) {
+        h += '<ul style="list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px">';
+        L.forEach(function (x, i) {
+          var n = left(x.d), tag = n < 0 ? '마감 지남' : n === 0 ? '오늘 마감' : 'D-' + n;
+          var col = n < 0 ? '#94a3b8' : n <= 7 ? '#b91c1c' : C.c;
+          h += '<li style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid ' + C.bd + ';border-radius:10px;padding:8px 10px">' +
+            '<b style="min-width:72px;color:' + col + '">' + tag + '</b><span style="flex:1 1 160px;' + (n < 0 ? 'text-decoration:line-through;color:#94a3b8' : '') + '">' + esc(x.n) + ' <small style="color:#64748b">(' + esc(x.d) + ')</small></span>' +
+            '<button type="button" data-del="' + i + '" aria-label="' + esc(x.n) + ' 지우기" style="' + B + 'border:1px solid #cbd5e1;background:#fff;color:#334155">지우기</button></li>';
+        });
+        h += '</ul><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' +
+          '<button type="button" data-ics style="' + B + 'border:1px solid ' + C.c + ';background:#fff;color:' + C.c + '">📥 휴대폰·PC 달력에 넣기(.ics)</button></div>';
+      }
+      h += '<p style="font-size:12.5px;color:#64748b;margin:10px 0 0">마감일은 반드시 공고문·기관 누리집에서 다시 확인하세요. 적은 내용은 이 기기에만 저장되며 어디에도 보내지 않습니다.</p></div>';
+      d.innerHTML = h;
+      var f = d.querySelector('[data-f]');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n = (d.querySelector('[data-n]').value || '').trim(), dd = d.querySelector('[data-d]').value;
+        if (!n || !/^\d{4}-\d{2}-\d{2}$/.test(dd)) return;
+        if (L.length >= 30) L.shift();
+        L.push({ n: n.slice(0, 60), d: dd }); save(); draw();
+      });
+      Array.prototype.forEach.call(d.querySelectorAll('[data-del]'), function (b) {
+        b.addEventListener('click', function () { L.splice(+b.getAttribute('data-del'), 1); save(); draw(); });
+      });
+      var ib = d.querySelector('[data-ics]');
+      if (ib) ib.addEventListener('click', function () {
+        var s = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GIP//deadline//KO\r\n';
+        L.forEach(function (x, i) {
+          if (left(x.d) < 0) return;
+          var a = x.d.replace(/-/g, ''), p = x.d.split('-'), nx = new Date(+p[0], +p[1] - 1, +p[2] + 1);
+          var b = nx.getFullYear() + ('0' + (nx.getMonth() + 1)).slice(-2) + ('0' + nx.getDate()).slice(-2);
+          s += 'BEGIN:VEVENT\r\nUID:' + a + '-' + i + '@' + K.replace(/[^a-z0-9.]/g, '') + '\r\nDTSTAMP:' + a + 'T000000Z\r\nDTSTART;VALUE=DATE:' + a + '\r\nDTEND;VALUE=DATE:' + b + '\r\nSUMMARY:' + String(x.n).replace(/[\r\n,;\\]/g, ' ') + ' 신청 마감\r\nBEGIN:VALARM\r\nTRIGGER:-P3D\r\nACTION:DISPLAY\r\nDESCRIPTION:마감 3일 전\r\nEND:VALARM\r\nEND:VEVENT\r\n';
+        });
+        s += 'END:VCALENDAR\r\n';
+        try { var u = URL.createObjectURL(new Blob([s], { type: 'text/calendar;charset=utf-8' })); var a2 = document.createElement('a'); a2.href = u; a2.download = 'deadline.ics'; document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); } catch (x) {}
+      });
+    }
+    draw();
+    ref.parentNode.insertBefore(d, ref);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 정책자금 독자 2 '사업계획서 빈칸 채우기 연습판' (2026-12-30)
+    // 사업계획서에 거의 늘 들어가는 8칸을 질문형으로 채워 보는 연습판. 기관·사업마다 양식이 다르므로 '공고문 양식 우선' 안내.
+    // 적은 글은 이 기기(localStorage)에만 저장하고 어디에도 보내지 않습니다. 합격·선정을 약속하지 않습니다.
+    if (K !== 'policyfund.co.kr' || document.getElementById('gx-pf-plan')) return;
+    var ref = document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var F = [
+      ['한 줄 소개', '우리 회사는 (누구)의 (어떤 문제)를 (어떻게) 풀어 줍니다.', 80],
+      ['해결하려는 문제', '고객이 지금 겪는 불편은 무엇이고, 왜 지금까지 해결되지 않았나요?', 300],
+      ['고객', '처음 팔 고객은 누구인가요? 나이·업종·지역처럼 구체적으로 적어 보세요.', 300],
+      ['제품·서비스', '무엇을 어떻게 만들어 파나요? 지금 개발·준비 단계는 어디까지 왔나요?', 300],
+      ['다른 곳과 다른 점', '비슷한 제품과 비교해 고객이 우리를 고를 이유 두세 가지.', 300],
+      ['지금까지 한 일', '매출·시제품·계약·특허·교육 이수 등 실제로 해 둔 것만 적습니다.', 300],
+      ['자금 쓰임새', '받은 자금을 어디에 얼마씩 쓸지(장비·인건비·재료·마케팅 등) 항목별로.', 300],
+      ['앞으로 1년 일정', '분기별로 무엇을 끝낼지, 끝났는지 무엇으로 확인할지.', 300]
+    ];
+    var KEY = 'gx-pf-plan-v1', S = {};
+    try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (x) { S = {}; }
+    var tm; function save() { clearTimeout(tm); tm = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {} }, 300); }
+    var d = document.createElement('section'); d.id = 'gx-pf-plan'; d.setAttribute('aria-labelledby', 'gx-pf-plan-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var B = 'min-height:44px;padding:0 14px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
+    var h = '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-pf-plan-h" style="font-size:18px;margin:0 0 4px;color:#3730a3">✍️ 사업계획서 빈칸 채우기 연습판</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 6px">사업계획서에 자주 들어가는 8칸을 질문에 답하듯 채워 보세요. 다 채우면 한 번에 복사해 실제 양식에 옮길 수 있습니다.</p>' +
+      '<p data-p role="status" aria-live="polite" style="font-size:14px;font-weight:700;color:#3730a3;margin:0 0 8px"></p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">';
+    F.forEach(function (f, i) {
+      h += '<label style="display:block;background:#fff;border:1px solid #c7d2fe;border-radius:12px;padding:10px 12px"><b style="font-size:15px;color:#3730a3">' + (i + 1) + '. ' + f[0] + '</b>' +
+        '<span style="display:block;font-size:13px;color:#64748b;margin:2px 0 6px">' + f[1] + '</span>' +
+        '<textarea data-i="' + i + '" maxlength="' + f[2] + '" rows="3" style="display:block;width:100%;box-sizing:border-box;border:1px solid #c7d2fe;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical"></textarea>' +
+        '<small data-c="' + i + '" style="color:#64748b"></small></label>';
+    });
+    h += '</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' +
+      '<button type="button" data-copy style="' + B + 'border:0;background:#4338ca;color:#fff">📋 전체 복사</button>' +
+      '<button type="button" data-clear style="' + B + 'border:1px solid #a5b4fc;background:#fff;color:#3730a3">모두 지우기</button></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:10px 0 0">연습용 틀입니다. 실제 제출은 공고문에 붙은 기관 양식을 따르세요. 적은 글은 이 기기에만 저장되며 어디에도 보내지 않습니다. 선정 여부는 기관 심사로 정해집니다.</p></div>';
+    d.innerHTML = h;
+    var P = d.querySelector('[data-p]');
+    function prog() {
+      var n = 0; F.forEach(function (f, i) { var v = (S[i] || '').trim(); if (v.length >= 10) n++; d.querySelector('[data-c="' + i + '"]').textContent = (S[i] || '').length + ' / ' + f[2] + '자'; });
+      P.textContent = '채운 칸 ' + n + ' / ' + F.length + (n === F.length ? ' — 이제 실제 양식에 옮겨 보세요.' : '');
+    }
+    Array.prototype.forEach.call(d.querySelectorAll('textarea'), function (t) {
+      var i = +t.getAttribute('data-i'); t.value = S[i] || '';
+      t.addEventListener('input', function () { S[i] = t.value; save(); prog(); });
+    });
+    d.querySelector('[data-copy]').addEventListener('click', function () {
+      var s = F.map(function (f, i) { return '[' + (i + 1) + '. ' + f[0] + ']\n' + ((S[i] || '').trim() || '(빈칸)'); }).join('\n\n');
+      var done = function () { P.textContent = '복사했습니다. 실제 양식에 붙여 넣으세요.'; };
+      try { navigator.clipboard.writeText(s).then(done, function () { fb(); }); } catch (x) { fb(); }
+      function fb() { var ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (y) {} ta.remove(); }
+    });
+    d.querySelector('[data-clear]').addEventListener('click', function () {
+      if (!window.confirm('적은 글을 모두 지울까요?')) return;
+      S = {}; try { localStorage.removeItem(KEY); } catch (x) {}
+      Array.prototype.forEach.call(d.querySelectorAll('textarea'), function (t) { t.value = ''; }); prog();
+    });
+    prog();
+    ref.parentNode.insertBefore(d, ref);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 나홀로사장 독자 1 '업종 고르면 첫 30일 할 일 달력' (2026-12-30, 새해 계획 주간 — 1인 창업)
+    // 업종 6갈래 × 4주 일반 안내(예시). 시작일·체크는 이 기기(localStorage)에만 저장합니다. 매출·성과를 약속하지 않습니다.
+    if (K !== 'intelcore.kr/solo' || document.getElementById('gx-solo-30')) return;
+    var ref = document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var COMMON = [
+      ['1~7일', '사업자 등록 방법(간이·일반) 알아보고 홈택스·세무서에서 확인', '통장 하나를 사업용으로 정해 두기', '한 문장 소개 만들기: 누구의 어떤 문제를 풀어 주나'],
+      ['8~14일', '가격표 초안 만들기(재료·시간·남길 돈)', '문의 받을 창구 하나 정하기(전화·메신저·메일)', '자주 받을 질문 5개와 답 적어 두기'],
+      ['15~21일', '아는 사람 10명에게 시작을 알리기', '첫 고객 조건(체험 범위·기간) 정하기', '하루 끝에 들어온 돈·나간 돈 적기'],
+      ['22~30일', '첫 고객 의견 듣고 고칠 점 1가지 고치기', '세금 신고 일정 달력에 적기(국세청 안내 확인)', '다음 30일 목표 1개 정하기']
+    ];
+    var T = [
+      ['음식·카페', ['위생교육·영업신고 절차를 관할 구청에 확인', '대표 메뉴 3개만 정하고 원가 계산', '지도 앱에 가게 정보·사진·영업시간 등록', '첫 달 재료 버림(폐기) 기록 시작']],
+      ['온라인 판매', ['통신판매업 신고 절차 확인', '첫 상품 3개 사진·설명 정리', '교환·환불 기준 문장 만들기', '주문~배송 순서를 체크리스트로']],
+      ['미용·뷰티', ['업종별 필요한 면허·신고 확인', '시술 메뉴와 소요 시간 표 만들기', '예약 받는 방법과 노쇼 기준 정하기', '작업 전후 사진은 동의받은 것만 쓰기']],
+      ['교육·과외·강의', ['수업 대상·과목·횟수 정하기', '첫 수업 계획서 1장 만들기', '수업료·환불 기준 문장 만들기', '수업 후 짧은 의견 받는 질문 3개']],
+      ['디자인·프리랜서', ['보여 줄 작업 견본 3개 모으기', '작업 범위·수정 횟수 기준 정하기', '견적서·계약서 견본 만들기', '작업 일정표(마감 역산) 습관 들이기']],
+      ['수리·생활 서비스', ['필요한 자격·보험 확인', '출장 지역과 출장비 기준 정하기', '작업 전 견적 안내 문장 만들기', '작업 후 사진·보증 안내 기록']]
+    ];
+    var KEY = 'gx-solo-30-v1', S = { t: -1, s: '', c: {} };
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') { S.t = +o.t; if (!(S.t >= 0 && S.t < T.length)) S.t = -1; S.s = /^\d{4}-\d{2}-\d{2}$/.test(o.s || '') ? o.s : ''; S.c = o.c || {}; } } catch (x) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {} }
+    function dayNo() { if (!S.s) return 0; var p = S.s.split('-'), a = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date(); n = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return Math.round((n - a) / 864e5) + 1; }
+    var d = document.createElement('section'); d.id = 'gx-solo-30'; d.setAttribute('aria-labelledby', 'gx-solo-30-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var B = 'min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
+    function draw() {
+      var h = '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="gx-solo-30-h" style="font-size:18px;margin:0 0 4px;color:#9a3412">📅 업종 고르면 첫 30일 할 일 달력</h2>' +
+        '<p style="font-size:14px;color:#475569;margin:0 0 10px">혼자 시작할 때 가장 막막한 첫 30일을 1주씩 나눴습니다. 업종을 고르고 시작일을 정하면 오늘이 며칠째인지와 이번 주 할 일을 보여 드립니다.</p>' +
+        '<div role="group" aria-label="업종 고르기" style="display:flex;flex-wrap:wrap;gap:8px">';
+      T.forEach(function (t, i) { h += '<button type="button" data-t="' + i + '" aria-pressed="' + (i === S.t) + '" style="' + B + 'border:1px solid ' + (i === S.t ? '#c2410c;background:#c2410c;color:#fff' : '#fdba74;background:#fff;color:#9a3412') + '">' + t[0] + '</button>'; });
+      h += '</div>';
+      if (S.t >= 0) {
+        var dn = dayNo(), wk = dn >= 1 && dn <= 30 ? Math.min(3, Math.floor((dn - 1) / 7)) : -1, done = 0, all = 0;
+        h += '<label style="display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px;font-weight:700">시작일 <input data-s type="date" value="' + S.s + '" style="min-height:44px;border:1px solid #fdba74;border-radius:10px;padding:0 10px;font:inherit;font-size:15px"></label>' +
+          '<p role="status" aria-live="polite" style="margin:0 0 8px;font-size:14px;font-weight:700;color:#9a3412">' + (!S.s ? '시작일을 고르면 오늘이 며칠째인지 알려 드립니다.' : dn < 1 ? '시작까지 ' + (1 - dn) + '일 남았습니다.' : dn > 30 ? '30일을 지났습니다. 다음 30일 목표를 정해 보세요.' : '오늘은 ' + dn + '일째 — ' + (wk + 1) + '주차 할 일을 먼저 보세요.') + '</p>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">';
+        for (var w = 0; w < 4; w++) {
+          var items = COMMON[w].slice(1).concat([T[S.t][1][w]]);
+          h += '<div style="background:#fff;border:' + (w === wk ? '2px solid #c2410c' : '1px solid #fed7aa') + ';border-radius:12px;padding:10px 12px"><b style="color:#9a3412">' + (w + 1) + '주차 · ' + COMMON[w][0] + (w === wk ? ' (이번 주)' : '') + '</b><ul style="list-style:none;margin:6px 0 0;padding:0">';
+          items.forEach(function (it, j) {
+            var id = S.t + '-' + w + '-' + j, on = !!S.c[id]; all++; if (on) done++;
+            h += '<li style="margin:2px 0"><label style="display:flex;gap:8px;align-items:flex-start;min-height:44px;font-size:14px;cursor:pointer"><input type="checkbox" data-c="' + id + '"' + (on ? ' checked' : '') + ' style="width:22px;height:22px;margin-top:2px;flex:none;accent-color:#c2410c"><span' + (on ? ' style="color:#94a3b8;text-decoration:line-through"' : '') + '>' + it + (j === items.length - 1 ? ' <small style="color:#c2410c">(' + T[S.t][0] + ')</small>' : '') + '</span></label></li>';
+          });
+          h += '</ul></div>';
+        }
+        h += '</div><p style="margin:8px 0 0;font-size:14px;font-weight:700">한 일 ' + done + ' / ' + all + '</p>';
+      }
+      h += '<p style="font-size:12.5px;color:#64748b;margin:10px 0 0">일반 안내 예시입니다. 신고·면허·세금은 업종과 지역마다 다르니 관할 기관과 국세청 안내로 꼭 확인하세요. 고른 업종·시작일·체크는 이 기기에만 저장됩니다.</p></div>';
+      d.innerHTML = h;
+      Array.prototype.forEach.call(d.querySelectorAll('[data-t]'), function (b) { b.addEventListener('click', function () { S.t = +b.getAttribute('data-t'); save(); draw(); }); });
+      var si = d.querySelector('[data-s]'); if (si) si.addEventListener('change', function () { S.s = /^\d{4}-\d{2}-\d{2}$/.test(si.value) ? si.value : ''; save(); draw(); });
+      Array.prototype.forEach.call(d.querySelectorAll('[data-c]'), function (c) { c.addEventListener('change', function () { var id = c.getAttribute('data-c'); if (c.checked) S.c[id] = 1; else delete S.c[id]; save(); draw(); var n = d.querySelector('[data-c="' + id + '"]'); if (n) n.focus(); }); });
+    }
+    draw();
+    ref.parentNode.insertBefore(d, ref);
+    })(K); } catch (x) {}
+    try { (function (K) {
+    // 나홀로사장 독자 2 '혼자 하는 일 중 AI에 넘길 일 찾기' (2026-12-30)
+    // 매주 하는 일을 고르면 'AI에게 초안을 맡기고 내가 확인할 일'과 '내가 직접 할 일'로 나눠 줍니다.
+    // 절약 시간·효과 수치를 지어내지 않습니다. 고른 항목은 이 기기(localStorage)에만 저장합니다.
+    if (K !== 'intelcore.kr/solo' || document.getElementById('gx-solo-ai')) return;
+    var ref = document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    // [일, 분류(a=AI 초안+내 확인, m=직접), 이유·방법]
+    var J = [
+      ['상품·서비스 소개 글 쓰기', 'a', '특징을 적어 주고 초안을 받은 뒤, 사실과 다른 표현은 내가 고칩니다.'],
+      ['SNS·블로그 글 아이디어 내기', 'a', '주제 후보 10개를 받아 내 경험이 있는 것만 고릅니다.'],
+      ['자주 받는 문의 답장 견본', 'a', '질문 목록을 주고 답장 견본을 받아, 가격·일정은 내가 확인해 넣습니다.'],
+      ['손님 안내문·공지문 다듬기', 'a', '맞춤법과 읽기 쉬운 문장으로 다듬게 합니다.'],
+      ['회의·통화 내용 정리', 'a', '메모를 주고 할 일 목록으로 정리하게 합니다. 개인정보는 지우고 넣습니다.'],
+      ['외국어 문의 번역', 'a', '번역 초안을 받고, 중요한 약속(가격·환불)은 쉬운 문장으로 다시 확인합니다.'],
+      ['엑셀 표 정리·수식 만들기', 'a', '하고 싶은 계산을 말로 설명해 수식을 받고, 작은 숫자로 먼저 맞는지 시험합니다.'],
+      ['가격 정하기', 'm', '원가·시간·남길 돈은 내 사정이라, AI는 계산 틀만 돕고 결정은 내가 합니다.'],
+      ['세금 신고·법적 판단', 'm', '세무사·국세청 안내로 확인할 일입니다. AI 답을 그대로 믿지 않습니다.'],
+      ['고객과의 약속·계약', 'm', '약속은 사장님 이름으로 지는 책임이라 직접 확인하고 직접 답합니다.'],
+      ['손님 개인정보 다루기', 'm', '이름·연락처·주소를 AI 도구에 그대로 넣지 않습니다.'],
+      ['불만 고객 응대', 'm', '사과와 해결 약속은 직접 합니다. 문장 다듬기만 도움을 받을 수 있습니다.']
+    ];
+    var KEY = 'gx-solo-ai-v1', S = {};
+    try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (x) { S = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {} }
+    var d = document.createElement('section'); d.id = 'gx-solo-ai'; d.setAttribute('aria-labelledby', 'gx-solo-ai-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    function draw() {
+      var h = '<div style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+        '<h2 id="gx-solo-ai-h" style="font-size:18px;margin:0 0 4px;color:#075985">🤖 혼자 하는 일 중 AI에 넘길 일 찾기</h2>' +
+        '<p style="font-size:14px;color:#475569;margin:0 0 10px">이번 주에 내가 하는 일을 모두 고르세요. AI에게 초안을 맡길 일과 사장님이 직접 해야 할 일로 나눠 드립니다.</p>' +
+        '<div role="group" aria-label="이번 주에 하는 일" style="display:flex;flex-wrap:wrap;gap:8px">';
+      J.forEach(function (j, i) { var on = !!S[i]; h += '<button type="button" data-j="' + i + '" aria-pressed="' + on + '" style="min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid ' + (on ? '#0369a1;background:#0369a1;color:#fff' : '#7dd3fc;background:#fff;color:#075985') + '">' + (on ? '✓ ' : '') + j[0] + '</button>'; });
+      h += '</div>';
+      var A = [], M = [];
+      J.forEach(function (j, i) { if (S[i]) (j[1] === 'a' ? A : M).push(j); });
+      if (A.length || M.length) {
+        h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-top:12px">' +
+          '<div style="background:#fff;border:1px solid #7dd3fc;border-radius:12px;padding:10px 12px"><b style="color:#0369a1">AI에게 초안 맡기고 내가 확인 (' + A.length + ')</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">' +
+          (A.length ? A.map(function (j) { return '<li><b>' + j[0] + '</b> — ' + j[2] + '</li>'; }).join('') : '<li>고른 일 중에는 없습니다.</li>') + '</ul></div>' +
+          '<div style="background:#fff;border:1px solid #fecaca;border-radius:12px;padding:10px 12px"><b style="color:#b91c1c">사장님이 직접 (' + M.length + ')</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">' +
+          (M.length ? M.map(function (j) { return '<li><b>' + j[0] + '</b> — ' + j[2] + '</li>'; }).join('') : '<li>고른 일 중에는 없습니다.</li>') + '</ul></div></div>' +
+          '<p role="status" aria-live="polite" style="margin:8px 0 0;font-size:14px;font-weight:700;color:#075985">' + (A.length ? '이번 주에는 「' + A[0][0] + '」 하나만 먼저 AI에게 맡겨 보세요.' : '고른 일은 모두 직접 챙길 일입니다.') + '</p>';
+      }
+      h += '<p style="font-size:12.5px;color:#64748b;margin:10px 0 0">일반 안내입니다. AI가 만든 글은 틀릴 수 있으니 사실·숫자·약속은 꼭 직접 확인하세요. 고른 항목은 이 기기에만 저장됩니다.</p></div>';
+      d.innerHTML = h;
+      Array.prototype.forEach.call(d.querySelectorAll('[data-j]'), function (b) { b.addEventListener('click', function () { var i = b.getAttribute('data-j'); if (S[i]) delete S[i]; else S[i] = 1; save(); draw(); var n = d.querySelector('[data-j="' + i + '"]'); if (n) n.focus(); }); });
+    }
+    draw();
+    ref.parentNode.insertBefore(d, ref);
+    })(K); } catch (x) {}
+  }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1230(); } catch (e) {} }, 8200); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
