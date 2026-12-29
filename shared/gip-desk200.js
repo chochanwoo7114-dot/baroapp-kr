@@ -68,7 +68,7 @@
   function cross() {
     if (/^gipax\.kr\/global/.test(bare) || D.getElementById('bd')) return D.createDocumentFragment();
     var m = L.filter(function (x) { return x[3] && N(U(x[1])).replace(/\?.*$/, '') === bare; })[0], b = D.createElement('div'); b.className = 'd2x';
-    b.innerHTML = '<b>200개 홈 십자 연동표</b><span>맞닿은 다섯 곳을 함께 쓰면 일이 이어집니다. 칸을 누르면 홈이 열립니다.<em> 옆으로 밀면 더 나옵니다.</em></span><iframe title="GIPAX 200개 홈 십자 연동표" loading="lazy" src="https://www.gipax.kr/200/cross/?v=f980a845#i=' + (m ? m[3] : 0) + '"></iframe>'; return b;
+    b.innerHTML = '<b>200개 홈 십자 연동표</b><span>맞닿은 다섯 곳을 함께 쓰면 일이 이어집니다. 칸을 누르면 홈이 열립니다.<em> 옆으로 밀면 더 나옵니다.</em></span><iframe title="GIPAX 200개 홈 십자 연동표" loading="lazy" src="https://www.gipax.kr/200/cross/?v=e4fccf00#i=' + (m ? m[3] : 0) + '"></iframe>'; return b;
   }
   // 2026-12-30 대표 지시: 도메인이 따로 있는 홈도 지팍스 종합 지주(gipax.kr/holding/)로 이어진다. 명단은 gipax-kr/ops/holding/domains.txt
   function hold() {

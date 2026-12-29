@@ -54,7 +54,7 @@
    "desc": "어린이·청소년 금융 교육",
    "url": "https://kidsmoneyai.com/",
    "url_checked": true,
-   "color": "#F59E0B"
+   "color": "#9C6404"
   },
   {
    "id": "newsengine",
@@ -81,7 +81,7 @@
    "desc": "월 정액 디자인·영상·카피",
    "url": "https://www.gipax.kr/crew",
    "url_checked": true,
-   "color": "#EA580C"
+   "color": "#C04809"
   },
   {
    "id": "vibe",
@@ -99,7 +99,7 @@
    "desc": "AI가 일하고 사람은 승인",
    "url": "https://www.gipax.kr/agentops",
    "url_checked": true,
-   "color": "#059669"
+   "color": "#027C56"
   },
   {
    "id": "d2c",
@@ -108,7 +108,7 @@
    "desc": "AI로 운영하는 내 브랜드",
    "url": "https://www.gipax.kr/d2c",
    "url_checked": true,
-   "color": "#DB2777"
+   "color": "#CD246F"
   },
   {
    "id": "saas",
@@ -126,7 +126,7 @@
    "desc": "업종별 AI 에이전트 구축",
    "url": "https://www.gipax.kr/agentbuild",
    "url_checked": true,
-   "color": "#0891B2"
+   "color": "#057792"
   },
   {
    "id": "solo",
@@ -144,7 +144,7 @@
    "desc": "AI 프로필·제품 사진",
    "url": "https://www.gipax.kr/lens",
    "url_checked": true,
-   "color": "#E11D48"
+   "color": "#D31B43"
   },
   {
    "id": "content",
@@ -153,7 +153,7 @@
    "desc": "AI 콘텐츠 에이전시",
    "url": "https://www.gipax.kr/content",
    "url_checked": true,
-   "color": "#CA8A04"
+   "color": "#926300"
   },
   {
    "id": "creator",
@@ -162,7 +162,7 @@
    "desc": "지식 크리에이터 과정",
    "url": "https://www.gipax.kr/creator",
    "url_checked": true,
-   "color": "#C026D3"
+   "color": "#B423C6"
   },
   {
    "id": "niche",
@@ -207,7 +207,7 @@
    "desc": "게임으로 배우는 금융",
    "url": "https://fingame.kr/",
    "url_checked": true,
-   "color": "#16A34A"
+   "color": "#0F7D38"
   },
   {
    "id": "matgimai",
