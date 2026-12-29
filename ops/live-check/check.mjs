@@ -84,6 +84,9 @@ async function view(browser, u, w) {
   await pg.waitForTimeout(3500);
   await pg.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
   await pg.waitForTimeout(1500);
+  // 2026-12-30: 나머지 홈은 펼칠 때 만들어지므로 '펼쳐보기'를 눌러 200칸이 다 나오는지까지 본다
+  await pg.evaluate(() => { const b = document.querySelector('#gip-desk button.d2m'); if (b) b.click(); scrollTo(0, 0); });
+  await pg.waitForTimeout(300);
   const r = await pg.evaluate(() => {
     const d = document.getElementById('gip-desk'), g = d ? d.querySelectorAll('.d2 li') : [];
     const rows = new Set([...g].map(l => Math.round(l.getBoundingClientRect().top))).size;
