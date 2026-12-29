@@ -1,6 +1,6 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-29 22:28 KST
+- 점검 시각: 2026-12-30 02:06 KST
 - 공통 레이어: v1.43
 - 통과: **0 / 49**
 
@@ -38,7 +38,7 @@
 | https://www.gipax.kr/baddon/ | ❌ | skip | 1280px 데스크 줄 수 6 |
 | https://www.gipax.kr/jodal/ | ❌ | skip | 1280px 데스크 줄 수 6 |
 | https://www.gipax.kr/academy/ | ❌ | skip | 1280px 데스크 줄 수 6 |
-| https://www.gipax.kr/challenge/ | ❌ | skip | 1280px 데스크 줄 수 6 · 1280px 빈 간격 3cm 초과 1곳 |
+| https://www.gipax.kr/challenge/ | ❌ | skip | 1280px 데스크 줄 수 6 |
 | https://www.gipax.kr/brand100/ | ❌ | skip | 1280px 데스크 줄 수 6 |
 | https://www.gipax.kr/landpension/ | ❌ | skip | 1280px 데스크 줄 수 6 |
 | https://www.gipax.kr/npl/ | ❌ | skip | 1280px 데스크 줄 수 6 |
