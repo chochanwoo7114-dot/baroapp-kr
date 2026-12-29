@@ -87,16 +87,9 @@
   {
    "name": "나홀로사장",
    "url": "https://intelcore.kr/solo/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 67,
-     "name": "사이트 안 링크 열림(최대 40개)",
-     "ok": false,
-     "info": "['https://intelcore.kr/solo/books/preview/T01-F09-02.pdf']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "일손덜기",
@@ -512,10 +505,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-29 13:25 KST",
+ "at": "2026-12-29 22:02 KST",
  "mode": "live",
- "pass": 7199,
+ "pass": 7200,
  "total": 7200,
- "fail": 1,
+ "fail": 0,
  "missing": []
 }
