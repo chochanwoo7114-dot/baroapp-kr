@@ -1,4 +1,4 @@
-/* 24개국 말 자동 번역 부품(window.GIPTR). gip-shared.js 에 든 것과 같은 코드라 고칠 때 둘을 함께 고친다. gip-shared.js 가 없는 홈에서 gip-desk200.js 가, 슈퍼 홈에서 화면이 직접 부른다. 고른 언어는 googtrans 쿠키로 gipax.kr 안의 모든 홈이 같이 쓴다. */
+/* 24개국 말 자동 번역 부품(window.GIPTR). gip-shared.js 에 든 것과 같은 코드라 고칠 때 둘을 함께 고친다. gip-shared.js 가 없는 홈에서 gip-desk200.js 가, 슈퍼 앱에서 화면이 직접 부른다. 고른 언어는 googtrans 쿠키로 gipax.kr 안의 모든 홈이 같이 쓴다. */
 (function () {
   window.GIPTR = window.GIPTR || (function () {
     var D = document, LS = ['en','ja','zh-CN','zh-TW','hi','de','fr','it','es','vi','id','th','pt','ar'];
