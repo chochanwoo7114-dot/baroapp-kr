@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-29 07:59 KST",
+ "checkedAt": "2026-12-29 09:16 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "e2e29b1896cf",
-    "live": "e2e29b1896cf"
+    "raw": "b03f53564e9b",
+    "live": "b03f53564e9b"
    },
    "views": [
     {
@@ -530,8 +530,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "c30c18cd90ac",
-    "live": "c30c18cd90ac"
+    "raw": "f409b0ba14fc",
+    "live": "f409b0ba14fc"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "d0c6cc31ee51",
-    "live": "d0c6cc31ee51"
+    "raw": "7b9813ac9359",
+    "live": "7b9813ac9359"
    },
    "views": [
     {
@@ -1198,8 +1198,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "27942f803819",
-    "live": "27942f803819"
+    "raw": "535fa6958135",
+    "live": "535fa6958135"
    },
    "views": [
     {
@@ -1697,16 +1697,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "경공매 최저가 내비 — 온비드와 법원 경매에서 싼 물건 찾는 법 | GIP",
-     "gaps": [
-      [
-       22925,
-       1875
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     },
     {
      "w": 390,
@@ -1728,10 +1721,8 @@
     "total": 6,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "1280px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/landplan/",
