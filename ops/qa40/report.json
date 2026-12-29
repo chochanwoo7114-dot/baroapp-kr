@@ -45,16 +45,9 @@
   {
    "name": "마이이북스토어",
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 77,
-     "name": "상품명 1개 이상 화면 표시",
-     "ok": false,
-     "info": ""
-    }
-   ]
+   "fails": []
   },
   {
    "name": "바로앱",
@@ -94,9 +87,16 @@
   {
    "name": "나홀로사장",
    "url": "https://intelcore.kr/solo/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 67,
+     "name": "사이트 안 링크 열림(최대 40개)",
+     "ok": false,
+     "info": "['https://intelcore.kr/solo/books/preview/T01-F09-02.pdf']"
+    }
+   ]
   },
   {
    "name": "일손덜기",
@@ -512,7 +512,7 @@
    "fails": []
   }
  ],
- "at": "2026-12-29 06:11 KST",
+ "at": "2026-12-29 13:25 KST",
  "mode": "live",
  "pass": 7199,
  "total": 7200,

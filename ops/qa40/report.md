@@ -1,4 +1,4 @@
-# GIP 72개 홈 검증 100 — 2026-12-29 06:11 KST (live)
+# GIP 72개 홈 검증 100 — 2026-12-29 13:25 KST (live)
 
 통과 7199/7200 · 실패 1
 
@@ -10,13 +10,13 @@
 | [큐렌즈](https://intelcore.kr/qlens) | 100/100 | - |
 | [통합 구독](https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS) | 100/100 | - |
 | [뉴스엔진](https://newsengineai.com/) | 100/100 | - |
-| [마이이북스토어](https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어) | 99/100 | 77. 상품명 1개 이상 화면 표시 |
+| [마이이북스토어](https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어) | 100/100 | - |
 | [바로앱](https://baroapp.kr/) | 100/100 | - |
 | [남는장사](https://www.gipax.kr/margin/) | 100/100 | - |
 | [용돈학교](https://kidsmoneyai.com/) | 100/100 | - |
 | [보조24](https://bojo24.co.kr/) | 100/100 | - |
 | [정책자금](https://policyfund.co.kr/) | 100/100 | - |
-| [나홀로사장](https://intelcore.kr/solo/) | 100/100 | - |
+| [나홀로사장](https://intelcore.kr/solo/) | 99/100 | 67. 사이트 안 링크 열림(최대 40개) (['https://intelcore.kr/solo/books/preview/T01-F09-02.pdf']) |
 | [일손덜기](https://bizauto.co.kr/) | 100/100 | - |
 | [일터새단장](https://www.gipax.kr/) | 100/100 | - |
 | [밤낮상담원](https://www.gipax.kr/agentbuild) | 100/100 | - |
