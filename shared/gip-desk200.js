@@ -76,8 +76,10 @@
   // 2026-12-28 대표 지시: 국내 홈 첫 화면 위쪽에 앱 찾기 창, 상품 10가지, 담기 (gip-find.js)
   function find() {
     if (/^gipax\.kr\/global/.test(bare) || D.getElementById('gip-find-js')) return; var m = L.filter(function (x) { var h = N(U(x[1])); return x[3] && (h.indexOf('?') > 0 ? h === here : h === bare); }); m = m.filter(function (x) { return '#' + (x[1].split('#')[1] || '') === (location.hash || '#'); })[0] || m[0];
-    if (!m && bare !== 'gipax.kr') return; var s = D.createElement('script'); s.id = 'gip-find-js'; s.setAttribute('data-i', m ? m[3] : 0); s.src = 'https://baroapp.kr/shared/gip-find.js?v=73a129b6'; D.head.appendChild(s);
+    if (!m && bare !== 'gipax.kr') return; var s = D.createElement('script'); s.id = 'gip-find-js'; s.setAttribute('data-i', m ? m[3] : 0); s.src = 'https://baroapp.kr/shared/gip-find.js?v=b26101bb'; D.head.appendChild(s);
   }
+  // 2026-12-29 대표 지시: 상품 칸마다 상품 그림 (gip-art.js, 만드는 곳 ops/pimg)
+  function art() { if (window.GIPART || D.getElementById('gip-art-js') || !D.querySelector('a[href*="/pay/"][href*="#"],[data-id],[data-add],[data-code],[data-buy],table')) return; var s = D.createElement('script'); s.id = 'gip-art-js'; s.src = 'https://baroapp.kr/shared/gip-art.js?v=78616949'; D.head.appendChild(s); }
   // 2026-12-28 대표 지시: 슈퍼 홈에서 고른 나라 말이 다른 홈에서도 이어진다 (gip-tr.js)
   function tr() {
     if (HAS || window.GIPTR || D.getElementById('gip-tr-js') || !/^ko/.test(D.documentElement.lang || 'ko') || !(/(?:^|; )googtrans=\/ko\/(?!ko)/.test(D.cookie) || /[?&]gtl=/.test(location.search))) return;
@@ -85,6 +87,7 @@
   }
   tr();
   find();
+  art();
   function go() { if (!HAS) return own(); var n = 0; (function t() { if (!swap() && ++n < 40) setTimeout(t, 500); })(); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
 })();
