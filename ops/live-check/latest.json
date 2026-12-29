@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29 16:29 KST",
+ "checkedAt": "2026-12-29 18:12 KST",
  "sharedVersion": "1.43",
  "pass": 0,
  "total": 49,
@@ -90,9 +90,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP 슈퍼앱 — 중소기업·생활 지원 홈을 한 앱에서 | 맞춤 추천·후기 노트·새 서비스 10",
-     "gaps": [],
+     "gaps": [
+      [
+       27040,
+       2240
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
@@ -101,7 +108,8 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6"
+    "1280px 데스크 줄 수 6",
+    "390px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
@@ -782,8 +790,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "658ca2ec0849",
-    "live": "658ca2ec0849"
+    "raw": "cbfe546a91cc",
+    "live": "cbfe546a91cc"
    },
    "views": [
     {
@@ -820,7 +828,7 @@
     }
    ],
    "menu": {
-    "total": 19,
+    "total": 20,
     "bad": []
    },
    "ok": false,
@@ -834,8 +842,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "54cb68de0e18",
-    "live": "54cb68de0e18"
+    "raw": "e7fadcbd3790",
+    "live": "e7fadcbd3790"
    },
    "views": [
     {
@@ -872,7 +880,7 @@
     }
    ],
    "menu": {
-    "total": 21,
+    "total": 22,
     "bad": []
    },
    "ok": false,
@@ -938,8 +946,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "46af732a06ea",
-    "live": "46af732a06ea"
+    "raw": "c51dd483db04",
+    "live": "c51dd483db04"
    },
    "views": [
     {
@@ -990,8 +998,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "30705d7dee17",
-    "live": "30705d7dee17"
+    "raw": "040a22f51723",
+    "live": "040a22f51723"
    },
    "views": [
     {
@@ -1039,9 +1047,11 @@
   {
    "url": "https://www.gipax.kr/kbeauty",
    "compare": {
-    "status": "unreachable",
+    "status": "same",
     "repo": "gipax-kr",
-    "path": "kbeauty.html"
+    "path": "kbeauty.html",
+    "raw": "3f314f698fe4",
+    "live": "3f314f698fe4"
    },
    "views": [
     {
@@ -1083,8 +1093,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6",
-    "라이브 또는 원본 조회 실패"
+    "1280px 데스크 줄 수 6"
    ]
   },
   {
@@ -1093,8 +1102,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "6632b303fb4c",
-    "live": "6632b303fb4c"
+    "raw": "2c80afd98488",
+    "live": "2c80afd98488"
    },
    "views": [
     {
@@ -1145,8 +1154,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "5337e314ddd6",
-    "live": "5337e314ddd6"
+    "raw": "310d4998ef87",
+    "live": "310d4998ef87"
    },
    "views": [
     {
@@ -1297,8 +1306,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "535fa6958135",
-    "live": "535fa6958135"
+    "raw": "762a3da5f7ed",
+    "live": "762a3da5f7ed"
    },
    "views": [
     {
