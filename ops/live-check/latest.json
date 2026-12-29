@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29 20:38 KST",
+ "checkedAt": "2026-12-29 22:28 KST",
  "sharedVersion": "1.43",
  "pass": 0,
  "total": 49,
@@ -42,16 +42,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [
-      [
-       239,
-       634
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -60,8 +53,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6",
-    "390px 빈 간격 3cm 초과 1곳"
+    "1280px 데스크 줄 수 6"
    ]
   },
   {
@@ -738,8 +730,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "d56637db37e3",
-    "live": "d56637db37e3"
+    "raw": "01414504b0b1",
+    "live": "01414504b0b1"
    },
    "views": [
     {
@@ -842,8 +834,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "5221a2d65d37",
-    "live": "5221a2d65d37"
+    "raw": "0e1b196bb1ae",
+    "live": "0e1b196bb1ae"
    },
    "views": [
     {
@@ -1050,8 +1042,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "16bf683fceae",
-    "live": "16bf683fceae"
+    "raw": "52f59b484510",
+    "live": "52f59b484510"
    },
    "views": [
     {
@@ -1657,10 +1649,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "창업 도전실 — 모두의 창업 자격 진단·신청서 연습장·200만 원 규칙·멘토기관 고르기 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       26669,
+       371
+      ]
+     ],
      "errors": [],
      "fails": [
-      "데스크 줄 수 6"
+      "데스크 줄 수 6",
+      "빈 간격 3cm 초과 1곳"
      ]
     },
     {
@@ -1685,7 +1683,8 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6"
+    "1280px 데스크 줄 수 6",
+    "1280px 빈 간격 3cm 초과 1곳"
    ]
   },
   {
