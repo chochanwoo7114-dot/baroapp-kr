@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29 18:12 KST",
+ "checkedAt": "2026-12-29 20:12 KST",
  "sharedVersion": "1.43",
  "pass": 0,
  "total": 49,
@@ -90,16 +90,9 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP 슈퍼앱 — 중소기업·생활 지원 홈을 한 앱에서 | 맞춤 추천·후기 노트·새 서비스 10",
-     "gaps": [
-      [
-       27040,
-       2240
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
@@ -108,8 +101,7 @@
    },
    "ok": false,
    "fails": [
-    "1280px 데스크 줄 수 6",
-    "390px 빈 간격 3cm 초과 1곳"
+    "1280px 데스크 줄 수 6"
    ]
   },
   {
@@ -118,8 +110,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "e75e46d94e52",
-    "live": "e75e46d94e52"
+    "raw": "020cbb29d2d7",
+    "live": "020cbb29d2d7"
    },
    "views": [
     {
@@ -170,8 +162,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "5fba4138d1ec",
-    "live": "5fba4138d1ec"
+    "raw": "3b09e36dbd17",
+    "live": "3b09e36dbd17"
    },
    "views": [
     {
@@ -378,8 +370,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "b59c4ddbc9f7",
-    "live": "b59c4ddbc9f7"
+    "raw": "220a57eedb7b",
+    "live": "220a57eedb7b"
    },
    "views": [
     {
@@ -634,8 +626,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "2d90a1ebb793",
-    "live": "2d90a1ebb793"
+    "raw": "245d9b92e91f",
+    "live": "245d9b92e91f"
    },
    "views": [
     {
@@ -738,8 +730,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "bc0719f2c2ad",
-    "live": "bc0719f2c2ad"
+    "raw": "d56637db37e3",
+    "live": "d56637db37e3"
    },
    "views": [
     {
@@ -790,8 +782,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "cbfe546a91cc",
-    "live": "cbfe546a91cc"
+    "raw": "3918b8b2f07a",
+    "live": "3918b8b2f07a"
    },
    "views": [
     {
@@ -842,8 +834,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "e7fadcbd3790",
-    "live": "e7fadcbd3790"
+    "raw": "5221a2d65d37",
+    "live": "5221a2d65d37"
    },
    "views": [
     {
@@ -894,8 +886,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "07ca04c575e0",
-    "live": "07ca04c575e0"
+    "raw": "ab3b834aa978",
+    "live": "ab3b834aa978"
    },
    "views": [
     {
@@ -946,8 +938,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "c51dd483db04",
-    "live": "c51dd483db04"
+    "raw": "aecac1efeea2",
+    "live": "aecac1efeea2"
    },
    "views": [
     {
@@ -1050,8 +1042,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "3f314f698fe4",
-    "live": "3f314f698fe4"
+    "raw": "16bf683fceae",
+    "live": "16bf683fceae"
    },
    "views": [
     {
