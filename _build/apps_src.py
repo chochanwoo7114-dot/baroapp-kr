@@ -4920,3 +4920,31 @@ o.innerHTML='<div>투자 뒤 내 지분율</div><div class="big">'+pc(M,post)+'<
 '<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 투자금으로 몇 달 버틸지는 <a href="/apps/runway/">스타트업 현금 소진(런웨이) 계산기</a>, 투자자에게 보낼 회사 소개는 <a href="/apps/onepager/">원페이저 만들기</a>로 준비하세요.</p>';
 window._r='투자 '+BARO.won(I)+' 유치 뒤 내 지분 '+pc(M,N)+' → '+pc(M,post)+' (포스트머니 '+BARO.won(pm)+')';}
 ['sh','my','pre','inv'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 단순 계산이며 투자 권유나 법률·세무 자문이 아닙니다. 스톡옵션 풀, 전환사채·상환전환우선주(RCPS) 전환 조건, 단주 처리 방식에 따라 실제 지분은 달라지니 계약 전 전문가와 확인하세요.")
+
+APPS["autofirst"] = dict(title="반복 업무 자동화 순서 정하기", desc="매주 되풀이하는 일을 한 줄에 하나씩 '업무 이름, 일주일 횟수, 한 번에 걸리는 분'으로 적으면 1년에 드는 시간을 계산해 많이 드는 순서로 줄 세우고, 먼저 줄일 업무 하나를 골라 줍니다.", body="""
+<div class="field"><label for="tasks">매주 반복하는 업무(한 줄에 하나: 이름, 일주일 횟수, 한 번에 걸리는 분)</label><textarea id="tasks" rows="7">주문 내역 엑셀로 옮기기, 5, 20
+거래처 입금 확인, 5, 10
+세금계산서 발행, 2, 15
+손님 문의 답장, 10, 5
+주간 매출 보고 만들기, 1, 60</textarea><small>쉼표(,)로 나눠 주세요. 끝에 ! 를 붙이면 '틀리면 손해가 큰 일'로 표시해 먼저 봅니다.</small></div>
+<div class="chips" id="ex" style="margin-bottom:14px"></div>
+<div class="field"><label for="wk">1년에 일하는 주 수</label><input id="wk" inputmode="numeric" value="50"><small>휴가·명절을 빼고 대략 적으세요.</small></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div class="tools-row"><button type="button" class="btn ghost" id="prtBtn">결과 인쇄·PDF 저장</button></div>""", js="""
+var EX=[['가게',"주문 내역 엑셀로 옮기기, 5, 20\\n거래처 입금 확인, 5, 10\\n세금계산서 발행, 2, 15 !\\n손님 문의 답장, 10, 5\\n주간 매출 보고 만들기, 1, 60"],['사무실',"메일 첨부 파일 폴더 정리, 5, 15\\n회의록 정리, 3, 30\\n출장비 영수증 모으기, 1, 40\\n견적서 작성, 4, 25 !"],['1인 사장',"SNS 글 올리기, 3, 30\\n예약 문자 보내기, 6, 10\\n장부 적기, 5, 15 !\\n재고 세기, 1, 45"]];
+$('ex').innerHTML=EX.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+x[0]+' 예시</button>'}).join('');
+$('ex').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('tasks').value=EX[+b.dataset.i][1];calc();};
+function calc(){var W=Math.min(53,Math.max(1,Math.round(BARO.num($('wk').value)||50))),rows=[],bad=0,o=$('out');
+$('tasks').value.split(/\\n/).forEach(function(l){l=l.trim();if(!l)return;var risk=/!\\s*$/.test(l);l=l.replace(/!\\s*$/,'');var p=l.split(/[,，]/);
+if(p.length<3){bad++;return;}var n=BARO.num(p[p.length-2]),m=BARO.num(p[p.length-1]),name=p.slice(0,p.length-2).join(',').trim().slice(0,60);
+if(!(n>0)||!(m>0)||!name){bad++;return;}n=Math.min(n,500);m=Math.min(m,1440);rows.push({name:name,n:n,m:m,risk:risk,h:n*m*W/60});});
+if(!rows.length){o.innerHTML='업무를 한 줄에 하나씩 \\'이름, 횟수, 분\\' 으로 적어 주세요.';window._r='';return;}
+rows.sort(function(a,b){return (b.risk-a.risk)||(b.h-a.h)});var tot=rows.reduce(function(s,r){return s+r.h},0),top=rows[0];
+function hh(x){return x>=10?Math.round(x).toLocaleString('ko-KR'):(Math.round(x*10)/10)}
+var t='<table><tr><th>순서</th><th>업무</th><th>1주</th><th>1년</th></tr>'+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+BARO.esc(r.name)+(r.risk?' <b>(틀리면 손해 큼)</b>':'')+'</td><td>'+hh(r.n*r.m/60)+'시간</td><td>'+hh(r.h)+'시간</td></tr>'}).join('')+'</table>';
+o.innerHTML='<div>먼저 줄일 업무</div><div class="big">'+BARO.esc(top.name)+'</div><div>1년에 약 '+hh(top.h)+'시간 · 적은 업무 '+rows.length+'개 합계 약 '+hh(tot)+'시간</div>'+t+
+(bad?'<p style="margin:8px 0 0;font-size:14px">읽지 못한 줄 '+bad+'개는 빼고 계산했어요. \\'이름, 횟수, 분\\' 형식인지 확인해 주세요.</p>':'')+
+'<p style="margin:10px 0 0;font-size:14px;line-height:1.7"><b>줄이기 전 확인 세 가지</b> · ① 매번 같은 규칙으로 하는 일인가(예외가 많으면 사람이 맡는 편이 낫습니다) ② 고객 개인정보가 들어가는가(넣어도 되는지 사내 기준 먼저) ③ 처음 한 달은 결과를 사람이 확인할 날을 정했는가</p>'+
+'<p style="margin:8px 0 0;font-size:14px;line-height:1.7"><b>다음 단계</b> · 아낀 시간을 돈으로 보려면 <a href="/apps/airoi/">AI 업무 자동화 절감 계산기</a>, 작은 업무 자동화를 맡기려면 <a href="https://bizauto.co.kr/" target="_blank" rel="noopener">일손덜기</a>에서 무료로 업무 찾기를 해 보세요.</p>';
+window._r='먼저 줄일 업무: '+top.name+' (1년 약 '+hh(top.h)+'시간) · 반복 업무 '+rows.length+'개 합계 약 '+hh(tot)+'시간';}
+['tasks','wk'].forEach(function(i){$(i).addEventListener('input',calc)});$('prtBtn').onclick=function(){window.print();};calc();""", note="1년 시간 = 일주일 횟수 × 한 번에 걸리는 분 × 1년에 일하는 주 수 ÷ 60 으로 어림한 값입니다. 틀리면 손해가 큰 일(!)을 먼저, 그다음 시간이 많이 드는 순서로 줄 세웁니다. 실제 절감 시간은 업무 방식과 도구에 따라 다릅니다.")
