@@ -66,7 +66,7 @@ def phone(ctx, x, y, s, seed, icons=5, drain=0.0):
         cx, cy = x + (55 + (i % 3) * 60) * s, y + (70 + (i // 3) * 70) * s
         rect(ctx, cx - 22 * s, cy - 22 * s, 44 * s, 44 * s, seed + 10 + i, fill=cols[i % 5], lw=4)
     for k in range(3):
-        if drain > k / 3: coin(ctx, x + 115 * s + (k - 1) * 30 * s, y + 420 * s + (drain * 3 - k) * 120 * s, 22 * s, seed + 30 + k)
+        if drain > k / 3: coin(ctx, x + 115 * s + (k - 1) * 30 * s, min(y + 420 * s + (drain * 3 - k) * 120 * s, 1450), 22 * s, seed + 30 + k)
 
 def jar(ctx, x, y, s, seed, label, level, col):
     wob(ctx, [(x, y), (x, y + 260 * s), (x + 200 * s, y + 260 * s), (x + 200 * s, y)], seed, w=7)

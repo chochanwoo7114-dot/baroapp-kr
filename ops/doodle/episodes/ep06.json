@@ -1,0 +1,73 @@
+{
+ "no": 6,
+ "title": "환율이 오르면 내 지갑엔 무슨 일이? 1분 풀이",
+ "thumb": [
+  "환율 오르면",
+  "내 지갑은?"
+ ],
+ "thumb_sub": "경제 뉴스 1분 풀이",
+ "who": "뉴스에서 환율 소식은 자주 듣지만 내 생활과의 관계가 궁금한 20~40대 직장인, 수입 재료를 쓰는 가게 사장님",
+ "why": "\"환율 올랐다는데 나랑 무슨 상관?\" 궁금증 + 지갑에 닿는 길 3가지와 오늘 할 일 하나",
+ "jar_labels": [
+  "① 원화 생활비",
+  "② 달러 결제분"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "환율, 나랑 상관있나?",
+   "line": "뉴스에서 환율이 올랐다는데, 내 지갑이랑 무슨 상관일까요? 지갑에 닿는 길은 딱 3가지입니다.",
+   "prompt_en": "stick figure watching TV news with an exchange rate arrow going up, puzzled face holding a wallet",
+   "prompt_ko": "환율 화살표가 올라가는 뉴스를 보며 지갑을 든 채 갸웃하는 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "환율 오름 = 원화 값 내림",
+   "line": "환율이 오른다는 건 같은 달러를 사려면 원화를 더 내야 한다는 뜻입니다. 원화 값이 내려간 거죠.",
+   "prompt_en": "seesaw with a dollar coin going up and a won coin going down, stick figure balancing",
+   "prompt_ko": "달러 동전은 올라가고 원화 동전은 내려가는 시소 위의 막대 인간"
+  },
+  {
+   "kind": "sub2",
+   "label": "수입품 값이 먼저 들썩",
+   "line": "그래서 밖에서 사 오는 물건 값이 먼저 들썩입니다. 기름, 수입 식재료, 원자재가 대표적이에요.",
+   "prompt_en": "shopping cart with an oil drum, imported fruit and a box with price tags rising",
+   "prompt_ko": "기름통·수입 과일·상자에 붙은 가격표가 올라가는 장바구니"
+  },
+  {
+   "kind": "list",
+   "label": "① 해외 직구·구독료",
+   "line": "첫째, 해외 직구와 달러로 내는 구독료. 같은 금액이라도 카드 청구액이 더 나올 수 있습니다.",
+   "prompt_en": "stick figure opening a parcel from abroad while a card bill grows longer",
+   "prompt_ko": "해외 택배를 여는 막대 인간 옆에서 길어지는 카드 청구서"
+  },
+  {
+   "kind": "fly",
+   "label": "② 해외여행 경비",
+   "line": "둘째, 해외여행 경비. 항공권과 현지 숙박비를 원화로 바꾸면 예전보다 더 들 수 있어요.",
+   "prompt_en": "stick figure with a suitcase next to an airplane, money flying out of the suitcase",
+   "prompt_ko": "비행기 옆 여행 가방에서 돈이 날아가는 막대 인간"
+  },
+  {
+   "kind": "cal",
+   "label": "③ 몇 달 뒤 물가",
+   "line": "셋째, 몇 달 뒤 생활 물가. 수입 재료 값이 오르면 시간이 지나 장바구니와 메뉴 값에 번질 수 있습니다.",
+   "prompt_en": "calendar pages flipping forward, a shop menu board with prices being rewritten",
+   "prompt_ko": "넘어가는 달력과 가격을 고쳐 쓰는 가게 메뉴판"
+  },
+  {
+   "kind": "jars",
+   "label": "달러로 나가는 돈 따로 보기",
+   "line": "가계부에서 원화로 쓰는 생활비와 달러로 결제되는 돈을 두 칸으로 나눠 보세요. 어디가 흔들리는지 보입니다.",
+   "prompt_en": "two jars labeled won living costs and dollar payments, stick figure sorting receipts",
+   "prompt_ko": "원화 생활비·달러 결제분 두 병에 영수증을 나눠 넣는 막대 인간"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 달러 결제",
+   "line": "오늘은 하나만 해 보세요. 달러로 결제되는 구독과 직구 목록 적기. 다음 편은 월급 이야기, 새해에 고정비 새는 구멍 막기. 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy stick figure waving with a short checklist, next episode sign",
+   "prompt_ko": "짧은 목록을 들고 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고"
+  }
+ ]
+}

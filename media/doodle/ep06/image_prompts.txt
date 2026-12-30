@@ -1,0 +1,23 @@
+[장면 1] 환율 화살표가 올라가는 뉴스를 보며 지갑을 든 채 갸웃하는 막대 인간
+PROMPT: stick figure watching TV news with an exchange rate arrow going up, puzzled face holding a wallet, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 달러 동전은 올라가고 원화 동전은 내려가는 시소 위의 막대 인간
+PROMPT: seesaw with a dollar coin going up and a won coin going down, stick figure balancing, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 기름통·수입 과일·상자에 붙은 가격표가 올라가는 장바구니
+PROMPT: shopping cart with an oil drum, imported fruit and a box with price tags rising, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 해외 택배를 여는 막대 인간 옆에서 길어지는 카드 청구서
+PROMPT: stick figure opening a parcel from abroad while a card bill grows longer, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 비행기 옆 여행 가방에서 돈이 날아가는 막대 인간
+PROMPT: stick figure with a suitcase next to an airplane, money flying out of the suitcase, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 넘어가는 달력과 가격을 고쳐 쓰는 가게 메뉴판
+PROMPT: calendar pages flipping forward, a shop menu board with prices being rewritten, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 원화 생활비·달러 결제분 두 병에 영수증을 나눠 넣는 막대 인간
+PROMPT: two jars labeled won living costs and dollar payments, stick figure sorting receipts, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 짧은 목록을 들고 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고
+PROMPT: happy stick figure waving with a short checklist, next episode sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
