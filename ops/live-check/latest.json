@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-30 13:10 KST",
+ "checkedAt": "2026-12-30 13:33 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -2251,10 +2251,14 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "보조24 (https://bojo24.co.kr/) — 열리지 않음"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/40 문제: 보조24 (https://bojo24.co.kr/) — 열리지 않음"
+   ]
   }
  ]
 }
