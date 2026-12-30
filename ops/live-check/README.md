@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2026-12-30 13:33 KST
+- 점검 시각: 2026-12-30 15:54 KST
 - 공통 레이어: v1.43
-- 통과: **48 / 49**
+- 통과: **49 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -54,4 +54,4 @@
 | https://www.gipax.kr/ceoclass/ | ✅ | skip | - |
 | https://www.gipax.kr/calldesk/ | ✅ | skip | - |
 | https://www.gipax.kr/growth/ | ✅ | skip | - |
-| https://www.fingame.kr/ | ❌ | same | 메뉴 1/40 문제: 보조24 (https://bojo24.co.kr/) — 열리지 않음 |
+| https://www.fingame.kr/ | ✅ | same | - |

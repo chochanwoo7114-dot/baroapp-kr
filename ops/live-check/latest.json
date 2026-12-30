@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-30 13:33 KST",
+ "checkedAt": "2026-12-30 15:54 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -198,8 +198,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "33fc41a770a0",
-    "live": "33fc41a770a0"
+    "raw": "c54a679ea43f",
+    "live": "c54a679ea43f"
    },
    "views": [
     {
@@ -212,7 +212,7 @@
      "saju": false,
      "overflow": false,
      "ovEl": [],
-     "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
+     "title": "GIP 통합 사전 예약 센터: 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -227,7 +227,7 @@
      "saju": false,
      "overflow": false,
      "ovEl": [],
-     "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
+     "title": "GIP 통합 사전 예약 센터: 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -294,8 +294,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "33fc41a770a0",
-    "live": "33fc41a770a0"
+    "raw": "c54a679ea43f",
+    "live": "c54a679ea43f"
    },
    "views": [
     {
@@ -308,7 +308,7 @@
      "saju": false,
      "overflow": false,
      "ovEl": [],
-     "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
+     "title": "GIP 통합 사전 예약 센터: 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -323,7 +323,7 @@
      "saju": false,
      "overflow": false,
      "ovEl": [],
-     "title": "GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
+     "title": "GIP 통합 사전 예약 센터: 책·구독·AI 비서·중소기업 서비스 | 국회일보사",
      "gaps": [],
      "errors": [],
      "fails": []
@@ -626,8 +626,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "b9bfb52614f8",
-    "live": "b9bfb52614f8"
+    "raw": "f76cb33e38ac",
+    "live": "f76cb33e38ac"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "7a7c0cfaf22e",
-    "live": "7a7c0cfaf22e"
+    "raw": "0f7b89ae45ef",
+    "live": "0f7b89ae45ef"
    },
    "views": [
     {
@@ -722,8 +722,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "bd38ee714975",
-    "live": "bd38ee714975"
+    "raw": "d580f1bda18f",
+    "live": "d580f1bda18f"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "889cf0e4f584",
-    "live": "889cf0e4f584"
+    "raw": "71dedf53d408",
+    "live": "71dedf53d408"
    },
    "views": [
     {
@@ -818,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "28476f83d81c",
-    "live": "28476f83d81c"
+    "raw": "1586209840f6",
+    "live": "1586209840f6"
    },
    "views": [
     {
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "4cc44ff03fb5",
-    "live": "4cc44ff03fb5"
+    "raw": "bbb47e9e147f",
+    "live": "bbb47e9e147f"
    },
    "views": [
     {
@@ -2251,14 +2251,10 @@
    ],
    "menu": {
     "total": 40,
-    "bad": [
-     "보조24 (https://bojo24.co.kr/) — 열리지 않음"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/40 문제: 보조24 (https://bojo24.co.kr/) — 열리지 않음"
-   ]
+   "ok": true,
+   "fails": []
   }
  ]
 }
