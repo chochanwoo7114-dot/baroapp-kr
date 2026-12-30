@@ -2,7 +2,7 @@
    홈의 글자와 색을 건드리지 않도록 섀도 DOM 안에 그린다. 장바구니와 결제는 www.gipax.kr/global/cart/ 한 곳에서 한다 */
 (function(){
   var D=document,me=D.currentScript||D.getElementById('gip-find-js');if(window.__gipFind||!me||!D.body.attachShadow)return;window.__gipFind=1;
-  var N=+me.getAttribute('data-i')||0,B='https://baroapp.kr/shared/',V='83efbc73',K='gpx-g-bag',G=/(^|\.)gipax\.kr$/.test(location.hostname),CART='https://www.gipax.kr/global/cart/',mem=[];
+  var N=+me.getAttribute('data-i')||0,B='https://baroapp.kr/shared/',V='c2d0d1a8',K='gpx-g-bag',G=/(^|\.)gipax\.kr$/.test(location.hostname),CART='https://www.gipax.kr/global/cart/',mem=[];
   var won=function(n){return n.toLocaleString('ko-KR')+'원'},U=function(u){return u.charAt(0)==='/'?'https://www.gipax.kr'+u:u},norm=function(s){return s.toLowerCase().replace(/\s/g,'')};
   var el=function(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   // 상품 그림(2026-12-29 대표 지시: 지팍스 스토어처럼 모든 홈 상품에). 그림은 이름과 설명으로 이 기기에서 그린다
