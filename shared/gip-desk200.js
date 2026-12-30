@@ -75,8 +75,9 @@
   }
   // 2026-12-30 대표 지시: 도메인이 따로 있는 홈도 지팍스 종합 지주(gipax.kr/holding/)로 이어진다. 명단은 gipax-kr/ops/holding/domains.txt
   function hold() {
-    if (/^gipax\.kr\/holding/.test(bare)) return D.createDocumentFragment(); var a = D.createElement('a'); a.className = 'g24 gho'; a.href = 'https://www.gipax.kr/holding/';
-    a.innerHTML = '<b>지팍스 종합 지주</b><span>gipax.kr 하나로 홈, 앱, 책을 모두 찾습니다</span>'; return a;
+    var o = D.createDocumentFragment(), t = D.createElement('a'); t.className = 'g24 gho'; t.href = 'https://www.gipax.kr/total/'; t.innerHTML = '<b>GIPAX TOTAL</b><span>24개국 바이어를 위한 대표 홈. 상품, 값, 소셜 현황을 한 곳에서 봅니다</span>'; o.appendChild(t);
+    if (/^gipax\.kr\/holding/.test(bare)) return o; var a = D.createElement('a'); a.className = 'g24 gho'; a.href = 'https://www.gipax.kr/holding/';
+    a.innerHTML = '<b>지팍스 종합 지주</b><span>gipax.kr 하나로 홈, 앱, 책을 모두 찾습니다</span>'; o.appendChild(a); return o;
   }
   function swap() {
     var d = D.getElementById('gip-desk'); if (!d) return false; if (d.querySelector('.d2')) return true; var g = d.querySelector('.gd-grid'); if (!g) return false;
