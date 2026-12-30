@@ -63,7 +63,7 @@
   /* ⑥ 맨 위 한 줄 (대표 지시 2026-12-23): 첫 박스가 이미 있는 홈은 gip-renew.js 가 넣는다. 긴급 신고 화면, 심사·결제 화면, 설치한 앱에는 넣지 않는다 */
   function top1(n) {
     if (!D.body || D.getElementById('grn-top1') || D.getElementById('gip-top1')) return;
-    if (H === 'gipax.kr' && /^\/(lifesignal|pay|tower)(\/|$)/.test(P) || /[?&]from=(play|app|pwa)/.test(location.search) || window.matchMedia && matchMedia('(display-mode: standalone)').matches) return;
+    if (H === 'gipax.kr' && /^\/(lifesignal|pay|tower|total)(\/|$)/.test(P) || /[?&]from=(play|app|pwa)/.test(location.search) || window.matchMedia && matchMedia('(display-mode: standalone)').matches) return;
     if (!/^\/(teum|relief|agency)\/$/.test(P) && D.querySelector('#bye,[data-safe],.ex,a[href="tel:112"],a[href="tel:109"],a[href="tel:1366"]')) return;
     if (n && D.querySelector('.grn[data-main]')) return setTimeout(function () { top1(n - 1); }, 1000);
     var a = D.createElement('a'); a.id = 'gip-top1'; a.href = 'https://www.gipax.kr/';
