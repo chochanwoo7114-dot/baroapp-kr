@@ -838,7 +838,7 @@ window._r='내 DSR '+(d*100).toFixed(1)+'% · 한도 '+(lim*100)+'%면 최대 '+
 ['inc','ex','la','lr','ly','lim'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="교육용 단순 계산이며 대출 권유나 승인 결과가 아닙니다. 실제 DSR은 스트레스 금리, 대출 종류별 만기 가정, 소득 인정 방식 등이 반영되어 달라집니다. DSR 규제 한도와 세부 기준은 금융위원회와 거래 은행에서 확인하세요.")
 
 APPS["worktime"] = dict(title="근무시간 계산기", desc="요일별 출근·퇴근 시각과 쉬는 시간을 넣으면 하루·한 주 실제 근무시간 합계, 주 40시간을 넘은 연장 시간, 주 52시간 초과 여부를 바로 계산합니다. 밤샘 근무도 계산됩니다.", body=r"""
-<style>#tbl input[type=time]{padding:8px 4px;font-size:14px}#tbl th,#tbl td{padding-left:3px;padding-right:3px}@media(max-width:480px){#tbl input::-webkit-calendar-picker-indicator{display:none}}</style>
+<style>#tbl input[type=time]{padding:8px 4px;font-size:14px}#tbl th,#tbl td{padding-left:3px;padding-right:3px}#tbl{table-layout:fixed;width:100%}#tbl input{width:100%;min-width:0}@media(max-width:480px){#tbl input::-webkit-calendar-picker-indicator{display:none}}</style>
 <table id="tbl"><thead><tr><th style="width:10%">요일</th><th>출근</th><th>퇴근</th><th style="width:17%">휴게(분)</th></tr></thead><tbody></tbody></table>
 <div class="result" id="out" aria-live="polite"></div>""", js=r"""
 var D=['월','화','수','목','금','토','일'],tb=$('tbl').tBodies[0];
@@ -938,16 +938,16 @@ APPS["pressrelease"] = dict(title="보도자료 초안 만들기", desc="회사 
 <div class="field"><label for="why">왜 중요한가요? (문제와 해결)</label><textarea id="why" rows="3">바쁜 저녁 시간마다 전화 주문을 놓치던 문제를, AI가 전화·문자 주문을 받아 정리해 주는 방식으로 해결했다.</textarea></div>
 <div class="row2"><div class="field"><label for="ceo">대표 이름·직함</label><input id="ceo" value="홍길동 대표"></div>
 <div class="field"><label for="qt">대표 한마디</label><input id="qt" value="사장님이 음식에만 집중할 수 있게 돕겠다"></div></div>
-<div class="row2"><div class="field"><label for="next">앞으로 계획·이용 방법</label><input id="next" value="내년 상반기 전국 500개 매장으로 확대할 계획이다"></div>
+<div class="row2"><div class="field"><label for="plan">앞으로 계획·이용 방법</label><input id="plan" value="내년 상반기 전국 500개 매장으로 확대할 계획이다"></div>
 <div class="field"><label for="ct">문의처</label><input id="ct" value="홍보팀 김홍보 010-0000-0000 press@example.com"></div></div>
 <div class="field"><label for="about">회사 소개(한두 문장)</label><input id="about" value="바로푸드는 2023년 설립된 소상공인 전용 주문 자동화 기업이다."></div>
 <div class="result" id="out" aria-live="polite" style="white-space:pre-wrap"></div>""", js=r"""
 var d=new Date();$('dt').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-var F=['co','dt','what','num','who','why','ceo','qt','next','ct','about'];function v(i){return $(i).value.trim()}
+var F=['co','dt','what','num','who','why','ceo','qt','plan','ct','about'];function v(i){return $(i).value.trim()}
 function jo(w,a,b){var c=(w||'').trim().slice(-1).charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?a:b);return w+a+'('+b+')';}
 function calc(){var co=v('co')||'(회사명)',w=v('what')||'(발표 내용)',num=v('num'),dt=v('dt'),dd=dt?dt.split('-'):null,ds=dd?dd[0]+'년 '+(+dd[1])+'월 '+(+dd[2])+'일':'',ceo=v('ceo')||'대표',
 title=co+', '+w,sub=num?num:'',lead=co+'(대표 '+(ceo.replace(/\s*대표$/,'')||'○○○')+')'+jo(co,'이','가').slice(co.length)+' '+ds+' '+w+' 소식을 발표했다.'+(v('who')?' 이번 발표는 '+jo(v('who'),'을','를')+' 위한 것이다.':''),
-t='[보도자료] '+(ds?ds+' 배포 · 즉시 보도 가능':'')+'\n\n'+title+'\n'+(sub?'— '+sub+'\n':'')+'\n'+lead+'\n\n'+(v('why')?v('why')+'\n\n':'')+(num?jo(co,'은','는')+' '+num+'의 성과를 거뒀다.\n\n':'')+(v('qt')?jo(ceo,'은','는')+' "'+v('qt').replace(/[."]+$/,'')+'"라고 말했다.\n\n':'')+(v('next')?jo(co,'은','는')+' '+v('next')+'\n\n':'')+'■ 회사 소개\n'+(v('about')||co+' 소개 문장을 넣어 주세요.')+'\n\n■ 문의\n'+(v('ct')||'(담당자·연락처)')+'\n\n###',
+t='[보도자료] '+(ds?ds+' 배포 · 즉시 보도 가능':'')+'\n\n'+title+'\n'+(sub?'— '+sub+'\n':'')+'\n'+lead+'\n\n'+(v('why')?v('why')+'\n\n':'')+(num?jo(co,'은','는')+' '+num+'의 성과를 거뒀다.\n\n':'')+(v('qt')?jo(ceo,'은','는')+' "'+v('qt').replace(/[."]+$/,'')+'"라고 말했다.\n\n':'')+(v('plan')?jo(co,'은','는')+' '+v('plan')+'\n\n':'')+'■ 회사 소개\n'+(v('about')||co+' 소개 문장을 넣어 주세요.')+'\n\n■ 문의\n'+(v('ct')||'(담당자·연락처)')+'\n\n###',
 len=title.length;
 $('out').innerHTML='<b>제목 '+len+'자</b> '+(len>45?'— 40자 안팎으로 줄이면 포털 제목에서 잘리지 않아요.':'— 길이 적당해요.')+'\n\n'+BARO.esc(t)+'\n\n<span style="font-size:14px">제목은 <a href="/apps/headline/">보도자료 제목 점검기</a>로 점수를 받아 보세요.</span>';
 window._r=title;window._full=t;}
@@ -1353,7 +1353,7 @@ var so=$('so').value,list=keys.slice();if(so==='a')list.sort(function(a,b){retur
 OUT=list.map(function(k){return map[k].v}).join('\n');var dup=list.filter(function(k){return map[k].c>1}).sort(function(a,b){return map[b].c-map[a].c});
 o.innerHTML='<div>'+total.toLocaleString('ko-KR')+'개 중 중복 '+(total-keys.length).toLocaleString('ko-KR')+'개를 뺐어요'+(blank?' (빈 칸 '+blank+'개 제외)':'')+'</div><div class="big">고유 항목 '+keys.length.toLocaleString('ko-KR')+'개</div>'+
 (dup.length?'<table><tr><th>겹친 항목</th><th>나온 횟수</th></tr>'+dup.slice(0,10).map(function(k){return '<tr><td>'+BARO.esc(map[k].v)+'</td><td>'+map[k].c+'번</td></tr>'}).join('')+'</table>'+(dup.length>10?'<p>그 밖에 겹친 항목 '+(dup.length-10)+'개 더</p>':''):'<p>겹친 항목이 없어요.</p>')+
-'<div class="field" style="margin-top:10px"><textarea id="res" rows="8" readonly>'+BARO.esc(OUT)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 정리된 목록 복사</button></div>'+
+'<div class="field" style="margin-top:10px"><textarea id="res" aria-label="정리한 목록" rows="8" readonly>'+BARO.esc(OUT)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 정리된 목록 복사</button></div>'+
 '<p>엑셀 안에서 중복을 표시하고 싶다면 <a href="/apps/excelfx/">엑셀 함수 만들기</a>의 "중복 찾기"를 써 보세요.</p>';
 $('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(OUT).then(function(){BARO.toast('정리된 목록을 복사했어요')});else prompt('복사하세요',OUT);};
 window._r='목록 '+total+'개 → 중복 '+(total-keys.length)+'개 빼고 '+keys.length+'개로 정리';}
@@ -2860,7 +2860,7 @@ if(fm==='title'){var tt=T.slice();for(var k=tt.length-1;k>0;k--){var j=Math.floo
 else{for(var p=0;p<P;p++){var ss=[],last='';for(var n=0;n<N;n++){var x=pick(S);if(x===last)x=pick(S);last=x;ss.push(x+pick(E));}ps.push(ss.join(' '));}
 txt=fm==='h'?ps.map(function(x){return '<p>'+x+'</p>'}).join('\n'):fm==='l'?(ps.join(' ').match(/[^.!]+[.!]/g)||[]).map(function(x){return '- '+x.trim()}).join('\n'):ps.join('\n\n');}
 seed=s0;var nc=txt.length,nn=txt.replace(/\s/g,'').length;
-$('out').innerHTML='<div>'+(fm==='title'?'제목 10개':P+'문단 · 문단마다 '+N+'문장')+' · 공백 포함 '+nc.toLocaleString('ko-KR')+'자 (공백 제외 '+nn.toLocaleString('ko-KR')+'자)</div><textarea id="tx" readonly style="width:100%;min-height:200px;margin-top:8px">'+BARO.esc(txt)+'</textarea>'+
+$('out').innerHTML='<div>'+(fm==='title'?'제목 10개':P+'문단 · 문단마다 '+N+'문장')+' · 공백 포함 '+nc.toLocaleString('ko-KR')+'자 (공백 제외 '+nn.toLocaleString('ko-KR')+'자)</div><textarea id="tx" aria-label="만든 글" readonly style="width:100%;min-height:200px;margin-top:8px">'+BARO.esc(txt)+'</textarea>'+
 '<p>글자 수를 맞춰야 하면 <a href="/apps/charcount/">글자 수 세기</a>, 버튼 색이 잘 보이는지는 <a href="/apps/contrast/">글자색·배경색 대비 검사기</a>로 확인하세요.</p>';
 window._r=txt;}
 $('re').onclick=function(){seed=(seed*48271)%2147483647||7;gen();};['pn','sn','fm'].forEach(function(i){$(i).addEventListener('input',gen)});gen();""", note="문장은 바로앱이 직접 쓴 임시 글이라 시안·시제품에 자유롭게 쓸 수 있습니다. 실제 서비스에 내보내기 전에는 진짜 내용으로 바꾸세요.")

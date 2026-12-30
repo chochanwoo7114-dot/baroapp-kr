@@ -44,7 +44,7 @@ if(fm==='title'){var tt=T.slice();for(var k=tt.length-1;k>0;k--){var j=Math.floo
 else{for(var p=0;p<P;p++){var ss=[],last='';for(var n=0;n<N;n++){var x=pick(S);if(x===last)x=pick(S);last=x;ss.push(x+pick(E));}ps.push(ss.join(' '));}
 txt=fm==='h'?ps.map(function(x){return '<p>'+x+'</p>'}).join('\n'):fm==='l'?(ps.join(' ').match(/[^.!]+[.!]/g)||[]).map(function(x){return '- '+x.trim()}).join('\n'):ps.join('\n\n');}
 seed=s0;var nc=txt.length,nn=txt.replace(/\s/g,'').length;
-$('out').innerHTML='<div>'+(fm==='title'?'제목 10개':P+'문단 · 문단마다 '+N+'문장')+' · 공백 포함 '+nc.toLocaleString('ko-KR')+'자 (공백 제외 '+nn.toLocaleString('ko-KR')+'자)</div><textarea id="tx" readonly style="width:100%;min-height:200px;margin-top:8px">'+BARO.esc(txt)+'</textarea>'+
+$('out').innerHTML='<div>'+(fm==='title'?'제목 10개':P+'문단 · 문단마다 '+N+'문장')+' · 공백 포함 '+nc.toLocaleString('ko-KR')+'자 (공백 제외 '+nn.toLocaleString('ko-KR')+'자)</div><textarea id="tx" aria-label="만든 글" readonly style="width:100%;min-height:200px;margin-top:8px">'+BARO.esc(txt)+'</textarea>'+
 '<p>글자 수를 맞춰야 하면 <a href="/apps/charcount/">글자 수 세기</a>, 버튼 색이 잘 보이는지는 <a href="/apps/contrast/">글자색·배경색 대비 검사기</a>로 확인하세요.</p>';
 window._r=txt;}
 $('re').onclick=function(){seed=(seed*48271)%2147483647||7;gen();};['pn','sn','fm'].forEach(function(i){$(i).addEventListener('input',gen)});gen();

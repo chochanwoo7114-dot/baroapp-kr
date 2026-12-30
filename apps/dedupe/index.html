@@ -51,7 +51,7 @@ var so=$('so').value,list=keys.slice();if(so==='a')list.sort(function(a,b){retur
 OUT=list.map(function(k){return map[k].v}).join('\n');var dup=list.filter(function(k){return map[k].c>1}).sort(function(a,b){return map[b].c-map[a].c});
 o.innerHTML='<div>'+total.toLocaleString('ko-KR')+'개 중 중복 '+(total-keys.length).toLocaleString('ko-KR')+'개를 뺐어요'+(blank?' (빈 칸 '+blank+'개 제외)':'')+'</div><div class="big">고유 항목 '+keys.length.toLocaleString('ko-KR')+'개</div>'+
 (dup.length?'<table><tr><th>겹친 항목</th><th>나온 횟수</th></tr>'+dup.slice(0,10).map(function(k){return '<tr><td>'+BARO.esc(map[k].v)+'</td><td>'+map[k].c+'번</td></tr>'}).join('')+'</table>'+(dup.length>10?'<p>그 밖에 겹친 항목 '+(dup.length-10)+'개 더</p>':''):'<p>겹친 항목이 없어요.</p>')+
-'<div class="field" style="margin-top:10px"><textarea id="res" rows="8" readonly>'+BARO.esc(OUT)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 정리된 목록 복사</button></div>'+
+'<div class="field" style="margin-top:10px"><textarea id="res" aria-label="정리한 목록" rows="8" readonly>'+BARO.esc(OUT)+'</textarea></div><div class="field"><button type="button" class="btn navy" id="cp" style="width:100%">📋 정리된 목록 복사</button></div>'+
 '<p>엑셀 안에서 중복을 표시하고 싶다면 <a href="/apps/excelfx/">엑셀 함수 만들기</a>의 "중복 찾기"를 써 보세요.</p>';
 $('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(OUT).then(function(){BARO.toast('정리된 목록을 복사했어요')});else prompt('복사하세요',OUT);};
 window._r='목록 '+total+'개 → 중복 '+(total-keys.length)+'개 빼고 '+keys.length+'개로 정리';}
