@@ -71,11 +71,11 @@
   function cross() {
     if (/^gipax\.kr\/global/.test(bare) || D.getElementById('bd')) return D.createDocumentFragment();
     var m = L.filter(function (x) { return x[3] && N(U(x[1])).replace(/\?.*$/, '') === bare; })[0], b = D.createElement('div'); b.className = 'd2x';
-    b.innerHTML = '<b>200개 홈 십자 연동표</b><span>맞닿은 다섯 곳을 함께 쓰면 일이 이어집니다. 칸을 누르면 홈이 열립니다.<em> 옆으로 밀면 더 나옵니다.</em></span><iframe title="GIPAX 200개 홈 십자 연동표" loading="lazy" src="https://www.gipax.kr/200/cross/?v=e0f2a586#i=' + (m ? m[3] : 0) + '"></iframe>'; return b;
+    b.innerHTML = '<b>200개 홈 십자 연동표</b><span>맞닿은 다섯 곳을 함께 쓰면 일이 이어집니다. 칸을 누르면 홈이 열립니다.<em> 옆으로 밀면 더 나옵니다.</em></span><iframe title="GIPAX 200개 홈 십자 연동표" loading="lazy" src="https://www.gipax.kr/200/cross/?v=9bd380f3#i=' + (m ? m[3] : 0) + '"></iframe>'; return b;
   }
   // 2026-12-30 대표 지시: 도메인이 따로 있는 홈도 지팍스 종합 지주(gipax.kr/holding/)로 이어진다. 명단은 gipax-kr/ops/holding/domains.txt
   function hold() {
-    var o = D.createDocumentFragment(), t = D.createElement('a'); t.className = 'g24 gho'; t.href = 'https://www.gipax.kr/total/'; t.innerHTML = '<b>GIPAX TOTAL</b><span>24개국 바이어를 위한 대표 홈. 상품, 값, 소셜 현황을 한 곳에서 봅니다</span>'; o.appendChild(t);
+    var o = D.createDocumentFragment(), t = D.createElement('a'); t.className = 'g24 gho'; t.href = 'https://www.gipax.kr/total/'; t.innerHTML = '<b>GIPAX TOTAL</b><span>24개국 바이어를 위한 대표 홈. 상품, 값, 소셜 현황을 한 곳에서 봅니다</span>'; o.appendChild(t); var k = D.createElement('a'); k.className = 'g24 gho'; k.href = 'https://www.gipax.kr/aimarketing/'; k.innerHTML = '<b>GIPAX AI MARKETING</b><span>AI에게 물었을 때 우리 회사가 나오는지 재고, 회사 자료를 갖춥니다</span>'; o.appendChild(k);
     if (/^gipax\.kr\/holding/.test(bare)) return o; var a = D.createElement('a'); a.className = 'g24 gho'; a.href = 'https://www.gipax.kr/holding/';
     a.innerHTML = '<b>지팍스 종합 지주</b><span>gipax.kr 하나로 홈, 앱, 책을 모두 찾습니다</span>'; o.appendChild(a); return o;
   }
