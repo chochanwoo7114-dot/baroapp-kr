@@ -71,7 +71,7 @@
   function cross() {
     if (/^gipax\.kr\/global/.test(bare) || D.getElementById('bd')) return D.createDocumentFragment();
     var m = L.filter(function (x) { return x[3] && N(U(x[1])).replace(/\?.*$/, '') === bare; })[0], b = D.createElement('div'); b.className = 'd2x';
-    b.innerHTML = '<b>200개 홈 십자 연동표</b><span>맞닿은 다섯 곳을 함께 쓰면 일이 이어집니다. 칸을 누르면 홈이 열립니다.<em> 옆으로 밀면 더 나옵니다.</em></span><iframe title="GIPAX 200개 홈 십자 연동표" loading="lazy" src="https://www.gipax.kr/200/cross/?v=e4be2cf5#i=' + (m ? m[3] : 0) + '"></iframe>'; return b;
+    b.innerHTML = '<b>200개 홈 십자 연동표</b><span>맞닿은 다섯 곳을 함께 쓰면 일이 이어집니다. 칸을 누르면 홈이 열립니다.<em> 옆으로 밀면 더 나옵니다.</em></span><iframe title="GIPAX 200개 홈 십자 연동표" loading="lazy" src="https://www.gipax.kr/200/cross/?v=e0f2a586#i=' + (m ? m[3] : 0) + '"></iframe>'; return b;
   }
   // 2026-12-30 대표 지시: 도메인이 따로 있는 홈도 지팍스 종합 지주(gipax.kr/holding/)로 이어진다. 명단은 gipax-kr/ops/holding/domains.txt
   function hold() {
@@ -92,7 +92,7 @@
   // 2026-12-28 대표 지시: 국내 홈 첫 화면 위쪽에 앱 찾기 창, 상품 10가지, 담기 (gip-find.js)
   function find() {
     if (/^gipax\.kr\/global/.test(bare) || D.getElementById('gip-find-js')) return; var m = L.filter(function (x) { var h = N(U(x[1])); return x[3] && (h.indexOf('?') > 0 ? h === here : h === bare); }); m = m.filter(function (x) { return '#' + (x[1].split('#')[1] || '') === (location.hash || '#'); })[0] || m[0];
-    if (!m && bare !== 'gipax.kr') return; var s = D.createElement('script'); s.id = 'gip-find-js'; s.setAttribute('data-i', m ? m[3] : 0); s.src = 'https://baroapp.kr/shared/gip-find.js?v=133f894e'; D.head.appendChild(s);
+    if (!m && bare !== 'gipax.kr') return; var s = D.createElement('script'); s.id = 'gip-find-js'; s.setAttribute('data-i', m ? m[3] : 0); s.src = 'https://baroapp.kr/shared/gip-find.js?v=91166a5f'; D.head.appendChild(s);
   }
   // 2026-12-29 대표 지시: 상품 칸마다 상품 그림 (gip-art.js, 만드는 곳 ops/pimg)
   function art() { if (window.GIPART || D.getElementById('gip-art-js') || !D.querySelector('a[href*="/pay/"][href*="#"],[data-id],[data-add],[data-code],[data-buy],table')) return; var s = D.createElement('script'); s.id = 'gip-art-js'; s.src = 'https://baroapp.kr/shared/gip-art.js?v=78616949'; D.head.appendChild(s); }
