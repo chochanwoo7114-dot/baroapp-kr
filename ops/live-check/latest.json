@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-30 08:13 KST",
+ "checkedAt": "2026-12-30 13:10 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -962,8 +962,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "3b317ea410a7",
-    "live": "3b317ea410a7"
+    "raw": "f776cb75b078",
+    "live": "f776cb75b078"
    },
    "views": [
     {
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "2c33454650ec",
-    "live": "2c33454650ec"
+    "raw": "4cc44ff03fb5",
+    "live": "4cc44ff03fb5"
    },
    "views": [
     {
