@@ -1,6 +1,6 @@
-# GIP 72개 홈 검증 100 — 2026-12-30 03:19 KST (live)
+# GIP 72개 홈 검증 100 — 2026-12-30 12:00 KST (live)
 
-통과 7200/7200 · 실패 0
+통과 7199/7200 · 실패 1
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | [큐렌즈](https://intelcore.kr/qlens) | 100/100 | - |
 | [통합 구독](https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS) | 100/100 | - |
 | [뉴스엔진](https://newsengineai.com/) | 100/100 | - |
-| [마이이북스토어](https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어) | 100/100 | - |
+| [마이이북스토어](https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어) | 99/100 | 77. 상품명 1개 이상 화면 표시 |
 | [바로앱](https://baroapp.kr/) | 100/100 | - |
 | [남는장사](https://www.gipax.kr/margin/) | 100/100 | - |
 | [용돈학교](https://kidsmoneyai.com/) | 100/100 | - |

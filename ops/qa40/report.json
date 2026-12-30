@@ -45,9 +45,16 @@
   {
    "name": "마이이북스토어",
    "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 77,
+     "name": "상품명 1개 이상 화면 표시",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "바로앱",
@@ -505,10 +512,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-30 03:19 KST",
+ "at": "2026-12-30 12:00 KST",
  "mode": "live",
- "pass": 7200,
+ "pass": 7199,
  "total": 7200,
- "fail": 0,
+ "fail": 1,
  "missing": []
 }
