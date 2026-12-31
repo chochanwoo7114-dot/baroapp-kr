@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-31 20:46 KST",
+ "checkedAt": "2027-01-01 02:02 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "bdf9726241b5",
-    "live": "bdf9726241b5"
+    "raw": "336f41d2a9c8",
+    "live": "336f41d2a9c8"
    },
    "views": [
     {
@@ -1624,26 +1624,17 @@
      "overflow": false,
      "ovEl": [],
      "title": "잠든 땅 연금 — 놀리는 땅을 연금·보상·임대료로 바꾸는 10가지 길 | GIP",
-     "gaps": [
-      [
-       33760,
-       2240
-      ]
-     ],
+     "gaps": [],
      "errors": [],
-     "fails": [
-      "빈 간격 3cm 초과 1곳"
-     ]
+     "fails": []
     }
    ],
    "menu": {
     "total": 5,
     "bad": []
    },
-   "ok": false,
-   "fails": [
-    "390px 빈 간격 3cm 초과 1곳"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/npl/",
