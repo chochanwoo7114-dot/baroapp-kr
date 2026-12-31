@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-31 15:49 KST",
+ "checkedAt": "2026-12-31 20:46 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "667d12114569",
-    "live": "667d12114569"
+    "raw": "bdd7c30fe6e6",
+    "live": "bdd7c30fe6e6"
    },
    "views": [
     {
@@ -102,8 +102,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "cca486b48271",
-    "live": "cca486b48271"
+    "raw": "19afd5911362",
+    "live": "19afd5911362"
    },
    "views": [
     {
@@ -150,8 +150,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "c771f3015ac6",
-    "live": "c771f3015ac6"
+    "raw": "1e402dbe4ae3",
+    "live": "1e402dbe4ae3"
    },
    "views": [
     {
@@ -198,8 +198,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "c0ee636a6bb2",
-    "live": "c0ee636a6bb2"
+    "raw": "cb77f33da1bb",
+    "live": "cb77f33da1bb"
    },
    "views": [
     {
@@ -246,8 +246,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "49be2493752e",
-    "live": "49be2493752e"
+    "raw": "f0732c7f00a1",
+    "live": "f0732c7f00a1"
    },
    "views": [
     {
@@ -294,8 +294,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "c0ee636a6bb2",
-    "live": "c0ee636a6bb2"
+    "raw": "cb77f33da1bb",
+    "live": "cb77f33da1bb"
    },
    "views": [
     {
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "14d710714fb4",
-    "live": "14d710714fb4"
+    "raw": "6ad646591519",
+    "live": "6ad646591519"
    },
    "views": [
     {
@@ -434,8 +434,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "820e345ab22b",
-    "live": "820e345ab22b"
+    "raw": "e1c38d2f6db4",
+    "live": "e1c38d2f6db4"
    },
    "views": [
     {
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "56d16c39e8e0",
-    "live": "56d16c39e8e0"
+    "raw": "07a37cd3d19f",
+    "live": "07a37cd3d19f"
    },
    "views": [
     {
@@ -530,8 +530,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "007fde928aeb",
-    "live": "007fde928aeb"
+    "raw": "00970e0e63ac",
+    "live": "00970e0e63ac"
    },
    "views": [
     {
@@ -578,8 +578,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "2f5a41925bae",
-    "live": "2f5a41925bae"
+    "raw": "6fa3bab51db1",
+    "live": "6fa3bab51db1"
    },
    "views": [
     {
@@ -626,8 +626,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "0a087086a24f",
-    "live": "0a087086a24f"
+    "raw": "9428183308ac",
+    "live": "9428183308ac"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "fe5ea500e9e9",
-    "live": "fe5ea500e9e9"
+    "raw": "bdf9726241b5",
+    "live": "bdf9726241b5"
    },
    "views": [
     {
@@ -722,8 +722,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "b9081cf91f16",
-    "live": "b9081cf91f16"
+    "raw": "8a69afe96f62",
+    "live": "8a69afe96f62"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "0e69f729a84f",
-    "live": "0e69f729a84f"
+    "raw": "0b085f3b3912",
+    "live": "0b085f3b3912"
    },
    "views": [
     {
@@ -818,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "7a594f51e788",
-    "live": "7a594f51e788"
+    "raw": "dbc7b7c5552f",
+    "live": "dbc7b7c5552f"
    },
    "views": [
     {
@@ -854,7 +854,7 @@
     }
    ],
    "menu": {
-    "total": 14,
+    "total": 22,
     "bad": []
    },
    "ok": true,
@@ -866,8 +866,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "d2ada4f26066",
-    "live": "d2ada4f26066"
+    "raw": "02dfa0b9fe92",
+    "live": "02dfa0b9fe92"
    },
    "views": [
     {
@@ -914,8 +914,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "e24f94ae4658",
-    "live": "e24f94ae4658"
+    "raw": "a72e85167f52",
+    "live": "a72e85167f52"
    },
    "views": [
     {
@@ -962,8 +962,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "5476d29f5f64",
-    "live": "5476d29f5f64"
+    "raw": "8dd272e7a12d",
+    "live": "8dd272e7a12d"
    },
    "views": [
     {
@@ -1010,8 +1010,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "c0470755b8c3",
-    "live": "c0470755b8c3"
+    "raw": "81435f84fa3d",
+    "live": "81435f84fa3d"
    },
    "views": [
     {
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "19e3c7fdf721",
-    "live": "19e3c7fdf721"
+    "raw": "9f1599e0076d",
+    "live": "9f1599e0076d"
    },
    "views": [
     {
@@ -1106,8 +1106,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "032f937c5d26",
-    "live": "032f937c5d26"
+    "raw": "8cff3f455b45",
+    "live": "8cff3f455b45"
    },
    "views": [
     {
@@ -1198,8 +1198,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "1453f26ae3e8",
-    "live": "1453f26ae3e8"
+    "raw": "f2dc17a86046",
+    "live": "f2dc17a86046"
    },
    "views": [
     {
@@ -1624,17 +1624,26 @@
      "overflow": false,
      "ovEl": [],
      "title": "잠든 땅 연금 — 놀리는 땅을 연금·보상·임대료로 바꾸는 10가지 길 | GIP",
-     "gaps": [],
+     "gaps": [
+      [
+       33760,
+       2240
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     }
    ],
    "menu": {
     "total": 5,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "390px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/npl/",
