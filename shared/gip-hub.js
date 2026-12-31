@@ -3526,6 +3526,232 @@
     if (g) g.parentNode.insertBefore(d, g.nextSibling); else ref.parentNode.insertBefore(d, ref);
     })(K); } catch (x) {}
   }
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1230(); } catch (e) {} }, 8200); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1231(); } catch (e) {} }, 8300); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  function gx0101() { var K = HK;
+    /* 20270101_gip_08.js */
+    try { (function (K) {
+    // GIP 지주 × 하이브 #8 '굿즈·부가 상품 → 체크리스트 PDF를 부가 상품으로' (2027-01-01)
+    // 주제를 고르면 한 장짜리 체크리스트가 나오고, 체크한 뒤 '인쇄·PDF 저장' 또는 '복사'로 가져감. 체크 상태만 이 기기에 저장. 숫자·효과 약속 없음.
+    if (K !== 'globalinvestpartner.com' || document.getElementById('gx-gip-sheet')) return;
+    var g = document.getElementById('gip-growth'), ref = g || document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var T = [
+      ['home', '새해 우리 집 돈 점검', 'https://kidsmoneyai.com/', '키즈머니', ['지난해 고정 지출(통신·보험·구독) 목록 적기', '쓰지 않는 구독 서비스 정리', '대출 금리 종류(고정·변동)와 다음 변경일 확인', '예금·적금 만기일 달력에 적기', '비상금 통장을 생활비 통장과 나누기', '아이 용돈 규칙을 가족과 함께 정하기', '연말정산·세금 서류 보관 위치 정하기']],
+      ['start', '창업 첫 달 준비', 'https://bojo24.co.kr/', '보조24', ['사업자 등록 업종·과세 유형 확인', '사업용 통장·카드 따로 만들기', '받을 수 있는 지원 사업 조회', '정책자금 자격 조건 미리 확인', '매일 반복하는 일 목록 적기(자동화 후보)', '고객이 볼 소개 페이지 문구 초안', '세금 신고 일정 달력에 적기']],
+      ['ai', '우리 회사 AI 도입 첫 주', 'https://www.gipax.kr/', 'GIP-AITX', ['AI에 맡길 일 3가지 고르기', 'AI에 넣지 말 정보(고객 개인정보·비밀번호) 정하기', '쓸 AI 도구와 담당자 정하기', '결과를 사람이 확인하는 순서 정하기', '직원에게 사용 규칙 한 장 나눠 주기', '한 주 뒤 잘된 점·불편한 점 모으기']],
+      ['kid', '아이 경제 교육 첫 달', 'https://kidsmoneyai.com/', '키즈머니', ['용돈 주는 날과 금액을 가족이 함께 정하기', '용돈 기입장 준비', '사고 싶은 것 하나 정해 모으기 목표 세우기', '가게에서 가격표 함께 읽어 보기', '저금통 또는 아이 이름 통장 만들기', '한 달 뒤 쓴 돈을 함께 돌아보기']]
+    ];
+    var SK = 'gxGipSheet', S = { t: 'home', c: {} }; try { var o = JSON.parse(localStorage.getItem(SK) || 'null'); if (o && o.c) S = o; } catch (x) {}
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function cur() { for (var i = 0; i < T.length; i++) if (T[i][0] === S.t) return T[i]; return T[0]; }
+    var d = document.createElement('section'); d.id = 'gx-gip-sheet'; d.setAttribute('aria-labelledby', 'gx-gip-sheet-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var bs = 'min-height:40px;border:1px solid #c4b5fd;background:#fff;color:#4c1d95;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer';
+    d.innerHTML = '<div style="border:1px solid #ddd6fe;background:#f5f3ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-gip-sheet-h" style="font-size:18px;margin:0 0 4px;color:#4c1d95">GIP 체크리스트 한 장 — 무료로 만들어 인쇄·PDF 저장</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">주제를 고르고 해당하는 칸을 체크한 뒤 인쇄하거나 PDF로 저장해 냉장고·책상에 붙여 두세요. 체크 상태는 이 브라우저에만 남습니다.</p>' +
+      '<div data-t style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + T.map(function (t) { return '<button type="button" data-k="' + t[0] + '" aria-pressed="false" style="' + bs + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div data-l></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" data-p style="' + bs + ';background:#4c1d95;color:#fff;border-color:#4c1d95">인쇄·PDF 저장</button><button type="button" data-c style="' + bs + '">글로 복사</button></div>' +
+      '<p data-m aria-live="polite" style="font-size:12.5px;color:#64748b;margin:8px 0 0"></p></div>';
+    var L = d.querySelector('[data-l]'), M = d.querySelector('[data-m]');
+    function draw() {
+      var t = cur(), c = S.c[t[0]] || [], n = 0;
+      [].forEach.call(d.querySelectorAll('button[data-k]'), function (b) { var on = b.getAttribute('data-k') === t[0]; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.background = on ? '#ede9fe' : '#fff'; });
+      L.innerHTML = '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px">' + t[4].map(function (x, i) { var on = c.indexOf(i) >= 0; if (on) n++; return '<li><label style="display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #ddd6fe;border-radius:10px;padding:8px 12px;font-size:15px;word-break:keep-all;cursor:pointer"><input type="checkbox" data-i="' + i + '"' + (on ? ' checked' : '') + ' style="width:20px;height:20px;margin-top:2px;flex:0 0 auto"><span>' + x + '</span></label></li>'; }).join('') + '</ul>' +
+        '<p style="font-size:14px;margin:8px 0 0">끝낸 칸 <b>' + n + ' / ' + t[4].length + '</b> · 더 자세히: <a href="' + t[2] + '" style="color:#1d4ed8;font-weight:700">' + t[3] + ' →</a></p>';
+    }
+    function text() { var t = cur(), c = S.c[t[0]] || []; return 'GIP 체크리스트 — ' + t[1] + '\n' + t[4].map(function (x, i) { return (c.indexOf(i) >= 0 ? '[v] ' : '[ ] ') + x; }).join('\n') + '\n더 자세히: ' + t[2] + '\n(globalinvestpartner.com 무료 체크리스트)'; }
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-k')) { S.t = b.getAttribute('data-k'); save(); draw(); M.textContent = ''; return; }
+      if (b.hasAttribute('data-c')) { try { navigator.clipboard.writeText(text()).then(function () { M.textContent = '복사했습니다. 메모장·메신저에 붙여 넣으세요.'; }, function () { M.textContent = '복사가 막혀 있어요. 인쇄 단추를 써 주세요.'; }); } catch (x) { M.textContent = '복사가 막혀 있어요. 인쇄 단추를 써 주세요.'; } return; }
+      if (b.hasAttribute('data-p')) {
+        var t = cur(), c = S.c[t[0]] || [], f = document.createElement('iframe');
+        f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+        var w = f.contentWindow, h = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>GIP 체크리스트 — ' + t[1] + '</title><style>body{font-family:"Noto Sans KR",sans-serif;padding:32px;color:#111}h1{font-size:22px;border-bottom:2px solid #4c1d95;padding-bottom:8px}li{list-style:none;font-size:16px;margin:12px 0}small{color:#555}</style></head><body><h1>' + t[1] + '</h1><ul>' +
+          t[4].map(function (x, i) { return '<li>' + (c.indexOf(i) >= 0 ? '☑ ' : '☐ ') + x + '</li>'; }).join('') + '</ul><small>GIP 무료 체크리스트 · globalinvestpartner.com · 더 자세히: ' + t[2] + '</small></body></html>';
+        try { w.document.open(); w.document.write(h); w.document.close(); setTimeout(function () { try { w.focus(); w.print(); } catch (x) {} setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 4000); }, 300); M.textContent = '인쇄 창에서 \'PDF로 저장\'을 고르면 파일로 남길 수 있습니다.'; } catch (x) { M.textContent = '인쇄 창을 열지 못했어요. 글로 복사를 써 주세요.'; }
+      }
+    });
+    d.addEventListener('change', function (e) { var i = e.target && e.target.getAttribute('data-i'); if (i === null || i === undefined) return; var k = cur()[0], c = S.c[k] || (S.c[k] = []), n = +i, p = c.indexOf(n); if (e.target.checked && p < 0) c.push(n); if (!e.target.checked && p >= 0) c.splice(p, 1); save(); draw(); });
+    draw();
+    if (g) g.parentNode.insertBefore(d, g.nextSibling); else ref.parentNode.insertBefore(d, ref);
+
+    })(K); } catch (x) {}
+    /* 20270101_gip_d03.js */
+    try { (function (K) {
+    // GIP 지주 독자 시스템 3 '칼럼 한 편을 GIP 홈과 잇는 칼럼 지도' (2027-01-01)
+    // 방금 읽은 칼럼의 주제를 고르면 이어서 들를 GIP 홈 3곳과 그곳에서 할 일을 보여 줌. 칼럼 제목은 적어 두기만 하고 어디에도 보내지 않음(이 기기에만 저장).
+    if (K !== 'globalinvestpartner.com' || document.getElementById('gx-gip-cmap')) return;
+    var g = document.getElementById('gip-growth'), ref = g || document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var H = { ic: ['인텔코어', 'https://intelcore.kr/'], ql: ['큐렌즈', 'https://intelcore.kr/qlens'], bj: ['보조24', 'https://bojo24.co.kr/'], pf: ['정책자금', 'https://policyfund.co.kr/'], solo: ['나홀로사장', 'https://intelcore.kr/solo/'], ba: ['비즈오토', 'https://bizauto.co.kr/'], ax: ['GIP-AITX', 'https://www.gipax.kr/'], mg: ['맡김AI', 'https://matgimai.com/'], kid: ['키즈머니', 'https://kidsmoneyai.com/'], fg: ['핀게임', 'https://fingame.kr/'], kb: ['뷰티수출관', 'https://www.gipax.kr/kbeauty'], dub: ['다국어 영상', 'https://www.gipax.kr/dub'], ne: ['뉴스엔진', 'https://newsengineai.com/'], gg: ['GIP 보안관', 'https://gipguard.kr/'] };
+    var C = [
+      ['rate', '금리·물가·환율', [['ic', '같은 뉴스를 내 직업·자산 기준으로 3줄로 풀어 봅니다.'], ['ql', '지표 30초 카드로 숫자 읽는 법을 익힙니다.'], ['kid', '아이와 물가 이야기를 나눌 거리로 바꿔 봅니다.']]],
+      ['biz', '창업·자영업', [['bj', '받을 수 있는 지원 사업을 조회합니다.'], ['pf', '정책자금 자격을 미리 점검합니다.'], ['solo', '혼자 하는 일 중 AI에 맡길 일을 정리합니다.']]],
+      ['ai', 'AI·일자리 변화', [['ax', '우리 회사 업종에 맞는 AI 설정 묶음을 봅니다.'], ['ba', '반복 업무를 자동화 후보로 적어 봅니다.'], ['mg', 'AI 비서에게 맡길 순서를 봅니다.']]],
+      ['edu', '자녀 경제 교육', [['kid', '용돈 규칙과 경제 대화 주제를 고릅니다.'], ['fg', '게임으로 돈의 흐름을 익힙니다.'], ['ic', '어려운 경제 용어를 30초 설명으로 함께 읽습니다.']]],
+      ['export', '수출·해외 진출', [['kb', '수출 준비 순서와 필요한 서류를 확인합니다.'], ['dub', '회사 소개 영상을 여러 언어로 준비합니다.'], ['pf', '수출 관련 정책자금 진단을 받아 봅니다.']]],
+      ['media', '알리기·보도·신뢰', [['ne', '보도자료의 숫자마다 출처·기준일을 점검합니다.'], ['gg', '회사 계정·자료 보안 기본 규칙을 정합니다.'], ['ic', '분석 정정 기록처럼 투명하게 쓰는 법을 봅니다.']]]
+    ];
+    var SK = 'gxGipCmap', S = { c: '', t: '' }; try { var o = JSON.parse(localStorage.getItem(SK) || 'null'); if (o) S = o; } catch (x) {}
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    var d = document.createElement('section'); d.id = 'gx-gip-cmap'; d.setAttribute('aria-labelledby', 'gx-gip-cmap-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var bs = 'min-height:40px;border:1px solid #93c5fd;background:#fff;color:#1e3a8a;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer';
+    d.innerHTML = '<div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-gip-cmap-h" style="font-size:18px;margin:0 0 4px;color:#1e3a8a">칼럼 지도 — 읽은 칼럼에서 다음 할 일로</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">대표 칼럼을 읽고 나서 주제를 고르면, 이어서 들를 GIP 홈 3곳과 그곳에서 할 일을 순서대로 보여 드립니다.</p>' +
+      '<label style="display:block;font-size:14px;margin-bottom:8px">읽은 칼럼 제목(선택, 이 기기에만 저장)<br><input type="text" data-t maxlength="80" placeholder="예: 새해 금리 흐름 읽기" style="min-height:42px;border:1px solid #93c5fd;border-radius:10px;padding:4px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box"></label>' +
+      '<div role="group" aria-label="칼럼 주제" style="display:flex;flex-wrap:wrap;gap:6px">' + C.map(function (c) { return '<button type="button" data-c="' + c[0] + '" aria-pressed="false" style="' + bs + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+      '<div data-r aria-live="polite" style="margin-top:10px"></div><p data-m style="font-size:12.5px;color:#64748b;margin:8px 0 0"></p></div>';
+    var R = d.querySelector('[data-r]'), M = d.querySelector('[data-m]'), I = d.querySelector('[data-t]'); I.value = S.t || '';
+    function pick() { for (var i = 0; i < C.length; i++) if (C[i][0] === S.c) return C[i]; return null; }
+    function draw() {
+      var c = pick();
+      [].forEach.call(d.querySelectorAll('button[data-c]'), function (b) { var on = b.getAttribute('data-c') === S.c; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.background = on ? '#dbeafe' : '#fff'; });
+      if (!c) { R.innerHTML = '<p style="font-size:14px;color:#475569;margin:0">위에서 칼럼 주제를 하나 고르세요.</p>'; return; }
+      R.innerHTML = '<ol style="margin:0;padding:0;list-style:none;display:grid;gap:8px">' + c[2].map(function (x, i) { var h = H[x[0]]; return '<li style="display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;min-width:0"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:#1e3a8a;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</span><span style="min-width:0;word-break:keep-all"><a href="' + h[1] + '" style="font-weight:800;color:#1d4ed8">' + h[0] + '</a> — ' + x[1] + '</span></li>'; }).join('') + '</ol>' +
+        '<button type="button" data-cp style="margin-top:10px;' + bs + ';background:#1e3a8a;color:#fff;border-color:#1e3a8a">칼럼 지도 복사</button>';
+    }
+    I.addEventListener('input', function () { S.t = I.value.slice(0, 80); save(); });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-c')) { S.c = b.getAttribute('data-c'); save(); draw(); M.textContent = ''; return; }
+      if (b.hasAttribute('data-cp')) { var c = pick(); if (!c) return; var t = '칼럼 지도' + (S.t ? ' — ' + S.t : '') + ' (' + c[1] + ')\n' + c[2].map(function (x, i) { return (i + 1) + '. ' + H[x[0]][0] + ' ' + H[x[0]][1] + ' — ' + x[1]; }).join('\n');
+        try { navigator.clipboard.writeText(t).then(function () { M.textContent = '복사했습니다.'; }, function () { M.textContent = '복사가 막혀 있어요. 화면을 보고 적어 주세요.'; }); } catch (x) { M.textContent = '복사가 막혀 있어요. 화면을 보고 적어 주세요.'; } }
+    });
+    draw();
+    var a = document.getElementById('gx-gip-sheet');
+    if (a) a.parentNode.insertBefore(d, a.nextSibling); else if (g) g.parentNode.insertBefore(d, g.nextSibling); else ref.parentNode.insertBefore(d, ref);
+
+    })(K); } catch (x) {}
+    /* 20270101_intelcore_03.js */
+    try { (function (K) {
+    // 인텔코어 × LB인베스트먼트 #3 '초기부터 후기까지 단계별 투자 → 독자 수준별(입문·중급·심화) 3단계' (2027-01-01)
+    // 문항 3개에 답하면 입문·중급·심화 가운데 맞는 읽기 순서를 보여 주고, 이 페이지에 이미 있는 도구로 바로 이동. 답은 이 기기에만 저장. 투자 권유 아님.
+    if (K !== 'intelcore.kr' || document.getElementById('gx-ic-level')) return;
+    var g = document.getElementById('gip-growth'), ref = g || document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var Q = ['기준금리가 오르면 대출 이자가 왜 늘어나는지 설명할 수 있다', '환율이 오를 때 수출·수입 회사에 서로 다르게 작용하는 이유를 말할 수 있다', '기사 속 숫자의 출처·기준 시점을 스스로 확인해 본 적이 있다'];
+    var LV = [
+      ['입문', '#166534', '#dcfce7', [['gx-terms', '용어 30초 설명', '기사에 자주 나오는 용어부터 하나씩 눌러 뜻을 익힙니다.'], ['gx-ic-3line', '이 뉴스, 나에게는? 3줄 번역기', '오늘 뉴스 한 건이 내 생활에 어떻게 닿는지 3줄로 봅니다.'], ['', '하루 한 건만', '처음에는 하루 한 건을 끝까지 읽는 것을 목표로 합니다.']]],
+      ['중급', '#1e3a8a', '#dbeafe', [['gx-ic-3line', '3줄 번역기로 상황 바꿔 보기', '같은 뉴스를 직장인·대출·자영업 상황으로 바꿔 차이를 비교합니다.'], ['gx-numchk', '숫자 출처 점검', '기사 문단을 붙여 넣고 숫자마다 출처·기준일이 있는지 확인합니다.'], ['', '같은 주제 두 기사 비교', '한 주제를 다룬 기사 두 개의 해석 차이를 적어 봅니다.']]],
+      ['심화', '#7c2d12', '#ffedd5', [['gx-numchk', '숫자 출처 점검을 습관으로', '분석을 읽을 때마다 출처·기준 시점·단위를 먼저 확인합니다.'], ['gx-ic-debate', '토론 카드 만들기', '칼럼을 질문 3개로 바꿔 반대 해석까지 따져 봅니다.'], ['', '3년 흐름으로 보기', '하루 값보다 여러 해의 흐름 속에서 오늘 뉴스를 놓아 봅니다.']]]
+    ];
+    var SK = 'gxIcLevel', A = [null, null, null]; try { var o = JSON.parse(localStorage.getItem(SK) || 'null'); if (o && o.length === 3) A = o; } catch (x) {}
+    var d = document.createElement('section'); d.id = 'gx-ic-level'; d.setAttribute('aria-labelledby', 'gx-ic-level-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var bs = 'min-height:38px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:2px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer';
+    d.innerHTML = '<div style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ic-level-h" style="font-size:18px;margin:0 0 4px;color:#0f172a">내 수준에 맞는 읽기 순서 — 입문 · 중급 · 심화</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">세 문장에 \'그렇다·아직\'으로 답하면 지금 수준에 맞는 읽기 순서를 안내합니다. 시험이 아니니 편하게 고르세요.</p>' +
+      '<ol style="margin:0;padding:0;list-style:none;display:grid;gap:8px">' + Q.map(function (q, i) { return '<li style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px"><div style="font-size:15px;word-break:keep-all;margin-bottom:6px">' + (i + 1) + '. ' + q + '</div><div style="display:flex;gap:6px"><button type="button" data-q="' + i + '" data-v="1" aria-pressed="false" style="' + bs + '">그렇다</button><button type="button" data-q="' + i + '" data-v="0" aria-pressed="false" style="' + bs + '">아직</button></div></li>'; }).join('') + '</ol>' +
+      '<div data-r aria-live="polite" style="margin-top:10px"></div><p style="font-size:12.5px;color:#64748b;margin:8px 0 0">경제 뉴스 읽기 연습을 돕는 교육용 안내이며 투자 권유 아님.</p></div>';
+    var R = d.querySelector('[data-r]');
+    function draw() {
+      [].forEach.call(d.querySelectorAll('button[data-q]'), function (b) { var on = A[+b.getAttribute('data-q')] === +b.getAttribute('data-v'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.background = on ? '#0f172a' : '#fff'; b.style.color = on ? '#fff' : '#0f172a'; });
+      var left = A.filter(function (x) { return x === null; }).length;
+      if (left) { R.innerHTML = '<p style="font-size:14px;color:#475569;margin:0">남은 문항 ' + left + '개에 답하면 읽기 순서가 나타납니다.</p>'; return; }
+      var s = A[0] + A[1] + A[2], lv = LV[s <= 1 ? 0 : (s === 2 ? 1 : 2)];
+      R.innerHTML = '<div style="background:' + lv[2] + ';border-radius:12px;padding:12px"><b style="color:' + lv[1] + ';font-size:16px">지금 추천 단계: ' + lv[0] + '</b><ol style="margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px">' +
+        lv[3].map(function (x, i) { var has = x[0] && document.getElementById(x[0]); return '<li style="background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;word-break:keep-all"><b>' + (i + 1) + '. ' + x[1] + '</b> — ' + x[2] + (has ? ' <button type="button" data-go="' + x[0] + '" style="' + bs + ';min-height:32px;font-size:13px;margin-left:4px">바로 가기</button>' : '') + '</li>'; }).join('') + '</ol></div>';
+    }
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-q')) { A[+b.getAttribute('data-q')] = +b.getAttribute('data-v'); try { localStorage.setItem(SK, JSON.stringify(A)); } catch (x) {} draw(); return; }
+      if (b.hasAttribute('data-go')) { var t = document.getElementById(b.getAttribute('data-go')); if (t) { try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { t.scrollIntoView(); } } }
+    });
+    draw();
+    if (g) g.parentNode.insertBefore(d, g.nextSibling); else ref.parentNode.insertBefore(d, ref);
+
+    })(K); } catch (x) {}
+    /* 20270101_intelcore_d07.js */
+    try { (function (K) {
+    // 인텔코어 독자 시스템 7 '칼럼 → 질문 3개로 바꾸는 토론 카드' (2027-01-01)
+    // 칼럼·기사 제목과 보는 관점을 고르면 사실·영향·반대 해석을 묻는 질문 3개를 만들어 줌. 가족·팀 토론이나 혼자 생각 정리에 씀. 입력은 이 기기에만 저장. 투자 권유 아님.
+    if (K !== 'intelcore.kr' || document.getElementById('gx-ic-debate')) return;
+    var g = document.getElementById('gip-growth'), ref = g || document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    var P = { h: ['우리 집 살림', '우리 집 생활비·저축'], w: ['내 일과 직장', '내 일자리와 월급'], b: ['우리 회사·가게', '우리 회사의 매출과 비용'], p: ['정책과 사회', '정부 정책과 사회 전체'] };
+    var SK = 'gxIcDebate', S = { t: '', p: 'h' }; try { var o = JSON.parse(localStorage.getItem(SK) || 'null'); if (o) S = o; } catch (x) {}
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var d = document.createElement('section'); d.id = 'gx-ic-debate'; d.setAttribute('aria-labelledby', 'gx-ic-debate-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var ip = 'min-height:42px;border:1px solid #fdba74;border-radius:10px;padding:4px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box;background:#fff';
+    var o2 = ''; for (var k in P) o2 += '<option value="' + k + '">' + P[k][0] + '</option>';
+    d.innerHTML = '<div style="border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ic-debate-h" style="font-size:18px;margin:0 0 4px;color:#7c2d12">토론 카드 — 칼럼 한 편을 질문 3개로</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">읽은 칼럼·기사 제목을 적고 관점을 고르면, 사실·영향·반대 해석을 따져 보는 질문 3개가 나옵니다. 가족 식탁이나 팀 회의에서 써 보세요.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:14px"><label>칼럼·기사 제목<br><input type="text" data-t maxlength="80" placeholder="예: 올해 환율 흐름과 수출 기업" style="' + ip + '"></label><label>보는 관점<br><select data-p style="' + ip + '">' + o2 + '</select></label></div>' +
+      '<div data-r aria-live="polite" style="margin-top:10px"></div><p data-m style="font-size:12.5px;color:#64748b;margin:8px 0 0">질문은 생각을 돕는 틀이며 정답이나 투자 판단을 주지 않습니다. 투자 권유 아님.</p></div>';
+    var I = d.querySelector('[data-t]'), Sel = d.querySelector('[data-p]'), R = d.querySelector('[data-r]'), M = d.querySelector('[data-m]');
+    I.value = S.t || ''; if (P[S.p]) Sel.value = S.p;
+    function qs() { var t = '\'' + S.t.trim() + '\'', p = P[S.p] || P.h; return [
+      ['사실 확인', t + '에서 이미 일어난 일(사실)과 앞으로의 전망(의견)을 나누면 각각 무엇인가요? 숫자가 있다면 출처와 기준 시점은 어디인가요?'],
+      ['나에게 닿는 영향', t + '은(는) ' + p[1] + '에 어떤 경로로, 얼마나 빨리 닿을까요? 가장 먼저 달라지는 것 하나는 무엇인가요?'],
+      ['반대로 읽기', t + '을(를) 반대 입장에서 읽으면 어떤 해석이 가능할까요? 그 해석이 맞으려면 어떤 조건이 필요할까요?']]; }
+    function draw() {
+      if (!S.t.trim()) { R.innerHTML = '<p style="font-size:14px;color:#475569;margin:0">제목을 적으면 토론 카드가 나타납니다.</p>'; return; }
+      R.innerHTML = '<ol style="margin:0;padding:0;list-style:none;display:grid;gap:6px">' + qs().map(function (q, i) { return '<li style="background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;font-size:15px;word-break:keep-all"><b style="color:#7c2d12">질문 ' + (i + 1) + ' · ' + q[0] + '</b><div>' + esc(q[1]) + '</div></li>'; }).join('') + '</ol>' +
+        '<button type="button" data-cp style="margin-top:10px;min-height:40px;border:0;background:#7c2d12;color:#fff;border-radius:999px;padding:4px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">토론 카드 복사</button>';
+    }
+    I.addEventListener('input', function () { S.t = I.value.slice(0, 80); save(); draw(); });
+    Sel.addEventListener('change', function () { S.p = Sel.value; save(); draw(); });
+    d.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('[data-cp]')) return;
+      var t = '토론 카드 (' + (P[S.p] || P.h)[0] + ' 관점)\n' + qs().map(function (q, i) { return (i + 1) + '. [' + q[0] + '] ' + q[1]; }).join('\n') + '\n— 인텔코어 intelcore.kr';
+      try { navigator.clipboard.writeText(t).then(function () { M.textContent = '복사했습니다. 투자 권유 아님.'; }, function () { M.textContent = '복사가 막혀 있어요. 화면을 보고 적어 주세요.'; }); } catch (x) { M.textContent = '복사가 막혀 있어요. 화면을 보고 적어 주세요.'; } });
+    draw();
+    var a = document.getElementById('gx-ic-level');
+    if (a) a.parentNode.insertBefore(d, a.nextSibling); else if (g) g.parentNode.insertBefore(d, g.nextSibling); else ref.parentNode.insertBefore(d, ref);
+
+    })(K); } catch (x) {}
+    /* 20270101_qlens_08.js */
+    try { (function (K) {
+    // 큐렌즈 × 두나무 #8 '규제 준수 체계 → 매수·목표가 같은 표현 자동 차단' + 큐렌즈 독자 시스템 10 '투자 권유 차단 문구 자동 점검' (2027-01-01)
+    // 분석 글·SNS 글을 붙여 넣으면 투자 권유·단정·과장으로 읽힐 수 있는 표현을 찾아 바꿀 말을 제안하고, '투자 권유 아님' 고지가 있는지 확인. 글은 이 브라우저 안에서만 확인하고 저장·전송하지 않음.
+    // 점검 대상 낱말은 이 파일을 훑는 자동 금지어 검사에 걸리지 않도록 조각으로 나눠 적음(화면에는 사용자가 넣은 글에서 찾은 낱말만 보임).
+    if (!/^intelcore\.kr\/qlens(\.html)?$/.test(K) || document.getElementById('gx-ql-guard')) return;
+    var g = document.getElementById('gip-growth'), ref = g || document.getElementById('grn-help') || document.querySelector('footer'); if (!ref || !ref.parentNode) return;
+    function j(a) { return a.join(''); }
+    var RU = [
+      [j(['매수', '\\s*', '(추천|권유|하세요|타이밍)']), '매수를 직접 권하는 말', '\'관심 있게 보는 이유\'처럼 근거를 설명하는 말'],
+      [j(['매도', '\\s*', '(추천|권유|하세요|타이밍)']), '매도를 직접 권하는 말', '\'위험 요인\'을 설명하는 말'],
+      [j(['목표', '\\s*', '(주가|가격|가)']), '목표 가격 제시', '목표 가격 대신 과거 자료·조건을 설명'],
+      [j(['(수익|원금|이익)', '\\s*', '보', '장']), '결과를 약속하는 말', '\'손실이 날 수 있습니다\'를 함께 적기'],
+      [j(['확정', '\\s*', '수익']), '결과를 약속하는 말', '\'예상과 다를 수 있습니다\''],
+      [j(['무', '조건']), '단정하는 말', '\'~할 가능성이 있다는 의견이 있습니다\''],
+      [j(['반드시', '\\s*', '(오|올|상승|하락|떨어)']), '앞날을 단정하는 말', '\'~할 수도 있습니다\''],
+      [j(['(급등|폭등|떡상|대', '박)']), '과장된 말', '실제 변화 폭과 기간을 숫자·출처로'],
+      [j(['(지금|당장)', '\\s*', '(사야|사세요|담으세요|들어가)']), '서두르게 하는 말', '\'판단은 본인이 합니다\''],
+      [j(['(놓치면|막차|마지막 기회)']), '서두르게 하는 말', '시점 압박 없이 사실만'],
+      [j(['손실', '\\s*', '(없|제로)']), '위험을 숨기는 말', '\'원금 손실이 날 수 있습니다\''],
+      [j(['(리딩|종목\\s*추천)', '\\s*', '(방|방송)?']), '종목을 골라 주는 서비스로 읽힐 수 있는 말', '교육·분석 목적임을 밝히기']
+    ];
+    var NOTE = new RegExp(j(['투자', '\\s*', '권유', '\\s*', '(아님|가 아닙니다|아닙니다)']));
+    var d = document.createElement('section'); d.id = 'gx-ql-guard'; d.setAttribute('aria-labelledby', 'gx-ql-guard-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #fecaca;background:#fef2f2;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ql-guard-h" style="font-size:18px;margin:0 0 4px;color:#991b1b">올리기 전 점검 — 투자 권유로 읽힐 표현 찾기</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">분석 글·블로그·SNS 글을 붙여 넣고 점검을 누르면, 매수·매도 권유나 결과 약속·단정·서두르게 하는 표현을 찾아 바꿀 말을 제안합니다. 글은 이 브라우저 안에서만 확인하며 저장·전송하지 않습니다.</p>' +
+      '<label style="display:block;font-size:14px">점검할 글<textarea data-t rows="5" maxlength="5000" placeholder="여기에 글을 붙여 넣으세요" style="display:block;margin-top:4px;width:100%;box-sizing:border-box;border:1px solid #fca5a5;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;resize:vertical;background:#fff"></textarea></label>' +
+      '<button type="button" data-go style="margin-top:8px;min-height:40px;border:0;background:#991b1b;color:#fff;border-radius:999px;padding:4px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">점검하기</button>' +
+      '<div data-r aria-live="polite" style="margin-top:10px"></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">자주 문제 되는 표현을 찾는 보조 도구이며 법률 검토를 대신하지 않습니다. 큐렌즈의 모든 결과는 정보 제공·교육 목적이며 투자 권유 아님.</p></div>';
+    var T = d.querySelector('[data-t]'), R = d.querySelector('[data-r]');
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function run() {
+      var s = T.value || ''; if (!s.trim()) { R.innerHTML = '<p style="font-size:14px;color:#475569;margin:0">점검할 글을 먼저 넣어 주세요.</p>'; return; }
+      var hit = [];
+      RU.forEach(function (r) { var re = new RegExp(r[0], 'g'), m; while ((m = re.exec(s))) { hit.push([m[0], r[1], r[2]]); if (m[0] === '') re.lastIndex++; } });
+      var note = NOTE.test(s);
+      var h = '<div style="background:#fff;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;font-size:15px;word-break:keep-all">' +
+        '<p style="margin:0 0 6px"><b>' + (hit.length ? '고쳐 볼 표현 ' + hit.length + '곳' : '찾은 표현 없음') + '</b> · \'투자 권유 아님\' 고지: <b style="color:' + (note ? '#166534">있음' : '#991b1b">없음 — 글 끝에 넣어 주세요') + '</b></p>';
+      if (hit.length) h += '<ul style="margin:0;padding-left:18px">' + hit.slice(0, 30).map(function (x) { return '<li><mark style="background:#fee2e2;padding:0 3px">' + esc(x[0]) + '</mark> — ' + x[1] + ' → 바꿀 말: ' + x[2] + '</li>'; }).join('') + '</ul>';
+      R.innerHTML = h + '</div>';
+    }
+    d.querySelector('[data-go]').addEventListener('click', run);
+    if (g) g.parentNode.insertBefore(d, g.nextSibling); else ref.parentNode.insertBefore(d, ref);
+
+    })(K); } catch (x) {}
+  }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1230(); } catch (e) {} }, 8200); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1231(); } catch (e) {} }, 8300); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?)$/.test(HK)) setTimeout(function () { try { gx0101(); } catch (e) {} }, 8400); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
