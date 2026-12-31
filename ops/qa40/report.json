@@ -10,16 +10,9 @@
   {
    "name": "GIP 슈퍼앱",
    "url": "https://www.gipax.kr/app/",
-   "pass": 99,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 67,
-     "name": "사이트 안 링크 열림(최대 40개)",
-     "ok": false,
-     "info": "['https://www.gipax.kr/cashflow/?from=gipapp']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "인텔코어",
@@ -519,10 +512,10 @@
    "fails": []
   }
  ],
- "at": "2026-12-31 12:04 KST",
+ "at": "2026-12-31 21:42 KST",
  "mode": "live",
- "pass": 7198,
+ "pass": 7199,
  "total": 7200,
- "fail": 2,
+ "fail": 1,
  "missing": []
 }
