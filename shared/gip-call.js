@@ -137,7 +137,9 @@
       if (D.getElementById('gip-portal-top') && D.getElementById('gip-portal-bottom')) clearInterval(t);
     }, 700);
   })();
-  (function goLoop() { var n = 0, t = setInterval(function () { n++; if (n > 40) return clearInterval(t); if (!KB) { load(function () {}); return; } if (grandOpen()) clearInterval(t); }, 800); })();
+  /* 맨 아래 띠라서 손님이 화면을 내리기 시작할 때 자료를 받는다(첫 화면을 가볍게) */
+  (function () { var on = 0; function goLoop() { if (on++) return; var n = 0, t = setInterval(function () { n++; if (n > 40) return clearInterval(t); if (!KB) { load(function () {}); return; } if (grandOpen()) clearInterval(t); }, 800); }
+    if (window.scrollY > 0) goLoop(); else window.addEventListener('scroll', goLoop, { once: true, passive: true }); })();
   // ── 말 → 홈 찾기 ──
   function norm(t) { return (t || '').toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function score(h, q) {
