@@ -1,5 +1,5 @@
 /* GIP 50개 홈 5단 시너지 연동 박스 (홈 앤 홈) — 2026-12-20
-   gipax.kr/growth 의 「50개 홈 상품 5단 원형 시너지 로드맵」과 「GIPAX 200 HOME」(50곳씩 4장, 2026-12-27 대표 지시)을 모든 홈 하단(소비자 안내 데스크 위)에 넣는다.
+   gipax.kr/growth 의 「50개 홈 상품 5단 원형 시너지 로드맵」과 「GIPAX ORBIT 200 HOME」(50곳씩 4장, 2026-12-27 대표 지시)을 모든 홈 하단(소비자 안내 데스크 위)에 넣는다.
    박스는 화면에 가까워질 때만 로드맵을 불러오고(페이지를 가볍게), 지금 보는 홈의 칸을 먼저 열어 보여 준다. */
 (function () {
   var D = document;
@@ -36,7 +36,7 @@
     var sec = D.createElement('section'); sec.id = 'gip-syn5'; sec.setAttribute('aria-labelledby', 'gip-syn5-t');
     var box = D.createElement('div'); box.className = 's5';
     var h = D.createElement('div'); h.className = 's5h';
-    var t = D.createElement('h2'); t.id = 'gip-syn5-t'; t.textContent = '50개 홈 5단 시너지 로드맵 · 홈 앤 홈 연결 지도 · GIPAX 200 HOME';
+    var t = D.createElement('h2'); t.id = 'gip-syn5-t'; t.textContent = '50개 홈 5단 시너지 로드맵 · 홈 앤 홈 연결 지도 · GIPAX ORBIT 200 HOME';
     var p = D.createElement('p'); p.textContent = '무료로 시작해 첫 구매 → 반복 이용 → 성장 구축 → 도약까지. 지금 보시는 홈의 칸이 먼저 열리고, 다음 단계에 맞는 다른 홈 상품으로 바로 이어집니다.';
     var a = D.createElement('a'); a.href = 'https://www.gipax.kr/growth/#road'; a.textContent = '전체 로드맵 크게 보기 →';
     h.appendChild(t); h.appendChild(p); h.appendChild(a);
@@ -48,8 +48,8 @@
         cap: '<b>연동 표기 안내</b> · 칸 하나 = 홈 하나의 한 단계 · 칸 색이 진할수록 그 단계 상품이 많음 · <b>칸을 누르면 그 홈의 그 상품으로 바로 이동</b>, 홈 이름을 누르면 그 홈으로 이동' },
       { id: 'link', t: '② 홈 앤 홈 연결 화살표 지도', src: 'https://www.gipax.kr/growth/link.html',
         cap: '<b>연동 표기 안내</b> · 안쪽 1단 관문 → 2단 무료 상품 → 3단 전환 → 4단 확장 → 5단 도약 · <b>금색 선 = 이 홈에서 다음 홈으로</b>, <b>파란 선 = 다른 홈에서 이 홈으로</b> · 원이 클수록 받는 연결이 많음' },
-      { id: 'h200', t: '③ GIPAX 200 HOME — 50개 홈씩 4장, 200개 홈 5단 원형 시너지 로드맵', src: 'https://www.gipax.kr/growth/home200.html',
-        cap: '<b>연동 표기 안내</b> · 원의 칸이나 이름을 누르면 <b>그 홈의 상품과 함께 쓰는 홈이 연결표로</b> 나옵니다 · 위의 1장~4장을 누르면 다른 50곳으로 바뀝니다 · <a href="https://www.gipax.kr/200/">지팍스 200홈에서 찾기</a>' }];
+      { id: 'h200', t: '③ GIPAX ORBIT 200 HOME — 50개 홈씩 4장, 200개 홈 5단 원형 시너지 로드맵', src: 'https://www.gipax.kr/growth/home200.html',
+        cap: '<b>연동 표기 안내</b> · 원의 칸이나 이름을 누르면 <b>그 홈의 상품과 함께 쓰는 홈이 연결표로</b> 나옵니다 · 위의 1장~4장을 누르면 다른 50곳으로 바뀝니다 · <a href="https://www.gipax.kr/200/">지팍스 오르빗 200홈에서 찾기</a>' }];
     PANES.forEach(function (x) {
       var pn = D.createElement('div'); pn.className = 'pane' + (x.id === 'h200' ? ' wide' : '');
       var pt = D.createElement('h3'); pt.className = 'pt'; pt.textContent = x.t;
@@ -67,7 +67,7 @@
       [].forEach.call(sec.querySelectorAll('.s5w[data-src]'), function (w) {
         var f = D.createElement('iframe'); f.setAttribute('data-k', w.getAttribute('data-k'));
         f.src = w.getAttribute('data-src') + '?u=' + encodeURIComponent(location.href.replace(/#.*$/, ''));
-        f.title = w.getAttribute('data-k') === 'road' ? '50개 홈 상품 5단 원형 시너지 로드맵' : w.getAttribute('data-k') === 'link' ? '홈 앤 홈 연결 화살표 지도' : 'GIPAX 200 HOME 5단 원형 시너지 로드맵'; f.loading = 'lazy';
+        f.title = w.getAttribute('data-k') === 'road' ? '50개 홈 상품 5단 원형 시너지 로드맵' : w.getAttribute('data-k') === 'link' ? '홈 앤 홈 연결 화살표 지도' : 'GIPAX ORBIT 200 HOME 5단 원형 시너지 로드맵'; f.loading = 'lazy';
         w.replaceWith(f);
       });
     }

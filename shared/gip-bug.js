@@ -49,7 +49,7 @@
     var b = D.createElement('div'); b.id = 'gip-legal'; b.setAttribute('role', 'note');
     b.style.cssText = 'box-sizing:border-box;max-width:1120px;margin:14px auto;padding:12px 16px;font:400 14px/1.7 "Noto Sans KR",system-ui,sans-serif;color:#334155;background:#fff;text-align:left;word-break:keep-all;overflow-wrap:anywhere';
     var A = function (u, x) { return '<a href="' + u + '" style="color:#0b3b8c;text-decoration:underline;display:inline-block;min-height:24px;margin-right:12px">' + x + '</a>'; };
-    b.innerHTML = (biz ? '' : '운영 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477. 상품 판매 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477, 통신판매업 신고번호 제2026-서울강남-07366호, 서울 강남구 봉은사로 317, 2층 2426호. ') + '대표전화 ' + A('tel:02-783-3114', '02-783-3114') + '<br>' + (pv ? '' : A('https://www.gipax.kr/#privacy', '개인정보처리방침')) + (tm ? '' : A('https://www.gipax.kr/#terms', '이용약관')) + (rf ? '' : A('https://www.gipax.kr/pay/#refund', '환불 안내')) + A('https://www.gipax.kr/', '지팍스 첫 화면');
+    b.innerHTML = (biz ? '' : '운영 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477. 상품 판매 지팍스(GIPAX), 대표 조광진, 사업자등록번호 882-01-04477, 통신판매업 신고번호 제2026-서울강남-07366호, 서울 강남구 봉은사로 317, 2층 2426호. ') + '대표전화 ' + A('tel:02-783-3114', '02-783-3114') + '<br>' + (pv ? '' : A('https://www.gipax.kr/#privacy', '개인정보처리방침')) + (tm ? '' : A('https://www.gipax.kr/#terms', '이용약관')) + (rf ? '' : A('https://www.gipax.kr/pay/#refund', '환불 안내')) + A('https://www.gipax.kr/', '지팍스 오르빗 첫 화면');
     var f = D.querySelectorAll('body > footer, footer'); f = f.length ? f[f.length - 1] : null;
     if (f && f.parentNode) f.parentNode.insertBefore(b, f.nextSibling); else D.body.appendChild(b);
   }
@@ -68,7 +68,7 @@
     if (n && D.querySelector('.grn[data-main]')) return setTimeout(function () { top1(n - 1); }, 1000);
     var a = D.createElement('a'); a.id = 'gip-top1'; a.href = 'https://www.gipax.kr/';
     a.style.cssText = 'display:block;box-sizing:border-box;width:100%;padding:10px 16px;background:#0b1f3a;color:#fff;font:500 15px/1.5 "Noto Sans KR",system-ui,sans-serif;text-align:center;text-decoration:none;word-break:keep-all;position:relative;z-index:1;margin:0 !important';
-    a.innerHTML = '중소기업 지원부터 일상생활에 필요한 <b style="color:#ffd23f">서식 + 양식 + 비법 + 민원 해결책</b>, GIPAX에 모두 모았다';
+    a.innerHTML = '중소기업 지원부터 일상생활에 필요한 <b style="color:#ffd23f">서식 + 양식 + 비법 + 민원 해결책</b>, <img src="https://www.gipax.kr/brand/orbit/mark-small-white.svg" alt="" width="26" height="26" style="display:inline-block;width:26px;height:26px;margin:-5px 5px -5px 1px;vertical-align:middle">GIPAX ORBIT에 모두 모았다';
     var up = function () { if (D.body.firstChild !== a) D.body.insertBefore(a, D.body.firstChild); }; up(); [1200, 3000, 6000].forEach(function (t) { setTimeout(up, t); });
   }
   var tp = function () { setTimeout(function () { top1(3); }, LITE ? 80 : 1600); }; D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', tp) : tp();

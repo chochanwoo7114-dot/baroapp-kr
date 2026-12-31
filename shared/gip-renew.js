@@ -372,7 +372,7 @@
   function topLine() {
     if (D.getElementById('grn-top1')) return; var b = D.querySelector('.grn[data-main]'); if (!b) return;
     var d = D.createElement('div'); d.id = 'grn-top1';
-    d.innerHTML = '<a href="https://www.gipax.kr/">중소기업 지원부터 일상생활에 필요한 <b>서식 + 양식 + 비법 + 민원 해결책</b>, GIPAX에 모두 모았다</a>';
+    d.innerHTML = '<a href="https://www.gipax.kr/">중소기업 지원부터 일상생활에 필요한 <b>서식 + 양식 + 비법 + 민원 해결책</b>, GIPAX ORBIT에 모두 모았다</a>';
     b.insertBefore(d, b.firstChild);
   }
   function run() { try { clean(); } catch (e) {} try { css(); group(); topLine(); } catch (e) {} try { bottom(); bookLast(); spacing(); } catch (e) {} }
