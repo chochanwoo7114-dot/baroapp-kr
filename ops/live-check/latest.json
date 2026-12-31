@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01 06:13 KST",
+ "checkedAt": "2027-01-01 07:16 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -578,8 +578,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "6fa3bab51db1",
-    "live": "6fa3bab51db1"
+    "raw": "661f4a125dc6",
+    "live": "661f4a125dc6"
    },
    "views": [
     {
@@ -866,8 +866,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "02dfa0b9fe92",
-    "live": "02dfa0b9fe92"
+    "raw": "c0944ef2a393",
+    "live": "c0944ef2a393"
    },
    "views": [
     {
@@ -914,8 +914,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "a72e85167f52",
-    "live": "a72e85167f52"
+    "raw": "9246b4d79053",
+    "live": "9246b4d79053"
    },
    "views": [
     {
@@ -1010,8 +1010,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "81435f84fa3d",
-    "live": "81435f84fa3d"
+    "raw": "3e8ca37f2ad5",
+    "live": "3e8ca37f2ad5"
    },
    "views": [
     {
