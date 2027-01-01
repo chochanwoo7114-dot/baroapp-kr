@@ -23,7 +23,7 @@ header h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,40px)}header p{margin:0 auto
 <meta property="og:locale" content="ko_KR">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="https://www.gipax.kr/icon-192.png?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"매일 웃음 한 컷 — 강아지·고양이 쇼츠 | 바로앱 BARO APP","description":"매일 새로 올라오는 강아지·고양이 웃음 쇼츠. 자유 이용 허락 영상만 골라 세로 쇼츠로 다듬고 출처를 밝힙니다.","url":"https://baroapp.kr/pets/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점","url":"https://baroapp.kr/"},"publisher":{"@type":"Organization","name":"지팍스(GIPAX)","telephone":"+82-2-783-3114","@id":"https://www.gipax.kr/#org","url":"https://www.gipax.kr/","alternateName":["지팍스","GIPAX","지팍스 오르빗","GIPAX ORBIT"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점","item":"https://baroapp.kr/"},{"@type":"ListItem","position":2,"name":"매일 웃음 한 컷 — 강아지·고양이 쇼츠","item":"https://baroapp.kr/pets/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"매일 웃음 한 컷 — 강아지·고양이 쇼츠 | 바로앱 BARO APP","description":"매일 새로 올라오는 강아지·고양이 웃음 쇼츠. 자유 이용 허락 영상만 골라 세로 쇼츠로 다듬고 출처를 밝힙니다.","url":"https://baroapp.kr/pets/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점","url":"https://baroapp.kr/"},"publisher":{"@type":"Organization","name":"지팍스(GIPAX)","telephone":"+82-2-783-3114","@id":"https://www.gipax.kr/#org","url":"https://www.gipax.kr/","alternateName":["지팍스","GIPAX","지팍스 오르빗","GIPAX ORBIT"],"legalName":"국회일보사"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BARO APP 바로앱 — 설치 없이 바로 쓰는 검증된 앱 백화점","item":"https://baroapp.kr/"},{"@type":"ListItem","position":2,"name":"매일 웃음 한 컷 — 강아지·고양이 쇼츠","item":"https://baroapp.kr/pets/"}]}]}</script>
 <link rel="icon" href="https://baroapp.kr/favicon.ico">
 <meta name="theme-color" content="#0b1f3a">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -31,7 +31,7 @@ header h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,40px)}header p{margin:0 auto
 </head><body><a class="gip-skip" href="#g">본문 바로가기</a>
 <header><h1>🐶 매일 웃음 한 컷 🐱</h1><p>강아지·고양이 웃음 쇼츠가 매일 새로 올라옵니다. 출처가 분명한 자유 이용 허락 영상만 골라 세로 쇼츠로 다듬었습니다.</p></header>
 <main class="g" id="g"><p class="empty">쇼츠를 불러오는 중…</p></main>
-<p class="note">영상 출처: Wikimedia Commons의 퍼블릭 도메인·CC0·CC BY·CC BY-SA 영상(각 영상에 촬영자와 라이선스 표기). 원작자 요청 시 즉시 내립니다 · 문의 news@dailypress.co.kr · 운영 지팍스(GIPAX)</p>
+<p class="note">영상 출처: Wikimedia Commons의 퍼블릭 도메인·CC0·CC BY·CC BY-SA 영상(각 영상에 촬영자와 라이선스 표기). 원작자 요청 시 즉시 내립니다 · 문의 news@dailypress.co.kr · 운영 국회일보사</p>
 <script>
 fetch('index.json?'+Date.now()).then(r=>r.json()).then(d=>{const g=document.getElementById('g');if(!d.items||!d.items.length){g.innerHTML='<p class="empty">첫 쇼츠를 만들고 있습니다. 내일 다시 와 주세요!</p>';return;}
 g.innerHTML=d.items.map(i=>`<article class="c"><video src="${i.file}" controls playsinline preload="metadata" muted loop></video><div><b>${i.hook}</b>${i.at}<small>영상: <a href="${i.src.page}" target="_blank" rel="noopener">${i.src.artist}</a> · ${i.src.license}</small></div></article>`).join('');}).catch(()=>{document.getElementById('g').innerHTML='<p class="empty">잠시 후 다시 시도해 주세요.</p>';});
