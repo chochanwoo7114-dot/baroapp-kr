@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01 10:20 KST",
+ "checkedAt": "2027-01-01 10:56 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -10,8 +10,8 @@
     "status": "same",
     "repo": "globalinvestpartner-com",
     "path": "index.html",
-    "raw": "bdd7c30fe6e6",
-    "live": "bdd7c30fe6e6"
+    "raw": "3fca621f290c",
+    "live": "3fca621f290c"
    },
    "views": [
     {
@@ -102,8 +102,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "index.html",
-    "raw": "19afd5911362",
-    "live": "19afd5911362"
+    "raw": "31ffc4836073",
+    "live": "31ffc4836073"
    },
    "views": [
     {
@@ -150,8 +150,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "qlens.html",
-    "raw": "1e402dbe4ae3",
-    "live": "1e402dbe4ae3"
+    "raw": "8d24178050b2",
+    "live": "8d24178050b2"
    },
    "views": [
     {
@@ -198,8 +198,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "cb77f33da1bb",
-    "live": "cb77f33da1bb"
+    "raw": "05ea3997190c",
+    "live": "05ea3997190c"
    },
    "views": [
     {
@@ -246,8 +246,8 @@
     "status": "same",
     "repo": "newsengineai-com",
     "path": "index.html",
-    "raw": "f0732c7f00a1",
-    "live": "f0732c7f00a1"
+    "raw": "c6d80e3a9699",
+    "live": "c6d80e3a9699"
    },
    "views": [
     {
@@ -294,8 +294,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "cb77f33da1bb",
-    "live": "cb77f33da1bb"
+    "raw": "05ea3997190c",
+    "live": "05ea3997190c"
    },
    "views": [
     {
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "6ad646591519",
-    "live": "6ad646591519"
+    "raw": "69d6ccbb318b",
+    "live": "69d6ccbb318b"
    },
    "views": [
     {
@@ -434,8 +434,8 @@
     "status": "same",
     "repo": "kidsmoneyai-kr",
     "path": "index.html",
-    "raw": "e1c38d2f6db4",
-    "live": "e1c38d2f6db4"
+    "raw": "f718a6db3b12",
+    "live": "f718a6db3b12"
    },
    "views": [
     {
@@ -482,8 +482,8 @@
     "status": "same",
     "repo": "bojo24",
     "path": "index.html",
-    "raw": "07a37cd3d19f",
-    "live": "07a37cd3d19f"
+    "raw": "0715925e4f36",
+    "live": "0715925e4f36"
    },
    "views": [
     {
@@ -530,8 +530,8 @@
     "status": "same",
     "repo": "policyfund-co-kr",
     "path": "index.html",
-    "raw": "00970e0e63ac",
-    "live": "00970e0e63ac"
+    "raw": "8729caa0e380",
+    "live": "8729caa0e380"
    },
    "views": [
     {
@@ -578,8 +578,8 @@
     "status": "same",
     "repo": "intelcore-kr",
     "path": "solo/index.html",
-    "raw": "661f4a125dc6",
-    "live": "661f4a125dc6"
+    "raw": "28dcd4826f90",
+    "live": "28dcd4826f90"
    },
    "views": [
     {
@@ -626,8 +626,8 @@
     "status": "same",
     "repo": "bizauto-co-kr",
     "path": "index.html",
-    "raw": "9428183308ac",
-    "live": "9428183308ac"
+    "raw": "33c26aaecf39",
+    "live": "33c26aaecf39"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "336f41d2a9c8",
-    "live": "336f41d2a9c8"
+    "raw": "c56bc3aa142e",
+    "live": "c56bc3aa142e"
    },
    "views": [
     {
@@ -722,8 +722,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "8a69afe96f62",
-    "live": "8a69afe96f62"
+    "raw": "9f40c0683769",
+    "live": "9f40c0683769"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "0b085f3b3912",
-    "live": "0b085f3b3912"
+    "raw": "4232c36fa2d8",
+    "live": "4232c36fa2d8"
    },
    "views": [
     {
@@ -818,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "dbc7b7c5552f",
-    "live": "dbc7b7c5552f"
+    "raw": "9b6b90c4393f",
+    "live": "9b6b90c4393f"
    },
    "views": [
     {
@@ -866,8 +866,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "c0944ef2a393",
-    "live": "c0944ef2a393"
+    "raw": "835f439dfb71",
+    "live": "835f439dfb71"
    },
    "views": [
     {
@@ -914,8 +914,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "8679274f8091",
-    "live": "8679274f8091"
+    "raw": "6c2a2af2efcc",
+    "live": "6c2a2af2efcc"
    },
    "views": [
     {
@@ -962,8 +962,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "8dd272e7a12d",
-    "live": "8dd272e7a12d"
+    "raw": "176e59500e91",
+    "live": "176e59500e91"
    },
    "views": [
     {
@@ -1010,8 +1010,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "3e8ca37f2ad5",
-    "live": "3e8ca37f2ad5"
+    "raw": "2cb0b0255bba",
+    "live": "2cb0b0255bba"
    },
    "views": [
     {
@@ -1058,8 +1058,8 @@
     "status": "same",
     "repo": "matgimai-com",
     "path": "index.html",
-    "raw": "9f1599e0076d",
-    "live": "9f1599e0076d"
+    "raw": "dc5eaadb0e17",
+    "live": "dc5eaadb0e17"
    },
    "views": [
     {
@@ -1106,8 +1106,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "8cff3f455b45",
-    "live": "8cff3f455b45"
+    "raw": "0dcd0f9be3f0",
+    "live": "0dcd0f9be3f0"
    },
    "views": [
     {
@@ -1198,8 +1198,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kwave/index.html",
-    "raw": "f2dc17a86046",
-    "live": "f2dc17a86046"
+    "raw": "3097e6aa22ba",
+    "live": "3097e6aa22ba"
    },
    "views": [
     {
@@ -2214,8 +2214,8 @@
     "status": "same",
     "repo": "fingame-kr",
     "path": "index.html",
-    "raw": "ed3757d3e4b1",
-    "live": "ed3757d3e4b1"
+    "raw": "955ec39857a7",
+    "live": "955ec39857a7"
    },
    "views": [
     {
