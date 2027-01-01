@@ -37,6 +37,7 @@
 <script>
 (function(){function $(i){return document.getElementById(i)}window.$=$;
 function calc(){var L=BARO.num($('L').value),i=BARO.num($('r').value)/100/12,g=Math.round(BARO.num($('g').value)*12),n=Math.round(BARO.num($('n').value)*12),pp=$('ty').value==='p',o=$('out');
+if(g>600||n>600){o.innerHTML='거치 기간과 분할상환 기간은 각각 50년까지 넣을 수 있습니다.';window._r='';return;}
 if(L<=0||n<=0){o.innerHTML='대출금과 분할상환 기간을 넣어 주세요.';window._r='';return;}
 var gi=L*i,yr={},bal=L,ti=gi*g,first=0,last=0,A=i?L*i/(1-Math.pow(1+i,-n)):L/n;
 for(var k=1;k<=g;k++){var y=Math.ceil(k/12);yr[y]=(yr[y]||[0,0]);yr[y][1]+=gi;}

@@ -183,7 +183,7 @@ function renderList(){
   $('plTitle').textContent=S.playlist?('🎧 '+S.playlist):'';
   $('songs').innerHTML=S.songs.map(function(s,i){return '<article class="song" data-i="'+i+'"><div class="hd"><b>'+String(i+1).padStart(2,'0')+'</b><span class="tag '+s.genre+'">'+LBL[s.genre]+'</span><input aria-label="곡 제목" data-k="title" value="'+esc(s.title)+'"><button class="btn sm" data-act="one">만들기</button><button class="btn ghost sm" data-act="wav" disabled>WAV</button></div>'+
   '<div class="meta"><select data-k="genre" aria-label="장르">'+ORDER.map(function(g){return'<option value="'+g+'"'+(g===s.genre?' selected':'')+'>'+LBL[g]+'</option>'}).join('')+'</select><input data-k="bpm" type="number" min="50" max="200" value="'+s.bpm+'" aria-label="빠르기(BPM)"><input data-k="key" value="'+esc(s.key)+'" aria-label="조"><input data-k="progression" value="'+esc(s.progression.join(' '))+'" aria-label="코드 진행"></div>'+
-  '<details><summary>가사 (직접 고치면 사람 기여로 기록)</summary><textarea data-k="lyrics" aria-label="가사">'+esc(s.lyrics)+'</textarea></details>'+
+  '<details><summary style="padding:8px 0">가사 (직접 고치면 사람 기여로 기록)</summary><textarea data-k="lyrics" aria-label="가사">'+esc(s.lyrics)+'</textarea></details>'+
   '<div class="hm"><input data-k="human" placeholder="사람이 한 일: 예) 후렴 4줄 직접 작사, 코드 진행 선택" value="'+esc(s.human)+'" aria-label="사람 기여"></div>'+
   (s.style_prompt?'<div class="sp"><b>보컬 생성용 스타일 프롬프트</b> '+esc(s.style_prompt)+' <a href="#" data-act="cp">복사</a></div>':'')+
   '<audio controls preload="none" hidden></audio></article>'}).join('');
@@ -191,7 +191,7 @@ function renderList(){
 $('songs').addEventListener('change',function(e){
   var el=e.target,k=el.dataset.k;if(!k)return;var i=+el.closest('.song').dataset.i,s=S.songs[i];
   if(k==='progression')s.progression=el.value.split(/[\s,-]+/).filter(Boolean);
-  else if(k==='bpm')s.bpm=parseInt(el.value,10)||s.bpm;
+  else if(k==='bpm'){s.bpm=Math.max(50,Math.min(200,parseInt(el.value,10)||s.bpm));el.value=s.bpm;}
   else s[k]=el.value;
   if(k==='lyrics'&&s.lyrics!==s._orig){s.log.push(stamp()+' 가사 직접 수정(사람)');}
   if(k==='title')s.log.push(stamp()+' 제목 직접 결정(사람)');
