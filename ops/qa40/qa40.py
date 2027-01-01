@@ -146,6 +146,9 @@ def check_home(br, name, url, pnames, PIDS, R40):
         pg.wait_for_timeout(1500)
         try: pg.mouse.wheel(0, 3000); pg.wait_for_timeout(600); pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(400)
         except Exception: pass
+        # 그랜드 오픈 띠는 첫 화면을 가볍게 하려고 화면을 내린 뒤에 자료를 받아 나온다(2027-01-01). 내린 뒤 나올 때까지 최대 12초 기다린다. 끝내 안 나오면 그대로 실패
+        try: pg.wait_for_selector('#gip-go', state='attached', timeout=12000)
+        except Exception: pass
         if LOCAL: pg.evaluate('h=>{window.__qaLocal=1;window.__qaHosts=h}', list(HOSTS))
         try: P = pg.evaluate(JS_PROBE)
         except Exception as e: P = {}; errs.append('probe: ' + str(e)[:100])
