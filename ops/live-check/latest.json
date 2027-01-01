@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01 10:56 KST",
+ "checkedAt": "2027-01-01 16:17 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -914,8 +914,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "6c2a2af2efcc",
-    "live": "6c2a2af2efcc"
+    "raw": "af30fb6c18c9",
+    "live": "af30fb6c18c9"
    },
    "views": [
     {
