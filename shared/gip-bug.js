@@ -25,6 +25,8 @@
   var EMB = window.top !== window.self && (/\bframe\b/.test(SET) || /\bembed\b/.test(SET) && /[?&]embed=1(&|$)/.test(location.search)), GUARD = /\bguard\b/.test(SET) || EMB;
   if (GUARD) window.__gipBr = window.__gipCr = 1;
   if (/\bnopop\b/.test(SET)) window.__gipBr = 1;
+  /* ⑥ 런칭 기념 무료와 계좌이체 표시 (2027-01-01) */
+  if (!EMB) (function () { var s = D.createElement('script'); s.src = 'https://www.gipax.kr/pay/launch.js?v=1'; s.async = true; (D.head || D.documentElement).appendChild(s); })();
   var OURS = /^(?:[\w-]+\.)*(?:gipax\.kr|baroapp\.kr|matgimai\.com|intelcore\.kr|globalinvestpartner\.com|bizauto\.co\.kr|policyfund\.co\.kr|bojo24\.co\.kr|newsengineai\.com|kidsmoneyai\.com|gipguard\.kr|fingame\.kr|ceo100portal\.(?:com|kr)|hellolaw\.kr|chochanwoo7114-dot\.github\.io|claude\.ai|claudeusercontent\.com|localhost)$/;
   var KNOWN = /^(?:[\w-]+\.)*(?:googletagmanager\.com|google-analytics\.com|googleapis\.com|gstatic\.com|google\.com|google\.co\.kr|googlesyndication\.com|doubleclick\.net|jsdelivr\.net|cloudflare\.com|unpkg\.com|tosspayments\.com|youtube(?:-nocookie)?\.com|ytimg\.com|coupang\.com|coupangcdn\.com|kakaocdn\.net|kakao\.com|daumcdn\.net|elevenlabs\.io)$/;
   function odd(n) { if (!n || n.tagName !== 'SCRIPT' && n.tagName !== 'IFRAME' || !n.src) return; try { var u = new URL(n.src, location.href); if (/^https?:$/.test(u.protocol) && !OURS.test(u.hostname) && !KNOWN.test(u.hostname)) ev('foreign', u.hostname, 0); } catch (e) {} }
