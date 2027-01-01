@@ -1,0 +1,23 @@
+[장면 1] 새해 달력을 든 채 길게 늘어진 자동이체 목록을 보며 걱정하는 막대 인간
+PROMPT: stick figure holding a new year calendar, looking at a long list of automatic payments with a worried face, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 2] 카드에서 매달 똑똑 떨어지는 동전과 그것을 가리키는 막대 인간
+PROMPT: coins dripping steadily from a bank card into a bucket every month, stick figure pointing at the drip, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 3] 큰 요금 고지서와 작은 데이터 사용 막대를 나란히 비교하는 막대 인간
+PROMPT: stick figure comparing a big phone plan bill with a small data usage bar, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 4] 여러 보험 증권을 나란히 펼쳐 겹치는 줄에 표시하는 막대 인간
+PROMPT: stick figure laying out several insurance papers side by side with overlapping highlighted lines, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 5] 한 달에 동그라미 친 달력에서 깜짝 상자처럼 튀어나오는 청구서
+PROMPT: calendar with one month circled, a surprise bill popping out like a jack-in-the-box, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 6] 막대 인간이 자는 사이 열린 창문으로 조용히 날아가는 돈
+PROMPT: money quietly flying out of an open window while the stick figure sleeps, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 7] 꼭 필요·다시 볼 것 두 병에 이체 내역을 나눠 넣는 막대 인간
+PROMPT: two jars labeled must-keep and review again, stick figure sorting payment slips, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical
+
+[장면 8] 짧은 목록을 들고 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고
+PROMPT: happy stick figure waving with a short checklist, next episode sign, minimal hand-drawn doodle, black marker stick figure with round white head, plain off-white paper background, one yellow accent color, thick wobbly lines, lots of empty space, no text, 9:16 vertical

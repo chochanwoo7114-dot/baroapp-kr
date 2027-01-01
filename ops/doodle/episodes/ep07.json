@@ -1,0 +1,73 @@
+{
+ "no": 7,
+ "title": "새해 고정비, 작년 그대로 나가고 있나요? 점검할 곳 3가지",
+ "thumb": [
+  "새해 고정비",
+  "작년 그대로?"
+ ],
+ "thumb_sub": "월급·생활 돈",
+ "who": "새해에 돈 관리를 새로 시작하고 싶은 20~40대 직장인, 매달 자동으로 빠지는 돈이 정확히 얼마인지 모르는 사람",
+ "why": "\"새해인데 나가는 돈은 작년 그대로?\" 공감 + 한 번 손보면 일 년 내내 줄어드는 곳 3가지와 오늘 할 일 하나",
+ "jar_labels": [
+  "① 꼭 필요",
+  "② 다시 볼 것"
+ ],
+ "scenes_full": [
+  {
+   "kind": "hook",
+   "label": "새해 고정비 점검",
+   "line": "새해가 됐는데, 매달 나가는 돈은 작년 그대로인가요? 한 번 손보면 일 년이 가벼워지는 곳, 딱 3가지입니다.",
+   "prompt_en": "stick figure holding a new year calendar, looking at a long list of automatic payments with a worried face",
+   "prompt_ko": "새해 달력을 든 채 길게 늘어진 자동이체 목록을 보며 걱정하는 막대 인간"
+  },
+  {
+   "kind": "sub",
+   "label": "가만있어도 나가는 돈",
+   "line": "고정비는 내가 아무것도 안 해도 매달 빠져나가는 돈입니다. 그래서 한 번 줄이면 그 효과가 달마다 쌓여요.",
+   "prompt_en": "coins dripping steadily from a bank card into a bucket every month, stick figure pointing at the drip",
+   "prompt_ko": "카드에서 매달 똑똑 떨어지는 동전과 그것을 가리키는 막대 인간"
+  },
+  {
+   "kind": "sub2",
+   "label": "① 휴대폰 요금제·약정",
+   "line": "첫째, 휴대폰 요금제. 약정이 끝났는데 같은 요금을 내고 있지 않은지, 실제 쓰는 데이터와 맞는지 보세요.",
+   "prompt_en": "stick figure comparing a big phone plan bill with a small data usage bar",
+   "prompt_ko": "큰 요금 고지서와 작은 데이터 사용 막대를 나란히 비교하는 막대 인간"
+  },
+  {
+   "kind": "list",
+   "label": "② 보험 보장 겹침",
+   "line": "둘째, 보험. 같은 보장이 여러 상품에 겹쳐 있을 수 있습니다. 해지부터 하지 말고 보장 내용을 먼저 확인하세요.",
+   "prompt_en": "stick figure laying out several insurance papers side by side with overlapping highlighted lines",
+   "prompt_ko": "여러 보험 증권을 나란히 펼쳐 겹치는 줄에 표시하는 막대 인간"
+  },
+  {
+   "kind": "cal",
+   "label": "③ 연회비, 자동 갱신",
+   "line": "셋째, 일 년에 한 번 빠지는 돈. 카드 연회비와 멤버십 자동 갱신은 잊고 있다가 갑자기 청구됩니다.",
+   "prompt_en": "calendar with one month circled, a surprise bill popping out like a jack-in-the-box",
+   "prompt_ko": "한 달에 동그라미 친 달력에서 깜짝 상자처럼 튀어나오는 청구서"
+  },
+  {
+   "kind": "fly",
+   "label": "모르면 계속 나간다",
+   "line": "이 돈들은 알림 없이 조용히 빠져나갑니다. 모르고 두면 올해도 작년처럼 그대로 날아가요.",
+   "prompt_en": "money quietly flying out of an open window while the stick figure sleeps",
+   "prompt_ko": "막대 인간이 자는 사이 열린 창문으로 조용히 날아가는 돈"
+  },
+  {
+   "kind": "jars",
+   "label": "두 칸으로 나누기",
+   "line": "자동이체 목록을 꺼내 꼭 필요한 것과 다시 볼 것, 두 칸으로 나눠 보세요. 손볼 곳이 바로 보입니다.",
+   "prompt_en": "two jars labeled must-keep and review again, stick figure sorting payment slips",
+   "prompt_ko": "꼭 필요·다시 볼 것 두 병에 이체 내역을 나눠 넣는 막대 인간"
+  },
+  {
+   "kind": "end",
+   "label": "오늘 할 일: 자동이체",
+   "line": "오늘은 하나만 해 보세요. 통장 자동이체 목록 열어 보기. 다음 편은 사장님 편, 외상값 제때 받는 법. 더 자세한 기사는 데일리머니 닷컴에서 확인하세요.",
+   "prompt_en": "happy stick figure waving with a short checklist, next episode sign",
+   "prompt_ko": "짧은 목록을 들고 활짝 웃으며 손 흔드는 막대 인간과 다음 편 예고"
+  }
+ ]
+}
