@@ -1,47 +1,47 @@
 {
- "at": "2027-01-01 11:57",
+ "at": "2027-01-02 05:11",
  "repo": "chochanwoo7114-dot/baroapp-kr",
  "items": [
   {
    "name": "GIP AI 홍보 핑 (IndexNow)",
    "file": "gip-ai-ping.yml",
-   "last": "12/31 12:44",
+   "last": "01/01 12:51",
    "state": "정상"
   },
   {
    "name": "GIP 카드뉴스 공장 (데일리머니·경제투데이 → 카드 6장 → 인스타·스레드)",
    "file": "gip-cardnews.yml",
-   "last": "01/01 11:36",
+   "last": "01/02 02:15",
    "state": "정상"
   },
   {
    "name": "자동 복구 — 고장 난 화면을 마지막 정상본으로",
    "file": "gip-heal.yml",
-   "last": "01/01 10:34",
+   "last": "01/02 04:45",
    "state": "정상"
   },
   {
    "name": "GIP 라이브 크로스체크",
    "file": "gip-live-check.yml",
-   "last": "01/01 10:34",
+   "last": "01/02 01:55",
    "state": "정상"
   },
   {
    "name": "GIP 반려동물 쇼츠 자동 제작",
    "file": "gip-petshorts.yml",
-   "last": "12/31 16:23",
+   "last": "01/01 16:39",
    "state": "정상"
   },
   {
    "name": "GIP 판매 엔진 (쿠팡·Threads·Instagram·카톡 딜 페이지)",
    "file": "gip-sales-engine.yml",
-   "last": "01/01 03:02",
+   "last": "01/02 03:26",
    "state": "정상"
   },
   {
    "name": "qa40",
    "file": "qa40.yml",
-   "last": "01/01 03:14",
+   "last": "01/02 03:33",
    "state": "정상"
   }
  ],
