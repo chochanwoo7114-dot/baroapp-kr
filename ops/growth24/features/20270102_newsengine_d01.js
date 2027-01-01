@@ -4,7 +4,7 @@
     if (K !== 'newsengineai.com' || document.getElementById('gx-ne-desk')) return;
     var at = document.getElementById('gx-ne-iv') || document.getElementById('gx-ne-q7') || document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at || !at.parentNode) return;
     function j(a) { return a.join(''); }
-    var HYPE = new RegExp(j(['(최', '고|최', '초|유', '일한|업계 ', '1위|국내 ', '최대|세계 ', '최초|획기적|혁신적인|독보적|압도적|완벽한|보', '장)']), 'g');
+    var HYPE = new RegExp(j(['(최', '고|최', '초|유', '일한|업계 ', '1', '위|국내 ', '최대|세계 ', '최', '초|획기적|혁신적인|독보적|압도적|완벽한|보', '장)']), 'g');
     var SRC = /(따르면|기준|조사|집계|자료|출처|발표|통계|에 의하면)/;
     var NUM = /[0-9][0-9,.]*\s*(%|퍼센트|억|만|천|명|개|곳|배|건|원|달러|년)/;
     var d = document.createElement('section'); d.id = 'gx-ne-desk'; d.setAttribute('aria-labelledby', 'gx-ne-desk-h');
