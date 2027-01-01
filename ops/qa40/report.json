@@ -10,9 +10,16 @@
   {
    "name": "GIP 슈퍼앱",
    "url": "https://www.gipax.kr/app/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "인텔코어",
@@ -80,9 +87,22 @@
   {
    "name": "보조24",
    "url": "https://bojo24.co.kr/",
-   "pass": 100,
+   "pass": 98,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 77,
+     "name": "상품명 1개 이상 화면 표시",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "정책자금",
@@ -171,9 +191,22 @@
   {
    "name": "GIP 보안관",
    "url": "https://gipguard.kr/",
-   "pass": 100,
+   "pass": 98,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": 77,
+     "name": "상품명 1개 이상 화면 표시",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "AI 웹스튜디오",
@@ -234,44 +267,86 @@
   {
    "name": "창업 도전실",
    "url": "https://www.gipax.kr/challenge/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "100년 브랜드 공방",
    "url": "https://www.gipax.kr/brand100/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "잠든 땅 연금",
    "url": "https://www.gipax.kr/landpension/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "부실채권 바로 알기",
    "url": "https://www.gipax.kr/npl/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "경공매 최저가 내비",
    "url": "https://www.gipax.kr/auction/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "땅 개발 소식 확인소",
    "url": "https://www.gipax.kr/landplan/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "안전도움",
@@ -339,135 +414,268 @@
   {
    "name": "부모님 안심",
    "url": "https://www.gipax.kr/ansim/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "마무리 준비 창구",
    "url": "https://www.gipax.kr/ending/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "시니어 이음",
    "url": "https://www.gipax.kr/senior/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "시니어 친구 찾기",
    "url": "https://www.gipax.kr/friends/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "경력 이음",
    "url": "https://www.gipax.kr/seniorpro/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "시니어 배움터",
    "url": "https://www.gipax.kr/baeum/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "집 고쳐 살기",
    "url": "https://www.gipax.kr/safehome/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "돌봄 가족 지원",
    "url": "https://www.gipax.kr/carer/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "일하며 돌봄",
    "url": "https://www.gipax.kr/workcare/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "돌봄센터 도우미",
    "url": "https://www.gipax.kr/carecenter/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "기준지킴",
    "url": "https://www.gipax.kr/rulekeep/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "공공 AI 이음",
    "url": "https://www.gipax.kr/govai/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "빈집 이음",
    "url": "https://www.gipax.kr/binjip/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "입주 점검 도우미",
    "url": "https://www.gipax.kr/precheck/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "상가 공실 해소",
    "url": "https://www.gipax.kr/vacancy/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "임대인 장부",
    "url": "https://www.gipax.kr/landlord/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "전세 안심 점검",
    "url": "https://www.gipax.kr/jeonse/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "빚 길잡이",
    "url": "https://bojo24.co.kr/debt/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "다시 일터",
    "url": "https://www.gipax.kr/rejob/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   },
   {
    "name": "사회보장 다풀어",
@@ -507,15 +715,22 @@
   {
    "name": "중소기업 지원 포털",
    "url": "https://ceo100portal.kr/",
-   "pass": 100,
+   "pass": 99,
    "total": 100,
-   "fails": []
+   "fails": [
+    {
+     "n": 57,
+     "name": "그랜드 오픈 띠",
+     "ok": false,
+     "info": ""
+    }
+   ]
   }
  ],
- "at": "2027-01-01 03:14 KST",
+ "at": "2027-01-01 12:14 KST",
  "mode": "live",
- "pass": 7199,
+ "pass": 7168,
  "total": 7200,
- "fail": 1,
+ "fail": 32,
  "missing": []
 }
