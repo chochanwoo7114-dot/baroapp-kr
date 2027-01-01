@@ -1,8 +1,8 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2027-01-02 07:19 KST
+- 점검 시각: 2027-01-02 08:33 KST
 - 공통 레이어: v1.43
-- 통과: **49 / 49**
+- 통과: **48 / 49**
 
 | 사이트 | 결과 | 라이브 대조 | 문제 |
 |---|---|---|---|
@@ -30,7 +30,7 @@
 | https://www.gipax.kr/dub | ✅ | same | - |
 | https://matgimai.com/ | ✅ | same | - |
 | https://gipguard.kr/ | ✅ | same | - |
-| https://bizauto.co.kr/#webmall | ✅ | skip | - |
+| https://bizauto.co.kr/#webmall | ❌ | skip | 메뉴 1/40 문제: GIP 지주 (https://globalinvestpartner.com/) — 열리지 않음 |
 | https://www.gipax.kr/kwave/ | ✅ | same | - |
 | https://www.gipax.kr/hellawyer/ | ✅ | skip | - |
 | https://www.gipax.kr/tax/ | ✅ | skip | - |

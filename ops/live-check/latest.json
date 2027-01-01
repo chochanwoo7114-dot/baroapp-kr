@@ -1,7 +1,7 @@
 {
- "checkedAt": "2027-01-02 07:19 KST",
+ "checkedAt": "2027-01-02 08:33 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -914,8 +914,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "10d7eda839ac",
-    "live": "10d7eda839ac"
+    "raw": "bb15fc83ce0b",
+    "live": "bb15fc83ce0b"
    },
    "views": [
     {
@@ -1187,10 +1187,14 @@
    ],
    "menu": {
     "total": 40,
-    "bad": []
+    "bad": [
+     "GIP 지주 (https://globalinvestpartner.com/) — 열리지 않음"
+    ]
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "메뉴 1/40 문제: GIP 지주 (https://globalinvestpartner.com/) — 열리지 않음"
+   ]
   },
   {
    "url": "https://www.gipax.kr/kwave/",
