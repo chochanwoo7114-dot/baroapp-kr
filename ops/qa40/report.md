@@ -1,6 +1,6 @@
-# GIP 72개 홈 검증 100 — 2027-01-01 12:14 KST (live)
+# GIP 72개 홈 검증 100 — 2027-01-01 22:10 KST (live)
 
-통과 7168/7200 · 실패 32
+통과 7169/7200 · 실패 31
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -27,7 +27,7 @@
 | [뷰티수출관](https://www.gipax.kr/kbeauty) | 100/100 | - |
 | [다국어 영상](https://www.gipax.kr/dub) | 100/100 | - |
 | [맡김](https://matgimai.com/) | 100/100 | - |
-| [GIP 보안관](https://gipguard.kr/) | 98/100 | 57. 그랜드 오픈 띠; 77. 상품명 1개 이상 화면 표시 |
+| [GIP 보안관](https://gipguard.kr/) | 99/100 | 57. 그랜드 오픈 띠 |
 | [AI 웹스튜디오](https://bizauto.co.kr/#webmall) | 100/100 | - |
 | [한류지금](https://www.gipax.kr/kwave/) | 100/100 | - |
 | [헬로법](https://www.gipax.kr/hellawyer/) | 100/100 | - |

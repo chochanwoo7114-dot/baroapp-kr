@@ -191,18 +191,12 @@
   {
    "name": "GIP 보안관",
    "url": "https://gipguard.kr/",
-   "pass": 98,
+   "pass": 99,
    "total": 100,
    "fails": [
     {
      "n": 57,
      "name": "그랜드 오픈 띠",
-     "ok": false,
-     "info": ""
-    },
-    {
-     "n": 77,
-     "name": "상품명 1개 이상 화면 표시",
      "ok": false,
      "info": ""
     }
@@ -727,10 +721,10 @@
    ]
   }
  ],
- "at": "2027-01-01 12:14 KST",
+ "at": "2027-01-01 22:10 KST",
  "mode": "live",
- "pass": 7168,
+ "pass": 7169,
  "total": 7200,
- "fail": 32,
+ "fail": 31,
  "missing": []
 }
