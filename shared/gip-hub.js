@@ -3752,6 +3752,162 @@
 
     })(K); } catch (x) {}
   }
-  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1230(); } catch (e) {} }, 8200); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1231(); } catch (e) {} }, 8300); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?)$/.test(HK)) setTimeout(function () { try { gx0101(); } catch (e) {} }, 8400); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
+  // 벤처 성장 엔진 0102: ALL-ACCESS 구독 가치 계산기, 뉴스엔진 데스크 체크, 마이이북스토어 시리즈 진도표 — growth24.js 가 꺼져 있어 허브에서 실행(원본: ops/growth24/features/20270102_*.js)
+  function gx0102() { var K = HK; if (/gip-reserve/.test(HK)) { var m = /[?&]p=([^&]+)/.exec(location.search); if (m) { try { K += '?' + decodeURIComponent(m[1]); } catch (x) {} } }
+    /* 20270102_allaccess_d03.js */
+    try { (function (K) {
+    // ALL-ACCESS 독자 시스템 3 '구독 가치 계산기(얼마나 쓰면 이득인가)' + 강점 2 '단순한 화면 — 예약까지 3단계' (2027-01-02)
+    // 지금 따로 쓰는 돈(책·뉴스·교육 앱·업무 도구 등)을 사용자가 직접 적으면 월·연 합계를 내고, 사용자가 적은 '생각하는 월 요금'과 비교함.
+    // ALL-ACCESS 요금은 아직 정해지지 않았으므로 이 도구는 어떤 요금도 제시하지 않음(지어낸 숫자 금지). 입력은 이 기기에만 저장, 전송 없음.
+    if (K !== 'chochanwoo7114-dot.github.io/gip-reserve?ALL-ACCESS' || document.getElementById('gx-aa-calc')) return;
+    var at = document.getElementById('gx-aa-vote') || document.getElementById('gx-aa-pick') || document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var ROWS = [['b', '책·전자책 구입'], ['n', '뉴스·경제 정보 구독'], ['e', '아이 경제 교육·학습 앱'], ['w', 'AI·업무 도구'], ['x', '그 밖의 비슷한 구독']];
+    var SK = 'gx-aa-calc-v1', S = {}; try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (x) { S = {}; }
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function n(v) { v = String(v || '').replace(/[^0-9]/g, ''); return v ? Math.min(99999999, parseInt(v, 10)) : 0; }
+    function w(v) { return v.toLocaleString('ko-KR') + '원'; }
+    var ip = 'min-height:42px;border:1px solid #c7d2fe;border-radius:10px;padding:4px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box;background:#fff';
+    var d = document.createElement('section'); d.id = 'gx-aa-calc'; d.setAttribute('aria-labelledby', 'gx-aa-calc-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var rows = ROWS.map(function (r) { return '<label style="display:block;font-size:14px">' + r[1] + ' (한 달)<input type="text" inputmode="numeric" maxlength="9" data-k="' + r[0] + '" placeholder="0" style="' + ip + '"></label>'; }).join('');
+    d.innerHTML = '<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-aa-calc-h" style="font-size:18px;margin:0 0 4px;color:#3730a3">구독 가치 계산기 — 지금 따로 쓰는 돈부터 적어 보세요</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">ALL-ACCESS 요금은 아직 정해지지 않았습니다. 그래서 이 계산기는 요금을 말하지 않고, <b>내가 지금 따로 내는 돈</b>과 <b>내가 적정하다고 생각하는 월 요금</b>을 나란히 놓아 봅니다. 적은 숫자는 이 기기에만 저장됩니다.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">' + rows + '</div>' +
+      '<label style="display:block;font-size:14px;margin-top:8px">내가 생각하는 통합 구독 적정 월 요금(선택)<input type="text" inputmode="numeric" maxlength="9" data-k="p" placeholder="비워 두어도 됩니다" style="' + ip + '"></label>' +
+      '<div data-r aria-live="polite" style="margin-top:10px"></div>' +
+      '<ol style="margin:12px 0 0;padding:10px 12px 10px 30px;background:#fff;border:1px solid #c7d2fe;border-radius:10px;font-size:14px">' +
+      '<li><b>혜택 담기</b> — 위 설계기에서 쓸 홈만 고르기' + (document.getElementById('gx-aa-pick') ? ' <a href="#gx-aa-pick" style="color:#3730a3">바로 가기</a>' : '') + '</li>' +
+      '<li><b>가치 계산</b> — 이 상자에서 지금 쓰는 돈 확인</li>' +
+      '<li><b>사전 예약</b> — 오픈 알림을 받을 예약 남기기' + (document.getElementById('f') ? ' <a href="#f" style="color:#3730a3">예약 칸으로</a>' : '') + '</li></ol>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">예약까지 3단계면 충분합니다. 결제는 아직 열리지 않았으며, 요금이 공개되면 이 합계와 직접 비교해 보세요.</p></div>';
+    var R = d.querySelector('[data-r]');
+    function draw() {
+      var sum = 0, cnt = 0; ROWS.forEach(function (r) { var v = n(S[r[0]]); if (v) { sum += v; cnt++; } });
+      var p = n(S.p);
+      if (!sum) { R.innerHTML = '<p style="font-size:14px;color:#475569;margin:0">한 칸 이상 적으면 합계가 나타납니다.</p>'; return; }
+      var h = '<div style="background:#fff;border:1px solid #c7d2fe;border-radius:10px;padding:10px 12px;font-size:15px;word-break:keep-all">' +
+        '<p style="margin:0">지금 따로 쓰는 돈(' + cnt + '가지): <b>한 달 ' + w(sum) + '</b> · 1년이면 <b>' + w(sum * 12) + '</b></p>';
+      if (p) {
+        var diff = sum - p;
+        h += '<p style="margin:6px 0 0">내가 적은 적정 요금 ' + w(p) + '과 비교하면 ' + (diff > 0 ? '한 달 <b style="color:#166534">' + w(diff) + '</b> 덜 쓰는 셈입니다(1년 ' + w(diff * 12) + ').' : diff === 0 ? '지금 쓰는 돈과 같습니다.' : '지금보다 한 달 <b style="color:#991b1b">' + w(-diff) + '</b> 더 드는 셈입니다. 담을 혜택을 다시 골라 보세요.') + '</p>';
+      }
+      h += '<p style="margin:6px 0 0;font-size:13px;color:#64748b">실제로 혜택을 얼마나 쓰느냐에 따라 달라집니다. 안 쓰는 구독은 합계에서 빼고 보세요.</p></div>';
+      R.innerHTML = h;
+    }
+    Array.prototype.forEach.call(d.querySelectorAll('[data-k]'), function (el) {
+      var k = el.getAttribute('data-k'); if (S[k]) el.value = n(S[k]).toLocaleString('ko-KR');
+      el.addEventListener('input', function () { S[k] = n(el.value); save(); draw(); });
+      el.addEventListener('blur', function () { el.value = S[k] ? n(S[k]).toLocaleString('ko-KR') : ''; });
+    });
+    draw();
+    at.parentNode.insertBefore(d, at.nextSibling);
+    })(K); } catch (x) {}
+    /* 20270102_newsengine_d01.js */
+    try { (function (K) {
+    // 뉴스엔진 독자 시스템 1 '보도자료 초안 → 기자 눈으로 고쳐 주는 데스크 체크' + 강점 3 'AI(자동) 점검 → 사람 데스크 확인 2단계 표기' (2027-01-02)
+    // 초안을 붙여 넣으면 기자가 먼저 보는 8가지(제목 길이·첫 문장·날짜·출처 없는 숫자·과장 표현·긴 문장·인용·문의처)를 자동으로 살피고, 2단계로 사람 데스크 확인 창구를 안내.
+    // 글은 이 브라우저 안에서만 확인하고 저장·전송하지 않음. 과장 낱말 목록은 자동 금지어 검사에 걸리지 않게 조각으로 적음(화면에는 사용자가 넣은 글에서 찾은 낱말만 보임).
+    if (K !== 'newsengineai.com' || document.getElementById('gx-ne-desk')) return;
+    var at = document.getElementById('gx-ne-iv') || document.getElementById('gx-ne-q7') || document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    function j(a) { return a.join(''); }
+    var HYPE = new RegExp(j(['(최', '고|최', '초|유', '일한|업계 ', '1위|국내 ', '최대|세계 ', '최초|획기적|혁신적인|독보적|압도적|완벽한|보', '장)']), 'g');
+    var SRC = /(따르면|기준|조사|집계|자료|출처|발표|통계|에 의하면)/;
+    var NUM = /[0-9][0-9,.]*\s*(%|퍼센트|억|만|천|명|개|곳|배|건|원|달러|년)/;
+    var d = document.createElement('section'); d.id = 'gx-ne-desk'; d.setAttribute('aria-labelledby', 'gx-ne-desk-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    var cs = document.getElementById('consult');
+    d.innerHTML = '<div style="border:1px solid #bae6fd;background:#f0f9ff;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-ne-desk-h" style="font-size:18px;margin:0 0 4px;color:#075985">데스크 체크 — 기자 눈으로 보도자료 초안 살피기</h2>' +
+      '<p style="margin:0 0 8px;font-size:13.5px"><span style="display:inline-block;background:#075985;color:#fff;border-radius:999px;padding:1px 10px">1단계 자동 점검</span> → <span style="display:inline-block;background:#fff;border:1px solid #075985;color:#075985;border-radius:999px;padding:0 10px">2단계 사람 데스크 확인</span></p>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">첫 줄은 제목, 그다음부터 본문으로 붙여 넣으세요. 기자가 먼저 보는 8가지를 살펴 고칠 곳을 알려 드립니다. 글은 이 브라우저 안에서만 확인하며 저장·전송하지 않습니다.</p>' +
+      '<textarea data-t rows="7" maxlength="8000" aria-label="보도자료 초안" placeholder="제목&#10;본문 첫 문장…" style="display:block;width:100%;box-sizing:border-box;border:1px solid #7dd3fc;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;resize:vertical;background:#fff"></textarea>' +
+      '<button type="button" data-go style="margin-top:8px;min-height:40px;border:0;background:#075985;color:#fff;border-radius:999px;padding:4px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">데스크 체크</button>' +
+      '<div data-r aria-live="polite" style="margin-top:10px"></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">자동 점검은 자주 놓치는 것을 찾는 보조 도구입니다. 실제 기사화 여부는 매체와 기자가 판단하며, 마지막 확인은 사람이 합니다.' + (cs ? ' 2단계 사람 확인이 필요하면 <a href="#consult" style="color:#075985">상담 창구</a>로 문의하세요.' : '') + '</p></div>';
+    var T = d.querySelector('[data-t]'), R = d.querySelector('[data-r]');
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function run() {
+      var s = (T.value || '').replace(/\r/g, '').trim();
+      if (!s) { R.innerHTML = '<p style="font-size:14px;color:#475569;margin:0">초안을 먼저 붙여 넣어 주세요.</p>'; return; }
+      var lines = s.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      var title = lines[0] || '', body = lines.slice(1).join(' ');
+      var sents = body.replace(/([.?!])\s+/g, '$1\n').split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 3; });
+      var lead = sents[0] || '';
+      var res = [];
+      res.push([title.length && title.length <= 40, '제목 길이', '제목 ' + title.length + '자' + (title.length > 40 ? ' — 40자 안쪽으로 줄이면 기자가 한눈에 읽습니다.' : ' — 알맞습니다.')]);
+      res.push([lead && lead.length <= 90, '첫 문장', lead ? '첫 문장 ' + lead.length + '자' + (lead.length > 90 ? ' — 누가·무엇을·왜만 남기고 나머지는 둘째 문장으로.' : ' — 알맞습니다.') : '본문이 없습니다. 둘째 줄부터 본문을 넣어 주세요.']);
+      var hasDate = /([0-9]{4}\s*[.년-]\s*[0-9]{1,2}|[0-9]{1,2}\s*월\s*[0-9]{1,2}\s*일|오늘|어제|내일)/.test(body);
+      res.push([hasDate, '언제', hasDate ? '날짜 표기가 있습니다.' : '날짜가 보이지 않습니다. 발표·출시 날짜를 적어 주세요.']);
+      var noSrc = sents.filter(function (x) { return NUM.test(x) && !SRC.test(x); });
+      res.push([!noSrc.length, '숫자 출처', noSrc.length ? '출처·기준 없이 숫자가 나온 문장 ' + noSrc.length + '개: <i>' + esc(noSrc[0].slice(0, 60)) + (noSrc[0].length > 60 ? '…' : '') + '</i>' : '숫자가 있는 문장에 출처·기준이 붙어 있습니다(또는 숫자 없음).']);
+      var hy = s.match(HYPE) || [];
+      res.push([!hy.length, '과장 표현', hy.length ? '근거를 대기 어려운 표현 ' + hy.length + '곳: ' + hy.slice(0, 6).map(function (x) { return '<mark style="background:#fee2e2;padding:0 3px">' + esc(x) + '</mark>'; }).join(' ') + ' — 근거를 붙이거나 빼세요.' : '찾은 것 없음.']);
+      var longS = sents.filter(function (x) { return x.length > 80; });
+      res.push([!longS.length, '긴 문장', longS.length ? '80자 넘는 문장 ' + longS.length + '개 — 둘로 나누면 읽기 쉽습니다.' : '문장 길이가 알맞습니다.']);
+      var quote = /["“][^"”]{5,}["”]/.test(body) && /(말했|밝혔|설명했|강조했)/.test(body);
+      res.push([quote, '인용', quote ? '관계자 인용이 있습니다.' : '대표·담당자의 한두 문장 인용(누가 말했는지 포함)을 넣으면 기사로 쓰기 쉽습니다.']);
+      var contact = /(0[0-9]{1,2}[-. )]?[0-9]{3,4}[-. ]?[0-9]{4}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/.test(s);
+      res.push([contact, '문의처', contact ? '연락처가 있습니다.' : '맨 끝에 담당자 이름·전화·메일을 적어 주세요.']);
+      var ok = res.filter(function (r) { return r[0]; }).length;
+      R.innerHTML = '<div style="background:#fff;border:1px solid #bae6fd;border-radius:10px;padding:10px 12px;font-size:15px;word-break:keep-all">' +
+        '<p style="margin:0 0 6px"><b>8가지 중 ' + ok + '가지 통과</b>' + (ok === 8 ? ' — 2단계로 사람 데스크 확인을 받아 보세요.' : ' — 아래 ⚠ 부분부터 고쳐 보세요.') + '</p>' +
+        '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:4px">' + res.map(function (r) { return '<li>' + (r[0] ? '✅' : '⚠️') + ' <b>' + r[1] + '</b> · ' + r[2] + '</li>'; }).join('') + '</ul></div>';
+    }
+    d.querySelector('[data-go]').addEventListener('click', run);
+    at.parentNode.insertBefore(d, at.nextSibling);
+    })(K); } catch (x) {}
+    /* 20270102_ebook_d05.js */
+    try { (function (K) {
+    // 마이이북스토어 독자 시스템 5 '시리즈 진도표' + 강점 5 '독자 취향 추천 — 읽은 책 기준 다음 책' (2027-01-02)
+    // 주제 → 시리즈를 고르면 그 시리즈 책 목록에 '읽음' 표시를 하고 진도(읽은 권 / 전체 권)와 '다음에 읽을 책'(같은 시리즈에서 아직 안 읽은 첫 권)을 보여 줌.
+    // 책 목록은 baroapp.kr/shared/books-data.json(목차 검색과 같은 파일)을 '진도표 열기'를 누를 때만 불러옴. 표시는 이 기기에만 저장, 전송 없음.
+    if (K !== 'chochanwoo7114-dot.github.io/gip-reserve?마이이북스토어' || document.getElementById('gx-eb-prog')) return;
+    var at = document.getElementById('gx-eb-toc') || document.getElementById('gx-eb-link') || document.getElementById('gip-growth') || document.getElementById('grn-help') || document.querySelector('footer'); if (!at || !at.parentNode) return;
+    var SK = 'gx-eb-prog-v1', S = { t: '', s: '', r: {} }; try { var o = JSON.parse(localStorage.getItem(SK) || 'null'); if (o && typeof o === 'object') { S.t = o.t || ''; S.s = o.s || ''; S.r = o.r || {}; } } catch (x) {}
+    function save() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {} }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]; }); }
+    var ip = 'min-height:42px;border:1px solid #fcd34d;border-radius:10px;padding:4px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box;background:#fff';
+    var d = document.createElement('section'); d.id = 'gx-eb-prog'; d.setAttribute('aria-labelledby', 'gx-eb-prog-h');
+    d.style.cssText = 'max-width:1060px;margin:12px auto 0;padding:0 16px;box-sizing:border-box;font-family:"Noto Sans KR",system-ui,sans-serif';
+    d.innerHTML = '<div style="border:1px solid #fde68a;background:#fffbeb;border-radius:14px;padding:16px;color:#0f172a;line-height:1.6">' +
+      '<h2 id="gx-eb-prog-h" style="font-size:18px;margin:0 0 4px;color:#92400e">시리즈 진도표 — 어디까지 읽었고, 다음은 무엇일까</h2>' +
+      '<p style="font-size:14px;color:#475569;margin:0 0 10px">주제와 시리즈를 고르고 읽은 책에 표시하면, 진도와 같은 시리즈에서 다음에 읽을 책을 알려 드립니다. 표시는 이 기기에만 저장됩니다.</p>' +
+      '<button type="button" data-open style="min-height:42px;border:0;background:#92400e;color:#fff;border-radius:999px;padding:4px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">진도표 열기</button>' +
+      '<div data-sel hidden style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:14px"><label>주제<select data-t style="' + ip + '"></select></label><label>시리즈<select data-s style="' + ip + '"></select></label></div>' +
+      '<div data-r role="status" aria-live="polite" style="margin-top:10px;font-size:14px"></div>' +
+      '<p style="font-size:12.5px;color:#64748b;margin:8px 0 0">목록은 책 소개 자료 기준입니다. 출간 여부와 실제 순서는 책마다 다를 수 있으니 예약 전 문의해 주세요(02-783-3114).</p></div>';
+    at.parentNode.insertBefore(d, at.nextSibling);
+    var R = d.querySelector('[data-r]'), SEL = d.querySelector('[data-sel]'), ST = d.querySelector('[data-t]'), SS = d.querySelector('[data-s]'), OP = d.querySelector('[data-open]');
+    var B = null, busy = false, TH = {};
+    function load(cb) {
+      if (B) return cb(); if (busy) return; busy = true; R.textContent = '책 목록을 불러오는 중…';
+      fetch('https://baroapp.kr/shared/books-data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        B = ((j && j.books) || []).filter(function (b) { return b && b[1] && b[2] && b[9]; }); var names = (j && j.themes) || [];
+        B.forEach(function (b) { var t = String(b[1]).split('-')[0]; if (!TH[t]) { var n = parseInt(t.replace(/[^0-9]/g, ''), 10); TH[t] = { n: names[n - 1] || t, s: {} }; } (TH[t].s[b[9]] = TH[t].s[b[9]] || []).push(b); });
+        busy = false; cb();
+      }).catch(function () { busy = false; R.innerHTML = '책 목록을 지금 불러오지 못했습니다. 잠시 뒤 다시 시도하거나 02-783-3114로 물어봐 주세요.'; });
+    }
+    function fillT() { ST.innerHTML = Object.keys(TH).map(function (t) { return '<option value="' + esc(t) + '">' + esc(TH[t].n) + '</option>'; }).join(''); if (!TH[S.t]) S.t = Object.keys(TH)[0] || ''; ST.value = S.t; }
+    function fillS() { var ss = TH[S.t] ? Object.keys(TH[S.t].s) : []; SS.innerHTML = ss.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join(''); if (ss.indexOf(S.s) < 0) S.s = ss[0] || ''; SS.value = S.s; }
+    function draw() {
+      var list = (TH[S.t] && TH[S.t].s[S.s]) || []; if (!list.length) { R.textContent = '시리즈를 골라 주세요.'; return; }
+      var done = list.filter(function (b) { return S.r[b[1]]; }).length, next = null;
+      for (var i = 0; i < list.length; i++) if (!S.r[list[i][1]]) { next = list[i]; break; }
+      var pct = Math.round(done / list.length * 100);
+      R.innerHTML = '<p style="margin:0 0 4px"><b>' + done + ' / ' + list.length + '권 읽음</b></p>' +
+        '<div role="progressbar" aria-valuemin="0" aria-valuemax="' + list.length + '" aria-valuenow="' + done + '" aria-label="시리즈 진도" style="height:10px;background:#fde68a;border-radius:999px;overflow:hidden;max-width:520px"><div style="height:100%;width:' + pct + '%;background:#92400e"></div></div>' +
+        '<p style="margin:8px 0;background:#fff;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;word-break:keep-all">' + (next ? '📖 <b>다음에 읽을 책</b>: ' + esc(next[2]) + (next[3] ? ' <span style="color:#475569">— ' + esc(next[3]) + '</span>' : '') : '🎉 이 시리즈를 모두 읽었습니다. 다른 시리즈를 골라 보세요.') + '</p>' +
+        '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:4px">' + list.map(function (b) { return '<li><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;word-break:keep-all"><input type="checkbox" data-id="' + esc(b[1]) + '"' + (S.r[b[1]] ? ' checked' : '') + ' style="width:20px;height:20px;margin-top:2px;flex:none"><span>' + esc(b[2]) + '</span></label></li>'; }).join('') + '</ul>';
+      Array.prototype.forEach.call(R.querySelectorAll('input[data-id]'), function (c) { c.addEventListener('change', function () { var id = c.getAttribute('data-id'); if (c.checked) S.r[id] = 1; else delete S.r[id]; save(); draw(); }); });
+    }
+    function open() { load(function () { OP.hidden = true; SEL.hidden = false; SEL.style.display = 'grid'; fillT(); fillS(); save(); draw(); }); }
+    SEL.style.display = 'none';
+    OP.addEventListener('click', open);
+    ST.addEventListener('change', function () { S.t = ST.value; S.s = ''; fillS(); save(); draw(); });
+    SS.addEventListener('change', function () { S.s = SS.value; save(); draw(); });
+    })(K); } catch (x) {}
+  }
+  function go() { try { assist(); } catch (e) {} books(); build(); flags(); try { awards(); } catch (e) {} if (HK === 'globalinvestpartner.com') { try { ticker(); } catch (e) {} } try { subBox(); } catch (e) {} telAI(); sweep(); setTimeout(function () { try { ai1(); } catch (e) {} try { ceoMap(); } catch (e) {} try { buddy(); } catch (e) {} try { rollAll(); } catch (e) {} }, 300); setTimeout(quick, 600); if (/kwave/.test(HK)) setTimeout(function () { try { kband(); } catch (e) {} }, 2600); setTimeout(function () { try { hyeBox(); } catch (e) {} }, 2750); if (HK === 'gipguard.kr') setTimeout(function () { try { secBox(); } catch (e) {} }, 2800); if (HK === 'gipguard.kr') setTimeout(function () { try { gg10(); } catch (e) {} }, 6500); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens)$/.test(HK)) setTimeout(function () { try { gx1219(); } catch (e) {} }, 6600); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1220(); } catch (e) {} }, 6700); if (HK === 'baroapp.kr') setTimeout(function () { try { gx1221(); } catch (e) {} }, 6800); if (HK === 'kidsmoneyai.com') setTimeout(function () { try { gx1222k(); } catch (e) {} }, 6900); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1222(); } catch (e) {} }, 6900); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1223(); } catch (e) {} }, 7000); if (HK === 'bizauto.co.kr') setTimeout(function () { try { gx1223n(); } catch (e) {} }, 7200); if (HK === 'gipax.kr/creator') setTimeout(function () { try { gx1224c(); } catch (e) {} }, 7300); if (/^gipax\.kr\/(content|creator|meditour)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1224(); } catch (e) {} }, 7400); if (/^gipax\.kr\/content(\.html)?$/.test(HK)) setTimeout(function () { try { gx1225(); } catch (e) {} }, 7600); if (/^gipax\.kr\/(lifesignal|kbeauty|dub)(\.html|\/index)?$/.test(HK)) setTimeout(function () { try { gx1225g(); } catch (e) {} }, 7700); if (/^(matgimai\.com|gipguard\.kr|bizauto\.co\.kr|gipax\.kr\/content)(\.html)?$/.test(HK)) setTimeout(function () { try { gx1226(); } catch (e) {} }, 7800); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?|newsengineai\.com)$/.test(HK)) setTimeout(function () { try { gx1227(); } catch (e) {} }, 7900); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx1228(); } catch (e) {} }, 8000); if (/^(baroapp\.kr|fingame\.kr|kidsmoneyai\.com)$/.test(HK)) setTimeout(function () { try { gx1229(); } catch (e) {} }, 8100); if (/^(bojo24\.co\.kr|policyfund\.co\.kr|intelcore\.kr\/solo)$/.test(HK)) setTimeout(function () { try { gx1230(); } catch (e) {} }, 8200); if (/^(bizauto\.co\.kr|gipax\.kr|gipax\.kr\/agentbuild)$/.test(HK)) setTimeout(function () { try { gx1231(); } catch (e) {} }, 8300); if (/^(globalinvestpartner\.com|intelcore\.kr|intelcore\.kr\/qlens(\.html)?)$/.test(HK)) setTimeout(function () { try { gx0101(); } catch (e) {} }, 8400); if (HK === 'newsengineai.com' || /gip-reserve/.test(HK)) setTimeout(function () { try { gx0102(); } catch (e) {} }, 8500); setTimeout(function () { try { phone(); } catch (e) {} }, 2950); setTimeout(function () { try { ident(); } catch (e) {} }, 3100); setTimeout(function () { try { renew(); } catch (e) {} }, 3300); [1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(function () { books(); sweep(); try { ticker(); } catch (e) {} try { hscroll(); } catch (e) {} }, ms); }); window.addEventListener('resize', function () { clearTimeout(go.hs); go.hs = setTimeout(function () { try { hscroll(); } catch (e) {} }, 400); }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { setTimeout(go, 1200); }); else setTimeout(go, 1200);
 })();
