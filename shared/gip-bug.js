@@ -9,6 +9,12 @@
   if (window.__gipBug || window.GIP_BUG_OFF) return; window.__gipBug = 1;
   if (/claude\.ai$|claudeusercontent|anthropic/.test(location.hostname)) return;
   var D = document, U = 'https://www.gipax.kr/bugcatch/', P = location.pathname, H = location.hostname.replace(/^www\./, '');
+  /* ⑦ 베낀 가짜 홈 알리기 (2027-01-03): 우리 화면을 통째로 베껴 다른 주소에 올리면 맨 위에 빨간 줄로 알리고 진짜 주소를 보여 준다 */
+  var REAL = /^(?:[\w-]+\.)*(?:baroapp\.kr|bizauto\.co\.kr|bizschool\.ai\.kr|bojo24\.co\.kr|ceo100portal\.com|ceo100portal\.kr|ceoclass\.kr|doneclass\.com|exporttrouts\.kr|fingame\.kr|gipcalldesk\.com|gipguard\.kr|gipsuperhome\.com|globalinvestpartner\.com|hellolaw\.kr|intelcore\.kr|kbeautyexport\.kr|kdubbing\.com|kidsmoneyai\.com|kmedichat\.com|koreaon\.art|matgimai\.com|newsengineai\.com|policyfund\.co\.kr|stockdojo\.kr|xn--989az0av46be1c\.xn--3e0b707e|gipax\.kr|thedailymoney\.com|e-today\.kr|chochanwoo7114-dot\.github\.io)$/, FINE = /^$|^localhost$|^[\d.]+$|^\[|\.(?:local|test|internal|goog|googleusercontent\.com|archive\.org)$|^archive\./;
+  if (/^https?:$/.test(location.protocol) && !REAL.test(H) && !FINE.test(H)) {
+    var fake = function () { if (D.getElementById('gip-fake')) return; var b = D.createElement('div'); b.id = 'gip-fake'; b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:16px 20px;background:#b00020;color:#fff;font:700 18px/1.5 "Noto Sans KR",sans-serif;text-align:center;word-break:keep-all'; b.textContent = '이 주소는 국회일보사의 공식 홈이 아닙니다. 결제하거나 정보를 적지 마세요. '; var a = D.createElement('a'); a.href = 'https://www.gipax.kr/holding/'; a.textContent = '공식 홈 열기'; a.style.cssText = 'color:#fff;text-decoration:underline'; b.appendChild(a); D.body.insertBefore(b, D.body.firstChild); };
+    D.body ? fake() : D.addEventListener('DOMContentLoaded', fake); setInterval(fake, 3000);
+  }
   var sent = 0;
   function ev(kind, src, line) { if (sent++ > 4) return; try { if (typeof window.gtag === 'function') window.gtag('event', 'gip_bug', { kind: kind, src: String(src || '').split(/[?#]/)[0].slice(-80), line: line || 0, gip_home: H + P.replace(/^(\/[^\/]+\/).*$/, '$1') }); } catch (e) {} }
   window.addEventListener('error', function (e) {
