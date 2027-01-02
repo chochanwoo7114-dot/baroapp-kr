@@ -269,22 +269,9 @@
   {
    "name": "땅 개발 소식 확인소",
    "url": "https://www.gipax.kr/landplan/",
-   "pass": 98,
+   "pass": 100,
    "total": 100,
-   "fails": [
-    {
-     "n": 36,
-     "name": "깨진 이미지 없음(PC)",
-     "ok": false,
-     "info": "['https://www.gipax.kr/landplan/mark.svg?v=2']"
-    },
-    {
-     "n": 45,
-     "name": "같은 사이트 요청 4xx·5xx 없음(PC)",
-     "ok": false,
-     "info": "['503 https://www.gipax.kr/landplan/mark.svg?v=2']"
-    }
-   ]
+   "fails": []
   },
   {
    "name": "안전도움",
@@ -525,10 +512,10 @@
    "fails": []
   }
  ],
- "at": "2027-01-02 20:44 KST",
+ "at": "2027-01-03 02:07 KST",
  "mode": "live",
- "pass": 7197,
+ "pass": 7199,
  "total": 7200,
- "fail": 3,
+ "fail": 1,
  "missing": []
 }
