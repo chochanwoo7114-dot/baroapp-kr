@@ -126,3 +126,22 @@
 
 /* AI 비서가 바로 찾아 쓰는 길: 그 기능이 있는 브라우저에서만 부른다 (2027-01-02) */
 (function () { try { if (!document.modelContext || window.__gipAgL || /^\/(pay|tower)\//.test(location.pathname)) return; window.__gipAgL = 1; var s = document.createElement('script'); s.async = true; s.src = 'https://baroapp.kr/shared/gip-agent.js?v=1'; document.head.appendChild(s); } catch (e) {} })();
+
+/* 맡김에 넣기 (2027-01-02 대표 지시): 어느 홈에서든 이 화면을 맡김 비서에 넣어 날짜에 다시 본다. 화면 이름과 주소만 넘기고 적은 내용은 넘기지 않는다.
+   빼는 화면: 결제, 급한 신고, 맡김 자신, 부품 수가 꽉 찬 화면. 받는 곳은 gipax-kr/ops/matgim */
+(function () { try {
+  if (window.__gipMg || window.top !== window.self || !/^(www\.)?(gipax\.kr|baroapp\.kr|intelcore\.kr|bizauto\.co\.kr|policyfund\.co\.kr|bojo24\.co\.kr|newsengineai\.com|kidsmoneyai\.com|gipguard\.kr|fingame\.kr|ceo100portal\.kr|stockdojo\.kr|globalinvestpartner\.com)$/.test(location.hostname) || /^\/(pay|tower|lifesignal|total|matgimai|branch|story|jangrye|ending)(\/|$)/.test(location.pathname)) return; window.__gipMg = 1;
+  var D = document;
+  function put() {
+    if (D.getElementById('gip-mg') || D.querySelector('#bye,[data-safe],.ex,a[href="tel:112"],a[href="tel:109"],a[href="tel:1366"]')) return;
+    var f = D.getElementById('gip-cr'), a = D.querySelectorAll('footer'); for (var i = a.length - 1; !f && i >= 0; i--) if (a[i].offsetHeight > 0 && !a[i].closest('dialog,article,[hidden]')) f = a[i];
+    if (!f) return;
+    var n = (D.title || '').split(/ \| | — |: /)[0].trim().slice(0, 60), j = JSON.stringify({ t: n + ' 다시 보기', url: location.origin.replace('http:', 'https:') + location.pathname });
+    var p = D.createElement('div'), l = D.createElement('a'); p.id = 'gip-mg'; p.style.cssText = 'box-sizing:border-box;width:100%;padding:18px 20px;background:#fff;color:#12263f;font:400 16px/1.6 "Noto Sans KR",system-ui,sans-serif;text-align:center;word-break:keep-all;grid-column:1/-1;clear:both';
+    p.textContent = '나중에 다시 보셔야 하나요? '; l.textContent = '맡김 비서에 넣어 두기'; l.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;color:#0b5f68;font-weight:700;text-decoration:underline;text-underline-offset:4px';
+    l.href = 'https://www.gipax.kr/matgimai/do/#add=' + btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    l.onclick = function () { try { if (typeof window.gtag === 'function') window.gtag('event', 'matgim_add', { mg_page: location.hostname + location.pathname }); } catch (e) {} };
+    p.appendChild(l); f.parentNode.insertBefore(p, f);
+  }
+  var go = function () { setTimeout(put, 1500); }; D.readyState === 'complete' ? go() : window.addEventListener('load', go);
+} catch (e) {} })();
