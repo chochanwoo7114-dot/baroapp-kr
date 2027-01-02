@@ -17,7 +17,7 @@
       if (/google|doubleclick|coupang/.test(t.src)) return;
       if (!t.__gb) { t.__gb = 1; var s = t.getAttribute('src'); if (!s || /^(data|blob):/.test(s)) return; setTimeout(function () { if (t.getAttribute('src') === s && !t.naturalWidth) { t.removeAttribute('src'); t.setAttribute('src', s); } }, 1500); }
       else { t.setAttribute('data-gipbug', 'img'); if (!(t.getAttribute('alt') || '').trim()) t.style.visibility = 'hidden'; ev('img', t.src); }
-    } else if (e.filename) ev('js', e.filename, e.lineno);
+    } else if (e.filename && !/ResizeObserver loop/.test(e.message || '')) ev('js', e.filename, e.lineno); /* ResizeObserver 알림은 화면에 탈이 없는 신호라 세지 않음(2027-01-02) */
   }, true);
 
   /* ④ 해킹 지킴 (2026-12-23): 낯선 프로그램이 끼어들면 알리고, 다른 사이트가 우리 화면을 몰래 덮어씌우면 가린다 */
