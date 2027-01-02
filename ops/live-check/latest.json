@@ -1,7 +1,7 @@
 {
- "checkedAt": "2027-01-02 08:33 KST",
+ "checkedAt": "2027-01-02 10:04 KST",
  "sharedVersion": "1.43",
- "pass": 48,
+ "pass": 49,
  "total": 49,
  "results": [
   {
@@ -198,8 +198,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "05ea3997190c",
-    "live": "05ea3997190c"
+    "raw": "b2c6ac3d1995",
+    "live": "b2c6ac3d1995"
    },
    "views": [
     {
@@ -294,8 +294,8 @@
     "status": "same",
     "repo": "gip-reserve",
     "path": "index.html",
-    "raw": "05ea3997190c",
-    "live": "05ea3997190c"
+    "raw": "b2c6ac3d1995",
+    "live": "b2c6ac3d1995"
    },
    "views": [
     {
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "69d6ccbb318b",
-    "live": "69d6ccbb318b"
+    "raw": "230e58c3ea16",
+    "live": "230e58c3ea16"
    },
    "views": [
     {
@@ -674,8 +674,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "a03adde4d7e7",
-    "live": "a03adde4d7e7"
+    "raw": "d6b22890b9d4",
+    "live": "d6b22890b9d4"
    },
    "views": [
     {
@@ -722,8 +722,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "0935b663893f",
-    "live": "0935b663893f"
+    "raw": "e5f9e7bbd180",
+    "live": "e5f9e7bbd180"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "9c52d02b07c2",
-    "live": "9c52d02b07c2"
+    "raw": "d51eae6eecc0",
+    "live": "d51eae6eecc0"
    },
    "views": [
     {
@@ -818,8 +818,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "7ec5f90435c4",
-    "live": "7ec5f90435c4"
+    "raw": "c1919f2c5883",
+    "live": "c1919f2c5883"
    },
    "views": [
     {
@@ -1187,14 +1187,10 @@
    ],
    "menu": {
     "total": 40,
-    "bad": [
-     "GIP 지주 (https://globalinvestpartner.com/) — 열리지 않음"
-    ]
+    "bad": []
    },
-   "ok": false,
-   "fails": [
-    "메뉴 1/40 문제: GIP 지주 (https://globalinvestpartner.com/) — 열리지 않음"
-   ]
+   "ok": true,
+   "fails": []
   },
   {
    "url": "https://www.gipax.kr/kwave/",
