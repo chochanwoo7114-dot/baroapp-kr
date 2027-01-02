@@ -1,6 +1,6 @@
-# GIP 72개 홈 검증 100 — 2027-01-02 11:55 KST (live)
+# GIP 72개 홈 검증 100 — 2027-01-02 20:44 KST (live)
 
-통과 7199/7200 · 실패 1
+통과 7197/7200 · 실패 3
 
 | 홈 | 통과 | 실패 항목 |
 |---|---|---|
@@ -41,7 +41,7 @@
 | [잠든 땅 연금](https://www.gipax.kr/landpension/) | 100/100 | - |
 | [부실채권 바로 알기](https://www.gipax.kr/npl/) | 100/100 | - |
 | [경공매 최저가 내비](https://www.gipax.kr/auction/) | 100/100 | - |
-| [땅 개발 소식 확인소](https://www.gipax.kr/landplan/) | 100/100 | - |
+| [땅 개발 소식 확인소](https://www.gipax.kr/landplan/) | 98/100 | 36. 깨진 이미지 없음(PC) (['https://www.gipax.kr/landplan/mark.svg?v=2']); 45. 같은 사이트 요청 4xx·5xx 없음(PC) (['503 https://www.gipax.kr/landplan/mark.svg?v=2']) |
 | [안전도움](https://www.gipax.kr/safety/) | 100/100 | - |
 | [함께사요](https://www.gipax.kr/together/) | 100/100 | - |
 | [재고현금](https://www.gipax.kr/stock/) | 100/100 | - |
