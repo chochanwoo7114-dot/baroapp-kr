@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02 19:59 KST",
+ "checkedAt": "2027-01-03 00:25 KST",
  "sharedVersion": "1.43",
  "pass": 49,
  "total": 49,
@@ -342,8 +342,8 @@
     "status": "same",
     "repo": "baroapp-kr",
     "path": "index.html",
-    "raw": "230e58c3ea16",
-    "live": "230e58c3ea16"
+    "raw": "7301eb2acc16",
+    "live": "7301eb2acc16"
    },
    "views": [
     {
@@ -722,8 +722,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "c3c45ccf04e6",
-    "live": "c3c45ccf04e6"
+    "raw": "d3fdd9a4a962",
+    "live": "d3fdd9a4a962"
    },
    "views": [
     {
@@ -770,8 +770,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "1f03c3837568",
-    "live": "1f03c3837568"
+    "raw": "5fe59cee6cfb",
+    "live": "5fe59cee6cfb"
    },
    "views": [
     {
@@ -1106,8 +1106,8 @@
     "status": "same",
     "repo": "gipguard-kr",
     "path": "index.html",
-    "raw": "0dcd0f9be3f0",
-    "live": "0dcd0f9be3f0"
+    "raw": "43973d693ee7",
+    "live": "43973d693ee7"
    },
    "views": [
     {
