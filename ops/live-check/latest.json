@@ -1,7 +1,7 @@
 {
- "checkedAt": "2027-01-02 10:04 KST",
+ "checkedAt": "2027-01-02 14:36 KST",
  "sharedVersion": "1.43",
- "pass": 49,
+ "pass": 48,
  "total": 49,
  "results": [
   {
@@ -25,9 +25,16 @@
      "overflow": false,
      "ovEl": [],
      "title": "GIP-QUANTUM 지주 · Global Invest Partner — 40개 패밀리 사이트의 관문",
-     "gaps": [],
+     "gaps": [
+      [
+       26816,
+       224
+      ]
+     ],
      "errors": [],
-     "fails": []
+     "fails": [
+      "빈 간격 3cm 초과 1곳"
+     ]
     },
     {
      "w": 390,
@@ -49,8 +56,10 @@
     "total": 40,
     "bad": []
    },
-   "ok": true,
-   "fails": []
+   "ok": false,
+   "fails": [
+    "1280px 빈 간격 3cm 초과 1곳"
+   ]
   },
   {
    "url": "https://www.gipax.kr/app/",
@@ -674,8 +683,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "index.html",
-    "raw": "d6b22890b9d4",
-    "live": "d6b22890b9d4"
+    "raw": "a6fba153febb",
+    "live": "a6fba153febb"
    },
    "views": [
     {
@@ -722,8 +731,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "agentbuild.html",
-    "raw": "e5f9e7bbd180",
-    "live": "e5f9e7bbd180"
+    "raw": "c3c45ccf04e6",
+    "live": "c3c45ccf04e6"
    },
    "views": [
     {
@@ -770,8 +779,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "content.html",
-    "raw": "d51eae6eecc0",
-    "live": "d51eae6eecc0"
+    "raw": "1f03c3837568",
+    "live": "1f03c3837568"
    },
    "views": [
     {
@@ -818,8 +827,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "creator.html",
-    "raw": "c1919f2c5883",
-    "live": "c1919f2c5883"
+    "raw": "f3bfc8adc017",
+    "live": "f3bfc8adc017"
    },
    "views": [
     {
@@ -866,8 +875,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "meditour.html",
-    "raw": "53a5206d3487",
-    "live": "53a5206d3487"
+    "raw": "4906e06b5ba5",
+    "live": "4906e06b5ba5"
    },
    "views": [
     {
@@ -914,8 +923,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "lifesignal/index.html",
-    "raw": "bb15fc83ce0b",
-    "live": "bb15fc83ce0b"
+    "raw": "8005569f2239",
+    "live": "8005569f2239"
    },
    "views": [
     {
@@ -962,8 +971,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "kbeauty.html",
-    "raw": "4545b5f6b6c5",
-    "live": "4545b5f6b6c5"
+    "raw": "45c9febcf29f",
+    "live": "45c9febcf29f"
    },
    "views": [
     {
@@ -1010,8 +1019,8 @@
     "status": "same",
     "repo": "gipax-kr",
     "path": "dub.html",
-    "raw": "4f8daa032c7a",
-    "live": "4f8daa032c7a"
+    "raw": "69d03ffa828c",
+    "live": "69d03ffa828c"
    },
    "views": [
     {
