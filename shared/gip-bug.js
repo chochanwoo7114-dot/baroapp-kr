@@ -57,7 +57,7 @@
   }
   /* 공용 묶음이 없는 가벼운 화면: 방문 통계도 여기서 켠다(거부한 사람과 민감한 화면은 제외) */
   if (LITE && !GUARD && !window.__gipGA && !/localhost|127\.0\.0\.1/.test(H)) try {
-    if (localStorage.getItem('gip-noga') !== '1') { window.__gipGA = 1; window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', 'G-CY7PNZ2CKK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    if (!navigator.webdriver&&localStorage.getItem('gip-noga') !== '1') { window.__gipGA = 1; window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', 'G-CY7PNZ2CKK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
       var gs = D.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-CY7PNZ2CKK'; D.head.appendChild(gs); }
   } catch (e) {}
   if (GUARD) return;

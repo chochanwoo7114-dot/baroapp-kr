@@ -983,7 +983,7 @@
   try{
     var h=location.hostname;
     if(!h||/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(h)) return;
-    try{ if(localStorage.getItem('gip-noga')==='1') return; }catch(e){}
+    try{ if((navigator.webdriver||localStorage.getItem('gip-noga')==='1')) return; }catch(e){}
     if(window.__gipGA) return; window.__gipGA=1;
     if(document.querySelector('script[src*="googletagmanager.com/gtag/js?id='+ID+'"]')) return;
     window.dataLayer=window.dataLayer||[];
