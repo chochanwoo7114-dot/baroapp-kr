@@ -431,7 +431,7 @@ window._r='AI 음악 수익화 점검 '+s+'점 — '+g;}
 show();""", note="일반 정보 제공용 점검표이며 법률 자문이 아닙니다. 유튜브 정책과 저작권 단체 기준은 바뀔 수 있으니 공식 안내를 확인하세요.")
 
 # ===== batch 4 (2026-12-07) =====
-APPS["netpay"] = dict(title="연봉 실수령액 계산기", desc="연봉과 비과세 금액, 부양가족 수를 넣으면 4대보험과 소득세를 뺀 한 달 실수령액을 2026년 요율로 추정합니다.", body=r"""
+APPS["netpay"] = dict(title="연봉 실수령액 계산기", desc="연봉과 비과세 금액, 부양가족 수를 넣으면 4대보험과 소득세를 뺀 한 달 실수령액을 2027년 국민연금 요율로 추정합니다.", body=r"""
 <div class="row2"><div class="field"><label for="ys">연봉(원)</label><input id="ys" inputmode="numeric" value="40,000,000"></div>
 <div class="field"><label for="ntx">비과세(월, 원)</label><input id="ntx" inputmode="numeric" value="200,000"><small>식대 등. 보통 월 20만 원</small></div></div>
 <div class="field"><label for="fam">부양가족 수(본인 포함)</label><input id="fam" inputmode="numeric" value="1"></div>
@@ -443,12 +443,12 @@ function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.
 function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
 function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
 function calc(){var Y=BARO.num($('ys').value),NT=BARO.num($('ntx').value),F=Math.max(1,Math.round(BARO.num($('fam').value))),M=Y/12,base=Math.max(0,M-NT);
-var np=f10(Math.min(Math.max(base,410000),6590000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
+var np=f10(Math.min(Math.max(base,410000),6590000)*0.05),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);if(base<=0){np=0;}
 var G=base*12,tb=Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)),c=tax(tb),fin=Math.max(0,c-credit(c,G)),it=f10(fin/12),lc=f10(it*0.1),tot=np+hi+lt+ei+it+lc,net=M-tot;
-$('out').innerHTML='<div>한 달 실수령액(추정)</div><div class="big">'+BARO.won(net)+'</div><div>세전 월급 '+BARO.won(M)+' · 공제 합계 '+BARO.won(tot)+' · 연 실수령 약 '+BARO.won(net*12)+'</div><table><tr><th>공제 항목</th><th>월 금액</th></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 0.9%</td><td>'+BARO.won(ei)+'</td></tr><tr><td>소득세(추정)</td><td>'+BARO.won(it)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lc)+'</td></tr></table>';
+$('out').innerHTML='<div>한 달 실수령액(추정)</div><div class="big">'+BARO.won(net)+'</div><div>세전 월급 '+BARO.won(M)+' · 공제 합계 '+BARO.won(tot)+' · 연 실수령 약 '+BARO.won(net*12)+'</div><table><tr><th>공제 항목</th><th>월 금액</th></tr><tr><td>국민연금 5%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 0.9%</td><td>'+BARO.won(ei)+'</td></tr><tr><td>소득세(추정)</td><td>'+BARO.won(it)+'</td></tr><tr><td>지방소득세 10%</td><td>'+BARO.won(lc)+'</td></tr></table>';
 window._r='연봉 '+BARO.won(Y)+' → 월 실수령 약 '+BARO.won(net);}
 $('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('ys').value=Number(b.dataset.v).toLocaleString('ko-KR');calc();};
-['ys','ntx','fam'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 기준소득월액은 2026년 7월~2027년 6월 하한 41만 원·상한 659만 원을 적용했으며 매년 7월 바뀝니다.")
+['ys','ntx','fam'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 추정 계산기이며 세무 자문이 아닙니다. 2027년 국민연금과 건강보험 요율(5%, 3.595%), 2026년 장기요양과 고용보험 요율(0.4724%, 0.9%)과 소득세는 간이세액표 산식(근로소득공제·인적공제·연금보험료·표준 특별공제·근로소득세액공제)을 따라 추정했으며, 자녀 공제·부양가족 3명 이상·연말정산 결과에 따라 실제와 다를 수 있습니다. 국민연금 기준소득월액은 2026년 7월~2027년 6월 하한 41만 원·상한 659만 원을 적용했으며 매년 7월 바뀝니다.")
 
 APPS["splitbank"] = dict(title="월급 통장 쪼개기", desc="월 실수령액을 넣으면 고정비·생활비·저축투자·비상금 통장에 얼마씩 나눌지, 비상금은 몇 달 만에 채우는지 바로 보여 줍니다.", body=r"""
 <div class="row2"><div class="field"><label for="inc">월 실수령액(원)</label><input id="inc" inputmode="numeric" value="3,000,000"></div>
@@ -463,13 +463,13 @@ window._r='월 '+BARO.won(I)+' 쪼개기: 저축 '+BARO.won(c)+', 비상금 '+em
 $('rt').onclick=function(e){var x=e.target.closest('.chip');if(!x)return;R=x.dataset.r.split(',').map(Number);[].forEach.call(this.children,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();};
 ['inc','emo'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="돈 관리 습관을 위한 교육용 도구이며 투자 권유가 아닙니다. 비율은 흔히 쓰는 예시이니 형편에 맞게 조정하세요.")
 
-APPS["weeklypay"] = dict(title="주휴수당·월급 계산기", desc="시급과 하루 근무 시간, 주 근무일을 넣으면 주휴수당과 주급, 한 달 월급을 계산하고 2026년 최저임금 이상인지 확인합니다.", body=r"""
-<div class="row2"><div class="field"><label for="wg">시급(원)</label><input id="wg" inputmode="numeric" value="10,320"><small>2026년 최저임금 10,320원</small></div>
+APPS["weeklypay"] = dict(title="주휴수당·월급 계산기", desc="시급과 하루 근무 시간, 주 근무일을 넣으면 주휴수당과 주급, 한 달 월급을 계산하고 2027년 최저임금 이상인지 확인합니다.", body=r"""
+<div class="row2"><div class="field"><label for="wg">시급(원)</label><input id="wg" inputmode="numeric" value="10,700"><small>2027년 최저임금 10,700원(2026년은 10,320원)</small></div>
 <div class="field"><label for="hd">하루 근무 시간</label><input id="hd" inputmode="decimal" value="8"></div></div>
 <div class="field"><label for="dw">일주일 근무일 수</label><input id="dw" inputmode="numeric" value="5"></div>
 <div class="result" id="out" aria-live="polite"></div>""", js=r"""
 function calc(){var W=BARO.num($('wg').value),H=BARO.num($('hd').value),D=Math.min(7,Math.max(0,BARO.num($('dw').value))),wk=H*D,jh=wk>=15?Math.min(wk,40)/40*8:0,jp=jh*W,wp=wk*W+jp,mh=Math.round((wk+jh)*365/7/12),mp=mh*W;
-var warn=W<10320?'<div style="color:#DC2626;font-weight:800;margin-top:6px">⚠️ 2026년 최저임금(10,320원)보다 낮아요</div>':'<div style="color:#16A34A;font-weight:800;margin-top:6px">✅ 2026년 최저임금 이상이에요</div>';
+var warn=W<10700?'<div style="color:#DC2626;font-weight:800;margin-top:6px">⚠️ 2027년 최저임금(10,700원)보다 낮아요. 2026년에 일한 몫은 10,320원이 기준이에요</div>':'<div style="color:#16A34A;font-weight:800;margin-top:6px">✅ 2027년 최저임금 이상이에요</div>';
 $('out').innerHTML='<div>한 달 월급(주휴 포함)</div><div class="big">'+BARO.won(mp)+'</div><div>월 환산 '+mh+'시간 기준</div>'+warn+'<table><tr><th>항목</th><th>금액</th></tr><tr><td>주 근무 '+wk+'시간</td><td>'+BARO.won(wk*W)+'</td></tr><tr><td>주휴수당 ('+(Math.round(jh*10)/10)+'시간)</td><td>'+BARO.won(jp)+'</td></tr><tr><td>주급 합계</td><td>'+BARO.won(wp)+'</td></tr></table>'+(wk<15?'<p>주 15시간 미만이라 주휴수당이 생기지 않아요.</p>':'');
 window._r='시급 '+BARO.won(W)+' 주 '+wk+'시간 → 월 '+BARO.won(mp)+' (주휴수당 주 '+BARO.won(jp)+')';}
 ['wg','hd','dw'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="주 15시간 이상 일하고 정해진 날을 모두 나오면 주휴수당이 생깁니다(근로기준법 제55조). 연장·야간·휴일 가산수당과 세금·4대보험은 빠진 금액입니다. 정확한 판단은 고용노동부 상담센터(국번 없이 1350)에서 확인하세요.")
@@ -562,10 +562,10 @@ APPS["hirecost"] = dict(title="직원 1명 인건비 계산기", desc="직원 �
 <div class="result" id="out" aria-live="polite"></div>""", js=r"""
 function f10(x){return Math.floor(x/10)*10}
 function calc(){var S=BARO.num($('sal').value),N=BARO.num($('nt2').value),IA=BARO.num($('ia').value)/100,H=Math.max(1,Math.round(BARO.num($('hc').value))),Gm=S+N;
-var np=S>0?f10(Math.min(Math.max(S,410000),6590000)*0.0475):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
-$('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
+var np=S>0?f10(Math.min(Math.max(S,410000),6590000)*0.05):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
+$('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 5%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
 window._r='월급 '+BARO.won(Gm)+' 직원 1명, 사장님 실제 부담 월 '+BARO.won(tot);}
-['sal','nt2','ia','hc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="2026년 사업주 부담 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요.")
+['sal','nt2','ia','hc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="2027년 사업주 부담 요율(국민연금 5%, 건강보험 3.595%)과 2026년 장기요양, 고용보험 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요.")
 
 APPS["freelance33"] = dict(title="프리랜서 3.3% 계산기", desc="프리랜서·강사·크리에이터가 받는 돈에서 3.3%(사업소득)나 8.8%(기타소득)를 떼면 얼마인지, 받고 싶은 금액이면 얼마를 청구해야 하는지 양방향으로 계산합니다.", body=r"""
 <div class="field"><label>소득 종류</label><div class="chips" id="ty"><button type="button" class="chip" data-t="b" aria-pressed="true">3.3% 사업소득 (프리랜서·강사)</button><button type="button" class="chip" data-t="o">8.8% 기타소득 (일시 강연·원고료)</button></div></div>
@@ -651,7 +651,7 @@ window._r='중도상환수수료 '+BARO.won(fee)+', 약 '+be.toFixed(1)+'개월 
 ['amt','rt','ex','el','ir'].forEach(function(i){$(i).addEventListener('input',calc)});calc();""", note="교육·정보 제공용 계산기이며 대출 상환에 대한 권유가 아닙니다. 흔히 쓰는 '수수료율 × 남은 면제 기간 ÷ 전체 면제 기간' 방식으로 계산했으며, 실제 수수료 기준은 최근 개편되었고 상품마다 다르니 대출 약정서와 거래 금융회사에서 확인하세요.")
 
 APPS["overtime"] = dict(title="연장·야간·휴일수당 계산기", desc="통상시급(또는 월급)과 연장·야간·휴일에 일한 시간을 넣으면 가산수당을 항목별로 계산하고, 5인 미만 사업장과도 비교해 줍니다.", body=r"""
-<div class="row2"><div class="field"><label for="hw">통상시급(원)</label><input id="hw" inputmode="numeric" value="12,000"><small>2026년 최저임금 10,320원</small></div>
+<div class="row2"><div class="field"><label for="hw">통상시급(원)</label><input id="hw" inputmode="numeric" value="12,000"><small>2027년 최저임금 10,700원</small></div>
 <div class="field"><label for="mw">또는 월 통상임금(원, 선택)</label><input id="mw" inputmode="numeric" value="" placeholder="넣으면 ÷209로 시급 계산"></div></div>
 <div class="row2"><div class="field"><label for="ot">연장근로(시간)</label><input id="ot" inputmode="decimal" value="10"><small>하루 8시간·주 40시간을 넘긴 시간</small></div>
 <div class="field"><label for="nt">야간근로(시간)</label><input id="nt" inputmode="decimal" value="4"><small>밤 10시~아침 6시</small></div></div>
@@ -1491,12 +1491,12 @@ function tax(t){var B=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.
 function sp(G,F){var a=F>=2?3.6e6:3.1e6,h=F>=2?[0.02,0.01]:[0.015,0.005];if(G<=3e7)return a+G*0.04;if(G<=4.5e7)return a+G*0.04-(G-3e7)*0.05;if(G<=7e7)return a+G*h[0];return a+G*h[1];}
 function credit(c,G){var v=c<=1.3e6?c*0.55:715000+(c-1.3e6)*0.3,lim=G<=33e6?740000:G<=7e7?Math.max(660000,740000-(G-33e6)*0.008):G<=1.2e8?Math.max(500000,660000-(G-7e7)*0.5):Math.max(200000,500000-(G-1.2e8)*0.5);return Math.min(v,lim);}
 function v(i){return $(i).value.trim()}
-function calc(){var bs=BARO.num(v('bs')),ot=BARO.num(v('ot')),ml=BARO.num(v('ml')),et=BARO.num(v('et')),F=Math.max(1,Math.round(BARO.num(v('fam')))),o=$('out');
+function calc(){var bs=BARO.num(v('bs')),ot=BARO.num(v('ot')),ml=BARO.num(v('ml')),et=BARO.num(v('et')),Y=+(v('pd').match(/20\d\d/)||[new Date().getFullYear()])[0],NP=Y>=2027?0.05:0.0475,F=Math.max(1,Math.round(BARO.num(v('fam')))),o=$('out');
 if(bs<=0){o.innerHTML='기본급을 넣어 주세요.';DOC='';window._r='';return;}
-var nt=Math.min(ml,200000),gross=bs+ot+ml+et,base=gross-nt,np=f10(Math.min(Math.max(base,410000),6590000)*0.0475),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);
+var nt=Math.min(ml,200000),gross=bs+ot+ml+et,base=gross-nt,np=f10(Math.min(Math.max(base,410000),6590000)*NP),hi=f10(base*0.03595),lt=f10(base*0.004724),ei=f10(base*0.009);
 var G=base*12,est=f10(Math.max(0,tax(Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F)))-credit(tax(Math.max(0,G-ded(G)-F*1.5e6-np*12-sp(G,F))),G))/12),man=v('itx')!=='',it=man?BARO.num(v('itx')):est,lc=f10(it*0.1),dd=np+hi+lt+ei+it+lc,net=gross-dd;
 var P=[['기본급',bs,'월 소정근로 기준'],['연장·야간·휴일수당',ot,v('otm')],['식대(비과세)',ml,'월 정액'],['기타 수당',et,'']].filter(function(x){return x[1]>0}),
-D=[['국민연금',np,'과세 급여 × 4.75%'],['건강보험',hi,'과세 급여 × 3.595%'],['장기요양보험',lt,'과세 급여 × 0.4724%'],['고용보험',ei,'과세 급여 × 0.9%'],['소득세',it,man?'간이세액표':'추정값(간이세액표로 확인)'],['지방소득세',lc,'소득세 × 10%']];
+D=[['국민연금',np,'과세 급여 × '+(NP*100).toFixed(NP==0.05?0:2)+'%'],['건강보험',hi,'과세 급여 × 3.595%'],['장기요양보험',lt,'과세 급여 × 0.4724%'],['고용보험',ei,'과세 급여 × 0.9%'],['소득세',it,man?'간이세액표':'추정값(간이세액표로 확인)'],['지방소득세',lc,'소득세 × 10%']];
 DOC='임 금 명 세 서\n'+v('co')+' · '+v('ym')+' 귀속 · 지급일 '+v('pd')+'\n성명: '+v('em')+'\n\n[지급 항목]\n'+P.map(function(x){return '- '+x[0]+': '+BARO.won(x[1])+(x[2]?' ('+x[2]+')':'')}).join('\n')+'\n지급 합계: '+BARO.won(gross)+
 '\n\n[공제 항목]\n'+D.map(function(x){return '- '+x[0]+': '+BARO.won(x[1])+' ('+x[2]+')'}).join('\n')+'\n공제 합계: '+BARO.won(dd)+'\n\n실지급액: '+BARO.won(net);
 o.innerHTML='<div>'+BARO.esc(v('em').split('·')[0].trim())+'님 '+BARO.esc(v('ym'))+' 실지급액</div><div class="big">'+BARO.won(net)+'</div><div>지급 합계 '+BARO.won(gross)+' − 공제 합계 '+BARO.won(dd)+(man?'':' · 소득세는 추정값')+'</div>'+
@@ -1506,7 +1506,7 @@ o.innerHTML='<div>'+BARO.esc(v('em').split('·')[0].trim())+'님 '+BARO.esc(v('y
 '<p>수당 금액은 <a href="/apps/overtime/">연장·야간·휴일수당 계산기</a>, 회사 부담 4대보험까지 합친 비용은 <a href="/apps/hirecost/">직원 1명 인건비 계산기</a>로 확인하세요.</p>';
 $('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(DOC).then(function(){BARO.toast('임금명세서를 복사했어요')});else prompt('복사하세요',DOC);};
 window._r=v('ym')+' 임금명세서 완성 — 지급 '+BARO.won(gross)+', 공제 '+BARO.won(dd)+', 실지급 '+BARO.won(net);}
-['co','em','ym','pd','bs','ot','otm','ml','et','fam','itx'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="작성 도우미이며 세무·노무 자문이 아닙니다. 2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%)을 적용했고, 소득세는 간이세액표 산식을 단순화한 추정값이니 국세청 근로소득 간이세액표 금액으로 바꿔 넣으세요. 국민연금은 신고한 기준소득월액, 건강보험은 보수월액 기준이라 실제 고지액과 다를 수 있습니다. 임금명세서 기재 항목은 고용노동부 안내로 확인하세요.")
+['co','em','ym','pd','bs','ot','otm','ml','et','fam','itx'].forEach(function(x){$(x).addEventListener('input',calc)});calc();""", note="작성 도우미이며 세무·노무 자문이 아닙니다. 국민연금은 지급일이 2027년이면 5%, 2026년이면 4.75%로 셈합니다. 건강보험은 3.595%, 장기요양 0.4724%와 고용보험 0.9%는 2026년 요율이라 2027년 고지 금액과 다를 수 있습니다. 소득세는 간이세액표 산식을 단순화한 추정값이니 국세청 근로소득 간이세액표 금액으로 바꿔 넣으세요. 국민연금은 신고한 기준소득월액, 건강보험은 보수월액 기준이라 실제 고지액과 다를 수 있습니다. 임금명세서 기재 항목은 고용노동부 안내로 확인하세요.")
 
 APPS["shoprent"] = dict(title="상가 임대료 인상 계산기", desc="지금 상가 보증금·월세와 건물주가 요구한 금액을 넣으면 인상률이 몇 %인지, 상가건물 임대차보호법의 5% 상한 안에서 올릴 수 있는 최대 금액, 환산보증금이 얼마인지 계산합니다.", body=r"""
 <div class="row2"><div class="field"><label for="d0">지금 보증금(원)</label><input id="d0" inputmode="numeric" value="30,000,000"></div>

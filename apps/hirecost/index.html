@@ -22,7 +22,7 @@
 <div class="field"><label for="hc">인원(명)</label><input id="hc" inputmode="numeric" value="1"></div></div>
 <div class="result" id="out" aria-live="polite"></div>
 <div class="tools-row"><button type="button" class="btn navy" id="copyBtn">결과 복사</button><button type="button" class="btn ghost" id="shareBtn">친구에게 공유</button><button type="button" class="btn ghost" data-install hidden onclick="BARO.install()">홈 화면에 추가</button></div>
-<p class="notice">2026년 사업주 부담 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
+<p class="notice">2027년 사업주 부담 요율(국민연금 5%, 건강보험 3.595%)과 2026년 장기요양, 고용보험 요율로 계산한 정보 제공용 예시이며 노무·세무 자문이 아닙니다. 퇴직금 적립은 1년 이상 근무 시 지급되는 퇴직금을 월로 나눈 값입니다. 소규모 사업장 사회보험료 지원(두루누리 사회보험료 지원사업 등)은 대상·금액이 해마다 바뀌니 근로복지공단·국민연금공단에서 확인하세요. 입력하신 내용은 이 기기 안에서만 계산되고 서버로 보내지 않습니다.</p>
 </div>
 
 <div data-baro-ad></div>
@@ -37,8 +37,8 @@
 (function(){function $(i){return document.getElementById(i)}window.$=$;
 function f10(x){return Math.floor(x/10)*10}
 function calc(){var S=BARO.num($('sal').value),N=BARO.num($('nt2').value),IA=BARO.num($('ia').value)/100,H=Math.max(1,Math.round(BARO.num($('hc').value))),Gm=S+N;
-var np=S>0?f10(Math.min(Math.max(S,410000),6590000)*0.0475):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
-$('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 4.75%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
+var np=S>0?f10(Math.min(Math.max(S,410000),6590000)*0.05):0,hi=f10(S*0.03595),lt=f10(S*0.004724),ei=f10(S*0.0115),ia=f10(S*IA),rt=Math.round(Gm/12),ins=np+hi+lt+ei+ia,tot=Gm+ins+rt;
+$('out').innerHTML='<div>직원 1명에게 한 달에 드는 돈</div><div class="big">'+BARO.won(tot)+'</div><div>월급의 약 '+(Gm?(tot/Gm*100).toFixed(1):0)+'% · '+H+'명 1년 '+BARO.won(tot*12*H)+'</div><table><tr><th>항목 (회사 부담)</th><th>월 금액</th></tr><tr><td>급여(비과세 포함)</td><td>'+BARO.won(Gm)+'</td></tr><tr><td>국민연금 5%</td><td>'+BARO.won(np)+'</td></tr><tr><td>건강보험 3.595%</td><td>'+BARO.won(hi)+'</td></tr><tr><td>장기요양 0.4724%</td><td>'+BARO.won(lt)+'</td></tr><tr><td>고용보험 1.15% (150인 미만)</td><td>'+BARO.won(ei)+'</td></tr><tr><td>산재보험 '+(IA*100).toFixed(2)+'%</td><td>'+BARO.won(ia)+'</td></tr><tr><td>퇴직금 적립 (1/12)</td><td>'+BARO.won(rt)+'</td></tr></table>';
 window._r='월급 '+BARO.won(Gm)+' 직원 1명, 사장님 실제 부담 월 '+BARO.won(tot);}
 ['sal','nt2','ia','hc'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 $('copyBtn').onclick=function(){if(!window._r){alert('먼저 위에서 값을 넣어 결과를 만들어 주세요.');return}BARO.copy(window._r+'\n— 바로앱 직원 1명 인건비 계산기 https://baroapp.kr/apps/hirecost/');};
