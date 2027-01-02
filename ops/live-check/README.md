@@ -1,6 +1,6 @@
 # GIP 패밀리 라이브 크로스체크
 
-- 점검 시각: 2027-01-02 17:29 KST
+- 점검 시각: 2027-01-02 19:59 KST
 - 공통 레이어: v1.43
 - 통과: **49 / 49**
 
@@ -54,4 +54,4 @@
 | https://www.gipax.kr/ceoclass/ | ✅ | skip | - |
 | https://www.gipax.kr/calldesk/ | ✅ | skip | - |
 | https://www.gipax.kr/growth/ | ✅ | skip | - |
-| https://www.fingame.kr/ | ❌ | same | 1280px 빈 간격 3cm 초과 1곳 |
+| https://www.fingame.kr/ | ✅ | same | - |
