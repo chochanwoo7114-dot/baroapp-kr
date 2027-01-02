@@ -123,3 +123,6 @@
   function go() { setTimeout(put, 1200); }
   if (D.readyState === 'complete') go(); else window.addEventListener('load', go);
 } catch (e) {} })();
+
+/* AI 비서가 바로 찾아 쓰는 길: 그 기능이 있는 브라우저에서만 부른다 (2027-01-02) */
+(function () { try { if (!document.modelContext || window.__gipAgL || /^\/(pay|tower)\//.test(location.pathname)) return; window.__gipAgL = 1; var s = document.createElement('script'); s.async = true; s.src = 'https://baroapp.kr/shared/gip-agent.js?v=1'; document.head.appendChild(s); } catch (e) {} })();
